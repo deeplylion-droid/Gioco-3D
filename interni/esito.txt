@@ -1,0 +1,1 @@
+interni: esce 0 in 560 s, 6.7 GB, 5 immagini, 0 errori di script

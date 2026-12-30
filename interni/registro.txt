@@ -1,0 +1,144 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+caricata interni in 305 s
+variante com luna 0.4
+LUCI v00 da (11.5, 1.6, 39.5)
+  luce_emergenza_05_rossa/@OmniLight3D@116 (12.1, 2.6, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  1 m
+  luce_emergenza_03_rossa/@OmniLight3D@104 (9.5, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  2 m
+  luce_emergenza_08_rossa/@OmniLight3D@134 (7.8, 2.3, 38.5)  energia 2.76 x1.0  portata 4.2  (1.00 0.05 0.03)  4 m
+  Atmosfera/LuceViola                (15.5, 1.7, 39.6)  energia 0.00 x1.0  portata 8.5  (0.62 0.36 1.00)  ombra  4 m
+  luce_emergenza_04_rossa/@OmniLight3D@110 (7.8, 2.7, 40.7)  energia 2.76 x1.0  portata 4.2  (1.00 0.05 0.03)  4 m
+  Atmosfera/RiflessoViola            (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 3.2  (0.62 0.36 1.00)  5 m
+  Atmosfera/ControluceViola          (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 7.0  (0.62 0.36 1.00)  5 m
+  luce_emergenza_stanzino_02_rossa/@OmniLight3D@182 (5.3, 2.5, 33.3)  energia 2.76 x1.0  portata 4.2  (1.00 0.05 0.03)  9 m
+  Interni/LuceZaino                  (3.9, 2.5, 32.8)  energia 2.60 x1.0  portata 3.5  (1.00 0.72 0.42)  ombra  10 m
+  luce_emergenza_02_rossa/@OmniLight3D@98 (1.1, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  10 m
+  neon_stanzino_neon/@OmniLight3D@89 (3.5, 2.3, 32.5)  energia 4.80 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  11 m
+  neon_corridoio_2_neon/@OmniLight3D@87 (0.3, 2.4, 39.6)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  11 m
+  luce_emergenza_stanzino_01_rossa/@OmniLight3D@176 (1.7, 2.5, 31.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  13 m
+  luce_emergenza_07_rossa/@OmniLight3D@128 (-2.2, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  14 m
+  luce_emergenza_spogliatoi_01_rossa/@OmniLight3D@140 (-2.9, 2.7, 37.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  15 m
+  neon_spogliatoi_1_neon/@OmniLight3D@88 (-2.7, 2.7, 35.9)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  15 m
+  luce_emergenza_spogliatoi_05_rossa/@OmniLight3D@164 (0.0, 2.7, 29.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  15 m
+  luce_emergenza_01_rossa/@OmniLight3D@92 (-6.7, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  18 m
+  luce_emergenza_spogliatoi_02_rossa/@OmniLight3D@146 (-6.5, 2.6, 33.9)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  19 m
+  luce_emergenza_spogliatoi_03_rossa/@OmniLight3D@152 (-4.1, 2.7, 26.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  20 m
+  luce_emergenza_06_rossa/@OmniLight3D@122 (-9.5, 2.5, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  21 m
+  con l'ombra: 13
+salvato interni_v00__com.jpg  392 s   un fotogramma 2347 ms
+LUCI v01 da (5.9, 1.6, 39.6)
+  Atmosfera/ControluceViola          (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 7.0  (0.62 0.36 1.00)  2 m
+  Atmosfera/RiflessoViola            (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 3.2  (0.62 0.36 1.00)  2 m
+  luce_emergenza_08_rossa/@OmniLight3D@134 (7.8, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  2 m
+  luce_emergenza_04_rossa/@OmniLight3D@110 (7.8, 2.7, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  2 m
+  luce_emergenza_03_rossa/@OmniLight3D@104 (9.5, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  4 m
+  luce_emergenza_02_rossa/@OmniLight3D@98 (1.1, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  5 m
+  neon_corridoio_2_neon/@OmniLight3D@87 (0.3, 2.4, 39.6)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  6 m
+  luce_emergenza_05_rossa/@OmniLight3D@116 (12.1, 2.6, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  6 m
+  luce_emergenza_stanzino_02_rossa/@OmniLight3D@182 (5.3, 2.5, 33.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  6 m
+  Interni/LuceZaino                  (3.9, 2.5, 32.8)  energia 2.60 x1.0  portata 3.5  (1.00 0.72 0.42)  ombra  7 m
+  neon_stanzino_neon/@OmniLight3D@89 (3.5, 2.3, 32.5)  energia 4.80 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  8 m
+  luce_emergenza_07_rossa/@OmniLight3D@128 (-2.2, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  8 m
+  luce_emergenza_spogliatoi_01_rossa/@OmniLight3D@140 (-2.9, 2.7, 37.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  9 m
+  luce_emergenza_stanzino_01_rossa/@OmniLight3D@176 (1.7, 2.5, 31.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  9 m
+  neon_spogliatoi_1_neon/@OmniLight3D@88 (-2.7, 2.7, 35.9)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  9 m
+  Atmosfera/LuceViola                (15.5, 1.7, 39.6)  energia 0.00 x1.0  portata 8.5  (0.62 0.36 1.00)  ombra  10 m
+  luce_emergenza_spogliatoi_05_rossa/@OmniLight3D@164 (0.0, 2.7, 29.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  12 m
+  luce_emergenza_01_rossa/@OmniLight3D@92 (-6.7, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  13 m
+  LampadaTornelli/Luce               (0.0, 2.2, 27.5)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  13 m
+  luce_emergenza_spogliatoi_02_rossa/@OmniLight3D@146 (-6.5, 2.6, 33.9)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  14 m
+  luce_emergenza_06_rossa/@OmniLight3D@122 (-9.5, 2.5, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  15 m
+  con l'ombra: 13
+salvato interni_v01__com.jpg  434 s   un fotogramma 2006 ms
+LUCI v02 da (2.9, 1.6, 39.6)
+  luce_emergenza_02_rossa/@OmniLight3D@98 (1.1, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  2 m
+  neon_corridoio_2_neon/@OmniLight3D@87 (0.3, 2.4, 39.6)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  3 m
+  Atmosfera/ControluceViola          (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 7.0  (0.62 0.36 1.00)  4 m
+  Atmosfera/RiflessoViola            (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 3.2  (0.62 0.36 1.00)  4 m
+  luce_emergenza_08_rossa/@OmniLight3D@134 (7.8, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  5 m
+  luce_emergenza_04_rossa/@OmniLight3D@110 (7.8, 2.7, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  5 m
+  luce_emergenza_07_rossa/@OmniLight3D@128 (-2.2, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  5 m
+  luce_emergenza_spogliatoi_01_rossa/@OmniLight3D@140 (-2.9, 2.7, 37.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  6 m
+  luce_emergenza_03_rossa/@OmniLight3D@104 (9.5, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  7 m
+  luce_emergenza_stanzino_02_rossa/@OmniLight3D@182 (5.3, 2.5, 33.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  7 m
+  neon_spogliatoi_1_neon/@OmniLight3D@88 (-2.7, 2.7, 35.9)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  7 m
+  Interni/LuceZaino                  (3.9, 2.5, 32.8)  energia 2.60 x1.0  portata 3.5  (1.00 0.72 0.42)  ombra  7 m
+  neon_stanzino_neon/@OmniLight3D@89 (3.5, 2.3, 32.5)  energia 4.80 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  7 m
+  luce_emergenza_stanzino_01_rossa/@OmniLight3D@176 (1.7, 2.5, 31.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  8 m
+  luce_emergenza_05_rossa/@OmniLight3D@116 (12.1, 2.6, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  9 m
+  luce_emergenza_01_rossa/@OmniLight3D@92 (-6.7, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  10 m
+  luce_emergenza_spogliatoi_05_rossa/@OmniLight3D@164 (0.0, 2.7, 29.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  11 m
+  luce_emergenza_spogliatoi_02_rossa/@OmniLight3D@146 (-6.5, 2.6, 33.9)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  11 m
+  luce_emergenza_06_rossa/@OmniLight3D@122 (-9.5, 2.5, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  12 m
+  LampadaTornelli/Luce               (0.0, 2.2, 27.5)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  12 m
+  Atmosfera/LuceViola                (15.5, 1.7, 39.6)  energia 0.00 x1.0  portata 8.5  (0.62 0.36 1.00)  ombra  13 m
+  con l'ombra: 13
+salvato interni_v02__com.jpg  477 s   un fotogramma 1977 ms
+LUCI v03 da (-0.3, 1.6, 39.6)
+  neon_corridoio_2_neon/@OmniLight3D@87 (0.3, 2.4, 39.6)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  1 m
+  luce_emergenza_02_rossa/@OmniLight3D@98 (1.1, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  2 m
+  luce_emergenza_07_rossa/@OmniLight3D@128 (-2.2, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  2 m
+  luce_emergenza_spogliatoi_01_rossa/@OmniLight3D@140 (-2.9, 2.7, 37.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  3 m
+  neon_spogliatoi_1_neon/@OmniLight3D@88 (-2.7, 2.7, 35.9)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  5 m
+  luce_emergenza_01_rossa/@OmniLight3D@92 (-6.7, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  7 m
+  Atmosfera/RiflessoViola            (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 3.2  (0.62 0.36 1.00)  7 m
+  Atmosfera/ControluceViola          (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 7.0  (0.62 0.36 1.00)  7 m
+  Interni/LuceZaino                  (3.9, 2.5, 32.8)  energia 2.60 x1.0  portata 3.5  (1.00 0.72 0.42)  ombra  8 m
+  neon_stanzino_neon/@OmniLight3D@89 (3.5, 2.3, 32.5)  energia 4.80 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  8 m
+  luce_emergenza_08_rossa/@OmniLight3D@134 (7.8, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  8 m
+  luce_emergenza_04_rossa/@OmniLight3D@110 (7.8, 2.7, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  8 m
+  luce_emergenza_stanzino_02_rossa/@OmniLight3D@182 (5.3, 2.5, 33.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  8 m
+  luce_emergenza_spogliatoi_02_rossa/@OmniLight3D@146 (-6.5, 2.6, 33.9)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  8 m
+  luce_emergenza_stanzino_01_rossa/@OmniLight3D@176 (1.7, 2.5, 31.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  9 m
+  luce_emergenza_06_rossa/@OmniLight3D@122 (-9.5, 2.5, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  9 m
+  luce_emergenza_03_rossa/@OmniLight3D@104 (9.5, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  10 m
+  luce_emergenza_spogliatoi_05_rossa/@OmniLight3D@164 (0.0, 2.7, 29.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  10 m
+  LampadaTornelli/Luce               (0.0, 2.2, 27.5)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  12 m
+  Atmosfera/LuceViola                (15.5, 1.7, 39.6)  energia 0.00 x1.0  portata 8.5  (0.62 0.36 1.00)  ombra  16 m
+  con l'ombra: 12
+salvato interni_v03__com.jpg  513 s   un fotogramma 1795 ms
+LUCI v04 da (-2.0, 1.6, 39.6)
+  luce_emergenza_07_rossa/@OmniLight3D@128 (-2.2, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  1 m
+  luce_emergenza_spogliatoi_01_rossa/@OmniLight3D@140 (-2.9, 2.7, 37.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  2 m
+  neon_corridoio_2_neon/@OmniLight3D@87 (0.3, 2.4, 39.6)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  2 m
+  luce_emergenza_02_rossa/@OmniLight3D@98 (1.1, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  3 m
+  neon_spogliatoi_1_neon/@OmniLight3D@88 (-2.7, 2.7, 35.9)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  4 m
+  luce_emergenza_01_rossa/@OmniLight3D@92 (-6.7, 2.4, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  5 m
+  luce_emergenza_spogliatoi_02_rossa/@OmniLight3D@146 (-6.5, 2.6, 33.9)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  7 m
+  luce_emergenza_06_rossa/@OmniLight3D@122 (-9.5, 2.5, 39.6)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  8 m
+  Atmosfera/RiflessoViola            (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 3.2  (0.62 0.36 1.00)  9 m
+  Atmosfera/ControluceViola          (6.3, 0.0, 39.6)  energia 0.00 x1.0  portata 7.0  (0.62 0.36 1.00)  9 m
+  neon_stanzino_neon/@OmniLight3D@89 (3.5, 2.3, 32.5)  energia 4.80 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  9 m
+  Interni/LuceZaino                  (3.9, 2.5, 32.8)  energia 2.60 x1.0  portata 3.5  (1.00 0.72 0.42)  ombra  9 m
+  luce_emergenza_stanzino_01_rossa/@OmniLight3D@176 (1.7, 2.5, 31.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  9 m
+  luce_emergenza_stanzino_02_rossa/@OmniLight3D@182 (5.3, 2.5, 33.3)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  10 m
+  luce_emergenza_08_rossa/@OmniLight3D@134 (7.8, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  10 m
+  luce_emergenza_04_rossa/@OmniLight3D@110 (7.8, 2.7, 40.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  10 m
+  luce_emergenza_spogliatoi_05_rossa/@OmniLight3D@164 (0.0, 2.7, 29.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  10 m
+  luce_emergenza_03_rossa/@OmniLight3D@104 (9.5, 2.3, 38.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  12 m
+  LampadaTornelli/Luce               (0.0, 2.2, 27.5)  energia 6.00 x1.0  portata 7.5  (0.76 0.98 0.90)  ombra  12 m
+  luce_emergenza_spogliatoi_03_rossa/@OmniLight3D@152 (-4.1, 2.7, 26.5)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  ombra  13 m
+  Spogliatoi/luce_pulsante_tornello  (3.2, 1.4, 24.9)  energia 0.40 x1.0  portata 1.2  (1.00 0.42 0.31)  16 m
+  luce_emergenza_spogliatoi_06_rossa/@OmniLight3D@170 (3.3, 2.5, 24.9)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  16 m
+  luce_emergenza_spogliatoi_04_rossa/@OmniLight3D@158 (0.9, 2.5, 22.7)  energia 2.80 x1.0  portata 4.2  (1.00 0.05 0.03)  17 m
+  con l'ombra: 12
+salvato interni_v04__com.jpg  557 s   un fotogramma 1815 ms
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 257 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
