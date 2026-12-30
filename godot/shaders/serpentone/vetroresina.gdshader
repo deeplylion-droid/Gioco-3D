@@ -37,11 +37,14 @@ varying float vs;
 varying float va;
 varying vec3 pw;
 
+// (il tempo passa da una funzione: letto dentro vertex(), o dentro fragment() con lo scarto, il motore crede che cambi anche l'ombra e rifa' a
+// ogni fotogramma quelle di tutte le lampade vicine)
+float adesso() { return TIME; }
 void vertex() {
 	vs = UV.y;
 	va = UV.x * TAU;
 	float d = vs - lei_s;
-	VERTEX += NORMAL * gonfia * min(lei_forza, 1.3) * (exp(-d * d / 0.9) + 0.25 * exp(-d * d / 14.0) * sin(d * 3.1 - TIME * 9.0));
+	VERTEX += NORMAL * gonfia * min(lei_forza, 1.3) * (exp(-d * d / 0.9) + 0.25 * exp(-d * d / 14.0) * sin(d * 3.1 - adesso() * 9.0));
 	pw = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
@@ -91,7 +94,7 @@ void fragment() {
 	// il bagnato ai lati e' a chiazze, con dei buchi: non una raggiera
 	letto *= max(smoothstep(0.80, 0.90, fondo), smoothstep(0.50, 0.62, texture(rumore, vec2(UV.x * 3.0 + 0.7, (vs - corsa_acqua * 0.35) * 0.21)).r));
 	float schiuma = letto * smoothstep(0.62, 0.86, f1 * 0.6 + f2 * 0.55);
-	float riv = texture(rumore, vec2(UV.x * 23.0, (vs + TIME * 1.3) * 0.02)).r;
+	float riv = texture(rumore, vec2(UV.x * 23.0, (vs + adesso() * 1.3) * 0.02)).r;
 	float gocce = acqua * smoothstep(0.66, 0.80, riv) * (1.0 - letto);
 	ALBEDO = mix(base, vec3(0.80, 0.90, 0.92), schiuma * 0.75);
 	ALBEDO *= 1.0 - 0.85 * fuga;
