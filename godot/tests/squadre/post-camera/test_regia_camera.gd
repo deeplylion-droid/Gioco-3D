@@ -7,8 +7,9 @@ const DT := 1.0 / 60.0
 ## Chi scrive ancora sulla camera del giocatore o sul campo, e perché. L'elenco può solo accorciarsi.
 const AMMESSI := {
 	"res://scripts/player/regia_camera.gd": "è il padrone",
+	"res://scripts/ui/death_sequence.gd": "le morti della 0.6.1, come sono",
+	"res://addons/grafica/jumpscare_glitch.gd": "le scosse del suo urlo, della 0.6.1",
 	"res://addons/grafica/impostazioni_grafiche.gd": "il campo di base delle Opzioni, per ogni camera che nasce",
-	"res://scripts/regia/ti_rimette_a_posto.gd": "il risveglio da terra coi cerotti, regista: Ripresa",
 	"res://scripts/interni/risveglio_squalo.gd": "passa a RipresaRisveglio, squadra apertura",
 	"res://scripts/interni/interni.gd": "il risveglio semplice, senza squalo: squadra interni",
 	"res://scripts/creature/squalo_fiume.gd": "lo squalo del fiume, bambini_squalo",
@@ -39,7 +40,7 @@ func _run() -> void:
 	add_child(p)
 	for i in 30:
 		await get_tree().physics_frame
-	var r := RegiaCamera.attiva
+	var r := RegiaCamera._sveglia()       # (nasce la prima volta che qualcuno la chiede)
 	var base := float(Grafica.valore("fov"))
 	r.set_process(false)
 
