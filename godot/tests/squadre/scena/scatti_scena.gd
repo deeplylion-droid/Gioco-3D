@@ -51,6 +51,11 @@ func _run() -> void:
 	p.process_mode = Node.PROCESS_MODE_DISABLED
 	p.get_node(^"HUD").visible = false
 	p.water_pack.set_equipped(o.get("lancia", "0") == "1", false)
+	# (le mani della 0.7: ferme davanti alla camera nelle prove, e nel gioco nuovo non ci sono più)
+	var mani := p.get_node_or_null(^"Head/Camera3D/Corpo") as Node3D
+	if mani:
+		mani.process_mode = Node.PROCESS_MODE_DISABLED
+		mani.visible = false
 	p.camera.make_current()
 	var nome: String = o.get("zona", "camerini")
 	p.teleport(Vector3(0, 60, 0), 0.0, 0.0)
