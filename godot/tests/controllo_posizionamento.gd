@@ -250,6 +250,7 @@ func _run() -> void:
 	# le stanze della Risalita sempre caricate (nascoste col giocatore lontano), come prima del 23 ottobre: nel giro
 	# iniziale il corridoio della zona del personale poggia su di loro, e lì si guarda nel giro che le mostra
 	Engine.set_meta(&"risalita_subito", true)
+	Engine.set_meta(&"cabine_subito", true)     # (se no nascono quando si apre la porta stagna: CabineARichiesta)
 	var solo := Array(OS.get_cmdline_user_args().slice(1))
 	# parte=K/N: solo i giri K, K+N, K+2N... di ZONE. La CI li fa in lavori paralleli: tutte le parti insieme sono tutti i giri
 	var parte := 0

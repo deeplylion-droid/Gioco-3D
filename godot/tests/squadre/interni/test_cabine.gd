@@ -52,11 +52,12 @@ func _run() -> void:
 	Game.esci(1 if _no > 0 else 0)
 
 
-## Le lampade accese dentro la scatola delle cabine.
+## Le lampade accese dentro la scatola delle cabine (tolta la punta del corridoio, che ci entra).
 func _lampade() -> int:
 	var n := 0
 	for l in level.find_children("*", "Light3D", true, false):
-		if (l as Light3D).is_visible_in_tree() and CabineARichiesta.DOVE.has_point(level.to_local((l as Node3D).global_position)):
+		var q := level.to_local((l as Node3D).global_position)
+		if (l as Light3D).is_visible_in_tree() and CabineARichiesta.DOVE.has_point(q) and (q.x < -0.1 or q.z < -2.7):
 			n += 1
 	return n
 

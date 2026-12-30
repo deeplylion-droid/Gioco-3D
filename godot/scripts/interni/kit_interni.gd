@@ -165,6 +165,8 @@ static func accendi(interni: Node3D) -> void:
 		# (quello a est striscia sulla carta e accende le unghiate dello squalo)
 		var basso := 1.25 if o[0] > 19.0 else 0.0
 		mare.aggiungi(Vector3(o[0], 1.52, 0.17), Vector3(o[0] + o[1], basso, -2.1 - basso * 0.4))
+	for f in mare.fari:
+		ombra_da_vicino(f)
 	# le tre lampade rosse sopra le porte stagne: la luce sta mezzo metro fuori dal muro, se no la cornice della porta
 	# le fa un'ombra a triangolo che la mangia tutta
 	for l in interni.find_children("luce_emergenza_*_rossa", "LuceEmergenza", true, false):
@@ -176,11 +178,26 @@ static func accendi(interni: Node3D) -> void:
 			r.set_meta(&"kit_portata", 3.0)
 		elif String(r.name).begins_with("luce_emergenza_04"):
 			r.position += Vector3(0, -0.05, -0.30)
+		else:
+			continue
+		for o in r.find_children("*", "OmniLight3D", false, false):
+			ombra_da_vicino(o as Light3D)
 	var conchiglia := LuceConchiglia.new()
 	conchiglia.name = "LuceConchiglia"
 	conchiglia.vetro = materiale("conchiglia_vetro") as StandardMaterial3D
 	interni.add_child(conchiglia)
 	conchiglia.position = Vector3(12.6, 2.0, -2.40)
+	ombra_da_vicino(conchiglia)
+
+
+## Le lampade nuove del corridoio fanno ombra solo da vicino, la luce resta: in tutto il corridoio non se ne vedono mai più di tredici con
+## l'ombra, com'era nella 0.6.1. (Da lontano si spengono come le altre delle stanze: OmbreFerme.)
+static func ombra_da_vicino(l: Light3D, metri := 7.5) -> void:
+	l.distance_fade_enabled = true
+	l.distance_fade_begin = 26.0
+	l.distance_fade_length = 3.0
+	# (oltre questa distanza l'ombra sfuma, nella stessa lunghezza, e poi non si disegna più)
+	l.distance_fade_shadow = metri - l.distance_fade_length
 
 
 ## Le luci delle cabine (le chiama [CabineARichiesta], che le tiene sotto [param casa]): ambra che muore nel corridoio, la

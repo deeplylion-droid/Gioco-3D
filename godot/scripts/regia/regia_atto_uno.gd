@@ -8,7 +8,6 @@ extends Node3D
 
 var sala: Node3D
 var interni: Node3D
-var _sigla_da := -1.0
 var _paperelle: Array[Node3D] = []
 var _paperella_t := 0.0
 
@@ -89,23 +88,17 @@ func _interni() -> void:
 		p.suono_db = -6.0
 
 
-# --- Sala e piscina (8-16) --------------------------------------------------------------------
+# --- Piscina e area bimbi (9, 10, 12, 15) ----------------------------------------------------------
 
 ## Le luci sono ancora accese, e chi gioca ha già superato la vasca: prima, la sala è quella di sempre e non succede niente (SalaDiPrima).
 func _luce_normale() -> bool:
 	return GameState.luci == GameState.Luci.PRIMA_DEL_RISVEGLIO and SalaDiPrima.adesso() >= SalaDiPrima.Tempo.PISCINA
 
 
+## La sala appena entri è quella della 0.6.1: il pallone, la sigla, l'onda sulla cupola e il lampione che esita non ci sono più
+## (l'autore, 30 dicembre). Resta quello che succede nella piscina e nell'area bimbi.
 func _sala() -> void:
 	const FV := PuntoRegista.Sguardo.FUORI_VISTA
-	# 8. un pallone rotola col rollio e si ferma a due passi da te
-	for n in sala.find_children("ogg_pallone_spiaggia_*", "MeshInstance3D", true, false):
-		var palla := n as Node3D
-		if palla.global_position.y < -0.05 or palla.global_position.y > 0.1:
-			continue
-		var p := _punto(&"sala_pallone", palla.global_position + Vector3.UP * 0.2, 3.6, 8.5)
-		p.condizione = func(): return _luce_normale() and _strada_del_pallone(palla) != Vector3.INF
-		p.partito.connect(_rotola.bind(palla))
 	# 9. l'orsacchiotto grande si è seduto sullo sdraio accanto a dove lavoravi
 	var orso := _trova(sala, "ogg_orsacchiotto_grande_10")
 	var sdraio := _trova(sala, "ogg_lettino_plastica_22")
@@ -123,15 +116,6 @@ func _sala() -> void:
 		var pap := _trova(sala, "ogg_paperella_gigante_%d" % i)
 		if pap:
 			_paperelle.append(pap)
-	# 11. la sigla riparte da sola, più lenta, e muore prima della fine
-	var tasto := sala.get_node_or_null(^"Vasca/PulsanteSigla") as Node3D
-	if tasto:
-		var p := _punto(&"sala_sigla", tasto.global_position + Vector3.UP * 0.3, 10.0, 34.0)
-		p.condizione = func(): return _luce_normale() and _sigla_da >= 40.0 and _sigla_da < 420.0 and not Audio.sigla_in_corso()
-		p.partito.connect(func():
-			var s := Audio.suona(&"sigla_rovinata", null, -9.0, 0.80)
-			await get_tree().create_timer(6.4, false).timeout
-			Audio.spegni_voce(s, 1.1))
 	# 12. il secchio gigante si inclina di otto gradi e versa un filo d'acqua dove eri un attimo fa
 	var secchio := _trova(sala, "sala_secchio_gigante")
 	if secchio:
@@ -153,13 +137,6 @@ func _sala() -> void:
 			t.tween_interval(3.4)
 			t.tween_callback(func(): filo.set(&"always_on", false))
 			t.tween_property(secchio, ^"rotation:x", 0.0, 2.2).set_trans(Tween.TRANS_SINE))
-	# 14. un'onda batte sullo scafo: la sala pende di lato, tutto quello che è appeso la segue. La grande onda sulla cupola è una sola per
-	# partita, quella del portone (atmosfera): prima del blackout il mare sulla cupola l'ha già mostrato la traversata
-	var onda := _punto(&"sala_onda_cupola", Vector3(0.0, 2.0, 2.0), 0.0, 26.0)
-	onda.condizione = func(): return _luce_normale() and Nave.attiva
-	onda.partito.connect(func():
-		Nave.spinta(3.2, 2.4)
-		Audio.suona(&"nave_scricchiolio", Vector3(0.0, 9.0, -6.0), 1.0, 0.72))
 	# 15. la vasca d'arrivo respira: due cerchi larghi, e basta
 	var acqua := sala.get_node_or_null(^"Vasche/AcquaVascaArrivo") as Node3D
 	var corpo := _acqua_di(acqua)
@@ -173,15 +150,6 @@ func _sala() -> void:
 				if not is_inside_tree():
 					return
 				await get_tree().create_timer(3.6, false).timeout)
-	# 16. il lampione della vasca esita: solo prima che lei si giri
-	var sfarf := sala.get_node_or_null(^"Vasca/Sfarfallio")
-	if sfarf and sfarf.has_method(&"turn_on"):
-		var p := _punto(&"piscina_mano", Vector3(0.0, 2.4, 11.0), 6.0, 20.0)
-		p.condizione = func(): return _luce_normale() and not Regista.visto(&"si_e_girata") and float(sfarf.get(&"_level") if sfarf.get(&"_level") != null else 1.0) > 0.5
-		p.partito.connect(func():
-			sfarf.call(&"turn_off")
-			await get_tree().create_timer(0.35, false).timeout
-			sfarf.call(&"turn_on"))
 
 
 ## L'orsacchiotto seduto sullo sdraio 22, girato verso la piscina (nel mondo; da scatti_regia.gd).
@@ -197,53 +165,6 @@ static func _acqua_di(n: Node) -> Node:
 		if f.has_method(&"add_impulse"):
 			return f
 	return null
-
-
-## Dove si ferma il pallone: a due passi dal giocatore, in piano e senza niente in mezzo. INF: da qui non si può.
-func _strada_del_pallone(palla: Node3D) -> Vector3:
-	var g := _g()
-	var da := palla.global_position
-	var verso := (g.global_position - da) * Vector3(1, 0, 1)
-	if absf(g.global_position.y - da.y) > 0.15 or verso.length() < 3.2:
-		return Vector3.INF
-	var a := g.global_position - verso.normalized() * 1.9
-	a.y = da.y
-	var spazio := get_world_3d().direct_space_state
-	var fuori: Array[RID] = []
-	for c in palla.find_children("*", "CollisionObject3D", true, false):
-		fuori.append((c as CollisionObject3D).get_rid())
-	for lato: float in [-0.22, 0.22]:
-		var s: Vector3 = verso.normalized().cross(Vector3.UP) * lato + Vector3.UP * 0.22
-		var q := PhysicsRayQueryParameters3D.create(da + s, a + s, Layers.WORLD | Layers.BARRIERS)
-		q.exclude = fuori
-		if not spazio.intersect_ray(q).is_empty():
-			return Vector3.INF
-	# (e il pavimento c'è, lungo tutta la strada)
-	for k in 6:
-		var x := da.lerp(a, k / 5.0)
-		var q := PhysicsRayQueryParameters3D.create(x + Vector3.UP * 0.5, x + Vector3.DOWN * 0.12, Layers.WORLD)
-		q.exclude = fuori
-		if spazio.intersect_ray(q).is_empty():
-			return Vector3.INF
-	return a
-
-
-func _rotola(palla: Node3D) -> void:
-	var a := _strada_del_pallone(palla)
-	if a == Vector3.INF:
-		return
-	# (rotola attorno al suo centro vero, e il centro resta alla sua altezza)
-	var prima := palla.global_transform
-	var ing := Vista.ingombro(palla)
-	var c0 := ing.get_center()
-	var raggio := maxf(ing.size.y * 0.5, 0.1)
-	var strada := a - prima.origin
-	strada.y = 0.0
-	var asse := Vector3.UP.cross(strada.normalized()).normalized()
-	Audio.suona(&"pallone_rotola", palla, 0.0)
-	create_tween().tween_method(func(k: float):
-		var gira := Basis(asse, k * strada.length() / raggio)
-		palla.global_transform = Transform3D(gira, c0 + strada * k - gira * c0) * prima, 0.0, 1.0, 4.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 # --- Sotto la sala (17-19) ----------------------------------------------------------------------
@@ -343,10 +264,6 @@ func _process(delta: float) -> void:
 	var g := _g()
 	if g == null or not Regista.attivo:
 		return
-	if int(Audio.conteggio.get(&"sigla_rovinata", 0)) > 0 and _sigla_da < 0.0:
-		_sigla_da = 0.0
-	if _sigla_da >= 0.0:
-		_sigla_da += delta
 	_paperella_t += delta
 	if _paperella_t > 1.5:
 		_paperella_t = 0.0
