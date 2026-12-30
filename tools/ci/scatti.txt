@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+controllo || script | check_scripts.gd
+base || ci | test_mechanics test_acqua_di_lei test_morte_breve test_presa_vera test_lei_sparisce test_finale_tunnel test_finale_gioco test_mente_rapide test_lei_api
+pozze || ci | test_pozze test_mosca_cieca test_turno test_infermeria test_ninna_nanna test_show_vasca test_conta
+strada2 || ci | "tratto 2:"
+strada3 || ci | "tratto 3:"
+strada5 || ci | "tratto 5:"
