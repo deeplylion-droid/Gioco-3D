@@ -97,7 +97,7 @@ func _guarda(p: Vector3, t: float) -> void:
 	var a := level.to_global(Vector3(p.x, clampf(p.y, 0.4, 1.9), ASSE))
 	var b := level.to_global(p)
 	for m in _mesh:
-		if not (m[3] as AABB).intersects_segment(a, b):
+		if (m[3] as AABB).intersects_segment(a, b) == null:
 			continue
 		var inv: Transform3D = m[2]
 		var colpo: Dictionary = (m[1] as TriangleMesh).intersect_segment(inv * a, inv * b)

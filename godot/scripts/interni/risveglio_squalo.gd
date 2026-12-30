@@ -569,7 +569,8 @@ func _luci_del_buio() -> void:
 			_luce_lampo.global_position = Vector3(testa.x, 0.0, testa.z) + verso * 1.3 + Vector3.UP * 2.3
 	for le in _lampade:
 		if is_instance_valid(le):
-			le.set(&"fattore", _luce)
+			# (il mare dagli oblò al buio si spegne del tutto: nella nebbia densa della scena anche il tre per cento lo disegnava intero)
+			le.set(&"fattore", 0.0 if le is ObloMare and _luce < 0.5 else _luce)
 	if is_instance_valid(_dalla_porta):
 		_dalla_porta.light_energy = _dalla_porta_piena * _luce
 	for v in _vetri:
