@@ -1,0 +1,2 @@
+ci-sala: esce 0 in 266 s
+   TEST: 5 verdi, 0 rossi, 4.4 minuti

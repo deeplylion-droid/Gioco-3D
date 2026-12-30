@@ -1,0 +1,47 @@
+[
+ {
+  "nome": "Test della demo (sala principale)",
+  "id": "73cd5ff8fd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 48.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della luce viola e della nebbia della scena dello squalo",
+  "id": "53060422af",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 11.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle tappe 5-6 (dalla pozza al raccordo, il risveglio)",
+  "id": "d27d4957b9",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 49.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'enigma dei giocattoli (spinti col getto sull'acqua e sul fondo vuoto, nei due ordini; i piatti, il lampeggiante e la botola)",
+  "id": "bdd05383e5",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 150.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La campana e la soglia della sala",
+  "id": "1da2eb629f",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 5.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

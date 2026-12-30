@@ -1,0 +1,2 @@
+ci-interni: esce 0 in 77 s
+   TEST: 4 verdi, 0 rossi, 1.3 minuti

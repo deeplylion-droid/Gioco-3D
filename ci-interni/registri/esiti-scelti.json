@@ -1,0 +1,38 @@
+[
+ {
+  "nome": "Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo nuovo",
+  "id": "79ecdc76f7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 21.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo provato",
+  "id": "05546b71b5",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 20.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli interni (corridoio, spogliatoi, stanzino)",
+  "id": "f24ec92cab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 26.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei passaggi degli interni (il giocatore entra ed esce da ogni porta e varco)",
+  "id": "b6c48f7cb7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 9.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

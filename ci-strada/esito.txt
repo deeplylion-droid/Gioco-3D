@@ -1,0 +1,6 @@
+ci-strada: esce 1 in 599 s
+   ::group::ROSSO    37 s  test_strada_080, tratto 1: dal risveglio alla sala pompe, col giocatore vero e tutto acceso
+   FALLITO la turbina alza la saracinesca
+   FALLITO la turbina alza la saracinesca
+   TEST: 5 verdi, 1 rossi, 10.0 minuti
+   ROSSO test_strada_080, tratto 1: dal risveglio alla sala pompe, col giocatore vero e tutto acceso

@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 1: dal risveglio alla sala pompe
+  · checkpoint Interni/Gioco/CheckpointRisveglio, a 0:17
+  ok    si gioca, in (4.8, 0.0, 39.6) (7 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+Gli interni
+  · checkpoint Interni/Gioco/CheckpointIngressoSpogliatoi, a 0:20
+  ok    dal corridoio del risveglio agli spogliatoi
+  · checkpoint Interni/Gioco/CheckpointStanzino, a 0:22
+  ok    dentro lo stanzino
+  ok    nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in (4.24, 0.0, 32.64), la mano su <Freed Object>)
+  · checkpoint Interni/Gioco/CheckpointLavapiedi, a 0:26
+  ok    al lavapiedi
+  ok    la tanica si riempie dal lavapiedi (20.0 l)
+  · checkpoint Interni/Gioco/CheckpointTornello, a 0:29
+  ok    davanti al tornello
+  ok    il getto dal vetro rotto preme il pulsante del tornello
+  ok    oltre il tornello
+  · checkpoint Interni/Gioco/CheckpointSaracinesca, a 0:31
+  (saracinesca a 0.70: si torna a prendere acqua)
+  ok    al lavapiedi e ritorno, 1
+  ok    di nuovo alla turbina
+  (saracinesca a 0.52: si torna a prendere acqua)
+  ok    al lavapiedi e ritorno, 2
+  ok    di nuovo alla turbina
+  (saracinesca a 0.45: si torna a prendere acqua)
+  ok    al lavapiedi e ritorno, 3
+  ok    di nuovo alla turbina
+  (saracinesca a 0.45: si torna a prendere acqua)
+  ok    al lavapiedi e ritorno, 4
+  ok    di nuovo alla turbina
+  (saracinesca a 0.45: si torna a prendere acqua)
+  ok    al lavapiedi e ritorno, 5
+  ok    di nuovo alla turbina
+  FALLITO la turbina alza la saracinesca
+  ok    sul disco c'è il salvataggio (Interni/Gioco/CheckpointSaracinesca, ordine -50.0)
+
+Checkpoint: CheckpointRisveglio, CheckpointIngressoSpogliatoi, CheckpointStanzino, CheckpointLavapiedi, CheckpointTornello, CheckpointSaracinesca
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 2:12
+RISULTATO: 21 controlli ok, 1 falliti
