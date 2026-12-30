@@ -1,0 +1,7 @@
+# Il bilancio: le stanze nuove della 0.8.2 con l'immagine della 0.6.1 e le lampade a scendere, dalle camere di com-era.
+interni || luce/bilancio.gd | {} zona=interni viste=corridoio,corridoio_meta varianti=com,catena,catena:0.6,catena:0.35,vecchie
+sala || luce/bilancio.gd | {} zona=sala varianti=com,catena@0,catena@1,vecchie@0 disegni=8
+tecnici || luce/bilancio.gd | {} zona=tecnici varianti=com,catena,catena:0.5,catena:0.25,catena:0.12
+fiume || luce/bilancio.gd | {} zona=fiume varianti=com,catena,catena:0.6,catena:0.35
+torre || luce/bilancio.gd | {} zona=torre varianti=com,catena,catena:0.7,catena:0.5
+tunnel || luce/bilancio.gd | {} zona=tunnel varianti=com,catena,catena:0.6
