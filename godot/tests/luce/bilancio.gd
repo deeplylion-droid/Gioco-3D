@@ -2,12 +2,11 @@ extends Node
 ## Il bilancio delle luci: carica una stanza una volta sola e scatta le stesse camere in più varianti, per sapere di quanto
 ## abbassare le lampade nuove prima di toccarle. Gira uguale sulla 0.6.1 (lì c'è solo la variante «com»).
 ##
-## Uso: ... -- res://tests/luce/bilancio.gd <cartella> zona=<nome> [viste=a,b] [varianti=com,catena,catena:0.5] [disegni=10]
+## Uso: ... -- res://tests/luce/bilancio.gd <cartella> zona=<nome> [viste=a,b] [varianti=com,com:0.5] [disegni=10]
 ##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel. Le camere sono quelle degli
 ##         scatti di sempre (com-era, 082); altre si scrivono: viste="x,y,z,mx,my,mz;…" (occhio e punto guardato).
-##   varianti: «com» il gioco com'è; «catena» l'immagine della 0.6.1 (ambiente, contrasto, LUT, passaggio finale, nebbia viola,
-##         fuoco lontano) con le lampade nuove; «vecchie» la stessa con le lampade della 0.6.1; dopo i due punti il fattore di
-##         tutte le lampade; dopo la chiocciola il respiro della luna (0-1), per esempio catena:0.5@1.
+##   varianti: «com» il gioco com'è; dopo i due punti il fattore di tutte le lampade; dopo la chiocciola il respiro della luna
+##         (0-1), per esempio com:0.5@1.
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -33,8 +32,6 @@ var cam: Camera3D
 var regia: Node          # RegiaLuce, se c'è
 var bianche: Node        # LuciBianche
 var livello: Node
-var _lut: ImageTexture3D
-var _lente: Script
 var _sala: Node
 
 
@@ -50,8 +47,6 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(cartella)
 	regia = get_node_or_null(^"/root/RegiaLuce")
 	bianche = get_node_or_null(^"/root/LuciBianche")
-	if ResourceLoader.exists("res://addons/grafica/lente/lente.gd"):
-		_lente = load("res://addons/grafica/lente/lente.gd")
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	for m in [&"precarica_torre_spento", &"prepara_effetti_spento", &"oblo_senza_preparazione", &"morbidezza_spenta"]:
@@ -92,48 +87,11 @@ func _variante(v: String) -> void:
 	var respiro := float(v.get_slice("@", 1)) if "@" in v else 0.4
 	v = v.get_slice("@", 0)
 	var forza := float(v.get_slice(":", 1)) if ":" in v else 1.0
-	var nome := v.get_slice(":", 0)
 	if regia:
 		regia.get(&"tempesta").call(&"posa", 0.0, respiro)
-		if nome == "com":
-			regia.set(&"attiva", true)
-			regia.set_process(true)
-			Grafica.nebbia_viola.call(&"colore_di_ieri", false)
-		else:
-			# spegnerla rimette l'ambiente di prima; riaccesa senza il suo _process restano solo le lampade nuove
-			regia.set(&"attiva", false)
-			regia.set_process(false)
-			if nome == "catena":
-				regia.set(&"attiva", true)
-			Grafica.nebbia_viola.call(&"colore_di_ieri", true)
-			Grafica.nebbia_viola.call(&"imposta_forza", 1.0)
-			Grafica._lut_cache[4] = _lut_061()
-		_lente.set(&"accesa", nome == "com")
-		print("variante ", nome, " x", forza, " luna ", respiro, ": regia ", regia.get(&"attiva"), ", lente ", Grafica.lente.visible)
-		Grafica.imposta("color_grading", 1 if nome == "com" else 4)
-		Grafica.imposta("profondita_campo", 1 if nome == "com" else 2)
-		Grafica.aggiorna_environment()
-		Grafica.call(&"_applica_camera")
 	if bianche and &"prova" in bianche:
 		bianche.set(&"prova", forza)
-		bianche.set(&"rimbalzo_di_ieri", nome != "com")
-
-
-## La LUT «Notte fredda» della 0.6.1, storta di mezzo texel: è dentro ogni immagine approvata.
-func _lut_061() -> ImageTexture3D:
-	if _lut:
-		return _lut
-	const N := 32
-	var fette: Array[Image] = []
-	for b in N:
-		var img := Image.create_empty(N, N, false, Image.FORMAT_RGB8)
-		for g in N:
-			for r in N:
-				img.set_pixel(r, g, Grafica._grading(4, Color(r / float(N - 1), g / float(N - 1), b / float(N - 1))))
-		fette.append(img)
-	_lut = ImageTexture3D.new()
-	_lut.create(Image.FORMAT_RGB8, N, N, N, false, fette)
-	return _lut
+	print("variante ", v, " luna ", respiro)
 
 
 # --- le camere ----------------------------------------------------------------------------------
