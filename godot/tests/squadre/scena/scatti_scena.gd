@@ -86,6 +86,11 @@ func _scatta(nome: String, v: Array) -> void:
 	await _passi(int(v[4]) if v.size() > 4 else 90)
 	_vai(v[0], v[1])
 	Grafica.aggiorna_environment()
+	if DisplayServer.get_name() == "headless":      # (senza schermo: solo per provare che il giro arrivi in fondo)
+		if _ogni.is_valid():
+			_ogni.call()
+		print("SCATTO %s, a vuoto, %.0f s" % [nome, Time.get_ticks_msec() / 1000.0])
+		return
 	RenderingServer.render_loop_enabled = true
 	for i in int(o.get("disegni", "12")):
 		if _ogni.is_valid():

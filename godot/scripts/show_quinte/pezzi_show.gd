@@ -313,7 +313,8 @@ static func neon(padre: Node3D, nome: String, dove: Vector3, giro := 0.0, modo :
 ## Una rossa d'emergenza a muro, quella dei corridoi di servizio (stesso modello, stessa staffa). [param muro]: il punto della faccia del
 ## muro; [param verso]: dove guarda. I numeri sono quelli delle stanze basse; per la sala vedi la scheda dello stile.
 static func rossa(padre: Node3D, nome: String, muro: Vector3, verso: Vector3, energia := 2.8, portata := 4.2, nebbia := 0.7, ombra := false) -> OmniLight3D:
-	var lamp := LampadaMuro.monta(padre, muro, verso + Vector3(0, -0.5, 0))
+	# (un millimetro fuori dal muro: a filo, la piastra ci finiva dentro)
+	var lamp := LampadaMuro.monta(padre, muro + verso.normalized() * 0.001, verso + Vector3(0, -0.5, 0))
 	lamp.name = nome
 	var l := OmniLight3D.new()
 	l.name = "Luce" + nome

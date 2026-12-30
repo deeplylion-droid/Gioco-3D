@@ -59,8 +59,9 @@ static func leggera(src: Mesh, tetto: int) -> ArrayMesh:
 
 ## I pezzi fermi figli di [param casa] che si chiamano come in [param nomi] (con o senza il numero in fondo) diventano una mesh sola per
 ## materiale e per riquadro di [param lato] metri: ogni scatola sciolta è una chiamata di disegno, e un'altra per ogni ombra. Chi si muove
-## da solo o si cambia dopo non va nell'elenco. [param nomi] vuoto: tutti quelli senza figli né script.
-static func unisci(casa: Node3D, nomi: Array = [], lato := 10.0) -> void:
+## da solo o si cambia dopo non va nell'elenco. [param nomi] vuoto: tutti quelli senza figli né script. [param nome]: come si chiama la mesh
+## (niente «asta» o «cavo»: il controllo di posizionamento cercherebbe i due capi di un filo solo).
+static func unisci(casa: Node3D, nomi: Array = [], lato := 10.0, nome := "PezziUniti") -> void:
 	var mucchi := {}
 	for c in casa.get_children():
 		var m := c as MeshInstance3D
@@ -85,7 +86,7 @@ static func unisci(casa: Node3D, nomi: Array = [], lato := 10.0) -> void:
 				st.append_from(m.mesh, i, m.transform)
 		var primo: MeshInstance3D = suoi[0]
 		var u := MeshInstance3D.new()
-		u.name = String(primo.name).rstrip("0123456789") + "Uniti"
+		u.name = nome
 		u.mesh = st.commit()
 		u.material_override = primo.material_override if primo.material_override else primo.get_active_material(0)
 		u.cast_shadow = primo.cast_shadow

@@ -164,7 +164,7 @@ func _corridoio() -> void:
 			l.append(x)
 			_lampade.append(l)
 	# si entra col rosso della scala di servizio, di fronte alla porta; in fondo, prima del camerino, il neon che chiama
-	PezziShow.rossa(self, "RossaVestibolo", Vector3(PORTA_ARTISTI_X - 0.55, 2.15, v.end.y), Vector3.FORWARD, 3.6, 5.4)
+	PezziShow.rossa(self, "RossaVestibolo", Vector3(PORTA_ARTISTI_X - 0.55, 2.25, v.end.y), Vector3.FORWARD, 3.6, 5.4)
 	PezziShow.neon(self, "NeonCorridoio", Vector3(c.position.x + 1.25, ALTO_CORR, c.get_center().y), PI * 0.5)
 	_pioggia = SuoniShow.continuo(self, "pioggia_scafo_loop")
 	_applauso = SuoniShow.continuo(self, "applauso_loop")
@@ -283,8 +283,9 @@ func _camerino() -> void:
 	occhi.position = Vector3(-39.95, 0.915, 41.6)
 	occhi.rotation.y = PI * 0.5
 	stanza.add_child(occhi)
-	# una rossa bassa di fianco alla toletta: di taglio fa leggere il pavimento e i mobili, e la campana appesa resta una sagoma
-	PezziShow.rossa(stanza, "RossaCamerino", Vector3(r.position.x, 1.05, 40.2), Vector3.RIGHT, 3.4, 6.0)
+	# una rossa bassa, di quelle a filo del pavimento, sotto il tavolo degli occhi: di taglio fa leggere le assi e i mobili, e la campana
+	# appesa resta una sagoma
+	PezziShow.rossa(stanza, "RossaCamerino", Vector3(r.position.x, 0.52, 41.6), Vector3.RIGHT, 3.4, 6.5)
 	# una lampadina davanti ai costumi, appesa alla trave: è lì che si passa
 	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 2.8, 3.8, 0.837)
 	# i costumi che nascondono il vano

@@ -391,9 +391,10 @@ func _platea() -> void:
 ## Un telo di nylon buttato sulle seggioline da [param prima] in poi, com'erano quando hanno chiuso: poggia sulle spalliere e sull'orlo dei
 ## sedili, fra una e l'altra cala, davanti e dietro pende a un palmo da terra.
 func _nylon(prima: int, quante: int, nome: String) -> void:
-	# il profilo su una seggiolina, dall'orlo davanti a quello dietro (z, y): dove tocca il legno sta 3 mm fuori
-	var prof: Array[Vector2] = [Vector2(-0.215, 0.07), Vector2(-0.185, 0.20), Vector2(-0.166, 0.317), Vector2(-0.02, 0.435), Vector2(0.10, 0.535), Vector2(0.150, 0.597),
-			Vector2(0.173, 0.590), Vector2(0.186, 0.44), Vector2(0.205, 0.27), Vector2(0.235, 0.12)]
+	# il profilo su una seggiolina, dall'orlo davanti a quello dietro (z, y): poggia sull'orlo del sedile (0,311) e in cima ai due montanti
+	# (0,58), a un millimetro e mezzo dal legno
+	var prof: Array[Vector2] = [Vector2(-0.200, 0.07), Vector2(-0.166, 0.20), Vector2(-0.1515, 0.3125), Vector2(-0.03, 0.426), Vector2(0.07, 0.520), Vector2(0.135, 0.5815),
+			Vector2(0.170, 0.5815), Vector2(0.1735, 0.44), Vector2(0.192, 0.27), Vector2(0.225, 0.12)]
 	var colonne: Array[PackedVector3Array] = []
 	var caso := RandomNumberGenerator.new()
 	caso.seed = prima + 3

@@ -52,7 +52,7 @@ func costruisci() -> void:
 	_sopra()
 	_saracinesca()
 	_lampade()
-	PezziVasca.unisci(self, ["Pavimento", "Soffitto", "Zoccolo", "Lamiere", "Gradino", "Bordo", "Guida", "Muro"])
+	PezziVasca.unisci(self, ["Pavimento", "Soffitto", "Zoccolo", "Lamiere", "Gradino", "Bordo", "Guida", "Muro"], 10.0, "MuriUscita")
 	if chiusa:
 		_metti_anta(0.0)
 
