@@ -46,6 +46,7 @@ jobs:
 
       - name: Da un giro già fatto?
         id: riusa
+        timeout-minutes: 8
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -58,7 +59,9 @@ jobs:
             git diff --no-renames --name-only --diff-filter=d "$B" HEAD -- godot tools > /home/runner/cambiati.txt
             git diff --no-renames --name-only --diff-filter=D "$B" HEAD -- godot tools > /home/runner/sopra/tolti.txt
             if [ -s /home/runner/cambiati.txt ]; then
-              xargs -d '\n' git archive --format=tar -o /home/runner/sopra/sopra.tar HEAD -- < /home/runner/cambiati.txt
+              # (il checkout prende i file mancanti tutti insieme; git archive li chiedeva uno per uno e restava fermo)
+              xargs -d '\n' git checkout -q --ignore-skip-worktree-bits HEAD -- < /home/runner/cambiati.txt
+              tar -cf /home/runner/sopra/sopra.tar --verbatim-files-from -T /home/runner/cambiati.txt
             fi
             echo "riuso il giro $R (${B::8}): $(wc -l < /home/runner/cambiati.txt) file cambiati, $(wc -l < /home/runner/sopra/tolti.txt) tolti"
             echo "da=$R" >> "$GITHUB_OUTPUT"
