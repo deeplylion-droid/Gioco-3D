@@ -6,7 +6,8 @@ extends Node
 ##     --script res://tests/run.gd -- res://tests/scatti_schermate.gd <cartella> <gruppi separati da virgole>
 ## I gruppi:
 ##   titolo      il titolo a inizio e a fine salita, con «Continua», la domanda, le opzioni pagina per pagina, i comandi, F9
-##   piatte      su uno sfondo fisso: opzioni, comandi, pausa, album, foto, riepilogo, calibrazione, caricamento a metà, HUD (it, en, joypad)
+##   piatte      su uno sfondo fisso: opzioni, comandi, pausa, album, foto, riepilogo, calibrazione, caricamento a metà, attesa di una zona,
+##               HUD (it, en, joypad)
 ##   spot        lo spot a tre momenti
 ##   inviti:<zona>   l'invito vero di ogni cosa da usare della zona (un .tscn, o un .gd che si crea con new()), dagli occhi del giocatore
 
@@ -228,6 +229,10 @@ func _gruppo_piatte() -> void:
 		await _album_con_stampe()
 	Game.set_paused(false)
 	await _senza_disegnare(10)
+	var attesa: CanvasLayer = Game.call(&"_mostra_attesa")
+	await _senza_disegnare(5)
+	await _scatto("attesa_zona")
+	attesa.queue_free()
 	GameState.tempo_gioco = 4325.0
 	GameState.morti_totali = 7
 	var r := RiepilogoCapitolo.mostra(scena)
