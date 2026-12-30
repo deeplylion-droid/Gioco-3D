@@ -1,6 +1,7 @@
 extends Node
-## Chi arriva dalla 0.7 o dalla 0.8 ha impostazioni e salvataggi scritti da un gioco diverso (0.9.0, il ritorno): schermo e comandi restano i suoi, la resa
-## e i volumi tornano di serie, la prova della qualità si rifà, e il salvataggio di allora non si offre: portava in stanze che qui non ci sono.
+## Chi arriva dalla 0.7 o dalla 0.8 ha impostazioni scritte da un gioco con altre voci: schermo e comandi restano i suoi, la resa (e, quando
+## torna l'audio di prima, i volumi) è quella di serie, la prova della qualità si rifà. Il salvataggio di allora si riapre: le stanze ci sono
+## tutte (il giro vero: test_salvataggi_vecchi.gd). Chi arriva dalla 0.6 ritrova tutto com'era.
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_ritorno_impostazioni.gd
 
 var _ok := 0
@@ -46,8 +47,10 @@ func _run() -> void:
 	check(typeof(v["profondita_campo"]) == TYPE_BOOL and v["profondita_campo"] == true, "la sfocatura lontana torna sì o no, accesa")
 	check(v["grana"] == false and v["vignetta"] == true and v["color_grading"] == Grafica.PREDEFINITI["color_grading"], "grana spenta, vignetta accesa, colori di serie")
 	check(v["qualita_provata"] == false and v["scelta_automatica"] == "", "la prova della qualità si rifà")
-	for k in Audio.PREDEFINITI:
-		check(is_equal_approx(Audio.volumi[k], Audio.PREDEFINITI[k]), "volume «%s» di serie (%.2f)" % [k, Audio.volumi[k]])
+	# (i volumi della 0.7 e della 0.8 erano per un altro missaggio: si riportano di serie insieme all'audio di prima, versione 4)
+	if Audio.VERSIONE_VOLUMI > 3:
+		for k in Audio.PREDEFINITI:
+			check(is_equal_approx(Audio.volumi[k], Audio.PREDEFINITI[k]), "volume «%s» di serie (%.2f)" % [k, Audio.volumi[k]])
 
 	print("2. Dalla 0.6 o da questa: niente si tocca")
 	for prova in [[3, 2], [Grafica.VERSIONE, Audio.VERSIONE_VOLUMI]]:
@@ -61,11 +64,10 @@ func _run() -> void:
 		check(is_equal_approx(Audio.volumi["generale"], 0.4) and is_equal_approx(Audio.volumi["musica"], 0.3), "versione %d: i volumi sono quelli salvati" % prova[1])
 
 	print("3. Il salvataggio della 0.8")
-	var vecchio := {"version": 2, "scene": "res://scenes/sala_principale.tscn", "checkpoint": "Sala/Checkpoint", "ordine": 40}
 	var f := FileAccess.open(GameState.SAVE_PATH, FileAccess.WRITE)
-	f.store_string(JSON.stringify(vecchio))
+	f.store_string(FileAccess.get_file_as_string("res://assets/prova/rapide.json"))
 	f.close()
-	check(not GameState.has_save(), "non c'è «Continua»: si comincia da capo")
+	check(GameState.has_save() and int(GameState.salvataggio()["order"]) == 81, "c'è «Continua», dalle rapide")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_PATH))
 
 	if c_era != "":

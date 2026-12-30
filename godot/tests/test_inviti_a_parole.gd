@@ -81,7 +81,19 @@ func _run() -> void:
 	await get_tree().process_frame
 	check(hud.riga_comandi() == "Tasto destro: aspira l'acqua · Tasto sinistro: spruzza", "zaino, tastiera: «%s»" % hud.riga_comandi())
 
-	print("3. Niente disegni, da nessuna parte")
+	print("3. Un comando che serve adesso, in una zona")
+	hud.mostra_comando("%s: sdraiati", [&"crouch"])
+	await get_tree().process_frame
+	check(hud.riga_comandi() == "Ctrl: sdraiati", "tastiera: «%s»" % hud.riga_comandi())
+	Tasti.nota(_joy())
+	TranslationServer.set_locale("en")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(hud.riga_comandi() == "B: lie down", "joypad, in inglese: «%s»" % hud.riga_comandi())
+	TranslationServer.set_locale("it")
+	Tasti.nota(_tasto())
+
+	print("4. Niente disegni, da nessuna parte")
 	var immagini := hud.find_children("*", "TextureRect", true, false) + hud.find_children("*", "NinePatchRect", true, false)
 	check(immagini.is_empty(), "nell'interfaccia non c'è nessuna immagine (%d)" % immagini.size())
 	for d: String in DISEGNI:

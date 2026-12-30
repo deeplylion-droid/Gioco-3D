@@ -15,6 +15,18 @@ const ZONE := {
 	"tunnel": "res://scenes/sala/inseguimento/sala_inseguimento.tscn",
 	"sottomarino": "res://scenes/sala/sottomarino/sala_sottomarino.tscn",
 	"sala": "res://scenes/sala_principale.tscn",
+	"rapide": "res://scenes/rapide/rapide.tscn",
+	"camerini": "res://scenes/show_quinte/quinte_show.tscn",
+	"spettacolo": "res://scenes/show/vasca_show.tscn",
+	"deposito": "res://scripts/risalita/deposito/deposito_premi.gd",
+}
+## Le zone nuove della 0.7 e della 0.8: le loro cose si accendono a metà di una scena, e qui si leggono anche da spente. (La stazione sta nel
+## sottomarino, il labirinto nel fiume, il fonendoscopio e la sedia del turno nell'infermeria.)
+const ANCHE_SPENTE := ["rapide", "camerini", "spettacolo", "deposito", "sottomarino", "infermeria"]
+## Quello che nelle zone nuove si deve poter leggere, con le parole della 0.6.1.
+const ATTESI := {
+	"rapide": ["Slaccia"], "camerini": ["Siediti"], "spettacolo": ["Gira l'argano", "Siediti"], "deposito": ["Gira l'argano (tieni premuto)"],
+	"sottomarino": ["Gira"], "infermeria": ["Ascolta (tieni premuto)", "Siediti"], "fiume": ["Sali"],
 }
 
 ## Le zone che da sole non hanno oggetti da usare.
@@ -59,7 +71,7 @@ func _run() -> void:
 		if solo != "" and z != solo:
 			continue
 		print("%s (%s)" % [z, ZONE[z]])
-		var scena := (load(ZONE[z]) as PackedScene).instantiate()
+		var scena: Node = (load(ZONE[z]) as PackedScene).instantiate() if String(ZONE[z]).ends_with(".tscn") else (load(ZONE[z]) as GDScript).new()
 		add_child(scena)
 		# (il sottomarino si costruisce quando ci si arriva: qui subito, come nelle sue scene di prova)
 		if scena.has_method(&"costruisci") and not scena.get(&"costruita"):
@@ -72,16 +84,18 @@ func _run() -> void:
 		for i in 30:
 			await get_tree().process_frame
 		var visti := 0
+		var letti := {}
 		for n in scena.find_children("*", "Interactable", true, false):
 			var it := n as Interactable
 			if OS.has_environment("INVITI_ELENCO"):
 				print("    %s enabled=%s prompt=«%s»" % [scena.get_path_to(it), it.enabled, it.get_prompt(chi)])
-			if not it.enabled or not it.is_inside_tree():
+			if not (it.enabled or z in ANCHE_SPENTE) or not it.is_inside_tree():
 				continue
 			var testo := it.get_prompt(chi)
 			if testo == "":
 				continue
 			visti += 1
+			letti[testo] = true
 			hud.call(&"_on_target_changed", it)
 			var scritto := hud.invito()
 			# (l'invito lo chiede chi gioca, col giocatore vero: qui l'interfaccia non ne ha uno, e il testo può essere un altro, come per la keycard)
@@ -95,6 +109,8 @@ func _run() -> void:
 		# (la stanza delle pozze e il tunnel non hanno niente da usare con E; i tecnici da soli nemmeno: le loro porte
 		# sono nella sala)
 		check(visti > 0 or z in SENZA, "%s: oggetti da usare trovati: %d" % [z, visti])
+		for t: String in ATTESI.get(z, []):
+			check(letti.has(t), "%s: c'è «%s»" % [z, t])
 		scena.queue_free()
 		for i in 10:
 			await get_tree().process_frame
