@@ -1,0 +1,1587 @@
+{
+	"buia_a_ingresso": {
+		"visibile": {
+			"oggetti": 684,
+			"primitive": 1173791,
+			"disegni": 467
+		},
+		"ombre": {
+			"oggetti": 3944,
+			"primitive": 11544532,
+			"disegni": 3572
+		},
+		"ombre_massimo": 11596569,
+		"sottoviste": {
+			"SalaPrincipale/Risalita/ObloPersonale/PreparaLei": {
+				"visibile": {
+					"oggetti": 116,
+					"primitive": 12008,
+					"disegni": 116
+				},
+				"ombre": {
+					"oggetti": 1175,
+					"primitive": 952663,
+					"disegni": 1161
+				}
+			},
+			"SalaPrincipale/Risalita/ObloServizio/PreparaLei": {
+				"visibile": {
+					"oggetti": 367,
+					"primitive": 148834,
+					"disegni": 353
+				},
+				"ombre": {
+					"oggetti": 825,
+					"primitive": 567821,
+					"disegni": 815
+				}
+			},
+			"SalaPrincipale/Risalita/ObloFiume/PreparaLei": {
+				"visibile": {
+					"oggetti": 1842,
+					"primitive": 2076710,
+					"disegni": 1186
+				},
+				"ombre": {
+					"oggetti": 7987,
+					"primitive": 10635697,
+					"disegni": 6927
+				}
+			}
+		},
+		"ms": 19860.007,
+		"cpu_ms": 18446744949882880,
+		"gpu_ms": 18446741929984,
+		"processo_ms": 19907.254,
+		"fisica_ms": 1.636,
+		"da_inizio_s": 1889.959,
+		"memoria": {
+			"texture": 2090,
+			"buffer": 291,
+			"video": 2618,
+			"processo": 15031
+		},
+		"pipeline": {
+			"canvas": 4,
+			"mesh": 203,
+			"superficie": 1237,
+			"disegno": 1,
+			"specializzate": 810
+		},
+		"luci": {
+			"viste": 55,
+			"con_ombra": 19,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"SalaPrincipale/Sala/Luci/luce_emergenza_48": [
+					"scheletro SalaPrincipale/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"SalaPrincipale/Sala/Luci/luce_luna": [
+					"direzionale",
+					"si muove la luce",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena"
+				],
+				"SalaPrincipale/LuciSala/RegiaDellaSala/RossaBassa2": [
+					"mosso SalaPrincipale/Sala/Architettura/sala_cartellone_mascotte_0",
+					"mosso SalaPrincipale/Sala/Architettura/sala_cartellone_mascotte_0_luce",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena",
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione",
+					"scheletro SalaPrincipale/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"SalaPrincipale/LuciSala/RegiaDellaSala/RossaBassa3": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena"
+				],
+				"SalaPrincipale/LuciSala/RegiaDellaSala/RossaBassa4": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Pallone/Modello/pallone",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/LUCE_nicchia_1": [
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/emergenza_l1/@OmniLight3D@1039": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Pallone/Modello/pallone",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena",
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/emergenza_l1/@Node3D@1040/@SpotLight3D@1041": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena",
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/emergenza_l1/@Node3D@1040/@SpotLight3D@1042": [
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/emergenza_l4/@Node3D@1052/@SpotLight3D@1053": [
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Tecnici/LampeggianteParatia1/@Node3D@999/@SpotLight3D@1000": [
+					"si muove la luce"
+				],
+				"SalaPrincipale/Tecnici/LampeggianteParatia1/@Node3D@999/@SpotLight3D@1001": [
+					"si muove la luce",
+					"mosso SalaPrincipale/Sala/Architettura/sala_cartellone_mascotte_1",
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 673,
+			"con_shader": 138,
+			"materiali": 263,
+			"shader": 26,
+			"quali": {
+				"res://addons/grafica/nebbia_viola/nebbia_viola.gdshader": 1,
+				"res://addons/superfici/superficie_vasca.gdshader": 55,
+				"res://addons/superfici/superficie.gdshader": 19,
+				"res://addons/grafica/nave/oblo_mare.gdshader": 1,
+				"res://addons/acqua/shaders/wet_surface.gdshader": 13,
+				"res://assets/shaders/sala/campana_ferro.gdshader": 1,
+				"res://assets/shaders/sala/campana_vetro.gdshader": 1,
+				"res://addons/grafica/nave/pioggia_buco.gdshader": 1,
+				"res://addons/grafica/nave/cerchi_pioggia.gdshader": 1,
+				"res://addons/grafica/nave/spruzzi_pioggia.gdshader": 1,
+				"res://scripts/luce/lumino_cupola.gdshader": 4,
+				"res://addons/acqua/shaders/invisible.gdshader": 5,
+				"res://addons/acqua/shaders/water_surface.gdshader": 6,
+				"res://shaders/medusine.gdshader": 1,
+				"res://shaders/medusine_alone.gdshader": 1,
+				"res://assets/models/enigma_giocattoli/cerchio_mosaico.gdshader": 3,
+				"res://addons/superfici/superficie_mattonelle.gdshader": 1,
+				"res://scripts/racconto/muro_notti.gdshader": 1,
+				"res://addons/grafica/bava_rosa.gdshader": 5,
+				"res://addons/acqua/shaders/water_droplet.gdshader": 1,
+				"res://addons/grafica/lente/alone_di_lei.gdshader": 1,
+				"res://assets/enigma_acquari/vetro_acquario.gdshader": 3,
+				"res://assets/shaders/sala/pozza_cupola.gdshader": 1,
+				"res://assets/shaders/sala/vena.gdshader": 2,
+				"res://assets/shaders/sala/palma.gdshader": 8,
+				"res://addons/grafica/scia_viva.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 9,
+			"sonde_sempre": 0,
+			"nebbie": 6,
+			"particelle": 1,
+			"quante_particelle": 6000,
+			"decal": 38,
+			"sottoviste": [
+				"SalaPrincipale/Risalita/ObloPersonale/PreparaLei 320x180",
+				"SalaPrincipale/Risalita/ObloServizio/PreparaLei 320x180",
+				"SalaPrincipale/Risalita/ObloFiume/PreparaLei 320x180"
+			]
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				79,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_principale.gd": [
+				1,
+				1
+			],
+			"fascio.gd": [
+				1,
+				0
+			],
+			"look_sala.gd": [
+				1,
+				0
+			],
+			"tempesta.gd": [
+				1,
+				0
+			],
+			"gocce.gd": [
+				4,
+				0
+			],
+			"sala_nave.gd": [
+				1,
+				0
+			],
+			"vetri_appannati.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				17
+			],
+			"pulci_di_mare.gd": [
+				2,
+				0
+			],
+			"onda_sala.gd": [
+				1,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				9
+			],
+			"water_tank_link.gd": [
+				9,
+				0
+			],
+			"flicker_light.gd": [
+				1,
+				0
+			],
+			"risalita_gioco.gd": [
+				1,
+				0
+			],
+			"oblo_lei.gd": [
+				3,
+				0
+			],
+			"lei_ti_rifa.gd": [
+				1,
+				0
+			],
+			"mani_palmo.gd": [
+				1,
+				0
+			],
+			"zona_quinte.gd": [
+				1,
+				0
+			],
+			"zona_vasca.gd": [
+				1,
+				0
+			],
+			"uscita_show.gd": [
+				0,
+				1
+			],
+			"rosso_che_passa.gd": [
+				6,
+				0
+			],
+			"bambino_sfuggita.gd": [
+				2,
+				0
+			],
+			"lanterna_campeggio.gd": [
+				1,
+				0
+			],
+			"deposito_a_richiesta.gd": [
+				1,
+				0
+			],
+			"tessera_rubata.gd": [
+				1,
+				0
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"piscina_onde.gd": [
+				0,
+				1
+			],
+			"medusine.gd": [
+				1,
+				1
+			],
+			"enigma_giocattoli.gd": [
+				0,
+				1
+			],
+			"hinged_hatch.gd": [
+				0,
+				1
+			],
+			"luce_portellone.gd": [
+				0,
+				1
+			],
+			"neon.gd": [
+				7,
+				0
+			],
+			"agnellino_scala.gd": [
+				1,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				2
+			],
+			"medusa_affacciata.gd": [
+				1,
+				0
+			],
+			"corpo_lei.gd": [
+				1,
+				0
+			],
+			"volto_lei.gd": [
+				1,
+				0
+			],
+			"vasca_inesauribile.gd": [
+				0,
+				1
+			],
+			"look_tecnici.gd": [
+				1,
+				0
+			],
+			"luce_emergenza.gd": [
+				1,
+				0
+			],
+			"turbine.gd": [
+				0,
+				3
+			],
+			"girante_turbina.gd": [
+				0,
+				3
+			],
+			"pompa.gd": [
+				3,
+				0
+			],
+			"vapore.gd": [
+				5,
+				0
+			],
+			"leva_grande.gd": [
+				1,
+				0
+			],
+			"paratia.gd": [
+				0,
+				2
+			],
+			"porta_maniglione.gd": [
+				0,
+				4
+			],
+			"monitor_crt.gd": [
+				1,
+				0
+			],
+			"risveglio_sala_pompe.gd": [
+				0,
+				1
+			],
+			"serranda_magazzino.gd": [
+				0,
+				1
+			],
+			"lettore_tessera.gd": [
+				1,
+				0
+			],
+			"cuore_pompe.gd": [
+				1,
+				0
+			],
+			"passi_griglia.gd": [
+				1,
+				0
+			],
+			"raccordo_a_richiesta.gd": [
+				1,
+				0
+			],
+			"water_drip_emitter.gd": [
+				0,
+				3
+			],
+			"statue_tifo.gd": [
+				1,
+				0
+			],
+			"ritorno_al_buio.gd": [
+				1,
+				0
+			],
+			"lei_sbuca.gd": [
+				1,
+				1
+			],
+			"lei_sala_al_buio.gd": [
+				0,
+				1
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"portone_torre.gd": [
+				0,
+				1
+			],
+			"enigma_acquari.gd": [
+				0,
+				1
+			],
+			"acquario_vetro.gd": [
+				3,
+				0
+			],
+			"acquari_gorgo.gd": [
+				1,
+				0
+			],
+			"ritorni_sala.gd": [
+				1,
+				0
+			],
+			"ombre_ferme.gd": [
+				1,
+				0
+			],
+			"campana.gd": [
+				1,
+				0
+			],
+			"soglia_sala.gd": [
+				1,
+				0
+			],
+			"ordine.gd": [
+				1,
+				0
+			],
+			"vetrate.gd": [
+				1,
+				0
+			],
+			"player.gd": [
+				1,
+				1
+			],
+			"underwater_effect.gd": [
+				1,
+				0
+			],
+			"cerotti.gd": [
+				2,
+				0
+			],
+			"reservoir_gauge.gd": [
+				1,
+				0
+			],
+			"lanterna_viva.gd": [
+				1,
+				1
+			],
+			"mani_corpo.gd": [
+				1,
+				0
+			],
+			"mani_gesti.gd": [
+				1,
+				1
+			],
+			"mani_camera.gd": [
+				1,
+				0
+			],
+			"mani_strada.gd": [
+				1,
+				0
+			],
+			"mani_paura.gd": [
+				1,
+				0
+			],
+			"mani_tradisce.gd": [
+				1,
+				0
+			],
+			"mani_scala.gd": [
+				1,
+				0
+			],
+			"mani_prese.gd": [
+				1,
+				0
+			],
+			"water_pack.gd": [
+				1,
+				1
+			],
+			"getto_potente.gd": [
+				1,
+				0
+			],
+			"water_stream.gd": [
+				1,
+				0
+			],
+			"suction_stream.gd": [
+				1,
+				0
+			],
+			"impatti_getto.gd": [
+				0,
+				1
+			],
+			"scia_viva.gd": [
+				1,
+				1
+			],
+			"macchie_vive.gd": [
+				1,
+				1
+			],
+			"water_pack_fx.gd": [
+				1,
+				0
+			],
+			"interactor.gd": [
+				0,
+				1
+			],
+			"hud.gd": [
+				1,
+				0
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"mirino.gd": [
+				1,
+				0
+			],
+			"aiuti.gd": [
+				0,
+				1
+			],
+			"slide_fx.gd": [
+				0,
+				1
+			],
+			"respiro.gd": [
+				0,
+				1
+			],
+			"registro_gesti.gd": [
+				0,
+				1
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"kid_sighting.gd": [
+				1,
+				0
+			],
+			"regia_atto_uno.gd": [
+				1,
+				0
+			],
+			"water_inlet.gd": [
+				1,
+				0
+			],
+			"colpo_sonno.gd": [
+				1,
+				0
+			],
+			"ricordo_sala.gd": [
+				1,
+				0
+			],
+			"colpo_girata.gd": [
+				1,
+				0
+			],
+			"colpo_cam3.gd": [
+				1,
+				0
+			],
+			"colpo_lente.gd": [
+				1,
+				0
+			],
+			"colpo_piedi.gd": [
+				1,
+				0
+			],
+			"colpo_passo.gd": [
+				1,
+				0
+			],
+			"zone_capitolo.gd": [
+				1,
+				0
+			],
+			"flotta.gd": [
+				0,
+				1
+			],
+			"tavolo_torta.gd": [
+				0,
+				1
+			],
+			"torta_di_sale.gd": [
+				1,
+				0
+			],
+			"bambola_alle_spalle.gd": [
+				1,
+				0
+			],
+			"foto_nera.gd": [
+				1,
+				0
+			],
+			"innesto_rapide.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 5531
+	},
+	"buia_n_scia_serranda": {
+		"visibile": {
+			"oggetti": 496,
+			"primitive": 958769,
+			"disegni": 344
+		},
+		"ombre": {
+			"oggetti": 1752,
+			"primitive": 6210320,
+			"disegni": 1571
+		},
+		"ombre_massimo": 6261726,
+		"sottoviste": {
+			"SalaPrincipale/Vasca/AcquaVascaCentrale/EnvCapture/@SubViewport@1964": {
+				"visibile": {
+					"oggetti": 555,
+					"primitive": 744429,
+					"disegni": 395
+				},
+				"ombre": {
+					"oggetti": 2210,
+					"primitive": 5283997,
+					"disegni": 2039
+				}
+			}
+		},
+		"ms": 17731.317,
+		"cpu_ms": 18446744949882880,
+		"gpu_ms": 18446741929984,
+		"processo_ms": 13389.204,
+		"fisica_ms": 2.152,
+		"da_inizio_s": 2554.922,
+		"memoria": {
+			"texture": 1940,
+			"buffer": 318,
+			"video": 2520,
+			"processo": 15031
+		},
+		"pipeline": {
+			"canvas": 4,
+			"mesh": 216,
+			"superficie": 1304,
+			"disegno": 1,
+			"specializzate": 911
+		},
+		"luci": {
+			"viste": 49,
+			"con_ombra": 10,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"SalaPrincipale/Sala/Luci/luce_emergenza_48": [
+					"mosso SalaPrincipale/Risalita/Deposito/Zona/Stanza/LampadaNord/Filo",
+					"mosso SalaPrincipale/Risalita/Deposito/Zona/Stanza/LampadaNord/gomma_nera_52",
+					"scheletro SalaPrincipale/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"SalaPrincipale/Sala/Luci/luce_luna": [
+					"direzionale",
+					"si muove la luce",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena"
+				],
+				"SalaPrincipale/LuciSala/RegiaDellaSala/RossaBassa2": [
+					"mosso SalaPrincipale/Sala/Architettura/sala_cartellone_mascotte_0",
+					"mosso SalaPrincipale/Sala/Architettura/sala_cartellone_mascotte_0_luce",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena",
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione",
+					"scheletro SalaPrincipale/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"SalaPrincipale/LuciSala/RegiaDellaSala/RossaBassa3": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena"
+				],
+				"SalaPrincipale/LuciSala/RegiaDellaSala/RossaBassa4": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Pallone/Modello/pallone",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena"
+				],
+				"SalaPrincipale/Risalita/Deposito/Zona/Stanza/LamaDalBuco": [
+					"mosso SalaPrincipale/Risalita/Deposito/Zona/Stanza/LampadaStorta/Filo",
+					"mosso SalaPrincipale/Risalita/Deposito/Zona/Stanza/LampadaStorta/gomma_nera_50",
+					"mosso SalaPrincipale/Risalita/Deposito/Zona/Stanza/LampadaNord/Filo",
+					"mosso SalaPrincipale/Risalita/Deposito/Zona/Stanza/LampadaNord/gomma_nera_52"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/emergenza_l1/@OmniLight3D@1039": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Pallone/Modello/pallone",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena",
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/emergenza_l1/@Node3D@1040/@SpotLight3D@1041": [
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Paperella/Modello/paperella",
+					"mosso SalaPrincipale/Piscina/EnigmaGiocattoli/Giocattoli/Balena/Modello/balena",
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Tecnici/Ambienti/CameraOnde/emergenza_l1/@Node3D@1040/@SpotLight3D@1042": [
+					"mosso SalaPrincipale/30_racconto_flotta/BarchettaArancione"
+				],
+				"SalaPrincipale/Gioco/LeiSalaAlBuio/AcquaDiLei/LuceSottacqua": [
+					"si muove la luce"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 514,
+			"con_shader": 106,
+			"materiali": 198,
+			"shader": 26,
+			"quali": {
+				"res://addons/grafica/nave/aria_vicina.gdshader": 1,
+				"res://addons/superfici/superficie_vasca.gdshader": 32,
+				"res://addons/superfici/superficie.gdshader": 10,
+				"res://addons/grafica/nave/oblo_mare.gdshader": 1,
+				"res://addons/acqua/shaders/wet_surface.gdshader": 22,
+				"res://assets/shaders/sala/campana_ferro.gdshader": 1,
+				"res://assets/shaders/sala/campana_vetro.gdshader": 1,
+				"res://addons/grafica/nave/pioggia_buco.gdshader": 1,
+				"res://addons/grafica/nave/cerchi_pioggia.gdshader": 1,
+				"res://addons/grafica/nave/spruzzi_pioggia.gdshader": 1,
+				"res://scripts/luce/lumino_cupola.gdshader": 8,
+				"res://addons/acqua/shaders/invisible.gdshader": 4,
+				"res://addons/acqua/shaders/water_surface.gdshader": 5,
+				"res://shaders/medusine.gdshader": 1,
+				"res://shaders/medusine_alone.gdshader": 1,
+				"res://assets/models/enigma_giocattoli/cerchio_mosaico.gdshader": 1,
+				"res://shaders/interni/parete.gdshader": 2,
+				"res://shaders/interni/piastrelle.gdshader": 1,
+				"res://addons/grafica/bava_rosa.gdshader": 3,
+				"res://addons/grafica/lente/alone_di_lei.gdshader": 1,
+				"res://assets/enigma_acquari/vetro_acquario.gdshader": 1,
+				"res://assets/shaders/sala/vena.gdshader": 2,
+				"res://assets/shaders/sala/palma.gdshader": 2,
+				"res://shaders/corpo/pelle_viva.gdshader": 1,
+				"res://shaders/corpo/stoffa_viva.gdshader": 1,
+				"res://addons/grafica/scia_viva.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 9,
+			"sonde_sempre": 0,
+			"nebbie": 6,
+			"particelle": 1,
+			"quante_particelle": 6000,
+			"decal": 38,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				79,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_principale.gd": [
+				1,
+				1
+			],
+			"fascio.gd": [
+				2,
+				0
+			],
+			"look_sala.gd": [
+				1,
+				0
+			],
+			"tempesta.gd": [
+				1,
+				0
+			],
+			"gocce.gd": [
+				4,
+				0
+			],
+			"sala_nave.gd": [
+				1,
+				0
+			],
+			"vetri_appannati.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				20
+			],
+			"pulci_di_mare.gd": [
+				2,
+				0
+			],
+			"onda_sala.gd": [
+				1,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				9
+			],
+			"water_tank_link.gd": [
+				9,
+				0
+			],
+			"flicker_light.gd": [
+				1,
+				0
+			],
+			"risalita_gioco.gd": [
+				1,
+				0
+			],
+			"oblo_lei.gd": [
+				3,
+				0
+			],
+			"lei_ti_rifa.gd": [
+				1,
+				0
+			],
+			"mani_palmo.gd": [
+				1,
+				0
+			],
+			"zona_quinte.gd": [
+				1,
+				0
+			],
+			"zona_vasca.gd": [
+				1,
+				0
+			],
+			"uscita_show.gd": [
+				0,
+				1
+			],
+			"rosso_che_passa.gd": [
+				6,
+				0
+			],
+			"bambino_sfuggita.gd": [
+				2,
+				0
+			],
+			"lanterna_campeggio.gd": [
+				1,
+				0
+			],
+			"deposito_a_richiesta.gd": [
+				1,
+				0
+			],
+			"tessera_rubata.gd": [
+				1,
+				0
+			],
+			"deposito_premi.gd": [
+				1,
+				0
+			],
+			"water_body.gd": [
+				1,
+				0
+			],
+			"sala_premi.gd": [
+				1,
+				0
+			],
+			"parete_peluche.gd": [
+				1,
+				0
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"filo_lampadine.gd": [
+				2,
+				0
+			],
+			"covo_deposito.gd": [
+				1,
+				0
+			],
+			"conta_deposito.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				3
+			],
+			"conta_lei.gd": [
+				0,
+				1
+			],
+			"scivolo_pacchi.gd": [
+				1,
+				0
+			],
+			"montacarichi.gd": [
+				0,
+				1
+			],
+			"argano_montacarichi.gd": [
+				0,
+				1
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"piscina_onde.gd": [
+				0,
+				1
+			],
+			"medusine.gd": [
+				1,
+				1
+			],
+			"enigma_giocattoli.gd": [
+				0,
+				1
+			],
+			"hinged_hatch.gd": [
+				0,
+				1
+			],
+			"luce_portellone.gd": [
+				0,
+				1
+			],
+			"neon.gd": [
+				7,
+				0
+			],
+			"agnellino_scala.gd": [
+				1,
+				1
+			],
+			"medusa_affacciata.gd": [
+				1,
+				0
+			],
+			"corpo_lei.gd": [
+				1,
+				0
+			],
+			"volto_lei.gd": [
+				1,
+				0
+			],
+			"vasca_inesauribile.gd": [
+				0,
+				1
+			],
+			"look_tecnici.gd": [
+				1,
+				0
+			],
+			"luce_emergenza.gd": [
+				1,
+				0
+			],
+			"turbine.gd": [
+				0,
+				3
+			],
+			"girante_turbina.gd": [
+				0,
+				3
+			],
+			"pompa.gd": [
+				3,
+				0
+			],
+			"vapore.gd": [
+				5,
+				0
+			],
+			"leva_grande.gd": [
+				1,
+				0
+			],
+			"paratia.gd": [
+				0,
+				2
+			],
+			"porta_maniglione.gd": [
+				0,
+				4
+			],
+			"monitor_crt.gd": [
+				1,
+				0
+			],
+			"risveglio_sala_pompe.gd": [
+				0,
+				1
+			],
+			"serranda_magazzino.gd": [
+				0,
+				1
+			],
+			"lettore_tessera.gd": [
+				1,
+				0
+			],
+			"cuore_pompe.gd": [
+				1,
+				0
+			],
+			"passi_griglia.gd": [
+				1,
+				0
+			],
+			"raccordo_a_richiesta.gd": [
+				1,
+				0
+			],
+			"water_drip_emitter.gd": [
+				0,
+				3
+			],
+			"statue_tifo.gd": [
+				1,
+				0
+			],
+			"ritorno_al_buio.gd": [
+				1,
+				0
+			],
+			"lei_sbuca.gd": [
+				1,
+				1
+			],
+			"lei_sala_al_buio.gd": [
+				0,
+				1
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"portone_torre.gd": [
+				0,
+				1
+			],
+			"enigma_acquari.gd": [
+				0,
+				1
+			],
+			"acquario_vetro.gd": [
+				3,
+				0
+			],
+			"acquari_gorgo.gd": [
+				1,
+				0
+			],
+			"ritorni_sala.gd": [
+				1,
+				0
+			],
+			"ombre_ferme.gd": [
+				1,
+				0
+			],
+			"campana.gd": [
+				1,
+				0
+			],
+			"soglia_sala.gd": [
+				1,
+				0
+			],
+			"ordine.gd": [
+				1,
+				0
+			],
+			"vetrate.gd": [
+				1,
+				0
+			],
+			"player.gd": [
+				1,
+				1
+			],
+			"underwater_effect.gd": [
+				1,
+				0
+			],
+			"cerotti.gd": [
+				2,
+				0
+			],
+			"reservoir_gauge.gd": [
+				1,
+				0
+			],
+			"lanterna_viva.gd": [
+				1,
+				1
+			],
+			"mani_corpo.gd": [
+				1,
+				0
+			],
+			"mani_gesti.gd": [
+				1,
+				1
+			],
+			"mani_camera.gd": [
+				1,
+				0
+			],
+			"mani_strada.gd": [
+				1,
+				0
+			],
+			"mani_paura.gd": [
+				1,
+				0
+			],
+			"mani_tradisce.gd": [
+				1,
+				0
+			],
+			"mani_scala.gd": [
+				1,
+				0
+			],
+			"mani_prese.gd": [
+				1,
+				0
+			],
+			"water_pack.gd": [
+				1,
+				1
+			],
+			"getto_potente.gd": [
+				1,
+				0
+			],
+			"water_stream.gd": [
+				1,
+				0
+			],
+			"suction_stream.gd": [
+				1,
+				0
+			],
+			"impatti_getto.gd": [
+				0,
+				1
+			],
+			"scia_viva.gd": [
+				1,
+				1
+			],
+			"macchie_vive.gd": [
+				1,
+				1
+			],
+			"water_pack_fx.gd": [
+				1,
+				0
+			],
+			"interactor.gd": [
+				0,
+				1
+			],
+			"hud.gd": [
+				1,
+				0
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"mirino.gd": [
+				1,
+				0
+			],
+			"aiuti.gd": [
+				0,
+				1
+			],
+			"slide_fx.gd": [
+				0,
+				1
+			],
+			"respiro.gd": [
+				0,
+				1
+			],
+			"registro_gesti.gd": [
+				0,
+				1
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"kid_sighting.gd": [
+				1,
+				0
+			],
+			"regia_atto_uno.gd": [
+				1,
+				0
+			],
+			"water_inlet.gd": [
+				1,
+				0
+			],
+			"colpo_sonno.gd": [
+				1,
+				0
+			],
+			"ricordo_sala.gd": [
+				1,
+				0
+			],
+			"colpo_girata.gd": [
+				1,
+				0
+			],
+			"colpo_cam3.gd": [
+				1,
+				0
+			],
+			"colpo_lente.gd": [
+				1,
+				0
+			],
+			"colpo_piedi.gd": [
+				1,
+				0
+			],
+			"colpo_passo.gd": [
+				1,
+				0
+			],
+			"zone_capitolo.gd": [
+				1,
+				0
+			],
+			"flotta.gd": [
+				0,
+				1
+			],
+			"tavolo_torta.gd": [
+				0,
+				1
+			],
+			"torta_di_sale.gd": [
+				1,
+				0
+			],
+			"bambola_alle_spalle.gd": [
+				1,
+				0
+			],
+			"foto_nera.gd": [
+				1,
+				0
+			],
+			"innesto_rapide.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 6030
+	}
+}

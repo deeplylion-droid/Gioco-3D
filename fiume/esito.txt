@@ -1,0 +1,1 @@
+fiume: esce 0 in 353 s, 10.2 GB, 4 immagini, 0 errori di script

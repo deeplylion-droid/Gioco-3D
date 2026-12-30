@@ -1,0 +1,1217 @@
+{
+	"fiume_arrivo_imbarco": {
+		"visibile": {
+			"oggetti": 121,
+			"primitive": 701154,
+			"disegni": 99
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 2169.025,
+		"cpu_ms": 1,
+		"gpu_ms": 1933,
+		"processo_ms": 2299.34,
+		"fisica_ms": 0.292,
+		"da_inizio_s": 187.349,
+		"memoria": {
+			"texture": 489,
+			"buffer": 73,
+			"video": 696,
+			"processo": 9695
+		},
+		"pipeline": {
+			"canvas": 2,
+			"mesh": 101,
+			"superficie": 361,
+			"disegno": 0,
+			"specializzate": 45
+		},
+		"luci": {
+			"viste": 24,
+			"con_ombra": 1,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 120,
+			"con_shader": 71,
+			"materiali": 40,
+			"shader": 4,
+			"quali": {
+				"res://addons/acqua/shaders/wet_surface.gdshader": 59,
+				"res://shaders/fiume/acqua_fiume.gdshader": 2,
+				"res://shaders/fiume/faro_sommerso.gdshader": 8,
+				"res://shaders/fiume/lucina.gdshader": 2
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 16,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				12,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"fiume_gioco.gd": [
+				1,
+				0
+			],
+			"fiume_acqua.gd": [
+				1,
+				0
+			],
+			"fiume_lento.gd": [
+				0,
+				1
+			],
+			"paratia_fiume.gd": [
+				0,
+				3
+			],
+			"water_hitbox.gd": [
+				0,
+				18
+			],
+			"squalo_fiume.gd": [
+				1,
+				1
+			],
+			"cartello_uscita.gd": [
+				6,
+				0
+			],
+			"labirinto_cieli.gd": [
+				1,
+				0
+			],
+			"lei_sotto_i_piedi.gd": [
+				1,
+				0
+			],
+			"ninna_nanna.gd": [
+				1,
+				1
+			],
+			"colazione_giostra.gd": [
+				0,
+				1
+			],
+			"bagnetto_giostra.gd": [
+				0,
+				1
+			],
+			"festa_giostra.gd": [
+				0,
+				1
+			],
+			"fiume_giostra.gd": [
+				1,
+				0
+			],
+			"filo_lampadine.gd": [
+				1,
+				0
+			],
+			"fiume_arrivi.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				1
+			],
+			"medusa_affacciata.gd": [
+				1,
+				0
+			],
+			"corpo_lei.gd": [
+				1,
+				0
+			],
+			"volto_lei.gd": [
+				1,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"strada_falsi.gd": [
+				0,
+				1
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"firma_luce.gd": [
+				1,
+				0
+			],
+			"faccia_cera.gd": [
+				1,
+				0
+			],
+			"dice_no.gd": [
+				1,
+				0
+			],
+			"squalo_di_spalle.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 2528
+	},
+	"fiume_arrivo_ramo": {
+		"visibile": {
+			"oggetti": 171,
+			"primitive": 671983,
+			"disegni": 139
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 1576.29,
+		"cpu_ms": 1,
+		"gpu_ms": 1545,
+		"processo_ms": 2097.976,
+		"fisica_ms": 0.251,
+		"da_inizio_s": 248.559,
+		"memoria": {
+			"texture": 489,
+			"buffer": 73,
+			"video": 696,
+			"processo": 9972
+		},
+		"pipeline": {
+			"canvas": 2,
+			"mesh": 101,
+			"superficie": 366,
+			"disegno": 0,
+			"specializzate": 59
+		},
+		"luci": {
+			"viste": 28,
+			"con_ombra": 0,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 215,
+			"con_shader": 145,
+			"materiali": 52,
+			"shader": 8,
+			"quali": {
+				"res://addons/grafica/nave/aria_vicina.gdshader": 1,
+				"res://addons/acqua/shaders/wet_surface.gdshader": 112,
+				"res://shaders/fiume/acqua_fiume.gdshader": 7,
+				"res://assets/fiume_lento/disco_strisce.gdshader": 2,
+				"res://shaders/fiume/faro_sommerso.gdshader": 14,
+				"res://shaders/fiume/volta_stelle.gdshader": 4,
+				"res://shaders/fiume/lucina.gdshader": 3,
+				"res://addons/superfici/cera.gdshader": 2
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 16,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				12,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"fiume_gioco.gd": [
+				1,
+				0
+			],
+			"fiume_acqua.gd": [
+				1,
+				0
+			],
+			"fiume_lento.gd": [
+				0,
+				1
+			],
+			"paratia_fiume.gd": [
+				0,
+				3
+			],
+			"water_hitbox.gd": [
+				0,
+				16
+			],
+			"squalo_fiume.gd": [
+				1,
+				1
+			],
+			"cartello_uscita.gd": [
+				6,
+				0
+			],
+			"labirinto_cieli.gd": [
+				1,
+				0
+			],
+			"lei_sotto_i_piedi.gd": [
+				1,
+				0
+			],
+			"ninna_nanna.gd": [
+				1,
+				1
+			],
+			"colazione_giostra.gd": [
+				0,
+				1
+			],
+			"bagnetto_giostra.gd": [
+				0,
+				1
+			],
+			"festa_giostra.gd": [
+				0,
+				1
+			],
+			"fiume_giostra.gd": [
+				1,
+				0
+			],
+			"filo_lampadine.gd": [
+				1,
+				0
+			],
+			"fiume_arrivi.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				1
+			],
+			"medusa_affacciata.gd": [
+				1,
+				0
+			],
+			"corpo_lei.gd": [
+				1,
+				0
+			],
+			"volto_lei.gd": [
+				1,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"strada_falsi.gd": [
+				0,
+				1
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"firma_luce.gd": [
+				1,
+				0
+			],
+			"faccia_cera.gd": [
+				1,
+				0
+			],
+			"dice_no.gd": [
+				1,
+				0
+			],
+			"sedia_bagnino.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 2514
+	},
+	"fiume_arrivo_bivio3": {
+		"visibile": {
+			"oggetti": 238,
+			"primitive": 989648,
+			"disegni": 193
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 1482.91,
+		"cpu_ms": 1,
+		"gpu_ms": 1487,
+		"processo_ms": 1493.77,
+		"fisica_ms": 0.288,
+		"da_inizio_s": 293.79,
+		"memoria": {
+			"texture": 489,
+			"buffer": 72,
+			"video": 695,
+			"processo": 9988
+		},
+		"pipeline": {
+			"canvas": 2,
+			"mesh": 101,
+			"superficie": 366,
+			"disegno": 0,
+			"specializzate": 60
+		},
+		"luci": {
+			"viste": 40,
+			"con_ombra": 1,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 294,
+			"con_shader": 196,
+			"materiali": 46,
+			"shader": 6,
+			"quali": {
+				"res://addons/acqua/shaders/wet_surface.gdshader": 157,
+				"res://shaders/fiume/acqua_fiume.gdshader": 13,
+				"res://assets/fiume_lento/disco_strisce.gdshader": 2,
+				"res://shaders/fiume/faro_sommerso.gdshader": 18,
+				"res://shaders/fiume/lucina.gdshader": 5,
+				"res://addons/superfici/cera.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 16,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				12,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"fiume_gioco.gd": [
+				1,
+				0
+			],
+			"fiume_acqua.gd": [
+				1,
+				0
+			],
+			"fiume_lento.gd": [
+				0,
+				1
+			],
+			"paratia_fiume.gd": [
+				0,
+				3
+			],
+			"water_hitbox.gd": [
+				0,
+				16
+			],
+			"squalo_fiume.gd": [
+				1,
+				1
+			],
+			"cartello_uscita.gd": [
+				6,
+				0
+			],
+			"labirinto_cieli.gd": [
+				1,
+				0
+			],
+			"lei_sotto_i_piedi.gd": [
+				1,
+				0
+			],
+			"ninna_nanna.gd": [
+				1,
+				1
+			],
+			"colazione_giostra.gd": [
+				0,
+				1
+			],
+			"bagnetto_giostra.gd": [
+				0,
+				1
+			],
+			"festa_giostra.gd": [
+				0,
+				1
+			],
+			"fiume_giostra.gd": [
+				1,
+				0
+			],
+			"filo_lampadine.gd": [
+				1,
+				0
+			],
+			"fiume_arrivi.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				1
+			],
+			"medusa_affacciata.gd": [
+				1,
+				0
+			],
+			"corpo_lei.gd": [
+				1,
+				0
+			],
+			"volto_lei.gd": [
+				1,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"strada_falsi.gd": [
+				0,
+				1
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"firma_luce.gd": [
+				1,
+				0
+			],
+			"faccia_cera.gd": [
+				1,
+				0
+			],
+			"dice_no.gd": [
+				1,
+				0
+			],
+			"sedia_bagnino.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 2514
+	},
+	"fiume_arrivo_approdo": {
+		"visibile": {
+			"oggetti": 45,
+			"primitive": 115914,
+			"disegni": 45
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 1154.237,
+		"cpu_ms": 1,
+		"gpu_ms": 1086,
+		"processo_ms": 1173.444,
+		"fisica_ms": 0.254,
+		"da_inizio_s": 338.021,
+		"memoria": {
+			"texture": 489,
+			"buffer": 72,
+			"video": 695,
+			"processo": 9989
+		},
+		"pipeline": {
+			"canvas": 2,
+			"mesh": 101,
+			"superficie": 366,
+			"disegno": 0,
+			"specializzate": 68
+		},
+		"luci": {
+			"viste": 10,
+			"con_ombra": 0,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 45,
+			"con_shader": 18,
+			"materiali": 32,
+			"shader": 5,
+			"quali": {
+				"res://addons/grafica/nave/aria_vicina.gdshader": 1,
+				"res://addons/acqua/shaders/wet_surface.gdshader": 6,
+				"res://shaders/fiume/acqua_fiume.gdshader": 2,
+				"res://shaders/fiume/volta_stelle.gdshader": 6,
+				"res://shaders/fiume/quinta.gdshader": 3
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 16,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				12,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"fiume_gioco.gd": [
+				1,
+				0
+			],
+			"fiume_acqua.gd": [
+				1,
+				0
+			],
+			"fiume_lento.gd": [
+				0,
+				1
+			],
+			"paratia_fiume.gd": [
+				0,
+				3
+			],
+			"water_hitbox.gd": [
+				0,
+				16
+			],
+			"squalo_fiume.gd": [
+				1,
+				1
+			],
+			"cartello_uscita.gd": [
+				6,
+				0
+			],
+			"labirinto_cieli.gd": [
+				1,
+				0
+			],
+			"lei_sotto_i_piedi.gd": [
+				1,
+				0
+			],
+			"ninna_nanna.gd": [
+				1,
+				1
+			],
+			"colazione_giostra.gd": [
+				0,
+				1
+			],
+			"bagnetto_giostra.gd": [
+				0,
+				1
+			],
+			"festa_giostra.gd": [
+				0,
+				1
+			],
+			"fiume_giostra.gd": [
+				1,
+				0
+			],
+			"filo_lampadine.gd": [
+				1,
+				0
+			],
+			"fiume_arrivi.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				1
+			],
+			"medusa_affacciata.gd": [
+				1,
+				0
+			],
+			"corpo_lei.gd": [
+				1,
+				0
+			],
+			"volto_lei.gd": [
+				1,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"strada_falsi.gd": [
+				0,
+				1
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"firma_luce.gd": [
+				1,
+				0
+			],
+			"faccia_cera.gd": [
+				1,
+				0
+			],
+			"dice_no.gd": [
+				1,
+				0
+			],
+			"sedia_bagnino.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 2514
+	}
+}

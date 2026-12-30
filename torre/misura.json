@@ -1,0 +1,1497 @@
+{
+	"p0_portone": {
+		"visibile": {
+			"oggetti": 442,
+			"primitive": 1067677,
+			"disegni": 441
+		},
+		"ombre": {
+			"oggetti": 6569,
+			"primitive": 26542128,
+			"disegni": 6569
+		},
+		"ombre_massimo": 26559297,
+		"sottoviste": {},
+		"ms": 2416.205,
+		"cpu_ms": 18446744949882880,
+		"gpu_ms": 18446744027136,
+		"processo_ms": 2431.336,
+		"fisica_ms": 0.283,
+		"da_inizio_s": 288.694,
+		"memoria": {
+			"texture": 646,
+			"buffer": 126,
+			"video": 923,
+			"processo": 12895
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 171,
+			"superficie": 484,
+			"disegno": 0,
+			"specializzate": 140
+		},
+		"luci": {
+			"viste": 83,
+			"con_ombra": 38,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaTorre/LuceLampo",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@424",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@432",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@440"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@105": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@166": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@188": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@221": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@254": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@278": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@285": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@292": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@400": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@402": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@404": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@406": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@408": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@410": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@412": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@414": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@432": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@434": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@446": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@450": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@454": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@458": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@462": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@466": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@468": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@471": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@472": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@473": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@474": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 429,
+			"con_shader": 24,
+			"materiali": 192,
+			"shader": 9,
+			"quali": {
+				"res://shaders/water_murky.gdshader": 3,
+				"res://shaders/serpentone/scarico.gdshader": 2,
+				"res://shaders/serpentone/vetro_lanterna.gdshader": 1,
+				"res://shaders/serpentone/pioggia_vuoto.gdshader": 1,
+				"res://shaders/water_inseguimento.gdshader": 6,
+				"res://shaders/water_inseguimento_velo.gdshader": 5,
+				"res://addons/grafica/bava_rosa.gdshader": 1,
+				"res://shaders/serpentone/tenda.gdshader": 4,
+				"res://shaders/serpentone/vetroresina.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 1,
+			"quante_particelle": 70,
+			"decal": 9,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				15,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_torre.gd": [
+				0,
+				1
+			],
+			"oblo_lei.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				11
+			],
+			"treccia_rossa.gd": [
+				0,
+				1
+			],
+			"mastello_torre.gd": [
+				1,
+				1
+			],
+			"scarichi_torre.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				5
+			],
+			"medusa_affacciata.gd": [
+				3,
+				0
+			],
+			"corpo_lei.gd": [
+				3,
+				0
+			],
+			"volto_lei.gd": [
+				3,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"tempesta_torre.gd": [
+				1,
+				0
+			],
+			"conta_torre.gd": [
+				0,
+				1
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 1771
+	},
+	"p2_se6": {
+		"visibile": {
+			"oggetti": 127,
+			"primitive": 712528,
+			"disegni": 124
+		},
+		"ombre": {
+			"oggetti": 2017,
+			"primitive": 13793082,
+			"disegni": 2017
+		},
+		"ombre_massimo": 14215482,
+		"sottoviste": {},
+		"ms": 1183.348,
+		"cpu_ms": 2,
+		"gpu_ms": 1161,
+		"processo_ms": 1186.426,
+		"fisica_ms": 0.325,
+		"da_inizio_s": 321.882,
+		"memoria": {
+			"texture": 646,
+			"buffer": 126,
+			"video": 923,
+			"processo": 12951
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 171,
+			"superficie": 484,
+			"disegno": 0,
+			"specializzate": 142
+		},
+		"luci": {
+			"viste": 40,
+			"con_ombra": 15,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaTorre/LuceLampo"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@105": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@166": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@188": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@221": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@254": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@278": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@285": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@292": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@416": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@446": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@474": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 121,
+			"con_shader": 9,
+			"materiali": 88,
+			"shader": 3,
+			"quali": {
+				"res://shaders/water_murky.gdshader": 4,
+				"res://shaders/serpentone/scarico.gdshader": 4,
+				"res://shaders/serpentone/pioggia_vuoto.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 1,
+			"quante_particelle": 70,
+			"decal": 9,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				15,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_torre.gd": [
+				0,
+				1
+			],
+			"oblo_lei.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				11
+			],
+			"treccia_rossa.gd": [
+				0,
+				1
+			],
+			"mastello_torre.gd": [
+				1,
+				1
+			],
+			"scarichi_torre.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				5
+			],
+			"medusa_affacciata.gd": [
+				3,
+				0
+			],
+			"corpo_lei.gd": [
+				3,
+				0
+			],
+			"volto_lei.gd": [
+				3,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"tempesta_torre.gd": [
+				1,
+				0
+			],
+			"conta_torre.gd": [
+				0,
+				1
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 1771
+	},
+	"vista_giu": {
+		"visibile": {
+			"oggetti": 632,
+			"primitive": 1644046,
+			"disegni": 617
+		},
+		"ombre": {
+			"oggetti": 7301,
+			"primitive": 53675907,
+			"disegni": 7300
+		},
+		"ombre_massimo": 53675907,
+		"sottoviste": {},
+		"ms": 2093.979,
+		"cpu_ms": 18446744949882880,
+		"gpu_ms": 18446744027136,
+		"processo_ms": 2097.381,
+		"fisica_ms": 0.267,
+		"da_inizio_s": 391.881,
+		"memoria": {
+			"texture": 646,
+			"buffer": 127,
+			"video": 925,
+			"processo": 13154
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 171,
+			"superficie": 484,
+			"disegno": 0,
+			"specializzate": 166
+		},
+		"luci": {
+			"viste": 87,
+			"con_ombra": 40,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaTorre/LuceLampo",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@424",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@432",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@440"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@105": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@166": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@188": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@221": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@254": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@278": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@285": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@292": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@400": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@402": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@404": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@406": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@408": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@410": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@412": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@414": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@416": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@432": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@434": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@446": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@450": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@454": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@458": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@462": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@466": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@468": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@471": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@472": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@473": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@474": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 623,
+			"con_shader": 41,
+			"materiali": 290,
+			"shader": 11,
+			"quali": {
+				"res://addons/grafica/nave/aria_vicina.gdshader": 1,
+				"res://shaders/water_murky.gdshader": 9,
+				"res://addons/superfici/cera.gdshader": 1,
+				"res://shaders/serpentone/scarico.gdshader": 5,
+				"res://shaders/serpentone/pioggia_vuoto.gdshader": 1,
+				"res://shaders/water_inseguimento.gdshader": 7,
+				"res://shaders/water_inseguimento_velo.gdshader": 6,
+				"res://addons/grafica/bava_rosa.gdshader": 1,
+				"res://shaders/serpentone/tenda.gdshader": 8,
+				"res://shaders/serpentone/vetroresina.gdshader": 1,
+				"res://shaders/serpentone/schermo_foto.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 1,
+			"quante_particelle": 70,
+			"decal": 9,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				15,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_torre.gd": [
+				0,
+				1
+			],
+			"oblo_lei.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				11
+			],
+			"treccia_rossa.gd": [
+				0,
+				1
+			],
+			"mastello_torre.gd": [
+				1,
+				1
+			],
+			"scarichi_torre.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				5
+			],
+			"medusa_affacciata.gd": [
+				3,
+				0
+			],
+			"corpo_lei.gd": [
+				3,
+				0
+			],
+			"volto_lei.gd": [
+				3,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"tempesta_torre.gd": [
+				1,
+				0
+			],
+			"conta_torre.gd": [
+				0,
+				1
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 1771
+	},
+	"o1_muro_est": {
+		"visibile": {
+			"oggetti": 454,
+			"primitive": 745349,
+			"disegni": 451
+		},
+		"ombre": {
+			"oggetti": 5793,
+			"primitive": 27449264,
+			"disegni": 5793
+		},
+		"ombre_massimo": 27449264,
+		"sottoviste": {},
+		"ms": 1529.64,
+		"cpu_ms": 18446744949882880,
+		"gpu_ms": 18446744027136,
+		"processo_ms": 1437.127,
+		"fisica_ms": 0.289,
+		"da_inizio_s": 431.49,
+		"memoria": {
+			"texture": 646,
+			"buffer": 127,
+			"video": 925,
+			"processo": 13155
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 171,
+			"superficie": 484,
+			"disegno": 0,
+			"specializzate": 166
+		},
+		"luci": {
+			"viste": 58,
+			"con_ombra": 37,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@424",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@432",
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@440"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@105": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@166": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@188": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@221": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@SpotLight3D@254": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@285": [
+					"mosso TestRunner/Scatti/SalaTorre/33_racconto_treccia/Treccia"
+				],
+				"TestRunner/Scatti/SalaTorre/Luci/@OmniLight3D@292": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@400": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@402": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@404": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@406": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@408": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@410": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@412": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@414": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@416": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@432": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@434": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@446": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@450": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@454": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@458": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@462": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@466": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@OmniLight3D@468": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@471": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@472": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_4"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@473": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_5",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Moncone",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_6"
+				],
+				"TestRunner/Scatti/SalaTorre/SalaInseguimento/Luci/@SpotLight3D@474": [
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+					"materiale TestRunner/Scatti/SalaTorre/SalaInseguimento/Serpentone/Tenda_Serpentone_7"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 452,
+			"con_shader": 27,
+			"materiali": 196,
+			"shader": 8,
+			"quali": {
+				"res://addons/grafica/nave/aria_vicina.gdshader": 1,
+				"res://shaders/water_murky.gdshader": 2,
+				"res://shaders/serpentone/scarico.gdshader": 1,
+				"res://shaders/water_inseguimento.gdshader": 7,
+				"res://shaders/water_inseguimento_velo.gdshader": 6,
+				"res://addons/grafica/bava_rosa.gdshader": 1,
+				"res://shaders/serpentone/tenda.gdshader": 8,
+				"res://shaders/serpentone/vetroresina.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 1,
+			"quante_particelle": 70,
+			"decal": 9,
+			"sottoviste": []
+		},
+		"script": {
+			"lente.gd": [
+				1,
+				0
+			],
+			"gocce_occhi.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"lut_viva.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				15,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_torre.gd": [
+				0,
+				1
+			],
+			"oblo_lei.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				11
+			],
+			"treccia_rossa.gd": [
+				0,
+				1
+			],
+			"mastello_torre.gd": [
+				1,
+				1
+			],
+			"scarichi_torre.gd": [
+				0,
+				1
+			],
+			"acqua_di_lei.gd": [
+				0,
+				5
+			],
+			"medusa_affacciata.gd": [
+				3,
+				0
+			],
+			"corpo_lei.gd": [
+				3,
+				0
+			],
+			"volto_lei.gd": [
+				3,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"tempesta_torre.gd": [
+				1,
+				0
+			],
+			"conta_torre.gd": [
+				0,
+				1
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 1771
+	}
+}
