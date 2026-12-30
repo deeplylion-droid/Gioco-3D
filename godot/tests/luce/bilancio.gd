@@ -89,13 +89,18 @@ func _run() -> void:
 			if DisplayServer.get_name() == "headless":      # (senza schermo: solo l'elenco delle lampade)
 				continue
 			RenderingServer.render_loop_enabled = true
-			for i in int(o.get("disegni", "10")):
+			var quanti := int(o.get("disegni", "10"))
+			var da := 0
+			for i in quanti:
 				await RenderingServer.frame_post_draw
+				if i == quanti / 2 - 1:      # (la prima metà compila e si assesta: il tempo si prende sulla seconda)
+					da = Time.get_ticks_usec()
+			var ms := (Time.get_ticks_usec() - da) / 1000.0 / maxf(quanti - quanti / 2, 1.0)
 			var img := get_viewport().get_texture().get_image()
 			RenderingServer.render_loop_enabled = false
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
-			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s")
+			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms" % ms)
 	get_tree().quit()
 
 
@@ -221,10 +226,17 @@ func _viste(zona: String) -> Dictionary:
 	var out := {}
 	if ";" in chieste or chieste.count(",") == 5 and chieste.get_slice(",", 0).is_valid_float():
 		for r in chieste.split(";", false):
+			if not "," in r:      # (un nome in mezzo ai numeri)
+				out.merge(_per_nome(zona, [r]))
+				continue
 			var c := r.split_floats(",")
-			out["v%02d" % out.size()] = [Vector3(c[0], c[1], c[2]), Vector3(c[3], c[4], c[5])]
+			# (il giocatore si mette dai piedi)
+			out["v%02d" % out.size()] = [Vector3(c[0], c[1] - (0.0 if cam else p.stand_eye_height), c[2]), Vector3(c[3], c[4], c[5])]
 		return out
-	var nomi := chieste.split(",", false)
+	return _per_nome(zona, Array(chieste.split(",", false)))
+
+
+func _per_nome(zona: String, nomi: Array) -> Dictionary:
 	var tutte := {}
 	match zona:
 		"fiume":
