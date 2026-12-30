@@ -43,8 +43,8 @@ var basta_poco := false
 ## Quanto si aspetta in più quando il resto è pronto, e quanto in tutto (s).
 const CODA_S := 4.0
 const TETTO_S := 30.0
-## Prima di tanti secondi non si smette comunque: la prima volta, sotto, la barra ha ancora strada da fare.
-const ALMENO_S := 7.0
+## Prima di tanti secondi non si smette comunque.
+const ALMENO_S := 4.0
 ## Falso solo nelle prove che contano le pipeline: si va fino in fondo comunque.
 static var col_tetto := true
 ## Falso solo per confrontare: ogni pezzo si disegna appena messo, come fino alla 0.8.1.
@@ -104,8 +104,6 @@ static func _fonti() -> Array[Callable]:
 		out.append(func() -> Array:
 			var m := load(p) as Material
 			return [m] if m and _modo(m) == Shader.MODE_SPATIAL else [])
-	# le mani del giocatore (pelle, guanto, manica) e la lancia, che ha la profondità schiacciata come loro
-	out.append(func() -> Array: return Corpo.materiali_campione())
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	out.append(func() -> Array: return _nebbia_viola().materiali() if _nebbia_viola() else [])
 	return out
@@ -272,9 +270,6 @@ func _disegna() -> void:
 	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
 	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
 	var fila: Array = [["effetti", _disegna_effetti]]      # [nome, cosa]
-	# la goccia di bava sullo schermo della scena dello squalo (goccia B dalla 0.3.23): il ColorRect vero col suo shader,
-	# acceso (legge lo schermo: anche la copia dello schermo ha le sue pipeline)
-	fila.append(["goccia", func(v: SubViewport) -> void: await riscalda_goccia(v, 3)])
 	# il jumpscare della prima morte per medusa (JumpscareGlitch: lo schermo che si rompe, uno shader che legge lo
 	# schermo): senza, al primo morso 1 pipeline "canvas" (15 novembre). Sullo schermo vero, dietro la schermata di
 	# caricamento, a forza 0 (non cambia niente di quello che si vede): la pipeline è quella del suo framebuffer.
@@ -459,30 +454,6 @@ func _raccogli_segni() -> void:
 			_segni_pool.erase(s)
 
 
-## La goccia di bava sullo schermo (RisveglioSqualo, shader goccia_schermo) accesa, col filo e la scia, sopra il
-## SubViewport [param sv], per [param fotogrammi] fotogrammi.
-static func riscalda_goccia(sv: Viewport, fotogrammi := 2) -> void:
-	var c := CanvasLayer.new()
-	c.layer = 2
-	var r := ColorRect.new()
-	r.set_anchors_preset(Control.PRESET_FULL_RECT)
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var m := ShaderMaterial.new()
-	m.shader = RisveglioSqualo.SHADER_GOCCIA
-	m.set_shader_parameter(&"forza", 1.0)
-	m.set_shader_parameter(&"centro", Vector2(0.5, 0.5))
-	m.set_shader_parameter(&"raggio", 0.2)
-	m.set_shader_parameter(&"scia", 2.0)
-	m.set_shader_parameter(&"filo", 1.0)
-	m.set_shader_parameter(&"aggancio", Vector2(0.5, 0.0))
-	r.material = m
-	c.add_child(r)
-	sv.add_child(c)
-	for i in fotogrammi:
-		await RenderingServer.frame_post_draw
-	c.queue_free()
-
-
 ## Il glitch dello schermo del jumpscare (JumpscareGlitch, glitch_schermo.gdshader) acceso a piena forza sopra il
 ## SubViewport [param sv], per [param fotogrammi] fotogrammi.
 static func riscalda_morte(sv: Viewport, fotogrammi := 2, forza := 1.0) -> void:
@@ -512,6 +483,9 @@ static func riscalda_morte(sv: Viewport, fotogrammi := 2, forza := 1.0) -> void:
 
 var _luci: Array[Light3D] = []
 var _camera_prova: Camera3D
+## (Medusine e SalaNave si caricano e non si nominano: questo file lo compila l'accensione, e loro due si portano dietro 10.000 righe)
+const MEDUSINE := "res://scripts/game/medusine.gd"
+const NAVE := "res://addons/grafica/nave/sala_nave.gd"
 ## Gli effetti a metà partita come li fa il gioco, davanti alla camera del riscaldamento: il gorgo dello scarico
 ## (DrainVortex: un piano con vortex.gdshader), il vapore (Vapore: particelle a cartellone e il volume di nebbia) e le
 ## medusine della piscina a onde (Medusine: due MultiMesh con colori e dati, i loro shader). Senza, al primo uso il
@@ -553,7 +527,7 @@ static func effetti_campione() -> Array[Node3D]:
 	fm.density_texture = n3
 	vn.material = fm
 	out.append(vn)
-	for parte in [[Medusine.mesh_medusina(), "res://shaders/medusine.gdshader", 2],
+	for parte in [[(load(MEDUSINE) as GDScript).call(&"mesh_medusina"), "res://shaders/medusine.gdshader", 2],
 			[QuadMesh.new(), "res://shaders/medusine_alone.gdshader", 1]]:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -574,13 +548,19 @@ static func effetti_campione() -> Array[Node3D]:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		out.append(mi)
-	out.append_array(SalaNave.campioni())   # la nave viva: pioggia, oblò, granelli, fiato, fasci
+	# la nave viva: pioggia, oblò, granelli, fiato, fasci
+	out.append_array((load(NAVE) as GDScript).call(&"campioni"))
 	return out
 
 
 func _disegna_effetti(sv: SubViewport) -> void:
 	# (basta costruirli perché il motore ne metta in coda le pipeline, 60 in un fotogramma: il primo entra a camera già girata. Poi uno per
 	# volta: gli shader delle particelle e della nebbia si preparano nel fotogramma in cui compaiono)
+	var script: Array[Resource] = []
+	for f: String in [MEDUSINE, NAVE]:
+		script.append(await _nel_thread(f))
+		if not is_inside_tree() or _basta():
+			return
 	var effetti := effetti_campione()
 	for n in effetti:
 		pezzo = "effetto " + String(n.name)
@@ -760,13 +740,17 @@ func _disegna_oblo(sv: SubViewport) -> void:
 ## Una scena caricata nel thread, senza fermare la schermata (una mesh che si carica aspetta tutte le sue pipeline: con un load() le
 ## aspettava il fotogramma). Null se non c'è, o se intanto si è usciti.
 func _scena_in_thread(percorso: String) -> PackedScene:
-	if not ResourceLoader.exists(percorso) or Game.carica_in_thread(percorso, "PackedScene") != OK:
+	return await _nel_thread(percorso, "PackedScene") as PackedScene
+
+
+func _nel_thread(percorso: String, tipo := "") -> Resource:
+	if not ResourceLoader.exists(percorso) or Game.carica_in_thread(percorso, tipo) != OK:
 		return null
 	while Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
 		if not is_inside_tree() or _basta():
 			return null
-	return ResourceLoader.load_threaded_get(percorso) as PackedScene
+	return ResourceLoader.load_threaded_get(percorso)
 
 
 ## La lancia del giocatore (#146, 0.3.26): la canna e il guanto sono sempre in vista e si compilano con ogni luce del

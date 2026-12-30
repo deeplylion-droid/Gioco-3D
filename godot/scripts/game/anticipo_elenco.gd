@@ -342,4 +342,8 @@ const FILE: Array[String] = [
 	"res://assets/forme_sala/statua_polpo_A.res",
 	"res://assets/forme_sala/statua_polpo_B.res",
 	"res://assets/forme_sala/statua_squalo_A.res",
+	# gli script che si caricano al bisogno (li nominava chi si compila all'accensione)
+	"res://scripts/regia/regia_zone.gd",
+	"res://scripts/game/medusine.gd",
+	"res://addons/grafica/nave/sala_nave.gd",
 ]

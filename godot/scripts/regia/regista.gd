@@ -44,6 +44,9 @@ const REGIE := {"res://scenes/sala_principale.tscn": "res://scripts/regia/regia_
 const ZONE := {"res://scenes/risalita/fiume.tscn": &"fiume", "res://scenes/risalita/infermeria.tscn": &"infermeria",
 	"res://scenes/risalita/stanza_pozze.tscn": &"pozze", "res://scenes/sala/torre/sala_torre.tscn": &"torre",
 	"res://scenes/sala/sottomarino/sala_sottomarino.tscn": &"tunnel", "res://scenes/rapide/rapide.tscn": &"rapide"}
+## (caricata e non nominata: questo è un autoload, e RegiaZone si porta dietro tutti i colpi delle zone)
+const REGIA_ZONE := "res://scripts/regia/regia_zone.gd"
+var _regia_zone: GDScript
 const VISTI_PRIMA := "user://regia_visti.json"
 ## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
 const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
@@ -551,12 +554,16 @@ func _su_nodo(n: Node) -> void:
 		n.ready.connect(func(): CodaSala.fai(n, func():
 			var regia := (load(REGIE[n.scene_file_path]) as GDScript).new() as Node
 			regia.name = "Regia"
-			n.add_child(regia)), CONNECT_ONE_SHOT)
+			n.add_child(regia)
+			# (dietro la schermata di caricamento, non quando entra la prima zona)
+			_regia_zone = load(REGIA_ZONE)), CONNECT_ONE_SHOT)
 	if n.scene_file_path in ZONE:
 		n.ready.connect(func():
-			var z := RegiaZone.new()
+			if _regia_zone == null:
+				_regia_zone = load(REGIA_ZONE)
+			var z := _regia_zone.new() as Node
 			z.name = "RegiaZone"
-			z.zona = ZONE[n.scene_file_path]
+			z.set(&"zona", ZONE[n.scene_file_path])
 			n.add_child(z), CONNECT_ONE_SHOT)
 	if n is Corpo:
 		var c := n as Corpo
@@ -565,10 +572,10 @@ func _su_nodo(n: Node) -> void:
 		var a := n as AcquaDiLei
 		if not a.fase_cambiata.is_connected(_su_fase_di_lei):
 			a.fase_cambiata.connect(_su_fase_di_lei.bind(a))
-	elif n is SalaSottomarino:
-		var t := n as SalaSottomarino
-		if not t.lei_carica.is_connected(Audio.silenzio):
-			t.lei_carica.connect(Audio.silenzio.bind(0.5))
+	elif n.has_signal(&"lei_carica"):
+		# (il tunnel, SalaSottomarino: riconosciuto dal segnale, che nominarlo da un autoload vuol dire compilarlo all'accensione)
+		if not n.is_connected(&"lei_carica", Audio.silenzio):
+			n.connect(&"lei_carica", Audio.silenzio.bind(0.5))
 
 
 func _su_fase_di_lei(f: AcquaDiLei.Fase, a: AcquaDiLei) -> void:
