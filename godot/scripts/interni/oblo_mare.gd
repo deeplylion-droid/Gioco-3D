@@ -8,7 +8,8 @@ extends Node3D
 const BLU := Color(0.36, 0.62, 1.0)
 const VERDE := Color(0.16, 0.78, 0.56)
 
-@export var energia := 9.0
+## (a 9 il muro di fronte all'oblò era la macchia più chiara del corridoio)
+@export var energia := 4.5
 @export var portata := 6.5
 @export var apertura := 24.0
 ## Una volta su quante immersioni passa il nastro.
