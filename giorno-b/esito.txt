@@ -1,0 +1,1 @@
+giorno-b: esce 137 in 522 s, 11.6 GB, 8 immagini, 0 errori di script
