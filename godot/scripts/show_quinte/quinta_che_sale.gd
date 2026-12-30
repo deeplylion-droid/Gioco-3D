@@ -89,7 +89,7 @@ func _lampada() -> void:
 	var l := OmniLight3D.new()
 	l.name = "Luce"
 	l.light_color = Color(1.0, 0.66, 0.34)
-	l.light_energy = 3.2
+	l.light_energy = 5.5
 	l.omni_range = 5.5
 	l.omni_attenuation = 1.2
 	# (un metro davanti al muro: a filo la luce strisciava e la quinta restava nera)

@@ -82,6 +82,15 @@ func costruisci() -> void:
 	telo.name = "Telo"
 	telo.position = Vector3(0, 0, TELO_Z)
 	add_child(telo)
+	_emergenza()
+
+
+## Le due rosse d'emergenza che in un teatro restano sempre accese: una sulla corsia, dalla parte dove si deve andare, una dietro le ultime
+## seggioline. Non toccano la stoffa: sul telo c'è un colore per volta, ed è quello della scena.
+func _emergenza() -> void:
+	for q: Array in [["RossaCorsia", Vector3(X, PLATEA + 2.35, 5.9), Vector3.LEFT], ["RossaUltimaFila", Vector3(-X, PLATEA + 2.35, 11.7), Vector3.RIGHT]]:
+		var l := PezziShow.rossa(self, q[0], q[1], q[2], 2.8, 5.0, 0.7)
+		Strati.maschera_luce(l, 0xFFFFF & ~TeloOmbre.STRATO_TELO)
 
 
 func _struttura() -> void:

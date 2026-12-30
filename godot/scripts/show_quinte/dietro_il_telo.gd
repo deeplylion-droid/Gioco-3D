@@ -5,7 +5,7 @@ extends Node3D
 ## non c'è: nessuno l'ha mai ritagliata. Niente rosa: lei se n'è appena andata.
 ## Sei paia di orme bagnate salgono la scala. Coordinate del teatro.
 
-const LUCE := 2.6
+const LUCE := 3.6
 var _luce: OmniLight3D
 var _acqua: StandardMaterial3D
 var _t := 0.0
