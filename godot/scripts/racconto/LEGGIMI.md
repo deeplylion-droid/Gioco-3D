@@ -27,10 +27,6 @@ NottiVere.quante() · .candeline() · .scritto()   # 10726 · 34 · «10.726»
 **La legge:** quello che lei può vedere dice sei, quello che non può vedere dice otto. I disegni a colori coi bambini per mano sono sempre sei.
 Il cubo non ha contrassegno. I contrassegni non entrano mai in un enigma. Niente misure più grandi di queste: il tratto è quello di un pastello vero.
 
-## La foto nera
-
-`rendi_foto.gd <cartella> seconda` e `assets_src/finale/foto_nera.py <cartella> seconda`.
-
 ## I disegni falsi
 ```gdscript
 var d := DisegniFalsi.new(); d.acqua = acqua_di_lei          # AcquaDiLei in modo MANO, sotto la griglia
