@@ -357,7 +357,8 @@ func esci(codice := 0) -> void:
 	AvvioSicuro.all_uscita()
 	await Interfaccia.congedo()
 	GameState.salva_contatori()
-	if not _caricamenti.is_empty():
+	# (di netto non serve: il processo finisce lì, coi caricamenti dov'erano. Dal titolo, che carica la sala, si esce subito)
+	if not _caricamenti.is_empty() and not _esce_di_netto(codice):
 		# Fotogramma per fotogramma, senza bloccare il thread principale con load_threaded_get() (in prova
 		# bloccare non bastava: Godot si fermava lo stesso all'uscita). Si riguardano tutti i caricamenti a ogni
 		# giro, finché nessuno è in corso da almeno 30 fotogrammi e 1 s: anche quelli partiti durante l'attesa

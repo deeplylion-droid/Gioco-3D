@@ -4,7 +4,8 @@ extends Node
 ##     della sala, e ogni fotogramma sopra 100 ms con quello che è successo intanto;
 ##   pezzi: la sala si carica qui un file alla volta (quanto costa ognuno), poi si crea e si mette in scena, col tempo del _ready di
 ##     ogni figlio e di ogni script sotto quelli lunghi.
-##   menu: dal lancio allo spot e al menu.
+##   menu: dal lancio allo spot e al menu;
+##   titolo: come gioco, ma con la sala che si è già caricata mentre si guardava il titolo (PrecaricaSala), e 8 secondi di spot.
 ## Con «60» in fondo i fotogrammi vanno a 60 al secondo, come su un monitor vero (senza schermo volano, e i lavori divisi a pezzi sembrano brevi).
 ## Uso: senza schermo con prova.sh, o col renderer vero in una riga di tools/ci/scatti.txt:
 ##   avvio || misura_avvio.gd | {} gioco        avvio-pezzi || misura_avvio.gd | {} pezzi
@@ -24,7 +25,12 @@ func _ready() -> void:
 
 
 func _dici(s: String) -> void:
-	_righe.append("%8.2f s  %s" % [(Time.get_ticks_msec() - _t0) / 1000.0, s])
+	var p := ""
+	if DisplayServer.get_name() != "headless":
+		# (col renderer software i secondi non valgono: valgono i fotogrammi e le pipeline)
+		p = "  [f %d, pipeline %d+%d, che fermano %d]" % [Engine.get_process_frames(), Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_MESH),
+				Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SURFACE), Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW)]
+	_righe.append("%8.2f s  %s%s" % [(Time.get_ticks_msec() - _t0) / 1000.0, s, p])
 	print(_righe[-1])
 
 
@@ -47,6 +53,8 @@ func _run() -> void:
 		for scena: String in [ProjectSettings.get_setting("application/run/main_scene"), "res://scenes/ui/menu_principale.tscn"]:
 			await _apri(scena)
 	else:
+		if a.size() > 2 and a[2] == "titolo":
+			await _titolo()
 		await _gioco()
 	DirAccess.make_dir_recursive_absolute(cartella)
 	var f := FileAccess.open(cartella.path_join("avvio.txt"), FileAccess.WRITE)
@@ -73,6 +81,34 @@ func _apri(scena: String) -> void:
 		var ms := (Time.get_ticks_usec() - t) / 1000.0
 		if ms > 40.0:
 			_dici("  fotogramma %d: %.0f ms" % [i, ms])
+
+
+## Quello che succede mentre si guarda il titolo e poi lo spot.
+func _titolo() -> void:
+	var P: GDScript = load("res://scripts/ui/menu/precarica_sala.gd")
+	P.set(&"anche_nelle_prove", true)
+	P.call(&"comincia", get_tree(), 0.01)
+	await get_tree().process_frame
+	var p := get_tree().root.get_node(^"PrecaricaSala")
+	var peggiore := 0.0
+	while not (p.get(&"_da_chiedere") as Array).is_empty() or not (p.get(&"chieste") as Array).is_empty():
+		var t := Time.get_ticks_usec()
+		await get_tree().process_frame
+		peggiore = maxf(peggiore, (Time.get_ticks_usec() - t) / 1000.0)
+	_dici("dal titolo sono già letti %d file (il fotogramma più lungo: %.0f ms)" % [p.call(&"quante_pronte"), peggiore])
+	P.call(&"comincia", get_tree())
+	var t1 := Time.get_ticks_usec()
+	await p.call(&"a_schermo_nero")
+	_dici("a schermo nero: %.0f ms" % ((Time.get_ticks_usec() - t1) / 1000.0))
+	t1 = Time.get_ticks_usec()
+	var prima := Time.get_ticks_usec()
+	peggiore = 0.0
+	while Time.get_ticks_usec() - t1 < 8000000 or not (p.get(&"_campioni") as Array).is_empty():
+		await get_tree().process_frame
+		peggiore = maxf(peggiore, (Time.get_ticks_usec() - prima) / 1000.0)
+		prima = Time.get_ticks_usec()
+	_dici("finito lo spot (il fotogramma più lungo: %.0f ms)" % peggiore)
+	_t0 = Time.get_ticks_msec()
 
 
 func _gioco() -> void:

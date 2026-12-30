@@ -1,51 +1,100 @@
 class_name PrecaricaSala
 extends Node
-## La sala comincia a caricarsi quando il vetro si rompe, non quando finisce lo spot. Non tocca la schermata di caricamento:
-## chiede le stesse risorse nel thread, tiene in mano quelle pronte (così load e load_threaded_request le trovano subito) e
-## se ne va quando la sala è la scena, o se si torna al titolo.
+## La sala si carica mentre si guarda il titolo, nel thread, e non da quando si preme «Nuova partita» o «Continua». Non tocca la schermata di
+## caricamento: chiede le stesse risorse, tiene in mano quelle pronte (così load e load_threaded_request le trovano subito) e se ne va quando
+## la sala è la scena. Tre momenti:
+## - il titolo, [constant TITOLO] secondi dopo che è comparso (o quando si preme, se si preme prima): solo file, il titolo non rallenta;
+## - fra il titolo e lo spot, a schermo nero ([method a_schermo_nero]): si apre [OcchioVuoto] e la sala si istanzia una volta e si butta. Al
+##   motore basta per mettere in coda le sue pipeline, che i thread preparano durante lo spot invece che dietro la schermata di caricamento;
+## - durante lo spot: i campioni del riscaldamento, uno per volta, senza disegnare niente.
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
+## Quanto si lascia in pace il titolo che compare (s).
+const TITOLO := 3.0
+## Quanti file insieme mentre si guarda il titolo. Premuto un pulsante, tutti.
+const POCHI := 4
 ## Spento: si carica dopo lo spot, come nella 0.7.0.
 static var accesa := true
+## Nelle prove lanciate con --script dal titolo non parte: chi chiude la prova coi caricamenti a metà fa fermare il motore.
+static var anche_nelle_prove := false
 
 var chieste: Array[String] = []
 var quante := 0
+var _da_chiedere: Array[String] = []
+var _fretta := false
+var _fra := 0.0
 var _tenute: Array[Resource] = []
 var _partita := false
+var _campioni: Array[Material] = []
+var _mondo: SubViewport
+var _segno := -1
+var _posato := 0
 
 
-static func comincia(albero: SceneTree) -> PrecaricaSala:
-	if not accesa:
+## Comincia fra [param fra] secondi, o subito: chi chiama di nuovo può solo anticipare.
+static func comincia(albero: SceneTree, fra := 0.0) -> PrecaricaSala:
+	if not accesa or (fra > 0.0 and Game.is_automated() and not anche_nelle_prove):
 		return null
 	var p := albero.root.get_node_or_null(^"PrecaricaSala") as PrecaricaSala
-	if p == null:
+	if p == null or p.is_queued_for_deletion():
 		p = PrecaricaSala.new()
 		p.name = "PrecaricaSala"
-		albero.root.add_child(p)
+		albero.root.add_child.call_deferred(p)
+		p._fra = fra
+	else:
+		p._fra = minf(p._fra, fra)
+	p._fretta = p._fretta or fra <= 0.0
 	return p
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# lo spot prima: serve fra due secondi
-	var tutte: Array[String] = [LettoreSpot.SCENA, SCENA_SALA]
-	# e gli innesti della sala, come la schermata di caricamento: con la sala già pronta lei entra subito, e quelli rimasti
-	# indietro si caricherebbero dentro la sala, a schermo fermo (misurato: 8 s in più)
+	# lo spot prima: può servire fra due secondi. Poi il riscaldamento, che sono file piccoli, e la sala coi suoi innesti, come la schermata di
+	# caricamento: con la sala già pronta lei entra subito, e quelli rimasti indietro si caricherebbero dentro la sala, a schermo fermo
+	# (misurato: 8 s in più). In fondo i file che la sala legge entrando
+	var tutte: Array[String] = [LettoreSpot.SCENA, RiscaldamentoShader.RISALITA, CampioniTunnel.FILE, RiscaldamentoShader.LANCIA,
+			RiscaldamentoShader.MODELLO_LEI]
+	for estensione: String in [".tres", ".tscn"]:
+		for f in RiscaldamentoShader.campioni(estensione):
+			tutte.append(f)
+	tutte.append(SCENA_SALA)
 	for zona in Innesti.ZONE_SALA:
 		for r: String in Innesti.risorse(zona):
-			if not r in tutte:
-				tutte.append(r)
-	quante = tutte.size()
+			tutte.append(r)
+	var gi := DatiGI._servono()
+	for f in AnticipoElenco.FILE:
+		if gi or not f.contains("/gi/"):
+			tutte.append(f)
 	for r in tutte:
-		if Game.carica_in_thread(r, "PackedScene") == OK:
-			chieste.append(r)
+		if not r in _da_chiedere and ResourceLoader.exists(r):
+			_da_chiedere.append(r)
+	quante = _da_chiedere.size()
 
 
 func quante_pronte() -> int:
 	return _tenute.size()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _fra > 0.0:
+		_fra -= delta
+		return
+	_raccogli()
+	while not _da_chiedere.is_empty() and (_fretta or chieste.size() < POCHI):
+		var r: String = _da_chiedere.pop_front()
+		if Game.carica_in_thread(r, "PackedScene" if r.ends_with(".tscn") else "") == OK:
+			chieste.append(r)
+	_scalda()
+	var ora := get_tree().current_scene
+	var dove := ora.scene_file_path if ora else ""
+	_partita = _partita or dove == "res://scenes/ui/caricamento.tscn"
+	_fretta = _fretta or _partita
+	if chieste.is_empty() and _da_chiedere.is_empty() and (dove == SCENA_SALA or (_partita and dove.ends_with("menu_principale.tscn"))):
+		queue_free()
+
+
+## Mette da parte i caricamenti finiti.
+func _raccogli() -> void:
 	for r in chieste.duplicate():
 		var s := Game.stato_thread(r)
 		if s == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -53,8 +102,62 @@ func _process(_delta: float) -> void:
 		chieste.erase(r)
 		if s == ResourceLoader.THREAD_LOAD_LOADED:
 			_tenute.append(ResourceLoader.load_threaded_get(r))
-	var ora := get_tree().current_scene
-	var dove := ora.scene_file_path if ora else ""
-	_partita = _partita or dove == "res://scenes/ui/caricamento.tscn"
-	if chieste.is_empty() and (dove == SCENA_SALA or (_partita and dove.ends_with("menu_principale.tscn"))):
-		queue_free()
+
+
+## Fra il titolo e lo spot, a schermo nero: mezzo secondo di lavoro che lì non si vede. La sala solo se è già letta.
+func a_schermo_nero() -> void:
+	if DisplayServer.get_name() == "headless" or not is_inside_tree() or _mondo != null:
+		return
+	OcchioVuoto.apri(get_tree())
+	_raccogli()
+	_campioni = RiscaldamentoShader.materiali()
+	_mondo = SubViewport.new()
+	_mondo.size = Vector2i(2, 2)
+	_mondo.own_world_3d = true
+	_mondo.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(_mondo)
+	var copia: Node
+	for r in _tenute:
+		if r.resource_path == SCENA_SALA:
+			copia = (r as PackedScene).instantiate()
+	for i in 3:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			break
+	if copia:
+		copia.free()
+
+
+## Durante lo spot: un campione per volta su una sfera che nessuno disegna, e il prossimo quando i thread hanno finito.
+func _scalda() -> void:
+	if _segno >= 0:
+		if not WorkerThreadPool.is_task_completed(_segno):
+			return
+		WorkerThreadPool.wait_for_task_completion(_segno)
+		_segno = -1
+	if _mondo == null or get_tree().current_scene == null or _partita:
+		return
+	if _posato > 0:
+		# (il motore la conta nel fotogramma dopo)
+		_posato -= 1
+		if _posato == 0:
+			_segno = WorkerThreadPool.add_task(RiscaldamentoShader._niente, true, "PrecaricaSala: segno")
+		return
+	for n in _mondo.get_children():
+		n.queue_free()
+	if _campioni.is_empty():
+		return
+	var mi := MeshInstance3D.new()
+	mi.mesh = SphereMesh.new()
+	(mi.mesh as SphereMesh).radial_segments = 8
+	(mi.mesh as SphereMesh).rings = 4
+	mi.material_override = _campioni.pop_front()
+	RiscaldamentoShader._tenuti.append(mi.material_override)
+	_mondo.add_child(mi)
+	_posato = 2
+
+
+func _exit_tree() -> void:
+	if _segno >= 0 and WorkerThreadPool.is_task_completed(_segno):
+		WorkerThreadPool.wait_for_task_completion(_segno)
+	_segno = -1
