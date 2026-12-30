@@ -164,8 +164,10 @@ func _ready() -> void:
 ## (version_get_shader), e i worker, che compilano pipeline dello stesso shader, si fermano su quel mutex.
 ## Con 4 worker si blocca tutto per sempre (con la cache degli shader già piena no: niente da compilare).
 ## Qui il gruppo si attiva subito, all'avvio, con pochi shader e la coda vuota: un fotogramma in una
-## SubViewport minuscola col TAA (vettori di movimento). Da lì ogni shader nuovo compila anche il gruppo
+## SubViewport minuscola con dentro una pelle che lascia passare la luce (SSS). Da lì ogni shader nuovo compila anche il gruppo
 ## avanzato insieme agli altri, prima delle sue pipeline.
+## (fino alla 0.8.2 era il TAA: ma i vettori di movimento, una volta visti, il motore li prepara per sempre e per tutti, due
+## pipeline in più per ogni materiale che nessuno usa. La pelle serve comunque, è quella di lei)
 func _attiva_shader_avanzati() -> void:
 	if DisplayServer.get_name() == "headless" or RenderingServer.get_rendering_device() == null:
 		return
@@ -175,10 +177,19 @@ func _attiva_shader_avanzati() -> void:
 	sv.name = "AttivaShaderAvanzati"
 	sv.size = Vector2i(8, 8)
 	sv.own_world_3d = true
-	sv.use_taa = true
 	sv.render_target_update_mode = SubViewport.UPDATE_ONCE
 	var cam := Camera3D.new()
 	sv.add_child(cam)
+	var palla := MeshInstance3D.new()
+	palla.mesh = SphereMesh.new()
+	(palla.mesh as SphereMesh).radial_segments = 8
+	(palla.mesh as SphereMesh).rings = 4
+	palla.position = Vector3(0, 0, -2)
+	var pelle := StandardMaterial3D.new()
+	pelle.subsurf_scatter_enabled = true
+	pelle.subsurf_scatter_strength = 0.4
+	palla.material_override = pelle
+	sv.add_child(palla)
 	add_child(sv)
 	cam.current = true
 	RenderingServer.force_draw(false)

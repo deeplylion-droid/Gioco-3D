@@ -229,7 +229,7 @@ func _entra() -> void:
 			# (come fa change_scene: questa schermata esce adesso, e si libera quando ha finito)
 			albero.current_scene = null
 			get_parent().remove_child(self)
-		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA if GameState.is_restoring() else 3.0)
+		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA if GameState.is_restoring() else CodaSala.MS_NUOVA)
 		if soglia:
 			await soglia.pipeline()
 		albero.paused = ferma

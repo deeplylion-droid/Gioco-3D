@@ -4,6 +4,7 @@ extends Node
 ##     della sala, e ogni fotogramma sopra 100 ms con quello che è successo intanto;
 ##   pezzi: la sala si carica qui un file alla volta (quanto costa ognuno), poi si crea e si mette in scena, col tempo del _ready di
 ##     ogni figlio e di ogni script sotto quelli lunghi.
+## Con «60» in fondo i fotogrammi vanno a 60 al secondo, come su un monitor vero (senza schermo volano, e i lavori divisi a pezzi sembrano brevi).
 ## Uso: senza schermo con prova.sh, o col renderer vero in una riga di tools/ci/scatti.txt:
 ##   avvio || misura_avvio.gd | {} gioco        avvio-pezzi || misura_avvio.gd | {} pezzi
 ## Il tempo del renderer software non vale per una scheda vera: valgono il disco, i conti e i _ready. Scrive <cartella>/avvio.txt.
@@ -33,6 +34,8 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
+	if a.has("60"):
+		Engine.max_fps = 60      # (senza schermo i fotogrammi volano: così i lavori divisi a pezzi durano quanto su un monitor a 60 Hz)
 	await get_tree().process_frame
 	_t0 = Time.get_ticks_msec()
 	if a.size() > 2 and a[2] == "pezzi":
@@ -59,6 +62,7 @@ func _gioco() -> void:
 			risc = c
 	_dici("schermata di caricamento a schermo")
 	var fatto := {}
+	var tanti := 0
 	var lunghi := 0
 	var peggiore := 0.0
 	var dopo := 0
@@ -68,8 +72,16 @@ func _gioco() -> void:
 		var ora := Time.get_ticks_usec()
 		var ms := (ora - _prima) / 1000.0
 		_prima = ora
+		tanti += 1
 		var scena := get_tree().current_scene
 		var dove := "caricamento"
+		var coda: Variant = load("res://scripts/game/coda_sala.gd").get(&"attiva") if ResourceLoader.exists("res://scripts/game/coda_sala.gd") else false
+		if coda and not fatto.has("coda"):
+			fatto["coda"] = true
+			_dici("comincia a entrare la sala, a pezzi (fotogramma %d)" % tanti)
+		if not coda and fatto.has("coda") and not fatto.has("entrata"):
+			fatto["entrata"] = true
+			_dici("la sala è entrata tutta (fotogramma %d)" % tanti)
 		if not fatto.has("thread") and is_instance_valid(schermata) and float(schermata.get(&"_vero_sala")) >= 1.0:
 			fatto["thread"] = true
 			_dici("la sala è caricata dal thread")
@@ -86,7 +98,11 @@ func _gioco() -> void:
 			if p and is_instance_valid(p) and p.input_enabled and not fatto.has("passo"):
 				fatto["passo"] = dopo
 				_dici("il giocatore ha i comandi, %d fotogrammi dopo" % dopo)
-			if fatto.has("passo") and dopo >= int(fatto["passo"]) + 60:
+			var libero: Variant = load("res://scripts/ui/menu/dissolvenza.gd") if ResourceLoader.exists("res://scripts/ui/menu/dissolvenza.gd") else null
+			if libero and not fatto.has("libero") and fatto.has("passo") and bool((libero as GDScript).call(&"schermo_libero", get_tree())):
+				fatto["libero"] = true
+				_dici("lo schermo è libero (fotogramma %d)" % tanti)
+			if fatto.has("passo") and dopo >= int(fatto["passo"]) + 240:
 				break
 		if ms > 100.0:
 			lunghi += 1

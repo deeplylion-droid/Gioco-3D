@@ -9,6 +9,9 @@ static var attiva := false
 ## Anche per «Continua» e per la rinascita dopo la presa (0.8.1): lo stato salvato si rimette in fondo alla fila, a sala finita, con
 ## l'albero ancora in pausa. Falso: la sala entra tutta in un fotogramma, come nella 0.8.0.
 static var anche_ripartenze := true
+## Quanto lavoro (ms) in un fotogramma nella partita nuova, dietro la schermata di caricamento: due terzi del fotogramma, così lo schermo si
+## muove ancora. Con 3 ms (0.8.2) il monitor passava l'80% del tempo ad aspettare, e la sala ci metteva il quadruplo a entrare.
+const MS_NUOVA := 10.0
 ## Quanto lavoro (ms) in un fotogramma ripartendo: fotogrammi più pieni che nella partita nuova, perché il nero non si allunghi.
 const MS_RIPARTENZA := 70.0
 static var _fila: Array = []     # [chi, cosa]
@@ -75,7 +78,7 @@ static func finita(albero: SceneTree) -> void:
 
 ## La sala [param l] entra in scena un ramo per fotogramma, poi si fanno i pezzi in fila. La radice entra vuota: i suoi pezzi e quelli
 ## che aspettano la zona finita vengono dopo quelli dei rami, come quando entrava intera (prima i figli, poi lei).
-static func entra(albero: SceneTree, l: Node, ms := 3.0) -> void:
+static func entra(albero: SceneTree, l: Node, ms := MS_NUOVA) -> void:
 	attiva = true
 	if l.has_method(&"prima_di_entrare"):
 		l.call(&"prima_di_entrare")

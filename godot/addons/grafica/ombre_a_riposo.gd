@@ -29,6 +29,7 @@ static var attiva := OS.get_environment("OMBRE_A_RIPOSO") != "0" and not OS.get_
 var servite := 0
 var inutili := 0
 var _vista: RID
+var _ultimo := 0
 var _di_fila := 0
 var _meno := 0
 var _prima := 0
@@ -42,12 +43,28 @@ func _ready() -> void:
 	process_priority = 2000
 	_vista = get_viewport().get_viewport_rid()
 	set_process(DisplayServer.get_name() != "headless")
+	get_tree().node_added.connect(_su_nodo)
+
+
+## Le particelle non fanno ombra, dovunque nascano (nella sala lo faceva già OmbreFerme): sono gocce e bolle di un centimetro, e bastava che
+## ce ne fosse un getto vicino a una lampada perché la sua ombra si rifacesse sempre.
+func _su_nodo(n: Node) -> void:
+	if attiva and (n is GPUParticles3D or n is CPUParticles3D):
+		_senza_ombra.call_deferred(n.get_instance_id())
+
+
+func _senza_ombra(id: int) -> void:
+	var g := instance_from_id(id) as GeometryInstance3D
+	if g:
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _process(delta: float) -> void:
-	if not attiva:
-		return
 	_attesa -= delta
+	# (si conta per fotogrammi disegnati davvero: con la finestra ridotta a icona, o dietro un caricamento, non se ne disegnano)
+	if not attiva or Engine.get_frames_drawn() == _ultimo:
+		return
+	_ultimo = Engine.get_frames_drawn()
 	var n := RenderingServer.viewport_get_render_info(_vista, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW,
 			RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
 	if _guarda > 0:

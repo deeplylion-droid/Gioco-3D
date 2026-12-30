@@ -14,7 +14,8 @@ var quanti := 25
 var radice: Node3D
 var _mesh := {}      # mesh (id) -> [[indici, [[lato, indici], ...]], ...] per superficie
 var gruppi_da: Node
-var mossi := {}      # id di chi si è mosso negli ultimi fotogrammi, con la camera nella vista
+var mossi := {}      # id di chi si è mosso negli ultimi 20 fotogrammi, con la camera nella vista -> in quali (un bit per fotogramma)
+var _fot := 0
 var _cam: Camera3D
 
 
@@ -232,31 +233,67 @@ func _chi_si_muove(q: Array) -> void:
 	_cam.make_current()
 	mossi.clear()
 	var pose := {}
-	var posa := func(s: Skeleton3D) -> void: mossi[s.get_instance_id()] = true
+	var posa := func(s: Skeleton3D) -> void:
+		if _fot >= 20:
+			mossi[s.get_instance_id()] = int(mossi.get(s.get_instance_id(), 0)) | (1 << (_fot - 20))
 	var collegati: Array[Skeleton3D] = []
 	for s: Skeleton3D in radice.find_children("*", "Skeleton3D", true, false):
 		s.skeleton_updated.connect(posa.bind(s))
 		collegati.append(s)
 	for i in 40:
+		_fot = i
 		await get_tree().process_frame
 		for n: Node3D in radice.find_children("*", "VisualInstance3D", true, false):
 			var id := n.get_instance_id()
 			var t := n.global_transform
 			if i >= 20 and pose.has(id) and pose[id] != t:
-				mossi[id] = true
+				mossi[id] = int(mossi.get(id, 0)) | (1 << (i - 20))
 			pose[id] = t
 	for s in collegati:
 		if is_instance_valid(s):
 			s.skeleton_updated.disconnect(posa)
 
 
-func _si_muove(g: Node3D) -> bool:
-	if mossi.has(g.get_instance_id()) or g is GPUParticles3D or g is CPUParticles3D:
-		return true
+## In quali degli ultimi 20 fotogrammi [param g] ha fatto rifare le ombre (un bit l'uno).
+func _si_muove(g: Node3D) -> int:
+	if g is GPUParticles3D or g is CPUParticles3D or g is MeshInstance3D and _animata(g as MeshInstance3D):
+		return (1 << 20) - 1
+	var q := int(mossi.get(g.get_instance_id(), 0))
 	if g is MeshInstance3D and not (g as MeshInstance3D).skeleton.is_empty():
 		var s := g.get_node_or_null((g as MeshInstance3D).skeleton)
-		return s != null and mossi.has(s.get_instance_id())
+		if s:
+			q |= int(mossi.get(s.get_instance_id(), 0))
+	return q
+
+
+## Un materiale che il motore considera animato (ShaderData::is_animated): il tempo letto dentro vertex(), o dentro fragment() con lo scarto.
+var _anima := {}
+func _animata(mi: MeshInstance3D) -> bool:
+	for m in _materiali(mi):
+		var sm := m as ShaderMaterial
+		if sm == null or sm.shader == null:
+			continue
+		if not _anima.has(sm.shader):
+			var c := sm.shader.code
+			_anima[sm.shader] = _corpo(c, "vertex").contains("TIME") or _corpo(c, "fragment").contains("TIME") and c.contains("discard")
+		if _anima[sm.shader]:
+			return true
 	return false
+
+
+static func _corpo(c: String, nome: String) -> String:
+	var da := c.find("void %s(" % nome)
+	if da < 0:
+		return ""
+	var i := c.find("{", da)
+	var n := 0
+	var k := i
+	while k < c.length():
+		n += int(c[k] == "{") - int(c[k] == "}")
+		k += 1
+		if n == 0:
+			break
+	return c.substr(i, k - i)
 
 
 ## I sei piani dell'inquadratura, con le normali verso fuori.
@@ -326,7 +363,7 @@ func _vista(q: Array) -> Dictionary:
 		quali[x.resource_path.get_file()] = shader[x]
 	var luci := []
 	var viste := 0
-	var rifatte := [0, 0, 0]
+	var rifatte := [0.0, 0.0, 0.0]
 	var per_chi := {}
 	for l: Light3D in radice.find_children("*", "Light3D", true, false):
 		if not l.is_visible_in_tree():
@@ -341,22 +378,32 @@ func _vista(q: Array) -> Dictionary:
 		var n := 0
 		var grossi := []
 		var colpevoli := []
+		var quando := int(mossi.get(l.get_instance_id(), 0))
+		if quando:
+			colpevoli.append("si muove la luce")
 		if l is DirectionalLight3D:
 			colpevoli.append("direzionale")
-		if mossi.has(l.get_instance_id()):
-			colpevoli.append("si muove la luce")
+			quando = (1 << 20) - 1
 		for o: Array in ombre:
+			if not ((o[2] as GeometryInstance3D).layers & l.shadow_caster_mask):
+				continue
 			if l is DirectionalLight3D or _tocca(l, b, o[0]):
 				t += o[1][0]
 				n += o[1][2]
 				grossi.append([o[1][0], String(gruppi_da.get_path_to(o[2]))])
-				if _si_muove(o[2]):
+				var suoi := _si_muove(o[2])
+				if suoi:
+					quando |= suoi
 					colpevoli.append(String(gruppi_da.get_path_to(o[2])))
 		grossi.sort_custom(func(x: Array, y: Array) -> bool: return x[0] > y[0])
-		if not colpevoli.is_empty():
-			rifatte[0] += 1
-			rifatte[1] += n
-			rifatte[2] += t
+		if quando:
+			# (quante volte per fotogramma, in media)
+			var volte := 0.0
+			for i in 20:
+				volte += 0.05 if quando & (1 << i) else 0.0
+			rifatte[0] += volte
+			rifatte[1] += n * volte
+			rifatte[2] += t * volte
 			for x: String in colpevoli:
 				per_chi[x] = [int(per_chi.get(x, [0, 0])[0]) + 1, int(per_chi.get(x, [0, 0])[1]) + t]
 		luci.append([t, n, String(gruppi_da.get_path_to(l)), snappedf(l.light_energy, 0.01), grossi.slice(0, 5), colpevoli.slice(0, 6)])
@@ -378,7 +425,7 @@ func _tocca(l: Light3D, sl: AABB, b: AABB) -> bool:
 func _scrivi(nome: String, v: Dictionary) -> void:
 	print("\n=== %s %s: %d triangoli (pieni %d), %d superfici, %d oggetti; luci %d, con ombra %d" % [zona, nome, v["totale"][0], v["totale"][1], v["totale"][2],
 			v["totale"][3], v["luci_viste"], (v["luci_con_ombra"] as Array).size()])
-	print("  materiali %d, shader nostri %d su %d superfici; ombre da rifare a ogni fotogramma perché qualcosa si muove: %d luci, %d superfici, %d triangoli" % [
+	print("  materiali %d, shader nostri %d su %d superfici; ombre da rifare a ogni fotogramma perché qualcosa si muove: %.1f luci, %d superfici, %d triangoli" % [
 			v["materiali"][0], v["materiali"][1], v["materiali"][2], v["rifatte"][0], v["rifatte"][1], v["rifatte"][2]])
 	var c: Array = v["per_chi"].keys()
 	c.sort_custom(func(x: String, y: String) -> bool: return v["per_chi"][x][1] > v["per_chi"][y][1])

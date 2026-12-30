@@ -54,14 +54,23 @@ var _materiali: Array[BaseMaterial3D] = []
 # i nodi, non i loro dati: una VoxelGIData tenuta qui restava in memoria video (da 31 a 526 MB) anche con la zona liberata
 var _gi: Array[VoxelGI] = []
 var _visti := {}                    # oggetti già raccolti (instance id -> true)
-var _base_luci: Array = []          # [Light3D, energia] applicate in questo fotogramma
-var _base_materiali: Array = []     # [BaseMaterial3D, emissione]
+var _base_luci: Array = []          # le luci toccate in questo fotogramma, e la loro energia
+var _base_energie := PackedFloat64Array()
+var _base_materiali: Array = []     # i materiali, e la loro emissione
+var _base_emissioni := PackedFloat64Array()
 var _base_gi: Array = []            # [VoxelGIData, energia]
 var _collegato := false
 # per rileggere i materiali (cambiano anche senza nodi nuovi). Senza tipo: tiene anche le geometrie appena liberate,
 # finché _process non le dimentica (in un Array tipizzato spostarle dava "invalid (previously freed?) object instance")
 var _geometrie: Array = []
 var _prossima := 0
+var _giro := 0
+## Quelle che possono essere lampade ([method _forse_lampada]): le sole che si rileggono in fretta. Come _geometrie, senza tipo.
+var _forse: Array = []
+var _prossima_forse := 0
+var _guardate := {}                 # geometria (instance id) -> può essere una lampada (e allora sta in _forse)
+## Le altre si rileggono una volta ogni tanti giri.
+const RADE := 8
 # Quello che si dimentica quando un nodo viene liberato (morte e ripartenza, zone scaricate): senza, a ogni ripartenza
 # restavano 2.400 geometrie, 287 luci e 89 materiali della sala vecchia, +4 MB e +91 oggetti per morte
 # (test_memoria_morti, 28 ottobre). Ogni geometria si ricorda i materiali che ha messo in [member _materiali], e un
@@ -100,19 +109,36 @@ func imposta(f: float) -> void:
 func _process(_delta: float) -> void:
 	if not _collegato:
 		return
-	# i materiali cambiano anche senza nodi nuovi (una lampada spenta e riaccesa, un material_override, una
-	# lampada accesa dopo): si rileggono 300 geometrie per fotogramma, a giro
+	# i materiali cambiano anche senza nodi nuovi (una lampada spenta e riaccesa, un material_override, una lampada accesa dopo). Si
+	# rileggono a giro: tutte la prima volta, poi in 8 fotogrammi quelle che possono essere lampade e con comodo le altre, che nella sala
+	# sono quasi tutte
 	var n := mini(300, _geometrie.size())
 	for k in n:
 		if _geometrie.is_empty():
 			break
-		_prossima = (_prossima + 1) % _geometrie.size()
+		_prossima += 1
+		if _prossima >= _geometrie.size():
+			_prossima = 0
+			_giro += 1
 		var g = _geometrie[_prossima]
 		if not is_instance_valid(g):
 			_dimentica(_prossima)
 			continue
 		# (fuori dall'albero, per esempio la sala vecchia mentre si ricarica, la posizione non si legge)
-		if (g as GeometryInstance3D).is_inside_tree():
+		if ((_prossima + _giro) % RADE == 0 or not _guardate.has(_id_geometrie[_prossima])) and (g as GeometryInstance3D).is_inside_tree():
+			_materiali_di(g)
+			_forse_lampada(g)
+	for k in ceili(_forse.size() / 8.0):
+		_prossima_forse += 1
+		if _prossima_forse >= _forse.size():
+			_prossima_forse = 0
+		if _forse.is_empty():
+			break
+		var g = _forse[_prossima_forse]
+		if not is_instance_valid(g):
+			_forse[_prossima_forse] = _forse[-1]
+			_forse.pop_back()
+		elif (g as GeometryInstance3D).is_inside_tree():
 			_materiali_di(g)
 	# le luci liberate (applica le toglie solo quando si disegna)
 	for i in range(_luci.size() - 1, -1, -1):
@@ -125,6 +151,7 @@ func _process(_delta: float) -> void:
 	for id in _luci_morte():
 		_visti.erase(id)
 		_esclusi_cache.erase(id)
+		_nomi.erase(id)
 
 
 ## Gli id delle luci raccolte che non ci sono più (si tengono a parte: un oggetto liberato non ha più il suo id).
@@ -156,6 +183,7 @@ func _dimentica(i: int) -> void:
 	_id_geometrie.remove_at(_id_geometrie.size() - 1)
 	_visti.erase(id)
 	_esclusi_cache.erase(id)
+	_guardate.erase(id)
 	for mid in _mat_di.get(id, []):
 		_usi[mid] = int(_usi.get(mid, 1)) - 1
 		if int(_usi[mid]) <= 0:
@@ -188,8 +216,10 @@ func applica() -> void:
 		var f := _fattore_di(l) * prova
 		if is_equal_approx(f, 1.0):
 			continue
-		_base_luci.append([l, l.light_energy])
-		l.light_energy *= f
+		var e := l.light_energy
+		_base_luci.append(l)
+		_base_energie.append(e)
+		l.light_energy = e * f
 	for i in range(_materiali.size() - 1, -1, -1):
 		var m := _materiali[i]
 		if m == null:
@@ -197,8 +227,10 @@ func applica() -> void:
 			continue
 		if not m.emission_enabled or not is_bianca(m.emission):
 			continue
-		_base_materiali.append([m, m.emission_energy_multiplier])
-		m.emission_energy_multiplier *= fattore
+		var e := m.emission_energy_multiplier
+		_base_materiali.append(m)
+		_base_emissioni.append(e)
+		m.emission_energy_multiplier = e * fattore
 	var gi_visti := {}
 	for i in range(_gi.size() - 1, -1, -1):
 		if not is_instance_valid(_gi[i]):
@@ -222,24 +254,39 @@ func _fattore_di(l: Light3D) -> float:
 		return LuceDiLei.pulsa(float(l.get_meta(&"luce_cuore")), 1.0)
 	if l.get_meta(&"ruolo_luce", &"pratica") != &"pratica":
 		return 1.0
-	if not is_bianca(l.light_color) or _esclusa(l) or _nome_colorato(l.name):
+	if not is_bianca(l.light_color) or _esclusa(l) or _luce_colorata(l):
 		return 1.0
 	return fattore
 
 
+var _nomi := {}                     # luce (instance id) -> [nome, ha un colore nel nome]
+
+
+## Il nome di una luce ha un colore? (si riguarda solo se il nome cambia: farlo a ogni fotogramma per ogni luce era metà del lavoro)
+func _luce_colorata(l: Light3D) -> bool:
+	var id := l.get_instance_id()
+	var q: Variant = _nomi.get(id)
+	if q == null or (q as Array)[0] != l.name:
+		q = [l.name, _nome_colorato(l.name)]
+		_nomi[id] = q
+	return (q as Array)[1]
+
+
 ## Dopo il disegno: le basi (gli script trovano sempre i loro valori).
 func ripristina() -> void:
-	for b in _base_luci:
-		if is_instance_valid(b[0]):
-			(b[0] as Light3D).light_energy = b[1]
-	for b in _base_materiali:
-		if b[0]:
-			(b[0] as BaseMaterial3D).emission_energy_multiplier = b[1]
+	for i in _base_luci.size():
+		if is_instance_valid(_base_luci[i]):
+			(_base_luci[i] as Light3D).light_energy = _base_energie[i]
+	for i in _base_materiali.size():
+		if _base_materiali[i]:
+			(_base_materiali[i] as BaseMaterial3D).emission_energy_multiplier = _base_emissioni[i]
 	for b in _base_gi:
 		if b[0]:
 			(b[0] as VoxelGIData).energy = b[1]
 	_base_luci.clear()
+	_base_energie.clear()
 	_base_materiali.clear()
+	_base_emissioni.clear()
 	_base_gi.clear()
 
 
@@ -309,6 +356,29 @@ func _materiali_di(g: GeometryInstance3D) -> void:
 			_visti[b.get_instance_id()] = true
 			_materiali.append(b)
 			_usa(gid, b.get_instance_id())
+
+
+## Mette [param g] fra quelle da rileggere in fretta se può essere una lampada (le stesse regole di [method _materiali_di], senza guardare
+## se adesso è accesa). Un nome o una luce vicina possono arrivare dopo: per questo si riguarda anche a giro.
+func _forse_lampada(g: GeometryInstance3D) -> void:
+	var id := g.get_instance_id()
+	if _guardate.get(id, false):
+		return
+	var si := not _esclusa(g) and (_anche(g.name) or _lampada(g))
+	if not si and not _esclusa(g):
+		var mats: Array = [g.material_override, g.material_overlay]
+		if g is MeshInstance3D and (g as MeshInstance3D).mesh:
+			var mi := g as MeshInstance3D
+			for s in mi.mesh.get_surface_count():
+				mats.append(mi.get_surface_override_material(s))
+				mats.append(mi.mesh.surface_get_material(s))
+		for m in mats:
+			if m is BaseMaterial3D and (_nome_da_lampada((m as BaseMaterial3D).resource_name) or _anche((m as BaseMaterial3D).resource_name)):
+				si = true
+				break
+	_guardate[id] = si
+	if si:
+		_forse.append(g)
 
 
 ## La geometria [param gid] usa il materiale raccolto [param mid] (una volta sola per coppia).
