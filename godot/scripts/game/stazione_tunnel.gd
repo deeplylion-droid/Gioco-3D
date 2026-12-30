@@ -235,8 +235,8 @@ func _guscio() -> void:
 func _mat_pavimento() -> Material:
 	var m := (sala.mat_graniglia as ShaderMaterial).duplicate() as ShaderMaterial
 	m.resource_name = "graniglia_stazione"
-	m.set_shader_parameter(&"albedo_tint", Color(0.50, 0.53, 0.55))
-	m.set_shader_parameter(&"base_wetness", 0.60)
+	m.set_shader_parameter(&"albedo_tint", Color(0.80, 0.81, 0.80))
+	m.set_shader_parameter(&"base_wetness", 0.50)
 	m.set_shader_parameter(&"puddle_amount", 0.42)
 	m.set_shader_parameter(&"puddle_scale", 0.34)
 	return m
@@ -244,8 +244,8 @@ func _mat_pavimento() -> Material:
 
 ## Lamiera verniciata che ha bevuto per trent'anni: ruggine dai giunti, colature, e in basso le righe dove si è fermato il mare.
 static func _mat_parete() -> Material:
-	return Superfici.materiale("vernice", "tunnel", {"tinta": Color(0.150, 0.190, 0.180), "lucido": -0.20, "pannelli": true, "usura": 0.016,
-			"ferro_sparso": 0.70, "tinta_ferro": Color(0.33, 0.150, 0.075), "forza_acqua": 1.7, "marea": Vector4(Y + 0.62, Y + 0.38, Y + 1.10, -1000.0)})
+	return Superfici.materiale("vernice", "tunnel", {"tinta": Color(0.270, 0.310, 0.295), "lucido": -0.20, "pannelli": true, "usura": 0.016,
+			"ferro_sparso": 0.70, "tinta_ferro": Color(0.42, 0.190, 0.090), "forza_acqua": 1.7, "marea": Vector4(Y + 0.62, Y + 0.38, Y + 1.10, -1000.0)})
 
 
 static func _mat_ferro() -> Material:
@@ -608,11 +608,29 @@ func _fai_lanterna(dove: Vector3) -> void:
 	_lanterna.light_color = Color(1.0, 0.70, 0.36)
 	_lanterna.light_energy = LUCE
 	_lanterna.omni_range = 7.0
-	_lanterna.omni_attenuation = 1.6
+	_lanterna.omni_attenuation = 1.5
 	_lanterna.shadow_enabled = true
 	_lanterna.set_meta(&"risveglio_ignora", true)
 	n.add_child(_lanterna)
 	_lanterna.position.y = 0.11
+	var mare := OmniLight3D.new()
+	mare.name = "LuceMare"
+	mare.light_color = Color(0.28, 0.50, 0.95)
+	mare.light_energy = MARE
+	mare.omni_range = 8.0
+	mare.omni_attenuation = 1.1
+	mare.light_specular = 0.7
+	mare.light_volumetric_fog_energy = 0.4
+	mare.set_meta(&"risveglio_ignora", true)
+	add_child(mare)
+	mare.position = Vector3(MX - FONDA - 0.5, Y + 2.7, CZ - 1.0)
+	# la polvere nella pozza di luce: fuori di lì non si vede, perché non c'è niente che la accenda
+	var pv := Pulviscolo.new()
+	pv.name = "Pulviscolo"
+	pv.volume = Vector3(3.6, 2.4, 3.6)
+	pv.densita = 1.6
+	n.add_child(pv)
+	pv.position.y = -0.4
 	# da fuori, dal mare, un alone caldo: la campana si vede da lontano, dal vetro prima (dentro non c'è)
 	var ma := StandardMaterial3D.new()
 	ma.resource_name = "alone_stazione"
@@ -658,7 +676,9 @@ func _fai_lanterna(dove: Vector3) -> void:
 
 
 ## Quanto accende la lanterna: si vede il 40%, come tutte le bianco-calde. Fa una pozza sotto di sé e basta.
-const LUCE := 2.2
+const LUCE := 5.6
+## Il mare di notte, dietro il vetro in fondo: l'unica luce fredda. Non arriva alla parete del quadro.
+const MARE := 1.6
 const ACCESA := 1.15
 ## Appesa sopra la vasca con la sua catena, col fondo a tanto dal pavimento (lì sotto non ci si passa).
 const LANTERNA_Y := 1.72
@@ -891,8 +911,8 @@ func _segnaposti() -> void:
 	var z := ZonaNebbiaViola.new()
 	z.name = "NebbiaViolaStazione"
 	z.quota = Y
-	z.aria = 0.25
-	z.alone = 0.7
+	z.aria = 0.10
+	z.alone = 0.2
 	for q: AABB in [AABB(Vector3(MX - FONDA - 0.2, Y - 0.4, CZ - LUNGA - 0.2), Vector3(FONDA + 0.5, CIMA + 0.6, LUNGA * 2.0 + 0.4)),
 			AABB(Vector3(MX, Y - 0.4, 54.2), Vector3(5.0, 2.8, 12.6))]:
 		var cs := CollisionShape3D.new()

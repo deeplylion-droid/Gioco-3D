@@ -15,13 +15,20 @@ const QUOTE := {&"inizio": 5.0, &"pedana": 4.2, &"passata_a": 3.2, &"bivio": 1.8
 const DISCO := 3.9
 ## La brace: quanto accende (piena col sole alto, poi sempre meno), fin dove, di che colore. Il colpo del faro caduto è appena più forte della
 ## brace bassa: dura un secondo, ed è l'unica luce che c'è.
-const LUCE := 5.0
-const LUCE_BASSA := 3.2
-const LUCE_PROVA := 4.0
+const LUCE := 8.0
+const LUCE_BASSA := 5.5
+const LUCE_PROVA := 5.0
 const PORTATA := 26.0
+## Nel colpo la luce arriva dappertutto, fino alla terrazza.
+const PORTATA_PROVA := 46.0
 const ROSSO := Color(1.0, 0.28, 0.06)
 const ROSSO_BASSO := Color(1.0, 0.17, 0.035)
 const PERNO := 12.0
+## Spento il sole, resta la notte che entra dal boccaporto dietro la tela: fredda, appena quanto basta a staccare le sagome. Gli occhi ci
+## mettono qualche secondo ad abituarsi, e ogni colpo di luce li acceca di nuovo.
+const LUNA := 2.0
+const ABITUA := 5.0
+const ABITUA_DOPO := 2.4
 ## Che cosa si vede controluce nel lampo: la catena tesa, il bambino che la tira, il bambino in piedi con la catena rotta.
 const PASSERELLA_BASSA := 0.85    # dove poggia i piedi: le stesse quote della passerella in cielo_rapide.gdshaderinc
 const PASSERELLA_ALTA := 4.6
@@ -46,6 +53,11 @@ var _tw_prova: Tween
 var _lampo := 0.0
 var _tw_lampo: Tween
 var _luce_lampo: OmniLight3D
+var _luce_luna: OmniLight3D
+## Quanto gli occhi si sono abituati al buio (0-1), e quanto si è al chiuso (dentro il vulcano la luce del boccaporto non arriva).
+var occhi := 0.0
+var chiuso := 0.0
+var _al_buio := 0.0
 var _sagoma := Vector4(5.6, 0.0, 0.0, 1.0)      # w: +1, il busto va via dal sole (tira lui)
 
 
@@ -77,6 +89,16 @@ func _ready() -> void:
 	_luce_lampo.visible = false
 	_luce_lampo.set_meta(&"risveglio_ignora", true)
 	add_child(_luce_lampo)
+	_luce_luna = OmniLight3D.new()
+	_luce_luna.name = "LuceBoccaporto"
+	_luce_luna.light_color = Color(0.45, 0.62, 1.0)
+	_luce_luna.omni_range = 40.0
+	_luce_luna.omni_attenuation = 0.8
+	_luce_luna.light_specular = 0.6
+	_luce_luna.light_volumetric_fog_energy = 0.6
+	_luce_luna.visible = false
+	_luce_luna.set_meta(&"risveglio_ignora", true)
+	add_child(_luce_luna)
 	_applica()
 
 
@@ -93,11 +115,14 @@ func scendi_a(q: float) -> bool:
 
 ## Subito a [param q], senza scatto (checkpoint, scatti).
 func metti(q: float, n := 0.0) -> void:
+	_ferma_prova()
 	quota = q
 	_meta = q
 	_t = 1.0
 	notte = n
 	forza = 1.0 - n
+	occhi = n
+	_al_buio = 0.0
 	_applica()
 
 
@@ -115,6 +140,8 @@ func cadi() -> void:
 	tw.tween_callback(func() -> void:
 		notte = 1.0
 		forza = 0.0
+		occhi = 0.0
+		_al_buio = -ABITUA_DOPO
 		_applica()
 		caduto.emit())
 
@@ -216,6 +243,13 @@ func _process(delta: float) -> void:
 		# (uno scatto di catena: parte di colpo, passa oltre di poco e torna)
 		var k := 1.0 - pow(1.0 - _t, 3.0) + 0.06 * sin(_t * PI)
 		quota = lerpf(_da, _meta, k)
+	if notte > 0.5:
+		if maxf(_prova, _lampo) > 0.3:
+			_al_buio = 0.0
+			occhi = minf(occhi, 0.25)
+		_al_buio += delta
+		if _al_buio > 0.0:
+			occhi = minf(occhi + delta / ABITUA, 1.0)
 	_applica()
 
 
@@ -231,10 +265,18 @@ func _applica() -> void:
 	luce.position = Vector3(c.x + cos(a) * r, quota, c.y + sin(a) * r)
 	var mira := Vector3(17.0, minf(0.2, quota - 1.2), 3.0)
 	_luce_lampo.position = Vector3(c.x + cos(a) * 19.0, 5.5, c.y + sin(a) * 19.0)
+	_luce_luna.position = _luce_lampo.position
+	var luna := notte * smoothstep(0.0, 1.0, occhi)
+	_luce_luna.light_energy = LUNA * luna * (1.0 - chiuso)
+	_luce_luna.visible = _luce_luna.light_energy > 0.01
 	luce.basis = Basis.looking_at(mira - luce.position, Vector3.UP)
 	luce.light_color = ROSSO.lerp(ROSSO_BASSO, smoothstep(0.0, 0.9, o))
 	luce.light_energy = lerpf(LUCE, LUCE_BASSA, o) * forza if notte < 0.5 else LUCE_PROVA * _prova
 	luce.visible = luce.light_energy > 0.01
+	# (la portata si tocca solo quando cambia: a ogni cambio l'ombra si ridisegna)
+	var fin_dove := PORTATA if notte < 0.5 else PORTATA_PROVA
+	if luce.spot_range != fin_dove:
+		luce.spot_range = fin_dove
 	# (nel colpo la tela si rivede tutta, per un secondo)
 	var acceso := maxf(forza, _prova)
 	var buio := notte * (1.0 - _prova)
@@ -242,6 +284,7 @@ func _applica() -> void:
 		m.set_shader_parameter(&"rap_sole", Vector4(angolo, quota, DISCO, acceso))
 		m.set_shader_parameter(&"rap_ora", o)
 		m.set_shader_parameter(&"rap_notte", buio)
+		m.set_shader_parameter(&"rap_luna", luna)
 		m.set_shader_parameter(&"rap_lampo", _lampo)
 		m.set_shader_parameter(&"rap_prova", _prova)
 		m.set_shader_parameter(&"rap_pende", pende)

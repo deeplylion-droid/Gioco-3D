@@ -56,8 +56,9 @@ func _materiali() -> void:
 		m.set_shader_parameter(&"rap_origine", global_position)
 	aggiorna_pozze()
 	_legno = StandardMaterial3D.new()
-	_legno.albedo_color = Color(0.30, 0.19, 0.11)
-	_legno.roughness = 0.62
+	# (assi sbiancate dal sale: la gabbia sopra la galleria le accende, e chi esce vede dove mette i piedi)
+	_legno.albedo_color = Color(0.41, 0.35, 0.29)
+	_legno.roughness = 0.55
 	_legno.normal_enabled = true
 	_legno.normal_texture = load("res://assets/fiume_lento/texture/cemento_nrm.jpg")
 	_legno.uv1_triplanar = true
@@ -72,8 +73,43 @@ func _roccia() -> void:
 	var s := (load(RES + "roccia_rapide.glb") as PackedScene).instantiate() as Node3D
 	s.name = "Roccia"
 	add_child(s)
-	for m in s.find_children("*", "MeshInstance3D", true, false):
-		(m as MeshInstance3D).material_override = m_roccia
+	for m: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
+		m.material_override = m_roccia
+		if String(m.name).begins_with("roccia_dentro"):
+			_dentro = m
+	_occlusore_del_vulcano()
+	vulcano_da_vicino(false)
+
+
+## L'interno del vulcano (sessantacinquemila triangoli) si disegna fine solo nel giro: di giorno da fuori se ne vede appena il buio delle due
+## bocche. E il cono, visto da fuori, copre quello che gli sta dietro: chi è dentro invece deve vedere fuori dalle bocche.
+var _dentro: MeshInstance3D
+var _occlusore: OccluderInstance3D
+
+
+func vulcano_da_vicino(si: bool) -> void:
+	if _dentro:
+		_dentro.lod_bias = 1.0 if si else 0.15
+	_occlusore.visible = not si
+
+
+## Un cono di dodici lati, un metro più piccolo della roccia: comincia sopra le bocche e finisce sotto l'orlo.
+func _occlusore_del_vulcano() -> void:
+	var punti := PackedVector3Array()
+	var indici := PackedInt32Array()
+	const N := 12
+	for q: Vector2 in [Vector2(6.1, 0.7), Vector2(1.7, 6.2)]:
+		for i in N:
+			punti.append(PiantaRapide.pol(360.0 * i / N, q.x, q.y))
+	for i in N:
+		var j := (i + 1) % N
+		indici.append_array([i, j, N + i, j, N + j, N + i])
+	var o := ArrayOccluder3D.new()
+	o.set_arrays(punti, indici)
+	_occlusore = OccluderInstance3D.new()
+	_occlusore.name = "Occlusore"
+	_occlusore.occluder = o
+	add_child(_occlusore)
 
 
 ## Il foglio accanto all'uscita: due omini attaccati alla stessa catena, uno ha la testa quadrata, l'altro è arancione.
@@ -296,7 +332,7 @@ func _torce() -> void:
 			o.name = "LuceTorcia"
 			o.light_color = Color(1.0, 0.36, 0.10)
 			o.light_energy = LUCE_TORCIA
-			o.omni_range = 5.5
+			o.omni_range = 6.5
 			o.omni_attenuation = 1.3
 			o.light_volumetric_fog_energy = 1.5
 			o.position = torce[-1] + Vector3.UP * 0.15
@@ -314,15 +350,22 @@ func _torce() -> void:
 	var o := OmniLight3D.new()
 	o.name = "RiverberoIngresso"
 	o.light_color = Color(1.0, 0.24, 0.05)
-	o.light_energy = LUCE_TORCIA
+	o.light_energy = RIVERBERO
 	o.omni_range = 5.5
 	o.omni_attenuation = 1.2
 	o.position = Vector3(3.3, 0.55, 3.1)
+	# la polvere dove passa quel filo di luce
+	var pv := Pulviscolo.new()
+	pv.name = "PulviscoloIngresso"
+	pv.volume = Vector3(4.6, 1.9, 2.0)
+	pv.densita = 1.8
+	add_child(pv)
+	pv.position = Vector3(3.8, 1.1, 3.1)
 	o.distance_fade_enabled = true
 	o.distance_fade_begin = 16.0
 	o.set_meta(&"risveglio_ignora", true)
 	add_child(o)
-	_luci_torce.append(o)
+	_riverbero = o
 	m_acqua.set_shader_parameter(&"torce", v)
 
 
@@ -598,32 +641,100 @@ const LUCINE_VIVE := [[0, 0.62, Color(1.0, 0.50, 0.16), "ambra"], [1, 0.38, Colo
 const PALO_MEZZO := Vector3(29.9, 4.0, 5.6)
 const PALO_A := Vector3(24.8, 3.6, -5.9)
 const PALO_B := Vector3(33.6, 4.2, -5.0)
-## Le rosse d'emergenza, quelle della sala: una sul palo in mezzo, fra il vulcano e la cengia, una sulla parete della gola, sopra l'imbarco.
-## Spente finché c'è il sole; tornano con la corrente del cratere (GiroRapide).
+## Le lampade d'emergenza, le stesse della sala: una ogni dodici-quindici metri, sul punto dove si va. Una gabbia sopra la bocca della galleria,
+## alle spalle di chi esce sulla pedana; una rossa sul palo in mezzo (la si vede già dalla curva: di lì passa la strada alta); una sul muro in
+## faccia alla bocca della gola; una in fondo, sopra l'imbarco. Il faro cadendo se le porta via: le rosse tornano con la corrente del cratere
+## (GiroRapide), la gabbia no.
 var _rosse: Array[OmniLight3D] = []
+var _gabbia: SpotLight3D
+var _globo: StandardMaterial3D
+## Quanto è acceso il vetro di una lampada a gabbia.
+const GLOBO := 2.2
+## (si vede il 40%, come tutte le bianco-calde)
+const GABBIA := 5.0
 
 
-func _lampade_rosse() -> void:
+func _lampade() -> void:
+	# sopra l'arco della galleria, verso la pedana (qui la roccia è quasi piana: la gobba più alta sporge di otto centimetri)
+	var h := _muro(Vector3(9.4, 3.2, 3.2), Vector3(-1, 0, 0), 4.0)
+	if not h.is_empty():
+		var l := gabbia_a_muro(self, "LampadaGabbiaPedana", h[0], h[1], 0.09)
+		_globo = (l.find_child("globo", true, false) as MeshInstance3D).material_override
+		# (un cono e non una sfera: dietro c'è la galleria, e senza ombre la luce passava la roccia)
+		_gabbia = SpotLight3D.new()
+		_gabbia.name = "LuceGabbia"
+		_gabbia.light_color = Color(1.0, 0.76, 0.50)
+		_gabbia.light_energy = GABBIA
+		_gabbia.spot_range = 12.0
+		_gabbia.spot_attenuation = 1.3
+		_gabbia.spot_angle = 78.0
+		_gabbia.spot_angle_attenuation = 0.5
+		_gabbia.light_volumetric_fog_energy = 1.2
+		_gabbia.position = l.position + (h[1] as Vector3) * 0.62 + Vector3.DOWN * 0.12
+		_gabbia.basis = Basis.looking_at(Vector3(3.4, -2.5, -2.6), Vector3.UP)
+		_gabbia.set_meta(&"risveglio_ignora", true)
+		add_child(_gabbia)
 	# sul palo di mezzo, dalla parte della strada
 	var q := PALO_MEZZO + Vector3.DOWN * 1.15
-	var l := LampadaMuro.monta(self, q, Vector3(1.0, -0.35, 0.55), true, 0.056)
-	l.name = "LampadaRossaPalo"
-	_rosse.append(_rossa(l.position + Vector3(0.30, -0.12, 0.17)))
-	# in fondo alla gola: la parete di fuori, sopra la testa, dove si vede dall'imbarco
-	var o := global_position
-	var da := o + Vector3(19.4, -0.15, 25.6)
-	for verso: Vector3 in [Vector3(-0.15, 0, 1), Vector3(-0.7, 0, 0.7), Vector3(0.3, 0, 1)]:
-		var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(da, da + verso.normalized() * 6.0, Layers.WORLD))
+	var lp := LampadaMuro.monta(self, q, Vector3(1.0, -0.35, 0.55), true, 0.056)
+	lp.name = "LampadaRossaPalo"
+	_rosse.append(_rossa(lp.position + Vector3(0.30, -0.12, 0.17)))
+	# in faccia alla bocca della gola: si vede dalla spiaggia e dalla cengia, è lì che si va (mezzo metro sopra il tubo di bambù)
+	h = _muro(Vector3(33.0, 1.7, 21.8), Vector3(0.77, 0, 0.635), 4.0)
+	if not h.is_empty():
+		var l := LampadaMuro.monta(self, h[0] + h[1] * 0.01, h[1] + Vector3.DOWN * 0.35)
+		l.name = "LampadaRossaBocca"
+		_rosse.append(_rossa(h[0] + h[1] * 0.42 + Vector3.DOWN * 0.12))
+	# in fondo alla gola: la parete di fuori, sopra la testa e sopra il tubo, dove si vede dall'imbarco
+	for verso: Vector3 in [Vector3(0.3, 0, 1), Vector3(-0.15, 0, 1)]:
+		h = _muro(Vector3(19.4, 0.3, 25.6), verso, 6.0)
 		if h.is_empty():
 			continue
-		var n: Vector3 = h["normal"]
-		var p: Vector3 = h["position"] - o
-		var fuori := Vector3(n.x, 0.0, n.z).normalized()
-		l = LampadaMuro.monta(self, p + fuori * 0.01, fuori + Vector3.DOWN * 0.35)
+		var l := LampadaMuro.monta(self, h[0] + h[1] * 0.01, h[1] + Vector3.DOWN * 0.35)
 		l.name = "LampadaRossaGola"
-		_rosse.append(_rossa(p + fuori * 0.42 + Vector3.DOWN * 0.12))
+		_rosse.append(_rossa(h[0] + h[1] * 0.42 + Vector3.DOWN * 0.12))
 		break
-	rosse(0.0)
+
+
+## La lampada a gabbia della sala su un muro: [param p] un punto del muro, [param fuori] verso la stanza. Sulla roccia, che è a gobbe, sta su
+## una piazzola di cemento che sporge di [param sporge] m e le copre.
+func gabbia_a_muro(padre: Node3D, nome: String, p: Vector3, fuori: Vector3, sporge := 0.0) -> Node3D:
+	var n := Vector3(fuori.x, 0.0, fuori.z).normalized()
+	var l := (load("res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
+	l.name = nome
+	l.transform = Transform3D(Basis.looking_at(-n, Vector3.UP), p + n * (sporge + 0.001))
+	padre.add_child(l)
+	for g: GeometryInstance3D in l.find_children("*", "GeometryInstance3D", true, false):
+		g.lod_bias = 0.5
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var vetro := StandardMaterial3D.new()
+	vetro.resource_name = "globo_gabbia"
+	vetro.albedo_color = Color(0.30, 0.24, 0.17)
+	vetro.roughness = 0.35
+	vetro.emission_enabled = true
+	vetro.emission = Color(1.0, 0.76, 0.50)
+	vetro.emission_energy_multiplier = GLOBO
+	(l.find_child("globo", true, false) as MeshInstance3D).material_override = vetro
+	if sporge > 0.0:
+		var cemento := StandardMaterial3D.new()
+		cemento.albedo_color = Color(0.33, 0.32, 0.30)
+		cemento.roughness = 0.95
+		cemento.normal_enabled = true
+		cemento.normal_texture = load("res://assets/fiume_lento/texture/cemento_nrm.jpg")
+		var b := BoxMesh.new()
+		b.size = Vector3(0.40, 0.50, 0.24)
+		_mesh(b, cemento, Vector3(0.0, 0.0, -b.size.z * 0.5), false, l).name = "Piazzola"
+	return l
+
+
+## Il muro di roccia da [param da] verso [param verso], entro [param quanto] metri: [punto (R), verso fuori (in piano)], o niente.
+func _muro(da: Vector3, verso: Vector3, quanto: float) -> Array:
+	var o := global_position
+	var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(o + da, o + da + verso.normalized() * quanto, Layers.WORLD))
+	if h.is_empty():
+		return []
+	var n: Vector3 = h["normal"]
+	return [h["position"] - o, Vector3(n.x, 0.0, n.z).normalized()]
 
 
 func _rossa(dove: Vector3) -> OmniLight3D:
@@ -639,17 +750,25 @@ func _rossa(dove: Vector3) -> OmniLight3D:
 	return o
 
 
-## Quanto sono accese le rosse (0-1).
-func rosse(k: float) -> void:
+## Quanto sono accese le rosse (0-1), e la gabbia della pedana ([param gabbia], di serie uguale).
+func rosse(k: float, gabbia := -1.0) -> void:
 	for o in _rosse:
 		o.light_energy = GiroRapide.ROSSA * k
 		o.visible = k > 0.01
+	if _gabbia:
+		var g := k if gabbia < 0.0 else gabbia
+		_gabbia.light_energy = GABBIA * g
+		_gabbia.visible = g > 0.01
+		_globo.emission_energy_multiplier = GLOBO * g
 
 
-const LUCE_TORCIA := 0.6
+## Quanto illumina una torcia: la parete accanto si deve accendere quanto la fiamma. E quanto il riverbero nella galleria d'ingresso.
+const LUCE_TORCIA := 1.9
+const RIVERBERO := 2.2
 ## Una torcia su tre brucia ancora: dietro R4, sulla spiaggia, al gomito della gola, all'imbarco.
 const TORCE_VIVE := [1, 4, 8, 11]
 var _luci_torce: Array[OmniLight3D] = []
+var _riverbero: OmniLight3D
 var _v_torce := PackedVector4Array()
 
 
@@ -662,3 +781,5 @@ func fuoco(k: float) -> void:
 	for o in _luci_torce:
 		o.light_energy = LUCE_TORCIA * k
 		o.visible = k > 0.01
+	_riverbero.light_energy = RIVERBERO * k
+	_riverbero.visible = k > 0.01

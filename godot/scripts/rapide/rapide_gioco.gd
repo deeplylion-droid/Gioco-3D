@@ -50,6 +50,8 @@ var nastro: NastroRapide
 ## Quanto dura la vacanza prima che lei arrivi, per chi se la prende (s), e quanto sono accese le lucine intanto.
 const VACANZA := 40.0
 const LUCINE_DI_GIORNO := 0.45
+## Le rosse d'emergenza col sole su: un po' meno che nella notte, che la cosa più chiara resti il disco.
+const ROSSE_DI_GIORNO := 0.72
 ## Il faro caduto prova a ripartire: la prima volta quando dalla terrazza ci si volta a guardare (o dopo [constant PRIMA_PROVA] s), poi ogni tanto.
 const PRIMA_PROVA := 7.0
 const OGNI_PROVA := Vector2(25.0, 40.0)
@@ -78,7 +80,7 @@ func _ready() -> void:
 		await respiro()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	for f: Callable in [guscio._torce, guscio.lucine, guscio._giungla, guscio._lampade_rosse, _specchi]:
+	for f: Callable in [guscio._torce, guscio.lucine, guscio._giungla, guscio._lampade, _specchi]:
 		await f.call()
 		await respiro()
 	sole = SoleFinto.new()
@@ -120,6 +122,7 @@ func _ready() -> void:
 	_ripartenze()
 	await respiro()
 	guscio.accendi_lucine(LUCINE_DI_GIORNO)
+	guscio.rosse(ROSSE_DI_GIORNO, 1.0)
 	# le orme piccole, bagnate, nella gola d'ingresso: vanno dove vai tu (racconto)
 	# (asciugandosi hanno lasciato il sale, come sul terzo scoglio: scure e bagnate, su questa roccia, non si leggevano)
 	for d: Decal in Contrassegni.orme(self, Vector3(1.3, 0.0, 0.25), Vector3(2.35, 0.0, 2.2), true):
@@ -198,6 +201,7 @@ func load_state(d: Dictionary) -> void:
 	if bool(d.get("giro", false)):
 		sole.metti(SoleFinto.SU_DI_NUOVO, 1.0)
 		fa_notte()
+		guscio.vulcano_da_vicino(false)
 		giro.gia_fatto()
 	else:
 		sole.metti(float(d.get("sole", 5.0)))
@@ -508,6 +512,7 @@ func chiama_a(p: Vector3) -> void:
 func fa_notte() -> void:
 	if _viola:
 		_viola.set_deferred(&"disabled", false)
+	guscio.vulcano_da_vicino(true)
 
 
 func _nebbia(volume: AABB) -> void:
@@ -515,7 +520,7 @@ func _nebbia(volume: AABB) -> void:
 	z.name = "NebbiaViola"
 	z.quota = global_position.y - 2.6
 	z.aria = 0.6
-	z.alone = 0.8
+	z.alone = 0.45
 	_viola = CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = volume.size
@@ -588,6 +593,7 @@ func festa(accesa: bool) -> void:
 
 ## In cima: le rapide sono piene, rosa da sotto; e dietro la tela, uno scatto alla volta, qualcuno tira su il sole, spento.
 func dopo_il_giro() -> void:
+	guscio.vulcano_da_vicino(false)
 	sole.torna_su(ceili((SoleFinto.SU_DI_NUOVO - sole.quota) / 0.75), 1.6)
 	# lei è tornata nella laguna: il rosa da sotto, e i cinque fenicotteri del colore giusto
 	luce_di_scena(LEI_GUARDA[0] + Vector3.DOWN * 0.4, 0.7, 0.0)

@@ -37,6 +37,7 @@ func costruisci(guscio: GuscioRapide, colore: Color) -> void:
 	g.material_override = fondo
 	g.position.y = 0.17
 	g.name = "Fondo"
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(g)
 	var c := CollisionShape3D.new()
 	var cs := CylinderShape3D.new()

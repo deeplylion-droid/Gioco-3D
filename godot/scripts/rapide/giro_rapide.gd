@@ -22,9 +22,9 @@ const CRATERE := 4.4
 const ONDA := 5.2
 const VELOCITA_ONDA := 5.5
 ## Quanto accendono il cratere, la bocca del vulcano e il suo riverbero nella gola (scheda dello stile, 6).
-const LAVA := 2.0
-const BOCCA := 1.6
-const GOLA := 1.0
+const LAVA := 3.2
+const BOCCA := 3.6
+const GOLA := 2.2
 ## Il giro (s): vedi _tabella.
 const TOCCA := 15.1
 const SPINTA := 20.5
@@ -95,11 +95,11 @@ func prepara(z: RapideGioco) -> void:
 	await z.respiro()
 	await _nastro_e_balcone()
 	await z.respiro()
-	# (niente ombre: la prima sta chiusa dentro il vulcano e arriva a dieci metri, la seconda e la terza a otto)
+	# (niente ombre: la prima sta chiusa dentro il vulcano, le altre due sono riverberi e arrivano a pochi metri)
 	luce_lava = OmniLight3D.new()
 	luce_lava.name = "LuceCratere"
 	luce_lava.light_color = Color(1.0, 0.20, 0.05)
-	luce_lava.omni_range = 10.0
+	luce_lava.omni_range = 12.0
 	luce_lava.omni_attenuation = 1.5
 	luce_lava.light_volumetric_fog_energy = 2.0
 	luce_lava.set_meta(&"risveglio_ignora", true)
@@ -108,7 +108,8 @@ func prepara(z: RapideGioco) -> void:
 	luce_bocca = OmniLight3D.new()
 	luce_bocca.name = "LuceBocca"
 	luce_bocca.light_color = Color(1.0, 0.19, 0.045)
-	luce_bocca.omni_range = 8.0
+	luce_bocca.omni_range = 12.0
+	luce_bocca.light_volumetric_fog_energy = 2.5
 	luce_bocca.omni_attenuation = 1.3
 	luce_bocca.position = Vector3(13.7, 0.6, 18.6)
 	luce_bocca.visible = false
@@ -118,7 +119,7 @@ func prepara(z: RapideGioco) -> void:
 	luce_gola = OmniLight3D.new()
 	luce_gola.name = "LuceGola"
 	luce_gola.light_color = Color(1.0, 0.21, 0.06)
-	luce_gola.omni_range = 8.0
+	luce_gola.omni_range = 10.0
 	luce_gola.omni_attenuation = 1.3
 	luce_gola.position = Vector3(26.0, 3.2, 24.4)
 	luce_gola.visible = false
@@ -315,6 +316,7 @@ func _acqua_del_giro() -> void:
 	fondo.material_override = zona.guscio.m_acqua
 	fondo.position = Vector3(28.8, -5.9, -10.05)
 	fondo.name = "Acqua_fondo"
+	fondo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(fondo)
 	var gorgo := MeshInstance3D.new()
 	gorgo.name = "Acqua_gorgo"
@@ -396,14 +398,14 @@ func _nastro_e_balcone() -> void:
 			_rossa_nastro = _luce_rossa(lm.position + Vector3(0, -0.15, 0.35))
 			_rossa_nastro.visible = false
 	# la lampada a gabbia sopra l'uscita: si accende quando il nastro ti porta su. Da sotto è il puntino verso cui si va
-	_lampada = LampadaMuro.monta(self, Vector3(0.05, 3.62 + 2.62, -7.08), Vector3(1, -0.3, 0))
+	_lampada = zona.guscio.gabbia_a_muro(self, "LampadaGabbiaUscita", Vector3(0.05, 3.62 + 2.62, -7.08), Vector3.RIGHT)
 	_luce_uscita = OmniLight3D.new()
 	_luce_uscita.name = "LuceUscita"
 	_luce_uscita.light_color = Color(1.0, 0.76, 0.50)
-	_luce_uscita.light_energy = 0.8
+	_luce_uscita.light_energy = 1.6
 	_luce_uscita.omni_range = 11.0
 	_luce_uscita.omni_attenuation = 1.3
-	_luce_uscita.position = Vector3(0.55, 3.62 + 2.45, -7.08)
+	_luce_uscita.position = Vector3(0.70, 3.62 + 2.45, -7.08)
 	_luce_uscita.distance_fade_enabled = true
 	_luce_uscita.distance_fade_begin = 30.0
 	_luce_uscita.visible = false
@@ -557,8 +559,8 @@ func _notte(s: float) -> void:
 		zona.sole.lampeggia(SoleFinto.POSA_IN_PIEDI)
 	if s > CRATERE and _una(&"cratere"):
 		Audio.suona(&"cratere_apre", luce_lava)
-	# (con la corrente del cratere tornano anche le rosse d'emergenza)
-	zona.guscio.rosse(smoothstep(CRATERE + 0.5, CRATERE + 0.6, s))
+	# (il faro cadendo si porta via tutte le lampade: è il nero. Con la corrente del cratere tornano le rosse, la gabbia della pedana no)
+	zona.guscio.rosse(smoothstep(CRATERE + 0.5, CRATERE + 0.6, s), 0.0)
 	_rossa_nastro.visible = s > CRATERE + 0.5
 	var k := smoothstep(CRATERE, CRATERE + 0.7, s) * (0.85 + 0.15 * sin(s * 7.0) * sin(s * 3.1))
 	luce_lava.visible = k > 0.01
@@ -662,7 +664,10 @@ func metti(x: float) -> void:
 	if tt >= GALLEGGIA:
 		base = base * Basis(Vector3.RIGHT, -atan2(9.5, 22.1) * smoothstep(GALLEGGIA, GALLEGGIA + 1.0, tt) * (1.0 - smoothstep(SU - 1.0, SU, tt)))
 	gommone.transform = Transform3D(base, pos)
+	# (la notte che entra dal boccaporto non arriva dentro il vulcano, né nel buco del salto e nella galleria del nastro)
+	zona.sole.chiuso = maxf(smoothstep(1.5, 3.5, tt) * (1.0 - smoothstep(SPINTA + 0.3, SPINTA + 1.5, tt)), smoothstep(SALTO - 1.8, SALTO - 1.1, tt) * (1.0 - smoothstep(SU - 4.0, SU - 1.0, tt)))
 	_luce_uscita.visible = tt > GALLEGGIA
+	((_lampada.find_child("globo", true, false) as MeshInstance3D).material_override as StandardMaterial3D).emission_energy_multiplier = GuscioRapide.GLOBO * float(_luce_uscita.visible)
 	_lei(tt, centro)
 	_cintura(tt)
 	_suoni(tt)

@@ -3,12 +3,15 @@ extends Node
 ## pesa. Uso (sotto il render.lock):
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --resolution 1280x720 --fixed-fps 60 \
 ##     --script res://tests/run.gd -- res://tests/scatti_rapide.gd <cartella> viste=giorno | notte | nome,nome [preset=alto] [disegni=12]
-##   lancia=1 la mette in mano. largo=640: più piccoli e quattro volte più svelti (misura.py dà gli stessi numeri). (Gira anche sul codice della 0.8.2, con le schede di luce di allora: serve per il prima e dopo.)
+##   viste=vicini: gli oggetti piccoli da mezzo metro. lancia=1 la mette in mano. largo=640: più piccoli e quattro volte più svelti (misura.py dà gli stessi numeri). (Gira anche sul codice della 0.8.2, con le schede di luce di allora: serve per il prima e dopo.)
 const GRUPPI := {
 	"giorno": "porta,curva,pedana,cart1,r3,r5,bivio,spiaggia,cengia,cengia_giu,gola_giu,gola,gola_fine,imbarco",
 	"notte": "nero,not_1,not_2,giro_2,giro_7,giro_14,giro_19,giro_22_p,giro_24,nastro_a,nastro_b,terr_giu,terr_giu_p,balcone,balcone_p,terr_porta",
 	"scene": "orme_in,lez_4,lez_7,orma_3,orma_6,tra_3,tra_4,tra_5,agn,agn_2,fen,lam_1,lam_2,lam_3,bello",
 }
+## «viste=vicini»: gli oggetti piccoli appesi o appoggiati, da mezzo metro, da due parti, con una luce sulla camera: si vede se toccano.
+const VICINI := ["LampadaGabbiaPedana", "LampadaRossaPalo", "LampadaRossaBocca", "LampadaRossaGola", "LucinaViva_0", "LucinaViva_1", "LucinaViva_2", "LampadaGabbiaUscita",
+	"LampadaNastro0", "LampadaNastro1", "LampadaNastro2", "Braciere", "Paletto", "FoglioUscita", "GommoneArenato"]
 const VISTE := {   # occhio, mira, quota del sole, campo
 	"cart1": [Vector3(10.6, 2.2, -1.2), Vector3(30.0, 1.9, 4.6), 4.2, 75.0],
 	"galleria": [Vector3(6.4, 2.0, 3.2), Vector3(30.0, 3.2, 6.6), 5.0, 75.0],
@@ -112,10 +115,68 @@ func _run() -> void:
 	if "alto" in quali:
 		z.guscio.get_node("Soffitto").visible = false
 	print("SCATTI RAPIDE: pronti in ", Time.get_ticks_msec() / 1000, " s", ", codice della 0.8.2" if ieri else "")
+	if "vicini" in quali:
+		quali.remove_at(quali.find("vicini"))
+		await _vicini(cart)
 	for n in quali:
 		await _scatta(n, cart)
 	print("SCATTI RAPIDE: finito")
 	OS.kill(OS.get_process_id())
+
+
+## Gli oggetti piccoli da vicino: due viste per ciascuno, dove la strada fra la camera e lui è libera.
+func _vicini(cart: String) -> void:
+	_giorno(1.3)
+	z.lei.mostra(false)
+	var lume := OmniLight3D.new()
+	lume.omni_range = 5.0
+	lume.omni_attenuation = 0.8
+	lume.light_energy = 1.3
+	cam.add_child(lume)
+	lume.position = Vector3(-0.25, 0.2, 0.0)
+	var sp := z.get_world_3d().direct_space_state
+	for nome: String in VICINI:
+		var n := z.find_child(nome, true, false) as Node3D
+		if n == null:
+			print("VICINO ", nome, ": non c'è")
+			continue
+		var scatola := AABB()
+		var mm: Array = n.find_children("*", "MeshInstance3D", true, false)
+		if n is MeshInstance3D:
+			mm.append(n)
+		for m: MeshInstance3D in mm:
+			var b := m.global_transform * m.get_aabb()
+			scatola = b if scatola.size == Vector3.ZERO else scatola.merge(b)
+		var c := scatola.get_center()
+		var lontano := 0.45 + scatola.size.length() * 0.9
+		var buone: Array[Vector3] = []
+		for alto: float in [0.10, -0.30, 0.45]:
+			for i in 12:
+				var d := Vector3(cos(TAU * i / 12.0), alto, sin(TAU * i / 12.0)).normalized()
+				if sp.intersect_ray(PhysicsRayQueryParameters3D.create(c + d * lontano, c + d * minf(scatola.size.length() * 0.5, lontano * 0.5), Layers.WORLD)).is_empty() \
+						and sp.intersect_ray(PhysicsRayQueryParameters3D.create(c + d * 0.12, c + d * lontano, Layers.WORLD)).is_empty():
+					buone.append(d)
+		if buone.is_empty():
+			print("VICINO ", nome, ": nessun punto libero attorno")
+			continue
+		var seconda := buone[0]
+		for d in buone:
+			if absf(d.angle_to(buone[0]) - PI * 0.5) < absf(seconda.angle_to(buone[0]) - PI * 0.5):
+				seconda = d
+		var k := 0
+		for d: Vector3 in [buone[0], seconda]:
+			var occhio := c + d * lontano
+			p.teleport(occhio - Vector3.UP * p.stand_eye_height, 0.0, 0.0)
+			cam.look_at_from_position(occhio, c)
+			Grafica.aggiorna_environment()
+			RenderingServer.render_loop_enabled = true
+			for i in 5:
+				await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(cart.path_join("vic_%s_%s.jpg" % [nome, "ab"[k]]), 0.92)
+			RenderingServer.render_loop_enabled = false
+			k += 1
+		print("VICINO %s: grande %s, in %s" % [nome, scatola.size.snapped(Vector3.ONE * 0.01), z.to_local(c).snapped(Vector3.ONE * 0.01)])
+	lume.queue_free()
 
 
 ## Gli occhi del giocatore in [param q], che guardano [param mira] (R).
@@ -140,7 +201,7 @@ func _giorno(q: float) -> void:
 	for l: Light3D in [z.giro.luce_lava, z.giro.luce_bocca, z.giro.luce_gola, z.giro._luce_uscita]:
 		l.visible = false
 	if z.guscio.has_method(&"rosse"):
-		z.guscio.call(&"rosse", 0.0)
+		z.guscio.call(&"rosse", float(z.get(&"ROSSE_DI_GIORNO")), 1.0)
 		(z.giro.get(&"_rossa_nastro") as Light3D).visible = false
 	z.giro._lapilli.emitting = false
 	for w in z.giro._acque:
@@ -177,11 +238,14 @@ func _scatta(n: String, cart: String) -> void:
 			z.luce_di_scena(Vector3(20.5, -1.5, -2.6) if ieri else Vector3(26.4, -1.55, -3.0), 0.9 if ieri else 0.7, 0.0)
 		g._notte(v[3] if n.begins_with("not") or n in ["lap", "nero", "lam_3"] else 30.0)
 		_stato(&"nera" if n in ["nero", "lam_3"] else &"morta")
+	# (gli occhi: nel nero e nel lampo che lo rompe non si sono ancora abituati)
+	if n in ["nero", "lam_3"] and not ieri:
+		z.sole.set(&"occhi", 0.0)
 	var viola := z.get(&"_viola") as CollisionShape3D
 	if viola:
 		viola.disabled = not di_notte
 	if n in ["vacanza", "orme_in", "porta", "curva", "pedana"]:
-		z.guscio.accendi_lucine(RapideGioco.LUCINE_DI_GIORNO)
+		z.guscio.accendi_lucine(1.0 if ieri else float(z.get(&"LUCINE_DI_GIORNO")))
 	if n.begins_with("tra"):
 		z.traghetto.fase = [0, 0, 0, TraghettoRapide.Fase.SPINGE, TraghettoRapide.Fase.OFFRE, TraghettoRapide.Fase.VIAGGIO][int(n.get_slice("_", 1))]
 		z.traghetto._t = v[3]
@@ -215,6 +279,10 @@ func _scatta(n: String, cart: String) -> void:
 	if not Grafica.nebbia_viola.in_zona():
 		Grafica.nebbia_viola.quanto = 0.0
 	Grafica.aggiorna_environment()
+	await _fotografa(n, v, prova, cart)
+
+
+func _fotografa(n: String, v: Array, prova: bool, cart: String) -> void:
 	RenderingServer.render_loop_enabled = true
 	await RenderingServer.frame_post_draw            # (il primo costruisce le pipeline: non conta per il tempo)
 	var t := Time.get_ticks_msec()
@@ -241,7 +309,12 @@ func _ogni(n: String, v: Array, prova: bool) -> void:
 		z.fenicotteri.a_braccio(v[0], 0.0)
 	elif n.begins_with("giro") or n.begins_with("nastro"):
 		z.giro.metti(v[3])
-		z.guscio.accendi_lucine(1.0 if v[3] > 21.6 and v[3] < 27.9 else 0.0)
+		var festa: bool = v[3] > 21.6 and v[3] < 27.9
+		z.guscio.accendi_lucine(1.0 if festa else 0.0)
+		if festa:
+			z.guscio.fuoco(1.0)
+			for f in z.guscio.fiamme:
+				f.set_instance_shader_parameter(&"aria", 1.0)
 		var e := z.to_local(z.giro.posto()) + Vector3.UP * 1.6
 		var gt := z.giro.gommone.transform
 		var m := gt * Vector3(0, 0.95, 2.2)

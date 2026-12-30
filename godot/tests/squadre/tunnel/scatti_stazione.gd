@@ -23,6 +23,8 @@ const POSTI := {
 	"indietro": [Vector3(-5.6, -28.4, 58.6), Vector3(-1.0, -28.6, 62.0), 80.0, "calma"],
 	"uscita": [Vector3(3.3, -28.4, 55.3), Vector3(3.9, -28.7, 48.0), 80.0, "finita"],
 	"fuori": [Vector3(3.4, -28.4, 51.6), Vector3(2.6, -28.7, 55.4), 80.0, "aperta"],
+	"lanterna": [Vector3(-3.4, -28.6, 60.9), Vector3(-4.0, -27.5, 60.4), 60.0, "calma"],
+	"lampada_morta": [Vector3(-1.75, -28.3, 58.1), Vector3(-1.05, -27.9, 57.45), 55.0, "calma"],
 	"paratia": [Vector3(5.0, -28.4, 72.0), Vector3(7.0, -28.2, 62.6), 75.0, "calma"],
 }
 
