@@ -1,2 +1,4 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# Secondo giro, stesse camere nelle due versioni: il fiume con l'ambiente vero della sala, le condotte, le pozze.
+fiume-vero | SCATTI_SALA=1 | scatti_fiume_gioco.gd | {} imbarco,ramo,bivio3,approdo
+condotte || scatti_inseguimento.gd | {} 1_primo_bivio,3_secondo_bivio,4_grata,6_sala_dall_alto
+pozze || collaudo/pozze_giro.gd | {} giro
