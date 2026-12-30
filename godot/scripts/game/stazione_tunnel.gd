@@ -825,6 +825,7 @@ func _fai_manopola(n: Node3D, dove: Vector3) -> void:
 	_manopola.rotation.z = 0.7
 	_interruttore = Interactable.new()
 	_interruttore.name = "InterruttoreAppello"
+	_interruttore.add_to_group(Interactor.LARGHE)
 	_interruttore.prompt = "Gira"
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()

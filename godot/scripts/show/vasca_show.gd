@@ -489,6 +489,7 @@ var _luce_posto: SpotLight3D
 func _fai_posto() -> void:
 	_siediti = Interactable.new()
 	_siediti.name = "PostoLibero"
+	_siediti.add_to_group(Interactor.LARGHE)
 	_siediti.prompt = "Siediti"
 	var f := CollisionShape3D.new()
 	var b := BoxShape3D.new()
