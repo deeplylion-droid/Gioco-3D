@@ -315,6 +315,7 @@ const FILE: Array[String] = [
 	"res://assets/fiume_lento/paratia_Image_0.jpg",
 	"res://assets/fiume_lento/paratia_Image_1.jpg",
 	"res://assets/fiume_lento/paratia_Image_2.jpg",
+	"res://assets/regia/occhio_lente.gdshader",
 	"res://assets/regia/telecamera_di_carta.png",
 	"res://assets/forme_sala/CAMERA_bocchette.res",
 	"res://assets/forme_sala/CAMERA_pozzo.res",

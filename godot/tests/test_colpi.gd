@@ -30,14 +30,14 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	Regista.attivo = true
-	# (con un nome dopo il test se ne prova uno solo: eventi, girata, passo, piedi, ricordo)
+	# (con un nome dopo il test se ne prova uno solo: eventi, girata, passo, cam3, piedi, lente, ricordo)
 	var solo := OS.get_cmdline_user_args().slice(1)
 	for i in 3000:
 		# (si comincia in piedi: il risveglio all'inizio della partita tiene la camera per terra)
 		if g.input_enabled and not RegiaCamera.occupata():
 			break
 		await get_tree().physics_frame
-	for q in ["eventi", "girata", "passo", "cam3", "piedi", "ricordo"]:
+	for q in ["eventi", "girata", "passo", "cam3", "piedi", "lente", "ricordo"]:
 		if solo.is_empty() or q in solo:
 			await call(StringName("_" + q))
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
@@ -167,6 +167,77 @@ func check(cond: bool, what: String) -> void:
 	else:
 		_no += 1
 		printerr("  FALLITO ", what)
+
+
+func _lente() -> void:
+	print("Colpo 9: l'occhio nella lente")
+	Regista.azzera()
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	await _passi(30)
+	var c := regia.get_node_or_null(^"Colpo9Lente") as ColpoLente
+	check(c != null and c.acceso, "c'è")
+	if c == null:
+		return
+	var a := c.acquario
+	g.teleport(a.global_position * Vector3(1, 0, 1) + Vector3(-1.0, 0.95, 2.8), 0.0)
+	g.set_physics_process(false)
+	g.look_at_point(a.global_position + Vector3.UP * 1.5)
+	await _passi(5)
+	c.scena_di_prova(g)
+	g.set_physics_process(false)
+	await _passi(3)
+	c.prova()
+	await _passi(260)
+	check(c.in_corso and c._cresce >= 1.0 and c._occhio.visible, "aspirando il punto diventa un occhio che riempie il vetro")
+	g.global_position += Vector3(3.4, 0.0, -0.6)
+	g.look_at_point(a.global_position + Vector3.UP * 1.5)
+	await _passi(10)
+	check(not c._occhio.visible and c._lucina.visible, "un passo di lato e non c'è più: una lucina va sotto, laggiù")
+	await _passi(260)
+	check(not c._lucina.visible, "e si spegne")
+	# come nella partita: si aspira davvero, il livello scende, e il colpo parte da solo sotto la soglia
+	Regista.azzera()
+	Regista.tempo = 5000.0
+	Regista.mente.tempo = 5000.0
+	Regista._metti(Regista.Stato.QUIETE)
+	c._prova = false
+	c.saltato = false
+	c.in_corso = false
+	a.set(&"suckable", true)
+	g.water_pack.set_process(false)
+	g.water_pack.set_physics_process(false)
+	g.water_pack.is_sucking = true
+	g.global_position = a.global_position * Vector3(1, 0, 1) + Vector3(0.0, 0.95, 2.8)
+	g.look_at_point(a.global_position + Vector3.UP * 1.5)
+	(sala.get_node(^"Gioco/LeiSbuca") as LeiSbuca).load_state({"finita": true})
+	var enigma := sala.get_node(^"Gioco/EnigmaAcquari")
+	enigma.process_mode = Node.PROCESS_MODE_DISABLED
+	a.process_mode = Node.PROCESS_MODE_ALWAYS
+	c.process_mode = Node.PROCESS_MODE_ALWAYS
+	var pieno := float(a.get(&"fill"))
+	for i in 240:
+		a.set(&"fill", maxf(ColpoLente.SOGLIA + 0.03, 1.0 - i * 0.002))
+		await get_tree().physics_frame
+	check(not c.in_corso, "sopra la soglia no")
+	for i in 60:
+		# (l'enigma lo apre solo quando tocca a lui: qui lo si tiene aperto)
+		a.set(&"suckable", true)
+		a.set(&"fill", ColpoLente.SOGLIA + 0.03 - i * 0.001)
+		await get_tree().physics_frame
+	check(c.in_corso and Regista.visto(&"occhio_lente"), "aspirando sotto la soglia parte da solo")
+	g.water_pack.is_sucking = false
+	await _passi(60)
+	var fermo := c._cresce
+	await _passi(60)
+	check(is_equal_approx(c._cresce, fermo), "chi smette di aspirare lo ferma")
+	c.pulisci()
+	c.in_corso = false
+	a.set(&"fill", pieno)
+	for n in [enigma, a, c]:
+		(n as Node).process_mode = Node.PROCESS_MODE_INHERIT
+	g.water_pack.set_process(true)
+	g.water_pack.set_physics_process(true)
+	g.set_physics_process(true)
 
 
 func _ricordo() -> void:
