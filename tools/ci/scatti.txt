@@ -1,0 +1,11 @@
+# Secondo giro, stesse camere nelle due versioni: il fiume con l'ambiente vero della sala, le condotte, le pozze.
+fiume-vero | SCATTI_SALA=1 | scatti_fiume_gioco.gd | {} imbarco,ramo,bivio3,approdo
+condotte || scatti_inseguimento.gd | {} 1_primo_bivio,3_secondo_bivio,4_grata,6_sala_dall_alto
+pozze || collaudo/pozze_giro.gd | {} giro
+# le zone nuove com'erano nella 0.8.2, per misurarle e poi rifarle
+rapide || scatti_rapide.gd | {} cart1,bivio,cengia,gola,giro_2,giro_12,giro_19,giro_30,bello alto
+camerini | SENZA_TEATRO=1 | scatti_show_quinte.gd | {} camerini alto
+teatro | SENZA_CAMERINI=1 | scatti_show_quinte.gd | {} ingresso,platea,sfilata,quinta alto
+spettacolo || show/scatti_show.gd | {} 2 attesa tribuna bordo isola palco destra
+deposito || tecnici/scatti_deposito.gd | {} arrivo,canyon_a,canyon_c,sala,entrata,covo,nord
+stazione || squadre/tunnel/scatti_stazione.gd | cartella={} viste=bocca,entra,panca,quadro,indietro,uscita

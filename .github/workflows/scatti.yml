@@ -1,0 +1,143 @@
+# Scatti dal motore sulle macchine di GitHub, molti insieme: in una sessione se ne fa uno alla volta, col lucchetto.
+# Si spinge un ramo scatti/<nome> con le righe di tools/ci/scatti.txt (come sono scritte: tools/ci/scatti.py): un lavoro per riga.
+# Le immagini e i registri arrivano tutti insieme sul ramo foto/<nome>. La Build del gioco su questi rami non parte.
+name: Scatti dal motore
+
+on:
+  push:
+    branches: ["scatti/**"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: scatti-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_BIN_DIR: /home/runner/godot-bin
+
+jobs:
+  importa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      lavori: ${{ steps.lavori.outputs.lavori }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            godot
+            tools
+            docs/tecnico
+            docs/visione/bilanci
+            docs/release
+            assets_src/audio
+            assets_src/superfici/memoria
+            .github
+
+      - name: I lavori
+        id: lavori
+        run: |
+          python3 tools/ci/scatti.py elenco
+          echo "lavori=$(python3 tools/ci/scatti.py nomi)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache di Godot e dei template
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates-v1
+
+      - name: Godot
+        run: bash tools/ci/prepara_godot.sh
+
+      - name: Importa il progetto, da quello che c'è già pronto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p docs/tecnico docs/visione/bilanci docs/release assets_src/audio assets_src/superfici/memoria
+          bash tools/importazione_pronta.sh
+          bash tools/ci/pacchetto_importazione.sh cartella /home/runner/cartella
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartella
+          path: /home/runner/cartella
+          compression-level: 0
+          retention-days: 1
+
+  scatta:
+    needs: importa
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lavoro: ${{ fromJSON(needs.importa.outputs.lavori) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cartella
+          path: /home/runner/pacchetto
+
+      - name: Estrae la cartella
+        run: |
+          zstd -d -q -c /home/runner/pacchetto/cartella.tar.zst | tar -xf -
+          rm /home/runner/pacchetto/cartella.tar.zst
+
+      - name: Cache di Godot e dei template
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates-v1
+
+      - name: Godot, Vulkan software e schermo finto
+        run: |
+          bash tools/ci/prepara_godot.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
+
+      - name: Swap da 32 GB
+        run: |
+          sudo fallocate -l 32G /swapfile_test && sudo chmod 600 /swapfile_test
+          sudo mkswap /swapfile_test > /dev/null && sudo swapon /swapfile_test
+
+      - name: Scatta ${{ matrix.lavoro }}
+        run: python3 tools/ci/scatti.py esegui "${{ matrix.lavoro }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scatti-${{ matrix.lavoro }}
+          path: build/scatti
+          if-no-files-found: ignore
+          retention-days: 7
+
+  raccogli:
+    needs: scatta
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scatti-*
+          path: foto
+          merge-multiple: true
+
+      - name: Tutto sul ramo foto/<nome>
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd foto && find . -type f | sort | head -200
+          git init -q -b foto && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Scatti di ${GITHUB_REF_NAME#scatti/}, dal commit ${GITHUB_SHA::8} [skip ci]"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/foto/${GITHUB_REF_NAME#scatti/}"
