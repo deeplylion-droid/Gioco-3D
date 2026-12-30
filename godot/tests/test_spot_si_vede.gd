@@ -1,5 +1,5 @@
 extends Node
-## Dal titolo vero a «Nuova partita», il vetro che si rompe, lo spot: si deve VEDERE. Dalla 0.7.0 alla 0.8.1 il velo nero del vetro rotto
+## Dal titolo vero a «Nuova partita», il nero, lo spot: si deve VEDERE. Dalla 0.7.0 alla 0.8.1 il velo nero del titolo
 ## restava davanti allo spot fino alla fine (si sentiva e basta): ogni pezzo da solo era giusto, e nessuna prova guardava i due insieme.
 ## Poi lo spot si salta, e anche la schermata di caricamento si deve vedere.
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_spot_si_vede.gd
@@ -35,7 +35,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	var menu := get_tree().current_scene
 	menu.call(&"_avvia_nuova_partita")
-	check(await _finche(func() -> bool: return _spot() != null, 40.0), "«Nuova partita» rompe il vetro e fa partire lo spot")
+	check(await _finche(func() -> bool: return _spot() != null, 40.0), "«Nuova partita» fa partire lo spot")
 	var spot := _spot()
 	if spot == null:
 		return _fine()
