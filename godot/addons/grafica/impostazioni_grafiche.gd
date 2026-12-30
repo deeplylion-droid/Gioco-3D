@@ -19,9 +19,13 @@ const PERCORSO := "user://settings.cfg"
 const SEZIONE := "grafica"
 ## Sale quando cambiano i valori di serie che vanno imposti anche a chi ha già salvato.
 ## 2: glow e grana spenti di serie (riscontro dell'utente sulla v0.2.1).
-## 4: la profondità di campo da sì/no diventa Mai / Solo nelle scene / Sempre: chi ce l'aveva accesa passa a «Solo nelle scene».
 ## 3: la grana di nuovo spenta per tutti, una volta (sulla 0.3.16 con la nebbia viola stonava: richiesta dell'utente).
-const VERSIONE := 5
+## 6: l'interfaccia e le luci sono tornate com'erano (dopo la 0.8.2). Le impostazioni scritte dalla 0.7 e dalla 0.8 (4 e 5) avevano altre
+##    voci: di quelle restano schermo, comandi e aiuti, e il resto torna di serie. La qualità resta a chi l'aveva scelta a mano; gli altri
+##    rifanno la prova una volta, perché lì scendeva da sola.
+const VERSIONE := 6
+const RESTANO_DALLA_08 := ["modalita_finestra", "risoluzione", "vsync", "limite_fps", "fov", "luminosita", "calibrato", "riduci_lampi", "forme_colori",
+	"sensibilita_mouse", "sensibilita_levetta", "vibrazione", "inverti_y", "oscillazione_camera"]
 const POST_SHADER := preload("res://addons/grafica/post_processing.gdshader")
 const VIGNETTA := preload("res://addons/grafica/vignetta.gd")
 
@@ -64,7 +68,7 @@ const PREDEFINITI := {
 	"grana": false,             # di serie spenta: sporcava l'immagine (revisione dell'utente)
 	"vignetta": true,
 	"aberrazione": false,
-	"profondita_campo": 1,      # 0 mai, 1 solo nelle scene (RegiaCamera.fuoco), 2 sempre lontano (com'era fino alla 0.6.1)
+	"profondita_campo": true,   # sfocatura leggera solo in lontananza
 	"movimento_testa": 1.0,     # 0-1: quanto si sentono i colpi alla testa e le onde (RegiaCamera); le scene no
 	"scia_tubi": true,          # la scia della camera nei tubi, nella presa e nella caduta (RegiaCamera.scia)
 	"gocce_occhi": false,       # (niente gocce sullo schermo: la legge ancora chi la chiamava)
@@ -262,9 +266,6 @@ func carica() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PERCORSO) != OK:
 		profilo_nuovo = true
-		# (la prima volta: schermo intero senza bordi. Non nelle prove, che hanno la loro finestra)
-		if not OS.get_cmdline_args().has("--script"):
-			valori["modalita_finestra"] = 1
 		for k in PRESET[valori["preset"]]:
 			valori[k] = PRESET[valori["preset"]][k]
 		return
@@ -278,13 +279,17 @@ func carica() -> void:
 		valori["grana"] = false
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 3:
 		valori["grana"] = false
-	if int(cfg.get_value(SEZIONE, "versione", 1)) < 4:
-		valori["profondita_campo"] = 1 if bool(cfg.get_value(SEZIONE, "profondita_campo", true)) else 0
-	# (la 0.8.0 è più pesante: chi non ha mai scelto la qualità a mano rifà la prova, una volta sola. Chi ha una scelta
-	# automatica è sicuro; chi è sull'alto senza traccia di una scelta ha quello di serie da sempre, o l'ha scelto uguale: la prova
-	# non glielo toglie se basta la risoluzione, e se lo toglie lo dice)
-	if int(cfg.get_value(SEZIONE, "versione", 1)) < 5 and not OS.get_cmdline_args().has("--script") \
-			and (String(valori["scelta_automatica"]) != "" or String(valori["preset"]) == "alto"):
+	if int(cfg.get_value(SEZIONE, "versione", 1)) in [4, 5]:
+		# (scelta a mano: la prova risulta fatta, ma non è stata lei a scegliere)
+		var a_mano := bool(valori["qualita_provata"]) and String(valori["scelta_automatica"]) == ""
+		for k in PREDEFINITI:
+			if k not in RESTANO_DALLA_08 and not (a_mano and (k == "preset" or PRESET["alto"].has(k))):
+				valori[k] = PREDEFINITI[k]
+		for k in PRESET.get(valori["preset"], {}):
+			valori[k] = PRESET[valori["preset"]][k]
+		valori["qualita_provata"] = a_mano
+	# (con le zone nuove il gioco è più pesante della 0.6: chi viene da lì e la qualità gliel'aveva scelta la prova, la rifà una volta)
+	elif int(cfg.get_value(SEZIONE, "versione", 1)) < 4 and not OS.get_cmdline_args().has("--script") and String(valori["scelta_automatica"]) != "":
 		valori["qualita_provata"] = false
 
 
@@ -572,12 +577,8 @@ func _applica_post() -> void:
 	lente.povera = int(valori["particelle"]) == 0
 
 
-## (vuote: le chiamano ancora Percezione e Comodita, finché le squadre regole e interfaccia non le tolgono)
+## (vuota: la chiama ancora Percezione, finché la squadra regole non la toglie)
 func esponi(_fattore: float) -> void:
-	pass
-
-
-func aggiorna_comodita() -> void:
 	pass
 
 

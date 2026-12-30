@@ -27,11 +27,6 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	for da: Vector3 in [Vector3(17.4, -2.4, 25.2), Vector3(31.0, -1.7, 24.2), Vector3(22.4, -2.5, 27.6)]:
 		await _giro(da, da.x < 18.0)
-	print("Con «meno movimento»")
-	Grafica.salva_su_disco = false
-	Preferenze.valore(&"meno_movimento")
-	Preferenze._valori[&"meno_movimento"] = true
-	await _giro(Vector3(17.4, -2.4, 25.2), true, true)
 	print("TEST rapide giro: %d ok, %d KO" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)
 
