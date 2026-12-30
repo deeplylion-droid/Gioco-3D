@@ -14,7 +14,7 @@ static func suona(da: Node, nome: String, dove: Vector3, volume := 0.0, tono := 
 	var s := stream(nome)
 	if s == null or not da.is_inside_tree():
 		return null
-	var p := fai(da, s, volume, tono)
+	var p := fai(da, s, volume + Audio.ALZA_COSE, tono)
 	p.finished.connect(p.queue_free)
 	p.global_position = dove
 	p.play()

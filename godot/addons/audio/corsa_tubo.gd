@@ -38,6 +38,7 @@ func _process(delta: float) -> void:
 func va(velocita: float) -> void:
 	_v = maxf(velocita, 0.0)
 	_chiamato = 0.2
+	set_process(true)
 
 
 func modo(m: StringName) -> void:

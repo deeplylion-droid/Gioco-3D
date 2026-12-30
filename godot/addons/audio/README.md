@@ -231,6 +231,19 @@ I nomi dei suoni (con le varianti) sono in `catalogo.gd`, generato. Taratura (bu
 3D, variazione di tono) in cima ad `audio.gd`: `TARATURA`, `LOOP_3D`, `FONDI`. Opzioni:
 `pavimento_bagnato`, `suoni_interfaccia`, `inietta_nel_menu`, `eventi_casuali`.
 
+## Le stanze e le zone nuove (0.7 e 0.8)
+
+Il missaggio è quello della 0.6.1: stessi bus, stessi volumi. I suoni nati dopo erano fatti per un altro missaggio, e `Audio.ALZA` li alza
+di quanto serve perché abbiano la stessa forza di quelli della 0.6.1 della stessa famiglia (misurata sui file: la mediana del mezzo secondo
+più forte). Vale dappertutto, da `suona()` e dai loop; un suono nuovo si aggiunge a una di quelle righe, o a nessuna se è già forte uguale.
+
+- `Audio.silenzio(secondi, db)`: silenzio vero, l'ambiente a -60 dB; `rompi_silenzio()`, `in_silenzio()`. Lo chiama il Regista prima che lei esca.
+- `Audio.nave(parla)`: se falso la nave non scricchiola a caso (mentre lei arriva).
+- `Audio.quadro(nome, secondi, acceso)`: per un momento il mondo si allontana (`Audio.QUADRI`: la stazione, il fonendoscopio, l'anello di vetro…).
+- `Audio.viaggia(nome, percorso, metri al secondo)`: un suono che corre lungo una fila di punti.
+- `Audio.corsa` (`corsa_tubo.gd`): il vento e i giunti dentro gli scarichi; si sveglia col giocatore sul binario e poi dorme.
+- `Audio.Spartito`, `Audio.NastroUccelli`, `Audio.ContaLei`: la sigla a banda del deposito, gli uccelli del fiume, la conta di lei.
+
 ## Volumi e pannello
 
 I volumi sono in `user://settings.cfg`, sezione `[audio]` (`generale`, `musica`, `ambiente`,

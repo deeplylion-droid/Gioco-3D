@@ -59,8 +59,6 @@ signal fermata(id: StringName, inizio: bool)
 @export var rigidezza := 14.0
 @export var smorzamento := 5.0
 @export var pendenza_max := 10.0
-## Le tue gambe, sedute (davanti = -Z, l'origine al centro della ciambella): si vedono solo a bordo.
-@export var modello_gambe: PackedScene
 
 @export_group("Squalo")
 ## Lo squalo c'è (spento: non compare) e morde (spento: urta la ciambella e la fa girare).
@@ -125,7 +123,6 @@ var morsi_giro := 0
 ## Quante artigliate dall'ultima ripartenza.
 var artigliate := 0
 
-var gambe: Node3D
 var _ciambella: Node3D
 var _sali: Interactable
 var _t := 0.0
@@ -173,11 +170,6 @@ func _ready() -> void:
 		mat.albedo_color = Color(0.95, 0.3, 0.25)
 		mi.material_override = mat
 		_ciambella.add_child(mi)
-	if modello_gambe:
-		gambe = modello_gambe.instantiate() as Node3D
-		gambe.name = "Gambe"
-		gambe.visible = false
-		_ciambella.add_child(gambe)
 	_sali = Interactable.new()
 	_sali.name = "Sali"
 	_sali.prompt = "Sali"
@@ -223,8 +215,6 @@ func _sieditici(p: Player) -> void:
 	var da := p.global_position - _ciambella.global_position
 	da.y = 0.0
 	p.siedi(occhi_seduto, tempo_seduta)
-	if gambe:
-		gambe.visible = true
 	sobbalza(-0.05)
 	if da.length() > 0.1:
 		spingi(da, 6.0)
@@ -236,8 +226,6 @@ func scendi(dove: Vector3) -> void:
 		return
 	var p := giocatore
 	giocatore = null
-	if gambe:
-		gambe.visible = false
 	p.alzati()
 	p.set_physics_process(true)
 	p.teleport(dove, p.yaw, p.pitch)
@@ -486,7 +474,6 @@ func sdraia(occhi: float, indietro: float, secondi := 1.7) -> void:
 	if giocatore:
 		giocatore.siedi(occhi, secondi)
 	_testa_a(indietro, secondi)
-	_pancia(0.4, secondi)
 	spingi(-tratto.direzione(s), 3.0)
 
 
@@ -495,16 +482,6 @@ func rialza(secondi := 1.8) -> void:
 	if giocatore:
 		giocatore.siedi(occhi_seduto, secondi)
 	_testa_a(0.0, secondi)
-	_pancia(1.0, secondi)
-
-
-## Sdraiandosi la pancia della giacca si appiattisce (se no, dagli occhi, copre tutto).
-func _pancia(alta: float, secondi: float) -> void:
-	var g := gambe.find_child("giacca", true, false) as Node3D if gambe else null
-	if g:
-		var t := create_tween().set_parallel()
-		t.tween_property(g, ^"scale:y", alta, secondi)
-		t.tween_property(g, ^"position:y", 0.2 * (1.0 - alta), secondi)
 
 
 var _indietro := 0.0
@@ -528,7 +505,6 @@ func ricomincia_da(nome: StringName, metro: float) -> void:
 	_dir_prima = Vector3.ZERO
 	_fatte.clear()
 	_azzera_dondolio()
-	_pancia(1.0, 0.01)
 	if giocatore:
 		giocatore.siedi(occhi_seduto, 0.01)
 		_indietro = 0.0
@@ -748,8 +724,6 @@ func save_state() -> Dictionary:
 func load_state(data: Dictionary) -> void:
 	if giocatore:
 		giocatore.alzati()
-		if gambe:
-			gambe.visible = false
 		giocatore.set_physics_process(true)
 		giocatore = null
 	aria_persa = 0.0

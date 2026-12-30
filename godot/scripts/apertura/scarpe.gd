@@ -255,11 +255,11 @@ func _metti() -> void:
 
 
 func _scrivi_passi() -> void:
-	Audio.scalzo = scalzo and not prese
+	Audio.set(&"scalzo", scalzo and not prese)
 
 
 func _exit_tree() -> void:
-	Audio.scalzo = false
+	Audio.set(&"scalzo", false)
 
 
 func save_state() -> Dictionary:

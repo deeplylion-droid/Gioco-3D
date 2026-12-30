@@ -38,7 +38,7 @@ func _guarda() -> int:
 	if z == null or not z.equipped or not player.input_enabled:
 		_bersaglio = null
 		return Segno.PUNTO
-	var b := z.mira_cosa as WaterHitbox if is_instance_valid(z.mira_cosa) else null
+	var b := z.get(&"mira_cosa") as WaterHitbox
 	if b and b.attivo:
 		_bersaglio = b
 		return Segno.CORONA

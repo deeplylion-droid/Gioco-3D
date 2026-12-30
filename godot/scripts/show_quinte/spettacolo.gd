@@ -149,9 +149,9 @@ func _giri() -> void:
 	if t > 88.0:
 		g = 0.65 * (1.0 - smoothstep(88.0, 91.8, t))
 	_carillon.pitch_scale = maxf(0.35 + 0.65 * g, 0.05)
-	_carillon.volume_db = linear_to_db(maxf(g, 0.0001)) - 3.0
+	_carillon.volume_db = linear_to_db(maxf(g, 0.0001)) - 3.0 + Audio.ALZA_COSE
 	if _ventola:
-		_ventola.volume_db = -14.0 if t < 91.0 else -60.0
+		_ventola.volume_db = -14.0 + Audio.ALZA_COSE if t < 91.0 else -60.0
 
 
 func _lei(prima: float) -> void:
