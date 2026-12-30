@@ -572,11 +572,7 @@ func _applica_post() -> void:
 	lente.povera = int(valori["particelle"]) == 0
 
 
-## (vuote: le chiamano ancora Percezione e Comodita, finché le squadre regole e interfaccia non le tolgono)
-func esponi(_fattore: float) -> void:
-	pass
-
-
+## (vuota: la chiama ancora Comodita, finché la squadra interfaccia non la toglie)
 func aggiorna_comodita() -> void:
 	pass
 

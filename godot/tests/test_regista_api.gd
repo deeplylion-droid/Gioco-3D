@@ -172,13 +172,11 @@ func _regista() -> void:
 			"si salva coi checkpoint")
 
 	print("Smarrimento")
-	var gradi := []
-	Regista.aiuto_chiesto.connect(func(g, _z): gradi.append(g))
 	Regista.progresso(&"qui")
 	await _passi(12)
 	Regista.smarrimento = 74.5
 	await _passi(60)
-	check(gradi == [1], "a 75 s il primo aiuto, uno solo")
+	check(Regista.smarrimento > 74.5, "chi gira a vuoto: il conto sale, e nessuno aiuta (l'autore, 30 dicembre)")
 	Regista.progresso(&"fatto")
 	check(Regista.smarrimento < 0.1, "un progresso lo azzera")
 	Regista.attivo = false

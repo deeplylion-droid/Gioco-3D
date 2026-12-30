@@ -85,8 +85,8 @@ signal spray_charge_started
 @export var push_impulse := 4.0
 ## Livelli colpiti dal getto: mondo, nemici, oggetti, bersagli_acqua.
 @export_flags_3d_physics var jet_collision_mask := 45
-## Quanta velocità del giocatore passa all'acqua appena uscita (0..1).
-@export_range(0.0, 1.0) var inherit_player_velocity := 0.8
+## Quanta velocità del giocatore passa all'acqua appena uscita (0..1). Zero: l'acqua va dove guardi anche mentre corri.
+@export_range(0.0, 1.0) var inherit_player_velocity := 0.0
 
 @export_group("Aspirazione")
 @export var suck_enabled := true
@@ -377,8 +377,7 @@ func _physics_process(delta: float) -> void:
 		_front_time += delta
 		var m := get_muzzle_transform()
 		var dir := -m.basis.z
-		_v0 = dir * jet_speed
-		_trace(player.get_eye_position(), m.origin, _v0)
+		_mira(m.origin)
 		var liters := flow_rate * flow * delta
 		if tank_enabled:
 			liters = minf(liters, tank_amount)
@@ -424,6 +423,51 @@ func _ray(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3, mask: int, a
 	var q := PhysicsRayQueryParameters3D.create(a, b, mask, [player.get_rid()])
 	q.collide_with_areas = areas
 	return space.intersect_ray(q)
+
+
+## Fin dove si cerca che cosa stai guardando (m).
+const MIRA_LONTANO := 18.0
+
+
+## L'acqua va dove guardi: un raggio dagli occhi dà il punto, e il getto parte dalla punta con l'arco che ci passa.
+func _mira(punta: Vector3) -> void:
+	var occhi := player.get_eye_position()
+	var avanti := player.get_aim_direction()
+	var a := occhi + avanti * MIRA_LONTANO
+	var punto := a
+	var normale := -avanti
+	var cosa: Object = null
+	var quanto := 1.0
+	var r := _ray(player.get_world_3d().direct_space_state, occhi, a, jet_collision_mask, true)
+	if not r.is_empty():
+		punto = r.position
+		normale = r.normal
+		cosa = r.collider
+		quanto = occhi.distance_to(punto) / MIRA_LONTANO
+	for c in get_tree().get_nodes_in_group(&"water_catchers"):
+		var f: float = c.surface_hit_fraction(occhi, a)
+		if f >= 0.0 and f <= quanto:
+			quanto = f
+			punto = occhi.lerp(a, f)
+			normale = Vector3.UP
+			cosa = c
+	if cosa and quanto * MIRA_LONTANO <= (punta - occhi).dot(avanti) + 0.12:
+		# (quello che guardi è più vicino della punta della lancia: l'acqua ci arriva subito)
+		_v0 = avanti * jet_speed
+		_set_hit(punto, normale, cosa, 0.0)
+		return
+	_v0 = mira_balistica(punta, punto, jet_speed, jet_gravity) * jet_speed
+	_trace(occhi, punta, _v0)
+
+
+## La direzione con cui l'acqua, uscendo da [param punta] a [param v] m/s, passa per [param punto] (l'arco basso).
+static func mira_balistica(punta: Vector3, punto: Vector3, v: float, g: float) -> Vector3:
+	var d := punto - punta
+	var x := Vector2(d.x, d.z).length()
+	var disc := v * v * v * v - g * (g * x * x + 2.0 * d.y * v * v)
+	if x < 0.05 or disc < 0.0:
+		return d.normalized()
+	return (Vector3(d.x, 0.0, d.z) / x + Vector3.UP * (v * v - sqrt(disc)) / (g * x)).normalized()
 
 
 ## Segue la parabola dell'acqua e trova il primo impatto.

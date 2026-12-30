@@ -137,8 +137,8 @@ func prendi_zaino(sala: Node) -> void:
 	await usa(z[0] as Node3D, preso, 3, 150)
 	if not preso.call():
 		var o := z[0] as Interactable
-		print("  (diagnosi: regalo %s, zaino acceso %s, gesto in corso %s, centro %s, occhi %s, mano su %s)" % [regalo.enabled if regalo else "-", o.enabled,
-				Corpo.di(p).gesti.in_corso, o.centro(), p.get_eye_position(), p.interactor._find_target()])
+		print("  (diagnosi: regalo %s, zaino acceso %s, posto %s, occhi %s, mira su %s)" % [regalo.enabled if regalo else "-", o.enabled,
+				o.global_position, p.get_eye_position(), p.interactor._find_target()])
 	check.call(preso.call(), "nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in %s, la mano su %s)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
 

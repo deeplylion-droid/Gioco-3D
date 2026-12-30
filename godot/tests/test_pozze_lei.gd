@@ -54,7 +54,7 @@ func _run() -> void:
 	# (i gesti di lei hanno il loro test, tests/squadre/infermeria/test_mosca_cieca.gd: qui il motore di prima)
 	GestiPozze.specchio = false
 	GestiPozze.pianola = false
-	GestiPozze.cerca_a_tentoni = false
+	GestiPozze.sandaletti = false
 	GestiPozze.applaude = false
 	GestiPozze.tende_mano = false
 	Game.pause_on_focus_loss = false
@@ -227,7 +227,7 @@ func _run() -> void:
 	check(t == _piu_vicina(), "punta la pozza piena del bordo più vicina al giocatore (%s)" % t.name)
 	check(_dist_uscita() <= lei.portata_effettiva(), "il giocatore è a portata (%.1f m)" % _dist_uscita())
 	var pr := await _aspetta(F.PRESA, acqua.avviso + 5.0)
-	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa_sotto",
+	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa",
 		"resta lì: esce e lo prende, si muore (%s)" % GameState.last_death_cause)
 	await _frames(int((lei.opaco_tempo + 0.1) * 60))
 	check(not lei.liquido_trasparente_alla_presa and _estinzione(t) >= 0.95 * lei.opaco_estinzione,

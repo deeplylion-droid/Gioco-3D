@@ -115,7 +115,6 @@ func _run() -> void:
 func _momento(che: String) -> void:
 	var d := che.split(":")
 	var scena: ScenaSola
-	var presa: MorteLei
 	var conta: ContaLei
 	_p.set_physics_process(true)
 	if d[0] == "sola":
@@ -140,35 +139,13 @@ func _momento(che: String) -> void:
 		await _fisica(3)
 		_p.look_at_point(Vector3(0, 0.4, 2.6))
 		_a.affiora(_m, _p.global_position)
-	else:
-		_p.camera.fov = 75.0
-		_p.water_pack.view_model.visible = true
-		_p.teleport(Vector3(0, 0.05, 6.6))
-		await _fisica(3)
-		_p.look_at_point(Vector3(0, 2.6, 2.6) if d[1] != "abbraccio" else Vector3(0, 1.5, 13))
-		_a.chiama(_m)
-		for i in 700:
-			await get_tree().physics_frame
-			if _a.fase == AcquaDiLei.Fase.SU:
-				break
-		_a.set_physics_process(false)
-		_p.set_physics_process(false)
-		_p.set_process(false)
-		presa = MorteLei.new()
-		add_child(presa)
-		presa.tocco = d[1] in ["tocco", "spalle"]
-		presa.comincia(AcquaDiLei._lei, _p.camera.global_transform, {"tocco": &"polso", "spalle": &"abbraccio"}.get(d[1], StringName(d[1])), P)
 	var t := 0.0
 	for s in d[2].split("/"):
 		while t < float(s):
-			if presa:
-				RegiaCamera.scena(&"palco", presa.passo(t))
 			await get_tree().process_frame
 			t += 1.0 / 60.0
 		RenderingServer.render_loop_enabled = true
 		for i in 3:
-			if presa:
-				RegiaCamera.scena(&"palco", presa.passo(t))
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(_out.path_join("%s_%s_%s.png" % [d[0], d[1], s]))
@@ -184,10 +161,3 @@ func _momento(che: String) -> void:
 	if scena:
 		scena.finisci()
 		await _fisica(140)
-	if presa:
-		RegiaCamera.lascia(&"palco", 0.01)
-		presa.queue_free()
-		_a.set_physics_process(true)
-		_p.set_process(true)
-		_a._scendi(false)
-		await _fisica(400)

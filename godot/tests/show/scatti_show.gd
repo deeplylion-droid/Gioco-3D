@@ -89,12 +89,6 @@ func _run() -> void:
 			v.lei.ap.pause()
 			for i in 6:
 				await get_tree().process_frame
-			# (ogni fotogramma, come nel gioco: l'occhio si legge dallo scheletro del fotogramma prima)
-			var da := cam.global_transform
-			for i in 6:
-				cam.global_transform = MorteShow.posa(v, v.lei.corpo, da, float(String(s[1]).get_slice(" ", 1)), MorteShow.PRIMA)
-				await get_tree().process_frame
-			cam.global_transform = MorteShow.posa(v, v.lei.corpo, da, float(String(s[1]).get_slice(" ", 1)), MorteShow.PRIMA)
 		var quanti := int(OS.get_environment("SHOW_FRAME")) if OS.has_environment("SHOW_FRAME") else 26
 		if v.lei.corpo._bersaglio:
 			# (senza il mezzo giro dell'occhio dei primi fotogrammi: misura_occhio.gd)

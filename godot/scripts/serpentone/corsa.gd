@@ -27,7 +27,6 @@ var _nero := 0.0
 var _nero_tieni := 0.0
 var _bianco := 0.0
 var _tempo := 0.0
-var _goccia := 0.0
 var _giocatore: Player
 var _calmo := false
 var _lampi := 1.0
@@ -118,11 +117,6 @@ func _process(delta: float) -> void:
 		_nero = move_toward(_nero, 0.0, delta / 0.12)
 	_schiaffo *= exp(-2.6 * delta)
 	_bianco = move_toward(_bianco, 0.0, delta / 0.9)
-	if binario and v > 5.0:
-		_goccia += delta
-		if _goccia > 0.33:
-			_goccia = 0.0
-			GocceOcchi.bagna(1)
 	mat.set_shader_parameter(&"schiaffo", _schiaffo if _schiaffo > 0.01 else 0.0)
 	mat.set_shader_parameter(&"buio", buio)
 	mat.set_shader_parameter(&"nero", _nero)

@@ -61,7 +61,7 @@ func _run() -> void:
 	_controlla(rad_to_deg(p.camera.rotation.length()) < RegiaCamera.MAX_GRADI + 0.5 and p.camera.position.length() < RegiaCamera.MAX_METRI + 0.01, "sessanta colpi di fila non passano il tetto")
 	for i in 60:
 		r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo) and is_equal_approx(p.camera.fov, base), "poi la camera è dritta e il campo è quello delle Opzioni")
+	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY) and is_equal_approx(p.camera.fov, base), "poi la camera è dritta e il campo è quello delle Opzioni")
 	# a 30 e a 144 fotogrammi al secondo la stessa molla
 	var esiti := []
 	for fps: float in [30.0, 144.0]:
@@ -76,7 +76,7 @@ func _run() -> void:
 	p.head_bob_enabled = false
 	RegiaCamera.colpo(Vector3.BACK, 4.0, 9.0)
 	r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo), "con l'oscillazione spenta niente colpi")
+	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY), "con l'oscillazione spenta niente colpi")
 	p.head_bob_enabled = true
 	# il campo
 	RegiaCamera.campo(&"tubo", 14.0, 0.8)
@@ -104,20 +104,10 @@ func _run() -> void:
 	RegiaCamera.lascia(&"prova", 0.4)
 	for i in 30:
 		r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo) and not RegiaCamera.occupata(), "e la ridà")
+	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY) and not RegiaCamera.occupata(), "e la ridà")
 	# la ripresa
 	var rip := Ripresa.da([{"t": 0.0, "pos": Vector3.ZERO, "guarda": Vector3.FORWARD, "campo": 62.0}, {"t": 1.0, "pos": Vector3(0, 0, -1), "campo": 46.0, "curva": &"svelta"}, {"t": 1.05, "campo": 84.0, "curva": &"cade"}])
 	_controlla(rip.a(-1.0)["campo"] == 62.0 and rip.a(2.0)["campo"] == 84.0 and (rip.a(2.0)["pos"] as Vector3).z == -1.0 and rip.a(0.3)["campo"] < 55.0, "la ripresa riempie le chiavi e segue le curve")
-	# fermo e spaventato: niente si muove
-	r.set_process(true)
-	Percezione.chiama(Vector3(3, 1, 3), 1.0)
-	var gira := 0.0
-	for i in 60:
-		var b := p.camera.global_basis
-		await get_tree().process_frame
-		gira = maxf(gira, rad_to_deg(b.get_rotation_quaternion().angle_to(p.camera.global_basis.get_rotation_quaternion())))
-	Percezione.libera()
-	_controlla(gira < 0.02, "chiamata da lei, ferma: l'orizzonte non si muove (%.3f°)" % gira)
 	_scritture()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	p.queue_free()
