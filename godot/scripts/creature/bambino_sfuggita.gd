@@ -490,7 +490,7 @@ func load_state(s: Dictionary) -> void:
 
 # ---------------------------------------------------------------- riscaldamento
 ## Disegna il bambino una volta fuori vista al suo posto, sullo strato che la camera del gioco non disegna
-## ([method RiscaldamentoShader.disegna_fuori_vista]). Solo gli strati dei suoi nodi visibili cambiano, mai la cull mask delle luci.
+## (RiscaldamentoShader.disegna_fuori_vista). Solo gli strati dei suoi nodi visibili cambiano, mai la cull mask delle luci.
 func _riscalda() -> void:
 	if DisplayServer.get_name() == "headless" or bambino == null or not is_inside_tree():
 		return
@@ -507,12 +507,17 @@ func _riscalda() -> void:
 		return
 	var principale := get_viewport()
 	bambino.visible = true
-	await RiscaldamentoShader.disegna_fuori_vista(bambino, principale, 2)
+	await _fuori_vista(principale)
 	if cucu and stato == Stato.ATTESA and is_instance_valid(bambino):
 		# (anche aperto: l'occhio non deve compilare niente quando lo scopre)
 		bambino._mostra(true)
-		await RiscaldamentoShader.disegna_fuori_vista(bambino, principale, 2)
+		await _fuori_vista(principale)
 		if is_instance_valid(bambino):
 			bambino._mostra(false)
 	if stato == Stato.ATTESA and is_instance_valid(bambino):
 		bambino.visible = _con_lanterna()
+
+
+## (il riscaldamento si carica e non si nomina: questo file si compila all'accensione)
+func _fuori_vista(principale: Viewport) -> void:
+	await (load("res://scripts/game/riscaldamento_shader.gd") as GDScript).call(&"disegna_fuori_vista", bambino, principale, 2)

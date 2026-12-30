@@ -795,7 +795,7 @@ func fine_preparazione() -> void:
 	_riscaldata = true
 
 
-## Disegna lei una volta fuori vista ([method RiscaldamentoShader.disegna_fuori_vista]), a metà nella posa del distacco. Da chiamare dopo
+## Disegna lei una volta fuori vista (RiscaldamentoShader.disegna_fuori_vista), a metà nella posa del distacco. Da chiamare dopo
 ## [method prepara_lei]. (Fino alla 0.8.2 un pezzo per volta e poi in giro per la zona nella sua luce: 75 fotogrammi per ogni oblò, tre oblò
 ## insieme appena si entrava nella sala, ognuno con le ombre di tutta la zona da rifare. Le pipeline adesso le preparano i thread.)
 func prepara_materiali_lei(principale: Viewport) -> void:
@@ -805,7 +805,8 @@ func prepara_materiali_lei(principale: Viewport) -> void:
 		_riscaldata = true
 		return
 	mostra_per_preparare()
-	await RiscaldamentoShader.disegna_fuori_vista(lei, principale, 2, stacco_per_preparare)
+	# (caricato e non nominato: questo file si compila all'accensione)
+	await (load("res://scripts/game/riscaldamento_shader.gd") as GDScript).call(&"disegna_fuori_vista", lei, principale, 2, stacco_per_preparare)
 	fine_preparazione()
 
 

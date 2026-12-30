@@ -28,11 +28,12 @@ var _prime: Array[String] = []
 var _dopo: Array[String] = []
 ## I campioni degli shader. Il motore traduce uno shader sul filo principale: letti tutti insieme il titolo si fermava 150 ms, uno per volta no.
 var _campioni_da_leggere: Array[String] = []
-var _campione := ""
+var _campioni_chiesti: Array[String] = []
 var _fretta := false
 var _fra := 0.0
 var _tenute: Array[Resource] = []
 var _partita := false
+var _fonti: Array[Callable] = []
 var _campioni: Array[Material] = []
 var _mondo: SubViewport
 var _segno := -1
@@ -57,6 +58,7 @@ static func comincia(albero: SceneTree, fra := 0.0) -> PrecaricaSala:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_campioni_da_leggere.append(RiscaldamentoShader.TORRE)
 	# (i due file grandi si portano dietro una trentina di shader ciascuno: prima quelli)
 	for f: String in [RiscaldamentoShader.RISALITA, CampioniTunnel.FILE]:
 		for d in ResourceLoader.get_dependencies(f):
@@ -107,9 +109,9 @@ func _process(delta: float) -> void:
 		quante += _prime.size()
 	elif not _prime.any(func(r: String) -> bool: return r in chieste):
 		# (pochi file per volta finché si guarda il titolo)
-		while not _campioni_da_leggere.is_empty() and (_fretta or not _campione in chieste):
-			_campione = _campioni_da_leggere.pop_front()
-			_chiedi([_campione])
+		while not _campioni_da_leggere.is_empty() and (_fretta or _campioni_chiesti.is_empty()):
+			_campioni_chiesti.append(_campioni_da_leggere.pop_front())
+			_chiedi([_campioni_chiesti.back()])
 		while not _dopo.is_empty() and (_fretta or chieste.size() < POCHI):
 			_chiedi([_dopo.pop_front()])
 	_scalda()
@@ -136,6 +138,7 @@ func _raccogli() -> void:
 		chieste.erase(r)
 		if s == ResourceLoader.THREAD_LOAD_LOADED:
 			_tenute.append(ResourceLoader.load_threaded_get(r))
+	_campioni_chiesti = _campioni_chiesti.filter(func(r: String) -> bool: return r in chieste)
 
 
 ## Fra il titolo e lo spot, a schermo nero: mezzo secondo di lavoro che lì non si vede. La sala solo se è già letta.
@@ -144,7 +147,7 @@ func a_schermo_nero() -> void:
 		return
 	OcchioVuoto.apri(get_tree())
 	_raccogli()
-	_campioni = RiscaldamentoShader.materiali()
+	_fonti = RiscaldamentoShader._fonti()
 	_mondo = SubViewport.new()
 	_mondo.size = Vector2i(2, 2)
 	_mondo.own_world_3d = true
@@ -180,6 +183,9 @@ func _scalda() -> void:
 	for n in _mondo.get_children():
 		n.queue_free()
 	if _campioni.is_empty():
+		# (un file per volta, e solo quando sono stati letti tutti: chi preme appena vede il titolo li trova ancora sul disco)
+		if not _fonti.is_empty() and _campioni_da_leggere.is_empty() and _campioni_chiesti.is_empty():
+			_campioni.append_array(_fonti.pop_front().call())
 		return
 	var mi := MeshInstance3D.new()
 	mi.mesh = SphereMesh.new()

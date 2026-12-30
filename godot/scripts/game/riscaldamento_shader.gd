@@ -29,6 +29,8 @@ const MS_PER_FOTOGRAMMA := 30.0
 ## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
 const CAMPIONI := "res://riscaldamento/"
 const RISALITA := "res://scenes/risalita/materiali_campione.tres"
+## (caricata e non nominata, come Medusine e SalaNave più sotto)
+const TORRE := "res://scripts/game/sala_torre.gd"
 const AMBIENTE := "res://addons/grafica/sala/ambiente_sala.tres"
 
 ## I materiali già passati di qui: tenuti per tutta la partita (gli shader vivono finché c'è un materiale).
@@ -94,7 +96,7 @@ static func materiali() -> Array[Material]:
 ## Da dove vengono i materiali campione, un pezzo per volta: [method _run] ne legge quanti ne stanno in un fotogramma.
 static func _fonti() -> Array[Callable]:
 	var out: Array[Callable] = [
-		func() -> Array: return SalaTorre.materiali_campione(false),
+		func() -> Array: return (load(TORRE) as GDScript).call(&"materiali_campione", false),
 		func() -> Array: return load(RISALITA).get_meta(&"materiali", []) if ResourceLoader.exists(RISALITA) else [],
 		func() -> Array: return CampioniTunnel.carica(false),
 		# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
@@ -164,6 +166,9 @@ func _run() -> void:
 	# 0. i campioni si leggono dal disco qui, qualche file per fotogramma: tutti insieme tenevano nera la schermata per un secondo, appena aperta
 	_materiali = _materiali_dati.duplicate()
 	if _materiali.is_empty():
+		var torre := await _nel_thread(TORRE)      # (tenuta finché serve)
+		if torre == null and not is_inside_tree():
+			return
 		var t := Time.get_ticks_usec()
 		for fonte: Callable in _fonti():
 			_materiali.append_array(fonte.call())
@@ -888,7 +893,7 @@ static func _fuori_vista(radice: Node3D) -> Dictionary:
 		# (alle luci solo lo strato: la camera del gioco non le usa più. La loro cull mask non si tocca: cambiata, se
 		# poi la zona restava nascosta fino all'uscita il motore non staccava le mesh dalla luce, "BUG, indexing did
 		# not unpair geometries from light"; prove di mascotte su test_torre_ingresso, 25 ottobre)
-		Strati.metti(vi, SalaTorre.STRATO_PREPARA)
+		Strati.metti(vi, Strati.PREPARA)
 		if vi is GeometryInstance3D:
 			var box := vi.global_transform * vi.get_aabb()
 			stato["aabb"] = box if primo else (stato["aabb"] as AABB).merge(box)
@@ -917,7 +922,7 @@ static func _camera(radice: Node3D, principale: Viewport, aabb: AABB) -> SubView
 	sv.world_3d = principale.find_world_3d()
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var cam := Camera3D.new()
-	cam.cull_mask = SalaTorre.STRATO_PREPARA
+	cam.cull_mask = Strati.PREPARA
 	cam.fov = 100.0
 	cam.far = 500.0
 	sv.add_child(cam)

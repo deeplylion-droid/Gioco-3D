@@ -273,7 +273,7 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 	var a_pezzi := CodaSala.anche_ripartenze and pacchetto.resource_path == GameState.SCENA_SALA
 	var tenuti: Array[Resource] = []
 	if a_pezzi:
-		for f in AnticipoElenco.FILE:
+		for f: String in (load("res://scripts/game/anticipo_elenco.gd") as GDScript).get_script_constant_map()[&"FILE"]:
 			if ResourceLoader.has_cached(f):
 				tenuti.append(load(f))
 	var vuota := Node.new()

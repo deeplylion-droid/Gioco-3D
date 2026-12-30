@@ -13,6 +13,10 @@ class_name Strati
 ## rimostra com'era davvero (si riaccoppia con le nuove al prossimo aggiornamento). Ai nodi non arriva nessuna notifica
 ## e sullo schermo non cambia niente: è tutto nello stesso fotogramma.
 
+## Lo strato 16, delle zone che si preparano fuori vista (SalaTorre.STRATO_PREPARA). Sta qui perché lo legge il giocatore, che si compila
+## all'accensione: nominare SalaTorre voleva dire compilare anche la torre e il Serpentone, 10.000 righe.
+const PREPARA := 1 << 15
+
 
 ## Mette gli strati [param valore] a [param vi] (una mesh, una luce, una decal...).
 static func metti(vi: VisualInstance3D, valore: int) -> void:
