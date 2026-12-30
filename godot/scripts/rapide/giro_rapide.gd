@@ -133,6 +133,7 @@ func prepara(z: RapideGioco) -> void:
 		_cinture.append(c)
 	_slacci = Interactable.new()
 	_slacci.name = "Slaccia"
+	_slacci.add_to_group(Interactor.LARGHE)
 	_slacci.prompt = "Slaccia"
 	_slacci.enabled = false
 	var f := CollisionShape3D.new()

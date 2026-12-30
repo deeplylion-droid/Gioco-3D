@@ -55,6 +55,7 @@ func costruisci(inf: Node3D, sala: SalaAttesa) -> void:
 	add_to_group(&"persist")
 	_raccogli = Interactable.new()
 	_raccogli.name = "PrendiFonendoscopio"
+	_raccogli.add_to_group(Interactor.LARGHE)
 	Lingua.segui(_raccogli, func() -> void: _raccogli.prompt = "%s %s" % [Lingua.t("Raccogli"), Lingua.t("Fonendoscopio")])
 	_sfera(_raccogli, 0.13)
 	var bambola := (inf.get(&"sedia_medico") as Node3D)
@@ -97,6 +98,7 @@ func _sfera(a: Area3D, r: float) -> void:
 func _punto(chi: StringName, padre: Node3D, dove: Vector3, fuori: Vector3, r: float, davanti: float) -> Punto:
 	var p := Punto.new()
 	p.name = "Ascolta" + String(chi).capitalize()
+	p.add_to_group(Interactor.LARGHE)
 	p.prompt = "Ascolta (tieni premuto)"
 	p.chi = chi
 	p.orecchio = self

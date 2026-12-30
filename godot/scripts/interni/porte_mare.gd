@@ -82,6 +82,7 @@ func _corpo(n: Node3D, bb: AABB) -> CollisionObject3D:
 func _maniglia(p: Porta) -> void:
 	_usa = Interactable.new()
 	_usa.name = "ApriStorta"
+	_usa.add_to_group(Interactor.LARGHE)
 	_usa.prompt = "Apri"
 	_usa.enabled = false
 	var cs := CollisionShape3D.new()

@@ -146,6 +146,7 @@ func _metti_tessera() -> void:
 		return
 	_presa = Pickup.new()
 	_presa.name = "TesseraRitrovata"
+	_presa.add_to_group(Interactor.LARGHE)
 	_presa.item_id = TESSERA
 	_presa.item_name = "Keycard"
 	var f := CollisionShape3D.new()

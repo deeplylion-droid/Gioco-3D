@@ -28,6 +28,7 @@ var _manovelle := 0.0
 func _init() -> void:
 	super()
 	prompt = "Gira l'argano (tieni premuto)"
+	add_to_group(Interactor.LARGHE)
 
 
 func _ready() -> void:

@@ -43,6 +43,7 @@ func _ready() -> void:
 		PezziVasca.cylinder(_ruota, 0.024, 0.16, Vector3(cos(a), 0, sin(a)) * 0.31 + Vector3.UP * 0.05, scuro, "Pomolo")
 	_uso = Interactable.new()
 	_uso.name = "Uso"
+	_uso.add_to_group(Interactor.LARGHE)
 	_uso.prompt = "Gira l'argano"
 	Graybox.box_shape(_uso, Vector3(0.75, 0.55, 0.75), Vector3(0, 0.85, 0))
 	add_child(_uso)

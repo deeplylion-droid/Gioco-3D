@@ -95,6 +95,7 @@ func costruisci(inf: Node3D, s: SalaAttesa) -> void:
 	var perno := _perno()
 	_sedia = Interactable.new()
 	_sedia.name = "SiedersiQui"
+	_sedia.add_to_group(Interactor.LARGHE)
 	_sedia.prompt = "Siediti"
 	_sedia.enabled = false
 	var cs := CollisionShape3D.new()
