@@ -66,8 +66,6 @@ func _ready() -> void:
 		senza_squadre = true
 		senza_lei = true
 	_t0 = Time.get_ticks_msec()
-	_materiali = materiali() if _materiali_dati.is_empty() else _materiali_dati
-	totale = _materiali.size() * 2
 	_run.call_deferred()
 
 
@@ -90,25 +88,28 @@ func _basta() -> bool:
 ## Tutti i materiali campione delle zone che si caricano a gioco avviato.
 static func materiali() -> Array[Material]:
 	var out: Array[Material] = []
-	out.append_array(SalaTorre.materiali_campione(false))
-	if ResourceLoader.exists(RISALITA):
-		for m in load(RISALITA).get_meta(&"materiali", []):
-			out.append(m as Material)
-	for m in CampioniTunnel.carica(false):
-		out.append(m as Material)
-	# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
-	out.append_array(ReservoirGauge.materiali_campione())
+	for fonte: Callable in _fonti():
+		out.append_array(fonte.call())
+	return out
+
+
+## Da dove vengono i materiali campione, un pezzo per volta: [method _run] ne legge quanti ne stanno in un fotogramma.
+static func _fonti() -> Array[Callable]:
+	var out: Array[Callable] = [
+		func() -> Array: return SalaTorre.materiali_campione(false),
+		func() -> Array: return load(RISALITA).get_meta(&"materiali", []) if ResourceLoader.exists(RISALITA) else [],
+		func() -> Array: return CampioniTunnel.carica(false),
+		# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
+		func() -> Array: return ReservoirGauge.materiali_campione(),
+	]
 	for p in campioni(".tres"):
-		var m := load(p) as Material
-		if m and _modo(m) == Shader.MODE_SPATIAL:
-			out.append(m)
+		out.append(func() -> Array:
+			var m := load(p) as Material
+			return [m] if m and _modo(m) == Shader.MODE_SPATIAL else [])
 	# le mani del giocatore (pelle, guanto, manica) e la lancia, che ha la profondità schiacciata come loro
-	for m in Corpo.materiali_campione():
-		out.append(m)
+	out.append(func() -> Array: return Corpo.materiali_campione())
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
-	var nv := _nebbia_viola()
-	if nv:
-		out.append_array(nv.materiali())
+	out.append(func() -> Array: return _nebbia_viola().materiali() if _nebbia_viola() else [])
 	return out
 
 
@@ -159,11 +160,23 @@ static func ambiente() -> Environment:
 
 ## Avanzamento 0..1 (nella coda contano anche i secondi: finisce comunque).
 func avanzamento() -> float:
-	var a := 1.0 if totale == 0 else clampf(float(fatti) / totale, 0.0, 1.0)
+	var a := float(concluso) if totale == 0 else clampf(float(fatti) / totale, 0.0, 1.0)
 	return maxf(a, clampf((Time.get_ticks_msec() - _t_coda) / 1000.0 / CODA_S, 0.0, 1.0)) if col_tetto and _t_coda > 0 else a
 
 
 func _run() -> void:
+	# 0. i campioni si leggono dal disco qui, qualche file per fotogramma: tutti insieme tenevano nera la schermata per un secondo, appena aperta
+	_materiali = _materiali_dati.duplicate()
+	if _materiali.is_empty():
+		var t := Time.get_ticks_usec()
+		for fonte: Callable in _fonti():
+			_materiali.append_array(fonte.call())
+			if (Time.get_ticks_usec() - t) / 1000.0 >= MS_PER_FOTOGRAMMA:
+				await get_tree().process_frame
+				if not is_inside_tree():
+					return
+				t = Time.get_ticks_usec()
+	totale = _materiali.size() * 2
 	# 1. gli shader, uno alla volta
 	var i := 0
 	while i < _materiali.size():

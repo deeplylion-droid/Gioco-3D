@@ -21,8 +21,8 @@ const SEZIONE := "grafica"
 ## 2: glow e grana spenti di serie (riscontro dell'utente sulla v0.2.1).
 ## 3: la grana di nuovo spenta per tutti, una volta (sulla 0.3.16 con la nebbia viola stonava: richiesta dell'utente).
 ## 6: l'interfaccia e le luci sono tornate com'erano (dopo la 0.8.2). Le impostazioni scritte dalla 0.7 e dalla 0.8 (4 e 5) avevano altre
-##    voci, e lì la qualità scendeva da sola: di quelle restano schermo, comandi e aiuti; il resto torna di serie e la prova della qualità
-##    si rifà.
+##    voci: di quelle restano schermo, comandi e aiuti, e il resto torna di serie. La qualità resta a chi l'aveva scelta a mano; gli altri
+##    rifanno la prova una volta, perché lì scendeva da sola.
 const VERSIONE := 6
 const RESTANO_DALLA_08 := ["modalita_finestra", "risoluzione", "vsync", "limite_fps", "fov", "luminosita", "calibrato", "riduci_lampi", "forme_colori",
 	"sensibilita_mouse", "sensibilita_levetta", "vibrazione", "inverti_y", "oscillazione_camera"]
@@ -280,17 +280,16 @@ func carica() -> void:
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 3:
 		valori["grana"] = false
 	if int(cfg.get_value(SEZIONE, "versione", 1)) in [4, 5]:
+		# (scelta a mano: la prova risulta fatta, ma non è stata lei a scegliere)
+		var a_mano := bool(valori["qualita_provata"]) and String(valori["scelta_automatica"]) == ""
 		for k in PREDEFINITI:
-			if k not in RESTANO_DALLA_08:
+			if k not in RESTANO_DALLA_08 and not (a_mano and (k == "preset" or PRESET["alto"].has(k))):
 				valori[k] = PREDEFINITI[k]
-		for k in PRESET[valori["preset"]]:
+		for k in PRESET.get(valori["preset"], {}):
 			valori[k] = PRESET[valori["preset"]][k]
-		valori["qualita_provata"] = false
-	# (con le zone nuove il gioco è più pesante della 0.6: chi viene da lì e non ha mai scelto la qualità a mano rifà la prova, una volta
-	# sola. Chi è sull'alto senza traccia di una scelta ha quello di serie, o l'ha scelto uguale: la prova non glielo toglie se basta la
-	# risoluzione)
-	elif int(cfg.get_value(SEZIONE, "versione", 1)) < 4 and not OS.get_cmdline_args().has("--script") \
-			and (String(valori["scelta_automatica"]) != "" or String(valori["preset"]) == "alto"):
+		valori["qualita_provata"] = a_mano
+	# (con le zone nuove il gioco è più pesante della 0.6: chi viene da lì e la qualità gliel'aveva scelta la prova, la rifà una volta)
+	elif int(cfg.get_value(SEZIONE, "versione", 1)) < 4 and not OS.get_cmdline_args().has("--script") and String(valori["scelta_automatica"]) != "":
 		valori["qualita_provata"] = false
 
 

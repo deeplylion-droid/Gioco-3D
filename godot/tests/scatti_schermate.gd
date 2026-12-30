@@ -13,6 +13,8 @@ extends Node
 
 const FONDO_A := Color(0.10, 0.22, 0.27)
 const FONDO_B := Color(0.02, 0.03, 0.04)
+## Da dove si guardano certe cose nelle zone (gli occhi, nello spazio della zona): dove si arriva giocando. Le altre: [method _davanti].
+const OCCHI := {"quinte_show:Siediti": Vector3(0.95, 2.05, 12.75), "vasca_show:Argano/Uso": Vector3(0.35, 1.93, 0.45)}
 
 var dove := ""
 
@@ -308,6 +310,10 @@ func _inviti(zona: String) -> void:
 		z.position = Vector3(o[0], o[1], o[2])
 	p.process_mode = Node.PROCESS_MODE_DISABLED
 	p.get_node(^"HUD").process_mode = Node.PROCESS_MODE_ALWAYS
+	if nome == "vasca_show":
+		# (sull'isola in mezzo alla vasca, dov'è l'argano, con l'ambiente dello spettacolo)
+		z.set(&"tappa_iniziale", &"isola")
+		we.environment = load("res://scripts/show/livello_show.gd").call(&"ambiente")
 	radice.add_child(z)
 	if z.has_method(&"costruisci") and not z.get(&"costruita"):
 		z.call(&"costruisci")
@@ -322,7 +328,10 @@ func _inviti(zona: String) -> void:
 			continue
 		# (quelle che si accendono a un certo punto della scena si accendono qui: conta come si leggono)
 		it.enabled = true
-		if not await _davanti(p, it):
+		var chiave := "%s:%s" % [nome, z.get_path_to(it)]
+		if OCCHI.has(chiave):
+			_occhi(p, z.to_global(OCCHI[chiave]), it.call(&"centro"))
+		elif not _davanti(p, it):
 			print("INVITO %s: «%s» %s non ho trovato da dove guardarlo" % [nome, testo, z.get_path_to(it)])
 			continue
 		visti[testo] = true

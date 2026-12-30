@@ -68,7 +68,19 @@ func _run() -> void:
 	await _fino_a("la schermata di caricamento", func() -> bool:
 		var s := get_tree().current_scene
 		return s != null and s.scene_file_path == "res://scenes/ui/caricamento.tscn", t0)
+	# (dentro la schermata: quando è pronto ognuno dei pezzi che aspetta, chi li ha)
+	var c := get_tree().current_scene
+	var visti := {}
+	var pezzi := {
+		"  la sala è letta": func() -> bool: return ResourceLoader.has_cached(SALA) or ResourceLoader.load_threaded_get_status(SALA) == ResourceLoader.THREAD_LOAD_LOADED,
+		"  i suoi pezzi sono pronti": func() -> bool: return is_instance_valid(c) and is_instance_valid(c.get(&"_anticipo")) and bool(c.get(&"_anticipo").finito),
+		"  gli shader sono pronti": func() -> bool: return is_instance_valid(c) and is_instance_valid(c.get(&"_riscaldamento")) and bool(c.get(&"_riscaldamento").concluso),
+	}
 	await _fino_a("la sala è entrata", func() -> bool:
+		for nome: String in pezzi:
+			if not visti.has(nome) and pezzi[nome].call():
+				visti[nome] = true
+				print("MISURA %-34s %7d ms" % [nome, Time.get_ticks_msec() - t0])
 		var s := get_tree().current_scene
 		return s != null and s.scene_file_path == SALA and is_instance_valid(GameState.player), t0)
 	await _fino_a("il gioco si comincia a vedere", func() -> bool:

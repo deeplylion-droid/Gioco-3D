@@ -52,6 +52,22 @@ func _run() -> void:
 		for k in Audio.PREDEFINITI:
 			check(is_equal_approx(Audio.volumi[k], Audio.PREDEFINITI[k]), "volume «%s» di serie (%.2f)" % [k, Audio.volumi[k]])
 
+	print("1b. Dalla 0.8, con la qualità scelta a mano")
+	_scrivi(5, {"preset": "medio", "scala_rendering": 0.5, "color_grading": 4, "profondita_campo": 0, "qualita_provata": true, "scelta_automatica": ""}, 3, {})
+	Grafica.carica()
+	v = Grafica.valori
+	check(v["preset"] == "medio" and is_equal_approx(v["scala_rendering"], Grafica.PRESET["medio"]["scala_rendering"]) and v["gi"] == Grafica.PRESET["medio"]["gi"],
+			"il preset resta il suo, coi valori di adesso (%s, scala %.2f)" % [v["preset"], v["scala_rendering"]])
+	check(v["qualita_provata"] == true, "e la prova non si rifà")
+	check(v["color_grading"] == Grafica.PREDEFINITI["color_grading"] and v["profondita_campo"] == true, "colori e sfocatura di serie anche qui")
+	_scrivi(5, {"preset": "personalizzato", "scala_rendering": 0.8, "ombre": 1, "gi": 0, "qualita_provata": true, "scelta_automatica": ""}, 3, {})
+	Grafica.carica()
+	v = Grafica.valori
+	check(v["preset"] == "personalizzato" and is_equal_approx(v["scala_rendering"], 0.8) and v["ombre"] == 1 and v["gi"] == 0 and v["qualita_provata"] == true, "una qualità fatta voce per voce resta com'è")
+	_scrivi(5, {"preset": "alto", "qualita_provata": false, "scelta_automatica": ""}, 3, {})
+	Grafica.carica()
+	check(Grafica.valori["qualita_provata"] == false, "chi la prova non l'aveva ancora fatta la fa")
+
 	print("2. Dalla 0.6 o da questa: niente si tocca")
 	for prova in [[3, 2], [Grafica.VERSIONE, Audio.VERSIONE_VOLUMI]]:
 		_scrivi(prova[0], {"preset": "medio", "scala_rendering": 0.9, "profondita_campo": false, "color_grading": 2, "vignetta": false, "qualita_provata": true}, prova[1],
