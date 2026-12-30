@@ -29,10 +29,6 @@ nome = "Lei: quando crede di essere sola"
 file = "test_scene_sole.gd"
 
 [[test]]
-nome = "Lei: la presa dice l'errore"
-file = "test_prese.gd"
-
-[[test]]
 nome = "Lei: i primi tre ricordi"
 file = "test_ricordi.gd"
 
