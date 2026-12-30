@@ -283,7 +283,7 @@ func _porte() -> void:
 	_entrata.apri(true)
 	_volantino = Interactable.new()
 	_volantino.name = "Volantino"
-	_volantino.prompt = "Gira"
+	_volantino.prompt = "Gira (tieni premuto)"
 	_volantino.enabled = false
 	_volantino.position = Vector3(0, PortaStagna.ALTO * 0.55, -LUNGA * 0.5 - PortaStagna.MURO - 0.02)
 	var f := CollisionShape3D.new()
@@ -320,7 +320,7 @@ func _luci(zinco: Material) -> void:
 	_colora(0.0)
 	_luce_rosa = OmniLight3D.new()
 	_luce_rosa.name = "Rosa"
-	_luce_rosa.light_color = TreMani.LEI
+	_luce_rosa.light_color = Color(1.0, 0.302, 0.659)
 	_luce_rosa.light_energy = 0.35 if rosa else 0.0
 	_luce_rosa.omni_range = 2.4
 	_luce_rosa.position = Vector3(0, FONDO + 0.12, 0.1)

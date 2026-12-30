@@ -19,9 +19,13 @@ const PERCORSO := "user://settings.cfg"
 const SEZIONE := "grafica"
 ## Sale quando cambiano i valori di serie che vanno imposti anche a chi ha già salvato.
 ## 2: glow e grana spenti di serie (riscontro dell'utente sulla v0.2.1).
-## 4: la profondità di campo da sì/no diventa Mai / Solo nelle scene / Sempre: chi ce l'aveva accesa passa a «Solo nelle scene».
 ## 3: la grana di nuovo spenta per tutti, una volta (sulla 0.3.16 con la nebbia viola stonava: richiesta dell'utente).
-const VERSIONE := 5
+## 6: l'interfaccia e le luci sono tornate com'erano (dopo la 0.8.2). Le impostazioni scritte dalla 0.7 e dalla 0.8 (4 e 5) avevano altre
+##    voci: di quelle restano schermo, comandi e aiuti, e il resto torna di serie. La qualità resta a chi l'aveva scelta a mano; gli altri
+##    rifanno la prova una volta, perché lì scendeva da sola.
+const VERSIONE := 6
+const RESTANO_DALLA_08 := ["modalita_finestra", "risoluzione", "vsync", "limite_fps", "fov", "luminosita", "calibrato", "riduci_lampi", "forme_colori",
+	"sensibilita_mouse", "sensibilita_levetta", "vibrazione", "inverti_y", "oscillazione_camera"]
 const POST_SHADER := preload("res://addons/grafica/post_processing.gdshader")
 const VIGNETTA := preload("res://addons/grafica/vignetta.gd")
 
@@ -30,6 +34,7 @@ const RISOLUZIONI: Array[Vector2i] = [
 	Vector2i(2560, 1440), Vector2i(3840, 2160)]
 const PRESET_NOMI: Array[String] = ["basso", "medio", "alto", "ultra"]
 const MSAA_PROGETTO := "rendering/anti_aliasing/quality/msaa_3d"
+const OMBRE_A_RIPOSO := preload("res://addons/grafica/ombre_a_riposo.gd")
 
 ## Valori iniziali. Le chiavi presenti anche in PRESET le decide il preset.
 const PREDEFINITI := {
@@ -64,7 +69,7 @@ const PREDEFINITI := {
 	"grana": false,             # di serie spenta: sporcava l'immagine (revisione dell'utente)
 	"vignetta": true,
 	"aberrazione": false,
-	"profondita_campo": 1,      # 0 mai, 1 solo nelle scene (RegiaCamera.fuoco), 2 sempre lontano (com'era fino alla 0.6.1)
+	"profondita_campo": true,   # sfocatura leggera solo in lontananza
 	"movimento_testa": 1.0,     # 0-1: quanto si sentono i colpi alla testa e le onde (RegiaCamera); le scene no
 	"scia_tubi": true,          # la scia della camera nei tubi, nella presa e nella caduta (RegiaCamera.scia)
 	"gocce_occhi": false,       # (niente gocce sullo schermo: la legge ancora chi la chiamava)
@@ -129,6 +134,8 @@ var riduzione := {}
 ## Non c'era ancora nessuna impostazione salvata: il giocatore è nuovo, e la prova della qualità non gli cambia niente che conosca.
 var profilo_nuovo := false
 var risoluzione_dinamica: RisoluzioneDinamica
+## Le ombre ferme che il motore rifaceva a ogni fotogramma (ombre_a_riposo.gd).
+var ombre_a_riposo: Node
 ## La nebbia viola delle zone (NebbiaViola): una per tutto il gioco.
 var nebbia_viola: NebbiaViola
 ## Gli effetti sullo schermo che chiede una scena (le palpebre): a riposo è spenta. Si usa dalle sue funzioni statiche.
@@ -145,6 +152,9 @@ func _ready() -> void:
 	add_child(nebbia_viola)
 	risoluzione_dinamica = RisoluzioneDinamica.new()
 	add_child(risoluzione_dinamica)
+	ombre_a_riposo = OMBRE_A_RIPOSO.new()
+	ombre_a_riposo.name = "OmbreARiposo"
+	add_child(ombre_a_riposo)
 	_attiva_shader_avanzati()
 	get_tree().node_added.connect(_su_nodo_aggiunto)
 	applica_tutto.call_deferred()
@@ -158,8 +168,10 @@ func _ready() -> void:
 ## (version_get_shader), e i worker, che compilano pipeline dello stesso shader, si fermano su quel mutex.
 ## Con 4 worker si blocca tutto per sempre (con la cache degli shader già piena no: niente da compilare).
 ## Qui il gruppo si attiva subito, all'avvio, con pochi shader e la coda vuota: un fotogramma in una
-## SubViewport minuscola col TAA (vettori di movimento). Da lì ogni shader nuovo compila anche il gruppo
+## SubViewport minuscola con dentro una pelle che lascia passare la luce (SSS). Da lì ogni shader nuovo compila anche il gruppo
 ## avanzato insieme agli altri, prima delle sue pipeline.
+## (fino alla 0.8.2 era il TAA: ma i vettori di movimento, una volta visti, il motore li prepara per sempre e per tutti, due
+## pipeline in più per ogni materiale che nessuno usa. La pelle serve comunque, è quella di lei)
 func _attiva_shader_avanzati() -> void:
 	if DisplayServer.get_name() == "headless" or RenderingServer.get_rendering_device() == null:
 		return
@@ -169,10 +181,19 @@ func _attiva_shader_avanzati() -> void:
 	sv.name = "AttivaShaderAvanzati"
 	sv.size = Vector2i(8, 8)
 	sv.own_world_3d = true
-	sv.use_taa = true
 	sv.render_target_update_mode = SubViewport.UPDATE_ONCE
 	var cam := Camera3D.new()
 	sv.add_child(cam)
+	var palla := MeshInstance3D.new()
+	palla.mesh = SphereMesh.new()
+	(palla.mesh as SphereMesh).radial_segments = 8
+	(palla.mesh as SphereMesh).rings = 4
+	palla.position = Vector3(0, 0, -2)
+	var pelle := StandardMaterial3D.new()
+	pelle.subsurf_scatter_enabled = true
+	pelle.subsurf_scatter_strength = 0.4
+	palla.material_override = pelle
+	sv.add_child(palla)
 	add_child(sv)
 	cam.current = true
 	RenderingServer.force_draw(false)
@@ -262,9 +283,6 @@ func carica() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PERCORSO) != OK:
 		profilo_nuovo = true
-		# (la prima volta: schermo intero senza bordi. Non nelle prove, che hanno la loro finestra)
-		if not OS.get_cmdline_args().has("--script"):
-			valori["modalita_finestra"] = 1
 		for k in PRESET[valori["preset"]]:
 			valori[k] = PRESET[valori["preset"]][k]
 		return
@@ -278,13 +296,17 @@ func carica() -> void:
 		valori["grana"] = false
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 3:
 		valori["grana"] = false
-	if int(cfg.get_value(SEZIONE, "versione", 1)) < 4:
-		valori["profondita_campo"] = 1 if bool(cfg.get_value(SEZIONE, "profondita_campo", true)) else 0
-	# (la 0.8.0 è più pesante: chi non ha mai scelto la qualità a mano rifà la prova, una volta sola. Chi ha una scelta
-	# automatica è sicuro; chi è sull'alto senza traccia di una scelta ha quello di serie da sempre, o l'ha scelto uguale: la prova
-	# non glielo toglie se basta la risoluzione, e se lo toglie lo dice)
-	if int(cfg.get_value(SEZIONE, "versione", 1)) < 5 and not OS.get_cmdline_args().has("--script") \
-			and (String(valori["scelta_automatica"]) != "" or String(valori["preset"]) == "alto"):
+	if int(cfg.get_value(SEZIONE, "versione", 1)) in [4, 5]:
+		# (scelta a mano: la prova risulta fatta, ma non è stata lei a scegliere)
+		var a_mano := bool(valori["qualita_provata"]) and String(valori["scelta_automatica"]) == ""
+		for k in PREDEFINITI:
+			if k not in RESTANO_DALLA_08 and not (a_mano and (k == "preset" or PRESET["alto"].has(k))):
+				valori[k] = PREDEFINITI[k]
+		for k in PRESET.get(valori["preset"], {}):
+			valori[k] = PRESET[valori["preset"]][k]
+		valori["qualita_provata"] = a_mano
+	# (con le zone nuove il gioco è più pesante della 0.6: chi viene da lì e la qualità gliel'aveva scelta la prova, la rifà una volta)
+	elif int(cfg.get_value(SEZIONE, "versione", 1)) < 4 and not OS.get_cmdline_args().has("--script") and String(valori["scelta_automatica"]) != "":
 		valori["qualita_provata"] = false
 
 
@@ -570,11 +592,6 @@ func _applica_post() -> void:
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
 	# (al preset basso niente fuoco perso ai lati e niente retina)
 	lente.povera = int(valori["particelle"]) == 0
-
-
-## (vuota: la chiama ancora Comodita, finché la squadra interfaccia non la toglie)
-func aggiorna_comodita() -> void:
-	pass
 
 
 ## Profondità di campo leggera: sfoca solo ciò che è lontano (non i dettagli vicini).

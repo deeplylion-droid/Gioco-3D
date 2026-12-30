@@ -23,9 +23,6 @@ extends Node
 ## Vedi addons/audio/README.md.
 
 signal volume_cambiato(chiave: String, valore: float)
-## (resta dichiarato finché le didascalie della squadra interfaccia non se ne vanno: non lo emette nessuno)
-@warning_ignore("unused_signal")
-signal suono_partito(nome: StringName, dove: Variant)
 
 const Catalogo := preload("res://addons/audio/catalogo.gd")
 ## I suoni con una parte da recitare, nelle zone nuove: le note delle campane, la cassetta delle rapide, la conta del pozzo, gli scarichi.
