@@ -128,6 +128,8 @@ var _fermo := false
 var _du := 0.0
 var _zone: Array[ZonaNave] = []
 var _appesi: Array[Appeso] = []
+## Da dove si guarda (Appeso: quanto si deve spostare una cosa perché si veda).
+var occhi := Vector3.ZERO
 var _vicini: Array[Appeso] = []
 var _giro_t := 0.0
 var _spinte: Array = []        # [gradi, secondi, passati]
@@ -321,6 +323,9 @@ func _process(delta: float) -> void:
 		_calcola()
 		_cerca_estremo(prima, dt)
 		_meta_t = maxf(_meta_t - dt, 0.0)
+		var cam := _camera()
+		if cam:
+			occhi = cam.global_position
 		for a in _vicini:
 			a.muovi(self, dt, _quiete)
 	else:
