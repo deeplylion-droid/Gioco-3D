@@ -1,6 +1,6 @@
 {
 "sala": {
-"impronta": "cfcbf8386e1f0e14555b52ef8092693449d669df167f3b883cc5b062636bcdb3",
+"impronta": "87421b1aace5e0e66aa7aa4e490cd4e8f66fb5633d0f20d63a6985e843972e09",
 "casi": [
 {
 "modello": "assets/ambiente/sala/sala_architettura.glb",
@@ -6286,7 +6286,7 @@
 ]
 },
 "torre": {
-"impronta": "fd01a9586a2ded6a2c0ec4da46960b4eb7489d69e0fc5afd93f4784107fead15",
+"impronta": "b3943cd6836498634f775a3924a5eb9469b991bd7a7f1eea8c95ec081f8b932b",
 "casi": [
 {
 "modello": "assets/ambiente/torre/torre_prop.glb",
@@ -8840,7 +8840,7 @@
 ]
 },
 "inseguimento": {
-"impronta": "51fa516c8caf5df0405dbe03bac24ef1a0a60412d00d84bed8901978236706b3",
+"impronta": "285caf86bbce6de7956087020f8125e0515d8fa637e0412910fa33023608e56a",
 "casi": [
 {
 "modello": "assets/ambiente/inseguimento/inseguimento_mobili.glb",
@@ -9717,7 +9717,7 @@
 ]
 },
 "tecnici": {
-"impronta": "8ac60cf6e1575100c4dbd02d58e1d2c09e99e64ef6f54184e3a6ea08bc5aae1e",
+"impronta": "fe15668b41bdf8e181664f459158052e78363491cb4cad2923498f1dd0e75a2c",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf",
@@ -9882,23 +9882,23 @@
 ]
 },
 "assets/ambiente/angoli_sala/angolo_palloni.gltf": {
-"impronta": "26a6df01309fdf15b7e817f49e4f25897ee216d2de45d60a45e586212362d7b2",
+"impronta": "0ba9267a23a3639e82089dc538f03d1eb7ec65583c7e04dcf65543b2d264405d",
 "casi": []
 },
 "assets/ambiente/angoli_sala/angolo_scatoloni.gltf": {
-"impronta": "af812817b93c1b38aaf3e3f6fd827abff95b35d6687d94802111e03d9e3a7815",
+"impronta": "bc1155de122fdd54ee8b04f7f9a07c714271fc6263b75af813c59127fe40b55c",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/cartelli.gltf": {
-"impronta": "32cb93d317e1f91f16947c021645a56b698a3d4cc87fc8e65ea3f5fc9dbd9c32",
+"impronta": "b7f898a408b346ae0bd9e8eb47ba6a9f019ecf720f0c662693701a7b81328765",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/catene_corde.gltf": {
-"impronta": "6a3eac25db84b27f9f4c2533c540f1c698617030f0bea01efbb57eb73216baf1",
+"impronta": "ed22041ab2ac442e95183d33d3805192331218b4180446185f08f72e442fb8a7",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/cavi.gltf": {
-"impronta": "e3c217d8ad5f8f6af4217983bd8dbdca158eb2e8f959c7b0d571a2b0f479b61f",
+"impronta": "541d3a24c97aebc64d3c69016a3c6d2f79cc35e77467ec7d7f9d384ff16b401a",
 "casi": [
 {
 "modello": "assets/ambiente/dettagli/gltf/cavi.gltf",
@@ -9943,27 +9943,27 @@
 ]
 },
 "assets/ambiente/dettagli/gltf/detriti.gltf": {
-"impronta": "29324842582011f0a357d5ef25c259784c34e0ae66b3c2974714bd1fee273bfb",
+"impronta": "c4cb56f891f39adcdb45146ffbcfe33d8ad90980d5055d0998d6c6a73f46d557",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/elettrico.gltf": {
-"impronta": "6b94656470c76e57da2824aed51388fa31e8b0c36bdcc977f444ab0947a361aa",
+"impronta": "7bd06e6472c30af78554c9c1728f2d4cbb6d856ce6abf0192209e22a70bc292e",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/lampade.gltf": {
-"impronta": "8fb9948122473378e40b91fee3c1f82e93e87ec80522714316301c0e7e5c80b6",
+"impronta": "5eb7333347dfca2054243e98a66902412805664b21e92744b60d2261abf2952d",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/organico.gltf": {
-"impronta": "d885e86c178151d2dd8892171b7e39529d30f8193dabbf257957b316dc304be8",
+"impronta": "ddc43f856387ed8d6802edff5d083df7b1486002a96a08d090795439e5a122f4",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/tubi.gltf": {
-"impronta": "e3909fe08a17b1e3c19e0854b9585a4cccfbf7716814feef1279167674ae2635",
+"impronta": "b47a9503a96e2b3762a07b1f55a7e8a33faffab0143083ee272beaece053ca9e",
 "casi": []
 },
 "assets/ambienti_interni/corridoio.gltf": {
-"impronta": "fe02740530b54fa1a4abba7d17a3f94f515fc542c4f692d211f0d5bfc7137840",
+"impronta": "e95edc12fe6b0b44348d21395b50c8e81139a39611d284f14591ec04c0a41d96",
 "casi": [
 {
 "modello": "assets/ambienti_interni/corridoio.gltf",
@@ -9988,7 +9988,7 @@
 ]
 },
 "assets/ambienti_interni/spogliatoi.gltf": {
-"impronta": "59da0a4e78d68bd304dff96a4538ed99292ed2e0ded26be98a2fc77bac26f41d",
+"impronta": "26761ec937a00d99eb4363c75e4ec8d67f31b07c9ba182681bf47bbe30033e48",
 "casi": [
 {
 "modello": "assets/ambienti_interni/spogliatoi.gltf",
@@ -10233,7 +10233,7 @@
 ]
 },
 "assets/ambienti_interni/stanzino.gltf": {
-"impronta": "af9c70309d59bd4c0f224fb49c4f28cdf67d2f4120181fe519f01f54dd20e7db",
+"impronta": "17c62dac6632c265124f3135fa87524ce5e1fc37eaf5c988c560dd19e3c9186c",
 "casi": [
 {
 "modello": "assets/ambienti_interni/stanzino.gltf",
@@ -10278,7 +10278,7 @@
 ]
 },
 "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf": {
-"impronta": "2250eddc8b5e6dacb6750828e3cb99a89ca3562c99d21ce1a8b5ba0cf9b825b3",
+"impronta": "85f6f85d7966ace26131b55333be0dd175a90c0130824a9652cba0ce285c6ee1",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf",
@@ -10323,7 +10323,7 @@
 ]
 },
 "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf": {
-"impronta": "5b4f1bb97bc79563519b02218ce98db61cc807c5ec92e44892c71b3ed6fbd523",
+"impronta": "b0e59053a4d943d4f5220340c75ac36a0051cd269604a8ae50edb8347ec9d7d4",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf",
@@ -10509,59 +10509,59 @@
 ]
 },
 "assets/enigma_acquari/cilindro_base.glb": {
-"impronta": "a801b10c5853796d1f9e5081bf42c66ce41d9307cad2d7febd789762f36b4c3f",
+"impronta": "3282ce75501d2883f2b7d840254556e0fa1aaaf535dd554b8b65e026a9618b7f",
 "casi": []
 },
 "assets/enigma_acquari/cilindro_base_bassa.glb": {
-"impronta": "dd405ce754fcbb78c6cf895732f5a0ea2601eadfd0a8141a021abb82ea7c72a8",
+"impronta": "3cc3c131f4bb9d41e80830253b9bc7f1ff7f1c016047e1a9374392723e8d6d4a",
 "casi": []
 },
 "assets/enigma_acquari/lampada_gabbia.glb": {
-"impronta": "4187bff073d14db5a079ebd7990742caf47d3cb742652c1d0350683970eb19c4",
+"impronta": "34405e95aee246eea2a570e6cb38c09a2b09984bfed96e0d3597398f915edd23",
 "casi": []
 },
 "assets/models/mascotte/jilly/insegna.glb": {
-"impronta": "1a7f50568361248c79e207d860ff212bfef784f5e0a90190c1c11bbca300f51a",
+"impronta": "ca005ef2e20961cece90675911df6203754b6f9e63991818fa7b4991c5dad49f",
 "casi": []
 },
 "assets/models/mascotte/jilly/manifesto.glb": {
-"impronta": "bcb5643d858f78003de5d2d2aaa6918db8733341127c5351a40093f809006629",
+"impronta": "4bae686dfa8afe7805555ef2569ab388b4543ebe40f59cbf0292fd3bb0ae1ee9",
 "casi": []
 },
 "assets/models/mascotte/jilly/manifesto_rovinato.glb": {
-"impronta": "074916b0ee069f5ab0ca7827ec6146dafb663e8f0140393911a6f950d5569e5e",
+"impronta": "40c51c1e5a2f7ed01972726dce3d7242d487c1f944921153612c30f24a5b1a75",
 "casi": []
 },
 "assets/models/mascotte/jilly/targa.glb": {
-"impronta": "05c0d554035cf94df39dc97d2cf51f6eda7c5ef12d73d9a6249c47ba4a6fb485",
+"impronta": "751b10fadf2ef9dde74f004127f7d04abbc2d8db89fdf52548d7547818147f01",
 "casi": []
 },
 "assets/models/mascotte/jilly_nuova/insegna.glb": {
-"impronta": "e5934adeb9bf49c5aa899ccb313f50b44973d11171f8c1e3e6a0fd6cd5e9e9ff",
+"impronta": "07b91e5731e3641b383367ccefb31fad002b5a2f3dc1fbafda1425ee7d493291",
 "casi": []
 },
 "assets/models/mascotte/jilly_nuova/targa.glb": {
-"impronta": "c831b0ebe2d0f8c5b4acb4f23e4d8127e7ac20f70782d591ea09c82c808d7d33",
+"impronta": "bccf7e6b5d24bdc0ad87562302f325554e67c89b48977f4066a47f546fbaf3ae",
 "casi": []
 },
 "assets/models/polaroid/polaroid.glb": {
-"impronta": "b73965700bfdafac479d8fa6ac3f12e21391347520d659fd851303743e4b1b89",
+"impronta": "f66c1a3a7645842a924950f7fb5b81a8ad5ee5d9b74ae92d293fc8c2e70c6082",
 "casi": []
 },
 "assets/models/zaino/guanto/guanto_destro.glb": {
-"impronta": "916f98e9e12ee526f550d1fe0a2051e1443fc6d1d1c097f2e0175915881707d4",
+"impronta": "7798cb47b87447c29cac5ebcc761c0086876a53c0afe8a140a12b561d847f532",
 "casi": []
 },
 "assets/models/zaino/mano_impugnatura/mano_impugnatura.gltf": {
-"impronta": "8f1ceb73c7bd2032d747a5a52099c6a51daf64fdb895f52a1e5d253f043019ad",
+"impronta": "ea16586929021abd66ed87dda578d30edbee95ea03446c7f063253f9b5703603",
 "casi": []
 },
 "assets/models/zaino/mano_tubo/mano_tubo.gltf": {
-"impronta": "869c4a5e026ee4472683b5a23842a4b44f94a60c296b807b527cd576a4f691ed",
+"impronta": "f81d321106686a8a64485519ce2f0e9fb5024a763a91a0caecd70a55d473cb82",
 "casi": []
 },
 "assets/storia_disegni/pastello.glb": {
-"impronta": "0dbc706390d935bfdb3f8459436ea30b94dc3e3fc7808d498d110cfef0c359d0",
+"impronta": "620c9b397c28785726666826d3751cf195309108bfacb9fbc113098fc60dfda4",
 "casi": []
 }
 }
