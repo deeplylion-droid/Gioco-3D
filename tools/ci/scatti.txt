@@ -1,0 +1,7 @@
+# riusa 52838082110
+sala-ingresso | MISURA=scatti_sala.gd MISURA_NAVE=1 | misura_costo.gd | {} sala a_ingresso,b_vasca_3m alto_smaa 30
+sala-bimbi | MISURA=scatti_sala.gd MISURA_NAVE=1 | misura_costo.gd | {} sala c_piscina_spiaggia,d_area_bimbi,g_fossa_bimbi alto_smaa 30
+sala-buia | MISURA=scatti_sala.gd SCATTI_LUCI=BLACKOUT MISURA_NAVE=1 | misura_costo.gd | {} buia a_ingresso,n_scia_serranda alto_smaa 30
+tecnici | MISURA=scatti_tecnici_luci.gd MISURA_NAVE=1 | misura_costo.gd | {} prima,blackout camera,pompe,vasca,raccordo,rampa alto 30
+torre | MISURA=scatti_torre.gd MISURA_NAVE=1 | misura_costo.gd | {} p0_portone,p2_se6,vista_giu,o1_muro_est
+fiume | MISURA=scatti_fiume_gioco.gd SCATTI_SALA=1 MISURA_NAVE=1 | misura_costo.gd | {} imbarco,ramo,bivio3,approdo
