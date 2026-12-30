@@ -6,7 +6,10 @@ extends Node
 ##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel. Le camere sono quelle degli
 ##         scatti di sempre (com-era, 082); altre si scrivono: viste="x,y,z,mx,my,mz;…" (occhio e punto guardato).
 ##   varianti: «com» il gioco com'è; dopo i due punti il fattore di tutte le lampade; dopo la chiocciola il respiro della luna
-##         (0-1), per esempio com:0.5@1.
+##         (0-1), per esempio com:0.5@1. Un altro nome è una prova scritta in tests/luce/prove.json: {"zona": {"prova": {"nome del nodo
+##         (con *), o luce@x,y,z la lampada più vicina": {"proprietà": valore, o "x0.5" per moltiplicare quello di adesso}}}}.
+##         «shader:nome» è un parametro del materiale.
+##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra.
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -77,6 +80,8 @@ func _run() -> void:
 			RenderingServer.render_loop_enabled = false
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
+			if o.has("elenco"):
+				_elenco(nome)
 			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s")
 	get_tree().quit()
 
@@ -91,7 +96,82 @@ func _variante(v: String) -> void:
 		regia.get(&"tempesta").call(&"posa", 0.0, respiro)
 	if bianche and &"prova" in bianche:
 		bianche.set(&"prova", forza)
+	_rimetti()
+	var nome := v.get_slice(":", 0)
+	if nome != "com":
+		var prove: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/luce/prove.json"))
+		var prova: Dictionary = prove.get(o.get("zona", ""), {}).get(nome, {})
+		if prova.is_empty():
+			push_error("bilancio: non trovo la prova «%s»" % nome)
+		for chi: String in prova:
+			_metti(chi, prova[chi])
 	print("variante ", v, " luna ", respiro)
+
+
+var _prima: Array = []      # [oggetto, proprietà, valore di prima, è un parametro dello shader]
+
+
+func _rimetti() -> void:
+	for x in _prima:
+		if is_instance_valid(x[0]):
+			if x[3]:
+				(x[0] as ShaderMaterial).set_shader_parameter(x[1], x[2])
+			else:
+				x[0].set(x[1], x[2])
+	_prima.clear()
+
+
+func _metti(chi: String, che: Dictionary) -> void:
+	var trovati := get_tree().root.find_children(chi, "", true, false)
+	if chi.begins_with("luce@"):      # (la lampada più vicina a un punto: molte non hanno un nome)
+		var q := chi.trim_prefix("luce@").split_floats(",")
+		trovati = _luci(Vector3(q[0], q[1], q[2]), 1.5).slice(0, 1)
+	if trovati.is_empty():
+		push_error("bilancio: nessun nodo «%s»" % chi)
+	for n in trovati:
+		for k: String in che:
+			var o_: Object = n
+			var via := k
+			var shader := k.begins_with("shader:")
+			if shader:
+				via = k.trim_prefix("shader:")
+				o_ = n.get(&"material_override") if n.get(&"material_override") else n.get(&"material")
+			var prima: Variant = (o_ as ShaderMaterial).get_shader_parameter(via) if shader else o_.get(via)
+			_prima.append([o_, via, prima, shader])
+			var v: Variant = che[k]
+			if v is String and (v as String).begins_with("x"):
+				v = prima * float((v as String).substr(1))
+			elif v is Array and (v as Array).size() == 3:
+				v = Color(v[0], v[1], v[2]) if prima is Color else Vector3(v[0], v[1], v[2])
+			if shader:
+				(o_ as ShaderMaterial).set_shader_parameter(via, v)
+			else:
+				o_.set(via, v)
+	print("  ", chi, " ", che, ": ", trovati.size(), " nodi")
+
+
+## Le lampade accese entro [param entro] metri dal punto (dalla più vicina).
+func _luci(da: Vector3, entro: float) -> Array:
+	var out := get_tree().root.find_children("*", "Light3D", true, false).filter(func(l: Node) -> bool:
+		return not l is DirectionalLight3D and (l as Light3D).is_visible_in_tree() and (l as Light3D).global_position.distance_to(da) < entro)
+	out.sort_custom(func(x: Light3D, y: Light3D) -> bool: return x.global_position.distance_squared_to(da) < y.global_position.distance_squared_to(da))
+	return out
+
+
+func _elenco(vista: String) -> void:
+	var c := get_viewport().get_camera_3d()
+	var ombre := 0
+	print("LUCI ", vista, " da ", c.global_position.snappedf(0.1))
+	for l: Light3D in _luci(c.global_position, 45.0):
+		var r := l.get_param(Light3D.PARAM_RANGE)
+		if not c.is_position_in_frustum(l.global_position) and l.global_position.distance_to(c.global_position) > r + 8.0:
+			continue
+		ombre += int(l.shadow_enabled)
+		var f: float = bianche.call(&"_fattore_di", l) if bianche and bianche.has_method(&"_fattore_di") else 1.0
+		print("  %-34s %s  energia %.2f x%.1f  portata %.1f  (%.2f %.2f %.2f)%s%s  %.0f m" % [String(l.get_parent().name) + "/" + String(l.name),
+				l.global_position.snappedf(0.1), l.light_energy, f, r, l.light_color.r, l.light_color.g, l.light_color.b, "  ombra" if l.shadow_enabled else "",
+				"  sagoma" if l.light_projector else "", l.global_position.distance_to(c.global_position)])
+	print("  con l'ombra: ", ombre)
 
 
 # --- le camere ----------------------------------------------------------------------------------

@@ -12,6 +12,7 @@ extends Node3D
 ## - quando la camera è dentro gli interni le dà [member ambiente] e [member attributi]
 ##   (in gioco gli interni stanno dentro la sala, che ha un Environment diverso).
 
+const ARIA_CORRIDOIO := preload("res://addons/grafica/interni/aria_corridoio.gd")
 ## Dove stanno gli interni in sala_principale.tscn.
 const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 @export var ambiente: Environment = preload("res://addons/grafica/interni/ambiente_interni.tres")
@@ -78,6 +79,10 @@ func _prepara() -> void:
 			if crea_gi and String(stanza.name) != "Cabine":
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
+	if _ambienti.get_node_or_null(^"Corridoio"):
+		var aria := ARIA_CORRIDOIO.new()
+		aria.name = "AriaCorridoio"
+		get_parent().add_child(aria)
 
 
 ## Il freddo della sala pompe passa dal vetro della porta a metà corridoio e cade sul pavimento, proprio dove si cammina:
