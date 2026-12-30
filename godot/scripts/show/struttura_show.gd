@@ -75,6 +75,9 @@ func _materiali() -> void:
 		for n: String in ["piastrelle", "pavimento", "cemento", "scuro", "metallo", "assi"]:
 			_mat[n] = Superfici.materiale("show_" + n, "show")
 		Superfici.marea("show", [global_position.y + 1.12, global_position.y + 0.86], 0.6)     # il sale di una piena vecchia
+		# (fra le file l'acqua ristagna: la lampada della porta e il faro ci si vedono dentro)
+		if _mat["cemento"] is ShaderMaterial:
+			(_mat["cemento"] as ShaderMaterial).set_shader_parameter(&"pozzanghere", 0.62)
 		return
 	var sup := "res://addons/acqua/textures/superfici/"
 	var sala := "res://assets/ambiente/sala/sala_architettura_"

@@ -1,11 +1,14 @@
 class_name LuciShow
 extends Node3D
 ## Le luci di scena dello show: il seguipersona (l'unico con le ombre) che insegue lei con un attimo di ritardo, quattro
-## fari colorati, la ribalta a conchiglie, il sipario d'acqua, la luce calda dove lei non arriva. Il nodo si chiama
-## jilly_luci: così le luci bianche non scendono al 40%.
+## fari colorati, la ribalta a conchiglie, il sipario d'acqua, la luce calda dove lei non arriva. La luce sta sul palco e su di lei, non sui
+## muri: la sala attorno è quella di prima, blu notte e nera, con le rosse d'emergenza. Le bianche si disegnano al 40% come tutte
+## le lampade del gioco. Tutte hanno la meta «risveglio_ignora»: se no, ripartendo da un checkpoint, il blackout le spegne.
 
 const CABINA := Vector3(2.4, 7.3, 23.2)
 const RITARDO := 0.35
+## L'energia dei due fari sul fondale.
+const FONDALE := 14.0
 
 var zona: Node3D
 ## Chi segue il faro: "lei", "giocatore", "punto".
@@ -52,15 +55,36 @@ func _ready() -> void:
 	_fai_sipario()
 	_ripari()
 	_nicchie()
+	_emergenza()
 	_altre()
+	PezziVasca.unisci(self, ["FaroColorato", "FaroFila", "Staffa", "Lavamuro", "Conchiglia", "LampadaRibalta", "TuboSipario", "StaffaSipario",
+			"OrecchiaSipario", "LampadinaRiparo", "BraccioRiparo", "PiastraRiparo", "BraccioNicchia", "LampadaGalleria", "VetroLampada"])
+	for l in find_children("*", "Light3D", true, false):
+		(l as Light3D).set_meta(&"risveglio_ignora", true)
 
 
+var _mat_ferro: StandardMaterial3D
+var _mat_accesi := {}
+
+
+## Un ferro solo per tutti: i pezzi collo stesso materiale alla fine diventano una mesh ([method PezziVasca.unisci]).
 func _ferro() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.09, 0.09, 0.10)
-	m.metallic = 0.6
-	m.roughness = 0.45
-	return m
+	if _mat_ferro == null:
+		_mat_ferro = StandardMaterial3D.new()
+		_mat_ferro.albedo_color = Color(0.09, 0.09, 0.10)
+		_mat_ferro.metallic = 0.6
+		_mat_ferro.roughness = 0.45
+	return _mat_ferro
+
+
+## Il vetro acceso di una lampada, uno per colore.
+func _vetro(c: Color, forza: float) -> StandardMaterial3D:
+	var chi := "%s %.2f" % [c.to_html(false), forza]
+	if not _mat_accesi.has(chi):
+		var m := Graybox.lamp_material(c, forza)
+		m.resource_name = "lampada_" + c.to_html(false)
+		_mat_accesi[chi] = m
+	return _mat_accesi[chi]
 
 
 func _seguipersona() -> void:
@@ -140,12 +164,13 @@ func _iride() -> ImageTexture:
 
 func _fari() -> void:
 	# [posizione sul traliccio, mira, colore, energia, angolo]
-	# (squadra luce: i due sul palco sono il fondale; i due sull'acqua restano un filo, perché il punto è lei nel faro)
-	for f in [[Vector3(-7.5, 8.1, -9.0), Vector3(-5.0, 1.5, -20.8), Color(1.0, 0.12, 0.55), 24.0, 28.0],
-			[Vector3(7.5, 8.1, -9.0), Vector3(5.0, 1.5, -20.8), Color(1.0, 0.50, 0.12), 24.0, 28.0],
+	# (i due sul palco sono il fondale; i due sull'acqua restano un filo, perché il punto è lei nel faro)
+	for f in [[Vector3(-7.5, 8.1, -9.0), Vector3(-5.0, 1.5, -20.8), Color(1.0, 0.12, 0.55), FONDALE, 28.0],
+			[Vector3(7.5, 8.1, -9.0), Vector3(5.0, 1.5, -20.8), Color(1.0, 0.50, 0.12), FONDALE, 28.0],
 			[Vector3(-8.0, 8.1, 7.0), Vector3(-3.0, -0.4, -3.0), Color(0.34, 0.26, 1.0), 5.0, 24.0],
 			[Vector3(8.0, 8.1, 7.0), Vector3(4.0, -0.4, -5.0), Color(1.0, 0.16, 0.42), 4.0, 24.0]]:
 		var s := SpotLight3D.new()
+		s.name = "FaroDelPalco"
 		s.position = f[0]
 		s.light_color = f[2]
 		s.spot_range = 22.0
@@ -153,7 +178,7 @@ func _fari() -> void:
 		s.spot_attenuation = 0.8
 		s.shadow_enabled = false
 		s.light_volumetric_fog_energy = 1.4
-		add_child(s)
+		add_child(s, true)
 		s.look_at(to_global(f[1]), Vector3.UP)
 		var ferro := _ferro()
 		var m := PezziVasca.cylinder(self, 0.16, 0.34, (f[0] as Vector3) + s.basis.z * 0.20, ferro, "FaroColorato")
@@ -166,15 +191,17 @@ func _fari() -> void:
 		_colorati.append([s, f[3], c.material_override])
 
 
-## Le luci che lavano i muri dal basso e il chiarore freddo del lucernario: la sala si legge anche dove non batte il faro.
+## Due sole luci che lavano i muri dal basso (una viola a ovest, una ambra a est) e il chiarore freddo del lucernario: del muro si vede
+## un terzo, il resto è notte.
 func _muri_lavati() -> void:
-	for w in [[Vector3(-9.15, 0.4, 3.0), Vector3(-10.4, 4.2, 3.0), Color(0.45, 0.16, 1.0), 3.2], [Vector3(-9.15, 0.4, -10.6), Vector3(-10.4, 4.2, -10.6), Color(1.0, 0.14, 0.5), 3.2],
-			[Vector3(9.3, 0.4, -5.8), Vector3(10.5, 4.2, -5.8), Color(1.0, 0.46, 0.14), 2.6], [Vector3(9.3, 0.4, 3.8), Vector3(10.5, 4.2, 3.8), Color(1.0, 0.14, 0.42), 2.6]]:
+	for w in [[Vector3(-9.15, 0.4, 3.0), Vector3(-10.4, 4.2, 3.0), Color(0.45, 0.16, 1.0), 2.0],
+			[Vector3(9.3, 0.4, -5.8), Vector3(10.5, 4.2, -5.8), Color(1.0, 0.46, 0.14), 2.0]]:
 		var s := SpotLight3D.new()
 		s.position = w[0]
 		s.light_color = w[2]
-		s.spot_range = 11.0
-		s.spot_angle = 38.0
+		s.spot_range = 9.0
+		s.spot_angle = 34.0
+		s.spot_attenuation = 1.3
 		s.shadow_enabled = false
 		s.light_volumetric_fog_energy = 0.6
 		add_child(s)
@@ -184,19 +211,30 @@ func _muri_lavati() -> void:
 		_lavati.append([s, w[3]])
 	for q: Vector3 in [Vector3(0, 9.5, 16.0), Vector3(0, 9.5, 0.0)]:
 		var o := OmniLight3D.new()
+		o.name = "Lucernario"
 		o.position = q
 		o.light_color = Color(0.46, 0.60, 1.0)
-		o.light_energy = 1.8
-		o.omni_range = 20.0
-		o.omni_attenuation = 0.8
+		o.light_energy = 1.3
+		o.omni_range = 14.0
+		o.omni_attenuation = 1.3
 		o.shadow_enabled = false
 		o.light_volumetric_fog_energy = 0.3
-		add_child(o)
+		add_child(o, true)
+
+
+## Le rosse d'emergenza della sala, dove c'erano le altre due lavaparete, e in fondo alla nicchia di B: la nave è al buio, e lo spettacolo
+## gira con la corrente sua. Stesso modello e stessi numeri di quelle attorno alla vasca grande.
+func _emergenza() -> void:
+	for q: Array in [["RossaOvest", Vector3(-10.4, 3.1, -11.6), Vector3.RIGHT], ["RossaEst", Vector3(10.5, 3.1, 5.4), Vector3.LEFT],
+			["RossaNicchia", Vector3(-15.6, 2.9, -4.3), Vector3.RIGHT]]:
+		var l := PezziShow.rossa(self, q[0], q[1], q[2], 5.5, 7.0, 2.2)
+		l.light_color = Color(1.0, 0.035, 0.02)
 
 
 func _fai_ribalta() -> void:
 	_mat_ribalta = Graybox.lamp_material(Color(1.0, 0.62, 0.30), 2.0)
-	var guscio := _ferro()
+	_mat_ribalta.resource_name = "lampada_ribalta"      # (il 40% delle lampade va per nome)
+	var guscio := _ferro().duplicate() as StandardMaterial3D
 	guscio.albedo_color = Color(0.55, 0.42, 0.24)
 	for i in 15:
 		var x := -8.4 + i * 1.2
@@ -263,8 +301,8 @@ func _fai_sipario() -> void:
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).
 func _ripari() -> void:
 	# [dove, portata, energia, da dove pende o sporge]
-	for r in [[Vector3(0, 5.3, 25.6), 14.0, 2.6, Vector3(0, 5.3, 26.0)], [Vector3(-10.0, 3.6, 18.0), 8.0, 1.2, Vector3(-10.4, 3.6, 18.0)],
-			[Vector3(8.0, 2.6, -20.2), 6.5, 1.4, Vector3(8.0, 0.30, -20.2)]]:
+	for r in [[Vector3(0, 5.3, 25.6), 8.0, 2.6, Vector3(0, 5.3, 26.0)], [Vector3(-10.0, 3.6, 18.0), 6.0, 1.2, Vector3(-10.4, 3.6, 18.0)],
+			[Vector3(8.0, 2.6, -20.2), 5.0, 1.4, Vector3(8.0, 0.30, -20.2)]]:
 		var o := OmniLight3D.new()
 		o.position = r[0]
 		o.light_color = Color(1.0, 0.66, 0.30)
@@ -273,7 +311,7 @@ func _ripari() -> void:
 		o.shadow_enabled = false
 		add_child(o)
 		_riparo.append(o)
-		PezziVasca.sfera(self, 0.07, r[0], Graybox.lamp_material(Color(1.0, 0.70, 0.35), 3.0), "LampadinaRiparo")
+		PezziVasca.sfera(self, 0.07, r[0], _vetro(Color(1.0, 0.70, 0.35), 3.0), "LampadinaRiparo")
 		var via: Vector3 = ((r[3] as Vector3) - r[0]).normalized()
 		PezziVasca.tra(self, r[0] + via * 0.055, r[3], 0.022, _ferro(), "BraccioRiparo")
 		PezziVasca.tra(self, (r[3] as Vector3) - via * 0.03, r[3], 0.08, _ferro(), "PiastraRiparo")
@@ -284,16 +322,16 @@ var _fila: SpotLight3D
 
 
 func _nicchie() -> void:
-	# una gabbietta viola in fondo a ciascuna nicchia: la parete non è mai un buco
-	for q: Array in [[Vector3(-15.32, 2.7, 12.4), Color(0.50, 0.30, 1.0)], [Vector3(-15.32, 2.7, -4.3), Color(1.0, 0.22, 0.55)]]:
+	# una gabbietta viola in fondo alla nicchia di A (in quella di B c'è una rossa)
+	for q: Array in [[Vector3(-15.32, 2.7, 12.4), Color(0.50, 0.30, 1.0)]]:
 		var o := OmniLight3D.new()
 		o.position = q[0]
 		o.light_color = q[1]
-		o.light_energy = 1.6
-		o.omni_range = 8.5
+		o.light_energy = 1.1
+		o.omni_range = 6.0
 		o.shadow_enabled = false
 		add_child(o)
-		PezziVasca.sfera(self, 0.07, q[0], Graybox.lamp_material(q[1], 2.0), "LampadinaNicchia")
+		PezziVasca.sfera(self, 0.07, q[0], _vetro(q[1], 2.0), "LampadinaNicchia")
 		PezziVasca.tra(self, q[0] + Vector3(-0.055, 0, 0), Vector3(-15.6, 2.7, q[0].z), 0.022, _ferro(), "BraccioNicchia")
 	_fila = SpotLight3D.new()
 	_fila.name = "FaroFila"
@@ -335,7 +373,7 @@ func _altre() -> void:
 	for z: float in [-16.6, -7.3, -2.4, 2.6, 7.6]:
 		var q := Vector3(StrutturaShow.GX1 - 0.049, -1.35, z)
 		PezziVasca.box(self, Vector3(0.10, 0.14, 0.26), q, _ferro(), "LampadaGalleria")
-		var v := PezziVasca.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), Graybox.lamp_material(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
+		var v := PezziVasca.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), _vetro(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
 		v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var l := OmniLight3D.new()
 		l.position = q - Vector3(0.35, 0, 0)
@@ -357,6 +395,7 @@ func _chi_sta_sotto() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
+	_tieni_lo_specchio(to_local(cam.global_position))
 	var sotto := to_local(cam.global_position).y < -0.55
 	if sotto == _da_sotto:
 		return
@@ -377,6 +416,30 @@ func _chi_sta_sotto() -> void:
 	if zona and zona.arredo and zona.arredo.nido:
 		for n in zona.arredo.nido:
 			n.visible = sotto
+
+
+## Lo specchio vero dell'acqua ridisegna la sala un'altra volta. Serve a chi la guarda da lontano, dalla tribuna e dal bordo; dall'isola in poi
+## bastano i riflessi dello schermo, come nelle altre acque del gioco. E dentro lo specchio niente ombre rifatte e niente seconda nebbia.
+var _specchio: Node
+var _specchio_acceso := true
+
+
+func _tieni_lo_specchio(occhi: Vector3) -> void:
+	if zona == null or not zona.pronta:
+		return
+	var a := zona.acque["Vasca"] as WaterBody
+	var serve := occhi.z > (6.0 if _specchio_acceso else 8.0)
+	if serve != _specchio_acceso:
+		_specchio_acceso = serve
+		a.planar_reflection_on_high = serve
+		if a._quality == 2:
+			a._set_planar(serve)
+			a.material.set_shader_parameter(&"reflection_mode", 2 if serve else 1)
+	var s: Node = a.get(&"_planar")
+	if s and s != _specchio:
+		_specchio = s
+		s.viewport.positional_shadow_atlas_size = 0
+		s.camera.environment.volumetric_fog_enabled = false
 
 
 # --- Comandi ----------------------------------------------------------------------------------------------------------
@@ -453,13 +516,13 @@ func _scrivi() -> void:
 	cono.visible = on > 0.01
 	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
 	_mat_cono.set_shader_parameter("colore", tinta)
-	_mat_cono.set_shader_parameter("forza", 0.050 * on)
+	_mat_cono.set_shader_parameter("forza", 0.024 * on)      # (l'aria nel fascio scende col faro: 40%)
 	_lente.emission = tinta
 	_lente.emission_energy_multiplier = 14.0 * on
 	for c in _colorati:
 		c[0].light_energy = c[1] * corrente
 		c[0].visible = corrente > 0.01
-		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.045 * corrente * clampf(float(c[1]) / 24.0, 0.0, 1.0))
+		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.026 * corrente * clampf(float(c[1]) / FONDALE, 0.0, 1.0))
 	for c in _lavati:
 		c[0].light_energy = 6.0 * c[1] * lerpf(0.25, 1.0, corrente)
 	for o in _ribalta:
@@ -474,4 +537,4 @@ func _scrivi() -> void:
 		o.light_energy = move_toward(o.light_energy, 2.6 * mare, 0.02)
 		o.visible = o.light_energy > 0.01
 	_mat_ribalta.emission_energy_multiplier = 2.4 * corrente
-	_mat_sipario.set_shader_parameter("forza_luce", 0.08 + 1.25 * corrente)
+	_mat_sipario.set_shader_parameter("forza_luce", 0.05 + 0.70 * corrente)

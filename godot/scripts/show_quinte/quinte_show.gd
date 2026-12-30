@@ -103,15 +103,16 @@ func _costruisci() -> void:
 		o.distance_fade_begin = 13.0
 		o.distance_fade_length = 4.0
 		o.distance_fade_shadow = 9.0
+	# (vasetti, bocche, mani, occhi, scarpine: la loro ombra non si vede, e ogni lampadina li ridisegnava sei volte)
+	for g: GeometryInstance3D in camerini.find_children("*", "GeometryInstance3D", true, false):
+		if g.get_aabb().size.length() * g.global_basis.get_scale().length() / sqrt(3.0) < 0.5 if g.is_inside_tree() else false:
+			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	costruita = true
 
 
 ## Dove siamo, per il Regista (tensione) e per la nave (tempesta e aria).
 func _zone() -> void:
 	var o := ORIGINE
-	# la luce la scrive RegiaLuce: camerini chiari e caldi, teatro buio
-	add_child(ZonaLuce.nuova(&"camerini", AABB(Vector3(-54.6, -0.5, 39.0) - o, Vector3(37.5, 4.2, 10.4))))
-	add_child(ZonaLuce.nuova(&"teatro", AABB(Vector3(-62.0, -3.4, 21.8) - o, Vector3(17.0, 11.2, 23.8)), 1))
 	# Nome, centro, misure, tempesta, aria, riposo. La tensione è quella di curva.json; la tana è l'angolo di riposo dei camerini.
 	for z: Array in [[&"camerini", Vector3(-28.8, 1.6, 43.0), Vector3(24.0, 4.0, 8.6), 0.25, 0.35, false],
 			[&"camerini", Vector3(-47.8, 1.4, 47.6), Vector3(13.8, 3.2, 3.6), 0.2, 0.3, true],

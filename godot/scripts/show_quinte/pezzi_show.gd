@@ -7,6 +7,8 @@ extends RefCounted
 const TI := "res://assets/ambienti_interni/texture/"
 const TA := "res://assets/ambienti_tecnici/texture/"
 const TQ := "res://assets/show_quinte/texture/"
+const RUMORE := "res://assets/ambienti_interni/shader_tex/rumore.png"
+const COLATURE := "res://assets/ambienti_interni/shader_tex/colature.png"
 
 static var _materiali := {}
 
@@ -140,6 +142,27 @@ static func materiale(nome: String, base: String, tinta: Color, metri: float, ru
 	return m
 
 
+## Un pavimento bagnato a chiazze (shaders/scena/bagnato.gdshader), con le stesse texture di [method materiale]. [param acqua]: 0 asciutto,
+## 0,5 una chiazza ogni tanto. Come le piastrelle degli interni: la riga della lampada sta nell'acqua, non sul pavimento.
+static func bagnato(nome: String, base: String, tinta: Color, metri: float, acqua := 0.5, ruvido := 0.9) -> ShaderMaterial:
+	if _materiali.has(nome):
+		return _materiali[nome]
+	var m := ShaderMaterial.new()
+	m.resource_name = nome
+	m.shader = preload("res://shaders/scena/bagnato.gdshader")
+	m.set_shader_parameter(&"colore", load(base + "_col.jpg"))
+	m.set_shader_parameter(&"rilievo", load(base + "_nrm.jpg"))
+	var rgh := "%s_met-%s_rgh.jpg" % [base, base.get_file()]
+	m.set_shader_parameter(&"ruvido", load(rgh if ResourceLoader.exists(rgh) else base + "_rgh.jpg"))
+	m.set_shader_parameter(&"rumore", load(RUMORE))
+	m.set_shader_parameter(&"tinta", tinta)
+	m.set_shader_parameter(&"metri", metri)
+	m.set_shader_parameter(&"acqua", acqua)
+	m.set_shader_parameter(&"ruvidezza", ruvido)
+	_materiali[nome] = m
+	return m
+
+
 ## Materiale di un colore solo; con [param luce] > 0 fa luce.
 static func colore(nome: String, c: Color, ruvido := 0.8, metallo := 0.0, luce := 0.0) -> StandardMaterial3D:
 	if _materiali.has(nome):
@@ -160,9 +183,9 @@ static func colore(nome: String, c: Color, ruvido := 0.8, metallo := 0.0, luce :
 static func assi() -> StandardMaterial3D:
 	return materiale("assi", TI + "legno_panca", Color(0.72, 0.52, 0.38), 1.6, 0.5)
 
-## Le assi dove passano tutti: consumate, più chiare (la strada si deve leggere anche con poca luce).
-static func assi_calpestate() -> StandardMaterial3D:
-	return materiale("assi_calpestate", TI + "legno_panca", Color(2.3, 1.75, 1.3), 1.6, 0.6)
+## Le assi dove passano tutti: bagnate a chiazze. La strada la dice la lampada dopo, col suo riflesso, non un legno più chiaro.
+static func assi_calpestate() -> ShaderMaterial:
+	return bagnato("assi_calpestate", TI + "legno_panca", Color(1.0, 0.93, 0.84), 1.6, 0.52, 0.95)
 
 static func assi_nere() -> StandardMaterial3D:
 	return materiale("assi_nere", TI + "legno_panca", Color(0.30, 0.22, 0.19), 1.6, 0.65)
@@ -183,11 +206,30 @@ static func lamiera() -> Material:
 static func cemento() -> Material:
 	return _pelle("cemento", CEMENTO, 0.9)
 
-static func moquette() -> StandardMaterial3D:
-	return materiale("moquette", TQ + "moquette", Color(0.42, 0.09, 0.10), 1.2, 1.0)
+## La moquette rossa, fradicia: quasi nera dove l'acqua ristagna.
+static func moquette() -> ShaderMaterial:
+	return bagnato("moquette", TQ + "moquette", Color(0.44, 0.175, 0.17), 1.2, 0.56, 1.0)
 
 static func velluto() -> StandardMaterial3D:
-	return materiale("velluto", TQ + "velluto", Color(0.40, 0.06, 0.09), 1.5, 1.0)
+	return materiale("velluto", TQ + "velluto", Color(0.215, 0.050, 0.055), 1.5, 0.9)
+
+## Il nylon buttato sulle poltrone quando hanno chiuso: lattiginoso, sporco, e prende un filo di luce sulle grinze.
+static func nylon() -> StandardMaterial3D:
+	if not _materiali.has("nylon"):
+		var m := StandardMaterial3D.new()
+		m.resource_name = "nylon"
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(0.40, 0.42, 0.41, 0.42)
+		m.albedo_texture = load(COLATURE)
+		m.normal_enabled = true
+		m.normal_texture = load("res://addons/acqua/textures/water_normal_a.png")
+		m.normal_scale = 0.9
+		m.uv1_scale = Vector3(1.1, 1.1, 1.0)
+		m.roughness = 0.20
+		m.metallic_specular = 0.6
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_materiali["nylon"] = m
+	return _materiali["nylon"]
 
 static func ottone() -> StandardMaterial3D:
 	return colore("ottone", Color(0.62, 0.43, 0.18), 0.35, 0.85)
@@ -197,3 +239,94 @@ static func ferro() -> Material:
 
 static func nero() -> StandardMaterial3D:
 	return colore("nero", Color(0.03, 0.028, 0.03), 0.9)
+
+
+# --- Le lampade delle stanze di prima ---------------------------------------------------------------------------------
+
+## Una lampadina morta: il filo, il portalampada e il vetro grigio, appesa a [param filo] metri. Sta nel mucchio del muratore, quindi non
+## costa niente: un impianto quasi tutto spento fa più paura di uno che non c'è.
+func lampadina_morta(dove: Vector3, filo := 0.36) -> void:
+	tubo(dove + Vector3(0, filo - 0.001, 0), dove + Vector3(0, filo - 0.016, 0), 0.035, nero(), 12)
+	tubo(dove + Vector3(0, filo - 0.012, 0), dove + Vector3(0, 0.05, 0), 0.004, nero(), 5)
+	tubo(dove + Vector3(0, 0.075, 0), dove + Vector3(0, 0.03, 0), 0.016, ottone(), 8)
+	sfera(dove, 0.034, colore("vetro_morto", Color(0.13, 0.115, 0.095), 0.14), Vector3(1.0, 1.2, 1.0), 14)
+
+
+## Un neon che il blackout della sala non spegne: ripartendo da un checkpoint LuciRisveglio passa da tutti i Neon della scena, e le luci
+## colla meta «risveglio_ignora» le salta ma le lampade no. Qui chi vuole il buio cambia [member modalita].
+class NeonDiZona extends Neon:
+	func spegni(_con_scintilla := true) -> void:
+		pass
+
+
+## Il neon degli interni: plafoniera di lamiera, testate, tubo, e sotto la sua luce fredda con l'ombra morbida. Lo fa vivere [Neon] (e
+## l'audio ci mette il ronzio e i clic da solo). [param dove] è il soffitto; il tubo corre lungo la x del nodo.
+static func neon(padre: Node3D, nome: String, dove: Vector3, giro := 0.0, modo := Neon.Modalita.SFARFALLA, energia := 6.0, portata := 7.5,
+		tinta := Color(0.76, 0.98, 0.90), ombra := true, lungo := 1.2) -> Neon:
+	var n := NeonDiZona.new()
+	n.name = nome
+	n.modalita = modo
+	n.position = dove
+	n.rotation.y = giro
+	var p := PezziShow.new()
+	var latta := colore("latta_neon", Color(0.20, 0.21, 0.20), 0.5, 0.5)
+	p.box(Vector3(lungo + 0.12, 0.055, 0.15), Vector3(0, -0.0285, 0), latta, &"")
+	for s: float in [-1.0, 1.0]:
+		p.box(Vector3(0.035, 0.05, 0.05), Vector3(s * (lungo * 0.5 + 0.012), -0.078, 0), latta, &"")
+	p.chiudi(n, "Plafoniera", false)
+	var t := MeshInstance3D.new()
+	t.name = "TuboNeon"
+	var c := CylinderMesh.new()
+	c.top_radius = 0.018
+	c.bottom_radius = 0.018
+	c.height = lungo
+	c.radial_segments = 10
+	c.rings = 1
+	t.mesh = c
+	t.rotation.z = PI * 0.5
+	t.position.y = -0.080
+	t.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var m := StandardMaterial3D.new()
+	m.resource_name = "neon_tubo"
+	m.albedo_color = Color(0.80, 0.83, 0.82)
+	m.emission_enabled = true
+	m.emission = tinta
+	m.emission_energy_multiplier = 6.0
+	c.material = m
+	n.add_child(t)
+	var l := OmniLight3D.new()
+	l.name = "Luce"
+	l.light_color = tinta
+	l.light_energy = energia
+	l.omni_range = portata
+	l.omni_attenuation = 1.4
+	l.light_volumetric_fog_energy = 0.25
+	l.shadow_enabled = ombra
+	l.shadow_blur = 1.5
+	l.position.y = -0.16
+	l.set_meta(&"risveglio_ignora", true)
+	n.add_child(l)
+	padre.add_child(n)
+	return n
+
+
+## Una rossa d'emergenza a muro, quella dei corridoi di servizio (stesso modello, stessa staffa). [param muro]: il punto della faccia del
+## muro; [param verso]: dove guarda. I numeri sono quelli delle stanze basse; per la sala vedi la scheda dello stile.
+static func rossa(padre: Node3D, nome: String, muro: Vector3, verso: Vector3, energia := 2.8, portata := 4.2, nebbia := 0.7, ombra := false) -> OmniLight3D:
+	# (un millimetro fuori dal muro: a filo, la piastra ci finiva dentro)
+	var lamp := LampadaMuro.monta(padre, muro + verso.normalized() * 0.001, verso + Vector3(0, -0.5, 0))
+	lamp.name = nome
+	var l := OmniLight3D.new()
+	l.name = "Luce" + nome
+	l.light_color = Color(1.0, 0.05, 0.03)
+	l.light_energy = energia
+	l.omni_range = portata
+	l.omni_attenuation = 1.8
+	l.light_specular = 0.5
+	l.light_volumetric_fog_energy = nebbia
+	l.shadow_enabled = ombra
+	l.shadow_bias = 0.05
+	l.position = lamp.position + verso.normalized() * 0.28 + Vector3(0, -0.12, 0)
+	l.set_meta(&"risveglio_ignora", true)
+	padre.add_child(l)
+	return l
