@@ -23,6 +23,7 @@ const SEZIONE := "grafica"
 ## 3: la grana di nuovo spenta per tutti, una volta (sulla 0.3.16 con la nebbia viola stonava: richiesta dell'utente).
 const VERSIONE := 5
 const POST_SHADER := preload("res://addons/grafica/post_processing.gdshader")
+const VIGNETTA := preload("res://addons/grafica/vignetta.gd")
 
 const RISOLUZIONI: Array[Vector2i] = [
 	Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080),
@@ -67,7 +68,7 @@ const PREDEFINITI := {
 	"profondita_campo": 1,      # 0 mai, 1 solo nelle scene (RegiaCamera.fuoco), 2 sempre lontano (com'era fino alla 0.6.1)
 	"movimento_testa": 1.0,     # 0-1: quanto si sentono i colpi alla testa e le onde (RegiaCamera); le scene no
 	"scia_tubi": true,          # la scia della camera nei tubi, nella presa e nella caduta (RegiaCamera.scia)
-	"gocce_occhi": true,        # le gocce sugli occhi (GocceOcchi)
+	"gocce_occhi": false,       # (niente gocce sullo schermo: la legge ancora chi la chiamava)
 	"nebbia_viola": true,       # la nebbia viola nelle sue zone (scelta dell'utente del 29 ottobre: accesa di serie)
 	"riduci_lampi": false,      # accessibilità: lampi più deboli e senza sfarfallio
 	"forme_colori": false,      # accessibilità: una forma accanto a ogni colore degli enigmi (FormeColori; GDD, spenta)
@@ -110,9 +111,7 @@ const OMBRE := [
 	{"dir": 8192, "pos": 8192, "filtro": RenderingServer.SHADOW_QUALITY_SOFT_HIGH, "priorita": 2, "cascate": 4, "distanza": 80.0},
 ]
 
-const GRADING: Array[String] = ["Neutro", "Un colore per zona", "Anni '90 sbiadito", "Bleach bypass", "Notte fredda"]
-## La voce di serie: la LUT viva, un grado per zona (LutViva). «Notte fredda» è il gioco fino alla 0.6.1.
-const GRADING_VIVA := 1
+const GRADING: Array[String] = ["Neutro", "Notte fredda", "Anni '90 sbiadito", "Bleach bypass"]
 
 var valori := {}
 ## Se false le modifiche non vengono scritte su disco (usato dalle catture automatiche).
@@ -121,9 +120,7 @@ var _env_base := {}            # valori originali dell'Environment della scena
 var _env: Environment
 var _post_layer: CanvasLayer
 var _post_rect: ColorRect
-var _post_visibile := true
-var _strato_gocce: CanvasLayer
-var _gocce: GocceOcchi
+var _vignetta: Node
 var _lut_cache := {}
 var _salvataggio_pendente := false
 ## Vero mentre la qualità automatica prova i preset: un cambio così non è una scelta del giocatore.
@@ -137,8 +134,7 @@ var risoluzione_dinamica: RisoluzioneDinamica
 var ombre_a_riposo: Node
 ## La nebbia viola delle zone (NebbiaViola): una per tutto il gioco.
 var nebbia_viola: NebbiaViola
-## I colori (LutViva), il vetro (Lente, livello 45) e le gocce (GocceOcchi, livello 46): si usano dalle loro funzioni statiche.
-var lut_viva: LutViva
+## Gli effetti sullo schermo che chiede una scena (le palpebre): a riposo è spenta. Si usa dalle sue funzioni statiche.
 var lente: Lente
 
 
@@ -148,8 +144,6 @@ func _ready() -> void:
 	carica()
 	_assicura_azioni_input()
 	_crea_post_processing()
-	lut_viva = LutViva.new()
-	add_child(lut_viva)
 	nebbia_viola = NebbiaViola.new()
 	add_child(nebbia_viola)
 	risoluzione_dinamica = RisoluzioneDinamica.new()
@@ -209,7 +203,6 @@ func riduci(nuova: Dictionary) -> void:
 	var cambia := func(k: String) -> bool: return prima.get(k, valori[k]) != in_uso(k)
 	if ["scala_rendering", "upscaler", "nitidezza_fsr"].any(cambia):
 		_applica_scala()
-		_applica_post()     # (la nitidezza della Lente c'è solo senza FSR)
 	if ["ssil", "ssr", "nebbia"].any(cambia):
 		_applica_environment()
 
@@ -336,14 +329,10 @@ func _applica_chiave(chiave: String) -> void:
 			_applica_gi()
 		"particelle":
 			_applica_particelle()
-		"grana", "vignetta", "aberrazione", "gocce_occhi":
+		"luminosita", "grana", "vignetta", "aberrazione":
 			_applica_post()
 		"scala_rendering", "upscaler", "nitidezza_fsr", "antialiasing", "qualita_texture":
 			_applica_viewport()
-			_applica_post()
-		"luminosita", "color_grading":
-			_applica_environment()
-			_applica_post()
 		"fov":
 			_applica_fov()
 		"profondita_campo":
@@ -515,9 +504,8 @@ func _applica_environment() -> void:
 			env.fog_light_color = env.volumetric_fog_albedo * 0.04
 			env.fog_density = base["volumetric_fog_density"] * 0.35
 			env.fog_sky_affect = 0.0
-		# (all'ultra la nebbia è più fine; in profondità bastano 64 fette, 96 all'ultra)
-		var dim: int = [48, 96, 128][nebbia] if int(in_uso("ssr")) >= 2 else [48, 64, 96][nebbia]
-		RenderingServer.environment_set_volumetric_fog_volume_size(dim, 96 if nebbia == 2 else 64)
+		var dim: int = [48, 64, 96][nebbia]
+		RenderingServer.environment_set_volumetric_fog_volume_size(dim, dim)
 		RenderingServer.environment_set_volumetric_fog_filter_active(nebbia >= 1)
 	# Riflessi nello spazio schermo
 	var ssr := int(in_uso("ssr"))
@@ -541,38 +529,10 @@ func _applica_environment() -> void:
 	# Tonemap ed esposizione
 	env.tonemap_exposure = base["tonemap_exposure"] * float(valori["esposizione"])
 	env.glow_enabled = base["glow_enabled"] and bool(valori["glow"])
-	_applica_colori(env)
-
-
-## I colori: con la voce di serie li fa tutti la LUT viva, che si prende anche luminosità, contrasto e saturazione delle
-## Opzioni (a 16 bit, senza gradini); con le altre voci, come nella 0.6.1.
-func _applica_colori(env: Environment) -> void:
-	lut_viva.gamma = float(valori["luminosita"]) if Lente.accesa else 1.0
-	lut_viva.contrasto = float(valori["contrasto"])
-	lut_viva.saturazione = float(valori["saturazione"])
-	lut_viva.aggiorna()
 	env.adjustment_enabled = true
-	if lut_viva.usata():
-		env.adjustment_contrast = 1.0
-		env.adjustment_saturation = 1.0
-		env.adjustment_color_correction = lut_viva.texture
-	else:
-		env.adjustment_contrast = float(valori["contrasto"])
-		env.adjustment_saturation = float(valori["saturazione"])
-		env.adjustment_color_correction = _lut(int(valori["color_grading"]))
-
-
-## L'esposizione della zona per [param fattore] (Pupilla), finché non c'è RegiaLuce che la scrive da sé.
-func esponi(fattore: float) -> void:
-	var env := _trova_environment()
-	if env:
-		env.tonemap_exposure = _base(env)["tonemap_exposure"] * float(valori["esposizione"]) * fattore
-
-
-## La LUT viva è pronta, o la voce è cambiata: la mette nell'Environment e aggiorna la Lente.
-func aggiorna_colori() -> void:
-	_applica_environment()
-	_applica_post()
+	env.adjustment_contrast = float(valori["contrasto"])
+	env.adjustment_saturation = float(valori["saturazione"])
+	env.adjustment_color_correction = _lut(int(valori["color_grading"]))
 
 
 func _applica_gi() -> void:
@@ -614,33 +574,20 @@ func _applica_post() -> void:
 	m.set_shader_parameter("grana", 1.0 if valori["grana"] else 0.0)
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
-	# (con l'FSR la nitidezza la mette già lui: due insieme facevano aloni attorno ai bordi e grana nel buio)
-	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0,
-			Lente.NITIDEZZA if int(in_uso("upscaler")) == 0 else 0.0,
-			1.0 if lut_viva.usata() else float(valori["luminosita"]),
-			1.0 if valori["grana"] else 0.0, 1.0 if valori["aberrazione"] else 0.0)
-	# (al preset basso niente fuoco perso ai lati e niente retina: la lente resta quasi sempre asciutta)
+	# (al preset basso niente fuoco perso ai lati e niente retina)
 	lente.povera = int(valori["particelle"]) == 0
-	_gocce.massimo = ceili((GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N) * Preferenze.parte(&"gocce"))
-	if not valori["gocce_occhi"]:
-		GocceOcchi.asciuga()
 
 
-## I cursori di Preferenze che toccano la Lente (bordi, gocce) sono cambiati.
+## (vuote: le chiamano ancora Percezione e Comodita, finché le squadre regole e interfaccia non le tolgono)
+func esponi(_fattore: float) -> void:
+	pass
+
+
 func aggiorna_comodita() -> void:
-	if _post_rect:
-		_applica_post()
+	pass
 
 
-## Lente.accesa è cambiato: o la Lente, o il passaggio finale della 0.6.1.
-func aggiorna_lente() -> void:
-	if _post_layer == null:
-		return
-	post_processing_visibile(_post_visibile)
-	aggiorna_colori()
-
-
-## La sfocatura lontana c'è solo con «Sempre»; nelle scene il fuoco lo muove RegiaCamera, in gioco non si muove mai da solo.
+## Profondità di campo leggera: sfoca solo ciò che è lontano (non i dettagli vicini).
 func _applica_camera() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
@@ -656,7 +603,7 @@ func _applica_camera() -> void:
 			cam.attributes = attr
 	if attr is CameraAttributesPractical:
 		var a := attr as CameraAttributesPractical
-		a.dof_blur_far_enabled = int(valori["profondita_campo"]) == 2
+		a.dof_blur_far_enabled = bool(valori["profondita_campo"])
 		a.dof_blur_far_distance = 14.0
 		a.dof_blur_far_transition = 10.0
 		a.dof_blur_near_enabled = false
@@ -699,7 +646,7 @@ func _su_nodo_aggiunto(n: Node) -> void:
 func _crea_post_processing() -> void:
 	_post_layer = CanvasLayer.new()
 	_post_layer.name = "PostProcessing"
-	_post_layer.layer = 50  # il passaggio della 0.6.1, nascosto: al suo posto c'è la Lente (Lente.accesa)
+	_post_layer.layer = 50  # sopra il gioco e l'HUD, sotto i menu (layer 100)
 	_post_rect = ColorRect.new()
 	_post_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_post_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -708,77 +655,55 @@ func _crea_post_processing() -> void:
 	_post_rect.material = m
 	_post_layer.add_child(_post_rect)
 	add_child(_post_layer)
+	_vignetta = VIGNETTA.new()
+	_vignetta.name = "Vignetta"
+	_vignetta.mat = m
+	add_child(_vignetta)
 	lente = Lente.new()
 	lente.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(lente)
-	_strato_gocce = CanvasLayer.new()
-	_strato_gocce.name = "StratoGocce"
-	_strato_gocce.layer = Lente.LIVELLO_GOCCE
-	_strato_gocce.process_mode = Node.PROCESS_MODE_PAUSABLE
-	add_child(_strato_gocce)
-	_gocce = GocceOcchi.new()
-	_strato_gocce.add_child(_gocce)
 	add_child(RegiaCamera.new())
 	add_child(Percezione.new())
-	post_processing_visibile(true)
 
 
 ## Mostra o nasconde il post-processing (per esempio nelle schermate 2D).
 func post_processing_visibile(v: bool) -> void:
-	_post_visibile = v
-	_post_layer.visible = v and not Lente.accesa
-	lente.visible = v and Lente.accesa
-	_strato_gocce.visible = lente.visible
+	_post_layer.visible = v
+	lente.permessa = v
 
 
 ## LUT 3D generata da codice per il color grading.
 func _lut(indice: int) -> Texture3D:
-	if indice <= 0:
+	if indice <= 0 or indice >= GRADING.size():
 		return null
 	if not _lut_cache.has(indice):
 		_lut_cache[indice] = crea_lut(indice)
 	return _lut_cache[indice]
 
 
-## Il lato della LUT: a 64 il primo texel vale mezzo passo, cioè 2 livelli su 255 (a 32 erano 4: il nero saliva).
-const LATO_LUT := 64
-
-
-## La LUT della gradazione [param indice] (0 = neutra, per il test). Il motore legge la LUT al CENTRO del texel: il
-## texel r sta a (r + 0,5) / N, non a r / (N - 1). Con la seconda, fino alla 0.6.1, anche una LUT neutra toglieva
-## 4 livelli ai neri (4 diventava 0, 8 diventava 4). Lo controlla tests/test_lut_neutra.gd: resta in CI.
-static func crea_lut(indice: int, lato := LATO_LUT) -> ImageTexture3D:
-	var tex := ImageTexture3D.new()
-	tex.create(Image.FORMAT_RGBAH, lato, lato, lato, false, fette_lut(indice, lato))
-	return tex
-
-
-## Le fette della LUT (una per ogni blu), anche senza schermo.
-static func fette_lut(indice: int, lato := LATO_LUT) -> Array[Image]:
+## La LUT della gradazione [param indice]. NON SI CORREGGE: il motore legge il centro dei texel e qui i colori stanno sui bordi
+## (r / (N - 1)), quindi ai neri mancano 4 livelli su 255. È dentro ogni immagine che l'autore ha approvato: raddrizzata, nella
+## 0.8.2, schiariva tutto il gioco insieme.
+static func crea_lut(indice: int) -> ImageTexture3D:
+	const N := 32
 	var fette: Array[Image] = []
-	for b in lato:
-		var dati := PackedFloat32Array()
-		dati.resize(lato * lato * 4)
-		var i := 0
-		for g in lato:
-			for r in lato:
-				var c := _grading(indice, Color((r + 0.5) / lato, (g + 0.5) / lato, (b + 0.5) / lato))
-				dati[i] = c.r
-				dati[i + 1] = c.g
-				dati[i + 2] = c.b
-				dati[i + 3] = 1.0
-				i += 4
-		var img := Image.create_from_data(lato, lato, false, Image.FORMAT_RGBAF, dati.to_byte_array())
-		img.convert(Image.FORMAT_RGBAH)
+	for b in N:
+		var img := Image.create_empty(N, N, false, Image.FORMAT_RGB8)
+		for g in N:
+			for r in N:
+				var c := Color(r / float(N - 1), g / float(N - 1), b / float(N - 1))
+				img.set_pixel(r, g, _grading(indice, c))
 		fette.append(img)
-	return fette
+	var tex := ImageTexture3D.new()
+	tex.create(Image.FORMAT_RGB8, N, N, N, false, fette)
+	return tex
 
 
 static func _grading(indice: int, c: Color) -> Color:
 	var l := c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
 	var v := Vector3(c.r, c.g, c.b)
 	match indice:
-		4:  # Notte fredda: ombre verso il blu-verde, alte luci neutre, un po' desaturato
+		1:  # Notte fredda: ombre verso il blu-verde, alte luci neutre, un po' desaturato
 			v = v.lerp(Vector3(l, l, l), 0.18)
 			var ombra := 1.0 - smoothstep(0.0, 0.55, l)
 			v += Vector3(-0.025, 0.006, 0.035) * ombra

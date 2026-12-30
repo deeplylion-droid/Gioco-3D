@@ -35,7 +35,6 @@ func _run() -> void:
 	cam.fov = 50.0
 	add_child(cam)
 	cam.current = true
-	LutViva.grado(&"sala_accesa", 0.0)
 	await _f(8)
 	var viso: Vector3 = lei.get_eye_position()
 	cam.look_at_from_position(viso + Vector3(0.5, 0.05, 1.5), viso)
@@ -47,10 +46,9 @@ func _run() -> void:
 				capelli.append(m)
 	print("materiali dei capelli: ", capelli.size())
 	get_tree().paused = true
-	for caso: Array in [["prima", 0.0, 0.25], ["dopo", 1.0, 0.25], ["dopo_senza_nitidezza", 1.0, 0.0]]:
+	for caso: Array in [["prima", 0.0], ["dopo", 1.0]]:
 		for m in capelli:
 			m.set_shader_parameter(&"bordo_morbido", caso[1])
-		Lente.attiva.imposta(Lente.BORDI, caso[2], 1.0, 0.0, 0.0)
 		await _f(3)
 		await RenderingServer.frame_post_draw
 		var img := get_viewport().get_texture().get_image()

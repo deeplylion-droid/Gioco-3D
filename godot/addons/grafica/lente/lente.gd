@@ -1,15 +1,12 @@
 class_name Lente
 extends CanvasLayer
-## LA LENTE: l'occhio del giocatore. L'unico passaggio a schermo intero del gioco: chi vuole un effetto sullo schermo lo
-## chiede qui, non mette un CanvasLayer suo.
+## LA LENTE: gli effetti a schermo intero che chiede una scena (le palpebre che scendono, il pelo dell'acqua...). A riposo è
+## spenta e non costa niente: l'immagine del gioco è quella del passaggio finale (post_processing.gdshader), com'era nella 0.6.1.
 ##
-## I LIVELLI A SCHERMO (uguali per tutti)
-##   0       bordi e cose sotto la lente: solo provvisorio, non aggiungerne
-##   45      la Lente
-##   46      le gocce sugli occhi (GocceOcchi)
-##   60      l'HUD: mirino, disegnini, serbatoio, sottotitoli. La lente non lo sporca
-##   80-95   le scene che coprono tutto (nero della morte, foglio del finale)
-##   100+    menu, album, opzioni, spot, caricamento
+## I LIVELLI A SCHERMO
+##   45      la Lente, solo quando serve
+##   50      il passaggio finale (vignettatura, luminosità)
+##   60      l'HUD    80-95   le scene che coprono tutto    100+   menu, opzioni, caricamento
 ##
 ## COSA SI CHIEDE. Tutte statiche: funzionano da ovunque, non serve cercare niente, senza schermo non fanno nulla.
 ## [param secondi] è quanto ci mettono ad arrivare lì (0: subito). Restano finché non le rimetti a zero, o fino ad azzera().
@@ -24,33 +21,20 @@ extends CanvasLayer
 ##   Lente.abbaglio(Vector2(0.5, 0.4), 0.8)       una luce negli occhi, in UV (di solito si passa da Pupilla.abbaglia)
 ##   Lente.glitch(1.0)                            lo schermo che si rompe: solo il morso
 ##   Lente.azzera()                               via tutto (lo fanno già la morte e il cambio di scena)
-## Le gocce: GocceOcchi.bagna(6). La camera: RegiaCamera. I colori: LutViva.
 ##
 ## AL MASSIMO DUE COSE INSIEME: se ne arriva una terza, quella che conta meno si spegne da sola ([constant ORDINE]).
-## Ritorno: Lente.accesa = false rimette post_processing.gdshader a livello 50, com'era nella 0.6.1.
 
 const LIVELLO := 45
-const LIVELLO_GOCCE := 46
 const LIVELLO_HUD := 60
-const ASCIUTTA := preload("res://addons/grafica/lente/lente.gdshader")
 const BAGNATA := preload("res://addons/grafica/lente/lente_bagnata.gdshader")
 ## Chi conta di più viene prima: dal terzo in poi non si vedono.
 const ORDINE: Array[StringName] = [&"glitch", &"pelo", &"palpebre", &"copri", &"abbaglio", &"torsione", &"retina", &"condensa", &"lati"]
 const INSIEME := 2
-const NITIDEZZA := 0.25
-const BORDI := 0.18
 const RETINA_DURATA := 2.5
 ## Con «Riduci i lampi» la retina resta al 40%, l'abbaglio a metà, e il glitch è un disturbo leggero.
 const RIDOTTI := {&"retina": 0.4, &"abbaglio": 0.5, &"glitch": 0.35}
 
 static var attiva: Lente
-## Falso: il passaggio finale della 0.6.1.
-static var accesa := true:
-	set(v):
-		accesa = v
-		if Grafica.has_method(&"aggiorna_lente"):
-			Grafica.aggiorna_lente()
-
 ## Un effetto: quanto c'è, quanto ce ne vuole, quanto cambia al secondo, e quanto gli lasciano gli altri (0-1).
 class Voce:
 	var ora := 0.0
@@ -60,11 +44,12 @@ class Voce:
 
 ## Al preset basso: senza [constant SOLO_RICCHI].
 var povera := false
+## Falso nelle schermate 2D, che non vogliono niente sopra (Grafica.post_processing_visibile).
+var permessa := true
 const SOLO_RICCHI: Array[StringName] = [&"lati", &"retina"]
 
 var _voci := {}
 var _rett: ColorRect
-var _asciutta: ShaderMaterial
 var _bagnata: ShaderMaterial
 var _torsione := Vector3.ZERO
 var _quota := -1.0
@@ -74,7 +59,7 @@ var _retina_tex: Texture2D
 var _retina_eta := 99.0
 var _seme := 0.0
 var _t := 0.0
-## I fotogrammi in cui la lente bagnata e una goccia si disegnano a vuoto, appena si vede lo schermo: le loro pipeline si
+## I fotogrammi in cui si disegna a vuoto, appena si vede lo schermo: le loro pipeline si
 ## compilano all'avvio, sullo schermo vero, e non alla prima paura.
 var _scalda := 3
 
@@ -162,7 +147,6 @@ static func azzera(secondi := 0.0) -> void:
 		return
 	for k in ORDINE:
 		attiva._vuoi(k, 0.0, secondi)
-	GocceOcchi.asciuga()
 
 
 ## Quanto c'è adesso di un effetto (per i test e per chi deve sapere se lo schermo è libero).
@@ -177,8 +161,6 @@ func _init() -> void:
 	layer = LIVELLO
 	for k in ORDINE:
 		_voci[k] = Voce.new()
-	_asciutta = ShaderMaterial.new()
-	_asciutta.shader = ASCIUTTA
 	_bagnata = ShaderMaterial.new()
 	_bagnata.shader = BAGNATA
 	_bagnata.set_shader_parameter(&"rumore", load("res://addons/acqua/textures/noise_rgba.png"))
@@ -186,7 +168,7 @@ func _init() -> void:
 	_rett.name = "Vetro"
 	_rett.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rett.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rett.material = _asciutta
+	_rett.material = _bagnata
 	add_child(_rett)
 
 
@@ -199,19 +181,9 @@ func _exit_tree() -> void:
 		attiva = null
 
 
-## I due materiali, per il riscaldamento degli shader.
+## Il materiale, per il riscaldamento degli shader.
 func materiali() -> Array[ShaderMaterial]:
-	return [_asciutta, _bagnata]
-
-
-## Le Opzioni (Grafica._applica_post).
-func imposta(bordi: float, nitidezza: float, gamma: float, grana: float, aberrazione: float) -> void:
-	for m in [_asciutta, _bagnata]:
-		m.set_shader_parameter(&"bordi", bordi)
-		m.set_shader_parameter(&"nitidezza", nitidezza)
-		m.set_shader_parameter(&"gamma", gamma)
-		m.set_shader_parameter(&"grana", grana)
-		m.set_shader_parameter(&"aberrazione", aberrazione)
+	return [_bagnata]
 
 
 func _voce(k: StringName) -> Voce:
@@ -247,20 +219,16 @@ func _process(delta: float) -> void:
 			v.posto = move_toward(v.posto, 1.0 if attivi <= INSIEME else 0.0, delta * 4.0)
 		else:
 			v.posto = 1.0 if attivi < INSIEME else 0.0
-	if _scalda > 0 and visible:
+	if _scalda > 0 and permessa:
 		_scalda -= 1
 		_scrivi()
-		_rett.material = _bagnata
-		if GocceOcchi.attive:
-			GocceOcchi.attive.visible = true
+		visible = true
 		return
-	if not visti:
-		if _rett.material != _asciutta:
-			_rett.material = _asciutta
-			_retina_tex = null
-		return
-	_rett.material = _bagnata
-	_scrivi(ridotti)
+	visible = visti and permessa
+	if visible:
+		_scrivi(ridotti)
+	else:
+		_retina_tex = null
 
 
 func _scrivi(ridotti := false) -> void:
