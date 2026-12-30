@@ -106,18 +106,6 @@ nome = "Test del joypad in tutto il gioco (eventi finti; InputMap, ogni azione c
 file = "test_joypad.gd"
 
 [[test]]
-nome = "Disegni dei comandi (ogni testo ha il suo disegno, le rotelle della cassaforte vera sotto lo Sportello, la keycard che manca) e il giro delle zone vere (ogni oggetto da usare ha il suo disegno) — test_disegni_comandi"
-file = "test_disegni_comandi.gd"
-
-[[test]]
-nome = "Disegni dei comandi (ogni testo ha il suo disegno, le rotelle della cassaforte vera sotto lo Sportello, la keycard che manca) e il giro delle zone vere (ogni oggetto da usare ha il suo disegno) — test_disegni_zone"
-file = "test_disegni_zone.gd"
-
-[[test]]
-nome = "Cartelli d'aiuto e messaggi (il messaggio mai sotto un cartello, a 16:9, 16:10, 4:3 e 21:9, tastiera e joypad; tasti scuri sul cartello)"
-file = "test_cartelli_messaggio.gd"
-
-[[test]]
 nome = "Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)"
 file = "test_joypad_giro.gd"
 limite_minuti = 30

@@ -34,6 +34,7 @@ const RISOLUZIONI: Array[Vector2i] = [
 	Vector2i(2560, 1440), Vector2i(3840, 2160)]
 const PRESET_NOMI: Array[String] = ["basso", "medio", "alto", "ultra"]
 const MSAA_PROGETTO := "rendering/anti_aliasing/quality/msaa_3d"
+const OMBRE_A_RIPOSO := preload("res://addons/grafica/ombre_a_riposo.gd")
 
 ## Valori iniziali. Le chiavi presenti anche in PRESET le decide il preset.
 const PREDEFINITI := {
@@ -133,6 +134,8 @@ var riduzione := {}
 ## Non c'era ancora nessuna impostazione salvata: il giocatore è nuovo, e la prova della qualità non gli cambia niente che conosca.
 var profilo_nuovo := false
 var risoluzione_dinamica: RisoluzioneDinamica
+## Le ombre ferme che il motore rifaceva a ogni fotogramma (ombre_a_riposo.gd).
+var ombre_a_riposo: Node
 ## La nebbia viola delle zone (NebbiaViola): una per tutto il gioco.
 var nebbia_viola: NebbiaViola
 ## Gli effetti sullo schermo che chiede una scena (le palpebre): a riposo è spenta. Si usa dalle sue funzioni statiche.
@@ -149,6 +152,9 @@ func _ready() -> void:
 	add_child(nebbia_viola)
 	risoluzione_dinamica = RisoluzioneDinamica.new()
 	add_child(risoluzione_dinamica)
+	ombre_a_riposo = OMBRE_A_RIPOSO.new()
+	ombre_a_riposo.name = "OmbreARiposo"
+	add_child(ombre_a_riposo)
 	_attiva_shader_avanzati()
 	get_tree().node_added.connect(_su_nodo_aggiunto)
 	applica_tutto.call_deferred()
@@ -162,8 +168,10 @@ func _ready() -> void:
 ## (version_get_shader), e i worker, che compilano pipeline dello stesso shader, si fermano su quel mutex.
 ## Con 4 worker si blocca tutto per sempre (con la cache degli shader già piena no: niente da compilare).
 ## Qui il gruppo si attiva subito, all'avvio, con pochi shader e la coda vuota: un fotogramma in una
-## SubViewport minuscola col TAA (vettori di movimento). Da lì ogni shader nuovo compila anche il gruppo
+## SubViewport minuscola con dentro una pelle che lascia passare la luce (SSS). Da lì ogni shader nuovo compila anche il gruppo
 ## avanzato insieme agli altri, prima delle sue pipeline.
+## (fino alla 0.8.2 era il TAA: ma i vettori di movimento, una volta visti, il motore li prepara per sempre e per tutti, due
+## pipeline in più per ogni materiale che nessuno usa. La pelle serve comunque, è quella di lei)
 func _attiva_shader_avanzati() -> void:
 	if DisplayServer.get_name() == "headless" or RenderingServer.get_rendering_device() == null:
 		return
@@ -173,10 +181,19 @@ func _attiva_shader_avanzati() -> void:
 	sv.name = "AttivaShaderAvanzati"
 	sv.size = Vector2i(8, 8)
 	sv.own_world_3d = true
-	sv.use_taa = true
 	sv.render_target_update_mode = SubViewport.UPDATE_ONCE
 	var cam := Camera3D.new()
 	sv.add_child(cam)
+	var palla := MeshInstance3D.new()
+	palla.mesh = SphereMesh.new()
+	(palla.mesh as SphereMesh).radial_segments = 8
+	(palla.mesh as SphereMesh).rings = 4
+	palla.position = Vector3(0, 0, -2)
+	var pelle := StandardMaterial3D.new()
+	pelle.subsurf_scatter_enabled = true
+	pelle.subsurf_scatter_strength = 0.4
+	palla.material_override = pelle
+	sv.add_child(palla)
 	add_child(sv)
 	cam.current = true
 	RenderingServer.force_draw(false)
