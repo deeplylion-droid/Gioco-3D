@@ -33,8 +33,6 @@ func prepara(interni: Node3D, ambienti: Node3D) -> void:
 
 func _punto(nome: StringName, testo: String, dove: Vector3, misura: Vector3, fai: Callable, su: Node3D = null) -> void:
 	var a := Interactable.new()
-	a.gesto = nome
-	a.mano_su = su
 	a.name = String(nome).capitalize()
 	a.prompt = testo
 	var cs := CollisionShape3D.new()

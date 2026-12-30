@@ -42,8 +42,6 @@ var seduto := false
 ## Vero dalla luce che torna: la bambola è sulle ginocchia.
 var visitato := false
 var t := 0.0
-## La lucina sulla sedia per l'orsetto guarito (RicoveroInfermeria, la prima volta).
-var mostra_sedia := false
 
 var _sedia: Interactable
 var _mat: ShaderMaterial
@@ -98,7 +96,6 @@ func costruisci(inf: Node3D, s: SalaAttesa) -> void:
 	_sedia = Interactable.new()
 	_sedia.name = "SiedersiQui"
 	_sedia.prompt = "Siediti"
-	_sedia.gesto = &"nessuno"
 	_sedia.enabled = false
 	var cs := CollisionShape3D.new()
 	var sf := BoxShape3D.new()
@@ -159,7 +156,7 @@ func _perno() -> Node3D:
 	return sala._perni[4]
 
 
-## Tocca a te: l'agnello se n'è andato, la sua sedia è libera (nel ricovero ci sta l'orsetto).
+## Tocca a te: l'agnello se n'è andato, la sua sedia è libera.
 func tocca_a_te() -> bool:
 	return attivo and not fatto and sala.partito and not sala._in_corso and not (infermeria.get(&"orsetto") as Node3D).get_parent() == _perno()
 
@@ -176,7 +173,7 @@ func _process(delta: float) -> void:
 	_mat.set_shader_parameter(&"luce", 0.62 * corrente if acceso or seduto else 0.0)
 	_sedia.enabled = tu and not seduto
 	_biglietto.visible = tu and not seduto
-	_luce.visible = mostra_sedia or acceso and (tu or seduto) and quale == TU
+	_luce.visible = acceso and (tu or seduto) and quale == TU
 	_filo.visible = visitato and _bambola != null and _bambola.get_parent() == _perno()
 	if _giro < 1.0:
 		_giro = minf(1.0, _giro + delta / 0.35)
@@ -236,9 +233,7 @@ func siediti(p: Player) -> void:
 	p.set_physics_process(false)
 	p.velocity = Vector3.ZERO
 	p.siedi(OCCHI, SIEDI)
-	var corpo := Corpo.di(p) if Corpo.attivo else null
-	if corpo:
-		corpo.lancia(Corpo.Lancia.APPESA)
+	LanciaRiposta.metti(p, &"turno")
 	Audio.suona(&"foglio", _biglietto.global_position, -6.0)
 
 
@@ -298,7 +293,6 @@ func _visita(p: Player) -> void:
 	if not is_instance_valid(p) or not seduto:
 		await _corrente(1.0, 0.05)
 		return
-	(infermeria.get(&"ricovero") as RicoveroInfermeria).benda()
 	if _bambola:
 		_bambola.reparent(_perno(), false)
 		_bambola.transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, 0.10) * Basis.from_scale(Vector3.ONE * 1.4), Vector3(-0.09, SalaAttesa.SEDUTA + 0.13, 0.50))
@@ -378,9 +372,7 @@ func _libera(p: Player) -> void:
 	if p and is_instance_valid(p):
 		p.alzati()
 		p.set_physics_process(true)
-		var corpo := Corpo.di(p) if Corpo.attivo else null
-		if corpo:
-			corpo.lancia(Corpo.Lancia.AUTO)
+		LanciaRiposta.togli(p, &"turno")
 	_prossima = OGNI_TU
 	seduto_finito.emit()
 

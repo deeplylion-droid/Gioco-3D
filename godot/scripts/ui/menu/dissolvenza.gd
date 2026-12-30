@@ -11,7 +11,6 @@ signal scurito
 
 const NOME := &"Dissolvenza"
 
-var _occhi: Palpebre
 var _nero: ColorRect
 var _scritta: Label
 var _tween: Tween
@@ -88,8 +87,6 @@ func _init() -> void:
 
 ## Quanto è nero (0 trasparente, 1 nero).
 func opacita() -> float:
-	if is_instance_valid(_occhi) and _occhi.visible:
-		return maxf(_nero.modulate.a, 1.0 - smoothstep(0.1, 0.95, _occhi.apertura))
 	return _nero.modulate.a
 
 
@@ -137,29 +134,16 @@ func _nuovo_tween() -> Tween:
 
 # --- A occhi chiusi ----------------------------------------------------------------------------
 
-## Hai gli occhi chiusi, da adesso (le stesse [Palpebre] della morte): chi continua una partita si sveglia.
-func chiudi_occhi(colore := Palpebre.TURCHESE) -> void:
+## (le palpebre se ne sono andate con le morti della 0.8: qui il velo resta nero, e poi si schiarisce)
+func chiudi_occhi(_colore := Color.BLACK) -> void:
 	_ferma()
-	if not is_instance_valid(_occhi):
-		_occhi = Palpebre.new()
-		add_child(_occhi)
-	_occhi.colore(colore)
-	_occhi.chiudi()
-	_occhi.luce_passo = 0.6
-	_occhi.luce_meta = 0.7
-	_nero.modulate.a = 0.0
+	_nero.modulate.a = 1.0
 
 
-## Si riaprono con un battito in [param secondi], e il velo si toglie. Si può aspettare con await.
 func apri_occhi(secondi := 1.1) -> void:
-	_ferma()
-	if not is_instance_valid(_occhi):
-		schiarisci(0.6)
-		return
-	_occhi.apri(secondi, true)
-	while is_instance_valid(_occhi) and _occhi.visible:
+	schiarisci(secondi)
+	while is_instance_valid(self) and _nero.modulate.a > 0.01:
 		await (Engine.get_main_loop() as SceneTree).process_frame
-	queue_free()
 
 
 ## Fra le ciglia, una macchia turchese fuori fuoco si stacca dal muro (dal punto [param da], nel mondo) e corre via.

@@ -48,11 +48,6 @@ func prepara(anta: Node3D) -> void:
 	_corpo.add_child(cs)
 	anta.add_child(_corpo)
 	prompt = "Gira il volantino"
-	gesto = &"volantino"
-	if _volante:
-		mano_su = _volante
-		_volante.set_meta(&"asse", Vector3.RIGHT)
-		_volante.set_meta(&"raggio", 0.17)
 	var zona := CollisionShape3D.new()
 	var zb := BoxShape3D.new()
 	zb.size = Vector3(0.55, 1.9, 1.0)
@@ -85,12 +80,9 @@ func apri(p: Player) -> void:
 	if p:
 		p.look_at_point(global_position + Vector3(0, 0.1, 0))
 		if dal_lato_scafo:
-			# le mani stanno sul volantino per i primi due terzi del giro; poi, mentre fa l'ultimo pezzo da solo, un passo
-			# indietro, piano, tenendo gli occhi sulla porta: il battente ha bisogno di un metro
+			# mentre la ruota fa l'ultimo pezzo del giro, un passo indietro, piano, tenendo gli occhi sulla porta: il battente ha
+			# bisogno di un metro
 			var da := p.global_position
-			var corpo := Corpo.di(p)
-			if corpo and corpo.scala._ruota != 0:
-				corpo.get_tree().create_timer(PASSO_DOPO, false).timeout.connect(corpo.scala.lascia_volantino)
 			var a := global_position + Vector3(1.62, 0, 0.0)
 			a.y = da.y
 			t.tween_method(func(k: float) -> void:

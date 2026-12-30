@@ -99,15 +99,8 @@ func comincia(da := 0.0) -> void:
 	teatro.accendi_lampadine(-1, -1, 0.0, 0.0)
 	# (il campo si stringe piano: 62 gradi, poi 52)
 	RegiaCamera.campo(&"teatro_ombre", -10.0, 7.0)
-	_lancia(true)
-
-
-## Durante lo spettacolo la lancia sta appesa: davanti al telo non c'è niente di tuo.
-func _lancia(giu: bool) -> void:
-	var p := GameState.player
-	var c := Corpo.di(p) if p and is_instance_valid(p) else null
-	if c:
-		c.lancia(Corpo.Lancia.APPESA if giu else Corpo.Lancia.AUTO)
+	# (davanti al telo non c'è niente di tuo)
+	LanciaRiposta.metti(GameState.player, &"teatro_ombre")
 
 
 ## Una volta sola quando il tempo passa [param quando].
@@ -201,7 +194,7 @@ func _fine_spettacolo() -> void:
 	_calda.light_energy = 0.0
 	_rosa.visible = false
 	teatro.telo.rimanda(&"lavagna", Color.WHITE, 0.0)
-	_lancia(false)
+	LanciaRiposta.togli(GameState.player, &"teatro_ombre")
 	vista.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	lastra.modo = &"vuota"
 	lastra.occhio = 0.0

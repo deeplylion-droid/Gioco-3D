@@ -712,8 +712,6 @@ func _crea_post_processing() -> void:
 	add_child(_strato_gocce)
 	_gocce = GocceOcchi.new()
 	_strato_gocce.add_child(_gocce)
-	add_child(RegiaCamera.new())
-	add_child(Percezione.new())
 	post_processing_visibile(true)
 
 

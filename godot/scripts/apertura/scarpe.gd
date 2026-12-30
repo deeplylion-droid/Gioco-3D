@@ -36,7 +36,6 @@ var _vicino := false
 func _ready() -> void:
 	add_to_group(&"persist")
 	prompt = "Infilati le scarpe"
-	gesto = &"nessuno"
 	one_shot = true
 	if not scalzo:
 		_metti()

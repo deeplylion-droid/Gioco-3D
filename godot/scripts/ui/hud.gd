@@ -107,10 +107,6 @@ func _ready() -> void:
 	aiuti.player = player
 	add_child(aiuti)
 	GameState.checkpoint_reached.connect(func(_id): _salvato_t = 0.0)
-	Regista.aiuto_chiesto.connect(func(grado: int, _z):
-		# (l'ultimo gradino: dopo sei minuti persi, il cartello intero)
-		if grado >= 4 and int(Preferenze.valore(&"aiuti")) > 0:
-			_apri_cartello(CARTELLO_COMANDI, 12.0))
 	player.interaction_target_changed.connect(_on_target_changed)
 	player.item_added.connect(_on_item_added)
 	if player.water_pack:

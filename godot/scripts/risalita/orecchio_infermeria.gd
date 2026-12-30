@@ -56,7 +56,6 @@ func costruisci(inf: Node3D, sala: SalaAttesa) -> void:
 	_raccogli = Interactable.new()
 	_raccogli.name = "PrendiFonendoscopio"
 	_raccogli.prompt = "Raccogli"
-	_raccogli.gesto = &"prendi"
 	_sfera(_raccogli, 0.13)
 	var bambola := (inf.get(&"sedia_medico") as Node3D)
 	bambola.add_child(_raccogli)
@@ -99,7 +98,6 @@ func _punto(chi: StringName, padre: Node3D, dove: Vector3, fuori: Vector3, r: fl
 	var p := Punto.new()
 	p.name = "Ascolta" + String(chi).capitalize()
 	p.prompt = "Ascolta"
-	p.gesto = &"nessuno"
 	p.chi = chi
 	p.orecchio = self
 	p.fuori = fuori
@@ -200,7 +198,7 @@ func _comincia(p: Punto) -> void:
 			nome = STOFFA
 	_suona(_voce, nome)
 	_suona(_seconda, SIGLA if su == &"grata" else &"")
-	# la piastra sulla cosa, dalla tua parte, e la mano sinistra che la tiene
+	# la piastra sulla cosa, dalla tua parte
 	var g := _giocatore()
 	var n := (p.global_basis * p.fuori).normalized()
 	if su != &"muro" and su != &"grata" and g:
@@ -213,7 +211,6 @@ func _comincia(p: Punto) -> void:
 	var qui := p.global_position + n * p.raggio
 	_piastra.global_transform = Transform3D(Basis(n.cross(giu), n, giu), qui)
 	_piastra.visible = true
-	var corpo := Corpo.di(g) if g and Corpo.attivo else null
 	# ti chini lì: la faccia a due spanne dalla cosa
 	_qui_g = g.global_position if g else Vector3.ZERO
 	if g:
@@ -221,9 +218,6 @@ func _comincia(p: Punto) -> void:
 		var occhi := qui + da.normalized() * minf(0.62, da.length())
 		occhi.y = maxf(occhi.y, qui.y + 0.16)
 		RegiaCamera.scena(&"orecchio", Transform3D(Basis.looking_at(qui + Vector3.UP * (0.10 if su != &"grata" else 0.0) - occhi, Vector3.UP if su != &"grata" else -g.global_basis.z), occhi), 0.0, 0.40)
-	if corpo:
-		_dove = Transform3D(Corpo.base_mano(-giu, n), qui + n * 0.030 + giu * 0.125)
-		corpo.mano(Corpo.SINISTRA).vai(_dove, &"pinza", 0.22)
 	set_process(true)
 
 
@@ -280,10 +274,6 @@ func smetti() -> void:
 	_seconda.stop()
 	_piastra.visible = false
 	RegiaCamera.lascia(&"orecchio", 0.35)
-	var g := _giocatore()
-	var corpo := Corpo.di(g) if g and Corpo.attivo else null
-	if corpo:
-		corpo.mano(Corpo.SINISTRA).lascia(0.35)
 
 
 ## (la zona scaricata o la ripartenza mentre ascolti: il mondo torna)

@@ -122,6 +122,7 @@ func _ready() -> void:
 		d.modulate = LezioneOrma.SALE
 		d.size.y = 0.3
 	await respiro()
+	SensoDiLei.ascolta(self)      # (nelle rapide ti sente: è la regola della zona)
 	Lei.mappa(&"rapide", specchi, asciutti(), CervelloLei.Tipo.MANO)
 	pronta.emit()
 

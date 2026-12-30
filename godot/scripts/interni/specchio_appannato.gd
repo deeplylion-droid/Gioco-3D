@@ -24,7 +24,6 @@ var _mano := 1.0             # 0-1: quanto è già passata la mano
 func prepara(vetro: MeshInstance3D, materiale: ShaderMaterial) -> void:
 	mat = materiale
 	prompt = "Passa la mano"
-	gesto = &"specchio"
 	var bb := vetro.global_transform * vetro.get_aabb()
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()

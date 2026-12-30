@@ -117,6 +117,7 @@ func _omino(tag: Node3D) -> void:
 	tag.add_child(omino)
 	omino.position = Vector3(-0.014, 0.0, 0.002)
 	var w := WaterHitbox.new()
+	w.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	w.name = "BagnaOmino"
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()

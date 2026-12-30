@@ -51,7 +51,7 @@ static func mostra(genitore: Node) -> RiepilogoCapitolo:
 	r.polaroid = PolaroidPhoto.quante_trovate()
 	r.tempo = GameState.tempo_gioco
 	r.morti = GameState.morti_totali
-	r.cerotti = maxi(r.morti, Cerotti.quanti())
+	r.cerotti = r.morti
 	r.notti = NottiVere.quante()
 	genitore.add_child(r)
 	return r

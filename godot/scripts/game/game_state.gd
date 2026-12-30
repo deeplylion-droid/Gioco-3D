@@ -82,8 +82,6 @@ var _death_sequence: Node = null
 ## presa dura 1 s (ripartenze, parte B: scelta C = A+B dell'utente, GDD "Dopo la 0.3.20").
 var morti_al_checkpoint := 0
 var _morti_dove := ""
-## «Ti rimette a posto» (reparto regista): morire non è mai due volte uguale, il nero canta, ti svegli da terra.
-var morte_varia := true
 var _ripartenza_in_corso := false
 ## Secondi che l'ultima ripartenza ha aspettato i caricamenti nel thread (Game.aspetta_caricamenti).
 var attesa_ripartenza := 0.0
@@ -329,12 +327,6 @@ func kill_player(cause: StringName = &"generico") -> void:
 	add_child(seq)
 	_death_sequence = seq
 	seq.connect(&"finished", _on_death_sequence_finished, CONNECT_ONE_SHOT)
-
-
-## Dalla terza volta di fila allo stesso checkpoint lei non urla più: ti stringe e canta. Falso anche con
-## [member morte_varia] spento (le morti della 0.6.1: intera la prima, breve dalla seconda in poi).
-func presa_dolce() -> bool:
-	return is_dying and morte_varia and last_death_cause in [&"medusa", &"medusa_sotto"] and morti_al_checkpoint >= 3
 
 
 func _on_death_sequence_finished(_skipped: bool) -> void:

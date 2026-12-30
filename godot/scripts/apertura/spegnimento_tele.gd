@@ -37,10 +37,6 @@ func prepara(p: Player) -> void:
 	Lente.palpebre(1.0, 0.0)
 	Lente.pelo_via(0.0)
 	RegiaCamera.fuoco_via(0.0)
-	var c := Corpo.di(p)
-	if c:
-		c.mano(Corpo.SINISTRA).a_casa_subito()
-		c.mano(Corpo.DESTRA).a_casa_subito()
 	_posa()
 	_tele.spegne(0.0)
 

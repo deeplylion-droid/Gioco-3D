@@ -135,7 +135,7 @@ static func _luce_di_lei() -> float:
 	if not is_instance_valid(g) or g.water_pack == null or not g.water_pack.equipped:
 		return 0.0
 	var pack := g.water_pack
-	return clampf(sqrt(WaterMix.litri(pack.water_mix, pack.tank_amount, WaterMix.VIVA) / 8.0), 0.0, 1.0)
+	return 0.0
 
 
 ## I retri visti, di tutte le partite: tutti e sedici fanno «Un foglio solo».

@@ -10,14 +10,14 @@ extends Node
 ##   Regista.chiedi_colpo(&"id")   un colpo grande (uno dei dieci): sì solo lontano dagli altri; se sì, è suo.
 ##   Regista.colpo_vicino(&"id", true)   fra poco tocca a un colpo: gli eventi piccoli si fanno da parte (40 s prima).
 ##   Regista.progresso(&"id")      il giocatore ha capito o fatto qualcosa (una valvola, un indizio, una porta): azzera lo
-##                                 smarrimento. Chiamatelo spesso: senza, dopo 75 s arriva un aiuto non richiesto.
+##                                 smarrimento.
 ##   Regista.copione(&"id", true)  comincia una scena scritta: il Regista tace e nessun altro ottiene il permesso.
 ##   Regista.copione(&"id", false) finita. Si chiude da sola se il giocatore muore o cambia la scena.
 ##   Regista.prova(&"id")          porta il giocatore sul posto e fa partire l'evento (F9 e test).
 ##   Regista.tensione, .stato, .paura, .noia, .smarrimento, .zona     da leggere: musica, luce, tempesta, lei.
 ##   Regista.caso(&"id")           un generatore di numeri fissato dal seme della partita: stessa partita, stessi tiri.
 ##   Regista.visto(&"id")          è già successo in questa partita?
-##   segnali: stato_cambiato, evento_partito, progresso_fatto, aiuto_chiesto, zona_cambiata
+##   segnali: stato_cambiato, evento_partito, progresso_fatto, zona_cambiata
 ##
 ## Nei test e negli scatti (--script) è spento: chiedi() risponde sempre sì e da solo non parte niente. Un test che lo vuole
 ## fa Regista.attivo = true. Spento vale anche come ritorno al gioco della 0.6.1.
@@ -25,8 +25,6 @@ extends Node
 signal stato_cambiato(stato: Stato)
 signal evento_partito(id: StringName, forza: int)
 signal progresso_fatto(id: StringName)
-## Il giocatore gira a vuoto: 1 la nave (75 s), 2 il turchese (150 s), 3 il bambino (240 s), 4 il gesto sull'HUD (360 s).
-signal aiuto_chiesto(grado: int, zona: StringName)
 signal zona_cambiata(zona: ZonaRegista)
 
 ## QUIETE niente; ATTESA la nave tace e qualcosa si prepara; COLPO e FINTA; RESPIRO dopo, almeno 90 s in cui non
@@ -47,7 +45,6 @@ const ZONE := {"res://scenes/risalita/fiume.tscn": &"fiume", "res://scenes/risal
 const VISTI_PRIMA := "user://regia_visti.json"
 ## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
 const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
-const AIUTI := [75.0, 150.0, 240.0, 360.0]
 ## Secondi senza spaventi dopo una foto, un album o una pausa.
 const GRAZIA_LETTURA := 10.0
 const CARTOLINA := 6.0
@@ -57,8 +54,6 @@ var attivo := true:
 		attivo = v
 		if is_node_ready():
 			_nave()
-## Gli aiuti a chi si perde (spenti nel modo «Da solo»).
-var aiuti := true
 var stato := Stato.QUIETE
 ## La tensione adesso, da 0 a 10: quella voluta dalla zona, più la paura di chi gioca. Cambia piano.
 var tensione := 0.0
@@ -72,8 +67,6 @@ var seme_partita := 0
 ## I secondi giocati dal Regista in questa partita (fermi in pausa, nella morte, nei caricamenti).
 var tempo := 0.0
 var mente: MenteRegista
-## I cerotti messi senza averti preso (Cerotti.regala).
-var cerotti_regalati := 0
 ## La curva e il catalogo (assets/regia/*.json).
 var curva: Dictionary = {}
 var catalogo: Dictionary = {}
@@ -93,7 +86,6 @@ var _pronti: Array[StringName] = []
 var _visti_prima := {}
 var _ultimo := -1000.0       # il tempo dell'ultimo evento
 var _celle := {}
-var _aiuto := 0
 var _letto := 0.0
 var _yaw := 0.0
 var _girato := 0.0           # gradi girati di seguito dalla stessa parte
@@ -110,7 +102,6 @@ func _ready() -> void:
 	for id in (e as Dictionary).get("eventi", {}):
 		catalogo[StringName(id)] = e["eventi"][id]
 	attivo = not Game.is_automated()
-	add_child(AiutiStrada.new())
 	get_tree().node_added.connect(_su_nodo)
 	azzera()
 	GameState.player_died.connect(func(_c): copione(_copione, false))
@@ -125,7 +116,6 @@ func azzera() -> void:
 	_cartoline.clear()
 	_meraviglie.clear()
 	tempo = 0.0
-	cerotti_regalati = 0
 	tensione = 0.0
 	paura = 0.0
 	noia = 0.0
@@ -301,15 +291,11 @@ func prova(id: StringName) -> bool:
 
 ## Dal banco degli spaventi (F9 nel titolo): si parte da una partenza, e appena in piedi si prova [param id].
 func prova_fra_poco(id: StringName) -> void:
-	colpi_in_prova = true
 	_da_provare = id
 	diario = true
 
 
 var _da_provare: StringName = &""
-## I colpi non ancora provati dal vivo (l'occhio nella lente): nella partita normale non ci sono.
-## Li accende solo il banco degli spaventi (F9) e il loro test; va deciso prima di aprire il livello.
-var colpi_in_prova := false
 var _banco: Node = null
 ## Scrive [constant DIARIO] ogni mezzo secondo: tempo, zona, stato, tensione voluta e vera, paura, noia, smarrimento, evento.
 var diario := false
@@ -517,14 +503,10 @@ func _smarrito(g: Player, dt: float) -> void:
 	# (chi aspira o spruzza sta lavorando, non è perso)
 	var zaino := g.water_pack
 	smarrimento += dt * (0.25 if zaino and (zaino.is_sucking or zaino.is_spraying) else 1.0)
-	if attivo and aiuti and _aiuto < AIUTI.size() and smarrimento >= AIUTI[_aiuto]:
-		_aiuto += 1
-		aiuto_chiesto.emit(_aiuto, zona.id if zona else &"")
 
 
 func _ritrovato() -> void:
 	smarrimento = 0.0
-	_aiuto = 0
 	_celle.clear()
 
 
@@ -558,10 +540,7 @@ func _su_nodo(n: Node) -> void:
 			z.name = "RegiaZone"
 			z.zona = ZONE[n.scene_file_path]
 			n.add_child(z), CONNECT_ONE_SHOT)
-	if n is Corpo:
-		var c := n as Corpo
-		c.ready.connect(func(): Cerotti.su_corpo(c), CONNECT_ONE_SHOT)
-	elif n is AcquaDiLei:
+	if n is AcquaDiLei:
 		var a := n as AcquaDiLei
 		if not a.fase_cambiata.is_connected(_su_fase_di_lei):
 			a.fase_cambiata.connect(_su_fase_di_lei.bind(a))
@@ -619,7 +598,7 @@ func _notification(cosa: int) -> void:
 # --- Salvataggio ----------------------------------------------------------------------------
 
 func save_state() -> Dictionary:
-	return {"seme": seme_partita, "tempo": tempo, "cerotti": cerotti_regalati, "mente": mente.save_state(), "visti": _in_testo(_visti), "meraviglie": _in_testo(_meraviglie), "progressi": _in_testo(_progressi),
+	return {"seme": seme_partita, "tempo": tempo, "mente": mente.save_state(), "visti": _in_testo(_visti), "meraviglie": _in_testo(_meraviglie), "progressi": _in_testo(_progressi),
 			"cartoline": _in_testo(_cartoline)}
 
 
@@ -636,7 +615,6 @@ func load_state(data: Dictionary) -> void:
 		_nuova_mente()
 		mente.load_state(data.get("mente", {}))
 		_ultimo = tempo
-	cerotti_regalati = maxi(int(data.get("cerotti", 0)), cerotti_regalati if stessa else 0)
 	for coppia in [[_visti, "visti"], [_progressi, "progressi"], [_cartoline, "cartoline"], [_meraviglie, "meraviglie"]]:
 		var d: Dictionary = data.get(coppia[1], {})
 		for k in d:

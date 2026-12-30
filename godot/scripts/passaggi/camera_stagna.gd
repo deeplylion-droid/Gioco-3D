@@ -284,8 +284,6 @@ func _porte() -> void:
 	_volantino = Interactable.new()
 	_volantino.name = "Volantino"
 	_volantino.prompt = "Gira"
-	_volantino.gesto = &"volantino"
-	_volantino.mano_su = _uscita.ruota_davanti()
 	_volantino.enabled = false
 	_volantino.position = Vector3(0, PortaStagna.ALTO * 0.55, -LUNGA * 0.5 - PortaStagna.MURO - 0.02)
 	var f := CollisionShape3D.new()

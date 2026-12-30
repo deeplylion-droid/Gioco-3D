@@ -1,7 +1,6 @@
 class_name PrimaInquadratura
 extends Node3D
-## La prima inquadratura del gioco, che è anche l'ultima: nel nero, la sinistra nuda con una Polaroid nera. La usano l'apertura e
-## il finale, così combaciano da sole. Se le mani vere non ci sono, restano la foto e due pollici.
+## L'ultima inquadratura del gioco: nel nero, una Polaroid nera. La usa il finale.
 
 const CAMPO := 46.0
 ## La foto nello spazio della camera: in basso a sinistra, un po' girata.
@@ -47,35 +46,3 @@ func lumino(colore: Color, forza: float, secondi: float) -> void:
 	t.tween_property(_luce, "light_energy", forza, secondi)
 
 
-## La mano dell'apertura (prologo_foto.gd), nello spazio della camera: la prima inquadratura e l'ultima devono combaciare.
-const POLSO := Vector3(-0.127, -0.160, -0.352)
-const DITA := Vector3(0.60, 0.78, -0.20)
-const DORSO := Vector3(-0.60, 0.50, -0.60)
-
-
-## Il polso della sinistra che tiene la foto messa in [param f] (spazio della camera): la stessa presa, dovunque sia la foto.
-static func polso(f: Transform3D) -> Transform3D:
-	var qui := Transform3D(Basis.from_euler(FOTO_GIRO * PI / 180.0), FOTO)
-	return f * (qui.affine_inverse() * Transform3D(Corpo.base_mano(DITA.normalized(), DORSO.normalized()), POLSO))
-
-
-## La mano in scena: la tua, che tiene la foto.
-func prendi(pl: Player) -> void:
-	var c := Corpo.di(pl)
-	if c:
-		c.lancia(Corpo.Lancia.APPESA)
-		c.mano(Corpo.SINISTRA).vai(polso(foto.transform), &"foglio", 0.05, true)
-
-
-## Chi ti tiene non si vede: è il segno al polso, che si riaccende da solo e stringe.
-func arriva_lei(pl: Player, secondi: float) -> void:
-	var c := Corpo.di(pl)
-	if c:
-		c.segno_vai(1.1, secondi)
-
-
-func lascia(pl: Player) -> void:
-	var c := Corpo.di(pl)
-	if c:
-		c.mano(Corpo.SINISTRA).lascia(0.1)
-		c.segno_riposo()

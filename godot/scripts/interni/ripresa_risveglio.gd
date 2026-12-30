@@ -88,16 +88,10 @@ func vetro(t: float, porta: Vector3) -> void:
 	_una(_morso(), t, func():
 		RegiaCamera.colpo(Vector3.BACK, 1.2, 2.0)      # (3 cm col bagnino superavano i 5 cm per fotogramma)
 		GocceOcchi.bagna(4))
-	# Lei chiama. Le gocce si fermano. Poi vanno, tutte, verso la porta in fondo: la prima lezione, muta.
-	_una(richiamo, t, func(): Percezione.trattieni(1.0))
-	if t > richiamo + 0.55 and t < _t("porta", 13.9) + 0.4:
-		Percezione.chiama(porta, 1.0)
-	_una(_t("porta", 13.9) + 0.4, t, func(): Percezione.libera())
 
 
 ## La scena è finita, o si è interrotta: niente resta sul vetro.
 func fine() -> void:
-	Percezione.libera()
 	Lente.pelo_via(0.0)
 	Lente.palpebre(0.0, 0.0)
 	RegiaCamera.fuoco_via(0.3)

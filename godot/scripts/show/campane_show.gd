@@ -66,6 +66,7 @@ func _ready() -> void:
 		PezziVasca.cylinder(perno, r * 1.25, 0.07, Vector3(0, -0.32, 0), m, "Testa")
 		PezziVasca.cylinder(perno, r * 1.12, 0.04, Vector3(0, -0.28 - LUNGHE[i], 0), m, "Orlo")
 		var h := WaterHitbox.new()
+		h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 		h.name = "Bersaglio"
 		var cs := CollisionShape3D.new()
 		var b := BoxShape3D.new()

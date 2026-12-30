@@ -252,8 +252,7 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 			if not occupato or (Time.get_ticks_msec() - libero_ms >= 1000 and Engine.get_process_frames() - libero_f >= 30):
 				break
 		# (a occhi chiusi non serve niente: la luce di chi ti porta va avanti e indietro finché il mondo non c'è)
-		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0 and not DeathSequence.culla() \
-				and not Dissolvenza.presente(get_tree()):
+		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0 and not Dissolvenza.presente(get_tree()):
 			spia = _mostra_attesa()
 		await get_tree().process_frame
 	var attesa := (Time.get_ticks_msec() - t0) / 1000.0

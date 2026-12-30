@@ -48,19 +48,9 @@ func prepara(p: Player) -> void:
 			var lucida := StandardMaterial3D.new()
 			lucida.albedo_color = Color(0.006, 0.006, 0.008)
 			lucida.roughness = 0.12
-			mi.material_override = LanceRig.materiale_vicino(lucida)
-		elif mi.material_override:
-			mi.material_override = LanceRig.materiale_vicino(mi.material_override)
+			mi.material_override = lucida
 	RegiaCamera.scena(&"prologo_foto", quadro.camera(), PrimaInquadratura.CAMPO)
 	Lente.palpebre(1.0, 0.0)
-	var c := Corpo.di(p)
-	if c:
-		c.lancia(Corpo.Lancia.APPESA)
-		var g := c.mano(Corpo.SINISTRA)
-		g.vai(Transform3D(Corpo.base_mano(DITA, DORSO), POLSO), &"foglio", 0.0, true)
-		g.braccio.posa_subito(&"foglio")
-		c.mano(Corpo.DESTRA).a_casa_subito()
-		c.segno_vai(0.5, 0.0)
 
 
 func avanza(delta: float) -> bool:
