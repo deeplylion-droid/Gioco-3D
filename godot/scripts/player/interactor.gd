@@ -36,10 +36,16 @@ func _find_target() -> Interactable:
 	var to := from - aim.basis.z * reach
 	var q := PhysicsRayQueryParameters3D.create(from, to, collision_mask, [player.get_rid()])
 	q.collide_with_areas = true
-	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
-	if hit.is_empty():
-		return null
-	var target := hit.collider as Interactable
-	if target and not target.is_queued_for_deletion() and target.can_interact(player):
-		return target
+	var spazio := player.get_world_3d().direct_space_state
+	# (una cosa spenta non copre quella dietro: il raggio le passa attraverso. Nelle zone nuove una sta spesso davanti all'altra)
+	var spente: Array[RID] = [player.get_rid()]
+	for i in 6:
+		var hit := spazio.intersect_ray(q)
+		var target := hit.collider as Interactable if not hit.is_empty() else null
+		if target == null:
+			return null
+		if not target.is_queued_for_deletion() and target.can_interact(player):
+			return target
+		spente.append(target.get_rid())
+		q.exclude = spente
 	return null

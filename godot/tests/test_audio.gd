@@ -87,7 +87,8 @@ func _run() -> void:
 			if s == null or s.get_length() <= 0.0:
 				rotti += 1
 				printerr("  non si carica: ", percorso)
-			elif String(nome).ends_with("_loop") and not (s as AudioStreamOggVorbis).loop:
+			elif String(nome).ends_with("_loop") and not ((s as AudioStreamOggVorbis).loop if s is AudioStreamOggVorbis
+					else (s as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD):
 				loop_ok = false
 				printerr("  loop non attivo: ", percorso)
 			var f := FileAccess.open(percorso, FileAccess.READ)
@@ -292,7 +293,7 @@ func _run() -> void:
 		var motore: AudioLoop = audio.call(&"crea_loop", &"pompe_ruggito_loop", pompe[0])
 		motore.volume = 1.0
 		await _frames(10)
-		check(motore.is_suonando() and (motore.player.stream as AudioStreamOggVorbis).loop,
+		check(motore.is_suonando() and (motore.player.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD,
 			"il ruggito delle pompe gira in loop")
 		motore.volume = 0.0
 		var lontano: Node = audio.call(&"suona", &"plastica_piega_lontano", Vector3(0, 0.6, 10))
