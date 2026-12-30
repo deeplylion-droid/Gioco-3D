@@ -55,8 +55,7 @@ func _run() -> void:
 
 	print("La riga dei comandi")
 	check(bloccato and not riga_nella_scena, "durante il risveglio non c'è la riga dei comandi sopra la scena")
-	# (dal 24 dicembre i cartelli ci sono solo con «Aiuti: tutti», di serie no: Hud.tutto)
-	check(_riga_comandi() == Hud.tutto(), "quando il giocatore riprende i comandi compare solo con «Aiuti: tutti» (%s)" % Hud.tutto())
+	check(_riga_comandi(), "compare quando il giocatore riprende i comandi")
 
 	print("La sala: architettura, collisioni e medusa")
 	check(level.get_node_or_null("Sala/Architettura") != null, "l'architettura della sala è caricata")
@@ -604,8 +603,7 @@ func _svuota_piscina(vasca: WaterTank, dove: Vector3, acqua: Vector3, fuori: Vec
 	return [pieni, fotogrammi / 60.0]
 
 
-## Il cartello dei comandi (a disegni, build 3: era la riga "WASD muoviti · ...") è sullo schermo.
+## La riga dei comandi («WASD muoviti · ...») è sullo schermo.
 func _riga_comandi() -> bool:
 	var hud := p.get_node_or_null(^"HUD") as Hud
-	var c := hud.cartello() if hud else null
-	return c != null and c.modulate.a > 0.01 and c.get_node_or_null(^"Fila/cammina") != null
+	return hud != null and hud.riga_comandi() == Hud.testo_comandi()

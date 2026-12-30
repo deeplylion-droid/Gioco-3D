@@ -11,23 +11,26 @@ uniform sampler2D rumore : repeat_enable, filter_linear_mipmap;
 uniform vec3 orizzonte : source_color = vec3(0.10, 0.125, 0.17);
 varying vec3 w; varying float cresta;
 const vec4 O[5] = vec4[](vec4(0.8,0.6,140.0,5.2), vec4(0.95,-0.3,83.0,2.7), vec4(0.3,0.95,47.0,1.3), vec4(0.7,0.7,23.0,0.5), vec4(-0.4,0.9,11.0,0.2));
+// (il tempo passa da una funzione: letto dentro vertex(), o dentro fragment() con lo scarto, il motore crede che cambi anche l'ombra e rifa' a
+// ogni fotogramma quelle di tutte le lampade vicine)
+float adesso() { return TIME; }
 void vertex() {
 	vec3 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; vec3 q = p; vec3 n = vec3(0.0, 1.0, 0.0); cresta = 0.0;
 	for (int i = 0; i < 5; i++) {
-		vec2 d = normalize(O[i].xy); float k = TAU / O[i].z; float a = O[i].w; float f = k * dot(d, p.xz) - sqrt(9.8 * k) * TIME;
+		vec2 d = normalize(O[i].xy); float k = TAU / O[i].z; float a = O[i].w; float f = k * dot(d, p.xz) - sqrt(9.8 * k) * adesso();
 		q.xz += d * a * 0.75 * cos(f); q.y += a * sin(f); n.xz -= d * k * a * cos(f); cresta += a * sin(f);
 	}
 	w = q; VERTEX = (inverse(MODEL_MATRIX) * vec4(q, 1.0)).xyz; NORMAL = normalize(n);
 }
 void fragment() {
 	vec2 u = w.xz;
-	float a = texture(rumore, u * 0.021 + TIME * 0.012).r, b2 = texture(rumore, u * 0.057 - TIME * 0.02).r;
+	float a = texture(rumore, u * 0.021 + adesso() * 0.012).r, b2 = texture(rumore, u * 0.057 - adesso() * 0.02).r;
 	vec3 nm = normalize(vec3((a - 0.5) * 0.8, 1.0, (b2 - 0.5) * 0.8));
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(nm + vec3(0.0, 0.6, 0.0)), 0.0)).xyz * 0.6 + NORMAL * 0.4);
 	// la schiuma: strisce tirate dal vento, spezzate, piu' fitte sulle creste
 	vec2 vn = vec2(u.x * 0.8 + u.y * 0.6, u.y * 0.8 - u.x * 0.6);
-	float fili = texture(rumore, vn * vec2(0.018, 0.13) + vec2(TIME * 0.02, a * 0.10)).r;
-	float fine = fili * 0.65 + texture(rumore, vn * vec2(0.05, 0.31) - vec2(TIME * 0.03, 0.0)).r * 0.35;
+	float fili = texture(rumore, vn * vec2(0.018, 0.13) + vec2(adesso() * 0.02, a * 0.10)).r;
+	float fine = fili * 0.65 + texture(rumore, vn * vec2(0.05, 0.31) - vec2(adesso() * 0.03, 0.0)).r * 0.35;
 	float sch = smoothstep(1.5, 8.0, cresta + (a - 0.5) * 6.0);
 	sch = clamp(sch * smoothstep(0.42, 0.72, fine) + smoothstep(0.58, 0.74, fine) * smoothstep(0.45, 0.65, b2) * 0.18, 0.0, 1.0);
 	ALBEDO = mix(vec3(0.004, 0.012, 0.018), vec3(0.55, 0.62, 0.66), sch);
