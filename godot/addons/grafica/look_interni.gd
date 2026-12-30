@@ -12,7 +12,6 @@ extends Node3D
 ## - quando la camera è dentro gli interni le dà [member ambiente] e [member attributi]
 ##   (in gioco gli interni stanno dentro la sala, che ha un Environment diverso).
 
-const ARIA_CORRIDOIO := preload("res://addons/grafica/interni/aria_corridoio.gd")
 ## Dove stanno gli interni in sala_principale.tscn.
 const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 @export var ambiente: Environment = preload("res://addons/grafica/interni/ambiente_interni.tres")
@@ -54,6 +53,9 @@ var _vaschetta: Node
 var _rosse: Array[OmniLight3D] = []
 var _cam_env_prima: Environment
 var _cam_attr_prima: CameraAttributes
+
+## La nebbia bassa e il vapore del corridoio del risveglio.
+const ARIA_CORRIDOIO := preload("res://addons/grafica/interni/aria_corridoio.gd")
 
 
 func _ready() -> void:
