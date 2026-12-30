@@ -26,6 +26,9 @@ var quante := 0
 ## Lo spot e la schermata di caricamento, e quello che si chiede quando sono arrivati.
 var _prime: Array[String] = []
 var _dopo: Array[String] = []
+## I campioni degli shader. Il motore traduce uno shader sul filo principale: letti tutti insieme il titolo si fermava 150 ms, uno per volta no.
+var _campioni_da_leggere: Array[String] = []
+var _campione := ""
 var _fretta := false
 var _fra := 0.0
 var _tenute: Array[Resource] = []
@@ -54,14 +57,19 @@ static func comincia(albero: SceneTree, fra := 0.0) -> PrecaricaSala:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# i file del riscaldamento, piccoli, e la sala; e i suoi innesti, come la schermata di caricamento: con la sala già pronta lei entra
-	# subito, e quelli rimasti indietro si caricherebbero dentro la sala, a schermo fermo (misurato: 8 s in più). In fondo i file che la sala
-	# legge entrando
-	var tutte: Array[String] = [RiscaldamentoShader.RISALITA, CampioniTunnel.FILE, RiscaldamentoShader.LANCIA, RiscaldamentoShader.MODELLO_LEI]
+	# (i due file grandi si portano dietro una trentina di shader ciascuno: prima quelli)
+	for f: String in [RiscaldamentoShader.RISALITA, CampioniTunnel.FILE]:
+		for d in ResourceLoader.get_dependencies(f):
+			var via := d.get_slice("::", 2) if d.contains("::") else d
+			if via.ends_with(".gdshader") and not via in _campioni_da_leggere:
+				_campioni_da_leggere.append(via)
+		_campioni_da_leggere.append(f)
 	for estensione: String in [".tres", ".tscn"]:
 		for f in RiscaldamentoShader.campioni(estensione):
-			tutte.append(f)
-	tutte.append(SCENA_SALA)
+			_campioni_da_leggere.append(f)
+	# la sala e i suoi innesti, come la schermata di caricamento: con la sala già pronta lei entra subito, e quelli rimasti indietro si
+	# caricherebbero dentro la sala, a schermo fermo (misurato: 8 s in più). In fondo i file che la sala legge entrando
+	var tutte: Array[String] = [SCENA_SALA, RiscaldamentoShader.LANCIA, RiscaldamentoShader.MODELLO_LEI]
 	for zona in Innesti.ZONE_SALA:
 		for r: String in Innesti.risorse(zona):
 			tutte.append(r)
@@ -72,7 +80,7 @@ func _ready() -> void:
 	for r in tutte:
 		if not r in _dopo and ResourceLoader.exists(r):
 			_dopo.append(r)
-	quante = _dopo.size()
+	quante = _dopo.size() + _campioni_da_leggere.size()
 
 
 func quante_pronte() -> int:
@@ -81,7 +89,7 @@ func quante_pronte() -> int:
 
 ## Non manca più niente da leggere.
 func pronta() -> bool:
-	return not _prime.is_empty() and _dopo.is_empty() and chieste.is_empty()
+	return not _prime.is_empty() and _dopo.is_empty() and _campioni_da_leggere.is_empty() and chieste.is_empty()
 
 
 func _process(delta: float) -> void:
@@ -99,6 +107,9 @@ func _process(delta: float) -> void:
 		quante += _prime.size()
 	elif not _prime.any(func(r: String) -> bool: return r in chieste):
 		# (pochi file per volta finché si guarda il titolo)
+		while not _campioni_da_leggere.is_empty() and (_fretta or not _campione in chieste):
+			_campione = _campioni_da_leggere.pop_front()
+			_chiedi([_campione])
 		while not _dopo.is_empty() and (_fretta or chieste.size() < POCHI):
 			_chiedi([_dopo.pop_front()])
 	_scalda()
