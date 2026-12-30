@@ -31,6 +31,9 @@ var _lavori: Array = []
 const INSIEME := 4
 const IN_FILA: Array[StringName] = [&"forme", &"rumori"]
 var _avviato := false
+var _con_la_sala := false
+## Quanti caricamenti insieme permette Game quando qui non si calcola niente.
+var _insieme := Game.insieme
 var _resta := 60      # fotogrammi, dopo l'ingresso
 
 
@@ -71,11 +74,16 @@ func _process(_delta: float) -> void:
 			_tenuti.append(ResourceLoader.load_threaded_get(f))
 		if Time.get_ticks_usec() - t0 > MS * 1000.0:
 			return
-	if not _chiesti.is_empty() or _pacchetto == null:
+	if not _chiesti.is_empty():
 		return
+	# (prima i calcoli che non hanno bisogno della sala, mentre lei si legge ancora)
 	if not _avviato:
 		_avviato = true
 		_elenca()
+		return
+	if _pacchetto and not _con_la_sala:
+		_con_la_sala = true
+		_elenca_sala()
 		return
 	for e: Array in _lavori.duplicate():
 		if WorkerThreadPool.is_task_completed(e[0]):
@@ -83,9 +91,10 @@ func _process(_delta: float) -> void:
 			_lavori.erase(e)
 			if (e[1] as Callable).is_valid():
 				(e[1] as Callable).call()
-	# (chi legge una mesh aspetta il filo principale: se tutti i thread aspettassero lui, e lui una pipeline, il gioco si fermerebbe per sempre.
-	# Ne restano sempre liberi due; e con dei caricamenti in corso, che ne tengono già tanti, uno per volta)
-	var quanti := 1 if Game.caricamenti_in_corso() else clampi(Game.insieme, 1, INSIEME)
+	# (chi legge una mesh aspetta il filo principale, e un caricamento può aspettare una pipeline: se tenessero tutti i thread, e il filo
+	# principale aspettasse una pipeline anche lui, il gioco si fermerebbe per sempre. Con dei caricamenti in corso se ne fa uno per volta, e
+	# quelli in più tolgono posto ai caricamenti che cominciano dopo: un thread resta sempre libero)
+	var quanti := 1 if Game.caricamenti_in_corso() else clampi(_insieme, 1, INSIEME)
 	var k := 0
 	while k < _pezzi.size() and _lavori.size() < quanti and Time.get_ticks_usec() - t0 < MS * 1000.0:
 		if _aspetta(_pezzi[k][0]):
@@ -94,7 +103,8 @@ func _process(_delta: float) -> void:
 		var p: Array = _pezzi.pop_at(k)
 		_corsia = p[0]
 		(p[1] as Callable).call()
-	finito = _lavori.is_empty() and _pezzi.is_empty()
+	Game.insieme = maxi(1, _insieme - maxi(_lavori.size() - 1, 0))
+	finito = _con_la_sala and _lavori.is_empty() and _pezzi.is_empty()
 
 
 ## Vero se un calcolo della corsia [param c] non può ancora partire.
@@ -107,6 +117,7 @@ func _aspetta(c: StringName) -> bool:
 ## Chi esce a metà caricamento non aspetta il calcolo in corso, che finisce da solo: fra i calcoli c'è chi crea texture, e per quelle serve
 ## il thread principale. Aspettarlo da qui poteva bloccare il gioco.
 func _exit_tree() -> void:
+	Game.insieme = _insieme
 	for e: Array in _lavori:
 		if WorkerThreadPool.is_task_completed(e[0]):
 			WorkerThreadPool.wait_for_task_completion(e[0])
@@ -130,20 +141,6 @@ func _in_thread(cosa: Callable, dopo: Callable) -> void:
 
 
 func _elenca() -> void:
-	# (le mesh sono risorse del pacchetto, le stesse che avrà la sala: la copia fuori scena si butta subito)
-	var copia := _pacchetto.instantiate()
-	for n: String in FORME:
-		var mi := copia.find_child(n, true, false) as MeshInstance3D
-		if mi and mi.mesh:
-			_pezzi.append([&"forme", _forma.bind(n, mi.mesh, FORME[n])])
-	var tri := []
-	for n: String in TRIANGOLI:
-		for mi: MeshInstance3D in copia.find_children(n, "MeshInstance3D", true, false):
-			if mi.mesh and not Posa.ha_triangoli(mi.mesh) and not mi.mesh in tri:
-				tri.append(mi.mesh)
-	copia.free()
-	for m: Mesh in tri:
-		_pezzi.append([&"triangoli", _triangoli.bind(m)])
 	for f: String in STATUE:
 		var st := (load(f) as PackedScene).instantiate()
 		for mi: MeshInstance3D in st.find_children("*", "MeshInstance3D", true, false):
@@ -163,6 +160,23 @@ func _elenca() -> void:
 	_pezzi.append([&"", _strati])
 	for s in SAGOME:
 		_pezzi.append([&"", _in_thread.bind(SagomeLuce.dai.bind(s), Callable())])
+
+
+## I calcoli sulle mesh della sala: sono risorse del pacchetto, le stesse che avrà lei (la copia fuori scena si butta subito).
+func _elenca_sala() -> void:
+	var copia := _pacchetto.instantiate()
+	for n: String in FORME:
+		var mi := copia.find_child(n, true, false) as MeshInstance3D
+		if mi and mi.mesh:
+			_pezzi.append([&"forme", _forma.bind(n, mi.mesh, FORME[n])])
+	var tri := []
+	for n: String in TRIANGOLI:
+		for mi: MeshInstance3D in copia.find_children(n, "MeshInstance3D", true, false):
+			if mi.mesh and not Posa.ha_triangoli(mi.mesh) and not mi.mesh in tri:
+				tri.append(mi.mesh)
+	copia.free()
+	for m: Mesh in tri:
+		_pezzi.append([&"triangoli", _triangoli.bind(m)])
 
 
 func _forma(nome: String, m: Mesh, doppia: bool) -> void:
