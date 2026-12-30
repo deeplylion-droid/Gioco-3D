@@ -1,3 +1,4 @@
+# riusa 52863314698
 inizio-a | | scatti_inizio.gd | {} t=0.3,0.66,1.42,2.14,2.7,3.3 dopo=0 disegni=7
 passaggio | | scatti_inizio.gd | {} t=15.7,16.6 disegni=7
 superfici | | scatti_superfici.gd | {} cosa=lavapiedi varianti=vecchio,nuovo,senza viste=usuale,muro,tornelli disegni=7
