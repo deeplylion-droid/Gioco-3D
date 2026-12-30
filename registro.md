@@ -1334,3 +1334,13 @@ Alla ripartenza, nell'ordine:
 - Corretto il workflow degli scatti: chi riusa un giro restava fermo (git archive in una copia parziale). Adesso l'importazione si salta in 20 secondi. Giro intero da riusare: 52838082110, fino al 31 dicembre sera.
 - Torre: il passo `_aggiungi_inseguimento` (113 ms) è diviso, 1,3 ms (d0a602ee5 su `lavoro/z-prestazioni8`).
 
+### 30 dicembre, 23:00 UTC — a che punto è il misto
+
+- In `lavoro/misto` (99e1decc7): l'immagine di prima in tutto il gioco (ambiente, LUT «Notte fredda», nebbia, sfocatura della 0.6.1; RegiaLuce non scrive più l'ambiente), vignettatura che si stringe con lei, strumento degli scatti fedeli e misura.
+- **Prestazioni, scoperta grossa**: in Godot 4.7.2, con più di 4-5 lampade con l'ombra in vista, un solo movimento vicino a una di loro le fa rifare l'ombra a ogni fotogramma, per sempre. Vale anche per la 0.6.1. Cura scritta (torre: da 6.500 disegni d'ombra a 0), in prova. Luci bianche a un terzo del tempo. Regole per tutti in `wt/note/PRESTAZIONI.md`.
+- **Deciso**: qualità automatica con la regola della 0.6.1 («alto» solo se tiene i 60 con margine, se no «medio»); chi viene dalla 0.8 rifà la prova una volta.
+- **Deciso** (§ 10 del piano): finale vecchio, cabine facoltative, corpo nuovo di lei ovunque, stampe in più in fondo all'album, Regista muto nelle quattro stanze vecchie. Infermeria e pozze nuove con la luce di prima, da chiedere all'autore.
+- Sala in due stati (squadra «sala», l'autore del piano): vecchia finché non arriva il blackout, nuova dopo.
+- Ordine di unione previsto: prestazioni (cura), interfaccia, regole, stanze (senza il commit «[ponte]»), sala, luce, scena, rapide.
+- All'autore mandati due fogli, torre e tunnel, col buio di prima.
+
