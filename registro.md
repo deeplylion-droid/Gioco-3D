@@ -1318,3 +1318,11 @@ Alla ripartenza, nell'ordine:
 - **Candidata 0.9.0** = 7108e6bd (ramo lavoro/candidata-090b), CI 52838273446; Vulkan 52832511280 (stesso gioco, sul commit f24d7c76). Unione pronta: messaggio in `scratchpad/rit/unione_090.txt`.
 - **Squadre**: nucleo delle zone (`wt/z/nucleo`), prestazioni (`wt/z/prestazioni`), scheletro dello squalo (`wt/squalo`), luce (scheda consegnata). Zone in attesa del nucleo: incarichi in `wt/note/squadre/`, regole in `wt/note/BRIEF_ZONE.md`.
 
+## 30 dicembre, 21:40 UTC — contrordine parziale: la base torna la 0.8.2
+
+- L'autore ha compilato «Prima e dopo» e ha scritto il contrordine (parole e tabella in `riscontri/2026-12-26_ritorno.md`): otto stanze restano nuove con le luci riportate al buio di prima, quattro tornano com'erano. Vignettatura tutte e due, effetti: polvere e ombre più vere, buio come prima, rapide «che muore» e poi «spento», ombra a teatro e punti d'attacco: va bene.
+- **Base nuova**: ramo `lavoro/misto`, da main 53ac5b01 (0.8.2). Dentro si rimette il vecchio (avvio, menu, inizio, interfaccia, lancia, morti, regole, suoni, quattro stanze, luce).
+- **La 0.9.0 «com'era» non si pubblica**: la candidata 7108e6bd aveva 11 gruppi su 12 verdi (il dodicesimo a tempo, 101 ms su 100) ed è superata. Il ramo `lavoro/ritorno` resta come riferimento della 0.6.1.
+- Il nucleo per innestare le zone sulla 0.6.1 (`lavoro/z-nucleo`) non serve più: resta la sua impronta dei nodi, per dimostrare che una stanza è identica.
+- Squadre: luce (tutto il gioco), prestazioni (sulla 0.8.2), squalo, inventario del vecchio da rimettere (`wt/note/PIANO_MISTO.md`).
+
