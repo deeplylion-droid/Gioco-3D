@@ -1,0 +1,20 @@
+::error::tools/ci/elenco/interfaccia.toml: «test_palpebre: A occhi chiusi, la parte a schermo (build di stupore, i»: godot/tests/test_palpebre.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_tubicino: Il pelo che s'inclina verso di lei (build di stupore, i»: godot/tests/test_tubicino.gd non c'è
+::error::tools/ci/elenco/jilly_mente.toml: «Lei: la bambola alle spalle, nell'atto I»: godot/tests/test_bambola_alle_spalle.gd non c'è
+::error::tools/ci/elenco/mani.toml: «test_guarda_dietro: Correre guardando indietro, la levetta che acceler»: godot/tests/test_guarda_dietro.gd non c'è
+::error::tools/ci/elenco/mani.toml: «Le mani: braccia, lancia che pesa, segno, pose»: godot/tests/test_mani.gd non c'è
+::error::tools/ci/elenco/mani.toml: «I gesti: il contatto, chi interrompe, la scala, il muro»: godot/tests/test_gesti.gd non c'è
+::error::tools/ci/elenco/mani.toml: «La camera ferma: l'orizzonte non si muove da solo»: godot/tests/test_camera_ferma.gd non c'è
+::error::tools/ci/elenco/mani.toml: «Palmo contro palmo: mai oltre il vetro, e se non vuoi se ne va»: godot/tests/test_mani_palmo.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_lancia_tatto: la lancia (24 dicembre): ritardo zero, colpo, mira »: godot/tests/test_lancia_tatto.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_lanterna: l'acqua viva: fa luce, batte, si spegne prima che lei e»: godot/tests/test_lanterna.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_api_meccaniche: SensoDiLei, bersagli a classi, RispostaBersaglio,»: godot/tests/test_api_meccaniche.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_guarda_dietro: correre guardando dietro, levetta, mani, mirino»: godot/tests/test_guarda_dietro.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_lei_sente: respingere, restituire, sparire, mai due prese in 45 s»: godot/tests/test_lei_sente.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_sensi: le tre risposte, il fiato, il registro dei gesti»: godot/tests/test_sensi.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_lei_ti_rifa: lei rifà i tuoi gesti all'oblò (spenta fino alla 0.8»: godot/tests/test_lei_ti_rifa.gd non c'è
+::error::tools/ci/elenco/meccaniche.toml: «test_nuoto: a galla, aggrapparsi, risalire, la corrente; i tubi fra le»: godot/tests/test_nuoto.gd non c'è
+::error::tools/ci/elenco/regista.toml: «Il Regista: i cerotti»: godot/tests/test_cerotti.gd non c'è
+::error::tools/ci/elenco/regista.toml: «Il Regista: chi si perde»: godot/tests/test_aiuti_strada.gd non c'è
+::error::tools/ci/elenco/ripescati.toml: «test_api_meccaniche: Le API comuni della squadra meccaniche: SensoDiLe»: godot/tests/test_api_meccaniche.gd non c'è
+::error::tools/ci/elenco/unione.toml: «Lei: la presa dice l'errore»: godot/tests/test_prese.gd non c'è
