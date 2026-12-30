@@ -71,6 +71,9 @@ func _run() -> void:
 	# (dentro la schermata: quando è pronto ognuno dei pezzi che aspetta, chi li ha)
 	var c := get_tree().current_scene
 	var visti := {}
+	var chiesta: Variant = Game.get(&"_richiesto_ms")
+	if chiesta is Dictionary and chiesta.has(SALA):
+		print("MISURA %-34s %7d ms" % ["  la sala è stata chiesta", int(chiesta[SALA]) - t0])
 	var pezzi := {
 		"  la sala è letta": func() -> bool: return ResourceLoader.has_cached(SALA) or ResourceLoader.load_threaded_get_status(SALA) == ResourceLoader.THREAD_LOAD_LOADED,
 		"  i suoi pezzi sono pronti": func() -> bool: return is_instance_valid(c) and is_instance_valid(c.get(&"_anticipo")) and bool(c.get(&"_anticipo").finito),
