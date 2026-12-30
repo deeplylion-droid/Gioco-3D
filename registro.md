@@ -1302,3 +1302,10 @@ Alla ripartenza, nell'ordine:
 ## 26 dicembre, sera — riscontro sulla 0.8.2: si torna indietro
 
 - Parole, fatti controllati e regole in `riscontri/2026-12-26_ritorno.md`. **Fermi finché non dice «via».**
+
+## 30 dicembre, 19:49 UTC — «Via»: si torna com'era
+
+- **Ritorno**: ramo locale lavoro/ritorno (base v0.6.1 dentro `godot/`), versione 0.9.0 «com'era»: via omino, icone, goccia; restano la correzione delle pipeline e gli shader cotti. Note e sezione «Il ritorno» del GDD scritte.
+- **Squadre**: scheletro dello squalo (`wt/squalo`), piano delle zone nuove (`wt/note/PIANO_ZONE.md`), scheda dello stile di prima (`wt/note/SCHEDA_STILE.md`). Regole comuni in `wt/note/REGOLE_SQUADRE.md`.
+- **Scatti in parallelo**: workflow `scatti.yml`. Si spinge un ramo `scatti/<nome>` con le righe in `tools/ci/scatti.txt`, le immagini arrivano su `foto/<nome>`. Primi giri: scatti/com-era (52831526320) e scatti/082 (52831507987).
+- **Pagina prima/dopo** chiesta dall'utente: in preparazione.
