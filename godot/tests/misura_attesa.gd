@@ -2,7 +2,7 @@ extends Node
 ## Quanto si aspetta: dall'avvio del programma al titolo che si vede, e da «Nuova partita» (lo spot saltato appena parte) al primo fotogramma
 ## in cui si vede il gioco. Per ogni tratto anche il fotogramma più lungo e il nero più lungo. Lanciato in due versioni del gioco, sulla
 ## stessa macchina, dà numeri da mettere accanto.
-## Uso: godot [--headless] --path godot --script res://tests/run.gd -- res://tests/misura_avvio.gd [cartella] [preset]
+## Uso: godot [--headless] --path godot --script res://tests/run.gd -- res://tests/misura_attesa.gd [cartella] [preset]
 ##   (senza --fixed-fps: i tempi sono quelli veri)
 
 const TITOLO := "res://scenes/ui/menu_principale.tscn"

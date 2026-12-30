@@ -47,8 +47,9 @@ const CONSIGLI := [
 	"Se il buio è troppo fitto o troppo chiaro, ricalibra la luminosità dalle opzioni.",
 ]
 
-## Quanto lavoro (ms) si fa in un fotogramma mentre la sala entra: la barra e lei, dietro, continuano a muoversi.
-const MS_INGRESSO := 8.0
+## Quanto lavoro (ms) si fa in un fotogramma mentre la sala entra: la barra e lei, dietro, continuano a muoversi. Chi continua una partita ha
+## più cose da rimettere a posto: lì i fotogrammi sono più pieni ([constant CodaSala.MS_RIPARTENZA]), per non aspettare di più.
+const MS_INGRESSO := 10.0
 
 enum Fase { CARICAMENTO, INGRESSO, ERRORE }
 
@@ -223,7 +224,7 @@ func _entra() -> void:
 			# (come fa change_scene: questa schermata esce adesso, e si libera quando ha finito)
 			albero.current_scene = null
 			get_parent().remove_child(self)
-		await CodaSala.entra(albero, pacchetto.instantiate(), MS_INGRESSO)
+		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA if GameState.is_restoring() else MS_INGRESSO)
 		if soglia:
 			await soglia.pipeline()
 		albero.paused = ferma
