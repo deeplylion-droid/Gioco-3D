@@ -23,6 +23,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(a[2])
 	if a.has("svelta"):
 		_alleggerisci()
+		get_window().size = Vector2i(480, 270)
 	_cam = Camera3D.new()
 	add_child(_cam)
 	_cam.current = true
