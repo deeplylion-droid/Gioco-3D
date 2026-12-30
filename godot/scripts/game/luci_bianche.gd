@@ -46,6 +46,10 @@ const NOMI_COLORATI := ["giallo", "gialla", "rosa", "rosso", "rossa", "verde", "
 
 ## Il fattore delle luci bianche adesso (1 = piene).
 var fattore := 1.0
+## Solo per le prove (tests/luce/bilancio.gd): tutte le lampade per tanto.
+var prova := 1.0
+## Solo per le prove: tutto il rimbalzo cotto al fattore, come nella 0.6.1.
+var rimbalzo_di_ieri := false
 
 var _luci: Array[Light3D] = []
 var _materiali: Array[BaseMaterial3D] = []
@@ -183,7 +187,7 @@ func applica() -> void:
 		if not is_instance_valid(l):
 			_luci.remove_at(i)
 			continue
-		var f := _fattore_di(l)
+		var f := _fattore_di(l) * prova
 		if is_equal_approx(f, 1.0):
 			continue
 		_base_luci.append([l, l.light_energy])
@@ -205,7 +209,7 @@ func applica() -> void:
 			_gi.remove_at(i)
 			continue
 		var d := _gi[i].data
-		if d and not gi_visti.has(d) and (not RegiaLuce.attiva or d.resource_path.contains("/interni/")):
+		if d and not gi_visti.has(d) and (rimbalzo_di_ieri or not RegiaLuce.attiva or d.resource_path.contains("/interni/")):
 			gi_visti[d] = true
 			_base_gi.append([d, d.energy])
 			d.energy *= fattore
