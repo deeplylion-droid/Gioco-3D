@@ -103,6 +103,10 @@ func _costruisci() -> void:
 		o.distance_fade_begin = 13.0
 		o.distance_fade_length = 4.0
 		o.distance_fade_shadow = 9.0
+	# (vasetti, bocche, mani, occhi, scarpine: la loro ombra non si vede, e ogni lampadina li ridisegnava sei volte)
+	for g: GeometryInstance3D in camerini.find_children("*", "GeometryInstance3D", true, false):
+		if g.get_aabb().size.length() * g.global_basis.get_scale().length() / sqrt(3.0) < 0.5 if g.is_inside_tree() else false:
+			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	costruita = true
 
 

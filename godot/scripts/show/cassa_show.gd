@@ -78,6 +78,7 @@ func _ready() -> void:
 		s.mesh = sm
 		s.material_override = m
 		s.name = "Lampadina%d" % i
+		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# sulla cornice gialla del pulsante, in tondo
 		s.position = pulsante.position + Vector3(cos(a) * 0.385, sin(a) * 0.385, 0.08 + 0.034)
 		add_child(s)
