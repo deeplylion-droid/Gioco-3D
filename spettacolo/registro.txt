@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+costruita a 50299 ms
+  fotogramma 0: 64 ms
+  fotogramma 1: 115770 ms
+  fotogramma 2: 6117 ms
+  fotogramma 3: 5033 ms
+  fotogramma 25: 5318 ms
+SCATTO attesa luminanza 0.056 draw 839 tri 781k
+costruita a 306535 ms
+  fotogramma 0: 19860 ms
+  fotogramma 1: 6936 ms
+  fotogramma 2: 5459 ms
+  fotogramma 3: 6174 ms
+  fotogramma 25: 6124 ms
+SCATTO tribuna luminanza 0.072 draw 1049 tri 1001k
+  fotogramma 0: 6050 ms
+  fotogramma 1: 4903 ms
+  fotogramma 2: 5214 ms
+  fotogramma 3: 4842 ms
+  fotogramma 25: 4351 ms
+SCATTO bordo luminanza 0.063 draw 836 tri 703k
+costruita a 615816 ms
+  fotogramma 0: 14386 ms
+  fotogramma 1: 3728 ms
+  fotogramma 2: 3545 ms
+  fotogramma 3: 3620 ms
+  fotogramma 25: 3415 ms
+SCATTO isola luminanza 0.095 draw 365 tri 513k
+costruita a 733372 ms
+  fotogramma 0: 22354 ms
+  fotogramma 1: 4864 ms
+  fotogramma 2: 4751 ms
+  fotogramma 3: 4967 ms
+  fotogramma 25: 5378 ms
+SCATTO palco luminanza 0.104 draw 823 tri 939k
+costruita a 882455 ms
+  fotogramma 0: 17879 ms
+  fotogramma 1: 4233 ms
+  fotogramma 2: 4190 ms
+  fotogramma 3: 4148 ms
+  fotogramma 25: 3945 ms
+SCATTO destra luminanza 0.064 draw 555 tri 429k
+WARNING: 1075 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 RID allocations of type 'N17RendererSceneCull6CameraE' were leaked at exit.
