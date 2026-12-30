@@ -1,6 +1,6 @@
 class_name SogliaCaricamento
 extends CanvasLayer
-## Dal caricamento alla sala senza nero (0.8.2). La sala, entrata, fa preparare al motore centinaia di pipeline, e il suo primo fotogramma le
+## Dal caricamento alla sala senza nero fermo (0.8.2). La sala, entrata, fa preparare al motore centinaia di pipeline, e il suo primo fotogramma le
 ## aspettava tutte: al primo avvio erano secondi di schermo nero e fermo (sul renderer lento della CI, otto minuti in un fotogramma solo).
 ## Adesso la schermata di caricamento resta davanti, sopra il velo nero: lei continua a guardare da dietro il vetro. La sala intanto entra
 ## senza essere disegnata; le pipeline le mette in coda la camera nascosta ([OcchioVuoto]) e le preparano i thread. Quando hanno finito si
@@ -88,11 +88,10 @@ func accendi() -> void:
 			return
 
 
-## La schermata se ne va, sul nero del velo. Da qui i tasti sono di chi sta sotto: finché carica si tiene Esc, e in dissolvenza se lo teneva
-## ancora (le opzioni aperte appena arrivati non si chiudevano; CI della 0.8.2, test_menu_pausa_zone).
-func via(durata := 0.4) -> void:
-	if _va or not is_inside_tree():
-		return
+## La schermata si scurisce, sul nero del velo. Da qui i tasti sono di chi sta sotto: finché carica si tiene Esc, e in dissolvenza se lo teneva
+## ancora (le opzioni aperte appena arrivati non si chiudevano; CI della 0.8.2, test_menu_pausa_zone). Restituisce la dissolvenza, per
+## chi la aspetta.
+func via(durata := 0.7) -> Tween:
 	_va = true
 	_schermata.set_process_unhandled_input(false)
 	get_tree().root.disable_3d = false
@@ -100,6 +99,7 @@ func via(durata := 0.4) -> void:
 	t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	t.tween_property(_schermata, ^"modulate:a", 0.0, durata)
 	t.finished.connect(queue_free)
+	return t
 
 
 func _exit_tree() -> void:

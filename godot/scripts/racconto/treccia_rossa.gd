@@ -20,6 +20,7 @@ var stato := 0                 # 0 pende, 1 sta salendo, 2 salita, 3 non c'è pi
 var _guardata := 0.0
 var _via := 0.0
 var _corpo: MeshInstance3D
+var _ombra: MeshInstance3D
 var _t := 0.0
 
 
@@ -37,6 +38,15 @@ func _ready() -> void:
 	m.shader = preload("res://scripts/racconto/treccia_rossa.gdshader")
 	_corpo.material_override = m
 	add_child(_corpo)
+	# (dondola sempre, di un niente: l'ombra la fa una copia ferma, se no si rifanno a ogni fotogramma quelle delle lampade della cima)
+	_corpo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_ombra = MeshInstance3D.new()
+	_ombra.name = "OmbraFerma"
+	_ombra.mesh = _corpo.mesh
+	_ombra.material_override = m
+	_ombra.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_ombra.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	add_child(_ombra)
 	m.set_shader_parameter(&"taglio", to_global(Vector3.ZERO).y)
 
 
@@ -63,6 +73,7 @@ func _physics_process(delta: float) -> void:
 			tw.tween_property(_corpo, ^"position:y", _corpo.position.y + SALE, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			tw.tween_callback(func() -> void:
 				stato = 2
+				_ombra.position.y = _corpo.position.y
 				salita.emit())
 	elif stato == 2:
 		_via = 0.0 if Vista.vede(_corpo) else _via + delta
@@ -87,6 +98,7 @@ func load_state(d: Dictionary) -> void:
 		stato = 0
 		visible = true
 		_corpo.position.y = 0.0
+		_ombra.position.y = 0.0
 		set_physics_process(true)
 
 

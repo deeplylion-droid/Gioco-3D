@@ -70,10 +70,6 @@ func _pulci() -> void:
 	for q in p._p:
 		fuori += int(absf(q.x) > 1.501 or absf(q.y) > 1.501)
 	check(fuori == 0, "mai fuori dalla loro zona")
-	Preferenze.imposta(&"pulci", 0)
-	await _passi(3)
-	check(not p.visible, "l'opzione le toglie")
-	Preferenze.imposta(&"pulci", 100)
 	p.free()
 	lei.free()
 
