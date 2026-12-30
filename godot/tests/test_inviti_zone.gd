@@ -18,7 +18,7 @@ const ZONE := {
 	"rapide": "res://scenes/rapide/rapide.tscn",
 	"camerini": "res://scenes/show_quinte/quinte_show.tscn",
 	"spettacolo": "res://scenes/show/vasca_show.tscn",
-	"deposito": "res://scripts/risalita/deposito/deposito_premi.gd",
+	"deposito": "res://scripts/risalita/deposito/deposito_a_richiesta.gd",
 }
 ## Le zone nuove della 0.7 e della 0.8: le loro cose si accendono a metà di una scena, e qui si leggono anche da spente. (La stazione sta nel
 ## sottomarino, il labirinto nel fiume, il fonendoscopio e la sedia del turno nell'infermeria.)
@@ -71,6 +71,9 @@ func _run() -> void:
 		if solo != "" and z != solo:
 			continue
 		print("%s (%s)" % [z, ZONE[z]])
+		# (il deposito si costruisce solo quando ci si va: così subito)
+		if z == "deposito":
+			Engine.set_meta(&"risalita_subito", true)
 		var scena: Node = (load(ZONE[z]) as PackedScene).instantiate() if String(ZONE[z]).ends_with(".tscn") else (load(ZONE[z]) as GDScript).new()
 		add_child(scena)
 		# (il sottomarino si costruisce quando ci si arriva: qui subito, come nelle sue scene di prova)
@@ -92,11 +95,18 @@ func _run() -> void:
 			if not (it.enabled or z in ANCHE_SPENTE) or not it.is_inside_tree():
 				continue
 			var testo := it.get_prompt(chi)
+			var letto := it
+			if testo == "" and z in ANCHE_SPENTE and it.prompt != "":
+				# (l'argano parla solo col giocatore vero, e quando la cabina è su: si legge lo stesso testo da una cosa qualunque)
+				testo = it.prompt
+				letto = Interactable.new()
+				letto.prompt = testo
+				add_child(letto)
 			if testo == "":
 				continue
 			visti += 1
 			letti[testo] = true
-			hud.call(&"_on_target_changed", it)
+			hud.call(&"_on_target_changed", letto)
 			var scritto := hud.invito()
 			# (l'invito lo chiede chi gioca, col giocatore vero: qui l'interfaccia non ne ha uno, e il testo può essere un altro, come per la keycard)
 			check(scritto.begins_with("[E]  ") and scritto.length() > 5, "%s: %s «%s»" % [z, scena.get_path_to(it), scritto])
@@ -106,12 +116,16 @@ func _run() -> void:
 			check(hud.invito().begins_with("[E]  ") and hud.invito() != scritto, "%s: in inglese «%s»" % [z, hud.invito()])
 			TranslationServer.set_locale("it")
 			hud.call(&"_on_target_changed", null)
+			if letto != it:
+				letto.queue_free()
 		# (la stanza delle pozze e il tunnel non hanno niente da usare con E; i tecnici da soli nemmeno: le loro porte
 		# sono nella sala)
 		check(visti > 0 or z in SENZA, "%s: oggetti da usare trovati: %d" % [z, visti])
 		for t: String in ATTESI.get(z, []):
 			check(letti.has(t), "%s: c'è «%s»" % [z, t])
 		scena.queue_free()
+		if z == "deposito":
+			Engine.remove_meta(&"risalita_subito")
 		for i in 10:
 			await get_tree().process_frame
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])

@@ -55,7 +55,7 @@ func costruisci(inf: Node3D, sala: SalaAttesa) -> void:
 	add_to_group(&"persist")
 	_raccogli = Interactable.new()
 	_raccogli.name = "PrendiFonendoscopio"
-	_raccogli.prompt = "Raccogli"
+	Lingua.segui(_raccogli, func() -> void: _raccogli.prompt = "%s %s" % [Lingua.t("Raccogli"), Lingua.t("Fonendoscopio")])
 	_raccogli.gesto = &"prendi"
 	_sfera(_raccogli, 0.13)
 	var bambola := (inf.get(&"sedia_medico") as Node3D)

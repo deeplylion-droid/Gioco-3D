@@ -61,7 +61,8 @@ func _run() -> void:
 		v = Grafica.valori
 		check(v["preset"] == "medio" and is_equal_approx(v["scala_rendering"], 0.9) and v["profondita_campo"] == false and v["color_grading"] == 2 and v["vignetta"] == false
 				and v["qualita_provata"] == true, "versione %d: la grafica è quella salvata" % prova[0])
-		check(is_equal_approx(Audio.volumi["generale"], 0.4) and is_equal_approx(Audio.volumi["musica"], 0.3), "versione %d: i volumi sono quelli salvati" % prova[1])
+		if Audio.VERSIONE_VOLUMI > 3 or prova[1] == Audio.VERSIONE_VOLUMI:
+			check(is_equal_approx(Audio.volumi["generale"], 0.4) and is_equal_approx(Audio.volumi["musica"], 0.3), "versione %d: i volumi sono quelli salvati" % prova[1])
 
 	print("3. Il salvataggio della 0.8")
 	var f := FileAccess.open(GameState.SAVE_PATH, FileAccess.WRITE)

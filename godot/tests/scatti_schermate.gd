@@ -325,7 +325,7 @@ func _inviti(zona: String) -> void:
 
 ## Mette gli occhi del giocatore dove si vede [param it] come lo si vedrebbe giocando: in piedi, a un metro e mezzo, senza muri in mezzo.
 func _davanti(p: Player, it: Interactable) -> bool:
-	var c := it.centro()
+	var c: Vector3 = it.call(&"centro")
 	var spazio := p.get_world_3d().direct_space_state
 	for r: float in [1.5, 1.2, 1.8, 0.9]:
 		for k in 24:
