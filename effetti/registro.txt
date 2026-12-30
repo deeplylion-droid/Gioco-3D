@@ -1,0 +1,14 @@
+::error::tools/ci/elenco/base.toml: «Disegni dei comandi (ogni testo ha il suo disegno, le rotelle della ca»: godot/tests/test_disegni_comandi.gd non c'è
+::error::tools/ci/elenco/base.toml: «Disegni dei comandi (ogni testo ha il suo disegno, le rotelle della ca»: godot/tests/test_disegni_zone.gd non c'è
+::error::tools/ci/elenco/base.toml: «Cartelli d'aiuto e messaggi (il messaggio mai sotto un cartello, a 16:»: godot/tests/test_cartelli_messaggio.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «Le tre mani dell'interfaccia (ogni schermata in due lingue e quattro f»: godot/tests/test_interfaccia_stile.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_palpebre: A occhi chiusi, la parte a schermo (build di stupore, i»: godot/tests/test_palpebre.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_pausa_vetro: La pausa in cui l'acqua sale (build di stupore, inte»: godot/tests/test_pausa_vetro.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_schermo_vuoto: Lo schermo vuoto (build di stupore, interfaccia 4)»: godot/tests/test_schermo_vuoto.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_notti: Una luna per ogni notte (le dodici date, il muro giusto, l»: godot/tests/test_notti.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_rimappa: I tasti da cambiare (si scambiano, si salvano, si riapro»: godot/tests/test_rimappa.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_didascalie: Ogni suono di pericolo ha la sua, in due lingue, dall»: godot/tests/test_didascalie.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_pagine: Riparti da qui, l'album di tutte le partite, il salvatagg»: godot/tests/test_pagine.gd non c'è
+::error::tools/ci/elenco/interfaccia.toml: «test_traguardi: Quattordici, una volta sola, mai in caccia; la diretta»: godot/tests/test_traguardi.gd non c'è
+::error::tools/ci/elenco/menu.toml: «Il titolo «Il vetro»: la regia, le visite, la memoria»: godot/tests/test_menu_regia.gd non c'è
+::error::tools/ci/elenco/menu.toml: «Il titolo «Il vetro»: la marea, lei al vetro, le voci sempre pronte, i»: godot/tests/test_menu_scena.gd non c'è

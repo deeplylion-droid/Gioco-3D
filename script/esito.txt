@@ -1,0 +1,6 @@
+script: esce 1 in 24 s
+   SCRIPT ERROR: Parse Error: Static function "riscalda_goccia()" not found in base "RiscaldamentoShader".
+   CHECK: script non valido: res://tests/collaudo/giro_squalo.gd
+   SCRIPT ERROR: Parse Error: Static function "riscalda_goccia()" not found in base "RiscaldamentoShader".
+   CHECK: script non valido: res://tests/collaudo/sonda_goccia_pipeline_g2.gd
+   CHECK: 2 errori
