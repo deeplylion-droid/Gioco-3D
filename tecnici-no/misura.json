@@ -1,0 +1,796 @@
+{
+	"prima_pompe": {
+		"visibile": {
+			"oggetti": 235,
+			"primitive": 570414,
+			"disegni": 203
+		},
+		"ombre": {
+			"oggetti": 732,
+			"primitive": 1591293,
+			"disegni": 730
+		},
+		"ombre_massimo": 1591855,
+		"sottoviste": {},
+		"ms": 3313.422,
+		"cpu_ms": 3074457491647147,
+		"gpu_ms": 3074457340529,
+		"processo_ms": 3997.501,
+		"fisica_ms": 0.618,
+		"da_inizio_s": 381.274,
+		"memoria": {
+			"texture": 1082,
+			"buffer": 132,
+			"video": 1371,
+			"processo": 9702
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 131,
+			"superficie": 349,
+			"disegno": 0,
+			"specializzate": 273
+		},
+		"luci": {
+			"viste": 24,
+			"con_ombra": 18,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"Tecnici/Ambienti/CameraOnde/LUCE_portello": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/LampeggianteParatia1/@Node3D@47/@SpotLight3D@48": [
+					"si muove la luce"
+				],
+				"Tecnici/LampeggianteParatia1/@Node3D@47/@SpotLight3D@49": [
+					"si muove la luce"
+				],
+				"Tecnici/Buio/Buio_faro_cavedio": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/Buio/Buio_scrivania": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/Buio/Buio_stivali": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/Buio/Buio_sopra_porta": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/ControluceStivaletti": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 216,
+			"con_shader": 49,
+			"materiali": 90,
+			"shader": 10,
+			"quali": {
+				"res://addons/superfici/superficie.gdshader": 32,
+				"res://addons/superfici/superficie_mattonelle.gdshader": 5,
+				"res://addons/acqua/shaders/invisible.gdshader": 1,
+				"res://addons/acqua/shaders/water_surface.gdshader": 1,
+				"res://shaders/tecnici/lampadine.gdshader": 3,
+				"res://shaders/liquid_fill.gdshader": 1,
+				"res://shaders/corpo/stoffa_viva.gdshader": 3,
+				"res://shaders/corpo/pelle_viva.gdshader": 1,
+				"res://addons/grafica/scia_viva.gdshader": 1,
+				"res://scripts/racconto/muro_notti.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 12,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				73,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				8,
+				0
+			],
+			"vene.gd": [
+				1,
+				0
+			],
+			"agnellino_scala.gd": [
+				1,
+				1
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"vasca_inesauribile.gd": [
+				0,
+				1
+			],
+			"look_tecnici.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				2
+			],
+			"luce_emergenza.gd": [
+				1,
+				0
+			],
+			"cuore_pompe.gd": [
+				1,
+				0
+			],
+			"passi_griglia.gd": [
+				1,
+				0
+			],
+			"raccordo_a_richiesta.gd": [
+				1,
+				0
+			],
+			"player.gd": [
+				1,
+				1
+			],
+			"underwater_effect.gd": [
+				1,
+				0
+			],
+			"cerotti.gd": [
+				2,
+				0
+			],
+			"reservoir_gauge.gd": [
+				1,
+				0
+			],
+			"lanterna_viva.gd": [
+				1,
+				1
+			],
+			"mani_corpo.gd": [
+				1,
+				0
+			],
+			"mani_gesti.gd": [
+				1,
+				1
+			],
+			"mani_camera.gd": [
+				1,
+				0
+			],
+			"mani_strada.gd": [
+				1,
+				0
+			],
+			"mani_paura.gd": [
+				1,
+				0
+			],
+			"mani_tradisce.gd": [
+				1,
+				0
+			],
+			"mani_scala.gd": [
+				1,
+				0
+			],
+			"mani_prese.gd": [
+				1,
+				0
+			],
+			"water_pack.gd": [
+				1,
+				1
+			],
+			"getto_potente.gd": [
+				1,
+				0
+			],
+			"water_stream.gd": [
+				1,
+				0
+			],
+			"suction_stream.gd": [
+				1,
+				0
+			],
+			"impatti_getto.gd": [
+				0,
+				1
+			],
+			"scia_viva.gd": [
+				1,
+				1
+			],
+			"macchie_vive.gd": [
+				1,
+				1
+			],
+			"water_pack_fx.gd": [
+				1,
+				0
+			],
+			"interactor.gd": [
+				0,
+				1
+			],
+			"hud.gd": [
+				1,
+				0
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"mirino.gd": [
+				1,
+				0
+			],
+			"aiuti.gd": [
+				0,
+				1
+			],
+			"slide_fx.gd": [
+				0,
+				1
+			],
+			"respiro.gd": [
+				0,
+				1
+			],
+			"registro_gesti.gd": [
+				0,
+				1
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 2267
+	},
+	"prima_vasca": {
+		"visibile": {
+			"oggetti": 214,
+			"primitive": 533755,
+			"disegni": 184
+		},
+		"ombre": {
+			"oggetti": 820,
+			"primitive": 1711600,
+			"disegni": 818
+		},
+		"ombre_massimo": 1724727,
+		"sottoviste": {},
+		"ms": 3790.51,
+		"cpu_ms": 2,
+		"gpu_ms": 3733,
+		"processo_ms": 3810.005,
+		"fisica_ms": 0.688,
+		"da_inizio_s": 503.488,
+		"memoria": {
+			"texture": 1082,
+			"buffer": 132,
+			"video": 1371,
+			"processo": 10082
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 131,
+			"superficie": 349,
+			"disegno": 0,
+			"specializzate": 274
+		},
+		"luci": {
+			"viste": 24,
+			"con_ombra": 18,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"Tecnici/Ambienti/CameraOnde/LUCE_portello": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/LampeggianteParatia1/@Node3D@47/@SpotLight3D@48": [
+					"si muove la luce"
+				],
+				"Tecnici/LampeggianteParatia1/@Node3D@47/@SpotLight3D@49": [
+					"si muove la luce"
+				],
+				"Tecnici/Buio/Buio_faro_cavedio": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/Buio/Buio_scrivania": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/Buio/Buio_stivali": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/Buio/Buio_sopra_porta": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				],
+				"Tecnici/ControluceStivaletti": [
+					"scheletro Tecnici/Player/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 203,
+			"con_shader": 47,
+			"materiali": 86,
+			"shader": 10,
+			"quali": {
+				"res://addons/superfici/superficie.gdshader": 32,
+				"res://addons/superfici/superficie_mattonelle.gdshader": 5,
+				"res://addons/acqua/shaders/invisible.gdshader": 1,
+				"res://addons/acqua/shaders/water_surface.gdshader": 1,
+				"res://shaders/tecnici/lampadine.gdshader": 2,
+				"res://shaders/liquid_fill.gdshader": 1,
+				"res://shaders/corpo/pelle_viva.gdshader": 1,
+				"res://shaders/corpo/stoffa_viva.gdshader": 2,
+				"res://addons/grafica/scia_viva.gdshader": 1,
+				"res://scripts/racconto/muro_notti.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 12,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				73,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				8,
+				0
+			],
+			"vene.gd": [
+				1,
+				0
+			],
+			"agnellino_scala.gd": [
+				1,
+				1
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"vasca_inesauribile.gd": [
+				0,
+				1
+			],
+			"look_tecnici.gd": [
+				1,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				2
+			],
+			"luce_emergenza.gd": [
+				1,
+				0
+			],
+			"cuore_pompe.gd": [
+				1,
+				0
+			],
+			"passi_griglia.gd": [
+				1,
+				0
+			],
+			"raccordo_a_richiesta.gd": [
+				1,
+				0
+			],
+			"player.gd": [
+				1,
+				1
+			],
+			"underwater_effect.gd": [
+				1,
+				0
+			],
+			"cerotti.gd": [
+				2,
+				0
+			],
+			"reservoir_gauge.gd": [
+				1,
+				0
+			],
+			"lanterna_viva.gd": [
+				1,
+				1
+			],
+			"mani_corpo.gd": [
+				1,
+				0
+			],
+			"mani_gesti.gd": [
+				1,
+				1
+			],
+			"mani_camera.gd": [
+				1,
+				0
+			],
+			"mani_strada.gd": [
+				1,
+				0
+			],
+			"mani_paura.gd": [
+				1,
+				0
+			],
+			"mani_tradisce.gd": [
+				1,
+				0
+			],
+			"mani_scala.gd": [
+				1,
+				0
+			],
+			"mani_prese.gd": [
+				1,
+				0
+			],
+			"water_pack.gd": [
+				1,
+				1
+			],
+			"getto_potente.gd": [
+				1,
+				0
+			],
+			"water_stream.gd": [
+				1,
+				0
+			],
+			"suction_stream.gd": [
+				1,
+				0
+			],
+			"impatti_getto.gd": [
+				0,
+				1
+			],
+			"scia_viva.gd": [
+				1,
+				1
+			],
+			"macchie_vive.gd": [
+				1,
+				1
+			],
+			"water_pack_fx.gd": [
+				1,
+				0
+			],
+			"interactor.gd": [
+				0,
+				1
+			],
+			"hud.gd": [
+				1,
+				0
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"mirino.gd": [
+				1,
+				0
+			],
+			"aiuti.gd": [
+				0,
+				1
+			],
+			"slide_fx.gd": [
+				0,
+				1
+			],
+			"respiro.gd": [
+				0,
+				1
+			],
+			"registro_gesti.gd": [
+				0,
+				1
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 2267
+	}
+}

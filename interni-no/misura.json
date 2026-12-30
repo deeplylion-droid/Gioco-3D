@@ -1,0 +1,1206 @@
+{
+	"v00_viva": {
+		"visibile": {
+			"oggetti": 20,
+			"primitive": 19350,
+			"disegni": 20
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 389.88,
+		"cpu_ms": 1,
+		"gpu_ms": 373,
+		"processo_ms": 453.665,
+		"fisica_ms": 0.711,
+		"da_inizio_s": 434.701,
+		"memoria": {
+			"texture": 1137,
+			"buffer": 147,
+			"video": 1435,
+			"processo": 13222
+		},
+		"pipeline": {
+			"canvas": 4,
+			"mesh": 185,
+			"superficie": 529,
+			"disegno": 10,
+			"specializzate": 250
+		},
+		"luci": {
+			"viste": 10,
+			"con_ombra": 9,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 0,
+			"con_shader": 0,
+			"materiali": 0,
+			"shader": 0,
+			"quali": {}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 6,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				32,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"scatti_luce.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				4,
+				0
+			],
+			"luce_emergenza.gd": [
+				4,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"ricarica_vasca.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				4
+			],
+			"turbine.gd": [
+				0,
+				1
+			],
+			"saracinesca.gd": [
+				0,
+				1
+			],
+			"atmosfera_squalo.gd": [
+				1,
+				0
+			],
+			"look_interni.gd": [
+				1,
+				0
+			],
+			"oblo_mare.gd": [
+				1,
+				0
+			],
+			"luce_conchiglia.gd": [
+				4,
+				0
+			],
+			"water_inlet.gd": [
+				5,
+				0
+			],
+			"stoffa_interni.gd": [
+				0,
+				1
+			],
+			"porta_stagna_interni.gd": [
+				0,
+				1
+			],
+			"porte_mare.gd": [
+				0,
+				1
+			],
+			"docce_note.gd": [
+				0,
+				1
+			],
+			"specchio_appannato.gd": [
+				1,
+				0
+			],
+			"lanterna_pesci.gd": [
+				1,
+				0
+			],
+			"vaschetta_luce.gd": [
+				0,
+				1
+			],
+			"corridoio_vivo.gd": [
+				1,
+				0
+			],
+			"semi_racconto.gd": [
+				0,
+				1
+			],
+			"sei_sulla_panca.gd": [
+				0,
+				1
+			],
+			"scarpe.gd": [
+				0,
+				1
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 934
+	},
+	"v01_viva": {
+		"visibile": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 260.406,
+		"cpu_ms": 1,
+		"gpu_ms": 244,
+		"processo_ms": 436.798,
+		"fisica_ms": 0.69,
+		"da_inizio_s": 443.479,
+		"memoria": {
+			"texture": 1137,
+			"buffer": 147,
+			"video": 1435,
+			"processo": 13222
+		},
+		"pipeline": {
+			"canvas": 4,
+			"mesh": 185,
+			"superficie": 529,
+			"disegno": 10,
+			"specializzate": 250
+		},
+		"luci": {
+			"viste": 0,
+			"con_ombra": 0,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 0,
+			"con_shader": 0,
+			"materiali": 0,
+			"shader": 0,
+			"quali": {}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 6,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				32,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"scatti_luce.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				4,
+				0
+			],
+			"luce_emergenza.gd": [
+				4,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"ricarica_vasca.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				4
+			],
+			"turbine.gd": [
+				0,
+				1
+			],
+			"saracinesca.gd": [
+				0,
+				1
+			],
+			"atmosfera_squalo.gd": [
+				1,
+				0
+			],
+			"look_interni.gd": [
+				1,
+				0
+			],
+			"oblo_mare.gd": [
+				1,
+				0
+			],
+			"luce_conchiglia.gd": [
+				4,
+				0
+			],
+			"water_inlet.gd": [
+				5,
+				0
+			],
+			"stoffa_interni.gd": [
+				0,
+				1
+			],
+			"porta_stagna_interni.gd": [
+				0,
+				1
+			],
+			"porte_mare.gd": [
+				0,
+				1
+			],
+			"docce_note.gd": [
+				0,
+				1
+			],
+			"specchio_appannato.gd": [
+				1,
+				0
+			],
+			"lanterna_pesci.gd": [
+				1,
+				0
+			],
+			"vaschetta_luce.gd": [
+				0,
+				1
+			],
+			"corridoio_vivo.gd": [
+				1,
+				0
+			],
+			"semi_racconto.gd": [
+				0,
+				1
+			],
+			"sei_sulla_panca.gd": [
+				0,
+				1
+			],
+			"scarpe.gd": [
+				0,
+				1
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 934
+	},
+	"v02_viva": {
+		"visibile": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 252.391,
+		"cpu_ms": 1,
+		"gpu_ms": 242,
+		"processo_ms": 432.057,
+		"fisica_ms": 0.409,
+		"da_inizio_s": 451.746,
+		"memoria": {
+			"texture": 1137,
+			"buffer": 147,
+			"video": 1435,
+			"processo": 13222
+		},
+		"pipeline": {
+			"canvas": 4,
+			"mesh": 185,
+			"superficie": 529,
+			"disegno": 10,
+			"specializzate": 250
+		},
+		"luci": {
+			"viste": 0,
+			"con_ombra": 0,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 0,
+			"con_shader": 0,
+			"materiali": 0,
+			"shader": 0,
+			"quali": {}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 6,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				32,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"scatti_luce.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				4,
+				0
+			],
+			"luce_emergenza.gd": [
+				4,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"ricarica_vasca.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				4
+			],
+			"turbine.gd": [
+				0,
+				1
+			],
+			"saracinesca.gd": [
+				0,
+				1
+			],
+			"atmosfera_squalo.gd": [
+				1,
+				0
+			],
+			"look_interni.gd": [
+				1,
+				0
+			],
+			"oblo_mare.gd": [
+				1,
+				0
+			],
+			"luce_conchiglia.gd": [
+				4,
+				0
+			],
+			"water_inlet.gd": [
+				5,
+				0
+			],
+			"stoffa_interni.gd": [
+				0,
+				1
+			],
+			"porta_stagna_interni.gd": [
+				0,
+				1
+			],
+			"porte_mare.gd": [
+				0,
+				1
+			],
+			"docce_note.gd": [
+				0,
+				1
+			],
+			"specchio_appannato.gd": [
+				1,
+				0
+			],
+			"lanterna_pesci.gd": [
+				1,
+				0
+			],
+			"vaschetta_luce.gd": [
+				0,
+				1
+			],
+			"corridoio_vivo.gd": [
+				1,
+				0
+			],
+			"semi_racconto.gd": [
+				0,
+				1
+			],
+			"sei_sulla_panca.gd": [
+				0,
+				1
+			],
+			"scarpe.gd": [
+				0,
+				1
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 934
+	},
+	"v03_viva": {
+		"visibile": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre": {
+			"oggetti": 0,
+			"primitive": 0,
+			"disegni": 0
+		},
+		"ombre_massimo": 0,
+		"sottoviste": {},
+		"ms": 239.516,
+		"cpu_ms": 1,
+		"gpu_ms": 247,
+		"processo_ms": 242.516,
+		"fisica_ms": 0.405,
+		"da_inizio_s": 459.75,
+		"memoria": {
+			"texture": 1137,
+			"buffer": 147,
+			"video": 1435,
+			"processo": 13222
+		},
+		"pipeline": {
+			"canvas": 4,
+			"mesh": 185,
+			"superficie": 529,
+			"disegno": 10,
+			"specializzate": 250
+		},
+		"luci": {
+			"viste": 0,
+			"con_ombra": 0,
+			"spente_con_ombra": [],
+			"rifatte": {}
+		},
+		"materiali": {
+			"superfici": 0,
+			"con_shader": 0,
+			"materiali": 0,
+			"shader": 0,
+			"quali": {}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 6,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				32,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"scatti_luce.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				4,
+				0
+			],
+			"luce_emergenza.gd": [
+				4,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"ricarica_vasca.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				4
+			],
+			"turbine.gd": [
+				0,
+				1
+			],
+			"saracinesca.gd": [
+				0,
+				1
+			],
+			"atmosfera_squalo.gd": [
+				1,
+				0
+			],
+			"look_interni.gd": [
+				1,
+				0
+			],
+			"oblo_mare.gd": [
+				1,
+				0
+			],
+			"luce_conchiglia.gd": [
+				4,
+				0
+			],
+			"water_inlet.gd": [
+				5,
+				0
+			],
+			"stoffa_interni.gd": [
+				0,
+				1
+			],
+			"porta_stagna_interni.gd": [
+				0,
+				1
+			],
+			"porte_mare.gd": [
+				0,
+				1
+			],
+			"docce_note.gd": [
+				0,
+				1
+			],
+			"specchio_appannato.gd": [
+				1,
+				0
+			],
+			"lanterna_pesci.gd": [
+				1,
+				0
+			],
+			"vaschetta_luce.gd": [
+				0,
+				1
+			],
+			"corridoio_vivo.gd": [
+				1,
+				0
+			],
+			"semi_racconto.gd": [
+				0,
+				1
+			],
+			"sei_sulla_panca.gd": [
+				0,
+				1
+			],
+			"scarpe.gd": [
+				0,
+				1
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 934
+	}
+}
