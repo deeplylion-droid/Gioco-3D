@@ -23,29 +23,8 @@ extends Node
 ## Vedi addons/audio/README.md.
 
 signal volume_cambiato(chiave: String, valore: float)
-## Un suono è partito: il suo nome e da dove (null = addosso al giocatore). Lo ascoltano le didascalie.
-signal suono_partito(nome: StringName, dove: Variant)
 
 const Catalogo := preload("res://addons/audio/catalogo.gd")
-const Missaggio := preload("res://addons/audio/missaggio.gd")
-const Stanze := preload("res://addons/audio/stanze.gd")
-const RespiroNave := preload("res://addons/audio/respiro_nave.gd")
-const Nascosta := preload("res://addons/audio/nascosta.gd")
-const VoceAcqua := preload("res://addons/audio/voce_acqua.gd")
-const CorpoSuono := preload("res://addons/audio/corpo.gd")
-const Copione := preload("res://addons/audio/copione.gd")
-const Spartito := preload("res://addons/audio/spartito.gd")
-const DueRitmi := preload("res://addons/audio/due_ritmi.gd")
-const OrchestraNave := preload("res://addons/audio/orchestra_nave.gd")
-const VoceBimbi := preload("res://addons/audio/voce_bimbi.gd")
-const SiglaVoci := preload("res://addons/audio/sigla_voci.gd")
-const CorsaTubo := preload("res://addons/audio/corsa_tubo.gd")
-const NastroUccelli := preload("res://addons/audio/nastro_uccelli.gd")
-const ContaLei := preload("res://addons/audio/conta_lei.gd")
-
-## I nomi con cui altre squadre chiamano suoni che ci sono già.
-const SINONIMI := {&"zaino_spallaccio": &"cerata", &"zaino_fibbia": &"fibbia", &"toc_vetro": &"vetro_toc",
-	&"mano_piolo": &"piolo", &"palmo_muro": &"palmo_piastrella"}
 
 const BUS_MUSICA := &"Musica"
 const BUS_AMBIENTE := &"Ambiente"
@@ -56,21 +35,15 @@ const BUS_MONDO := &"Mondo"
 const BUS_INTERFACCIA := &"Interfaccia"
 
 const SEZIONE := "audio"
-const PREDEFINITI := {"generale": 0.7, "musica": 0.8, "ambiente": 1.0, "effetti": 1.0}
+const PREDEFINITI := {"generale": 1.0, "musica": 0.8, "ambiente": 1.0, "effetti": 1.0}
 const BUS_DEL_VOLUME := {"generale": &"Master", "musica": BUS_MUSICA, "ambiente": BUS_AMBIENTE,
 	"effetti": BUS_EFFETTI}
 ## Tutto il suono più basso di questi dB, anche con il volume generale al massimo (l'utente, 18 ottobre:
 ## "i suoni risultano tutti troppo alti", e teneva il generale al 10%: il massimo ora suona come quel 10%).
-## Dalla build di stupore quei 20 dB li fa il missaggio, che abbassa il fondo e non i colpi: qui ne restano 3, il cursore è
-## quadratico e di serie sta al 70% (-9 dB in tutto). Il fondo che sente è 11 dB più basso di prima, i colpi escono dal nero.
-const ABBASSAMENTO_GENERALE_DB := -3.0
-const ABBASSAMENTO_VECCHIO_DB := -20.0
+const ABBASSAMENTO_GENERALE_DB := -20.0
 ## Le impostazioni salvate prima dell'abbassamento non hanno questa versione: il loro volume generale
 ## torna al massimo, altrimenti il vecchio 10% diventerebbe 20 dB più basso ancora.
-const VERSIONE_VOLUMI := 3
-## Come si ascolta (scheda Audio): tutta la dinamica, il piano più su, o quasi niente fra piano e forte.
-const ASCOLTI: Array[StringName] = [&"cuffie", &"casse", &"notte"]
-const LETTORI_3D := 48
+const VERSIONE_VOLUMI := 2
 
 ## Taratura per cartella: [bus, volume dB, unit_size (0 = non posizionale), max_distance, variazione di tono (semitoni)].
 const PER_CARTELLA := {
@@ -84,27 +57,12 @@ const PER_CARTELLA := {
 	"piscina": [BUS_EFFETTI, 0.0, 5.0, 50.0, 0.0],
 	"torre": [BUS_EFFETTI, 2.0, 8.0, 90.0, 0.0],
 	"squalo": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
-	# la giostra del fiume (build di stupore): la lucina, le scene, la chiusa, la ninna nanna
-	"fiume": [BUS_EFFETTI, 0.0, 5.0, 55.0, 0.0],
 	# i passi di corsa dei bambini (0.3.21): dal piede, piano come i passi del giocatore, e si sentono anche alle spalle
 	"bambini": [BUS_EFFETTI, -4.0, 2.5, 30.0, 0.6],
 	"enigmi": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
-	"finale": [BUS_EFFETTI, 0.0, 6.0, 60.0, 0.3],
-	"show": [BUS_MUSICA, 0.0, 8.0, 70.0, 0.0],
-	"tunnel": [BUS_EFFETTI, 0.0, 5.0, 40.0, 0.5],
-	# il Regista: i suoni nello spazio; quelli «dentro la testa» stanno sotto, coi loro nomi
-	"regia": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
 }
 ## Taratura dei singoli suoni (sovrascrive quella della cartella). Stessi campi.
 const TARATURA := {
-	# alle spalle, a un passo: il tono non cambia mai, si sente una volta sola in tutto il gioco
-	&"ricordo_risata": [BUS_EFFETTI, 0.0, 2.0, 20.0, 0.0],
-	# «Ti rimette a posto»: a un palmo dall'orecchio, a occhi chiusi. Sul bus dell'interfaccia: la morte abbassa il mondo
-	&"ninna_nanna": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
-	&"ninna_nanna_lontana": [BUS_INTERFACCIA, 0.0, 0.0, 0.0, 0.0],
-	&"ninna_nanna_giusta": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
-	&"cerotto_strappo": [BUS_INTERFACCIA, -13.0, 0.0, 0.0, 0.3],
-	&"caduta_vuoto": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
 	# il canto di sirena di lei nel tunnel: dalla sua bocca, più forte quando si avvicina (25 ottobre)
 	&"lei_tunnel_canto": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
 	# l'inseguimento nel tunnel (25 ottobre sera): il cuore del giocatore dentro la testa (niente riverbero), il ritmo nello
@@ -193,30 +151,9 @@ const TARATURA := {
 	&"cassaforte_apre": [BUS_EFFETTI, 0.0, 3.0, 35.0, 0.0],
 	&"disco_lamiera_colpo": [BUS_EFFETTI, 0.0, 6.0, 70.0, 0.4],
 	&"giusto": [BUS_EFFETTI, 0.0, 6.0, 60.0, 0.0],
-	# la build di stupore
-	&"goccia_nota": [BUS_EFFETTI, -4.0, 2.0, 26.0, 0.0],
-	&"goccia_contraria": [BUS_EFFETTI, 4.0, 2.5, 20.0, 0.5],
-	&"goccia_sciabordio": [BUS_EFFETTI, 0.0, 3.0, 22.0, 1.0],
-	&"mare_ricade": [BUS_AMBIENTE, -2.0, 0.0, 0.0, 0.0],
-	&"mare_colpo": [BUS_AMBIENTE, 6.0, 14.0, 90.0, 0.5],
-	&"nave_catena": [BUS_AMBIENTE, 0.0, 6.0, 45.0, 1.0],
-	&"rele": [BUS_EFFETTI, -4.0, 2.0, 20.0, 0.8],
-	&"lei_mano": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.6],
-	&"lei_tentacolo": [BUS_EFFETTI, 0.0, 5.0, 55.0, 0.6],
-	&"lei_mm": [BUS_EFFETTI, 0.0, 2.0, 18.0, 0.3],
-	&"lei_dita_vetro": [BUS_EFFETTI, 0.0, 2.0, 18.0, 0.8],
-	&"bimbo_nocche": [BUS_EFFETTI, 2.0, 4.0, 35.0, 0.3],
-	&"bimbo_risatina": [BUS_EFFETTI, 0.0, 3.0, 22.0, 0.5],
-	&"bimbo_pastello": [BUS_EFFETTI, 0.0, 2.0, 14.0, 0.5],
-	&"bimbi_coro_sei": [BUS_EFFETTI, 0.0, 0.0, 0.0, 0.0],
-	&"nota_vetro": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
-	&"nota_vuota": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
-	&"nota_campana": [BUS_EFFETTI, 0.0, 9.0, 90.0, 0.0],
 }
 ## Loop sulle sorgenti: [volume dB, unit_size, max_distance].
 const LOOP_3D := {
-	# la festa che la piscina ricorda: dal pelo dell'acqua, si sente in tutta la stanza
-	&"ricordo_festa_loop": [0.0, 6.0, 45.0],
 	&"neon_ronzio_loop": [-5.0, 0.9, 8.0],
 	&"emergenza_ronzio_loop": [-6.0, 0.7, 7.0],
 	&"emergenza_rotante_loop": [-8.0, 1.2, 12.0],
@@ -276,9 +213,6 @@ var suoni_interfaccia := true
 var inietta_nel_menu := true
 ## Scricchiolii, gemiti, colpi lontani e sirena casuali.
 var eventi_casuali := true
-## Vero: la nave parla solo quando rolla. Gemiti e scricchiolii cadono agli estremi del rollio, dalla parte dove si
-## inclina, uno ogni 14-30 s, e tacciono quando il Regista lo vuole ([method nave]). Falso: i rumori a caso della 0.6.1.
-var nave_al_rollio := true
 ## Se falso i volumi non vengono scritti su disco (test automatici).
 var salva_su_disco := true
 var percorso_impostazioni := "user://settings.cfg"
@@ -291,8 +225,6 @@ var collegati := {}
 var conteggio := {}
 var ultimo_suono := &""
 var sott_acqua := false
-## Il giocatore è scalzo (ScarpeInFila): passi di pelle, su ogni pavimento asciutto.
-var scalzo := false
 
 var _stream_cache := {}
 var _pool_3d: Array[AudioStreamPlayer3D] = []
@@ -321,45 +253,10 @@ var _lpf: AudioEffectLowPassFilter
 var _lpf_attuale := 20000.0
 var _offset := {BUS_AMBIENTE: 0.0, BUS_EFFETTI: 0.0, BUS_MUSICA: 0.0}
 var _ui_cursore_t := 0.0
-# Il silenzio vero (vedi [method silenzio]): quanto manca, quanto deve scendere e quanto è sceso adesso (dB).
-var _silenzio_t := 0.0
-var _silenzio_db := 0.0
-var _silenzio_ora := 0.0
-const SILENZIO_ATTACCO := 0.15
-# I suoni della nave che non partono in silenzio, neanche chiesti da altri (le gocce stanno sugli effetti).
-const TACE_NEL_SILENZIO := [&"nave_gemito", &"nave_scricchiolio", &"nave_tic", &"nave_colpo_lontano", &"sirena_lontana",
-	&"goccia_acqua", &"goccia_pavimento"]
-# La nave che parla o tace (vedi [method nave]), e di quanto sono abbassati i fondi (dB): cambia piano.
-var _nave_parla := true
-var _fondi_db := 0.0
-var _fondi_ora := 0.0
-const FONDI_DB_AL_SECONDO := 2.0
-## Il rollio è quello dell'autoload Nave (segnale estremo); con Nave spenta (nei test) ce n'è uno suo, uguale.
-const ROLLIO_PERIODO := 11.0
-var _rollio_t := 0.0
-var _rollio_lato := 1.0
-var _nave_viva: Node = null
-const SILENZIO_RITORNO := 1.4
 var _neon_vicini: SorgentiVicine
 var _emergenza_vicine: SorgentiVicine
 ## Il canto di lei prima del tunnel (0.4.0): vedi [CantoPrima].
 var canto_prima: CantoPrima
-## Chi dirige i volumi, le stanze e il respiro della nave (docs/visione/reparti/audio.md, 1, 3 e 4). null con
-## [member nuovo] falso: tutto come nella 0.6.1.
-var nuovo := true
-var missaggio: Missaggio
-var stanze: Stanze
-var respiro: RespiroNave
-var nascosta: Nascosta
-var acqua: VoceAcqua
-var corpo: CorpoSuono
-var copioni: Copione
-var orchestra: OrchestraNave
-var bimbi: VoceBimbi
-## Gli scarichi della torre: Audio.corsa.va(metri_al_secondo) a ogni fotogramma (corsa_tubo.gd).
-var corsa: CorsaTubo
-var ascolto: StringName = &"cuffie"
-var colpi_attenuati := false
 var _loop: Array[AudioLoop] = []     # tutti i loop creati (per ferma_tutto)
 var _ultimo_ascoltatore := Vector3.ZERO
 
@@ -369,25 +266,7 @@ func _ready() -> void:
 	if OS.get_cmdline_args().has("--script"):
 		salva_su_disco = false
 	volumi = PREDEFINITI.duplicate()
-	nuovo = not OS.get_cmdline_args().has("--audio-vecchio") and not OS.get_cmdline_user_args().has("--audio-vecchio")
 	_crea_bus()
-	if nuovo:
-		missaggio = Missaggio.new()
-		stanze = Stanze.new()
-		respiro = RespiroNave.new()
-		nascosta = Nascosta.new()
-		acqua = VoceAcqua.new()
-		corpo = CorpoSuono.new()
-		copioni = Copione.new()
-		orchestra = OrchestraNave.new()
-		bimbi = VoceBimbi.new()
-		corsa = CorsaTubo.new()
-		for n: Array in [[missaggio, "Missaggio"], [stanze, "Stanze"], [respiro, "Respiro"], [nascosta, "Nascosta"],
-				[acqua, "Acqua"], [corpo, "Corpo"], [copioni, "Copione"],
-				[orchestra, "Orchestra"], [bimbi, "Bimbi"], [corsa, "Corsa"]]:
-			(n[0] as Node).name = n[1]
-			add_child(n[0])
-			n[0].call(&"prepara", self)
 	carica_impostazioni()
 	_crea_pool()
 	_crea_fondi()
@@ -410,18 +289,16 @@ func _ready() -> void:
 ## Suona un suono del catalogo. [param dove]: Vector3 (posizione nel mondo), Node3D (lo segue)
 ## o null (non posizionale). Restituisce il player usato, o null.
 func suona(nome: StringName, dove: Variant = null, volume_db := 0.0, tono := 1.0) -> Node:
-	nome = SINONIMI.get(nome, nome)
 	var stream := stream_di(nome)
-	if stream == null or (missaggio == null and in_silenzio() and nome in TACE_NEL_SILENZIO):
+	if stream == null:
 		return null
 	var t := taratura(nome)
-	var bus := bus_di(nome, t[0])
 	var var_tono: float = t[4]
 	var p_tono := tono * pow(2.0, randf_range(-var_tono, var_tono) / 12.0) if var_tono > 0.0 else tono
 	var player: Node
 	var in_3d: bool = float(t[2]) > 0.0 and dove != null
 	if in_3d:
-		var p3 := _prendi_3d(_priorita(bus))
+		var p3 := _prendi_3d()
 		p3.unit_size = t[2]
 		p3.max_distance = t[3]
 		if dove is Node3D:
@@ -431,59 +308,15 @@ func suona(nome: StringName, dove: Variant = null, volume_db := 0.0, tono := 1.0
 			p3.global_position = dove
 		player = p3
 	else:
-		player = _prendi_2d(StringName(t[0]) == BUS_INTERFACCIA, _priorita(bus))
+		player = _prendi_2d(StringName(t[0]) == BUS_INTERFACCIA)
 	player.stream = stream
-	player.bus = bus
-	player.volume_db = float(t[1]) + volume_db + (float(missaggio.dati["db_nome"].get(String(nome), 0.0)) if missaggio else 0.0)
+	player.bus = t[0]
+	player.volume_db = float(t[1]) + volume_db
 	player.pitch_scale = clampf(p_tono, 0.05, 4.0)
 	_avvia(player)
-	# (i suoni che hanno già dentro la distanza, unit_size 40, danno solo la direzione: niente muri)
-	if in_3d and stanze and float(t[2]) < 40.0:
-		stanze.segui(player, t[2])
 	conteggio[nome] = int(conteggio.get(nome, 0)) + 1
 	ultimo_suono = nome
-	suono_partito.emit(nome, dove if in_3d else null)
 	return player
-
-
-## Il bus di un suono: col missaggio nuovo dal nome e dalla cartella (missaggio.json), se no quello chiesto.
-func bus_di(nome: StringName, chiesto: StringName) -> StringName:
-	if missaggio == null:
-		return chiesto
-	var percorsi: Array = Catalogo.SUONI.get(nome, [])
-	return missaggio.bus_di(nome, String(percorsi[0]).get_base_dir().get_file() if not percorsi.is_empty() else "", chiesto)
-
-
-func _priorita(bus: StringName) -> int:
-	return int(Missaggio.PRIORITA.get(bus, 1))
-
-
-## Un quadro del missaggio (le righe di addons/audio/missaggio.json: ascolto, festa, fonendoscopio, anello, stazione...):
-## acceso o lasciato in [param secondi].
-func quadro(nome: StringName, secondi := 1.0, acceso := true) -> void:
-	if missaggio:
-		missaggio.quadro(nome, secondi, acceso)
-
-
-## Un momento chiave al decimo di secondo (addons/audio/copioni.json): vedi copione.gd.
-func copione(nome: StringName, posti := {}, da := 0.0) -> void:
-	if copioni:
-		copioni.comincia(nome, posti, da)
-
-
-func ferma_copione(nome: StringName, dissolvenza := 0.4) -> void:
-	if copioni:
-		copioni.ferma(nome, dissolvenza)
-
-
-## Un suono che corre lungo un percorso (un tubo sopra la testa) a [param velocita] metri al secondo; alla fine muore.
-func viaggia(nome: StringName, percorso: PackedVector3Array, velocita: float, volume_db := 0.0, tono := 1.0) -> Node:
-	if percorso.size() < 2:
-		return null
-	var p := suona(nome, percorso[0], volume_db, tono)
-	if p is AudioStreamPlayer3D:
-		_attivi.append(Viaggio.new(p, percorso, velocita))
-	return p
 
 
 ## Come suona(), ma non più di una volta ogni [param intervallo] secondi per la stessa chiave.
@@ -536,54 +369,6 @@ func sigla_in_corso() -> bool:
 	return is_instance_valid(_sigla) and (_sigla.playing or _sigla.has_meta(&"in_attesa") or _finto(_sigla))
 
 
-## Il silenzio vero: per [param secondi] pioggia, vento, mare e nave scendono di [param db] in 0,15 s, e i rumori a caso
-## non partono; poi tornano in un secondo e mezzo. Restano i suoni del giocatore, degli oggetti e di lei. Chiamato di nuovo
-## vale il più lungo e il più profondo. Fermo in pausa.
-## Vuol dire sempre la stessa cosa, che qualcuno ascolta: si usa poco (AcquaDiLei prima che lei esca, il Regista).
-## Il silenzio ha un padrone (missaggio nuovo): tace TUTTO in 0,12 s, meno i bus di [param salvo], il cuore e i menu. Se dura
-## più di 1,2 s resta anche il tuo corpo, se no sembra un guasto. Il fondo torna in tre secondi, il resto subito: il colpo che
-## lo rompe arriva intero ([method rompi_silenzio] lo finisce adesso).
-func silenzio(secondi := 0.5, db := -60.0, salvo: Array = []) -> void:
-	if missaggio:
-		missaggio.silenzio(secondi, db, salvo)
-		return
-	_silenzio_db = minf(_silenzio_db, db) if _silenzio_t > 0.0 else db
-	_silenzio_t = maxf(_silenzio_t, secondi)
-
-
-func in_silenzio() -> bool:
-	return missaggio.in_silenzio() if missaggio else _silenzio_t > 0.0
-
-
-func rompi_silenzio() -> void:
-	_silenzio_t = 0.0
-	if missaggio:
-		missaggio.rompi()
-
-
-## Come ascolta chi gioca: &"cuffie", &"casse" o &"notte"; e i colpi attenuati.
-func imposta_ascolto(modo: StringName, attenuati := colpi_attenuati) -> void:
-	ascolto = modo if modo in ASCOLTI else &"cuffie"
-	colpi_attenuati = attenuati
-	if missaggio:
-		missaggio.ascolto(ascolto, colpi_attenuati)
-	volume_cambiato.emit("ascolto", 0.0)
-	_salvataggio_pendente = 0.6
-
-
-## Il Regista: la nave può scricchiolare? E quanto si abbassano pioggia, vento e mare ([param fondi_db], 0 = come sempre).
-## Cambia piano, 2 dB al secondo: non ci si deve accorgere che smette, solo che ha smesso.
-func nave(parla: bool, fondi_db := 0.0) -> void:
-	_nave_parla = parla
-	_fondi_db = fondi_db
-	if missaggio:
-		missaggio.fondi_voluti = fondi_db
-
-
-func nave_parla() -> bool:
-	return _nave_parla and not in_silenzio()
-
-
 ## Ferma tutti i suoni (pool, musica, sigla, stinger, fondi e loop sulle sorgenti).
 func ferma_tutto() -> void:
 	var tutti: Array[Node] = []
@@ -609,17 +394,7 @@ func _avvia(p: Node) -> void:
 		p.play()
 	else:
 		var s: AudioStream = p.get(&"stream")
-		p.set_meta(&"finto_fino", _orologio + durata(s))
-
-
-## Quanto dura uno stream (di uno con le varianti, la più lunga).
-static func durata(s: AudioStream) -> float:
-	if s is AudioStreamRandomizer:
-		var d := 0.0
-		for i in (s as AudioStreamRandomizer).streams_count:
-			d = maxf(d, durata((s as AudioStreamRandomizer).get_stream(i)))
-		return d
-	return s.get_length() if s else 0.0
+		p.set_meta(&"finto_fino", _orologio + (s.get_length() if s else 0.0))
 
 
 func _finto(p: Node) -> bool:
@@ -735,7 +510,6 @@ func ripristina_volumi() -> void:
 	for k in PREDEFINITI:
 		volumi[k] = PREDEFINITI[k]
 		volume_cambiato.emit(k, PREDEFINITI[k])
-	imposta_ascolto(&"cuffie", false)
 	_applica_volumi()
 	_salvataggio_pendente = 0.3
 
@@ -747,8 +521,6 @@ func carica_impostazioni() -> void:
 			var v: Variant = cfg.get_value(SEZIONE, k, PREDEFINITI[k])
 			if v is float or v is int:
 				volumi[k] = clampf(float(v), 0.0, 1.0)
-		imposta_ascolto(StringName(cfg.get_value(SEZIONE, "ascolto", "cuffie")), bool(cfg.get_value(SEZIONE, "colpi_attenuati", false)))
-		_salvataggio_pendente = -1.0
 		if int(cfg.get_value(SEZIONE, "versione", 1)) < VERSIONE_VOLUMI:
 			volumi["generale"] = PREDEFINITI["generale"]
 			_salvataggio_pendente = 0.3
@@ -764,8 +536,6 @@ func salva_impostazioni() -> void:
 	for k in PREDEFINITI:
 		cfg.set_value(SEZIONE, k, volume(k))
 	cfg.set_value(SEZIONE, "versione", VERSIONE_VOLUMI)
-	cfg.set_value(SEZIONE, "ascolto", String(ascolto))
-	cfg.set_value(SEZIONE, "colpi_attenuati", colpi_attenuati)
 	cfg.save(percorso_impostazioni)
 
 
@@ -862,11 +632,8 @@ func crea_loop(nome: StringName, su: Node, bus := BUS_EFFETTI) -> AudioLoop:
 		return null
 	var t: Array = LOOP_3D.get(nome, [0.0, 3.0, 30.0])
 	var l := AudioLoop.new()
-	l.prepara(stream, bus_di(nome, bus), true, t[1], t[2])
+	l.prepara(stream, bus, true, t[1], t[2])
 	l.volume_db_base = t[0]
-	l.nome = nome
-	if stanze:
-		l.partito.connect(func() -> void: stanze.segui(l.player, t[1]))
 	su.add_child(l)
 	_tieni(l)
 	return l
@@ -878,7 +645,7 @@ func crea_loop_2d(nome: StringName, su: Node, volume_db := 0.0, bus := BUS_EFFET
 	if stream == null or su == null:
 		return null
 	var l := AudioLoop.new()
-	l.prepara(stream, bus_di(nome, bus), false)
+	l.prepara(stream, bus, false)
 	l.volume_db_base = volume_db
 	su.add_child(l)
 	_tieni(l)
@@ -979,25 +746,17 @@ func _applica_volumi() -> void:
 		var v := volume(k)
 		AudioServer.set_bus_mute(i, v <= 0.001)
 		var db := linear_to_db(maxf(v, 0.001)) + float(_offset.get(BUS_DEL_VOLUME[k], 0.0))
-		if k == "ambiente":
-			db += minf(_silenzio_ora, _fondi_ora)
 		if k == "generale":
-			# (cursore quadratico: a metà corsa è a metà del volume che si sente)
-			db += (ABBASSAMENTO_GENERALE_DB + linear_to_db(maxf(v, 0.001))) if missaggio or nuovo else ABBASSAMENTO_VECCHIO_DB
+			db += ABBASSAMENTO_GENERALE_DB
 		AudioServer.set_bus_volume_db(i, db)
 	var iu := AudioServer.get_bus_index(BUS_INTERFACCIA)
 	if iu >= 0:
 		AudioServer.set_bus_mute(iu, volume("effetti") <= 0.001)
 		AudioServer.set_bus_volume_db(iu, linear_to_db(maxf(volume("effetti"), 0.001)))
-	if missaggio:
-		for b in Missaggio.COME_EFFETTI:
-			var ib := AudioServer.get_bus_index(b)
-			AudioServer.set_bus_mute(ib, volume("effetti") <= 0.001)
-			AudioServer.set_bus_volume_db(ib, linear_to_db(maxf(volume("effetti"), 0.001)))
 
 
 func _crea_pool() -> void:
-	for i in LETTORI_3D:
+	for i in 28:
 		var p := AudioStreamPlayer3D.new()
 		p.name = "Pool3D_%d" % i
 		p.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -1033,35 +792,38 @@ func _crea_pool() -> void:
 	add_child(_stinger)
 
 
-## Un lettore libero; se non ce ne sono, si ruba il meno prezioso (Missaggio.PRIORITA: lei, i bambini e il tuo corpo per
-## ultimi), e fra quelli il più vecchio.
-func _prendi_3d(priorita := 1) -> AudioStreamPlayer3D:
-	var p := _libero(_pool_3d, priorita, true) as AudioStreamPlayer3D
-	p.remove_meta(&"segue")
-	return p
+func _prendi_3d() -> AudioStreamPlayer3D:
+	var migliore: AudioStreamPlayer3D = null
+	var piu_vecchio := INF
+	for p in _pool_3d:
+		if not p.playing and not p.has_meta(&"segue"):
+			p.set_meta(&"partito", _orologio)
+			return p
+		var t: float = p.get_meta(&"partito", 0.0)
+		if t < piu_vecchio:
+			piu_vecchio = t
+			migliore = p
+	migliore.stop()
+	migliore.remove_meta(&"segue")
+	migliore.set_meta(&"partito", _orologio)
+	return migliore
 
 
-func _prendi_2d(ui: bool, priorita := 1) -> AudioStreamPlayer:
-	return _libero(_pool_ui if ui else _pool_2d, priorita, false) as AudioStreamPlayer
-
-
-func _libero(pool: Array, priorita: int, tre_d: bool) -> Node:
-	var scelto: Node = null
-	var peggio := INF
-	for p: Node in pool:
-		if not p.get(&"playing") and not _finto(p) and not (tre_d and p.has_meta(&"segue")):
-			scelto = p
-			break
-		var voto := float(p.get_meta(&"priorita", 1)) * 1.0e6 + float(p.get_meta(&"partito", 0.0))
-		if voto < peggio:
-			peggio = voto
-			scelto = p
-	if scelto.get(&"playing"):
-		scelto.call(&"stop")
-	scelto.remove_meta(&"finto_fino")
-	scelto.set_meta(&"partito", _orologio)
-	scelto.set_meta(&"priorita", priorita)
-	return scelto
+func _prendi_2d(ui: bool) -> AudioStreamPlayer:
+	var pool := _pool_ui if ui else _pool_2d
+	var migliore: AudioStreamPlayer = null
+	var piu_vecchio := INF
+	for p in pool:
+		if not p.playing:
+			p.set_meta(&"partito", _orologio)
+			return p
+		var t: float = p.get_meta(&"partito", 0.0)
+		if t < piu_vecchio:
+			piu_vecchio = t
+			migliore = p
+	migliore.stop()
+	migliore.set_meta(&"partito", _orologio)
+	return migliore
 
 
 func _crea_fondi() -> void:
@@ -1069,14 +831,11 @@ func _crea_fondi() -> void:
 		var s := stream_di(nome)
 		if s == null:
 			continue
-		if nascosta and nome == Nascosta.PIOGGIA:
-			s = nascosta.pioggia_e_canto(s, stream_di(Nascosta.CANTO))
 		var l := AudioLoop.new()
-		l.prepara(s, bus_di(nome, BUS_AMBIENTE), false)
+		l.prepara(s, BUS_AMBIENTE, false)
 		l.name = "Fondo_" + String(nome)
 		l.volume_db_base = FONDI[nome]
-		l.dall_inizio = nascosta != null and nome == Nascosta.PIOGGIA
-		l.rapidita_volume = 1.4 if nome == &"nave_loop" else 2.5
+		l.rapidita_volume = 0.6
 		add_child(l)
 		_fondi[nome] = l
 		_tieni(l)
@@ -1120,18 +879,8 @@ func _process(delta: float) -> void:
 			i += 1
 		else:
 			_attivi.remove_at(i)
-	if stanze:
-		stanze.aggiorna(delta)
-		nascosta.aggiorna(delta)
 	_aggiorna_fondi()
 	_aggiorna_bus(delta)
-	if respiro and not get_tree().paused:
-		respiro.aggiorna(delta)
-		acqua.aggiorna(delta)
-		corpo.aggiorna(delta)
-		orchestra.aggiorna(delta)
-		bimbi.aggiorna(delta)
-		corsa.aggiorna(delta)
 	_aggiorna_eventi(delta)
 	_ui_cursore_t = maxf(0.0, _ui_cursore_t - delta)
 	if _salvataggio_pendente > 0.0:
@@ -1142,11 +891,6 @@ func _process(delta: float) -> void:
 
 func _su_scena_cambiata() -> void:
 	_tempo_scena = 0.0
-	if stanze and _scena:
-		if _scena.scene_file_path.contains("menu_principale"):
-			stanze.entra(&"menu")
-		else:
-			stanze.esci()
 	_tempesta = null
 	_bagnato_scena = false
 	_prossimo_evento = {
@@ -1165,15 +909,6 @@ func _aggiorna_fondi() -> void:
 		v[&"nave_loop"] = 1.0
 		v[&"pioggia_cupola_loop"] = 1.0 if tempesta else 0.22
 		v[&"vento_loop"] = 1.0 if tempesta else 0.3
-	if stanze and stanze.attive:
-		# quanta tempesta arriva qui: piena sotto la cupola, un filo sotto la porta negli interni, niente sotto coperta
-		var arriva := pow(stanze.cielo, 1.3) if tempesta or stanze.nome == &"menu" else 0.0
-		arriva *= db_to_linear(float(stanze.stanza.get("pioggia", 0.0)))
-		if not c_e_giocatore and stanze.nome != &"menu":
-			arriva = 0.0
-		v[&"pioggia_cupola_loop"] = arriva * db_to_linear(raffica(0.0)) if arriva > 0.002 else 0.0
-		v[&"vento_loop"] = arriva * 0.8 * db_to_linear(raffica(2.5)) if arriva > 0.002 else 0.0
-		v[&"nave_loop"] = db_to_linear(float(stanze.stanza.get("nave", 0.0))) if c_e_giocatore else 0.0
 	if sott_acqua:
 		v[&"sottacqua_loop"] = 1.0
 		v[&"pioggia_cupola_loop"] *= 0.4
@@ -1181,20 +916,6 @@ func _aggiorna_fondi() -> void:
 	for k in v:
 		if _fondi.has(k):
 			(_fondi[k] as AudioLoop).volume = v[k]
-
-
-## La tempesta respira con la nave: raffiche a ogni rollio (10,7 s) dentro onde più lunghe (53 s), con bonacce in cui si
-## sente quanto è grande la sala. In dB, da -15 a 0; [param prima] secondi di anticipo (il vento arriva prima dell'acqua).
-## Il canto nascosto sta nello stesso lettore della pioggia: sale e scende con lei, e resta coperto.
-func raffica(prima: float) -> float:
-	var nave := get_node_or_null(^"/root/Nave")
-	if nave == null or not bool(nave.get(&"attiva")):
-		return 0.0
-	var t: float = float(nave.get(&"tempo")) + prima
-	var lunga := 0.5 + 0.5 * sin(TAU * t / 53.0 - 0.9)
-	var corta := 0.5 + 0.5 * sin(TAU * t / 10.7 - 0.6)
-	var q := clampf(lunga * 0.62 + corta * 0.38, 0.0, 1.0)
-	return lerpf(-15.0, 0.0, smoothstep(0.12, 0.88, q)) - lerpf(3.0, 0.0, clampf(float(nave.get(&"forza")) / 0.4, 0.0, 1.0))
 
 
 func _aggiorna_bus(delta: float) -> void:
@@ -1211,32 +932,13 @@ func _aggiorna_bus(delta: float) -> void:
 	if _morte:
 		amb -= 12.0
 		eff -= 14.0
-	if missaggio:
-		taglio = minf(taglio, minf(missaggio.taglio(), copioni.taglio()))
 	var k := 1.0 - exp(-4.0 * delta)
-	_lpf_attuale = exp(lerpf(log(_lpf_attuale), log(taglio), 1.0 - exp(-(10.0 if pausa else (30.0 if copioni and copioni.taglio() < 19000.0 else 5.0)) * delta)))
+	_lpf_attuale = exp(lerpf(log(_lpf_attuale), log(taglio), 1.0 - exp(-(10.0 if pausa else 5.0) * delta)))
 	var im := AudioServer.get_bus_index(BUS_MONDO)
 	if _lpf and im >= 0:
 		_lpf.cutoff_hz = _lpf_attuale
 		AudioServer.set_bus_effect_enabled(im, _indice_effetto(im, _lpf), _lpf_attuale < 19000.0)
-	if missaggio:
-		missaggio.quadro(&"sottacqua", 0.2, sott_acqua)
-		missaggio.quadro(&"pausa", 0.15, pausa)
-		missaggio.quadro(&"morte", 0.4, _morte)
-		missaggio.aggiorna(delta, pausa)
-		return
 	var cambiato := false
-	# il silenzio: giù in SILENZIO_ATTACCO secondi (la sfumatura qui sotto ce ne metterebbe più di mezzo), su piano
-	if not pausa:
-		_silenzio_t = maxf(0.0, _silenzio_t - delta)
-	if not pausa and not is_equal_approx(_fondi_ora, _fondi_db):
-		_fondi_ora = move_toward(_fondi_ora, _fondi_db, FONDI_DB_AL_SECONDO * delta)
-		cambiato = true
-	var meta := _silenzio_db if _silenzio_t > 0.0 else 0.0
-	if not is_equal_approx(_silenzio_ora, meta):
-		var fondo := maxf(absf(_silenzio_db), 1.0)
-		_silenzio_ora = move_toward(_silenzio_ora, meta, fondo * delta / (SILENZIO_ATTACCO if meta < _silenzio_ora else SILENZIO_RITORNO))
-		cambiato = true
 	for bus in [[BUS_AMBIENTE, amb], [BUS_EFFETTI, eff]]:
 		var vecchio: float = _offset[bus[0]]
 		var nuovo := lerpf(vecchio, bus[1], k)
@@ -1248,12 +950,7 @@ func _aggiorna_bus(delta: float) -> void:
 
 
 func _aggiorna_eventi(delta: float) -> void:
-	if in_silenzio() or (respiro and respiro.attivo):
-		return
 	if not eventi_casuali or _morte or not is_instance_valid(_giocatore) or get_tree().paused:
-		return
-	if nave_al_rollio:
-		_nave_che_rolla(delta)
 		return
 	for chiave in _prossimo_evento.keys():
 		_prossimo_evento[chiave] -= delta
@@ -1277,45 +974,6 @@ func _aggiorna_eventi(delta: float) -> void:
 			"sirena":
 				suona(&"sirena_lontana")
 				_prossimo_evento[chiave] = randf_range(110.0, 200.0)
-
-
-## La nave parla quando ha un motivo: arrivata in fondo al rollio il metallo si carica da quella parte.
-func _nave_che_rolla(delta: float) -> void:
-	for k in ["gemito", "sirena"]:
-		_prossimo_evento[k] = float(_prossimo_evento.get(k, 14.0)) - delta
-	if _nave_viva == null:
-		_nave_viva = get_node_or_null(^"/root/Nave")
-		if _nave_viva and _nave_viva.has_signal(&"estremo"):
-			_nave_viva.connect(&"estremo", func(lato: int, _u: float): if eventi_casuali and nave_al_rollio: _all_estremo(lato))
-	if _nave_viva and bool(_nave_viva.get(&"attiva")):
-		return
-	_rollio_t += delta
-	if _rollio_t >= ROLLIO_PERIODO * 0.5:
-		_rollio_t = 0.0
-		_rollio_lato = -_rollio_lato
-		_all_estremo(_rollio_lato)
-
-
-## In fondo al rollio: [param lato] è -1 o 1 (i fianchi della nave, l'asse X del mondo).
-func _all_estremo(lato: float) -> void:
-	if not eventi_casuali or not nave_al_rollio or _morte or not is_instance_valid(_giocatore) or get_tree().paused \
-			or not nave_parla() or float(_prossimo_evento.get("gemito", 0.0)) > 0.0:
-		return
-	_prossimo_evento["gemito"] = randf_range(14.0, 30.0)
-	if float(_prossimo_evento.get("sirena", 1.0)) <= 0.0:
-		_prossimo_evento["sirena"] = randf_range(240.0, 420.0)
-		suona(&"sirena_lontana")
-		return
-	var verso := Vector3(signf(lato), 0.0, randf_range(-0.7, 0.7)).normalized()
-	var tiro := randf()
-	if tiro < 0.45:
-		suona(&"nave_scricchiolio", ascoltatore() + verso * randf_range(8.0, 18.0) + Vector3.UP * randf_range(3.0, 10.0))
-	elif tiro < 0.8:
-		suona(&"nave_gemito", ascoltatore() + verso * randf_range(12.0, 22.0) + Vector3.UP * randf_range(2.0, 9.0))
-	elif tiro < 0.92:
-		suona(&"nave_tic", ascoltatore() + verso * randf_range(6.0, 16.0) + Vector3.UP * randf_range(4.0, 11.0))
-	else:
-		suona(&"nave_colpo_lontano", ascoltatore() + verso * randf_range(25.0, 40.0) + Vector3.DOWN * 3.0)
 
 
 # =============================================================================================
@@ -1384,10 +1042,7 @@ func _esamina(n: Node) -> void:
 		"PortoneTorre": _collega_portone_torre(n)
 		"WaterTank": _attivi.append(Vasca.new(self, n))
 		"FlickerLight": _attivi.append(Lampada.new(self, n))
-		"MedusaStatue", "MedusaAffacciata":
-			_attivi.append(Statua.new(self, n))
-			if acqua and n is Node3D:
-				acqua.aggiungi_statua(n)
+		"MedusaStatue", "MedusaAffacciata": _attivi.append(Statua.new(self, n))
 		"KidSighting": _collega_bambini(n)
 		"Bambino": _collega_passi_bambino(n)
 		"PackPickup": _collega_zaino_raccolto(n)
@@ -1438,8 +1093,6 @@ func _esamina_senza_classe(n: Node) -> bool:
 
 
 func _collega_controllo(n: Control) -> bool:
-	if n.has_meta(&"suono_suo"):       # (le voci del titolo suonano d'acqua, MenuScena.goccia)
-		return true
 	if n is OptionButton:
 		(n as OptionButton).item_selected.connect(func(_i): suona(&"ui_scatto"))
 		(n as OptionButton).pressed.connect(func(): suona(&"ui_clic"))
@@ -1465,23 +1118,8 @@ func _collega_controllo(n: Control) -> bool:
 func _collega_tempesta(n: Node) -> void:
 	_tempesta = n
 	n.connect(&"tuono", func(intensita: float, distanza_km: float):
-		_tuona(intensita, distanza_km))
-
-
-## Il tuono pesa quanto cielo c'è: sotto la cupola è intero, sotto coperta solo un colpo nello scafo.
-func _tuona(intensita: float, distanza_km: float) -> void:
-	var nome := &"tuono_vicino" if distanza_km < 1.3 else &"tuono_lontano"
-	var db := linear_to_db(clampf(intensita, 0.12, 1.4))
-	if stanze and stanze.attive and stanze.nome != &"":
-		var c: float = stanze.cielo
-		if c < 0.3:
-			var osso := respiro._scegli_osso()
-			if osso != Vector3.INF and distanza_km < 2.5:
-				suona(&"nave_colpo_lontano", osso, db - 6.0)
-			if c < 0.02:
-				return
-		db += linear_to_db(clampf(c, 0.03, 1.0)) * 0.7
-	suona(nome, null, db)
+		var nome := &"tuono_vicino" if distanza_km < 1.3 else &"tuono_lontano"
+		suona(nome, null, linear_to_db(clampf(intensita, 0.12, 1.4))))
 
 
 func _collega_neon(n: Node) -> void:
@@ -1515,9 +1153,7 @@ func _collega_emergenza(n: Node) -> void:
 
 
 func _collega_gocce(n: Node) -> void:
-	n.connect(&"goccia_caduta", func(pos: Vector3):
-		if acqua == null or not acqua.goccia(pos):
-			suona(_nome_goccia(pos), pos))
+	n.connect(&"goccia_caduta", func(pos: Vector3): suona(_nome_goccia(pos), pos))
 
 
 func _nome_goccia(pos: Vector3) -> StringName:
@@ -1555,16 +1191,11 @@ func _collega_giocatore(n: Node) -> void:
 	_morte = false
 	n.connect(&"footstep", func(superficie: StringName, bagnato: bool, intensita: float):
 		var v := clampf(0.35 + 0.5 * intensita, 0.3, 1.25)
-		if corpo:
-			corpo.passo(superficie, bagnato, v)
-		else:
-			suona(_nome_passo(superficie, bagnato), null, linear_to_db(v)))
+		suona(_nome_passo(superficie, bagnato), null, linear_to_db(v)))
 	n.connect(&"landed", func(superficie: StringName, bagnato: bool, velocita: float):
-		var nome := String(corpo.base_di(superficie, bagnato) if corpo else _nome_passo(superficie, bagnato)).replace("passo_", "atterraggio_")
+		var nome := String(_nome_passo(superficie, bagnato)).replace("passo_", "atterraggio_")
 		if nome == "atterraggio_scala":
 			nome = "atterraggio_metallo"
-		if superficie == &"scivolo":
-			nome = "atterraggio_scivolo"   # (la suola nuova dice «bagnato»: il tonfo sulla plastica è suo)
 		suona(StringName(nome), null, linear_to_db(clampf(velocita / 8.0, 0.35, 1.2)))
 		_sciabordio(clampf(velocita / 6.0, 0.3, 1.0)))
 	n.connect(&"jumped", func():
@@ -1583,8 +1214,6 @@ func _collega_giocatore(n: Node) -> void:
 
 
 func _nome_passo(superficie: StringName, bagnato: bool) -> StringName:
-	if scalzo and superficie not in [&"acqua", &"scala", &"scivolo"]:
-		return &"passo_scalzo"
 	match superficie:
 		&"acqua":
 			return &"passo_acqua"
@@ -1663,10 +1292,7 @@ func _collega_portello(n: Node) -> void:
 
 
 func _collega_bambini(n: Node) -> void:
-	# (visto da lontano, in silenzio: un'attesa e non un colpo. Lo dice chi lo mette, col meta «senza_colpo»; scaletta 0.8.0)
-	n.connect(&"seen", func():
-		if not n.has_meta(&"senza_colpo") and not n.get_parent().has_meta(&"senza_colpo"):
-			suona(&"stinger_bambini"))
+	n.connect(&"seen", func(): suona(&"stinger_bambini"))
 
 
 func _collega_zaino_raccolto(n: Node) -> void:
@@ -1693,18 +1319,13 @@ func _su_morte(causa: StringName) -> void:
 		var tw := create_tween()
 		tw.tween_property(_sigla, ^"volume_db", -60.0, 0.8)
 		tw.tween_callback(_sigla.stop)
-	if GameState.presa_dolce():
-		return      # dalla terza volta di fila non urla e non morde: canta (DeathSequence)
-	var mente := get_node_or_null(^"/root/Lei")
-	if causa == &"medusa" and mente and mente.call(&"presa_dolce"):
-		return      # (le prese che dicono l'errore, MorteLei: i loro suoni li fanno loro)
 	if causa == &"medusa":
 		# Ti prende lei: lo scatto, la pelle che si strappa, e lo stinger quando la fauce si chiude.
 		_morso = suona(&"morso")
 		get_tree().create_timer(MORSO_COLPO, false).timeout.connect(func():
 			if _morte:
 				_suona_stinger())
-	elif causa != &"caduta" and causa != &"medusa_sotto":     # (chi cade sente l'acqua: DeathSequence; «La visita» ha la sua traccia)
+	else:
 		_suona_stinger()
 
 
@@ -1776,38 +1397,6 @@ class Segui:
 			p.remove_meta(&"segue")
 			return false
 		p.global_position = n.global_position
-		return true
-
-
-## Un suono del pool che corre lungo un percorso.
-class Viaggio:
-	var p: AudioStreamPlayer3D
-	var punti: PackedVector3Array
-	var v := 1.0
-	var fatto := 0.0
-	var gettone := 0.0
-	var morente := false
-
-	func _init(player: AudioStreamPlayer3D, percorso: PackedVector3Array, velocita: float) -> void:
-		p = player
-		punti = percorso
-		v = velocita
-		gettone = p.get_meta(&"partito", 0.0)
-
-	func aggiorna(a, d: float) -> bool:
-		if not is_instance_valid(p) or float(p.get_meta(&"partito", -1.0)) != gettone or not (p.playing or a._finto(p)):
-			return false
-		fatto += v * d
-		var resto := fatto
-		for i in punti.size() - 1:
-			var l := punti[i].distance_to(punti[i + 1])
-			if resto <= l or i == punti.size() - 2:
-				p.global_position = punti[i].lerp(punti[i + 1], clampf(resto / maxf(l, 0.01), 0.0, 1.0))
-				if resto > l and not morente:
-					morente = true
-					a.spegni_voce(p, 1.0, 0.95)
-				break
-			resto -= l
 		return true
 
 
@@ -2188,8 +1777,6 @@ class Statua:
 	## [constant LEI_VICINA] m): niente cicli. [member cuore_attivo] e [member ritmo_attivo] per la scelta dell'utente.
 	static var cuore_attivo := true
 	static var ritmo_attivo := true
-	## Il ritmo sono le sue mani sulle pareti, in 3D ([DueRitmi]); falso: il tamburo scelto il 28 ottobre.
-	static var ritmo_mani := true
 	const CUORE := &"cuore_battito"
 	const RITMO := &"inseguimento_colpo"
 	const CUORE_BPM := Vector2(72.0, 128.0)
@@ -2232,7 +1819,6 @@ class Statua:
 	var ritmo_t := -1.0
 	var doppio_t := -1.0
 	var doppio_db := 0.0
-	var mani: DueRitmi
 
 	func _init(a, nodo: Node) -> void:
 		audio = a
@@ -2408,14 +1994,7 @@ class Statua:
 			if cuore_t <= 0.0:
 				a.suona(CUORE, null, lerpf(CUORE_DB.x, CUORE_DB.y, v) + randf_range(-0.8, 0.0))
 				cuore_t = 60.0 / bpm
-		if ritmo_attivo and ritmo_mani and a.missaggio:
-			var pl := GameState.player
-			if pl and is_instance_valid(pl) and pl.is_inside_tree():
-				if mani == null:
-					mani = DueRitmi.new()
-					pl.connect(&"footstep", _tuo_passo)
-				mani.aggiorna(a, dt, (n as Node3D).global_position, pl.global_position)
-		elif ritmo_attivo and Catalogo.SUONI.has(RITMO):
+		if ritmo_attivo and Catalogo.SUONI.has(RITMO):
 			if ritmo_t < 0.0:
 				ritmo_t = 0.4
 			ritmo_t -= dt
@@ -2431,10 +2010,6 @@ class Statua:
 				doppio_t -= dt
 				if doppio_t < 0.0:
 					a.suona(RITMO, null, doppio_db)
-
-	func _tuo_passo(_s: StringName, _b: bool, _i: float) -> void:
-		if mani and is_instance_valid(n) and n.is_inside_tree() and cuore_t >= 0.0:
-			mani.tuo_passo(audio, (n as Node3D).global_position, -(n as Node3D).global_basis.z)
 
 	func _su_animazione(nome: StringName) -> void:
 		if VOCE_INSEGUIMENTO.has(nome):
@@ -2671,12 +2246,6 @@ class CantoPrima:
 		var scelta: Array = _scegli() if gs and int(gs.get(&"luci")) != 0 else [null, &""]
 		lei = scelta[0]
 		fase = scelta[1]
-		if a.acqua and (a.acqua.canta_la_firma() or a.nascosta.scoperta()):
-			# (la firma: una bocca sola)
-			if canta():
-				_zitto(0.25)
-			t = -1.0
-			return true
 		if fase == &"spegne":
 			# la nota che suona cala e muore da sola; non ne parte un'altra
 			if canta() and not morente:
@@ -2715,11 +2284,6 @@ class CantoPrima:
 		t -= delta
 		if t > 0.0:
 			return true
-		# (la nave è una culla: il canto lontano parte quando il rollio passa da zero)
-		var nave: Node = audio.get_node_or_null(^"/root/Nave")
-		if fase == &"lontana" and nave and bool(nave.get(&"attiva")) \
-				and float(nave.call(&"angolo")) * float(nave.call(&"fra", -maxf(delta, 0.02))) > 0.0:
-			return true
 		t = randf_range(PAUSA.x, PAUSA.y)
 		var k := randi() % (f[0] as Array).size()
 		if k == ultima and (f[0] as Array).size() > 1:
@@ -2736,13 +2300,13 @@ class CantoPrima:
 		return (lei as Node3D).global_position if lei is Node3D else Vector3.ZERO
 
 	func _parti(a, file_lontano: String, file_vicino: String) -> void:
-		lon = a._prendi_2d(false, 3)
+		lon = a._prendi_2d(false)
 		lon.stream = a._prendi(file_lontano) as AudioStream
-		lon.bus = a.bus_di(LONTANO, BUS_EFFETTI)
+		lon.bus = BUS_EFFETTI
 		lon.pitch_scale = 1.0
-		vic = a._prendi_3d(3)
+		vic = a._prendi_3d()
 		vic.stream = a._prendi(file_vicino) as AudioStream
-		vic.bus = a.bus_di(VICINO, BUS_EFFETTI)
+		vic.bus = BUS_EFFETTI
 		vic.pitch_scale = 1.0
 		vic.unit_size = UNIT
 		vic.max_distance = MAX_DIST
@@ -2754,9 +2318,6 @@ class CantoPrima:
 		vic.volume_db = -80.0
 		a._avvia(lon)
 		a._avvia(vic)
-		if a.stanze:
-			a.stanze.segui(vic, UNIT)
-		a.suono_partito.emit(VICINO, vic.global_position)
 		a.conteggio[LONTANO] = int(a.conteggio.get(LONTANO, 0)) + 1
 
 	func _volumi(vetro: bool) -> void:

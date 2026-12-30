@@ -42,11 +42,10 @@ func _ready() -> void:
 		return
 	super()
 	if snap_to_surface:
-		# (nella sala che entra a pezzi, quando c'è tutta: prima la P04 trovava sotto di sé il pavimento e non la struttura dei giochi)
-		CodaSala.dopo(self, _snap)
+		_snap.call_deferred()
 	elif not _da_appoggiare and not ferma:
 		# messa ferma (nella scena): solo il fondo a filo, quando la sua zona c'è
-		CodaSala.dopo(self, _adagia_dopo)
+		_adagia_dopo.call_deferred()
 
 
 ## Vero per quelle messe da codice già al posto giusto, col fondo a filo calcolato una volta (la P10 e la P12 della
@@ -370,10 +369,6 @@ func _snap() -> void:
 
 
 func _on_interact(by: Node) -> void:
-	# in mano, nel mondo (FotoInMano); senza le mani, la schermata di prima
-	if FotoInMano.comincia(Corpo.di(by), self):
-		super(by)
-		return
 	var viewer: CanvasLayer = VIEWER.new()
 	viewer.set(&"texture", get_texture())
 	get_tree().root.add_child(viewer)

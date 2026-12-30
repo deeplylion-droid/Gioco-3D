@@ -29,13 +29,10 @@ var _errori := RaccoltaErrori.new()
 
 
 ## Gli errori degli script e del motore (un Logger li raccoglie tutti, dall'inizio del test): anche quelli del
-## renderer. Non gli avvisi, e non il renderer finto di --headless: «Initializing already initialized RID» e «m is null» di
-## MeshStorage (un giro su tre, con stendardi.glb ancora in caricamento per la torre tolta a metà) nascono lì. Nel codice di Godot
-## 4.7.2 i suoi elenchi di mesh non sono protetti fra i thread (servers/rendering/dummy/storage, RID_Owner senza «true»): due mesh
-## create insieme si rubano il posto. Quelli del renderer vero sono protetti.
+## renderer, come «Initializing already initialized RID» e «m is null» di MeshStorage, visti dal collaudo in un giro su
+## tre con stendardi.glb ancora in caricamento per la torre tolta a metà. Non gli avvisi.
 class RaccoltaErrori extends Logger:
 	var errori: Array = []
-	var finti := 0
 	var _mutex := Mutex.new()
 
 	func _log_error(_function: String, file: String, line: int, _code: String, rationale: String,
@@ -43,11 +40,7 @@ class RaccoltaErrori extends Logger:
 		if error_type == Logger.ERROR_TYPE_WARNING:
 			return
 		_mutex.lock()
-		if file.contains("rendering/dummy"):
-			finti += 1
-		# (chi poi usa quella mesh rimasta vuota: instance_set_base)
-		elif not (finti > 0 and file.ends_with("renderer_scene_cull.cpp")):
-			errori.append("%s:%d %s" % [file, line, rationale])
+		errori.append("%s:%d %s" % [file, line, rationale])
 		_mutex.unlock()
 
 	func _log_message(_message: String, _error: bool) -> void:
@@ -106,7 +99,6 @@ func _run() -> void:
 
 	print("1. La sala da sola")
 	var torre: SalaTorre = (load(TORRE) as PackedScene).instantiate()
-	torre.conta = false     # qui si provano gli scivoli uno per uno, con calma: la conta ha i suoi test (squadre/torre)
 	torre.crea_luci = false
 	get_tree().root.add_child(torre)
 	await _frames(3)
@@ -346,7 +338,7 @@ func _run() -> void:
 	level.add_child(vecchia)
 	level.set(&"sala_torre", vecchia)
 	await _frames(5)
-	for i in 2100:   # (il primo tubo del Serpentone dura 23 s)
+	for i in 900:
 		if portone.is_aperto():
 			break
 		await _frames(1)
@@ -431,7 +423,7 @@ func _run() -> void:
 			p.look_at_point(SalaTorre.b([45.0, 17.4, -18.9]))
 			Input.action_press(&"move_forward")
 			var arrivato := false
-			for i in 2100:   # (il primo tubo del Serpentone dura 23 s)
+			for i in 900:
 				await _frames(1)
 				if p.is_sliding:
 					Input.action_release(&"move_forward")
@@ -553,7 +545,7 @@ func _luci_accese(sala: Node) -> Array:
 
 func _aspetta_livello() -> void:
 	var vecchio := GameState.player
-	for i in 2100:   # (il primo tubo del Serpentone dura 23 s)
+	for i in 900:
 		await get_tree().process_frame
 		if GameState.player and is_instance_valid(GameState.player) and GameState.player != vecchio and not GameState.is_dying:
 			break

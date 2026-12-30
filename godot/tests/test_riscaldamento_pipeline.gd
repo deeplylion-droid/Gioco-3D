@@ -3,9 +3,8 @@ extends Node
 ## la schermata di caricamento dell'avvio (RiscaldamentoShader) e poi niente compilazioni che fermano il gioco (blocchi
 ## al primo avvio, v0.3.14; decisione del coordinatore del 25 ottobre: col renderer software si contano le pipeline,
 ## non i millisecondi):
-## 1. durante il riscaldamento al più [constant AL_PIU] pipeline che bloccano per fotogramma. Dalla 0.8.2 i pezzi stanno prima fuori
-##    dall'inquadratura e le loro "surface" nascono nei thread (RiscaldamentoShader._prima_nei_thread): qui contano le "draw", e le "surface"
-##    solo nei fotogrammi in cui la camera di prova guarda i pezzi;
+## 1. durante il riscaldamento al più [constant AL_PIU] pipeline che bloccano ("surface" e "draw") per fotogramma (un
+##    materiale nuovo per fotogramma: il suo primo disegno ne compila 3-10 insieme; limite del coordinatore, 25 ottobre);
 ## 2. poi lei compare dietro un oblò (ObloLei, come nel gioco): al primo fotogramma in cui si vede, e nei seguenti,
 ##    nessuna compilazione "surface" né "draw" (le "specialization" vanno in sottofondo: si stampano).
 ## 3. il tunnel del viaggio sottomarino costruito come nel gioco (a pezzi, col suo riscaldamento) e poi visto lungo
@@ -26,14 +25,13 @@ const TITOLO := "res://scenes/ui/menu_principale.tscn"
 const CARICAMENTO := "res://scenes/ui/caricamento.tscn"
 const VUOTA := "res://tests/scene/prova_vuota.tscn"
 const AL_PIU := 10
-## Casi noti, da togliere appena corretti (si stampano con la misura): nome del pezzo -> pipeline in un fotogramma.
-const NOTI := {}
-## Quelle in gioco ancora aperte, da togliere nella 0.8.0 (una volta sola per PC: poi restano nella cache). La prima superficie con la
-## SSS che entra nella vista vera fa compilare 2 materiali opachi che erano già lì (trovato con una spia il 25 dicembre: succede con
-## la superficie 0 del corpo di lei, a luci spente).
-## «tunnel»: il mare fuori dalla prima vetrata, che dalla 0.7.0 si disegna costruendo il tunnel (il numero resta finché la CI non lo dà
-## a zero). «morte»: una pipeline dello schermo dei campioni di interfaccia, che qui non si preparano e nel gioco sì.
-const NOTI_DRAW := {"oblò": 2, "riemerge": 2, "tunnel": 1, "morte": 1}
+## Caso noto, da togliere appena corretto (si stampa con la misura): il corpo di lei (la mesh "Medusa", più superfici
+## con formati di vertici diversi) col materiale neutro, nel primo passo del suo modello: 12 pipeline in un fotogramma.
+## (25 ottobre, sera: l'avvio dell'oblò da 32 e gli 8 "draw" di lei all'oblò sono corretti.)
+## (il primo effetto a metà partita, il gorgo dello scarico, probabilmente come primo trasparente disegnato qui: 13 pipeline in un
+## fotogramma della schermata di caricamento qualunque effetto venga primo, anche dopo fotogrammi vuoti e senza luci;
+## prima le compilava in gioco quando compariva. 6 novembre)
+const NOTI := {"lei: Medusa": 12, "effetto Gorgo": 13}
 
 var _ok := 0
 var _ko := 0
@@ -50,11 +48,6 @@ func check(cond: bool, msg: String) -> void:
 	else:
 		_ko += 1
 		print("  KO  ", msg)
-
-
-## La camera di prova guarda i pezzi (falso: è girata dall'altra parte, e le pipeline si preparano nei thread).
-func _guarda(r: RiscaldamentoShader) -> bool:
-	return r._camera_prova != null and is_instance_valid(r._camera_prova) and absf(r._camera_prova.rotation.y) < 0.1
 
 
 func _conta() -> Array:
@@ -75,8 +68,7 @@ func _run() -> void:
 	# "canvas": senza, la scena di morte le compilava al primo morso, passo 7; sonda del 17 dicembre: nel gioco, dopo
 	# titolo, caricamento e HUD, alla prima morte 0 "canvas", 0 "surface", 0 "draw")
 	get_tree().change_scene_to_file(TITOLO)
-	# (60 fotogrammi: il titolo nuovo su llvmpipe è lento, e le sue pipeline nascono nei primi)
-	for i in 60:
+	for i in 300:
 		await get_tree().process_frame
 	var caricamento := (load(CARICAMENTO) as PackedScene).instantiate()
 	# (verso una scena vuota, e senza entrarci: la sala non serve, e il test continua sopra la schermata)
@@ -97,10 +89,6 @@ func _run() -> void:
 	cam.make_current()
 
 	print("1. Il riscaldamento dietro la schermata di caricamento")
-	# (i campioni delle squadre li compila test_campioni_squadre, una cartella per volta)
-	RiscaldamentoShader.senza_squadre = true
-	# (fino in fondo: qui si guarda che dopo non ne nasca nessuna, non quanto si aspetta)
-	RiscaldamentoShader.col_tetto = false
 	var r := RiscaldamentoShader.new()
 	add_child(r)
 	# (la barra della schermata segue il riscaldamento, come per la sala)
@@ -110,10 +98,9 @@ func _run() -> void:
 	var n := 0
 	var t0 := Time.get_ticks_msec()
 	while not r.concluso and Time.get_ticks_msec() - t0 < 1200000:
-		var guardava := _guarda(r)
 		await get_tree().process_frame
 		var ora := _conta()
-		var bloccano := int(ora[1] - prima[1] + (ora[0] - prima[0] if guardava and _guarda(r) else 0))
+		var bloccano := int(ora[0] - prima[0] + ora[1] - prima[1])
 		prima = ora
 		n += 1
 		if bloccano > AL_PIU and NOTI.has(r.pezzo) and bloccano <= int(NOTI[r.pezzo]):
@@ -164,7 +151,7 @@ func _run() -> void:
 	var s := int(c[0] - prima[0])
 	var d := int(c[1] - prima[1])
 	check(o.lei != null and o.lei.visible, "lei si vede dietro il vetro")
-	check(s == 0 and d <= NOTI_DRAW["oblò"], "nessuna compilazione nuova che blocca quando compare (surface %d, draw %d, note %d; in sottofondo %d)" % [s, d, NOTI_DRAW["oblò"], int(c[2] - prima[2])])
+	check(s == 0 and d == 0, "nessuna compilazione che blocca quando compare (surface %d, draw %d; in sottofondo %d)" % [s, d, int(c[2] - prima[2])])
 	o.queue_free()
 	giocatore.queue_free()
 	cam.make_current()
@@ -180,7 +167,6 @@ func _run() -> void:
 		await get_tree().process_frame
 	prima = _conta()
 	var posti := 0
-	var bloccate := 0
 	var dove := []
 	var x := 0.0
 	while x < sala.lunghezza():
@@ -192,11 +178,10 @@ func _run() -> void:
 		var ora := _conta()
 		if ora[0] != prima[0] or ora[1] != prima[1]:
 			dove.append("s %.0f: surface %d, draw %d" % [x, ora[0] - prima[0], ora[1] - prima[1]])
-			bloccate += int(ora[0] - prima[0] + ora[1] - prima[1])
 		prima = ora
 		posti += 1
 		x += 15.0
-	check(bloccate <= NOTI_DRAW["tunnel"], "lungo il tunnel (%d punti) nessuna compilazione nuova che blocca%s" % [posti, "" if dove.is_empty() else ": " + ", ".join(dove.slice(0, 8))])
+	check(dove.is_empty(), "lungo il tunnel (%d punti) nessuna compilazione che blocca%s" % [posti, "" if dove.is_empty() else ": " + ", ".join(dove.slice(0, 8))])
 
 	print("4. Nel tunnel col giocatore vero: a s 133 ti giri, lei riemerge dietro e la spruzzi")
 	# (misura del 28 ottobre, prima di LeiTunnel.prepara: 16 "draw" quando riemergeva)
@@ -229,9 +214,8 @@ func _run() -> void:
 		g.teleport(piedi, atan2(-dir_lei.x, -dir_lei.z), atan2(dir_lei.y, Vector2(dir_lei.x, dir_lei.z).length()))
 		await get_tree().process_frame
 	c = _conta()
-	check(int(c[0] - prima[0]) == 0 and int(c[1] - prima[1]) <= NOTI_DRAW["riemerge"],
-		"ti giri e lei riemerge dietro: nessuna compilazione nuova che blocca (surface %d, draw %d, note %d; in sottofondo %d)" % [
-			c[0] - prima[0], c[1] - prima[1], NOTI_DRAW["riemerge"], c[2] - prima[2]])
+	check(int(c[0] - prima[0]) == 0 and int(c[1] - prima[1]) == 0,
+		"ti giri e lei riemerge dietro: nessuna compilazione che blocca (surface %d, draw %d; in sottofondo %d)" % [c[0] - prima[0], c[1] - prima[1], c[2] - prima[2]])
 	var colpi := [0.0]
 	(viso as WaterHitbox).water_hit.connect(func(l: float, _p: Vector3, _d: Vector3) -> void: colpi[0] += l)
 	var spruzzava := false
@@ -335,7 +319,7 @@ func _run() -> void:
 	var canvas := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS) - canvas_prima)
 	check(is_instance_valid(morte) and morte.find_children("*", "JumpscareGlitch", true, false).size() == 1,
 		"la scena di morte della medusa, col jumpscare")
-	check(int(c[0] - prima[0]) == 0 and int(c[1] - prima[1]) == 0 and canvas <= NOTI_DRAW["morte"],
+	check(int(c[0] - prima[0]) == 0 and int(c[1] - prima[1]) == 0 and canvas == 0,
 		"dalla presa al nero nessuna compilazione che blocca (surface %d, draw %d, canvas %d; in sottofondo %d)" % [c[0] - prima[0], c[1] - prima[1], canvas, c[2] - prima[2]])
 	# (la scena di morte si toglie prima che finisca: la ripartenza ricaricherebbe la scena del test)
 	if is_instance_valid(morte):

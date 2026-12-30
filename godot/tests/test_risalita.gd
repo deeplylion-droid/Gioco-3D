@@ -39,7 +39,7 @@ func _run() -> void:
 	var imbarco := ris.get_node(^"Fiume/Marker/Imbarco") as Node3D
 	p.teleport(ingresso.global_position, 0.0, 0.0)
 	await _secondi(0.3)
-	check(await _cammina(preload("res://scripts/risalita/fiume_gioco.gd").fila_a_piedi().map(func(q: Vector3) -> Vector3: return (ris.get_node(^"Fiume") as Node3D).to_global(q)) + [imbarco.global_position], 30.0), "dall'ingresso si arriva all'imbarco (%s)" % str(p.global_position))
+	check(await _cammina([(ris.get_node(^"Fiume/Marker/FineFila") as Node3D).global_position, imbarco.global_position], 30.0), "dall'ingresso si arriva all'imbarco (%s)" % str(p.global_position))
 	# (lo squalo del fiume, build 0.5.0, lo prova test_squalo_strada: qui la strada senza)
 	fiume.squalo_attivo = false
 	fiume.sali(p)
@@ -50,8 +50,7 @@ func _run() -> void:
 	(fiume.get_node(^"Paratia3") as ParatiaFiume).a_destra = false
 	var ev := {"fuori": false}
 	fiume.uscito.connect(func(): ev.fuori = true, CONNECT_ONE_SHOT)
-	# (dal 24 dicembre il giro dura 125 s, con le soste e la Galleria: test_tempo_fiume)
-	for i in 60 * 170:
+	for i in 60 * 90:
 		await get_tree().physics_frame
 		if ev.fuori:
 			break
@@ -71,8 +70,6 @@ func _run() -> void:
 	var tappe: Array[Vector3] = [porta.global_position + porta.global_basis.z * 0.8, porta.global_position - porta.global_basis.z * 1.5,
 		inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(0.0, 0, 0.0)),
 		inf.to_global(Vector3(-2.2, 0, -2.4))]
-	if LabirintoCieli.attivo:      # (la porta sta oltre il labirinto dei cieli)
-		tappe.assign(LabirintoCieli.a_piedi().map(func(q: Vector3) -> Vector3: return (ris.get_node(^"Fiume") as Node3D).to_global(q)) + tappe)
 	check(await _cammina(tappe, 40.0), "dall'approdo si entra nell'infermeria (%s)" % str(p.global_position))
 	# la porta nord resta chiusa finché non colpisci il pulsantone (richiesta dell'utente del 25 ottobre)
 	var fuori: Array[Vector3] = [inf.to_global(Vector3(-2.2, 0, -3.8))]
@@ -86,7 +83,6 @@ func _run() -> void:
 	var indietro: Array[Vector3] = [inf.to_global(Vector3(-0.5, 0, -0.5))]
 	await _cammina(indietro, 5.0)
 	inf.get_node(^"Interruttore").set(&"powered", true)
-	inf.call(&"_su_keycard", null)   # (la porta è in due tempi: la keycard la spalanca, test_infermeria_gioco)
 	for i in 200:
 		await get_tree().physics_frame
 	check(await _cammina(fuori, 20.0), "col pulsantone colpito la porta nord è aperta e se ne esce (%s)" % str(p.global_position))

@@ -60,13 +60,10 @@ static func avvia(albero: SceneTree, poi := "") -> LettoreSpot:
 
 
 func _ready() -> void:
-	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta_dopo(self, &"spot")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_dati = JSON.parse_string(FileAccess.get_file_as_string(INQUADRATURE))
 	if video == null and ResourceLoader.exists(VIDEO):
-		# (dalla seconda partita, se lei ti ha già preso, la settima sedia non è vuota)
-		video = load(SecondaVolta.spot(VIDEO, not Game.is_automated()))
+		video = load(VIDEO)
 	_video.stream = video
 	_vhs.visible = _effetto(_vhs, SHADER_VHS, "")
 	if _effetto(_occhio, SHADER_OCCHIO, SCRIPT_OCCHIO):

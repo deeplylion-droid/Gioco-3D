@@ -17,8 +17,6 @@ signal paused_changed(is_paused: bool)
 const ATTESA_MASSIMA := 30.0
 ## Dopo quanti secondi di attesa dei caricamenti, prima di un cambio di scena, si mostra la spia del caricamento.
 const ATTESA_SPIA := 1.5
-## Dopo una presa si aspetta a occhi chiusi, con lei che canta (DeathSequence): la spia solo se è davvero lunga.
-const ATTESA_SPIA_CULLATO := 12.0
 ## Il nome della scena vuota fra un livello e l'altro (cambia_scena_in_due_tempi).
 const SCENA_VUOTA := &"CambioDiScena"
 const SCENE_DEMO := "res://scenes/sala_principale.tscn"
@@ -31,7 +29,7 @@ const SCENE_ALBUM := "res://scenes/ui/album_polaroid.tscn"
 ## Al primo avvio (nessun user://settings.cfg) parte con questo preset dell'addon grafica.
 @export var first_run_preset := "alto"
 
-var _overlay: Pausa
+var _overlay: CanvasLayer
 ## I caricamenti nel thread chiesti con carica_in_thread() in questa partita: all'uscita si aspetta che
 ## finiscano, e poi ancora un po'.
 var _caricamenti: PackedStringArray = []
@@ -55,9 +53,6 @@ func _ready() -> void:
 	# (il segno della sessione aperta: rimasto dalla volta prima vuol dire una chiusura di colpo, e il titolo propone
 	# l'avvio sicuro; si cancella all'uscita normale)
 	AvvioSicuro.all_avvio()
-	AvvioSicuro.torna_a_vulkan(get_tree())
-	# Il joypad che si stacca mentre lo si usa mette in pausa.
-	Input.joy_connection_changed.connect(_joypad_cambiato)
 	# La X della finestra passa da esci() (NOTIFICATION_WM_CLOSE_REQUEST in _notification).
 	get_tree().auto_accept_quit = false
 	_build_overlay()
@@ -69,8 +64,6 @@ func _ready() -> void:
 		Grafica.valori["qualita_provata"] = false
 	# Contatore delle prestazioni (F3), spento all'avvio.
 	add_child(load("res://scripts/ui/fps_counter.gd").new())
-	# Il suono della scelta che si sposta e l'accento ottone o rosso, per ogni schermata.
-	add_child.call_deferred(load("res://scripts/ui/stile/interfaccia.gd").new())
 	# Aberrazione cromatica più leggera di quella dell'addon (frange colorate ai bordi).
 	var post := Grafica.get_node_or_null(^"PostProcessing")
 	if post and post.get_child_count() > 0 and post.get_child(0) is CanvasItem:
@@ -87,67 +80,12 @@ var ritardo_thread_test := 0.0
 var _richiesto_ms := {}
 
 
-## Quante scene e mesh si danno insieme al caricamento nel thread: i thread del pool meno due. Un caricamento che trova uno shader ancora
-## da compilare tiene fermo quello shader finché il pool non l'ha compilato; se tutti i thread del pool sono caricamenti che vogliono lo
-## stesso shader, nessuno resta a compilarlo e il gioco si ferma per sempre, principale compreso (docs/tecnico/thread/LEGGIMI.md, quinta
-## regola; visto il 25 dicembre con 4 thread e la cache degli shader vuota). Le altre aspettano in fila.
-var insieme := maxi(1, _thread_del_pool() - 2)
-## Le richieste in attesa, [percorso, tipo], nell'ordine in cui sono arrivate, e quante volte è stato chiesto ogni percorso.
-var _in_fila: Array = []
-var _volte := {}
-## I percorsi della fila già dati al thread e non ancora finiti: quando (ms).
-var _dati := {}
-## Un file che resta in caricamento più di così non tiene più il suo posto: gli altri vanno avanti.
-const POSTO_MS := 20000
-
-
-static func _thread_del_pool() -> int:
-	var n := int(ProjectSettings.get_setting("threading/worker_pool/max_threads", -1))
-	return n if n > 0 else OS.get_processor_count()
-
-
-## Vero per i file che possono contenere mesh e materiali: solo quelli possono aspettare uno shader.
-static func _con_shader(percorso: String, tipo: String) -> bool:
-	return tipo != "VoxelGIData" and percorso.get_extension().to_lower() in ["tscn", "scn", "glb", "gltf", "res", "tres", "obj", "mesh", "material"]
-
-
-func _quanti_dati() -> int:
-	for p: String in _dati.keys():
-		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_IN_PROGRESS or Time.get_ticks_msec() - int(_dati[p]) > POSTO_MS:
-			_dati.erase(p)
-	return _dati.size()
-
-
-## Dà al thread le richieste in fila, finché ce ne stanno.
-func _manda_avanti() -> void:
-	while not _in_fila.is_empty() and _quanti_dati() < insieme:
-		var e: Array = _in_fila.pop_front()
-		for i in int(_volte[e[0]]):
-			ResourceLoader.load_threaded_request(e[0], e[1])
-		_volte.erase(e[0])
-		_dati[e[0]] = Time.get_ticks_msec()
-
-
-func _chiedi_al_thread(percorso: String, tipo: String) -> Error:
-	if _volte.has(percorso):
-		_volte[percorso] += 1
-		return OK
-	if not _con_shader(percorso, tipo) or ResourceLoader.has_cached(percorso) \
-			or ResourceLoader.load_threaded_get_status(percorso) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		return ResourceLoader.load_threaded_request(percorso, tipo)
-	_volte[percorso] = 1
-	_in_fila.append([percorso, tipo])
-	_manda_avanti()
-	return OK
-
-
-## ResourceLoader.load_threaded_request, ricordando il percorso, per esci(), e non più di [member insieme] scene per volta: finché è in fila,
-## [method stato_thread] dice «in corso» (ResourceLoader no: lo stato si chiede sempre di qui). Mentre si esce non comincia niente
+## ResourceLoader.load_threaded_request, ricordando il percorso, per esci(). Mentre si esce non comincia niente
 ## (ERR_UNAVAILABLE): un caricamento partito durante l'attesa di esci() resterebbe a metà all'uscita.
 func carica_in_thread(percorso: String, tipo := "") -> Error:
 	if uscendo:
 		return ERR_UNAVAILABLE
-	var err := _chiedi_al_thread(percorso, tipo)
+	var err := ResourceLoader.load_threaded_request(percorso, tipo)
 	if err == OK and not _caricamenti.has(percorso):
 		_caricamenti.append(percorso)
 	if err == OK and not _richiesto_ms.has(percorso):
@@ -159,11 +97,9 @@ func carica_in_thread(percorso: String, tipo := "") -> Error:
 
 ## Lo stato di un caricamento chiesto con [method carica_in_thread], come ResourceLoader.load_threaded_get_status.
 ## Con [member ritardo_thread_test] (solo i test: un PC lento) risulta in corso finché non è passato quel ritardo
-## dalla richiesta. In [param progresso], se c'è, quanto è avanti (0-1).
-func stato_thread(percorso: String, progresso := []) -> ResourceLoader.ThreadLoadStatus:
-	if _volte.has(percorso):
-		return ResourceLoader.THREAD_LOAD_IN_PROGRESS
-	var st := ResourceLoader.load_threaded_get_status(percorso, progresso)
+## dalla richiesta.
+func stato_thread(percorso: String) -> ResourceLoader.ThreadLoadStatus:
+	var st := ResourceLoader.load_threaded_get_status(percorso)
 	if ritardo_thread_test > 0.0 and st == ResourceLoader.THREAD_LOAD_LOADED \
 			and Time.get_ticks_msec() - int(_richiesto_ms.get(percorso, 0)) < ritardo_thread_test * 1000.0:
 		return ResourceLoader.THREAD_LOAD_IN_PROGRESS
@@ -175,12 +111,6 @@ func stato_thread(percorso: String, progresso := []) -> ResourceLoader.ThreadLoa
 ## degli acquari: 15-27 ms di fisica dei corpi nuovi prima del suo primo passo; sonda del tunnel del 9 novembre).
 var _inizio_fotogramma := 0
 var _in_fisica := false
-
-
-func _joypad_cambiato(_d: int, collegato: bool) -> void:
-	if not collegato and Tasti.usa_joypad() and is_instance_valid(GameState.player) and not get_tree().paused:
-		_avviso_pausa = "Joypad scollegato"
-		set_paused(true)
 
 
 func _su_fisica() -> void:
@@ -201,8 +131,6 @@ func ms_nel_fotogramma() -> float:
 
 
 func _process(_delta: float) -> void:
-	if not _in_fila.is_empty():
-		_manda_avanti()
 	# l'ultimo caricamento nel thread è appena finito: da qui aspetta_caricamenti() conta 1 s e 30 fotogrammi
 	if _caricamenti_vivi and not caricamenti_in_corso():
 		_caricamenti_vivi = false
@@ -212,8 +140,6 @@ func _process(_delta: float) -> void:
 
 ## Vero se uno dei caricamenti chiesti con carica_in_thread() è ancora in corso nel thread.
 func caricamenti_in_corso() -> bool:
-	if not _in_fila.is_empty():
-		return true
 	for percorso in _caricamenti:
 		if ResourceLoader.load_threaded_get_status(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			return true
@@ -224,7 +150,8 @@ func caricamenti_in_corso() -> bool:
 ## [param sala] si ferma (non comincia altro) e si aspetta, fotogramma per fotogramma, che i caricamenti nel thread siano
 ## finiti e che il livello non abbia lavori a metà ([param sala].lavori_in_corso(): la torre che si prepara nascosta), al
 ## massimo [param massimo] s; poi ancora [param disegnati] fotogrammi disegnati. I risultati restano a chi li ha chiesti: la
-## sala ricaricata li richiede e li trova pronti. Dopo [constant ATTESA_SPIA] s si vede che il gioco sta caricando (nero) finché la scena non cambia. Restituisce i secondi di attesa.
+## sala ricaricata li richiede e li trova pronti. Dopo [constant ATTESA_SPIA] s si vede che il gioco sta caricando (nero e la
+## spia della schermata di caricamento) finché la scena non cambia. Restituisce i secondi di attesa.
 ## Crash della v0.3.14 dopo il primo spavento (25 ottobre): quando lei ti prende alla fossa la torre si sta ancora caricando
 ## nel thread (da quando si apre la serranda), e la sala veniva liberata e ricaricata, di seguito sul thread principale,
 ## mentre il thread caricava le risorse della torre.
@@ -251,9 +178,7 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 				libero_f = Engine.get_process_frames()
 			if not occupato or (Time.get_ticks_msec() - libero_ms >= 1000 and Engine.get_process_frames() - libero_f >= 30):
 				break
-		# (a occhi chiusi non serve niente: la luce di chi ti porta va avanti e indietro finché il mondo non c'è)
-		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0 and not DeathSequence.culla() \
-				and not Dissolvenza.presente(get_tree()):
+		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0:
 			spia = _mostra_attesa()
 		await get_tree().process_frame
 	var attesa := (Time.get_ticks_msec() - t0) / 1000.0
@@ -274,14 +199,6 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 ## scena nuova si costruiva mentre la vecchia c'era ancora: memoria video della sala ridotta da 1789 a 2427 MB, in due tempi
 ## al più 1887 (docs/report/crash_spavento). Chi la chiama tiene lo schermo nero.
 func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
-	# i file che la sala legge entrando li ha già in memoria quella che se ne va: si tengono fino a quella nuova, che se no li rilegge
-	# tutti dal disco (non costano memoria: li usano tutte e due, e non ci sono mai insieme)
-	var a_pezzi := CodaSala.anche_ripartenze and pacchetto.resource_path == GameState.SCENA_SALA
-	var tenuti: Array[Resource] = []
-	if a_pezzi:
-		for f in AnticipoElenco.FILE:
-			if ResourceLoader.has_cached(f):
-				tenuti.append(load(f))
 	var vuota := Node.new()
 	vuota.name = SCENA_VUOTA
 	var pacchetto_vuoto := PackedScene.new()
@@ -297,21 +214,10 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 			await RenderingServer.frame_post_draw
 	if uscendo:
 		return
-	if a_pezzi and get_tree().current_scene:
-		# (a pezzi, come entrando dalla schermata di caricamento: tutta insieme erano 1-2 s fermi)
-		var albero := get_tree()
-		var ferma := albero.paused
-		albero.paused = true
-		albero.current_scene.queue_free()
-		albero.current_scene = null
-		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA)
-		albero.paused = ferma
-		tenuti.clear()
-		return
 	get_tree().change_scene_to_packed(pacchetto)
 
 
-## Nero sopra tutto, senza lucine e senza parole (la lucina rossa con «Caricamento…» era il cantiere: interfaccia 1).
+## Nero sopra tutto, con la lucina rossa che pulsa e la scritta della schermata di caricamento.
 func _mostra_attesa() -> CanvasLayer:
 	var l := CanvasLayer.new()
 	l.name = "AttesaCaricamenti"
@@ -319,12 +225,31 @@ func _mostra_attesa() -> CanvasLayer:
 	l.process_mode = Node.PROCESS_MODE_ALWAYS
 	var nero := ColorRect.new()
 	nero.color = Color.BLACK
-	nero.modulate.a = 0.0
 	nero.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nero.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	l.add_child(nero)
+	var riga := HBoxContainer.new()
+	riga.add_theme_constant_override("separation", 12)
+	riga.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	riga.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	riga.offset_left = 84
+	riga.offset_bottom = -54
+	nero.add_child(riga)
+	var spia := Panel.new()
+	var tondo := StyleBoxFlat.new()
+	tondo.bg_color = StileMenu.ROSSO
+	tondo.set_corner_radius_all(5)
+	tondo.shadow_color = Color(StileMenu.ROSSO, 0.5)
+	tondo.shadow_size = 6
+	spia.add_theme_stylebox_override("panel", tondo)
+	spia.custom_minimum_size = Vector2(10, 10)
+	spia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	riga.add_child(spia)
+	var pulsa := spia.create_tween().set_loops()
+	pulsa.tween_property(spia, ^"modulate:a", 0.2, 0.7).set_trans(Tween.TRANS_SINE)
+	pulsa.tween_property(spia, ^"modulate:a", 1.0, 0.7).set_trans(Tween.TRANS_SINE)
+	riga.add_child(StileMenu.etichetta("Caricamento…", StileMenu.barlow(), 18, StileMenu.TESTO_SPENTO))
 	get_tree().root.add_child(l)
-	nero.create_tween().tween_property(nero, ^"modulate:a", 1.0, 0.5)
 	return l
 
 
@@ -348,14 +273,10 @@ func _togli_attesa(spia: CanvasLayer, scena: Node) -> void:
 ## dopo ATTESA_MASSIMA esce lo stesso; una seconda richiesta (la X di nuovo) esce subito.
 func esci(codice := 0) -> void:
 	if uscendo:
-		_chiudi(codice)
+		get_tree().quit(codice)
 		return
 	uscendo = true
-	# (quelli in fila non cominciano più)
-	_in_fila.clear()
-	_volte.clear()
 	AvvioSicuro.all_uscita()
-	await Interfaccia.congedo()
 	GameState.salva_contatori()
 	if not _caricamenti.is_empty():
 		# Fotogramma per fotogramma, senza bloccare il thread principale con load_threaded_get() (in prova
@@ -385,43 +306,8 @@ func esci(codice := 0) -> void:
 			f += 1
 		if not aspettati.is_empty():
 			print("Uscita: aspettati %d caricamenti nel thread (%.1f s)" % [aspettati.size(), (Time.get_ticks_msec() - t0) / 1000.0])
-	# (le impostazioni appena cambiate si scrivono a fine fotogramma)
 	await get_tree().process_frame
-	_chiudi(codice)
-
-
-## Nel gioco esportato il processo si chiude di netto, senza la pulizia finale del motore: lì, ogni tanto, la memoria
-## risulta rovinata e il giocatore vedrebbe un errore uscendo (codice 134: docs/tecnico/codice_134.md). A questo punto è
-## già tutto sul disco. Spento, si esce come sempre.
-static var uscita_netta := true
-## Solo per test_uscita_netta: di netto anche senza essere il gioco esportato.
-static var forza_uscita_netta := false
-
-
-## Di netto solo per chi gioca: non nei test, nelle prove con argomenti (la CI legge il codice d'uscita), con un codice
-## d'errore, né quando il gioco deve ripartire da solo (l'avvio sicuro: lo fa la chiusura normale).
-func _esce_di_netto(codice: int) -> bool:
-	if codice != 0 or OS.is_restart_on_exit_set():
-		return false
-	return forza_uscita_netta or uscita_netta and OS.has_feature("template") and not is_automated() \
-			and DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().is_empty()
-
-
-func _chiudi(codice: int) -> void:
-	# (chi salva con un attimo di ritardo, mentre si muove un cursore: adesso)
-	if Audio._salvataggio_pendente > 0.0:
-		Audio.salva_impostazioni()
-	if Grafica._salvataggio_pendente:
-		Grafica.salva()
-	if not _esce_di_netto(codice):
-		get_tree().quit(codice)
-		return
-	AudioServer.set_bus_mute(0, true)
-	AvvioSicuro.all_uscita()
-	for f in get_tree().root.find_children("*", "FotoDelLuogo", true, false):
-		(f as FotoDelLuogo).chiudi_compito()
-	if OS.kill(OS.get_process_id()) != OK:
-		get_tree().quit(codice)
+	get_tree().quit(codice)
 
 
 func _sync_water_quality() -> void:
@@ -434,12 +320,7 @@ func _sync_water_quality() -> void:
 
 ## Vero nelle prove automatiche (test e screenshot lanciati con --script).
 static func is_automated() -> bool:
-	return not come_nel_gioco and OS.get_cmdline_args().has("--script")
-
-
-## Vero solo nella prova della strada intera (tests/test_strada_080.gd): anche se gira con --script, tutto quello che di solito si
-## spegne nei test (il Regista, «Ti cerca», i gesti delle mani, il risveglio) resta acceso come per chi gioca.
-static var come_nel_gioco := false
+	return OS.get_cmdline_args().has("--script")
 
 
 func open_options() -> void:
@@ -449,10 +330,8 @@ func open_options() -> void:
 	_menu_layer = load("res://addons/grafica/menu_opzioni.tscn").instantiate()
 	add_child(_menu_layer)
 	var menu := _menu_layer.get_node(^"Menu")
-	_overlay.scopri(true)
 	menu.chiuso.connect(func():
 		_menu_layer = null
-		_overlay.scopri(false)
 		if get_tree().paused:
 			_overlay.visible = true
 			_resume_button.grab_focus.call_deferred())
@@ -503,7 +382,6 @@ func return_to_title() -> void:
 	# (nero subito: il titolo entra dal nero; in mezzo la scena vuota, così la sala è liberata prima che il titolo si carichi)
 	Dissolvenza.di(get_tree()).nero()
 	set_paused(false)
-	await Interfaccia.congedo()
 	# (i contatori della partita su disco prima di azzerare: Continua li ritrova)
 	GameState.salva_contatori()
 	GameState.reset_progress()
@@ -524,10 +402,6 @@ func release_mouse() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-## La riga sopra le voci della prossima pausa («Joypad scollegato»).
-var _avviso_pausa := ""
-
-
 func is_paused() -> bool:
 	return get_tree().paused
 
@@ -536,12 +410,11 @@ func set_paused(value: bool) -> void:
 	if get_tree().paused == value:
 		return
 	get_tree().paused = value
+	_overlay.visible = value
 	if value:
 		release_mouse()
-		_overlay.apri(_avviso_pausa)
-		_avviso_pausa = ""
+		_resume_button.grab_focus.call_deferred()
 	else:
-		_overlay.chiudi()
 		if is_instance_valid(_menu_layer):
 			_menu_layer.queue_free()
 			_menu_layer = null
@@ -567,10 +440,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if get_tree().paused and not _overlay.visible:
 			return  # in pausa per altro (Polaroid)
-		if get_tree().paused:
-			riprendi()
-		else:
-			set_paused(true)
+		set_paused(not get_tree().paused)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed and not get_tree().paused:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -593,61 +463,40 @@ func _notification(what: int) -> void:
 			set_paused(true)
 
 
-## La pausa (scripts/ui/menu/pausa.gd): l'acqua che sale, le voci, e chi ti viene a vedere.
 func _build_overlay() -> void:
-	_overlay = Pausa.new()
-	add_child(_overlay)
-	_resume_button = _overlay.voce(&"riprendi")
-	_overlay.riprendi_chiesto.connect(riprendi)
-	_overlay.scelta.connect(_su_voce_pausa)
-
-
-func _su_voce_pausa(v: StringName) -> void:
-	match v:
-		&"polaroid": open_album()
-		&"opzioni": open_options()
-		&"comandi": open_controls()
-		&"titolo": _chiedi_uscita("Torna al titolo", return_to_title)
-		&"esci": _chiedi_uscita("Esci dal gioco", esci)
-
-
-## Riprendi, «Rimani», Esc e Start: l'acqua cala e il gioco riparte a schermo libero.
-func riprendi() -> void:
-	if not get_tree().paused:
-		return
-	if _overlay.dice_rimani():
-		Traguardi.dai(&"rimani")
-	var ferma: float = _overlay.da_quanto_aperta()
-	await _overlay.cala()
-	set_paused(false)
-	if ferma >= PastelloCheRotola.DOPO and GameState.luci == GameState.Luci.BLACKOUT and not Interfaccia.memoria.has("pastello") \
-			and not Regista.lei_comanda() and PastelloCheRotola.rotola(GameState.player):
-		Interfaccia.memoria["pastello"] = true
-
-
-## Prima di andarsene: da quanto si è salvato, col fuoco su No. Senza niente da perdere non si chiede.
-func _chiedi_uscita(cosa: String, poi: Callable) -> void:
-	var quando := float(GameState.snapshot.get("time", 0.0))
-	if is_automated() or GameState.snapshot.is_empty() or is_instance_valid(_menu_layer):
-		poi.call()
-		return
+	_overlay = CanvasLayer.new()
+	_overlay.name = "PauseOverlay"
+	_overlay.layer = 100
 	_overlay.visible = false
-	var salvato := String(GameState.snapshot.get("checkpoint", "")) != "inizio"
-	var nota := da_quanto(Time.get_unix_time_from_system() - quando) if salvato else Lingua.t("Non hai ancora salvato.")
-	var d: CanvasLayer = load("res://scripts/ui/menu/domanda_menu.gd").new(cosa + "?", nota)
-	_menu_layer = d
-	add_child(d)
-	d.connect(&"risposta", func(si: bool):
-		_menu_layer = null
-		_overlay.visible = get_tree().paused
-		_resume_button.grab_focus.call_deferred()
-		if si:
-			poi.call())
+	add_child(_overlay)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay.add_child(center)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	center.add_child(col)
+	var label := Label.new()
+	label.text = "PAUSA"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 34)
+	col.add_child(label)
+	_resume_button = _menu_button(col, "Riprendi", func(): set_paused(false))
+	_menu_button(col, "Polaroid", open_album)
+	_menu_button(col, "Opzioni", open_options)
+	_menu_button(col, "Comandi", open_controls)
+	_menu_button(col, "Torna al titolo", return_to_title)
+	_menu_button(col, "Esci dal gioco", func(): esci())
 
 
-## «Hai salvato 40 secondi fa.», in parole.
-static func da_quanto(secondi: float) -> String:
-	var s := maxi(1, roundi(secondi))
-	if s < 90:
-		return Lingua.t("Hai salvato %d secondi fa.") % s if s > 1 else Lingua.t("Hai appena salvato.")
-	return Lingua.t("Hai salvato %d minuti fa.") % roundi(s / 60.0)
+func _menu_button(parent: Control, text: String, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(280, 46)
+	b.add_theme_font_size_override("font_size", 20)
+	b.pressed.connect(action)
+	parent.add_child(b)
+	return b

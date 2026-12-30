@@ -14,15 +14,11 @@ const CARTELLA := "res://assets/prova/"
 ## partenza ha fatto le parti fino alla sua.
 const FATTI := {
 	"interni": {
-		"SogliaApertura": {"fatta": true},
 		"Interni": {"armadietto": true, "docce": true, "tornello": true},
-		"Interni/DocceNote": {"fatto": true},
-		"Interni/CorridoioVivo": {"fatte": 1},
 		"Interni/Meccanismi/PulsanteTornello": {"powered": true},
 		"Interni/Meccanismi/Saracinesca": {"latched": true, "open": 1.0},
 	},
 	"piscina": {
-		"Gioco/SogliaSala": {"fatta": true},
 		"Piscina/Pozza": {"fill": 0.0, "mix": {}},
 		"Piscina/PulsantePortello": {"powered": true},
 		"Piscina/SvuotaPiscina": {"attivo": true},
@@ -45,9 +41,6 @@ const FATTI := {
 		"Gioco/PortaSalaPompeInterni": {"aperta": true, "bloccata": false},
 	},
 	"risalita": {
-		# (0.8.0) le rapide finite: le due porte restano chiuse alle spalle
-		"60_rapide_innesto/PortaRapide/Porta": {"aperta": false, "bloccata": true},
-		"60_rapide_innesto/PortaUscita/Porta": {"aperta": false, "bloccata": true},
 		"Risalita/Fiume/FiumeLento": {"arrivato": true},
 		"Risalita/Infermeria/Negatoscopio": {"con_radiografia": true},
 		"Risalita/Infermeria/Interruttore": {"powered": true},
@@ -62,8 +55,6 @@ const FATTI := {
 	"magazzino": {
 		"Tecnici/Logica/LettoreTessera": {"aperto": true},
 		"Tecnici/Logica/SerrandaMagazzino": {"aperta": true, "latched": true, "open": 1.0},
-		# (0.8.0) la tessera rubata e già ripresa nel deposito dei premi (TesseraRubata.Stato.RIPRESA)
-		"Risalita/Deposito/Tessera": {"stato": 2},
 	},
 	"sala_buio": {
 		"Gioco/LeiSbuca": {"finita": true},
@@ -87,8 +78,6 @@ const POLAROID := {
 	"sala_buio": ["p14"],
 	"torre": ["Polaroid10", "p12"],
 }
-## Gli oggetti che entrano nel livello solo quando ci si avvicina.
-const ARRIVANO_DOPO := ["Tecnici/AgnellinoScala"]
 const PARTI := ["interni", "piscina", "tecnici", "pompe", "risalita", "pozze", "magazzino", "sala_buio", "torre"]
 
 ## Le partenze: le parti fatte prima (quante di [constant PARTI]), il checkpoint (percorso dalla scena del livello), se
@@ -98,8 +87,6 @@ const PARTENZE := {
 	# (0.4.0) la sala pompe con le pompe da riavviare: si vede la lezione dopo la leva
 	"sala_pompe": {"fatte": 3, "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSalaPompe", "prima_del_risveglio": true},
 	"risalita": {"fatte": 4, "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointT7Inizio"},
-	# (0.8.0) appena oltre la porta di L1; la zona la monta l'innesto
-	"rapide": {"fatte": 4, "checkpoint": "60_rapide_innesto/Rapide/Ripartenza81", "rapide": true},
 	# (la P13 sta nel corridoio della scala verso il fiume, prima del capannone: chi parte dal fiume ci è già passato)
 	"fiume": {"fatte": 4, "checkpoint": "Risalita/Fiume/Checkpoint/CheckpointIngresso", "polaroid": ["p13"]},
 	# (0.4.0) all'ingresso della stanza delle pozze, con fiume e infermeria fatti e l'enigma da fare
@@ -110,24 +97,6 @@ const PARTENZE := {
 	"torre": {"fatte": 8, "checkpoint": "SalaTorre/Checkpoint_portone", "torre": true},
 	"inseguimento": {"fatte": 9, "checkpoint": "SalaTorre/Checkpoint_fondo", "torre": true},
 	"tunnel": {"fatte": 9, "checkpoint": "SalaSottomarino/Checkpoint_6", "torre": true, "tunnel": true},
-}
-
-## (0.8.0) Le partenze dentro zone che si costruiscono solo arrivandoci: lo stato di un'altra partenza ("da"), con gli oggetti che
-## cambiano, e il checkpoint, l'ordine e il posto che il gioco salva lì.
-const DERIVATE := {
-	# in cima alla tribuna, appena usciti dal teatro d'ombre (VascaShow, tappa tribuna)
-	"vasca_show": {"da": "passerella", "checkpoint": "show_tribuna", "ordine": 156, "posto": Vector3(-48.0, 2.62, 20.2), "giro": 0.0,
-		"oggetti": {"Risalita/ZonaVasca/VascaShow": {"tappa": "tribuna"}}},
-	# giù dallo scivolo dei pacchi: il bambino ha la tessera, il lettore e la serranda aspettano
-	"deposito": {"da": "sala_buio", "checkpoint": "Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCanyon", "ordine": 162,
-		"posto": Vector3(-26.1, -4.58, 28.8), "giro": 0.0,
-		"oggetti": {
-			"Tecnici/Logica/LettoreTessera": {"aperto": false},
-			"Tecnici/Logica/SerrandaMagazzino": {"aperta": false, "latched": false, "open": 0.0},
-			"Risalita/Deposito/Tessera": {"stato": 1},
-		},
-		# (la stanza si costruisce nuova; lui si sposta fra i peluche da solo)
-		"senza": "Risalita/Deposito/Zona/"},
 }
 
 var level: Node
@@ -161,10 +130,6 @@ func _run() -> void:
 			continue
 		print("== ", id)
 		await _partenza(id, PARTENZE[id])
-	for id: String in DERIVATE:
-		if solo.is_empty() or id in solo:
-			print("== ", id)
-			_derivata(id, DERIVATE[id])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)
 
@@ -176,10 +141,6 @@ func _partenza(id: String, p: Dictionary) -> void:
 	GameState.reset_progress()
 	# le stanze della Risalita subito (se no si caricano solo vicino) e niente precarica a parte della torre
 	Engine.set_meta(&"risalita_subito", true)
-	if p.get("rapide", false):
-		Engine.set_meta(&"rapide_subito", true)
-	else:
-		Engine.remove_meta(&"rapide_subito")
 	get_tree().change_scene_to_file(SCENA)
 	await _aspetta_livello()
 	var fatte: int = p["fatte"]
@@ -194,7 +155,7 @@ func _partenza(id: String, p: Dictionary) -> void:
 			GameState.collect(&"polaroid", StringName(e))
 	for e in p.get("polaroid", []):
 		GameState.collect(&"polaroid", StringName(e))
-	var applicati := {}
+	var applicati := 0
 	for n in get_tree().get_nodes_in_group(&"persist"):
 		var key := GameState.persist_key(n)
 		if key in raccolti:
@@ -205,10 +166,8 @@ func _partenza(id: String, p: Dictionary) -> void:
 			var d: Dictionary = n.call(&"save_state") if n.has_method(&"save_state") else {}
 			d.merge(stati[key], true)
 			n.call(&"load_state", d)
-			applicati[key] = true
-	# (l'agnellino della scala arriva dopo, col raccordo a richiesta: il suo stato si scrive nell'istantanea)
-	var dopo: Array = stati.keys().filter(func(k): return not applicati.has(k))
-	_check(dopo.all(func(k): return k in ARRIVANO_DOPO), "%s: %d oggetti persist fatti su %d (dopo: %s)" % [id, applicati.size(), stati.size(), dopo])
+			applicati += 1
+	_check(applicati == stati.size(), "%s: %d oggetti persist fatti su %d" % [id, applicati, stati.size()])
 	var pl := GameState.player
 	pl.inventory[&"zaino_pompa"] = 1
 	if pl.water_pack:
@@ -234,41 +193,11 @@ func _partenza(id: String, p: Dictionary) -> void:
 	_check(String(GameState.snapshot.get("checkpoint", "")) == key, "%s: istantanea al checkpoint (%s)" % [id, GameState.snapshot.get("checkpoint", "")])
 	var s := GameState.snapshot.duplicate(true)
 	s["partenza_prova"] = id
-	for k in dopo:
-		s["objects"][k] = stati[k]
-	# (il Regista, la mente di lei e gli aiuti ricominciano da capo a ogni partenza: col seme scritto qui sarebbe sempre la
-	# stessa partita)
-	for k: String in (s["objects"] as Dictionary).keys():
-		if k.begins_with("/root/"):
-			(s["objects"] as Dictionary).erase(k)
 	var file := FileAccess.open(CARTELLA + id + ".json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(s, " ", false))
 	file.close()
 	print("  scritto %s%s.json (%d oggetti, %d raccolti, Polaroid %d)" % [CARTELLA, id, (s["objects"] as Dictionary).size(),
 		(s["removed"] as Array).size(), GameState.get_collected_count(&"polaroid")])
-
-
-## Un'istantanea fatta da un'altra già scritta (vedi [constant DERIVATE]).
-func _derivata(id: String, p: Dictionary) -> void:
-	var s := MenuProva.istantanea(p["da"])
-	_check(not s.is_empty(), "%s: si parte da %s" % [id, p["da"]])
-	if s.is_empty():
-		return
-	(s["objects"] as Dictionary).merge(p["oggetti"], true)
-	for k: String in (s["objects"] as Dictionary).keys():
-		if p.has("senza") and k.begins_with(p["senza"]):
-			(s["objects"] as Dictionary).erase(k)
-	var g: Dictionary = s["player"]
-	var q: Vector3 = p["posto"]
-	g["position"] = [q.x, q.y, q.z]
-	g["yaw"] = p["giro"]
-	s["checkpoint"] = p["checkpoint"]
-	s["order"] = p["ordine"]
-	s["partenza_prova"] = id
-	var file := FileAccess.open(CARTELLA + id + ".json", FileAccess.WRITE)
-	file.store_string(JSON.stringify(s, " ", false))
-	file.close()
-	print("  scritto %s%s.json (da %s, ordine %d)" % [CARTELLA, id, p["da"], p["ordine"]])
 
 
 func _aspetta_livello() -> void:

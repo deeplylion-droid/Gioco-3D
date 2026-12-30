@@ -31,8 +31,6 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	# (con le rapide la rampa F2 è murata e si passa da lì: questa è la strada di riserva, che deve restare percorribile)
-	Innesti.accendi("60_rapide_innesto", false)
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 300:
 		await get_tree().process_frame
@@ -45,9 +43,6 @@ func _run() -> void:
 			break
 		await get_tree().process_frame
 	var tec: Node3D = level.get_node("Tecnici")
-	# (il raccordo si carica a richiesta, dal pozzo in poi: qui si parte dalla sala, si mette subito)
-	(tec.get_node(^"RaccordoARichiesta") as RaccordoARichiesta).call(&"_metti")
-	await _frames(5)
 	var arredo := tec.get_node_or_null("Ambienti/Raccordo/ArredoRisalita")
 	check(arredo != null, "c'è l'arredo della strada di risalita")
 	var corpi := arredo.find_children("*", "StaticBody3D", true, false).size() if arredo else 0

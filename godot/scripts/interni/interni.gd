@@ -25,14 +25,6 @@ const LUCE_EMERGENZA_SCRIPT := preload("res://addons/grafica/luce_emergenza.gd")
 ## Secondi delle docce che si aprono da sole.
 @export var durata_docce := 6.0
 
-## Il cancelletto fra lo scafo e gli spogliatoi è aperto: si passa di lì come nella 0.6.1, e le cabine sono una strada in più.
-## Falso: il cancelletto è chiuso e si passa solo dalle cabine (docs/visione/reparti/interni.md, intervento 4).
-@export var strada_vecchia := true
-## Il regalo da scartare, la lampada della vaschetta che muore, la saracinesca che si inceppa e poi cade (accesi dalla 0.8.0).
-@export var regalo_attivo := true
-@export var vaschetta_muore := true
-@export var serranda_cade := true
-
 @onready var ambienti: Node3D = $Ambienti
 @onready var corridoio: Node3D = $Ambienti/Corridoio
 @onready var spogliatoi: Node3D = $Ambienti/Spogliatoi
@@ -56,22 +48,18 @@ var _tornello_in_giro := false
 
 
 func _ready() -> void:
-	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta_dopo(self, &"interni")
 	add_to_group(&"persist")
-	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
-	for pezzo: Callable in [MaterialiInterni.applica.bind(ambienti), KitInterni.applica.bind(ambienti, global_position), MaterialiInterni.metti_decal.bind(self),
-			_prepara_ambienti, _rastrelliera, _prepara_luci, KitInterni.accendi.bind(self), _prepara_docce, KitInterni.meccanismi.bind(self, ambienti),
-			_collega]:
-		CodaSala.fai(self, pezzo)
-
-
-func _collega() -> void:
+	MaterialiInterni.applica(ambienti)
+	MaterialiInterni.metti_decal(self)
+	_prepara_ambienti()
+	_rastrelliera()
+	_prepara_luci()
+	_prepara_docce()
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
 	passaggio_tornello.body_entered.connect(_on_passaggio_tornello)
 	trigger_docce.body_entered.connect(_on_trigger_docce)
 	trigger_armadietto.body_entered.connect(_on_trigger_armadietto)
-	CodaSala.dopo(self, _polaroid_sportello)
+	_polaroid_sportello.call_deferred()
 	if giocatore_proprio:
 		_crea_ambiente()
 		_crea_giocatore()
@@ -200,8 +188,6 @@ func _rastrelliera() -> void:
 			continue
 		var g := _gancio(ras, "Gancio_" + nome, GANCI_SALVAGENTI[nome])
 		anello.global_position -= Vector3.UP * CALO_SALVAGENTI
-		if nome == "salvagente_rastrelliera_1":
-			anello.global_position += global_basis * Vector3(0, 0, 0.16)      # fa posto al regalo
 		var c := _cordino(anello, g.global_position + Vector3.DOWN * FILO_GANCIO_R)
 		c.name = "cordino_" + nome
 		c.material_override = corda
@@ -356,12 +342,10 @@ func _polaroid_sportello() -> void:
 	add_child(punto)
 	var fuori := -INF
 	pol.visible = false   # Posa guarda le mesh visibili: la foto stessa non è il sostegno
-	# (le mesh lì attorno, una volta sola: nove raggi su tutte quelle della sala erano 90 ms)
-	var vicine := Posa.mesh_vicine(punto, AABB(pol.global_position, Vector3.ZERO).grow(3.1))
 	for u in [-0.04, 0.0, 0.04]:
 		for v in [-0.05, 0.0, 0.05]:
 			punto.global_position = pol.global_transform * Vector3(u, 0.0, v)
-			if Posa.fissa_al_muro(punto, fuori_verso, 0.0, false, [], vicine):
+			if Posa.fissa_al_muro(punto, fuori_verso, 0.0):
 				fuori = maxf(fuori, punto.global_position.dot(fuori_verso))
 	punto.queue_free()
 	pol.visible = true
@@ -396,9 +380,7 @@ func _prepara_luci() -> void:
 	for tubo in ambienti.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
 		var neon: Node3D = NEON_SCRIPT.new()
 		neon.name = String(tubo.name).replace("_tubo_sfarfalla", "_neon")
-		# SFARFALLA; quello degli spogliatoi è MORENTE: quasi sempre spento, ogni tanto ci prova. La stanza si legge con la
-		# lampada dello stanzino, il vapore delle docce e il bianco in fondo; accesa fissa era un verde piatto (25 dicembre)
-		neon.set(&"modalita", 3 if String(neon.name).begins_with("neon_spogliatoi") else 1)
+		neon.set(&"modalita", 1)          # SFARFALLA
 		neon.set(&"colore", Color(0.78, 1.0, 0.9))
 		# Il Neon va montato completo (tubo del modello + luce) PRIMA di entrare nella scena:
 		# se entra vuoto si costruisce da solo un'altra plafoniera con un'altra luce (neon doppi)
@@ -440,7 +422,7 @@ func _prepara_luci() -> void:
 		le.global_position = l.global_position
 		# La luce importata resta ma spenta (l'addon grafica la tiene già in elenco).
 		l.visible = false
-		CodaSala.dopo(self, _nascondi_lampada_addon.bind(le))
+		_nascondi_lampada_addon.call_deferred(le)
 		i += 1
 
 
@@ -487,7 +469,7 @@ func apri_docce(aperte: bool) -> void:
 
 
 func _on_trigger_docce(body: Node3D) -> void:
-	if _docce_fatte or not body is Player or has_node(^"DocceNote"):   # (col kit le docce le conduce DocceNote)
+	if _docce_fatte or not body is Player:
 		return
 	_docce_fatte = true
 	apri_docce(true)

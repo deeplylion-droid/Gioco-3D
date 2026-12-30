@@ -67,9 +67,7 @@ func _run() -> void:
 	var imbarco := level.get_node(^"Fiume/Marker/Imbarco") as Node3D
 	p.teleport(ingresso.global_position, 0.0, 0.0)
 	await _secondi(0.3)
-	var arrivato := true
-	for q: Vector3 in preload("res://scripts/risalita/fiume_gioco.gd").fila_a_piedi():
-		arrivato = arrivato and await _cammina_verso((level.get_node(^"Fiume") as Node3D).to_global(q), 25.0)
+	var arrivato := await _cammina_verso((level.get_node(^"Fiume/Marker/FineFila") as Node3D).global_position, 25.0)
 	arrivato = arrivato and await _cammina_verso(imbarco.global_position, 10.0)
 	check(arrivato, "dall'ingresso si arriva a piedi all'imbarco (%s)" % str(p.global_position))
 	# verso l'acqua: la barriera ferma
@@ -94,12 +92,10 @@ func _run() -> void:
 
 	print("2. Le pompe: la corrente porta; il getto accelera e frena")
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
-	# (build di stupore: la corrente parte piano, FiumeGiostra.PROFILO; prima 2,2 m/s dall'inizio)
-	await _secondi(2.0)
 	var x0 := fiume.s
 	await _secondi(2.0)
 	var vel := (fiume.s - x0) / 2.0
-	check(absf(vel - fiume.velocita_corrente()) < 0.2 and vel < 1.8, "va a %.2f m/s" % vel)
+	check(absf(vel - 2.2) < 0.15, "va a %.2f m/s" % vel)
 	check(absf(p.global_position.distance_to(fiume.get_node(^"Ciambella").global_position)) < 0.2, "il giocatore è sulla ciambella")
 	var dir := fiume.tratto.direzione(fiume.s)
 	_guarda_verso(-dir + Vector3(0, -0.2, 0))
@@ -152,19 +148,14 @@ func _run() -> void:
 	var preso3 := await _spara_al_bersaglio(p3)
 	check(preso3 and not p3.a_destra, "girandosi lo si colpisce: la paratia 3 si gira")
 	fiume.uscito.connect(func(): ev.fuori = true, CONNECT_ONE_SHOT)
-	# (dal 24 dicembre dopo il bivio 3 c'è la Galleria della nanna: 53 m, e 13,5 s fermi con lei)
-	await _fino_a(func(): return ev.fuori, 110.0)
+	await _fino_a(func(): return ev.fuori, 30.0)
 	var giro := _ora() - t0
 	check(ev.fuori and not fiume.a_bordo(), "approdo: si scende dalla ciambella")
-	check(giro > 70.0 and giro < 130.0, "il giro giusto dura %.0f s" % giro)
+	check(giro > 50.0 and giro < 110.0, "il giro giusto dura %.0f s" % giro)
 	await _secondi(0.5)
 	var porta := level.get_node(^"Fiume/Marker/PortaPersonale") as Node3D
 	check(p.is_on_floor() and absf(p.global_position.y) < 0.1, "si sta in piedi sulla banchina dell'approdo (%s)" % str(p.global_position))
-	var alla_porta := true
-	if LabirintoCieli.attivo:      # (attraverso il labirinto dei cieli)
-		for q: Vector3 in LabirintoCieli.a_piedi():
-			alla_porta = alla_porta and await _cammina_verso((level.get_node(^"Fiume") as Node3D).to_global(q), 8.0)
-	check(alla_porta and await _cammina_verso(porta.global_position + Vector3(0.8, 0, 0), 8.0), "e si arriva alla porta di servizio")
+	check(await _cammina_verso(porta.global_position + Vector3(0.8, 0, 0), 8.0), "e si arriva alla porta di servizio")
 
 	print("5. Il bersaglio 2 (già giusto) colpito sbaglia la paratia; dopo il bivio non risponde")
 	var cp := _salva("TestFiumeImbarco")
@@ -226,7 +217,7 @@ func _spara_al_bersaglio(par: ParatiaFiume, secondi := 6.0) -> bool:
 	var sparando := false
 	for i in n:
 		var d := p.camera.global_position.distance_to(bersaglio)
-		p.look_at_point(bersaglio)   # (il getto arriva dove si guarda)
+		p.look_at_point(bersaglio + Vector3.UP * 0.0067 * d * d)
 		if par.attiva and _si_vede(bersaglio) and d < 18.0 and not sparando:
 			Input.action_press(&"spray")
 			sparando = true

@@ -28,17 +28,13 @@ const INFERMERIA_X := -1.1
 const SALA := "res://scripts/game/enigma_pozze.gd"
 ## L'arredo (tools/blender/stanza_pozze.py): collettore delle pompe, manometri, quadro, estintore, taniche, retino, secchio.
 const ARREDO := "res://assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf"
-## L'ordine del checkpoint d'ingresso (dopo l'ultimo dell'infermeria, 140) e di quello a enigma risolto (prima del
-## magazzino, 150).
-const ORDINE := 145
-const ORDINE_RISOLTO := 148
+## L'ordine del checkpoint d'ingresso: lo stesso dell'ultimo dell'infermeria (14); quello a enigma risolto ha il 15, come
+## il magazzino (la serranda è il 16).
+const ORDINE := 14
 
 ## Costruzione un passo per fotogramma (vedi [method costruisci_a_pezzi]).
 var costruzione_a_pezzi := false
 var costruita := false
-## Quanto si costruisce di fila in un fotogramma (µs): 0, un passo solo. Ripartendo, a schermo nero, di più (RisalitaGioco).
-var _pezzo_us := 0
-var _t_pezzo := 0
 
 var mat_piastrelle: StandardMaterial3D
 var mat_piastrelle_pozza: StandardMaterial3D
@@ -59,21 +55,16 @@ func _ready() -> void:
 ## si aspetta questa.
 func costruisci_a_pezzi() -> void:
 	if not costruita:
-		_t_pezzo = Time.get_ticks_usec()
 		await _costruisci()
 
 
 func _pausa() -> void:
-	if costruzione_a_pezzi and Time.get_ticks_usec() - _t_pezzo >= _pezzo_us:
+	if costruzione_a_pezzi:
 		# (tolta dalla scena a metà, per esempio cambiando partenza F9: aspetta di rientrarci; se intanto viene liberata,
 		# la costruzione finisce lì, senza errori)
 		if not is_inside_tree():
 			await tree_entered
 		await get_tree().process_frame
-		# (anche dopo: la partenza può cambiare proprio in quel fotogramma, e il pezzo che segue chiede i posti nel mondo)
-		if not is_inside_tree():
-			await tree_entered
-		_t_pezzo = Time.get_ticks_usec()
 
 
 func _costruisci() -> void:
@@ -120,24 +111,7 @@ func _costruisci() -> void:
 	_checkpoint()
 	_enigma()
 	_forme()
-	if VetrataPozze.attiva:
-		await _pausa()
-		_vetrata()
-	# le cose delle altre squadre (innesti/LEGGIMI.md)
-	for passo: Callable in Innesti.passi(self, &"pozze"):
-		await _pausa()
-		passo.call()
 	costruita = true
-
-
-## «La vetrata»: la stanza prende la luce dalle pozze (VetrataPozze). Le plafoniere diventano Neon che muoiono coi colori.
-func _vetrata() -> void:
-	var pl: Array[Node3D] = []
-	# (l'ordine di chi resta: l'ultimo è quello a nord-ovest, verso la porta stagna)
-	for i in [1, 4, 2, 3]:
-		pl.append(get_node("Plafoniera%d" % i) as Node3D)
-	VetrataPozze.metti(self, get_node(^"EnigmaPozze") as EnigmaPozze, [mat_piastrelle, mat_piastrelle_pozza, mat_intonaco,
-			mat_soffitto, mat_grata, mat_cemento], pl, get_node_or_null(^"ArredoPozze") as Node3D)
 
 
 func _mat(base: String, tinta: Color, scala: float) -> StandardMaterial3D:
@@ -216,14 +190,6 @@ func _stanza() -> void:
 	# il soffitto e la soletta sotto la passerella (dove non ci sono le pozze)
 	_box(Vector3(2.0 * (m + MURO), 0.2, 2.0 * (m + MURO)), Vector3(0, ALTA + 0.1, 0), mat_soffitto)
 	var g := N * PASSO * 0.5 + 0.05      # metà del quadrato delle pozze, col bordino esterno (2,8)
-	# (il grigliato ha un corpo suo: sotto i piedi è "grata", per i passi e per quanto ti sente lei, SensoDiLei)
-	var muri := _collisioni
-	_collisioni = StaticBody3D.new()
-	_collisioni.name = "CollisioneGrigliato"
-	_collisioni.collision_layer = muri.collision_layer
-	_collisioni.collision_mask = muri.collision_mask
-	_collisioni.set_meta(Materie.META, &"grata")
-	add_child(_collisioni)
 	for d in [[Vector3(2.0 * m, 0.2, m - g), Vector3(0, 0, -(m + g) * 0.5)], [Vector3(2.0 * m, 0.2, m - g), Vector3(0, 0, (m + g) * 0.5)],
 			[Vector3(m - g, 0.2, 2.0 * g), Vector3(-(m + g) * 0.5, 0, 0)], [Vector3(m - g, 0.2, 2.0 * g), Vector3((m + g) * 0.5, 0, 0)]]:
 		# la soletta di cemento 3 cm sotto (sotto il grigliato, il canale di scolo) e il grigliato della passerella a filo
@@ -231,7 +197,6 @@ func _stanza() -> void:
 		_box(d[0], d[1] + Vector3(0, -0.13, 0), mat_cemento, false)
 		var gr := _box(Vector3(d[0].x, 0.03, d[0].z), d[1] + Vector3(0, -0.015, 0), mat_grata)
 		gr.name = "Grigliato"
-	_collisioni = muri
 
 
 ## Le forme sui colori (build 0.6.0, FormeColori; spente finché l'opzione è spenta): sulla passerella, davanti a ogni
@@ -302,19 +267,12 @@ func _luci() -> void:
 	var i := 0
 	for x in [-2.0, 2.0]:
 		for z in [-1.8, 1.8]:
-			var pl: Node3D = Neon.new() if VetrataPozze.attiva else Node3D.new()
+			var pl := Node3D.new()
 			pl.name = "Plafoniera%d" % (i + 1)
 			pl.position = Vector3(x, ALTA, z)
-			_box(Vector3(0.22, 0.08, 1.3), Vector3(0, -0.04, 0), mat_acciaio, false, pl)
-			var tubo := _box(Vector3(0.12, 0.03, 1.2), Vector3(0, -0.095, 0), mat_tubo, false, pl)
-			if VetrataPozze.attiva:
-				# (Neon accende e spegne il materiale della mesh; la luce la fa VetrataPozze, due per quattro plafoniere)
-				tubo.material_override = null
-				tubo.mesh.surface_set_material(0, mat_tubo)
-				add_child(pl)
-				i += 1
-				continue
 			add_child(pl)
+			_box(Vector3(0.22, 0.08, 1.3), Vector3(0, -0.04, 0), mat_acciaio, false, pl)
+			_box(Vector3(0.12, 0.03, 1.2), Vector3(0, -0.095, 0), mat_tubo, false, pl)
 			var o := OmniLight3D.new()
 			o.name = "Luce"
 			o.light_color = Color(0.97, 0.98, 1.0)
@@ -421,7 +379,7 @@ func _checkpoint() -> void:
 	n.add_child(ingresso)
 	var risolto := Checkpoint.new()
 	risolto.name = "CheckpointRisolto"
-	risolto.order = ORDINE_RISOLTO
+	risolto.order = ORDINE + 1
 	risolto.monitoring = false
 	risolto.position = Vector3(PORTA_X, 0, -MEZZA + 0.7)
 	var spawn2 := Marker3D.new()

@@ -1,4 +1,3 @@
-class_name RisalitaGioco
 extends Node3D
 ## Le stanze nuove della strada di risalita (tappa 7, GDD "Allungare il capitolo", nota approvata il 18
 ## ottobre in docs/proposte/fiume_infermeria/nota_logica.md), messe nello scafo:
@@ -46,15 +45,9 @@ const DENTRO := 1.0
 ## sopra cui, se non servono, si scaricano.
 const RITORNO := 10.0
 const LONTANO := 14.0
-## I checkpoint della strada nuova: dalla sala pompe (60) al magazzino escluso (la serranda, 160).
-const ORDINE_DA := 60
-const ORDINE_A := 160
-## Il rosso che passa (risalita_fiume.md, 12): nella scala di servizio e nel corridoio verso il fiume le lampade d'emergenza
-## girano. Falso: ferme, com'erano (scelta «luce di adesso» del 30 ottobre).
-const ROSSO_CHE_PASSA := true
-## Lo show di Jilly (0.8.0): camerini, teatro d'ombre, vasca. Vero: C3 è chiusa dalla grata verde e si passa dalla porta degli
-## artisti, fino al vano oltre la grata. Falso: la porta degli artisti resta chiusa e C3 è aperta, com'era.
-static var show_attivo := true
+## I checkpoint della strada nuova: dalla sala pompe (6) al magazzino escluso (la serranda, 16).
+const ORDINE_DA := 6
+const ORDINE_A := 16
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
 const I := preload("res://scripts/risalita/infermeria_gioco.gd")
 const P := preload("res://scripts/risalita/stanza_pozze.gd")
@@ -105,17 +98,9 @@ const ARREDO_CORRIDOIO := preload("res://assets/ambienti_tecnici/corridoio_fiume
 ## Falso: le stanze si caricano subito in _ready e restano sempre, come prima (strumenti e test che le vogliono
 ## sempre). Lo stesso con Engine.set_meta(&"risalita_subito", true).
 @export var a_richiesta := true
-## Il deposito dei premi sotto il magazzino (0.8.0): il furto della tessera, lo scivolo, il montacarichi. Falso: il lettore
-## torna com'era e il muro del magazzino resta chiuso.
-static var deposito_attivo := true
-var deposito: DepositoARichiesta
 var fiume: Node3D
 var infermeria: Node3D
 var pozze: Node3D
-## Le quinte dello show, dietro la porta degli artisti.
-var quinte: ZonaQuinte
-## La vasca dello show e il corridoio che riporta in C3 (solo con [member show_attivo]).
-var vasca_show: ZonaVasca
 ## Vero mentre la stanza delle pozze, costruita subito, si disegna fuori vista con lei in posa.
 var riscaldo_pozze := false
 var _in_caricamento := false
@@ -170,12 +155,9 @@ func _ready() -> void:
 	_campioni.append(_mat_fascia)
 	_mat_nastro.get_rid()
 	_mat_fascia.get_rid()
-	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
-	for pezzo: Callable in [_zona_personale, _scala_di_servizio, _scala_fiume, _pronta]:
-		CodaSala.fai(self, pezzo)
-
-
-func _pronta() -> void:
+	_zona_personale()
+	_scala_di_servizio()
+	_scala_fiume()
 	# le zone dove le stanze si vedono: il capannone, l'infermeria con i corridoi, e un margine
 	_zone.append(AABB(Vector3(-64.0, Y - 2.0, 50.0), Vector3(58.5, 12.0, 71.0)))
 	_zone.append(AABB(Vector3(-41.0, Y - 2.0, 36.5), Vector3(26.0, 11.0, 15.0)))
@@ -187,17 +169,11 @@ func _pronta() -> void:
 	# (il giocatore qui non c'è ancora: viene dopo nella sala)
 	if Engine.has_meta(&"risalita_subito"):
 		a_richiesta = false
-	if deposito_attivo:
-		deposito = DepositoARichiesta.new()
-		deposito.name = "Deposito"
-		add_child(deposito)
 	var subito := not a_richiesta
 	if not subito and GameState.is_restoring():
 		var pos: Array = (GameState.snapshot.get("player", {}) as Dictionary).get("position", [])
-		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2])) and not _nel_deposito(Vector3(pos[0], pos[1], pos[2]))
-	if subito and CodaSala.attiva:
-		CodaSala.in_testa_lunga(self, _stanze_in_coda)
-	elif subito:
+		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2]))
+	if subito:
 		_metti_stanze(load(SCENA_FIUME) as PackedScene, load(SCENA_INFERMERIA) as PackedScene, false)
 
 
@@ -352,16 +328,9 @@ func _corridoio(lo: Vector3, hi: Vector3, alto := 2.6, muri := "", buchi := {}) 
 
 ## [param pos]: 5 cm davanti al muro, all'altezza della lampada; la lampada si appoggia al muro con la staffa.
 ## [param esclusi]: gli strati che la sua luce non prende (il cartello delle pozze accanto: i suoi colori restano veri).
-## [param fase]: con ROSSO_CHE_PASSA la lampada gira (RossoChePassa), sfasata di tanto (giri); negativa: luce ferma.
-func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0, fase := -1.0) -> Node3D:
+func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0) -> void:
 	var n := Vector3(verso.x, 0.0, verso.z).normalized()
 	var l := LampadaMuro.monta(self, pos - n * 0.05, verso)
-	if ROSSO_CHE_PASSA and fase >= 0.0:
-		var g := RossoChePassa.new()
-		g.fase = fase
-		g.transform = Transform3D(Basis(Vector3.UP.cross(n).normalized(), Vector3.UP, n), l.position + n * 0.22)
-		add_child(g)
-		return g
 	var o := OmniLight3D.new()
 	o.position = l.position + verso.normalized() * 0.3
 	o.light_color = Color(1.0, 0.18, 0.12)
@@ -372,7 +341,6 @@ func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0, fase := -1.0) ->
 	if esclusi != 0:
 		Strati.maschera_luce(o, 0xFFFFF & ~esclusi)
 	add_child(o)
-	return o
 
 
 ## La zona del personale: il corridoio di 3 m dalla porta di servizio dell'approdo alla porta sud
@@ -394,10 +362,9 @@ func _zona_personale() -> void:
 	# (a 2 m la sua pelle entrava di 6 mm nella parete). Lei sbircia dal bordo destro (a sud, verso l'infermeria): si vede entrando dalla porta
 	# del capannone. Il corridoio è largo 2 m: "troppo vicino" è col naso sul vetro. Compare già mentre arrivi dal
 	# capannone, col muro in mezzo.
-	# (qui si può posare la mano sul vetro, contro la sua: squadra mani, PalmoOblo)
-	PalmoOblo.metti(_oblo("ObloPersonale", OBLO_PERSONALE, Vector3.RIGHT, "sbircia", AABB(Vector3(-37.0, Y - 0.2, 48.1), Vector3(4.0, 3.0, 6.0)),
+	_oblo("ObloPersonale", OBLO_PERSONALE, Vector3.RIGHT, "sbircia", AABB(Vector3(-37.0, Y - 0.2, 48.1), Vector3(4.0, 3.0, 6.0)),
 			{"vasca_larga": 2.56, "vasca_spostata": 0.2, "vasca_fonda": 5.6, "vasca_sotto": 7.0, "vasca_gradino": Vector2(1.6, -1.8),
-			"vicino": 0.9, "lato_sbircia": 1.0}))
+			"vicino": 0.9, "lato_sbircia": 1.0})
 	# le due porte sono nei muri del capannone e dell'infermeria: qui i muri di testa non servono
 	# (la sua luce non prende il cartello delle pozze, a 70 cm: i quadratini restano dei colori delle pozze)
 	_lampada_rossa(Vector3(x + 0.95, Y + 2.25, 49.5), Vector3(-1, -0.5, 0), CartelloPozze.STRATO)
@@ -456,30 +423,7 @@ func _scala_di_servizio() -> void:
 	_corridoio(Vector3(x, 0.0, z0), Vector3(xe, 0.0, c0), 2.6, "ne")
 	_muro(Vector3(0.2, 2.6, c0 - z1), Vector3(x - 0.1, 1.3, (z1 + c0) * 0.5), 0.0)
 	# il corridoio in piano fino a C3: chiuso a ovest e a sud; a nord il muro con l'oblò comincia dopo l'angolo
-	_corridoio(Vector3(x, 0.0, c0), Vector3(PORTA_C3.x - 0.15, 0.0, c1), 2.6, "o")
-	# il muro sud, col vano della porta degli artisti (le quinte dello show, scripts/show_quinte/zona_quinte.gd): dopo l'oblò
-	var pa := ZonaQuinte.PORTA.x
-	var s1 := PORTA_C3.x + 0.05
-	_muro(Vector3(pa - 0.525 - (x - 0.2), 2.6, 0.2), Vector3((pa - 0.525 + x - 0.2) * 0.5, 1.3, c1 + 0.1), 0.0)
-	_muro(Vector3(s1 - pa - 0.525, 2.6, 0.2), Vector3((s1 + pa + 0.525) * 0.5, 1.3, c1 + 0.1), 0.0)
-	_muro(Vector3(1.05, 0.5, 0.2), Vector3(pa, 2.35, c1 + 0.1), 1.1)      # (base 1,1: solo l'architrave, da 2,1 in su)
-	_box(Vector3(1.05, 0.2, 0.2), Vector3(pa, -0.1, c1 + 0.1), _mat_pav)
-	_box(Vector3(s1 - x + 0.2, 0.2, 0.2), Vector3((s1 + x - 0.2) * 0.5, 2.7, c1 + 0.1), _mat_cemento)
-	ZonaQuinte.attivo = show_attivo
-	quinte = ZonaQuinte.new()
-	quinte.name = "ZonaQuinte"
-	add_child(quinte)
-	if show_attivo:
-		vasca_show = ZonaVasca.new()
-		vasca_show.name = "ZonaVasca"
-		add_child(vasca_show)
-		var u := vasca_show.uscita
-		u.cemento = _mat_cemento
-		u.lamiere = _mat_lamiere
-		u.pavimento = _mat_pav
-		u.pericolo = _mat_pericolo
-		u.giallo = _mat_giallo
-		u.costruisci()
+	_corridoio(Vector3(x, 0.0, c0), Vector3(PORTA_C3.x - 0.15, 0.0, c1), 2.6, "so")
 	var n0 := xe + 0.2
 	var n1 := PORTA_C3.x - 0.15 + 0.2
 	_muro(Vector3(n1 - n0, 2.6, 0.2), Vector3((n0 + n1) * 0.5, 1.3, c0 - 0.1), 0.0, [OBLO_SERVIZIO, ObloLei.PIASTRA * 0.5, FORO_OBLO])
@@ -492,9 +436,9 @@ func _scala_di_servizio() -> void:
 	# pianerottolo in basso
 	# (5 cm più in alto, col fondo a 2,03 m: scelta A dell'utente del 4 novembre, "lampade"; anche quella del
 	# pianerottolo, che era rimasta a 2,2: collaudo finale di enigmi)
-	_lampada_rossa(Vector3(x + 1.0, 2.25, z0 + 0.05), Vector3(0, -0.5, 1), 0, 0.66)
-	_lampada_rossa(Vector3(x + 1.0, 2.25, c1 - 0.05), Vector3(0, -0.5, -1), 0, 0.33)
-	_lampada_rossa(Vector3(xs + 0.6, Y + 2.25, z0 + 0.05), Vector3(0, -0.5, 1), 0, 0.0)
+	_lampada_rossa(Vector3(x + 1.0, 2.25, z0 + 0.05), Vector3(0, -0.5, 1))
+	_lampada_rossa(Vector3(x + 1.0, 2.25, c1 - 0.05), Vector3(0, -0.5, -1))
+	_lampada_rossa(Vector3(xs + 0.6, Y + 2.25, z0 + 0.05), Vector3(0, -0.5, 1))
 	_strisce_cima_scala(x, xe, z0, z1, c0, c1)
 	var m := Node3D.new()
 	m.name = "Marker"
@@ -531,8 +475,7 @@ func _scala_fiume() -> void:
 	# compare mentre scendi la scala
 	var oblo := _oblo("ObloFiume", OBLO_FIUME, Vector3.LEFT, "schiacciata", AABB(Vector3(xc - 0.2, Y - 0.2, z0), Vector3(x_fondo - xc + 0.2, 3.0, fine - z0)),
 			{"vasca_larga": 6.6, "vasca_fonda": 5.6, "vasca_sotto": 8.0})
-	var rossa_in_fondo := _lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0), 0, 0.0)
-	_bambino_corridoio_fiume(xc, x_fondo, z0, z1, porta0, porta1, fine, oblo, rossa_in_fondo)
+	_bambino_corridoio_fiume(xc, x_fondo, z0, z1, porta0, porta1, fine, oblo)
 	_disegno_df(xc, porta0, porta1, fine)
 	_muro(Vector3(x_fondo - xc - 2.0, 2.6, 0.2), Vector3((xc + 2.0 + x_fondo) * 0.5, Y + 1.3, z1 + 0.1), Y)
 	# la Polaroid 13 (quella notte, il bagliore nel mare accanto alla nave, proposta del 25 ottobre notte): per terra
@@ -546,8 +489,9 @@ func _scala_fiume() -> void:
 	# tra il nostro muro e quello del capannone (x -6,1): il pavimento sotto la porta
 	_box(Vector3(0.5, 0.2, porta1 - porta0), Vector3(xc - 0.25, Y - 0.1, (porta0 + porta1) * 0.5), _mat_pav)
 	_fondo_vano(xc, porta0, porta1)
-	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0), 0, 0.5)
-	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0), 0, 0.68)
+	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0))
+	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0))
+	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0))
 	var m := get_node("Marker") as Node3D
 	for d in [["PortaC2", Vector3(PORTA_C2.x, y0, PORTA_C2.z - 0.8)], ["CimaScalaFiume", Vector3(x_cima + 1.0, y0, (z0 + z1) * 0.5)],
 			["FondoScalaFiume", Vector3(xc + 1.0, Y, (z0 + z1) * 0.5)], ["PortaFiume", Vector3(xc + 1.0, Y, (porta0 + porta1) * 0.5)]]:
@@ -672,11 +616,9 @@ func _decal(nome: String, tex: Texture2D, pos: Vector3, normale: Vector3, w: flo
 ## solo dopo lei all'oblò, mai insieme), ti guarda inclinando la testa, poi corre nella porta aperta del capannone e gira a
 ## sinistra, dietro la pila nell'angolo fra la porta e il muro dell'approdo: lì non si vede più, e sparisce.
 func _bambino_corridoio_fiume(xc: float, x_fondo: float, z0: float, z1: float, porta0: float, porta1: float, fine: float,
-		oblo: ObloLei, rossa_in_fondo: Node3D) -> void:
+		oblo: ObloLei) -> void:
 	var b := BambinoSfuggita.new()
 	b.name = "BambinoCorridoioFiume"
-	# (nessun colpo sonoro quando lo vedi: è un'attesa, il fiume comincia da zero. Scaletta 0.8.0, decisione del coordinatore)
-	b.set_meta(&"senza_colpo", true)
 	b.scena = BAMBINO_CUBO
 	b.position = Vector3(xc + 1.1, Y, fine - 0.6)
 	b.rotation.y = PI                          # guarda verso sud, verso la scala
@@ -702,12 +644,6 @@ func _bambino_corridoio_fiume(xc: float, x_fondo: float, z0: float, z1: float, p
 	b.ritardo_testa = 2.2
 	b.inclinazione_testa = 0.25
 	b.preparazione = 0.35
-	# la lanterna (visione «bambini e squalo», intervento 2): lui è già lì al buio; quando lei se n'è andata dall'oblò, clic, la
-	# lanterna per terra contro il muro est si accende e la sua ombra sul muro di fondo è quella vera. Resta accesa
-	# davanti al disegno. La lampada rossa in fondo aspetta la lanterna. Com'era prima: lanterna_dove = Vector3.INF
-	b.lanterna_dove = Vector3(xc + 1.62, Y, fine - 1.6)
-	b.lanterna_giro = 0.7
-	b.spente_prima.assign([rossa_in_fondo])
 	add_child(b)
 
 
@@ -761,8 +697,6 @@ func _oblo(nome: String, centro: Vector3, normale: Vector3, posa: String, zona: 
 
 
 func _prepara_materiali_oblo(o: ObloLei) -> void:
-	if is_inside_tree():
-		await CodaSala.stato_tornato(get_tree())
 	for i in 600:
 		if not is_instance_valid(o) or not o.is_inside_tree():
 			return
@@ -829,10 +763,7 @@ func _strisce_cima_scala(x: float, xe: float, z0: float, z1: float, c0: float, c
 	# corridoio (dall'angolo a 30 cm dalla porta)
 	var cat := _mat_fascia
 	_striscia(nastro, Vector3(0.005, FASCIA_ALTA, c1 - z1), Vector3(x + 0.0025, FASCIA_Y, (z1 + c1) * 0.5), cat)
-	# (si interrompe al vano della porta degli artisti: se no le passa davanti)
-	var pa := ZonaQuinte.PORTA.x
-	for t: Vector2 in [Vector2(x, pa - 0.56), Vector2(pa + 0.56, PORTA_C3.x - 0.3)]:
-		_striscia(nastro, Vector3(t.y - t.x, FASCIA_ALTA, 0.005), Vector3((t.x + t.y) * 0.5, FASCIA_Y, c1 - 0.0025), cat)
+	_striscia(nastro, Vector3(PORTA_C3.x - 0.3 - x, FASCIA_ALTA, 0.005), Vector3((x + PORTA_C3.x - 0.3) * 0.5, FASCIA_Y, c1 - 0.0025), cat)
 
 
 func _striscia(padre: Node3D, size: Vector3, pos: Vector3, m: Material) -> void:
@@ -932,44 +863,20 @@ func _metti_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene, dopo
 	# davanti ai corridoi, come quando si costruivano per prime in _ready
 	add_child(f)
 	move_child(f, 1)
-	_metti_infermeria(scena_infermeria, f, dopo)      # (senza in_coda non aspetta niente: finisce qui)
+	_metti_infermeria(scena_infermeria, f, dopo)
 
 
-## Lo stesso di [method _metti_stanze], ripartendo a schermo nero: ogni stanza si costruisce a pezzi, e la sala che entra (CodaSala)
-## l'aspetta prima di andare avanti. Tutte insieme erano 2 s fermi.
-func _stanze_in_coda() -> void:
-	var f := (load(SCENA_FIUME) as PackedScene).instantiate() as Node3D
-	f.name = "Fiume"
-	f.transform = Transform3D(Basis(Vector3.UP, -PI * 0.5), CENTRO_FIUME)
-	f.set(&"costruzione_a_pezzi", true)
-	add_child(f)
-	move_child(f, 1)
-	await _costruisci_in_coda(f)
-	await _metti_infermeria(load(SCENA_INFERMERIA) as PackedScene, f, false, true)
-
-
-func _costruisci_in_coda(n: Node3D) -> void:
-	n.set(&"_pezzo_us", int(CodaSala.MS_RIPARTENZA * 1000.0))
-	await n.call(&"costruisci_a_pezzi")
-
-
-func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool, in_coda := false) -> void:
+func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> void:
 	infermeria = scena_infermeria.instantiate() as Node3D
-	infermeria.set(&"costruzione_a_pezzi", in_coda)
 	infermeria.name = "Infermeria"
 	infermeria.position = CENTRO_INFERMERIA
 	add_child(infermeria)
 	move_child(infermeria, f.get_index() + 1)
-	if in_coda:
-		await _costruisci_in_coda(infermeria)
 	pozze = (_scena_tenuta(SCENA_POZZE)).instantiate() as Node3D
 	pozze.name = "StanzaPozze"
 	pozze.position = CENTRO_POZZE
-	pozze.set(&"costruzione_a_pezzi", in_coda)
 	add_child(pozze)
 	move_child(pozze, infermeria.get_index() + 1)
-	if in_coda:
-		await _costruisci_in_coda(pozze)
 	fiume = f
 	_tenuti.clear()
 	AttesaZone.pronta(&"risalita")
@@ -993,8 +900,6 @@ func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool, in_
 ## [param n] senza tipo (come RiscaldamentoShader._rimetti): con un parametro tipizzato una chiamata con la stanza già
 ## liberata fallisce prima del controllo ("previously freed"; collaudo della 0.6.0, 18 dicembre).
 func _riscalda_lei_delle_pozze(n: Variant) -> void:
-	if is_inside_tree():
-		await CodaSala.stato_tornato(get_tree())
 	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
 	riscaldo_pozze = true
@@ -1053,8 +958,6 @@ static func riscalda_stanza_pozze(n: Node3D, vp: Viewport, fotogrammi := 4) -> v
 ## compila niente anche ripartendo vicino (build 0.5.0).
 ## ([param n] senza tipo, come per lei delle pozze: è chiamata con call_deferred)
 func _riscalda_squalo_del_fiume(n: Variant) -> void:
-	if is_inside_tree():
-		await CodaSala.stato_tornato(get_tree())
 	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
 	var sq := _squalo_del_fiume(n as Node)
@@ -1218,8 +1121,7 @@ func _libera(nodi: Array[Node3D]) -> void:
 ## Vero mentre le stanze si costruiscono, si disegnano fuori vista o si riaccendono a pezzi: prima di liberare la sala
 ## (ripartenza, ritorno al titolo) si aspetta che finiscano (Game.aspetta_caricamenti, SalaPrincipale.lavori_in_corso).
 func lavori_in_corso() -> bool:
-	return is_instance_valid(_fiume_nuovo) or _riaccendendo or (is_instance_valid(quinte) and quinte.lavori_in_corso()) \
-			or (is_instance_valid(vasca_show) and vasca_show.lavori_in_corso())
+	return is_instance_valid(_fiume_nuovo) or _riaccendendo
 
 
 ## Le stanze via, con lo stato dei loro oggetti messo da parte in GameState.
@@ -1270,21 +1172,8 @@ func _vicino(p: Vector3) -> bool:
 ## Le stanze servono: col giocatore vicino, o dalla sala pompe al magazzino (gli ultimi checkpoint), o tornando
 ## indietro dopo.
 func _serve(p: Vector3) -> bool:
-	if _nel_deposito(p):
-		return false
-	# (tornati su con la tessera: solo se si torna indietro davvero)
-	if deposito and deposito.tessera.stato == TesseraRubata.Stato.RIPRESA and fiume == null:
-		return _vicino(p)
 	var ordine := int(GameState.snapshot.get("order", -1))
-	# (le rapide vengono prima: finché non si è al loro bivio il fiume aspetta, InnestoRapide)
-	if Engine.get_meta(&"rapide_prima_del_fiume", false):
-		return false
 	return _vicino(p) or (ordine >= ORDINE_DA and (ordine < ORDINE_A or _distanza(p) < RITORNO))
-
-
-## Il giocatore è nel deposito, che sta fra le zone delle stanze ma non le vede: le stanze si possono togliere.
-func _nel_deposito(p: Vector3) -> bool:
-	return deposito != null and DepositoARichiesta.dentro(p)
 
 
 func _process(_delta: float) -> void:
@@ -1302,7 +1191,7 @@ func _process(_delta: float) -> void:
 				_urgente()
 			elif not _in_caricamento and _fiume_nuovo == null:
 				_richiedi_tutto()
-		elif fiume and not serve and (_distanza(pos) > LONTANO or _nel_deposito(pos)):
+		elif fiume and not serve and _distanza(pos) > LONTANO:
 			_togli_stanze()
 		if _in_caricamento:
 			_controlla_thread()
@@ -1316,16 +1205,11 @@ func _richiedi_tutto() -> void:
 	for percorso in (elenco if elenco is Array else []):
 		if String(percorso).begins_with("res://") and ResourceLoader.exists(percorso):
 			_richiesti.append(percorso)
-	for zona: StringName in [&"fiume", &"infermeria", &"pozze"]:
-		for percorso in Innesti.elenco(zona):
-			# (quattro sono già nell'elenco delle risorse: chiesti due volte, la seconda risultavano non caricati)
-			if percorso not in _richiesti:
-				_richiesti.append(percorso)
 	_tenuti.clear()
 	_in_caricamento = true
 	for percorso in _richiesti:
 		# (già chiesto da questa sala prima di una ripartenza: non si richiede)
-		var stato := Game.stato_thread(percorso)
+		var stato := ResourceLoader.load_threaded_get_status(percorso)
 		if stato != ResourceLoader.THREAD_LOAD_IN_PROGRESS and stato != ResourceLoader.THREAD_LOAD_LOADED:
 			Game.carica_in_thread(percorso)
 

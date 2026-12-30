@@ -1,8 +1,8 @@
 {
- "version": 2,
+ "version": 1,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSalaPompe",
- "order": 60,
+ "order": 6,
  "player": {
   "position": [
    -0.00000132882621528552,
@@ -17,9 +17,6 @@
   "water_mix": {}
  },
  "objects": {
-  "Sala/Oggetti/ogg_orsacchiotto_grande_10/Seduto": {
-   "posa": 0
-  },
   "Vasca/VascaCentrale": {
    "fill": 0.88,
    "mix": {}
@@ -83,10 +80,6 @@
     0
    ],
    "aperta": false
-  },
-  "Risalita/Infermeria/SalaAttesa": {
-   "partito": false,
-   "armato": false
   },
   "Risalita/StanzaPozze/EnigmaPozze": {
    "stato": 0,
@@ -254,12 +247,7 @@
    "finito": false
   },
   "Risalita/BambinoCorridoioFiume": {
-   "finito": false,
-   "cera": [
-    0,
-    0,
-    0
-   ]
+   "finito": false
   },
   "Interni": {
    "tornello": true,
@@ -275,44 +263,7 @@
   },
   "Interni/Meccanismi/Saracinesca": {
    "latched": true,
-   "open": 1.0,
-   "fase": 0
-  },
-  "Interni/Pastello_bianco_otto": {
-   "stato": 0,
-   "visto": false
-  },
-  "Interni/Stoffa": {
-   "fatti": []
-  },
-  "Interni/PortaStagnaOvest": {
-   "aperta": false,
-   "mare": false
-  },
-  "Interni/PorteMare": {
-   "stato": 0,
-   "respiri": 0
-  },
-  "Interni/DocceNote": {
-   "fatto": true,
-   "papera": true
-  },
-  "Interni/Specchio": {
-   "passate": 0,
-   "girati": false
-  },
-  "Interni/Regalo": {
-   "aperto": true
-  },
-  "Interni/VaschettaLuce": {
-   "spenta": false
-  },
-  "Interni/CorridoioVivo": {
-   "fatte": 1,
-   "papera": -1.0
-  },
-  "Interni/Tocca": {
-   "usate": {}
+   "open": 1.0
   },
   "Piscina/Pozza": {
    "fill": 0.0,
@@ -365,6 +316,9 @@
    "fill": 0.465116279069767,
    "mix": {}
   },
+  "Tecnici/AgnellinoScala": {
+   "fatto": false
+  },
   "Tecnici/Acqua/VascaRaccolta": {
    "fill": 0.9118,
    "mix": {}
@@ -393,9 +347,6 @@
    "aperta": false,
    "bloccata": true
   },
-  "Tecnici/Logica/SalaPompe/Monitor": {
-   "mano": false
-  },
   "Tecnici/Logica/SalaPompe/Risveglio": {
    "avviate": 0,
    "finito": false
@@ -407,9 +358,6 @@
   },
   "Tecnici/Logica/LettoreTessera": {
    "aperto": false
-  },
-  "Tecnici/PassiSullaGriglia": {
-   "fatti": false
   },
   "Gioco/PortaSalaPompeInterni": {
    "aperta": false,
@@ -436,31 +384,6 @@
   "Gioco/EnigmaAcquari/AcquarioBlu": {
    "fill": 0.0,
    "mix": {}
-  },
-  "Gioco/EnigmaAcquari/BambinoAcquari": {
-   "finito": false,
-   "cera": [
-    0,
-    0,
-    0
-   ]
-  },
-  "Gioco/Campana": {
-   "visto": false,
-   "morta": false
-  },
-  "Gioco/SogliaSala": {
-   "fatta": true
-  },
-  "Player/RegistroGesti": {
-   "clip": []
-  },
-  "SogliaApertura": {
-   "fatta": true
-  },
-  "50_racconto_foto": {
-   "sviluppo": 0.0,
-   "tetto": 0.14
   }
  },
  "removed": [
@@ -479,8 +402,6 @@
   ]
  },
  "luci": 0,
- "time": 1798156321.21806,
- "tempo_gioco": 0.700000000000001,
- "morti_totali": 0,
+ "time": 1794748612.6338,
  "partenza_prova": "sala_pompe"
 }

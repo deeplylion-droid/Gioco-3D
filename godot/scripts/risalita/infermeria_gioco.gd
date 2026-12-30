@@ -33,7 +33,7 @@ const MARGINE_ANTA := 0.05
 ## Lo strato di disegno delle lampade d'emergenza (vedi [method _luci]).
 const STRATO_LAMPADA := 1 << 17
 ## Ordine dei checkpoint dei passi (tra l'approdo e il magazzino).
-@export var ordine_checkpoint := 120
+@export var ordine_checkpoint := 12
 ## La luce dopo il pulsante. Vero (A, scelta dell'utente del 25 ottobre: resta buia): la luce principale è lo schermo
 ## acceso (la sua luce sulla scrivania è debole e stretta) più il faretto della cassaforte. Falso (B, scartata): il
 ## negatoscopio acceso illumina la stanza con la sua luce larga.
@@ -62,27 +62,6 @@ var _misure_anta_nord := Vector3.ZERO
 var _centro_anta_nord := Vector3.ZERO
 var _suono_nord: AudioStreamPlayer3D
 
-## «La porta in due tempi» (24 dicembre): il pulsante la apre di un palmo, sulla catenella; la keycard la spalanca.
-static var due_tempi := true
-## «La riga di marea»: la stanza si è riempita d'acqua fino a [constant MAREA] m.
-static var marea := true
-const MAREA := 1.12
-## Il centro della grata nel pavimento (PozzettoInfermeria).
-const GRATA := Vector3(0.9, 0.0, 1.35)
-const GRADI_CATENELLA := 14.0
-## La luce della stanza (0-1): la abbassa SalaAttesa quando manca la corrente.
-var corrente := 1.0
-var sala_attesa: SalaAttesa
-var pozzetto: PozzettoInfermeria
-var sedia_medico: Node3D
-var fonendoscopio: Node3D
-var orsetto: Node3D
-var tenda: Node3D
-var lenzuolo: Node3D
-var orecchio: OrecchioInfermeria
-var ricovero: RicoveroInfermeria
-var turno: TurnoInfermeria
-
 var _collisioni: StaticBody3D
 ## Il cardine dell'anta della porta nord.
 var _anta_nord: Node3D
@@ -95,9 +74,6 @@ var _t := 0.0
 ## caricata a gioco avviato: tutta insieme l'infermeria fermava il gioco 275 ms).
 var costruzione_a_pezzi := false
 var costruita := false
-## Quanto si costruisce di fila in un fotogramma (µs): 0, un passo solo. Ripartendo, a schermo nero, di più (RisalitaGioco).
-var _pezzo_us := 0
-var _t_pezzo := 0
 
 
 func _ready() -> void:
@@ -109,29 +85,24 @@ func _ready() -> void:
 ## vero, poi si aspetta questa.
 func costruisci_a_pezzi() -> void:
 	if not costruita:
-		_t_pezzo = Time.get_ticks_usec()
 		await _costruisci()
 
 
 ## Nella costruzione a pezzi, il passo dopo al fotogramma dopo. Altrimenti niente (tutto nello stesso fotogramma).
 func _pausa() -> void:
-	if costruzione_a_pezzi and Time.get_ticks_usec() - _t_pezzo >= _pezzo_us:
+	if costruzione_a_pezzi:
 		# (tolta dalla scena a metà, per esempio cambiando partenza F9: aspetta di rientrarci; se intanto viene liberata,
 		# la costruzione finisce lì, senza errori)
 		if not is_inside_tree():
 			await tree_entered
 		await get_tree().process_frame
-		# (anche dopo: la partenza può cambiare proprio in quel fotogramma, e il pezzo che segue chiede i posti nel mondo)
-		if not is_inside_tree():
-			await tree_entered
-		_t_pezzo = Time.get_ticks_usec()
 
 
 func _costruisci() -> void:
 	seed(1019)
 	mat_piastrelle = _mat("piastrelle_piccole", Color(0.7, 0.92, 0.85), 1.2)
 	mat_muro = _mat("intonaco", Color(1.0, 0.8, 0.84), 0.5)
-	mat_pavimento = _mat("graniglia_colorata", Color(0.80, 0.80, 0.80) if marea else Color.WHITE, 2.0 if marea else 0.7)
+	mat_pavimento = _mat("graniglia_colorata", Color(1.0, 1.0, 1.0), 0.7)
 	mat_soffitto = _mat("intonaco", Color(0.7, 0.7, 0.68), 0.4)
 	_collisioni = StaticBody3D.new()
 	_collisioni.name = "Collisioni"
@@ -150,42 +121,10 @@ func _costruisci() -> void:
 	await _pausa()
 	_bambini()
 	await _pausa()
-	if SalaAttesa.attiva:
-		sala_attesa = SalaAttesa.new()
-		sala_attesa.name = "SalaAttesa"
-		add_child(sala_attesa)
-		sala_attesa.costruisci(self)
-		pozzetto = PozzettoInfermeria.new()
-		pozzetto.name = "Pozzetto"
-		pozzetto.position = GRATA
-		add_child(pozzetto)
-		pozzetto.costruisci(self, _mat("intonaco", Color(0.30, 0.33, 0.33), 1.0), negatoscopio, cassaforte)
-		if OrecchioInfermeria.ascolto:
-			orecchio = OrecchioInfermeria.new()
-			orecchio.name = "Orecchio"
-			add_child(orecchio)
-			orecchio.costruisci(self, sala_attesa)
-		ricovero = RicoveroInfermeria.new()
-		ricovero.name = "Ricovero"
-		add_child(ricovero)
-		ricovero.infermeria = self
-		if TurnoInfermeria.attivo:
-			turno = TurnoInfermeria.new()
-			turno.name = "Turno"
-			add_child(turno)
-			turno.costruisci(self, sala_attesa)
-		await _pausa()
 	_metti_listelli()
-	if marea:
-		_riga_di_marea()
-	_spiraglio()
 	_checkpoint()
 	_marker()
 	_nebbia_viola()
-	# le cose delle altre squadre (innesti/LEGGIMI.md)
-	for passo: Callable in Innesti.passi(self, &"infermeria"):
-		await _pausa()
-		passo.call()
 	costruita = true
 
 
@@ -201,9 +140,6 @@ func _nebbia_viola() -> void:
 	cs.position = Vector3(0, H * 0.5, 0)
 	z.add_child(cs)
 	z.quota = global_position.y
-	if marea:
-		z.aria = 0.35
-		z.alone = 0.6
 	add_child(z)
 
 
@@ -365,19 +301,7 @@ func _luce(pos: Vector3, colore: Color, energia: float, raggio: float, ombre := 
 # --- la stanza -------------------------------------------------------------------------------------
 
 func _stanza() -> void:
-	if SalaAttesa.attiva:
-		# (col buco della grata, PozzettoInfermeria: si vede solo; si cammina su tutto)
-		var a := L + 0.1
-		var h := PozzettoInfermeria.LATO * 0.5 + 0.03
-		var x0 := GRATA.x - h
-		var x1 := GRATA.x + h
-		var z0 := GRATA.z - h
-		var z1 := GRATA.z + h
-		for r in [[-a, a, -a, z0], [-a, a, z1, a], [-a, x0, z0, z1], [x1, a, z0, z1]]:
-			_box(Vector3(r[1] - r[0], 0.1, r[3] - r[2]), Vector3((r[0] + r[1]) * 0.5, -0.05, (r[2] + r[3]) * 0.5), mat_pavimento).name = "Pavimento"
-		_forma(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0))
-	else:
-		_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0), mat_pavimento, self, true)
+	_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0), mat_pavimento, self, true)
 	_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, H + 0.05, 0), mat_soffitto, self, true)
 	var listello := _colore(Color(0.55, 0.75, 0.9), 0.0, 0.4)
 	# nord e sud, con il vano della porta; ovest pieno; est col vano della cassaforte
@@ -504,8 +428,7 @@ func _telaio(pos: Vector3, rot: float, chiusa := false) -> Node3D:
 func _arredi() -> void:
 	_metti("scrivania", Vector3(0.3, 0, -L + 0.36), 0.0)
 	_forma(Vector3(1.4, 0.81, 0.67), Vector3(0.3, 0.405, -L + 0.36))
-	# (con la sala d'attesa è voltata verso i pazienti: ci sta seduta la bambola)
-	sedia_medico = _metti("sedia", Vector3(0.15, 0, -2.05), -8.0 if SalaAttesa.attiva else 200.0)
+	_metti("sedia", Vector3(0.15, 0, -2.05), 200.0)
 	_forma(Vector3(0.5, 0.9, 0.5), Vector3(0.15, 0.45, -2.05))
 	# la Polaroid del medico davanti allo schedario (l'indizio del cassetto)
 	var foto := StandardMaterial3D.new()
@@ -518,20 +441,18 @@ func _arredi() -> void:
 	_metti("lampada_tavolo", Vector3(-0.25, piano, -2.98), 30.0)
 	var fg := _metti("fogli", Vector3(-0.05, piano, -2.72), 12.0)
 	fg.scale = Vector3(1.0, 0.45, 1.0)
-	fonendoscopio = _metti("fonendoscopio", Vector3(0.22, piano, -2.66), 40.0)
+	_metti("fonendoscopio", Vector3(0.22, piano, -2.66), 40.0)
 	_metti("timbri", Vector3(0.82, piano, -3.0), -10.0)
 	_metti("bicchiere", Vector3(0.88, piano, -2.7), 0.0)
 	_metti("cerotti", Vector3(0.66, piano, -3.02), 15.0)
-	# (contro il muro accanto alla scrivania, con la sua collisione)
-	_forma_di(_metti("cestino", Vector3(1.15, 0, -L + 0.125), 0.0))
+	_metti("cestino", Vector3(1.15, 0, -2.9), 0.0)
 	_metti("lettino", Vector3(L - 0.45, 0, 1.95), 0.0)
 	_forma(Vector3(0.8, 0.65, 1.9), Vector3(L - 0.45, 0.325, 1.95))
-	tenda = _metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
+	_metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
 	# il materasso è piano a 0,686 (da z -0,3 a 0,7 del lettino, dietro sale lo schienale): il lenzuolo ci appoggia
 	# verso i piedi e l'orsetto davanti allo schienale (prima stavano 5 cm dentro il materasso)
 	var lz := _metti("lenzuolo", Vector3(2.75, 0.686, 1.95 + 0.405), 0.0)
 	lz.scale = Vector3(0.8, 0.35, 0.6)
-	lenzuolo = lz
 	_metti("asciugamani", Vector3(2.7, 0.64, 2.75), 5.0)
 	_metti("asta_flebo", Vector3(2.2, 0, 1.05), 0.0)
 	_metti("sedia_rotelle", Vector3(0.35, 0, 2.55), 160.0)
@@ -557,11 +478,7 @@ func _arredi() -> void:
 ## accanto il pulsante del parco che lo accende.
 func _negatoscopio() -> void:
 	var c := Vector3(0.3, 1.72, -L)
-	var lungo := SalaAttesa.attiva
-	if lungo:
-		_schermo_lungo(c)
-	else:
-		_metti("negatoscopio", c + Vector3(0, 0.1, 0), 0.0)
+	_metti("negatoscopio", c + Vector3(0, 0.1, 0), 0.0)
 	interruttore = WaterButton.new()
 	interruttore.name = "Interruttore"
 	interruttore.mode = WaterButton.Mode.LATCH
@@ -580,29 +497,7 @@ func _negatoscopio() -> void:
 	f.shape = b
 	negatoscopio.add_child(f)
 	negatoscopio.position = c + Vector3(0, 0.07, 0.104)
-	if lungo:
-		negatoscopio.misura_pannello = Vector2(SCHERMO, 0.46)
-		negatoscopio.centro_pannello = Vector2(SCHERMO_X - c.x, 0.0)
-		negatoscopio.luce_propria = false
-		negatoscopio.lastre_fisse = LASTRE
 	add_child(negatoscopio)
-	if lungo and Grafica.valore("preset") != "basso":
-		# lo schermo intero fa luce: il controluce sulle due file di sedie
-		var al := AreaLight3D.new()
-		al.name = "LuceNegatoscopio"
-		al.area_size = Vector2(SCHERMO, 0.46)
-		al.area_range = 7.0
-		al.light_color = Color(0.80, 0.90, 1.0)
-		al.shadow_enabled = true
-		al.light_specular = 0.45
-		al.light_volumetric_fog_energy = 1.4
-		al.set_meta(&"risveglio_ignora", true)
-		al.set_meta(&"grafica_priorita_ombra", 1)
-		al.transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, deg_to_rad(-9.0)), Vector3(SCHERMO_X, c.y + 0.07, -L + 0.13))
-		add_child(al)
-		_luce_negatoscopio = al
-		_finisci_negatoscopio(c, lungo)
-		return
 	# la luce del pannello sulla scrivania: la accende il negatoscopio (segue la sua energia)
 	var s := SpotLight3D.new()
 	s.name = "LuceNegatoscopio"
@@ -615,109 +510,14 @@ func _negatoscopio() -> void:
 	s.shadow_enabled = true
 	s.set_meta(&"risveglio_ignora", true)
 	_luce_negatoscopio = s
-	_finisci_negatoscopio(c, lungo)
-
-
-## Il faretto sullo schermo e il pulsante che lo accende.
-func _finisci_negatoscopio(c: Vector3, lungo: bool) -> void:
 	# il faretto debole a soffitto che lo fa notare da spento (versione A); il cavo va alla scatola sul muro nord
 	# (puntato al centro del pannello, col cono che prende anche la cornice e il muro intorno: il vetro spento è scuro)
 	_faretto_soffitto("FarettoNegatoscopio", Vector3(0.3, H, -2.0), c + Vector3(0, 0.1, 0.1), Vector3(0.3, H, -L),
 			Color(0.8, 0.88, 1.0), 0.45, 21.0)
-	if lungo:
-		# il riflettore sul medico: si accende col pulsante, insieme allo schermo
-		_faretto_soffitto("FarettoMedico", Vector3(0.62, H, -0.72), Vector3(0.15, 0.72, -2.0), Vector3(0.62, H, -L),
-				Color(1.0, 0.90, 0.82), 1.5, 11.0)
-		_luce_medico = get_node(^"FarettoMedico/Luce") as SpotLight3D
-	_riempi = OmniLight3D.new()
-	_riempi.name = "Riempimento"
-	_riempi.light_color = Color(0.80, 0.90, 1.0)
-	_riempi.light_specular = 0.0
-	_riempi.light_volumetric_fog_energy = 0.0
-	_riempi.omni_range = 5.5
-	_riempi.omni_attenuation = 0.7
-	_riempi.position = Vector3(-0.7, 2.1, -1.5)
-	_riempi.visible = false
-	add_child(_riempi)
-	_pulsante_parco(Vector3(PULSANTE_LUNGO_X if lungo else 1.35, 1.25, -L))
+	_pulsante_parco(Vector3(1.35, 1.25, -L))
 
 
-var _luce_negatoscopio: Light3D
-var _luce_medico: SpotLight3D
-## Il chiarore dello schermo che torna dalla stanza, solo dove non lo fa il rimbalzo vero.
-var _riempi: OmniLight3D
-var _mat_lumino: StandardMaterial3D
-
-## Lo schermo delle lastre: largo SCHERMO m, col centro a SCHERMO_X (comincia dopo l'anta aperta della porta nord).
-const SCHERMO := 2.4
-const SCHERMO_X := 0.42
-const PULSANTE_LUNGO_X := 2.42
-## «Le lastre che non dovrebbero esistere» (tools/blender/radiografie.py), da sinistra: [texture, x dal centro del
-## negatoscopio, colonne, righe, compare dopo la keycard]. Il posto a -0,15 è quello della radiografia dell'agnello.
-# (la mano da bambino nel guanto grande sta accanto al pugno che compare con la keycard: è lo stesso guanto; racconto.md, 10)
-const LASTRE := [
-	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.62, 1, 1, false],
-	["torace", 0.23, 4, 4, false], ["pugno", 1.02, 1, 1, true],
-]
-
-
-## La cornice d'acciaio dello schermo, le mollette sopra ogni posto e il tubo della corrente fino al pulsante.
-func _schermo_lungo(c: Vector3) -> void:
-	var acciaio := _colore(Color(0.62, 0.66, 0.66), 0.55, 0.42)
-	var scuro := _colore(Color(0.16, 0.17, 0.17), 0.5, 0.5)
-	var cy := c.y + 0.07
-	var h := 0.46
-	var n := Node3D.new()
-	n.name = "SchermoLastre"
-	n.position = Vector3(SCHERMO_X, cy, -L)
-	add_child(n)
-	_box(Vector3(SCHERMO + 0.08, h + 0.10, 0.085), Vector3(0, 0.0, 0.0425), scuro, n)
-	for y in [-1.0, 1.0]:
-		_box(Vector3(SCHERMO + 0.10, 0.045, 0.125), Vector3(0, y * (h * 0.5 + 0.0225), 0.0625), acciaio, n)
-	for x in [-1.0, 1.0]:
-		_box(Vector3(0.05, h + 0.09, 0.125), Vector3(x * (SCHERMO * 0.5 + 0.025), 0, 0.0625), acciaio, n)
-	# le mollette: due per posto, sulla barra di sopra, che scendono 2 cm sulla lastra
-	for d in LASTRE + [["", -0.15]]:
-		for k in [-0.09, 0.09]:
-			_box(Vector3(0.028, 0.045, 0.012), Vector3(c.x + float(d[1]) - SCHERMO_X + k, h * 0.5 - 0.004, 0.120), acciaio, n)
-	# il tubo zincato della corrente, dalla cornice al bordo di sopra della cassetta gialla del pulsante (a 1,72 m), a sinistra
-	# della gabbia del lampeggiante
-	var x0 := SCHERMO_X + SCHERMO * 0.5 + 0.05
-	var x1 := PULSANTE_LUNGO_X - 0.22
-	_box(Vector3(x1 - x0 + 0.011, 0.022, 0.022), Vector3((x0 + x1 + 0.011) * 0.5, cy, -L + 0.013), acciaio)
-	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
-
-
-var _tinte_vive: Array[Material] = []
-
-
-## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
-## cose accese, quelle ritagliate (adesivi, cartellone) e i peluche, che sono arrivati dopo.
-func _riga_di_marea() -> void:
-	var m := ShaderMaterial.new()
-	m.shader = preload("res://shaders/infermeria/marea_overlay.gdshader")
-	m.set_shader_parameter(&"pavimento", global_position.y)
-	m.set_shader_parameter(&"quota", MAREA)
-	for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
-		if mi.mesh == null or mi.mesh is QuadMesh or (sala_attesa and sala_attesa.is_ancestor_of(mi) and mi.get_parent().name != &"Seggiolina"
-				and (mi.get_parent().get_parent() == null or mi.get_parent().get_parent().name != &"Seggiolina")):
-			continue
-		var b := _box_di(mi)
-		if b.position.y > MAREA + 0.06 or b.size.length() < 0.35:
-			continue
-		var buono := true
-		for k in mi.mesh.get_surface_count():
-			var a := mi.get_active_material(k) as BaseMaterial3D
-			if a == null or a.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or a.emission_enabled:
-				buono = false
-		if buono:
-			mi.material_overlay = m
-			# Liberando un nodo col velo il motore lo toglie e ripassa i suoi materiali, quando la tinta sua sola è già morta
-			# («Parameter "material" is null», sei volte per le seggioline): le tinte le tiene la stanza, che muore dopo.
-			for k in mi.get_surface_override_material_count():
-				var tinta := mi.get_surface_override_material(k)
-				if tinta:
-					_tinte_vive.append(tinta)
+var _luce_negatoscopio: SpotLight3D
 
 
 ## Il pulsante della botola preso dal GLB della sala (cassetta, fungo e vetro del lampeggiante), girato
@@ -1100,74 +900,8 @@ func _luci() -> void:
 ## corridoio del personale prima dell'infermeria, lontano dalla sua porta, col suo faretto: CartelloPozze, RisalitaGioco.)
 
 
-## Il contorno di una mezzaluna: il cerchio [param r1] meno il cerchio [param r2] spostato di lato.
-static func _mezzaluna(r1: float, r2: float) -> PackedVector2Array:
-	var giro := PackedVector2Array()
-	var c2 := Vector2(0.034, 0.012)
-	var d := c2.length()
-	# (le due punte: dove i cerchi si incontrano)
-	var a := (d * d + r1 * r1 - r2 * r2) / (2.0 * d)
-	var mezzo := acos(clampf(a / r1, -1.0, 1.0))
-	var mezzo2 := acos(clampf((a - d) / r2, -1.0, 1.0))
-	for i in 33:
-		giro.append(Vector2.from_angle(c2.angle() + lerpf(mezzo, TAU - mezzo, i / 32.0)) * r1)
-	for i in range(1, 24):
-		giro.append(c2 + Vector2.from_angle(c2.angle() + lerpf(TAU - mezzo2, mezzo2, i / 24.0)) * r2)
-	return giro
-
-
-## Un lumino da notte per bambini: la basetta da presa, bianca ingiallita, e davanti la calotta a mezzaluna, l'unica accesa.
-## Origine sul muro, +Z verso la stanza.
-func _lumino_luna() -> Node3D:
-	var n := Node3D.new()
-	n.name = "LuminoLuna"
-	var plastica := _colore(Color(0.66, 0.62, 0.52), 0.0, 0.45)
-	_box(Vector3(0.062, 0.092, 0.007), Vector3(0, -0.012, 0.0035), plastica, n)
-	_box(Vector3(0.046, 0.060, 0.022), Vector3(0, -0.012, 0.018), plastica, n)
-	# la mezzaluna: un cerchio meno un cerchio, spessa 2 cm, con lo spigolo davanti smussato
-	var fuori := _mezzaluna(0.066, 0.052)
-	var smusso := _mezzaluna(0.061, 0.0555)
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)
-	var facce := Geometry2D.triangulate_polygon(smusso)
-	for i in range(0, facce.size(), 3):
-		for k in [0, 2, 1]:
-			var q := smusso[facce[i + k]]
-			st.add_vertex(Vector3(q.x, q.y, 0.049))
-	for anello in [[fuori, 0.029, fuori, 0.044], [fuori, 0.044, smusso, 0.049]]:
-		var p0: PackedVector2Array = anello[0]
-		var p1: PackedVector2Array = anello[2]
-		for i in p0.size():
-			var j := (i + 1) % p0.size()
-			var q := [Vector3(p0[i].x, p0[i].y, anello[1]), Vector3(p0[j].x, p0[j].y, anello[1]), Vector3(p1[j].x, p1[j].y, anello[3]), Vector3(p1[i].x, p1[i].y, anello[3])]
-			for k in [0, 2, 1, 0, 3, 2]:
-				st.add_vertex(q[k])
-	st.generate_normals()
-	var m := MeshInstance3D.new()
-	m.name = "Calotta"
-	m.mesh = st.commit()
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	n.add_child(m)
-	return n
-
-
 func _bambini() -> void:
-	if SalaAttesa.attiva:
-		# (al suo posto c'è il pulsante: la giraffa va sul muro sud, accanto alla bilancia, con le tacche degli otto bambini)
-		_metti("giraffa_metro", Vector3(-2.05, 0.05, L), 180.0)
-		var mt := _figura("tacche.png")
-		_quad(Vector2(0.60, 2.0), Vector3(-1.53, 1.70, L - 0.003), Vector3(0, 180, 0), mt).name = "Tacche"
-		# la tavola della vista, di fronte ai pazienti che non hanno più i loro occhi: accanto allo schermo
-		# (piatta sul muro ovest: lo spessore è lungo x; di traverso usciva di 22 cm nella stanza)
-		_box(Vector3(0.012, 0.64, 0.44), Vector3(-L + 0.006, 1.80, -0.42), _colore(Color(0.86, 0.85, 0.79), 0.0, 0.8)).name = "TavolaVista"
-		_quad(Vector2(0.42, 0.62), Vector3(-L + 0.0135, 1.80, -0.42), Vector3(0, 90, 0), _figura("vista.png")).name = "FigureVista"
-		var gi := (load(SalaAttesa.DIR + "giostrina.glb") as PackedScene).instantiate() as Node3D
-		gi.name = "Giostrina"
-		gi.position = Vector3(L - 0.45, H, 1.75)
-		add_child(gi)
-	else:
-		_metti("giraffa_metro", Vector3(2.45, 0.05, -L), 0.0)
+	_metti("giraffa_metro", Vector3(2.45, 0.05, -L), 0.0)
 	var mp := StandardMaterial3D.new()
 	# il cartellone rovinato a pastelli a cera (24 ottobre, assets_src/ambienti_interni/poster/rovina.py): dove è
 	# strappato o bruciato si vede il pannello rosa sotto
@@ -1182,14 +916,6 @@ func _bambini() -> void:
 			[Vector3(L - 0.003, 2.3, 1.75), -90.0, 0.7], [Vector3(1.0, 2.45, -L + 0.003), 0.0, 0.55],
 			[Vector3(-1.2, 2.55, -L + 0.003), 0.0, 0.6], [Vector3(L - 0.003, 0.9, 0.55), -90.0, 0.5],
 			[Vector3(-L + 0.003, 0.75, 0.6), 90.0, 0.45]]
-	if SalaAttesa.attiva:
-		# (un terzo più piccoli; quelli sotto la riga di marea se li è portati via l'acqua, e dove c'è la tavola della
-		# vista e dove ci sono le tacche il muro è libero)
-		posti = posti.filter(func(d): return (d[0] as Vector3).y > MAREA + 0.3)
-		posti[0][0] = Vector3(-L + 0.003, 2.45, -1.9)
-		posti[1][0] = Vector3(-0.55, 2.35, L - 0.003)
-		for d in posti:
-			d[2] = float(d[2]) * 0.67
 	for i in posti.size():
 		var t := load(TEX + "adesivo_%d.png" % (i % 5)) as Texture2D
 		var m := StandardMaterial3D.new()
@@ -1199,38 +925,25 @@ func _bambini() -> void:
 		var h: float = posti[i][2]
 		var w := h * float(t.get_width()) / float(t.get_height())
 		_quad(Vector2(w, h), posti[i][0], Vector3(0, posti[i][1], 0), m)
-	orsetto = _metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
-	_metti("trenino", Vector3(-0.9, 0, 1.55 if SalaAttesa.attiva else 1.3), 35.0)
+	_metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
+	_metti("trenino", Vector3(-0.9, 0, 1.3), 35.0)
 	_metti("cavallo_dondolo", Vector3(-2.45, 0, 0.95), 60.0)
 	_forma(Vector3(0.4, 0.8, 1.0), Vector3(-2.45, 0.4, 0.95), 60.0)
-	var luna := _lumino_luna()
+	var luna := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.06
+	sm.height = 0.12
+	luna.mesh = sm
 	var ml := StandardMaterial3D.new()
 	ml.albedo_color = Color(1.0, 0.9, 0.7)
 	ml.emission_enabled = true
 	ml.emission = Color(1.0, 0.8, 0.6)
 	ml.emission_energy_multiplier = 3.0
-	ml.cull_mode = BaseMaterial3D.CULL_DISABLED
-	(luna.get_node(^"Calotta") as MeshInstance3D).material_override = ml
-	_mat_lumino = ml
+	luna.material_override = ml
+	luna.position = Vector3(L - 0.02, 0.45, 0.95)
+	luna.scale = Vector3(0.5, 1.0, 1.0)
 	add_child(luna)
-	if SalaAttesa.attiva:
-		# (il lumino è accanto alle tacche degli otto bambini, sopra la riga di marea: per questo è ancora acceso)
-		luna.position = Vector3(-1.14, 1.34, L)
-		luna.rotation_degrees.y = 180.0
-		_luce(Vector3(-1.22, 1.40, L - 0.34), Color(1.0, 0.75, 0.62), 0.75, 3.2, false).name = "LuceLumino"
-	else:
-		luna.position = Vector3(L, 0.45, 0.95)
-		luna.rotation_degrees.y = -90.0
-		_luce(Vector3(L - 0.3, 0.6, 0.95), Color(1.0, 0.75, 0.7), 0.6, 4.5, false)
-
-
-## Un disegno a pastello su un muro (senza pannello).
-func _figura(file: String) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_texture = load(TEX + file)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.roughness = 0.75
-	return m
+	_luce(Vector3(L - 0.3, 0.6, 0.95), Color(1.0, 0.75, 0.7), 0.6, 4.5, false)
 
 
 # --- checkpoint dopo ogni passo -----------------------------------------------------------------------
@@ -1245,13 +958,13 @@ func _checkpoint() -> void:
 	# si riparte in mezzo alla stanza, verso la scrivania
 	var spawn := Marker3D.new()
 	spawn.name = "Ripartenza"
-	spawn.position = Vector3(1.0 if SalaAttesa.attiva else 0.6, 0, 0.6)
+	spawn.position = Vector3(0.6, 0, 0.6)
 	spawn.rotation_degrees.y = 20.0
 	n.add_child(spawn)
 	for i in 3:
 		var cp := Checkpoint.new()
 		cp.name = ["DopoLuce", "DopoRadiografia", "DopoNegatoscopio"][i]
-		cp.order = ordine_checkpoint + i * Checkpoint.PASSO
+		cp.order = ordine_checkpoint + i
 		cp.spawn_point = spawn
 		cp.monitoring = false
 		n.add_child(cp)
@@ -1260,127 +973,40 @@ func _checkpoint() -> void:
 	# la porta nord: si apre da sola quando colpisci il pulsantone; acceso senza colpo (l'istantanea di un checkpoint, il
 	# Continua, le partenze F9) è già aperta. Al colpo powered_changed arriva prima di pressed: l'apertura senza
 	# animazione aspetta la fine del fotogramma, e a quel punto l'anta si sta già aprendo.
-	# In due tempi ([member due_tempi]): il pulsantone la apre di un palmo, la keycard la spalanca.
-	interruttore.pressed.connect(func(): if interruttore.powered: _apri_porta_nord(true, _gradi_adesso()))
-	interruttore.powered_changed.connect(func(on: bool): if on: _porta_senza_colpo.call_deferred())
+	interruttore.pressed.connect(func(): if interruttore.powered: _apri_porta_nord(true))
+	interruttore.powered_changed.connect(func(on: bool): if on: _apri_porta_nord.call_deferred(false))
 	if interruttore.powered:
-		_apri_porta_nord(false, _gradi_adesso())
-	# (ripartendo con la keycard o la radiografia già prese quei nodi si sono già tolti, prima di arrivare qui)
-	if is_instance_valid(keycard):
-		keycard.interacted.connect(_su_keycard)
-	if is_instance_valid(radiografia):
-		radiografia.interacted.connect(func(_by): _raggiunto(1))
+		_apri_porta_nord(false)
+	radiografia.interacted.connect(func(_by): _raggiunto(1))
 	negatoscopio.radiografia_appoggiata.connect(func(): _raggiunto(2))
-
-
-## (senza nessuno che la prende, dalle prove, la porta è subito aperta)
-func _su_keycard(by: Node) -> void:
-	negatoscopio.mostra_ultima()
-	if sala_attesa:
-		sala_attesa.armato = true
-	if interruttore.powered:
-		_apri_porta_nord(by != null)
-
-
-func _porta_senza_colpo() -> void:
-	if is_inside_tree():
-		_apri_porta_nord(false, _gradi_adesso())
-
-
-## Vero se la keycard non è più nella cassaforte (presa adesso o in un salvataggio).
-func keycard_presa() -> bool:
-	var g := GameState.player
-	return (g and is_instance_valid(g) and g.has_item(&"keycard")) or not is_instance_valid(keycard) or keycard.is_queued_for_deletion() or not keycard.is_inside_tree()
-
-
-## Fin dove si apre la porta nord adesso.
-func _gradi_adesso() -> float:
-	return 180.0 if not due_tempi or keycard_presa() else GRADI_CATENELLA
 
 
 ## La porta nord (l'uscita verso la scala di servizio) è chiusa finché non colpisci il pulsantone (richiesta dell'utente del
 ## 25 ottobre): con [param animata] (il colpo) si apre da sola fino al muro, col suono della porta del ponte della sala
 ## pompe ([method _physics_process]); senza, è subito aperta.
-func _apri_porta_nord(animata: bool, gradi := 180.0) -> void:
-	if _anta_nord == null or gradi <= _arrivo_nord:
+func _apri_porta_nord(animata: bool) -> void:
+	if _anta_nord == null or porta_nord_aperta:
 		return
-	_partenza_nord = _anta_nord.rotation_degrees.y
-	_arrivo_nord = gradi
-	if _catenella:
-		_catenella.visible = gradi < 90.0
-	_lama.visible = gradi < 90.0
-	if _suono_nord:
-		_suono_nord.queue_free()
-		_suono_nord = null
-	porta_nord_aperta = gradi > 90.0
+	porta_nord_aperta = true
 	# (senza animazione l'anta salterebbe a 180 gradi passando attraverso chi sta dove gira, e la fisica lo sbalzerebbe
 	# oltre la porta, dal 31 ottobre nelle pozze: col giocatore sulla sua strada si apre a passi come col colpo, e si
 	# ferma davanti a lui; [method _giocatore_sulla_strada])
 	if not animata and not _giocatore_sulla_strada():
 		_apertura_nord = -1.0
-		_anta_nord.rotation_degrees.y = gradi
+		_anta_nord.rotation_degrees.y = 180.0
 		return
 	_apertura_nord = 0.0
-
-
-var _partenza_nord := 0.0
-var _arrivo_nord := 0.0
-var _catenella: Node3D
-var _lama: SpotLight3D
-
-
-## La catenella che ferma la porta nord a un palmo, e la lama di luce colorata delle pozze che passa dallo spiraglio.
-func _spiraglio() -> void:
-	var largo := _misure_anta_nord.x
-	_catenella = Node3D.new()
-	_catenella.name = "Catenella"
-	add_child(_catenella)
-	# dallo stipite (lato della maniglia) al bordo dell'anta aperta di GRADI_CATENELLA
-	var perno := _anta_nord.get_parent() as Node3D
-	var a := perno.transform * Vector3(-LARGO_PORTA * 0.5 + 0.05, 1.32, 0.075)
-	var b := perno.transform * (Transform3D(Basis(Vector3.UP, deg_to_rad(GRADI_CATENELLA)), _anta_nord.position) * Vector3(-largo + 0.05, 1.32, 0.0))
-	var acciaio := _colore(Color(0.72, 0.72, 0.70), 0.9, 0.3)
-	var n := 13
-	for i in n:
-		var u := (i + 0.5) / n
-		var p := a.lerp(b, u) + Vector3(0, -0.022 * sin(PI * u), 0)
-		var mi := MeshInstance3D.new()
-		var t := TorusMesh.new()
-		t.inner_radius = 0.0052
-		t.outer_radius = 0.0085
-		t.rings = 10
-		t.ring_segments = 5
-		mi.mesh = t
-		mi.material_override = acciaio
-		mi.transform = Transform3D(Basis.looking_at((b - a).normalized(), Vector3.UP) * Basis(Vector3.FORWARD, PI * 0.5 * (i % 2)) * Basis.from_scale(Vector3(0.8, 1.0, 1.35)), p)
-		_catenella.add_child(mi)
-	for q in [a, b]:
-		_box(Vector3(0.03, 0.05, 0.02), q, acciaio, _catenella)
-	_catenella.visible = false
-	_lama = SpotLight3D.new()
-	_lama.name = "LamaPozze"
-	_lama.position = Vector3(PORTA_NORD - 0.55, 1.1, -L - 1.5)
-	add_child(_lama)
-	_lama.look_at(to_global(Vector3(PORTA_NORD - 0.15, 0.25, -L + 0.4)), Vector3.UP)
-	_lama.light_color = Color(0.45, 0.75, 1.0)
-	_lama.light_energy = 6.0
-	_lama.spot_range = 6.0
-	_lama.spot_angle = 30.0
-	_lama.shadow_enabled = true
-	_lama.light_volumetric_fog_energy = 2.0
-	_lama.set_meta(&"risveglio_ignora", true)
-	_lama.visible = false
 
 
 ## Vero se l'anta nord, girando da dov'è fino a 180 gradi, toccherebbe il giocatore (ogni 3 gradi: l'anta con il suo
 ## margine copre i 5 cm in mezzo fino a 1 m dal cardine).
 func _giocatore_sulla_strada() -> bool:
 	var a := _anta_nord.rotation_degrees.y
-	while a < _arrivo_nord:
+	while a < 180.0:
 		if _anta_tocca_giocatore(a):
 			return true
 		a += 3.0
-	return _anta_tocca_giocatore(_arrivo_nord)
+	return _anta_tocca_giocatore(180.0)
 
 
 ## L'apertura col pulsantone, un passo per fotogramma della fisica: l'anta va avanti solo se nella posizione nuova non
@@ -1391,8 +1017,8 @@ func _giocatore_sulla_strada() -> bool:
 func _physics_process(delta: float) -> void:
 	if _apertura_nord < 0.0 or _anta_nord == null:
 		return
-	var k := minf(_apertura_nord + delta / (DURATA_APERTURA_NORD if _arrivo_nord > 90.0 else 0.8), 1.0)
-	var angolo := lerpf(_partenza_nord, _arrivo_nord, 0.5 - 0.5 * cos(PI * k))
+	var k := minf(_apertura_nord + delta / DURATA_APERTURA_NORD, 1.0)
+	var angolo := 180.0 * (0.5 - 0.5 * cos(PI * k))
 	if _anta_tocca_giocatore(angolo):
 		_suono_porta_nord(false)
 		return
@@ -1401,10 +1027,6 @@ func _physics_process(delta: float) -> void:
 	_suono_porta_nord(true)
 	if k >= 1.0:
 		_apertura_nord = -1.0
-		if _arrivo_nord < 90.0 and _suono_nord:
-			# (la catenella la ferma: un colpo secco, e il cigolio finisce lì)
-			_suono_nord.stop()
-			Audio.suona(&"cassaforte_clic_b", _catenella.to_global(_catenella.get_child(0).position), 2.0, 0.7)
 
 
 ## Vero se l'anta nord girata di [param angolo] gradi (allargata di [constant MARGINE_ANTA]) tocca il giocatore.
@@ -1470,10 +1092,6 @@ func _marker() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	# (la keycard già presa in un salvataggio può sparire dopo che il pulsante si è riacceso)
-	if due_tempi and _arrivo_nord == GRADI_CATENELLA and _apertura_nord < 0.0 and keycard_presa():
-		negatoscopio.mostra_ultima()
-		_apri_porta_nord(false)
 	# il lampeggiante: lampi gialli finché non lo colpisci, poi verde fisso
 	var on := interruttore.powered
 	var k := 1.0 if on else (1.0 if fmod(_t, 1.6) < 0.25 else 0.0)
@@ -1483,62 +1101,5 @@ func _process(delta: float) -> void:
 	_luce_lampeggiante.light_color = _vetro_lampeggiante.emission
 	_luce_lampeggiante.light_energy = 0.6 * k
 	# la luce del negatoscopio segue il pannello (spenta senza corrente: versione A)
-	var spot := _luce_negatoscopio as SpotLight3D
-	if spot:
-		_luce_negatoscopio.light_energy = (0.9 if buia_dopo_pulsante else 3.0) if negatoscopio.e_acceso() else 0.0
-		spot.spot_angle = 42.0 if buia_dopo_pulsante else 75.0
-	else:
-		_luce_negatoscopio.light_energy = ENERGIA_SCHERMO if negatoscopio.e_acceso() else 0.0
-	# lo schermo che si accende prova due volte, come un neon vecchio
-	if negatoscopio.e_acceso():
-		_t_acceso += delta
-	else:
-		_t_acceso = 0.0
-	var su := negatoscopio.salute(_t_acceso)
-	_luce_negatoscopio.light_energy *= su
-	_luce_negatoscopio.visible = _luce_negatoscopio.light_energy > 0.01
-	# (senza rimbalzo della luce, preset basso, i pazienti e il muro ovest restavano quasi neri)
-	_riempi.visible = SalaAttesa.attiva and _luce_negatoscopio.visible and int(Grafica.valore("gi")) == 0
-	_riempi.light_energy = 0.55 * su * corrente
-	if _luce_medico:
-		_luce_medico.light_energy = 1.5 * su if negatoscopio.e_acceso() else 0.0
-		_luce_medico.visible = _luce_medico.light_energy > 0.01
-	if _lama.visible:
-		# (il tremito dell'acqua, e i colori che passano)
-		_lama.light_energy = 6.0 * (0.8 + 0.2 * sin(_t * 1.7) * sin(_t * 2.9 + 1.0))
-		_lama.light_color = Color.from_hsv(0.60 + 0.14 * sin(_t * 0.23), 0.62, 1.0)
-	_applica_corrente()
-
-
-const ENERGIA_SCHERMO := 3.4
-var _t_acceso := 0.0
-var _luci_stanza: Array[Light3D] = []
-var _energie_stanza := PackedFloat32Array()
-
-
-## La corrente che manca (SalaAttesa.colpo): tutte le luci della stanza per [member corrente], schermo compreso.
-func _applica_corrente() -> void:
-	negatoscopio.corrente = corrente
-	_mat_lumino.emission_energy_multiplier = 3.0 * corrente
-	if corrente >= 1.0:
-		if not _luci_stanza.is_empty():
-			for i in _luci_stanza.size():
-				if is_instance_valid(_luci_stanza[i]):
-					_luci_stanza[i].light_energy = _energie_stanza[i]
-			_luci_stanza.clear()
-			_energie_stanza.clear()
-		return
-	if _luci_stanza.is_empty():
-		for l: Light3D in find_children("*", "Light3D", true, false):
-			if l != _luce_negatoscopio and l != _riempi and l != _luce_lampeggiante and l != _lama and l != _luce_medico \
-					and not (pozzetto and pozzetto.is_ancestor_of(l)):
-				_luci_stanza.append(l)
-				_energie_stanza.append(l.light_energy)
-	for i in _luci_stanza.size():
-		if is_instance_valid(_luci_stanza[i]):
-			_luci_stanza[i].light_energy = _energie_stanza[i] * corrente
-	_luce_negatoscopio.light_energy *= corrente
-	_luce_lampeggiante.light_energy *= corrente
-	if _luce_medico:
-		_luce_medico.light_energy *= corrente
-	_lama.light_energy *= corrente
+	_luce_negatoscopio.light_energy = (0.9 if buia_dopo_pulsante else 3.0) if negatoscopio.e_acceso() else 0.0
+	_luce_negatoscopio.spot_angle = 42.0 if buia_dopo_pulsante else 75.0

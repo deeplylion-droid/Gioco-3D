@@ -38,14 +38,14 @@ signal sb1_in_attesa
 const DIR := "res://assets/ambiente/inseguimento/"
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := ColoriLuce.LEI_CACCIA
+const ROSA := Color(1.0, 0.32, 0.62)
 ## L'energia della luce rosa di lei (si spegne piano quando torna sotto: _scendi).
 const LUCE_LEI := 6.0
 const VERDE := Color(0.25, 1.0, 0.45)
 const R_TUBO := 0.78
 
-## Ordine del primo checkpoint (dopo quelli della torre, che partono da 200).
-@export var ordine_base := 400
+## Ordine del primo checkpoint (dopo quelli della torre, che partono da 20).
+@export var ordine_base := 40
 ## Secondi di getto sul bersaglio per aprire una paratia.
 @export var getto_per_aprire := 1.5
 ## Secondi per alzarsi: di solito, e la giusta della vasca 2 (sale piano: lì lei arriva subito).
@@ -67,16 +67,6 @@ const R_TUBO := 0.78
 ## I quattro GLB (struttura, tubi, prop, mobili): nella scena, così si caricano col thread insieme a lei.
 ## Vuoto: si caricano da DIR.
 @export var modelli: Array[PackedScene] = []
-
-## I tubi lunghi del Serpentone, col binario e lei che ti insegue dentro (24 dicembre; Serpentone). Falso: i tubi di
-## prima, con la scivolata fisica, e lei che nei tubi non entra.
-@export var serpentone := true
-## In fondo: lei colpisce la grata una volta, abbraccia l'aria, bussa e chiede «ancora?» (SalutoGrata). Falso: i tre colpi.
-@export var finale_abbraccio := Serpentone.SALUTO
-var serp: Serpentone
-var saluto: SalutoGrata
-## Il baracchino con la foto ricordo, vicino alla scaletta del bacino.
-var baracchino: BaracchinoFoto
 
 var dati := {}
 var luci_dati := {}
@@ -131,8 +121,9 @@ func _ready() -> void:
 	dati = JSON.parse_string(FileAccess.get_file_as_string(DIR + "inseguimento_gioco.json"))
 	luci_dati = JSON.parse_string(FileAccess.get_file_as_string(DIR + "inseguimento_luci.json"))
 	if not costruzione_a_pezzi:
-		# (ripartendo da qui, a schermo nero, un passo per volta: CodaSala)
-		CodaSala.in_testa(self, _passi() + [func() -> void: costruita = true])
+		for passo in _passi():
+			(passo as Callable).call()
+		costruita = true
 
 
 ## I passi della costruzione a pezzi che sono durati più di 50 ms: [nome, ms] (per i test dei blocchi).
@@ -179,13 +170,6 @@ func _passi() -> Array:
 	out.append_array(StendardiInseguimento.passi(self))
 	if crea_luci:
 		out.append_array(_passi_luci())
-	# (Engine meta "serpentone_spento": i tubi di prima, per i test di prima)
-	if serpentone and not Engine.has_meta(&"serpentone_spento"):
-		out.append(_serpentone_crea)
-		if Serpentone.FOTO:
-			out.append(_baracchino)
-	# le cose delle altre squadre (innesti/LEGGIMI.md)
-	out.append_array(Innesti.passi(self, &"condotte"))
 	return out
 
 
@@ -349,43 +333,6 @@ func _nella_scaletta(q: Vector3) -> bool:
 				and q.y > piede.y - 0.5 and q.y < float(s["z1"]) + 1.5:
 			return true
 	return false
-
-
-## I tubi lunghi: i loro passi entrano in testa a quello che resta da costruire (a pezzi) o si fanno subito.
-func _serpentone_crea() -> void:
-	serp = Serpentone.new()
-	serp.name = "Serpentone"
-	serp.sala = self
-	add_child(serp)
-	if _a_pezzi:
-		_coda = serp.passi() + _coda
-	else:
-		for passo in serp.passi():
-			(passo as Callable).call()
-
-
-const PAVIMENTO_BARACCHINO := -33.53587
-const SCHERMO_VETRO := "res://assets/tecnici/schermo_crt_sul_vetro.res"
-
-
-## Dietro il bordo del bacino, a sinistra della scaletta: sotto la piattaforma della porta, all'asciutto.
-func _baracchino() -> void:
-	baracchino = BaracchinoFoto.new()
-	baracchino.costruisci()
-	add_child(baracchino)
-	# (il pavimento è misurato, non cercato con un raggio: arrivando dal portone la sala si costruisce a pezzi e le collisioni non ci
-	# sono ancora, e il baracchino restava a mezz'aria)
-	var qui := Vector3(42.36, PAVIMENTO_BARACCHINO, -5.15)
-	baracchino.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 - 0.10), qui)
-	# il televisore della sala pompe, storto sul ripiano
-	var radice := Node3D.new()
-	radice.name = "Televisore"
-	add_child(radice)
-	var su := baracchino.position + Vector3.UP * (BaracchinoFoto.ALTO + 0.0355)
-	_arredo(radice, {"f": "pompe", "n": "MONITOR_CRT", "p": [su.x, -su.z, su.y], "ry": 239.0, "a": "base", "nrm": null, "s": 0.92})
-	# (lo schermo segue la bombatura del vetro: è quello della sala pompe, nelle stesse coordinate del televisore)
-	var gruppo := radice.get_child(0) as Node3D
-	baracchino.schermo(baracchino.global_transform.affine_inverse() * gruppo.global_transform, load(SCHERMO_VETRO))
 
 
 # --- tubi -------------------------------------------------------------------------------------------
@@ -589,11 +536,6 @@ func _paratie() -> void:
 		hb.global_position = b(d["bersaglio"])
 		hb.water_hit.connect(func(litri: float, _p: Vector3, _dir: Vector3): _colpita(k, litri))
 		d["bersaglio_nodo"] = hb
-		var risposta := RispostaBersaglio.new()   # (meccaniche: con lei alle spalle devi sapere quanto manca)
-		risposta.corpo = pannello
-		risposta.sobbalza = false
-		risposta.suono_scatto = &""
-		hb.add_child(risposta)
 		paratie.append(d)
 
 
@@ -602,7 +544,6 @@ func _colpita(k: int, _litri: float) -> void:
 	if d["apre"]:
 		return
 	d["getto"] = float(d["getto"]) + get_physics_process_delta_time()
-	(d["bersaglio_nodo"] as WaterHitbox).dichiara(float(d["getto"]) / maxf(getto_per_aprire, 0.001))
 	if float(d["getto"]) >= getto_per_aprire:
 		apri_paratia(k)
 
@@ -743,7 +684,7 @@ func _checkpoint() -> void:
 	for cp in dati["checkpoint"]:
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%s" % String(cp["nome"])
-		a.order = ordine_base + i * Checkpoint.PASSO
+		a.order = ordine_base + i
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		var r: Array = cp["rett"]       # tutta la vasca (o il bacino)
@@ -856,8 +797,7 @@ func _anima(nome: String, fondi := 0.0) -> float:
 	var ap := lei.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap == null or not ap.has_animation(n):
 		return 1.0
-	n = MedusaAffacciata.clip_da_suonare(ap, n)      # (incombe ha tre sagome che si alternano)
-	ap.play(n, 0.25 if n != lei.animazione and fondi < 0.25 else fondi)
+	ap.play(n, fondi)
 	return ap.get_animation(n).length
 
 
@@ -1211,7 +1151,7 @@ func _lei_aggiorna(delta: float, p: Player) -> void:
 			else:
 				_girala_verso_giocatore()
 			var limite := 2.5 if _dove_scolo() else tempo_presa
-			var scappato := p != null and (p.binario != null or in_tubo(p.global_position)) and _vasca_di(p.global_position) < 0
+			var scappato := p != null and in_tubo(p.global_position) and _vasca_di(p.global_position) < 0
 			if _lei_t >= limite and p and not scappato:
 				_prendi()
 			elif scappato and not _dove_scolo():
@@ -1245,28 +1185,6 @@ func _segnale_cuore() -> void:
 ## ci sbatte contro tre volte, poi se ne va (lei C).
 func _lei_alla_grata() -> void:
 	var L: Array = dati["lei"]
-	if serp and serp.lei and finale_abbraccio:
-		_ritorno = -1.0
-		if saluto:
-			return
-		saluto = SalutoGrata.new()
-		saluto.name = "SalutoGrata"
-		saluto.serp = serp
-		add_child(saluto)
-		# più vicina alla grata che nei colpi di prima: le braccia devono passare le sbarre
-		var qui := b(L[2]["pos"]) + Vector3(-0.55, 0.0, 0.88)
-		var g := b(dati["grata"]["perno"])
-		var sbarre := Vector3(g.x, qui.y + 3.15, qui.z + 0.35)
-		var dv := Vector3(sbarre.x - qui.x, 0.0, sbarre.z - qui.z).normalized()
-		var fine: PackedVector3Array = serp.tubi["ins_A_tubo_3"]["dopo"]
-		if baracchino:
-			baracchino.accendi()
-			baracchino.foto = serp.foto
-			saluto.finito.connect(baracchino.stampa)
-			# la foto in mano; la abbassi, ed eccola: affacciata al pozzo, in posa allo stesso modo
-			baracchino.guardata.connect(inizia_sb1)
-		saluto.avvia(Transform3D(Basis(Vector3.UP.cross(dv), Vector3.UP, dv), qui), sbarre, fine[-2] + Vector3(0.35, 0.75, -0.15))
-		return
 	_lei_sale("grata", b(L[2]["pos"]), 1.0)
 	_ritorno = -1.0
 	var verso := mira_grata(lei.global_position)
@@ -1313,10 +1231,6 @@ func inizia_sb1() -> void:
 	if _sb1 or GameState.is_dying:
 		return
 	_sb1 = true
-	# lei è ancora alla grata: prima va sotto
-	if saluto and saluto.attivo:
-		saluto.via_subito()
-		await saluto.finito
 	sb1_iniziato.emit()
 	_lei_sale("sb1", _posto_sb1(), 1.3)
 	var p := GameState.player
@@ -1438,17 +1352,7 @@ func _physics_process(delta: float) -> void:
 	p.occhi_pelo = -INF
 	if GameState.is_dying or _sb1:
 		return
-	p.accovacciato_forzato = p.binario != null or in_tubo(p.global_position)
-	if serp:
-		if GameState.snapshot.has("serpentone") and serp.corsa and p.input_enabled:
-			# (una partenza di prova dentro i tubi: F9)
-			var da: Array = GameState.snapshot["serpentone"]
-			GameState.snapshot.erase("serpentone")
-			serp.parti_da(p, String(da[0]), String(da[1]))
-		serp.guarda_ingresso(p)
-		if p.binario:
-			_vasca = -1
-			return
+	p.accovacciato_forzato = in_tubo(p.global_position)
 	var ob := occhi_bocca(p.global_position + Vector3.UP * p.crouch_eye_height, p.camera.near)
 	p.occhi_pelo = ob.x
 	p.occhi_sopra = ob.y
@@ -1467,8 +1371,6 @@ func _physics_process(delta: float) -> void:
 			_ritorno -= delta
 			if _ritorno <= 0.0:
 				_lei_sale("vasca_%d" % _vasca, _posto_vasca(_vasca))
-		elif serp and serp.ombrello and serp.ombrello.attivo:
-			pass      # (nella vasca 3 lei scende dall'alto: OmbrelloLei)
 		elif _ritorno < 0.0 and _in_vasca_t >= comparsa[_vasca] and not get_meta(&"comparsa_%d" % _vasca, false):
 			set_meta(&"comparsa_%d" % _vasca, true)
 			_lei_sale("vasca_%d" % _vasca, _posto_vasca(_vasca))
@@ -1771,8 +1673,6 @@ const RISORSE_ACQUE := ["res://assets/materials/inseguimento/acqua_inseguimento.
 ## thread insieme alla torre.
 static func risorse() -> Array:
 	var out: Array = RISORSE_LEI.duplicate()
-	out.append_array(Serpentone.risorse())
-	out.append(SCHERMO_VETRO)
 	out.append_array(RISORSE_ACQUE)
 	out.append_array(StendardiInseguimento.risorse())
 	out.append_array(SagomeClub.risorse())
@@ -1782,7 +1682,6 @@ static func risorse() -> Array:
 			var p := _percorso_fonte(String(a["f"]))
 			if not out.has(p):
 				out.append(p)
-	out.append_array(Innesti.risorse(&"condotte"))
 	return out
 
 

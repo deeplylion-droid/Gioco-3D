@@ -59,8 +59,6 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
-	Engine.set_meta(&"senza_rapide", true)
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 300:
 		await get_tree().process_frame
@@ -86,9 +84,7 @@ func _run() -> void:
 	check(doppione == null or not doppione.visible, "il coperchio doppione in cima al pozzo è nascosto")
 	check(porta_sala != null, "c'è il portello della sala")
 
-	# Lo zaino: quello dello stanzino (con gli interni), dentro il regalo da scartare, o della rastrelliera.
-	for r in level.find_children("*", "RegaloZaino", true, false):
-		(r as RegaloZaino).scarta(true)
+	# Lo zaino: quello dello stanzino (con gli interni) o della rastrelliera.
 	var picks := level.find_children("*", "PackPickup", true, false)
 	if picks.size() > 0:
 		(picks[0] as PackPickup).interact(p)
@@ -232,7 +228,7 @@ func _run() -> void:
 	await _hold(&"spray", 60)
 	await _frames(30)
 	check(puddle.fill <= 0.0, "l'acqua sparata nella piscina vuota scola via (%.4f)" % puddle.fill)
-	p.look_at_point(hatch_button.global_position)   # (dritto: l'arco lo fa la canna)
+	p.look_at_point(hatch_button.global_position + Vector3(0, 0.4, 0))
 	await _frames(3)
 	await _hold(&"spray", 60)
 	for i in 300:
@@ -368,9 +364,6 @@ func _run() -> void:
 	check(raccolta.get_liters() < prima - 5.0, "e la vasca di raccolta scende")
 
 	var ris: RisveglioSalaPompe = level.get(&"risveglio")
-	# (qui si prova il risveglio della 0.6.1, che resta come strada di riserva; quello della build di stupore, con la regia
-	# secondo per secondo, ha il suo test: tests/tecnici/test_regia_risveglio.gd)
-	ris.regia_nuova = false
 	var leva: LevaGrande = ris.leva
 	print("Il monitor della telecamera")
 	var mon: MonitorCrt = ris.monitor

@@ -126,20 +126,10 @@ func _nebbia_viola() -> void:
 
 
 func _ready() -> void:
-	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta_dopo(self, &"sala")
-	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
-	for pezzo: Callable in [_alleggerisci, _setup_hall, _nebbia_viola, SogliaApertura.monta.bind(self), _collega, _setup_tecnici, _parti, _setup_torre]:
-		CodaSala.fai(self, pezzo)
-
-
-func _alleggerisci() -> void:
 	# Prima del primo frame: meno varianti di shader, a parità di aspetto (UnificaMateriali).
-	DietaSala.applica(get_node_or_null(^"Sala"))
 	UnificaMateriali.unifica(self)
-
-
-func _collega() -> void:
+	_setup_hall()
+	_nebbia_viola()
 	if lamp_trigger:
 		lamp_trigger.body_entered.connect(_on_lamp_trigger)
 		# Ripartendo da un checkpoint già oltre il lampione la lampada è accesa: il trigger è
@@ -158,12 +148,10 @@ func _collega() -> void:
 		puddle.emptied.connect(func(): GameState.reach_checkpoint(checkpoint_pozza))
 	if fine_demo_trigger:
 		fine_demo_trigger.body_entered.connect(_on_fine_demo)
-	CodaSala.dopo(self, _faccia_bagnabile)
-
-
-func _parti() -> void:
+	_faccia_bagnabile.call_deferred()
+	_setup_tecnici()
 	if show_controls_hint:
-		CodaSala.dopo(self, _show_hint)
+		_show_hint.call_deferred()
 	var p := GameState.player
 	if p and p.water_pack:
 		p.water_pack.set_tank_amount(start_water)
@@ -178,6 +166,7 @@ func _parti() -> void:
 	var interni := get_node_or_null(^"Interni")
 	if p and interni and interni.has_method(&"fai_risveglio") and not GameState.is_restoring():
 		interni.call(&"fai_risveglio", p)
+	_setup_torre()
 
 
 ## La struttura di gioco dell'area bimbi: lo scivolo giallo e i tre tetti a piramide non hanno
@@ -192,20 +181,17 @@ func _collisione_struttura_gioco() -> void:
 			break
 	if mi == null or mi.mesh == null or mi.has_node(^"CollisioneForma"):
 		return
-	# (la forma semplificata e tenuta da FormeTenute; doppia: bordi e testate sottili, niente da attraversare da dietro. A pezzi, un
-	# corpo per pezzo: intera, la fisica la ordinava in 0,35 s, tutti nello stesso fotogramma)
-	var pezzi := FormeTenute.pezzi(FormeTenute.leggera("sala_struttura_gioco", mi.mesh, true))
-	for i in pezzi.size():
-		CodaSala.fai(mi, _pezzo_struttura.bind(mi, pezzi[i], i))
-
-
-func _pezzo_struttura(mi: MeshInstance3D, pezzo: Shape3D, i: int) -> void:
 	var corpo := StaticBody3D.new()
-	corpo.name = "CollisioneForma" if i == 0 else "CollisioneForma_%d" % i
+	corpo.name = "CollisioneForma"
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
 	var forma := CollisionShape3D.new()
-	forma.shape = pezzo
+	# (tenuta fra una ripartenza e l'altra: FormeTenute)
+	var trimesh := FormeTenute.trimesh(mi.mesh)
+	# bordi e testate sottili: niente da attraversare da dietro (solo la prima volta: rimesso, Jolt rifà la forma)
+	if not trimesh.backface_collision:
+		trimesh.backface_collision = true
+	forma.shape = trimesh
 	corpo.add_child(forma)
 	mi.add_child(corpo)
 
@@ -395,11 +381,6 @@ func on_pack_taken() -> void:
 
 
 func _on_lamp_trigger(body: Node3D) -> void:
-	# (la prima volta lo accende la soglia, al suo secondo: SogliaSala)
-	var soglia := get_node_or_null(^"Gioco/SogliaSala") as SogliaSala
-	if body is Player and soglia and soglia.attiva and not soglia.fatta:
-		soglia.comincia()
-		return
 	if body is Player and statue_lamp and not statue_lamp.is_on:
 		statue_lamp.turn_on()
 
@@ -507,7 +488,7 @@ func _setup_torre() -> void:
 	if enigma and enigma.has_signal(&"comparso") and precarica_torre and not Engine.has_meta(&"precarica_torre_spento"):
 		enigma.connect(&"comparso", _precarica_torre)
 		if bool(enigma.get(&"comparsi")):
-			CodaSala.dopo(self, _precarica_torre)
+			_precarica_torre.call_deferred()
 	if not (GameState.is_restoring() and String(GameState.snapshot.get("checkpoint", "")).begins_with("SalaSottomarino")):
 		# (fuori dal tunnel le forme tenute per le sue ripartenze non servono più: FormeTunnel.prepara)
 		FormeTunnel.lascia_tenute()
@@ -516,13 +497,13 @@ func _setup_torre() -> void:
 		# preparata nascosta quando gli acquari risultano comparsi: vedi _precarica_torre)
 		_torre_liberata = true
 		_libera_ambienti_subito()
-		# (dopo che lo stato salvato è tornato: il giocatore si registra prima)
-		CodaSala.dopo(self, _ripristina_sottomarino)
+		_ripristina_sottomarino.call_deferred()
 		return
 	if GameState.is_restoring() and String(GameState.snapshot.get("checkpoint", "")).begins_with("SalaTorre"):
 		# si riparte da un checkpoint della torre: la si carica subito, si è già dentro; interni e tecnici prima via
 		_libera_ambienti_subito()
-		CodaSala.in_testa(self, [func() -> void: _aggiungi_torre(load(sala_torre_scena) as PackedScene), _entra_in_torre.bind(false)])
+		_aggiungi_torre(load(sala_torre_scena) as PackedScene)
+		_entra_in_torre(false)
 	else:
 		# ripartendo da un checkpoint col portone già aperto (load_state non riapre) la torre va caricata
 		GameState.player_respawned.connect(func():
@@ -702,8 +683,7 @@ func _torre_attesa_dal_portone() -> void:
 func lavori_in_corso() -> bool:
 	# (e i lavori a pezzi dei blocchi: la torre che si riaccende, interni e tecnici che si liberano, il tunnel che si
 	# costruisce, la Risalita che si costruisce o si riaccende)
-	var racc := get_node_or_null(^"Tecnici/RaccordoARichiesta") as RaccordoARichiesta
-	return (racc != null and racc.lavori_in_corso()) or (is_instance_valid(_torre_nascosta) and _torre_nascosta.is_inside_tree() and not _torre_preparata) \
+	return (is_instance_valid(_torre_nascosta) and _torre_nascosta.is_inside_tree() and not _torre_preparata) \
 			or _accendendo_torre or _liberando \
 			or (is_instance_valid(sala_sottomarino) and bool(sala_sottomarino.get(&"_costruendo"))) \
 			or (get_node_or_null(^"Risalita") != null and get_node(^"Risalita").has_method(&"lavori_in_corso") \
@@ -738,7 +718,7 @@ func _aggiungi_torre(scena: PackedScene) -> void:
 	sala_torre = scena.instantiate()
 	sala_torre.set(&"inseguimento_continua", sala_sottomarino_scena != "")
 	add_child(sala_torre)
-	CodaSala.in_testa(self, [_completa_torre])      # (a pezzi: dopo i passi della torre)
+	_completa_torre()
 
 
 ## Sulla soglia del portone, senza il guscio, fra il bordo del pavimento della sala (x 20,01) e il grigliato della
@@ -1013,8 +993,6 @@ func _entra_in_torre(chiudi: bool) -> void:
 ## qualche secondo (il sospetto per il crash della 0.3.17 su Windows, sempre in una ripartenza dopo la torre).
 ## Lo stato dei loro oggetti resta quello dell'istantanea (GameState li tiene parcheggiati), come di fila.
 func _libera_ambienti_subito() -> void:
-	if tecnici == null and get_node_or_null(^"Interni") == null:
-		return      # (già fatto: prima_di_entrare)
 	var via: Array = [tecnici, get_node_or_null(^"Interni")]
 	tecnici = null
 	risveglio = null
@@ -1025,16 +1003,6 @@ func _libera_ambienti_subito() -> void:
 		if n and is_instance_valid(n):
 			(n as Node).get_parent().remove_child(n)
 			(n as Node).free()
-
-
-## Ripartendo oltre il portone, interni e tecnici non entrano nemmeno (CodaSala.entra lo chiama con la sala ancora fuori scena):
-## costruirli per buttarli via subito erano un terzo del nero.
-func prima_di_entrare() -> void:
-	if not GameState.is_restoring():
-		return
-	var cp := String(GameState.snapshot.get("checkpoint", ""))
-	if cp.begins_with("SalaTorre") or cp.begins_with("SalaSottomarino"):
-		_libera_ambienti_subito()
 
 
 ## Interni e tecnici via, qualche frame dopo (chi ha chiamate in sospeso sulle loro luci le finisce prima).
@@ -1126,9 +1094,6 @@ var _tunnel_rimandato := 0
 
 ## Il thread ha finito: il tunnel entra nel livello (fermo, senza lei in giro) e si costruisce a pezzi.
 func _aggiorna_sottomarino() -> void:
-	# (uscendo dal gioco i caricamenti si fermano: qui i materiali campione si leggevano lo stesso, sul thread principale)
-	if Game.uscendo:
-		return
 	var stato := Game.stato_thread(sala_sottomarino_scena)
 	if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return
@@ -1164,8 +1129,7 @@ func _metti_sottomarino(scena: PackedScene, a_pezzi: bool) -> void:
 	if a_pezzi:
 		await sala_sottomarino.call(&"costruisci_a_pezzi")
 	else:
-		sala_sottomarino.call(&"costruisci")      # (dice da sé quando è pronto)
-		return
+		sala_sottomarino.call(&"costruisci")
 	# costruito, riscaldato e con le forme dei tentacoli: la scaletta dopo SB1 si può aprire
 	if is_instance_valid(sala_sottomarino) and sala_sottomarino.is_inside_tree():
 		AttesaZone.pronta(&"tunnel")
@@ -1234,11 +1198,7 @@ func _ripristina_sottomarino() -> void:
 	_metti_sottomarino(load(sala_sottomarino_scena) as PackedScene, false)
 	# le forme dei tentacoli di lei adesso, a schermo nero (prima riemergi le calcolava 2 s dopo l'arrivo, in un
 	# fotogramma da 1,2-1,5 s a schermo chiaro); dalla seconda ripartenza sono quelle tenute (FormeTunnel.prepara)
-	# (la prima volta è un fotogramma di 1,2 s, a schermo nero: a pezzi ne costava 2,5)
-	CodaSala.in_testa(self, [func() -> void: FormeTunnel.prepara(sala_sottomarino as SalaSottomarino), _riparti_nel_tunnel])
-
-
-func _riparti_nel_tunnel() -> void:
+	FormeTunnel.prepara(sala_sottomarino as SalaSottomarino)
 	sala_sottomarino.call(&"chiudi_porta_bacino")
 	var cp := String(GameState.snapshot.get("checkpoint", ""))
 	var s := float(cp.get_slice("Checkpoint_", 1)) if cp.contains("Checkpoint_") else 6.0

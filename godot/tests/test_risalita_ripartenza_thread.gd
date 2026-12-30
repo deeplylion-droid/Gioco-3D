@@ -34,8 +34,6 @@ func check(cond: bool, msg: String) -> void:
 
 
 func _run() -> void:
-	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
-	Engine.set_meta(&"senza_rapide", true)
 	Game.pause_on_focus_loss = false
 	Engine.set_meta(&"precarica_torre_spento", true)
 	GameState.reset_progress()
@@ -50,7 +48,7 @@ func _run() -> void:
 
 	print("Il checkpoint della sala pompe: le stanze si chiedono al thread (rallentato a %.0f s)" % RITARDO)
 	Game.ritardo_thread_test = RITARDO
-	GameState.capture_snapshot("prova_sala_pompe", 60, GameState.player.global_transform)
+	GameState.capture_snapshot("prova_sala_pompe", 6, GameState.player.global_transform)
 	var f := 0
 	var t_richiesta := Time.get_ticks_msec()
 	while not bool(ris.get(&"_in_caricamento")) and f < 600:
@@ -76,7 +74,7 @@ func _run() -> void:
 	check(comparse and not prima_del_thread, "nessuna load_threaded_get delle stanze prima che il thread le dia per caricate; le stanze arrivano")
 
 	print("La ripartenza nella risalita col thread che le richiede di nuovo")
-	GameState.capture_snapshot("prova_sala_pompe", 60, GameState.player.global_transform)
+	GameState.capture_snapshot("prova_sala_pompe", 6, GameState.player.global_transform)
 	t0 = Time.get_ticks_msec()
 	GameState.respawn()
 	await _aspetta_livello()

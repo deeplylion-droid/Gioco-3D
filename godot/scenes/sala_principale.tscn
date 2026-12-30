@@ -96,15 +96,6 @@
 [ext_resource type="Texture2D" path="res://assets/storia_disegni/disegno_d2.jpg" id="storia_d2"]
 [ext_resource type="Texture2D" path="res://assets/storia_disegni/disegno_d3.jpg" id="storia_d3"]
 
-[ext_resource type="Script" path="res://scripts/game/campana.gd" id="sala_campana"]
-[ext_resource type="Script" path="res://scripts/game/ombre_ferme.gd" id="ombre_ferme"]
-[ext_resource type="Script" path="res://scripts/game/ritorni_sala.gd" id="ritorni_sala"]
-[ext_resource type="Script" path="res://scripts/game/muri_che_coprono.gd" id="muri_che_coprono"]
-[ext_resource type="Script" path="res://scripts/game/soglia_sala.gd" id="sala_soglia"]
-[ext_resource type="Script" path="res://scripts/game/cielo_sala.gd" id="sala_cielo"]
-[ext_resource type="Script" path="res://scripts/game/ordine.gd" id="sala_ordine"]
-[ext_resource type="Script" path="res://scripts/game/vetrate.gd" id="sala_vetrate"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g5tb5"]
 resource_name = "M_acqua_vasca"
 cull_mode = 2
@@ -424,7 +415,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 40
+order = 4
 spawn_point = NodePath("Ripartenza")
 
 [node name="Ripartenza" type="Marker3D" parent="Piscina/CheckpointPozzaVuota" unique_id=1129696359]
@@ -621,7 +612,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 50
+order = 5
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointPozzo" unique_id=561788319]
@@ -636,7 +627,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 60
+order = 6
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointSalaPompe" unique_id=781298978]
@@ -651,7 +642,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 70
+order = 7
 spawn_point = NodePath("Ripartenza")
 
 [node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointRisveglio" unique_id=659838972]
@@ -663,7 +654,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 80
+order = 8
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -679,7 +670,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 90
+order = 9
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -695,7 +686,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 150
+order = 15
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -711,7 +702,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 169
+order = 16
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -844,7 +835,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 10
+order = 1
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointStatua" unique_id=1339670009]
@@ -859,7 +850,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 20
+order = 2
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointSpiaggia" unique_id=1515487613]
@@ -874,7 +865,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 30
+order = 3
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointFondo" unique_id=865437360]
@@ -982,7 +973,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 170
+order = 17
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -998,7 +989,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 180
+order = 18
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -1014,7 +1005,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 190
+order = 19
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -1046,31 +1037,6 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/SalitaTorre" unique_id=1779202831]
 shape = SubResource("BoxShape3D_ymajg")
 
-[node name="Ritorni" type="Node3D" parent="Gioco"]
-script = ExtResource("ritorni_sala")
-
-[node name="MuriCheCoprono" type="OccluderInstance3D" parent="Gioco"]
-script = ExtResource("muri_che_coprono")
-
-[node name="OmbreFerme" type="Node3D" parent="Gioco"]
-script = ExtResource("ombre_ferme")
-
-[node name="Campana" type="Node3D" parent="Gioco"]
-script = ExtResource("sala_campana")
-
-[node name="SogliaSala" type="Node3D" parent="Gioco" node_paths=PackedStringArray("lampione")]
-script = ExtResource("sala_soglia")
-lampione = NodePath("../../Vasca/Sfarfallio")
-
-[node name="CieloSala" type="Node3D" parent="."]
-script = ExtResource("sala_cielo")
-
-[node name="Ordine" type="Node3D" parent="Gioco"]
-script = ExtResource("sala_ordine")
-
-[node name="Vetrate" type="Node3D" parent="Gioco"]
-script = ExtResource("sala_vetrate")
-
 [node name="Player" type="CharacterBody3D" parent="." unique_id=202201667 instance=ExtResource("77_6lyoo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8, 0, 39.6)
 collision_layer = 2
@@ -1089,10 +1055,10 @@ trigger = NodePath("../Gioco/SalitaTorre")
 script = ExtResource("scarabocchi_s")
 
 [node name="StoriaD1" type="Node3D" parent="Interni" unique_id=453636090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 1.245, -2.592)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.84, -2.6001)
 script = ExtResource("storia_disegno")
 disegno = ExtResource("storia_d1")
-altezza = 1.245
+altezza = 0.84
 impronte = true
 impronte_da = Vector2(-1.75, 0.35)
 

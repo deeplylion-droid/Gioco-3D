@@ -43,8 +43,6 @@ func _run() -> void:
 		solo = args[1].split(",")
 	await _titolo()
 	for p in MenuProva.disponibili():
-		if p.has("scena"):
-			continue     # (una scena da sola, senza istantanea: il finale passo per passo)
 		var id: String = p["id"]
 		if id == "inizio" or (not solo.is_empty() and not id in solo):
 			continue
@@ -71,9 +69,8 @@ func _titolo() -> void:
 	var m := t.get_node_or_null(^"MenuProva") as MenuProva
 	_check(m != null, "F9 apre il menu di prova")
 	if m:
-		var n := m.find_children("*", "Button", true, false).filter(func(b): return not b is CheckBox).size()     # (le caselle sono gli innesti)
-		# (sotto le partenze: «Notti via», «Spaventi…» e «Indietro»)
-		_check(n == MenuProva.disponibili().size() + 3, "con %d partenze, le notti, gli spaventi e Indietro (%d bottoni)" % [MenuProva.disponibili().size(), n])
+		var n := m.find_children("*", "Button", true, false).size()
+		_check(n == MenuProva.disponibili().size() + 1, "con %d partenze e Indietro (%d bottoni)" % [MenuProva.disponibili().size(), n])
 		var esc := InputEventAction.new()
 		esc.action = &"ui_cancel"
 		esc.pressed = true
@@ -156,22 +153,16 @@ func _partenza(id: String) -> void:
 	var polaroid: Array = (d["collectibles"] as Dictionary).get("polaroid", [])
 	_check(GameState.get_collected_count(&"polaroid") == polaroid.size(), "%s: %d Polaroid raccolte" % [id, polaroid.size()])
 	# gli oggetti persist come nell'istantanea
-	var diversi := _diversi(d["objects"])
-	# (una stanza che si costruisce a pezzi riprende il suo stato solo alla fine, GameState.ripristina, e in CI capita di guardarla prima:
-	# ogni oggetto deve essere stato uguale all'istantanea almeno una volta, in dieci secondi o finché le stanze si costruiscono)
-	var t0 := Time.get_ticks_msec()
-	var giri := 0
-	while not diversi.is_empty() and (giri < 60 or _si_costruisce()) and Time.get_ticks_msec() - t0 < 120000:
-		giri += 1
-		for i in 10:
-			await get_tree().physics_frame
-		var ora := _diversi(d["objects"])
-		for k: String in diversi.keys():
-			if not ora.has(k):
-				diversi.erase(k)
-	if giri > 0:
-		print("  (%s: gli oggetti riguardati %d volte)" % [id, giri])
-	_check(diversi.is_empty(), "%s: gli oggetti persist come nell'istantanea (diversi: %s)" % [id, diversi.values()])
+	var diversi := []
+	var objects: Dictionary = d["objects"]
+	for n in get_tree().get_nodes_in_group(&"persist"):
+		var key := GameState.persist_key(n)
+		# (non le vasche d'acqua, che si muovono da sole, e il portone della torre, che si chiude alle spalle di chi entra)
+		if n is WaterTank or n is PortoneTorre:
+			continue
+		if objects.has(key) and n.has_method(&"save_state") and not _uguali(n.call(&"save_state"), objects[key]):
+			diversi.append(key)
+	_check(diversi.is_empty(), "%s: gli oggetti persist come nell'istantanea (diversi: %s)" % [id, diversi])
 	await _controlli_0400(id, level)
 	if String(d["checkpoint"]).begins_with("SalaTorre"):
 		_check(level.get(&"sala_torre") is Node, "%s: la torre c'è" % id)
@@ -187,27 +178,6 @@ func _partenza(id: String) -> void:
 	await _aspetta_ripresa()
 	pl = GameState.player
 	_check(pl != null and pl.global_position.distance_to(spawn) < 1.5, "%s: dopo una morte di nuovo al checkpoint" % id)
-
-
-## C'è ancora una parte del livello che si costruisce a pezzi (GameState.in_costruzione).
-func _si_costruisce() -> bool:
-	return GameState._in_costruzione.any(func(r: Variant) -> bool: return is_instance_valid(r) and (r as Node).is_inside_tree())
-
-
-## Gli oggetti "persist" che adesso non sono come nell'istantanea: chiave -> com'è e come dovrebbe.
-func _diversi(objects: Dictionary) -> Dictionary:
-	var diversi := {}
-	for n in get_tree().get_nodes_in_group(&"persist"):
-		var key := GameState.persist_key(n)
-		# (non le vasche d'acqua, che si muovono da sole, e il portone della torre, che si chiude alle spalle di chi entra)
-		if n is WaterTank or n is PortoneTorre:
-			continue
-		# (né quello che va avanti da solo appena si riparte: le porte che respirano col mare e la foto che si sviluppa)
-		if key in ["Interni/PorteMare", "50_racconto_foto"]:
-			continue
-		if objects.has(key) and n.has_method(&"save_state") and not _uguali(n.call(&"save_state"), objects[key]):
-			diversi[key] = "%s: %s invece di %s" % [key, n.call(&"save_state"), objects[key]]
-	return diversi
 
 
 ## Le partenze nuove della 0.4.0 (per provare i momenti nuovi senza rigiocare): ognuna nel suo stato.

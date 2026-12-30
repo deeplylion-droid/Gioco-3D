@@ -88,27 +88,12 @@ func _run() -> void:
 	_cam.position = Vector3(0, 1.6, 0)
 	await _frames(10)
 	if not OS.get_cmdline_user_args().has("senza_riscaldamento"):
-		# (tutto insieme non sta in memoria su llvmpipe: campioni delle squadre in test_campioni_squadre, lei e la lancia in
-		# test_riscaldamento_pipeline)
-		RiscaldamentoShader.senza_squadre = true
-		RiscaldamentoShader.senza_lei = true
-		RiscaldamentoShader.col_tetto = false      # (fino in fondo, anche sul renderer lento)
-		# come la schermata di caricamento: l'occhio nascosto fa sapere subito al motore quali versioni serviranno. Senza, gliene faceva scoprire
-		# una la pelle di lei, fra i materiali della torre, quando gli effetti erano già passati (CI della 0.8.2: 2 pipeline al primo uso)
-		OcchioVuoto.apri(get_tree())
 		var r := RiscaldamentoShader.new()
 		add_child(r)
 		var t := Time.get_ticks_msec()
-		# (il limite sta larghissimo: tagliato a metà, il riscaldamento va avanti sotto le misure e i primi effetti sembrano lenti)
-		while not r.concluso and Time.get_ticks_msec() - t < 1500000:
+		while not r.concluso and Time.get_ticks_msec() - t < 600000:
 			await get_tree().process_frame
-		print("  (riscaldamento %s in %.0f s)" % ["fatto" if r.concluso else "NON FINITO", (Time.get_ticks_msec() - t) / 1000.0])
-		if not r.concluso:
-			_failed += 1
-			printerr("  FAIL  il riscaldamento non finisce entro il limite: le misure qui sotto non dicono niente")
-		var occhio := get_tree().root.get_node_or_null(^"OcchioVuoto")
-		if occhio:
-			occhio.queue_free()      # (come nella sala, quando si vede)
+		print("  (riscaldamento fatto in %.0f s)" % ((Time.get_ticks_msec() - t) / 1000.0))
 		await _frames(10)
 
 	# il gorgo dello scarico (vasche che si svuotano)

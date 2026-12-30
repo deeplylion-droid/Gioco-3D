@@ -1,5 +1,5 @@
 extends Node
-## Test: il bambino agnello (bambino_agnello.tscn, con FirmaLuce, la sua firma rosa) istanziato e liberato 3 volte non dà errori
+## Test: il bambino agnello (bambino_agnello.tscn, con AgnelloFluorescente) istanziato e liberato 3 volte non dà errori
 ## del renderer. Prima, a ogni liberazione, «Parameter "material" is null» (material_get_instance_shader_parameters):
 ## la superficie rilasciava la copia del materiale prima di liberare la sua istanza del renderer (test_presa_vera,
 ## test_strada e test_tappa7, l'agnellino del corridoio C2; uguale su main). Ora AgnelloFluorescente toglie le copie
@@ -18,10 +18,9 @@ class RaccoltaErrori extends Logger:
 	var errori: Array = []
 	var _mutex := Mutex.new()
 
-	func _log_error(function: String, file: String, _line: int, _code: String, rationale: String,
+	func _log_error(function: String, _file: String, _line: int, _code: String, rationale: String,
 			_editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
-		# (il renderer finto di --headless non è protetto fra i thread: vedi test_torre.gd)
-		if error_type == Logger.ERROR_TYPE_WARNING or file.contains("rendering/dummy"):
+		if error_type == Logger.ERROR_TYPE_WARNING:
 			return
 		_mutex.lock()
 		errori.append("%s: %s" % [function, rationale])
@@ -58,7 +57,7 @@ func _run() -> void:
 		for i in 5:
 			await get_tree().process_frame
 		var luminose := 0
-		for f in n.find_children("*", "FirmaLuce", true, false):
+		for f in n.find_children("*", "AgnelloFluorescente", true, false):
 			luminose += (f.get(&"_materiali") as Array).size()
 		check(luminose > 0, "giro %d: il bambino agnello ha le sue copie dei materiali luminosi (%d)" % [k + 1, luminose])
 		n.queue_free()

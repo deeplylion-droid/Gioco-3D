@@ -25,11 +25,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	# (qui si misura la strada senza le rapide, quella di riserva: con le rapide la rampa F2 è murata e il fiume aspetta)
-	Innesti.accendi("60_rapide_innesto", false)
 	Game.pause_on_focus_loss = false
-	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
-	Engine.set_meta(&"senza_rapide", true)
 	Engine.set_meta(&"precarica_torre_spento", true)
 
 	print("Prima: le stanze caricate subito, come prima del 23 ottobre")
@@ -71,7 +67,7 @@ func _run() -> void:
 	print("2. Dalla sala pompe, nel thread")
 	await _risveglio()
 	check(ris.get(&"fiume") == null, "dopo il risveglio, senza checkpoint della sala pompe, ancora no")
-	GameState.capture_snapshot("prova_sala_pompe", 60, p.global_transform)
+	GameState.capture_snapshot("prova_sala_pompe", 6, p.global_transform)
 	var f := 0
 	while ris.get(&"fiume") == null and f < 60 * 60:
 		await get_tree().process_frame
@@ -100,12 +96,12 @@ func _run() -> void:
 	par.call(&"gira")
 	await _secondi(0.2)
 	var girata: Dictionary = par.call(&"save_state")
-	GameState.capture_snapshot("prova_serranda", 160, p.global_transform)
+	GameState.capture_snapshot("prova_serranda", 16, p.global_transform)
 	p.teleport(Vector3(0, 0, 0), 0.0, 0.0)
 	await _secondi(0.5)
 	check(ris.get(&"fiume") == null and not ris.has_node(^"Fiume"), "lontano, oltre il magazzino, le stanze si scaricano")
 	check(fondo.visible and not AttesaZone.e_pronta(&"risalita"), "e il fondo nero torna nel vano")
-	GameState.capture_snapshot("prova_area_bimbi", 170, p.global_transform)
+	GameState.capture_snapshot("prova_area_bimbi", 17, p.global_transform)
 	var oggetti: Dictionary = GameState.snapshot.get("objects", {})
 	check(oggetti.get(chiave) == girata, "l'istantanea senza le stanze ha lo stato della paratia (%s)" % str(oggetti.get(chiave)))
 	p.teleport((ris.get_node(^"Marker/PortaFiume") as Node3D).global_position, 0.0, 0.0)
@@ -146,15 +142,6 @@ func _dentro(ris: Node) -> void:
 	await _secondi(1.5)
 
 
-## Vero per chi si muove da solo: un bambino vivo (e quello che ha in mano), o un nodo col meta «si_muove».
-func _si_muove(n: Node) -> bool:
-	while n != null:
-		if n is Bambino or n.has_meta(&"si_muove"):
-			return true
-		n = n.get_parent()
-	return false
-
-
 ## Quello che si vede delle stanze: luci, geometrie e materiali, nodo per nodo.
 func _impronta(ris: Node) -> Dictionary:
 	var out := {}
@@ -173,9 +160,6 @@ func _impronta(ris: Node) -> Dictionary:
 				out[kf] = int(out.get(kf, 0)) + 1
 				continue
 			var k := _percorso(ris, n)
-			if _si_muove(n):      # (respira, dondola: dove sta dipende dal momento; conta che ci sia)
-				out[k] = "si muove"
-				continue
 			var v := "vis=%s pos=%s rot=%s scala=%s" % [(n as Node3D).is_visible_in_tree(), t.origin.snapped(Vector3.ONE * 0.001),
 				t.basis.get_euler().snapped(Vector3.ONE * 0.001), t.basis.get_scale().snapped(Vector3.ONE * 0.001)]
 			if n is Light3D:
@@ -215,12 +199,11 @@ func _mat(m: Material) -> String:
 
 
 func _aspetta_livello() -> void:
-	# (e a sala finita: a pezzi il giocatore c'è prima, a schermo nero, e lo stato salvato torna in fondo alla fila)
 	# (a tempo: la ripartenza aspetta i caricamenti nel thread, anche qualche secondo)
 	var t_attesa := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t_attesa < 90000:
 		await get_tree().process_frame
-		if GameState.player and is_instance_valid(GameState.player) and not GameState.is_dying and get_tree().current_scene and not CodaSala.attiva:
+		if GameState.player and is_instance_valid(GameState.player) and not GameState.is_dying and get_tree().current_scene:
 			break
 	await _secondi(0.2)
 	level = get_tree().current_scene

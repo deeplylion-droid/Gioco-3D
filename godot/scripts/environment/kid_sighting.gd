@@ -30,13 +30,10 @@ func _ready() -> void:
 	if trigger:
 		trigger.body_entered.connect(_on_trigger)
 	if storm == null:
-		CodaSala.dopo(self, _find_storm)
+		_find_storm.call_deferred()
 
 
 func _find_storm() -> void:
-	# (chiamata in differita: la scena può essere già cambiata)
-	if not is_inside_tree():
-		return
 	var found := get_tree().root.find_children("*", "Tempesta", true, false)
 	if found.size() > 0:
 		storm = found[0] as Tempesta

@@ -10,24 +10,11 @@ extends Node
 ##    l'ambiente della sala, qualcuno per fotogramma, così anche le loro pipeline finiscono nella cache.
 ## I materiali restano tenuti per tutta la partita ([member _tenuti]): i loro shader non si ricompilano più quando le
 ## zone li creano di nuovo. Con la cache già piena tutto dura pochi fotogrammi.
-##
-## Dalla 0.8.2 (segnalazione dell'utente: «è tutto scattoso e non va avanti») due regole:
-## - prima nei thread, poi sullo schermo. Un pezzo nuovo sta un attimo fuori dall'inquadratura: il motore lo vede e ne prepara le pipeline
-##   nei suoi thread. Disegnato subito, il fotogramma aspettava che fossero pronte, da 50 a 300 ms per volta ([method _prima_nei_thread]);
-## - c'è un tetto. Quando tutto il resto è pronto ([member basta_poco]) restano [constant CODA_S] secondi, e comunque non più di
-##   [constant TETTO_S]: poi si gioca, e i materiali rimasti li prepara [RiscaldamentoDopo] senza disegnare e senza fermare niente.
 
 signal finito
 
-## Solo per i test col renderer vero e per la prova su Vulkan della CI (--riscaldamento-base) (su llvmpipe tutto insieme non sta in memoria, o nel tempo): senza i campioni delle
-## squadre, che compila test_campioni_squadre; e senza lei all'oblò e la lancia, che guarda test_riscaldamento_pipeline.
-static var senza_squadre := false
-static var senza_lei := false
-
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
-## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
-const CAMPIONI := "res://riscaldamento/"
 const RISALITA := "res://scenes/risalita/materiali_campione.tres"
 const AMBIENTE := "res://addons/grafica/sala/ambiente_sala.tres"
 
@@ -38,53 +25,13 @@ static var _tenuti: Array[Material] = []
 var totale := 0
 var fatti := 0
 var concluso := false
-## La sala e i suoi pezzi sono pronti: si aspetta solo questo (lo dice Caricamento).
-var basta_poco := false
-## Quanto si aspetta in più quando il resto è pronto, e quanto in tutto (s).
-const CODA_S := 4.0
-const TETTO_S := 30.0
-## Prima di tanti secondi non si smette comunque: la prima discesa ne dura di più ([Discesa]).
-const ALMENO_S := 7.0
-## Falso solo nelle prove che contano le pipeline: si va fino in fondo comunque.
-static var col_tetto := true
-## Falso solo per confrontare: ogni pezzo si disegna appena messo, come fino alla 0.8.1.
-static var nei_thread := true
-var _t0 := 0
-var _t_coda := 0
-## I segni lasciati nel pool e non ancora raccolti ([method _thread_liberi]).
-var _segni_pool: Array[int] = []
 var _materiali: Array[Material] = []
-## Solo per i test: questi, invece dei campioni.
-var _materiali_dati: Array[Material] = []
-## Il fotogramma più lungo dei passi di un gruppo ([method _passi_ombre]), in ms.
-var _peggiore_ms := 0.0
 
 
 func _ready() -> void:
-	# (la prova su Vulkan della CI: su llvmpipe ogni pipeline resta in RAM, e con tutte il runner non arriva in gioco)
-	if OS.get_cmdline_user_args().has("--riscaldamento-base"):
-		senza_squadre = true
-		senza_lei = true
-	_t0 = Time.get_ticks_msec()
-	_materiali = materiali() if _materiali_dati.is_empty() else _materiali_dati
+	_materiali = materiali()
 	totale = _materiali.size() * 2
 	_run.call_deferred()
-
-
-func _exit_tree() -> void:
-	_raccogli_segni()
-
-
-## È ora di giocare, anche se manca qualcosa.
-func _basta() -> bool:
-	if not col_tetto:
-		return false
-	var ora := Time.get_ticks_msec()
-	if basta_poco and _t_coda == 0:
-		_t_coda = ora
-	if ora - _t0 < ALMENO_S * 1000.0:
-		return false
-	return ora - _t0 > TETTO_S * 1000.0 or (_t_coda > 0 and ora - _t_coda > CODA_S * 1000.0)
 
 
 ## Tutti i materiali campione delle zone che si caricano a gioco avviato.
@@ -98,39 +45,10 @@ static func materiali() -> Array[Material]:
 		out.append(m as Material)
 	# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
 	out.append_array(ReservoirGauge.materiali_campione())
-	for p in campioni(".tres"):
-		var m := load(p) as Material
-		if m and _modo(m) == Shader.MODE_SPATIAL:
-			out.append(m)
-	# le mani del giocatore (pelle, guanto, manica) e la lancia, che ha la profondità schiacciata come loro
-	for m in Corpo.materiali_campione():
-		out.append(m)
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	var nv := _nebbia_viola()
 	if nv:
 		out.append_array(nv.materiali())
-	return out
-
-
-## Che tipo di shader ha un campione: quelli del cielo e dello schermo non si possono mettere su una sfera
-## ([method _disegna_campioni_schermo]).
-static func _modo(m: Material) -> Shader.Mode:
-	if m is ShaderMaterial and (m as ShaderMaterial).shader:
-		return (m as ShaderMaterial).shader.get_mode()
-	return Shader.MODE_SPATIAL
-
-
-## I file lasciati dalle squadre in [constant CAMPIONI] con l'estensione [param estensione], in ordine.
-static func campioni(estensione: String) -> PackedStringArray:
-	var out := PackedStringArray()
-	if senza_squadre:
-		return out
-	for squadra in ResourceLoader.list_directory(CAMPIONI):
-		if squadra.ends_with("/"):
-			for f in ResourceLoader.list_directory(CAMPIONI + squadra):
-				if f.ends_with(estensione):
-					out.append(CAMPIONI + squadra + f)
-	out.sort()
 	return out
 
 
@@ -157,10 +75,9 @@ static func ambiente() -> Environment:
 	return env
 
 
-## Avanzamento 0..1 (nella coda contano anche i secondi: finisce comunque).
+## Avanzamento 0..1.
 func avanzamento() -> float:
-	var a := 1.0 if totale == 0 else clampf(float(fatti) / totale, 0.0, 1.0)
-	return maxf(a, clampf((Time.get_ticks_msec() - _t_coda) / 1000.0 / CODA_S, 0.0, 1.0)) if col_tetto and _t_coda > 0 else a
+	return 1.0 if totale == 0 else clampf(float(fatti) / totale, 0.0, 1.0)
 
 
 func _run() -> void:
@@ -178,20 +95,9 @@ func _run() -> void:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
-		if _basta():
-			# (gli shader non sono cotti nel pacchetto, o il PC è molto lento: in gioco non si toccano, ognuno fermerebbe tutto)
-			_materiali.resize(i)
-			break
 	# 2. le pipeline: i materiali disegnati fuori vista (solo col renderer vero)
-	# (--senza-riscaldamento: solo per le partenze della Prova su Vulkan; niente disegni prima, e llvmpipe compila quello che
-	# si vede. Quello che si prova lì è arrivare, morire, ripartire e uscire)
-	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null \
-			and not OS.get_cmdline_user_args().has("--senza-riscaldamento"):
+	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null:
 		await _disegna()
-		if not is_inside_tree():
-			return
-		if not _resto.is_empty():
-			RiscaldamentoDopo.prosegui(get_tree(), _resto)
 	fatti = totale
 	concluso = true
 	finito.emit()
@@ -248,225 +154,56 @@ func _disegna() -> void:
 	sv.add_child(cam)
 	cam.current = true
 	_luci = [sole, punto, faro]
-	_camera_prova = cam
 	var sfera := SphereMesh.new()
 	sfera.radial_segments = 8
 	sfera.rings = 4
-	# Prima quello che serve nei primi minuti: gli effetti e lo schermo, che non aspettano nessun file e intanto la sala si legge; poi la
-	# lancia, lei e l'oblò. In fondo i materiali delle zone lontane (torre, tunnel): quelli che restano fuori dal tetto li prepara
-	# RiscaldamentoDopo in gioco, molto prima che ci si arrivi. Fino alla 0.8.1 erano al contrario, e senza un tetto non cambiava niente.
-	_resto.assign(_materiali)
-	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
-	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
-	var fila: Array = [["effetti", _disegna_effetti]]      # [nome, cosa]
-	# la goccia di bava sullo schermo della scena dello squalo (goccia B dalla 0.3.23): il ColorRect vero col suo shader,
-	# acceso (legge lo schermo: anche la copia dello schermo ha le sue pipeline)
-	fila.append(["goccia", func(v: SubViewport) -> void: await riscalda_goccia(v, 3)])
-	# il jumpscare della prima morte per medusa (JumpscareGlitch: lo schermo che si rompe, uno shader che legge lo
-	# schermo): senza, al primo morso 1 pipeline "canvas" (15 novembre). Sullo schermo vero, dietro la schermata di
-	# caricamento, a forza 0 (non cambia niente di quello che si vede): la pipeline è quella del suo framebuffer.
-	fila.append(["morte", func(_v: SubViewport) -> void: await riscalda_morte(get_viewport(), 3, 0.0)])
-	# la nebbia viola a schermo intero, accesa, e il suo colore sullo schermo (il quad e il ColorRect veri: le pipeline
-	# sono quelle del gioco, non della sfera)
-	fila.append(["nebbia viola", _disegna_nebbia_viola])
-	if bool(Grafica.valore("risoluzione_dinamica")):
-		fila.append(["scale", func(_v: SubViewport) -> void: await riscalda_scale(self, get_viewport())])
-	if not senza_lei:
-		fila.append_array([["lancia", _disegna_lancia], ["lei", _disegna_modello_lei], ["oblò", _disegna_oblo]])
-	fila.append(["materiali", func(v: SubViewport) -> void: await _disegna_materiali(v, sfera)])
-	# le scene campione delle squadre (res://riscaldamento/<squadra>/*.tscn)
-	fila.append_array([["scene campione", _disegna_scene_campione], ["schermo", _disegna_campioni_schermo]])
-	for f: Array in fila:
-		if _tempi:
-			print("riscaldamento a %d ms: %s" % [Time.get_ticks_msec(), f[0]])
-		pezzo = f[0]
-		await (f[1] as Callable).call(sv)
+	# un materiale per volta, e per ognuno un passo per fotogramma: prima senza ombre (il colore e la profondità),
+	# poi l'ombra di ogni tipo di luce da sola (ogni passo sono pipeline sue: tutte insieme erano 3-10 per materiale,
+	# test_riscaldamento_pipeline del 25 ottobre)
+	for i in _materiali.size():
+		var mi := MeshInstance3D.new()
+		mi.mesh = sfera
+		mi.material_override = _materiali[i]
+		mi.scale = Vector3.ONE * 0.6
+		sv.add_child(mi)
+		await _passi_ombre()
 		if not is_inside_tree():
 			return
-		if _basta():
-			break
-	# (via subito: quello che i thread non hanno finito, disegnato adesso, li farebbe aspettare)
-	pezzo = ""
-	sv.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	sv.queue_free()
-
-
-func _disegna_nebbia_viola(sv: SubViewport) -> void:
+		mi.queue_free()
+		fatti += 1
+	# la nebbia viola a schermo intero, accesa, e il suo colore sullo schermo (il quad e il ColorRect veri: le pipeline
+	# sono quelle del gioco, non della sfera)
 	var nv := _nebbia_viola()
 	if nv:
 		await nv.riscalda(sv, 3)
-
-
-## I gradini della RisoluzioneDinamica, in una vista nascosta figlia di [param padre] grande come [param principale]: la prima volta
-## che si disegna a una misura nuova qualcosa si prepara (su llvmpipe 630-1280 ms contro i 120 di un fotogramma; il conteggio
-## delle pipeline non lo vede), e così succede dietro il caricamento e non in gioco. In una vista piccola non basta: conta la
-## misura vera (test_risoluzione_pipeline, con la cache del driver spenta).
-static func riscalda_scale(padre: Node, principale: Viewport) -> void:
-	var sv := SubViewport.new()
-	sv.size = Vector2i(principale.get_visible_rect().size) if principale is SubViewport else (principale as Window).size
-	sv.own_world_3d = true
-	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	copia_viewport(sv, principale)
-	var amb := ambiente()
-	if amb:
-		var we := WorldEnvironment.new()
-		we.environment = amb
-		sv.add_child(we)
-	var luce := OmniLight3D.new()
-	luce.position = Vector3(1, 1, 0)
-	sv.add_child(luce)
-	var sfera := MeshInstance3D.new()
-	sfera.mesh = SphereMesh.new()
-	sfera.position = Vector3(0, 0, -2)
-	sv.add_child(sfera)
-	var cam := Camera3D.new()
-	sv.add_child(cam)
-	padre.add_child(sv)
-	cam.make_current()
-	if sv.scaling_3d_mode == Viewport.SCALING_3D_MODE_BILINEAR:
-		sv.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
-	for s: float in RisoluzioneDinamica.SCALE:
-		sv.scaling_3d_scale = s
-		for i in 3:
-			await sv.get_tree().process_frame
-			if not is_instance_valid(sv) or not sv.is_inside_tree():
-				return
-	sv.queue_free()
-
-
-## Quanti materiali si disegnano insieme: si parte da uno; se il fotogramma peggiore del gruppo sta sotto
-## [constant MS_SVELTO] il prossimo gruppo ne ha uno in più (al più [constant GRUPPO_MASSIMO]), sopra [constant MS_LENTO]
-## si torna a uno. Su una scheda lenta (o con la cache vuota) resta uno per volta, come prima della 0.7.0.
-const GRUPPO_MASSIMO := 8
-const MS_SVELTO := 20.0
-const MS_LENTO := 40.0
-## Solo per i test: quanto durano per finta i fotogrammi del disegno (ms). Sotto zero, il tempo vero.
-static var ms_finti_test := -1.0
-
-
-static func prossimo_gruppo(gruppo: int, ms: float) -> int:
-	if ms > MS_LENTO:
-		return 1
-	return mini(gruppo + 1, GRUPPO_MASSIMO) if ms < MS_SVELTO else gruppo
-
-
-## I materiali campione su una sfera, a gruppi (vedi [method prossimo_gruppo]), e per ogni gruppo un passo per
-## fotogramma: prima senza ombre (il colore e la profondità), poi l'ombra di ogni tipo di luce da sola (ogni passo sono
-## pipeline sue: tutte insieme erano 3-10 per materiale, test_riscaldamento_pipeline del 25 ottobre).
-func _disegna_materiali(sv: SubViewport, sfera: Mesh) -> void:
-	var i := 0
-	var gruppo := 1
-	while i < _materiali.size():
-		if _basta():
-			_resto.assign(_materiali.slice(i))
-			return
-		# un lotto intero fuori dall'inquadratura, che i thread preparano insieme
-		var lotto: Array[MeshInstance3D] = []
-		for m in _materiali.slice(i, i + (LOTTO if basta_poco or not col_tetto else LOTTO_MENTRE_CARICA)):
-			var mi := MeshInstance3D.new()
-			mi.mesh = sfera
-			mi.material_override = m
-			mi.scale = Vector3.ONE * 0.6
-			sv.add_child(mi)
-			lotto.append(mi)
-		await _prima_nei_thread()
 		if not is_inside_tree():
 			return
-		for mi in lotto:
-			mi.visible = false
-		var k := 0
-		while k < lotto.size():
-			if _basta():
-				# (disegnare adesso quelli che i thread non hanno finito vorrebbe dire aspettarli fermi, uno per uno)
-				for mi in lotto.slice(k):
-					mi.queue_free()
-				_resto.assign(_materiali.slice(i + k))
-				return
-			var sfere := lotto.slice(k, k + gruppo)
-			for mi in sfere:
-				mi.visible = true
-			var t_m := Time.get_ticks_msec()
-			_peggiore_ms = 0.0
-			await _passi_ombre(false)
-			if not is_inside_tree():
-				return
-			if _tempi:
-				print("riscaldamento %d (%d insieme): %d ms %s" % [i + k, sfere.size(), Time.get_ticks_msec() - t_m,
-						", ".join(sfere.map(func(q: MeshInstance3D) -> String: return _nome(q.material_override)))])
-			for mi in sfere:
-				mi.queue_free()
-			k += sfere.size()
-			fatti += sfere.size()
-			gruppo = prossimo_gruppo(gruppo, ms_finti_test if ms_finti_test >= 0.0 else _peggiore_ms)
-		i += lotto.size()
-	_resto.clear()
-
-
-## Quanti materiali si preparano insieme nei thread, prima di mostrarli a gruppi. Finché si legge la sala uno per volta: ogni mesh che si
-## carica aspetta le sue pipeline (RenderForwardClustered.mesh_generate_pipelines), in coda dietro a queste; con 24 per volta la lettura
-## della sala restava ferma a metà.
-const LOTTO := 24
-const LOTTO_MENTRE_CARICA := 1
-## Quelli rimasti quando è scattato il tetto ([RiscaldamentoDopo]).
-var _resto: Array[Material] = []
-
-
-## Quello che è appena stato messo davanti alla camera di prova resta un attimo fuori dall'inquadratura, a luci spente: il motore lo conta,
-## mette in coda le sue pipeline nei thread e il gioco non si ferma. Si torna quando i thread sono passati di lì.
-func _prima_nei_thread() -> void:
-	if _camera_prova == null or not nei_thread:
+	# la goccia di bava sullo schermo della scena dello squalo (goccia B dalla 0.3.23): il ColorRect vero col suo shader,
+	# acceso (legge lo schermo: anche la copia dello schermo ha le sue pipeline)
+	await riscalda_goccia(sv, 3)
+	if not is_inside_tree():
 		return
-	var accese: Array[Light3D] = []
-	for l in _luci:
-		if l.visible:
-			accese.append(l)
-			l.visible = false
-	_camera_prova.rotate_y(PI)
-	# (il primo fotogramma le mette in coda; col secondo ci sono anche quelle nate da un materiale cambiato a metà)
-	for k in 2:
-		await get_tree().process_frame
-		if not is_inside_tree():
-			return
-	await _thread_liberi()
-	if not is_inside_tree() or _basta():
-		return      # (la camera resta girata: non si disegna più niente)
-	_camera_prova.rotate_y(PI)
-	for l in accese:
-		if is_instance_valid(l):
-			l.visible = true
-
-
-## Aspetta, senza fermare niente, che i thread arrivino a un segno messo adesso in fondo alla loro fila.
-func _thread_liberi() -> void:
-	var segno := WorkerThreadPool.add_task(_niente, true, "RiscaldamentoShader: segno")
-	while not WorkerThreadPool.is_task_completed(segno):
-		if _basta():
-			_segni_pool.append(segno)
-			return
-		await get_tree().process_frame
-		if not is_inside_tree():
-			_segni_pool.append(segno)
-			_raccogli_segni()
-			return
-	WorkerThreadPool.wait_for_task_completion(segno)
-	_raccogli_segni()
-
-
-static func _niente() -> void:
-	pass
-
-
-## I segni già passati (gli altri li chiude il motore uscendo: aspettarli qui fermerebbe il gioco).
-func _raccogli_segni() -> void:
-	for s in _segni_pool.duplicate():
-		if WorkerThreadPool.is_task_completed(s):
-			WorkerThreadPool.wait_for_task_completion(s)
-			_segni_pool.erase(s)
-
-
-static func _nome(m: Material) -> String:
-	var sh: Shader = (m as ShaderMaterial).shader if m is ShaderMaterial else null
-	return sh.resource_path.get_file() if sh else (m.resource_path.get_file() if m.resource_path else m.get_class())
+	# il jumpscare della prima morte per medusa (JumpscareGlitch: lo schermo che si rompe, uno shader che legge lo
+	# schermo): senza, al primo morso 1 pipeline "canvas" (15 novembre). Sullo schermo vero, dietro la schermata di
+	# caricamento, a forza 0 (non cambia niente di quello che si vede): la pipeline è quella del suo framebuffer.
+	await riscalda_morte(get_viewport(), 3, 0.0)
+	if not is_inside_tree():
+		return
+	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
+	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
+	await _disegna_effetti(sv)
+	if not is_inside_tree():
+		return
+	# lei dietro gli oblò (mascotte, 25 ottobre) con l'oblò vero: le sue mesh con lo scheletro (le ossa cambiano il
+	# formato dei vertici: la sfera non basta) e quelle dell'oblò (piastra, vetro, vasca), un pezzo per volta
+	await _disegna_oblo(sv)
+	if not is_inside_tree():
+		return
+	await _disegna_lancia(sv)
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	sv.queue_free()
 
 
 ## La goccia di bava sullo schermo (RisveglioSqualo, shader goccia_schermo) accesa, col filo e la scia, sopra il
@@ -521,7 +258,6 @@ static func riscalda_morte(sv: Viewport, fotogrammi := 2, forza := 1.0) -> void:
 
 
 var _luci: Array[Light3D] = []
-var _camera_prova: Camera3D
 ## Gli effetti a metà partita come li fa il gioco, davanti alla camera del riscaldamento: il gorgo dello scarico
 ## (DrainVortex: un piano con vortex.gdshader), il vapore (Vapore: particelle a cartellone e il volume di nebbia) e le
 ## medusine della piscina a onde (Medusine: due MultiMesh con colori e dati, i loro shader). Senza, al primo uso il
@@ -584,28 +320,33 @@ static func effetti_campione() -> Array[Node3D]:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		out.append(mi)
-	out.append_array(SalaNave.campioni())   # la nave viva: pioggia, oblò, granelli, fiato, fasci
 	return out
 
 
 func _disegna_effetti(sv: SubViewport) -> void:
-	# (basta costruirli perché il motore ne metta in coda le pipeline, 60 in un fotogramma: il primo entra a camera già girata. Poi uno per
-	# volta: gli shader delle particelle e della nebbia si preparano nel fotogramma in cui compaiono)
-	var effetti := effetti_campione()
-	for n in effetti:
+	for n in effetti_campione():
 		pezzo = "effetto " + String(n.name)
 		sv.add_child(n)
 		if n is GPUParticles3D:
 			(n as GPUParticles3D).emitting = true
+		# (prima senza luci, poi una luce alla volta, poi le ombre di ognuna da sola: il gorgo con tutto insieme erano 13
+		# pipeline in un fotogramma)
+		for l in _luci:
+			l.visible = false
+		await get_tree().process_frame
+		for l in _luci:
+			l.visible = true
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
 		await _passi_ombre()
-		if not is_inside_tree() or _basta():
+		if not is_inside_tree():
 			return
-	for i in 2:
-		await RenderingServer.frame_post_draw
-	if not is_inside_tree():
-		return
-	# (i materiali tenuti per la partita, come gli altri: con loro restano gli shader compilati)
-	for n in effetti:
+		for i in 2:
+			await RenderingServer.frame_post_draw
+		if not is_inside_tree():
+			return
+		# (i materiali tenuti per la partita, come gli altri: con loro restano gli shader compilati)
 		for g in [n] + n.find_children("*", "", true, false):
 			if g is GeometryInstance3D and (g as GeometryInstance3D).material_override:
 				_tenuti.append((g as GeometryInstance3D).material_override)
@@ -620,69 +361,12 @@ func _disegna_effetti(sv: SubViewport) -> void:
 		n.queue_free()
 
 
-## I campioni che non stanno su una mesh: un cielo per volta nell'ambiente di prova, un elemento dello schermo per volta.
-func _disegna_campioni_schermo(sv: SubViewport) -> void:
-	for percorso in campioni(".tres"):
-		var m := load(percorso) as ShaderMaterial
-		if m == null or _modo(m) == Shader.MODE_SPATIAL:
-			continue
-		pezzo = percorso
-		var n: Node
-		if _modo(m) == Shader.MODE_SKY:
-			var env := Environment.new()
-			env.background_mode = Environment.BG_SKY
-			env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-			env.sky = Sky.new()
-			env.sky.sky_material = m
-			_camera_prova.environment = env
-		elif _modo(m) == Shader.MODE_CANVAS_ITEM:
-			var r := ColorRect.new()
-			r.size = Vector2(sv.size)
-			r.material = m
-			n = r
-			sv.add_child(r)
-		for i in 3:
-			await get_tree().process_frame
-			if not is_inside_tree():
-				return
-		_camera_prova.environment = null
-		if n:
-			n.queue_free()
-		_tenuti.append(m)
-
-
-func _disegna_scene_campione(sv: SubViewport) -> void:
-	for percorso in campioni(".tscn"):
-		pezzo = percorso
-		var scena := load(percorso) as PackedScene
-		if scena == null:
-			continue
-		var n := scena.instantiate() as Node3D
-		if n == null:
-			continue
-		sv.add_child(n)
-		for g in n.find_children("*", "GPUParticles3D", true, false):
-			(g as GPUParticles3D).emitting = true
-		await _passi_ombre()
-		if not is_inside_tree() or _basta():
-			return
-		# (i suoi materiali tenuti per la partita, come gli altri)
-		for m: Material in MaterialiUsati.di(n).values():
-			_tenuti.append(m)
-		n.queue_free()
-
-
 ## Il pezzo dell'oblò che si sta disegnando (per i test: dove cadono le pipeline).
 var pezzo := ""
 
 
 ## I passi di un pezzo appena mostrato: un fotogramma senza ombre, poi uno con l'ombra di ogni luce, da sola.
-## ([param prima] vero: il pezzo è appena comparso, e prima ci passano i thread, [method _prima_nei_thread])
-func _passi_ombre(prima := true) -> void:
-	if prima:
-		await _prima_nei_thread()
-		if not is_inside_tree() or _basta():
-			return
+func _passi_ombre() -> void:
 	for l in _luci:
 		l.shadow_enabled = false
 	for k in _luci.size() + 1:
@@ -690,25 +374,23 @@ func _passi_ombre(prima := true) -> void:
 			_luci[k - 1].shadow_enabled = true
 			if k > 1:
 				_luci[k - 2].shadow_enabled = false
-		var t0 := Time.get_ticks_usec()
 		await get_tree().process_frame
-		_peggiore_ms = maxf(_peggiore_ms, (Time.get_ticks_usec() - t0) / 1000.0)
 		if not is_inside_tree():
 			return
 	_luci[-1].shadow_enabled = false
 
 
 ## Il modello di lei: crearlo compila insieme tutti i suoi materiali, sul formato dei vertici di ogni sua mesh (ossa e
-## blend shape), anche nascosto. Qui a giri: prima tutta con un materiale neutro, poi ogni superficie col suo materiale del GLB e con quelli
-## che gli si mettono al suo posto (medusa_<nome>*.tres: asciutta, bagnata). Quando lei si crea davvero non c'è più niente da compilare.
-## (Fino alla 0.8.1 una superficie e un materiale per volta: le pipeline nascevano disegnando, 12-28 per fotogramma. Coi thread prima
-## ogni giro si prepara insieme, e i fotogrammi sono una quarantina invece di trecento.)
+## blend shape), anche nascosto (32 pipeline in un fotogramma, test_riscaldamento_pipeline del 25 ottobre). Qui prima
+## il modello con un materiale neutro, una mesh per volta; poi ogni superficie col suo materiale del GLB e con quelli che
+## gli si mettono al suo posto (medusa_<nome>*.tres: asciutta, bagnata), uno per volta: quando lei si crea davvero non
+## c'è più niente da compilare. (Lo stesso materiale su tutte le mesh insieme erano 12-28 pipeline per fotogramma.)
 const MODELLO_LEI := "res://assets/models/medusa/medusa.glb"
 const MATERIALI_LEI := "res://assets/models/medusa/"
 
 
 func _disegna_modello_lei(sv: SubViewport) -> void:
-	var scena := await _scena_in_thread(MODELLO_LEI)
+	var scena := load(MODELLO_LEI) as PackedScene
 	if scena == null:
 		return
 	var tres: Array[Material] = []
@@ -719,8 +401,7 @@ func _disegna_modello_lei(sv: SubViewport) -> void:
 				tres.append(m)
 	var modello := scena.instantiate() as Node3D
 	var neutro := StandardMaterial3D.new()
-	var prove: Array = []      # [mesh, superficie, i materiali da provare]
-	var giri := 0
+	var mesh: Array[MeshInstance3D] = []
 	var box := AABB()
 	for n in modello.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
@@ -728,46 +409,53 @@ func _disegna_modello_lei(sv: SubViewport) -> void:
 			continue
 		for k in mi.mesh.get_surface_count():
 			mi.set_surface_override_material(k, neutro)
-			var suo := mi.mesh.surface_get_material(k)
-			var suoi: Array[Material] = []
-			if suo:
-				suoi.append(suo)
-				var nome := suo.resource_name.trim_prefix("M_").split("_")[0]
-				for m in tres:
-					if m.resource_path.get_file().begins_with("medusa_" + nome):
-						suoi.append(m)
-			prove.append([mi, k, suoi])
-			giri = maxi(giri, suoi.size())
-		mi.visible = true
+		mi.visible = false
+		mesh.append(mi)
 		box = box.merge(mi.get_aabb()) if box.size != Vector3.ZERO else mi.get_aabb()
 	# davanti alla camera di prova, piccola: tutta nell'inquadratura e nelle ombre delle luci
 	modello.scale = Vector3.ONE * (1.2 / maxf(box.size.length(), 0.01))
 	modello.position = -box.get_center() * modello.scale.x
 	sv.add_child(modello)
-	for g in giri + 1:
-		pezzo = "lei: giro %d di %d" % [g, giri]
-		if g > 0:
-			for q: Array in prove:
-				var suoi: Array[Material] = q[2]
-				(q[0] as MeshInstance3D).set_surface_override_material(int(q[1]), suoi[g - 1] if g <= suoi.size() else neutro)
+	for mi in mesh:
+		mi.visible = true
+		pezzo = "lei: %s" % mi.name
 		await _passi_ombre()
-		if not is_inside_tree() or _basta():
+		if not is_inside_tree():
 			return
+		for k in mi.mesh.get_surface_count():
+			var suo := mi.mesh.surface_get_material(k)
+			var prove: Array[Material] = []
+			if suo:
+				prove.append(suo)
+				var nome := suo.resource_name.trim_prefix("M_").split("_")[0]
+				for m in tres:
+					if m.resource_path.get_file().begins_with("medusa_" + nome):
+						prove.append(m)
+			for m in prove:
+				pezzo = "lei: %s %d %s" % [mi.name, k, m.resource_path.get_file()]
+				mi.set_surface_override_material(k, m)
+				await _passi_ombre()
+				if not is_inside_tree():
+					return
+			mi.set_surface_override_material(k, neutro)
+		mi.visible = false
+	pezzo = ""
 	modello.queue_free()
 
 
-## Lei dietro gli oblò (mascotte, 25 ottobre) con l'oblò vero: le sue mesh con lo scheletro (le ossa cambiano il formato dei vertici: la
-## sfera non basta) e quelle dell'oblò (piastra, vetro, vasca). Prima la struttura, poi lei; la pelle di lei lascia passare la luce (SSS), e
-## quando entra in vista il motore disegna con altre pipeline anche l'oblò che le sta attorno.
 func _disegna_oblo(sv: SubViewport) -> void:
+	await _disegna_modello_lei(sv)
+	if not is_inside_tree():
+		return
 	var o := ObloLei.new()
 	sv.add_child(o)
 	o.set_process(false)
+	# prima la struttura dell'oblò (le sue mesh e i suoi materiali fatti nel codice), poi lei: insieme erano 16 pipeline
 	pezzo = "oblò: struttura"
 	await _passi_ombre()
-	if not is_inside_tree() or _basta():
+	if not is_inside_tree():
 		return
-	pezzo = "oblò: tutto insieme"
+	pezzo = "oblò: lei"
 	o._mostra()
 	# (il riscaldamento dell'oblò stesso, un SubViewport suo: qui non serve)
 	var suo := o.get_node_or_null(^"Riscaldamento") as SubViewport
@@ -776,43 +464,73 @@ func _disegna_oblo(sv: SubViewport) -> void:
 	# (la luce rosa di lei fa le stesse ombre della luce di prova: spenta, i passi delle ombre li fanno le luci di prova)
 	for l in o.find_children("*", "Light3D", true, false):
 		(l as Light3D).visible = false
-	await _passi_ombre()
-	if not is_inside_tree():
-		return
+	var pezzi: Array[GeometryInstance3D] = []
+	for g in o.find_children("*", "GeometryInstance3D", true, false):
+		var gi := g as GeometryInstance3D
+		if gi.visible:
+			pezzi.append(gi)
+			gi.visible = false
+	await get_tree().process_frame
+	for gi in pezzi:
+		if not is_instance_valid(gi):
+			continue
+		gi.visible = true
+		pezzo = "%s (%s)" % [gi.name, gi.get_class()]
+		await _passi_ombre()
+		if not is_inside_tree():
+			return
+		if is_instance_valid(gi):
+			gi.visible = false
 	o.queue_free()
-
-
-## Una scena caricata nel thread, senza fermare la schermata (una mesh che si carica aspetta tutte le sue pipeline: con un load() le
-## aspettava il fotogramma). Null se non c'è, o se intanto si è usciti.
-func _scena_in_thread(percorso: String) -> PackedScene:
-	if not ResourceLoader.exists(percorso) or Game.carica_in_thread(percorso, "PackedScene") != OK:
-		return null
-	while Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		await get_tree().process_frame
-		if not is_inside_tree() or _basta():
-			return null
-	return ResourceLoader.load_threaded_get(percorso) as PackedScene
 
 
 ## La lancia del giocatore (#146, 0.3.26): la canna e il guanto sono sempre in vista e si compilano con ogni luce del
 ## gioco, ma il tubo verso lo zaino (TuboZaino: un formato dei vertici suo, senza UV, e un materiale senza texture) sta
 ## sotto il bordo dello schermo ed entra in vista solo col FOV largo guardando in basso: lì compilava 2 pipeline "draw"
-## a gioco fermo (collaudo di enigmi del guanto, FOV 90 giù 65 e 85). Qui la lancia vera, la scena del giocatore: quella che
-## la sala carica comunque, chiesta allo stesso thread.
+## a gioco fermo (collaudo di enigmi del guanto, FOV 90 giù 65 e 85). Qui la lancia vera, la scena del giocatore, un
+## pezzo per volta coi passi delle ombre. La scena è quella che la sala carica comunque: si chiede al caricamento nel
+## thread (lo stesso della sala, se è già partito), non con un load() mentre il thread la carica.
 const LANCIA := "res://scenes/player/lance/lancia_c1.tscn"
 
 
 func _disegna_lancia(sv: SubViewport) -> void:
-	var scena := await _scena_in_thread(LANCIA)
+	if not ResourceLoader.exists(LANCIA):
+		return
+	if ResourceLoader.load_threaded_request(LANCIA, "PackedScene") != OK:
+		return
+	while ResourceLoader.load_threaded_get_status(LANCIA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	var scena := ResourceLoader.load_threaded_get(LANCIA) as PackedScene
 	if scena == null:
 		return
+	# (nascosta mentre entra: il modello e il guanto li costruisce LanceRig nel suo _ready, e accesi tutti insieme
+	# erano 14 pipeline in un fotogramma)
 	pezzo = "lancia"
 	var lancia := scena.instantiate() as Node3D
 	lancia.position = Vector3(0.0, 0.0, 1.6)
-	sv.add_child(lancia)      # (il modello e il guanto li costruisce LanceRig nel suo _ready)
-	await _passi_ombre()
-	if is_instance_valid(lancia):
-		lancia.queue_free()
+	lancia.visible = false
+	sv.add_child(lancia)
+	var pezzi: Array[GeometryInstance3D] = []
+	for g in lancia.find_children("*", "MeshInstance3D", true, false):
+		var gi := g as GeometryInstance3D
+		if gi.visible:
+			pezzi.append(gi)
+			gi.visible = false
+	lancia.visible = true
+	await get_tree().process_frame
+	for gi in pezzi:
+		if not is_inside_tree():
+			return
+		if not is_instance_valid(gi):
+			continue
+		gi.visible = true
+		pezzo = "lancia: %s" % gi.name
+		await _passi_ombre()
+		if is_instance_valid(gi):
+			gi.visible = false
+	lancia.queue_free()
 
 
 ## Disegna una zona appena costruita una volta fuori vista (una camera sua in un SubViewport con le stesse
@@ -960,10 +678,6 @@ static func _fuori_vista(radice: Node3D) -> Dictionary:
 			primo = false
 	# se la zona esce dalla scena a metà (la morte mentre si disegna: la sala si libera), gli strati tornano subito,
 	# coi nodi ancora nella scena; la coroutine poi trova la zona uscita e si ferma
-	# (chi si disegna due volte di fila, come il bambino che si affaccia, ha ancora il collegamento del giro di prima)
-	for c in radice.tree_exiting.get_connections():
-		if (c["callable"] as Callable).get_method() == &"_rimetti":
-			radice.tree_exiting.disconnect(c["callable"])
 	radice.tree_exiting.connect(_rimetti.bind(radice, stato), CONNECT_ONE_SHOT)
 	return stato
 

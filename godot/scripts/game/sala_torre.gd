@@ -41,15 +41,13 @@ const CARTELLONI_ROVINATI := {
 }
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := ColoriLuce.LEI
+const ROSA := Color(1.0, 0.32, 0.62)
 ## La quota del fondo della sala (Blender, torre_proposte.FONDO).
 const FONDO_Z := -20.0
-## I quattro del coro (visione «bambini e squalo», 5): gli stessi del girotondo del finale, per mano.
-const BAMBINI := ["res://scenes/creature/bambino_coro_rosso.tscn", "res://scenes/creature/bambino_coro_verde.tscn",
-		"res://scenes/creature/bambino_coro_viola.tscn", "res://scenes/creature/bambino_coro_blu.tscn"]
+const BAMBINI := ["res://scenes/creature/bambino_cubo.tscn", "res://scenes/creature/bambino_agnello.tscn"]
 
 ## Ordine del primo checkpoint della torre (dopo quelli della sala grande e del ritorno).
-@export var ordine_base := 200
+@export var ordine_base := 20
 ## Metri di caduta libera oltre i quali si muore toccando qualcosa (V1: niente regole invisibili, si muore
 ## solo per una caduta vera, lunga e visibile).
 @export var caduta_mortale := 8.0
@@ -76,8 +74,6 @@ var checkpoint: Array[Checkpoint] = []
 var _quote_cp: Array[float] = []          ## quota (y di Godot) di ogni checkpoint
 var _lei: Array[Light3D] = []
 var _lampo_fatto := false
-## Al secondo colpo del lampo i bambini della balconata sono aperti (falso: restano travestiti, come prima).
-var lampo_di_verita := true
 var _bambini: Array[Node3D] = []
 var _finita := false
 var _in_aria := false
@@ -97,17 +93,6 @@ static func b(v: Array) -> Vector3:
 @export var inseguimento_scena: PackedScene
 ## Vero: dopo SB1 il capitolo continua nel tunnel del viaggio sottomarino (SalaInseguimento.dopo_sb1_continua).
 @export var inseguimento_continua := false
-## Lei conta fino a dieci e la torre si spegne un piano per colpo (ContaTorre, 24 dicembre). Falso: le luci restano accese.
-@export var conta := Serpentone.CONTA
-var conta_nodo: ContaTorre
-## La lanterna di vetro al posto del soffitto, la pioggia nel vuoto e i vetri che cedono (TempestaTorre, 24 dicembre).
-@export var lanterna := Serpentone.TEMPESTA
-var tempesta_torre: TempestaTorre
-## Gli scarichi dalle vasche di raccolta al pozzo, col battito rosa che sale sotto il tuo prossimo salto (ScarichiTorre, 0.8.0).
-@export var scarichi := true
-## Il secchio sotto il filo d'acqua sulla pedana a -12, dove ci si riempie prima dell'ultimo salto (MastelloTorre).
-@export var mastello := true
-var scarichi_torre: ScarichiTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
 var inseguimento: Node3D
@@ -134,8 +119,9 @@ signal pronta
 
 func _ready() -> void:
 	if not costruzione_a_pezzi:
-		# (ripartendo da qui, a schermo nero, un passo per volta: CodaSala)
-		CodaSala.in_testa(self, _passi() + [func() -> void: costruita = true])
+		for passo in _passi():
+			(passo as Callable).call()
+		costruita = true
 
 
 ## La costruzione divisa in passi brevi, uno per fotogramma (al più [param ms_per_fotogramma] ms di fila).
@@ -203,16 +189,9 @@ static func risorse() -> Array:
 		out.append(PolaroidPhoto.TEX_DIR + "P%02d_rugosita.jpg" % n)
 	for f in ["normale.png", "retro.jpg", "retro_rugosita.jpg"]:
 		out.append(PolaroidPhoto.TEX_DIR + f)
-	out.append_array(BAMBINI + BambinoCoro.file_suoi())
-	# (le animazioni di lei, 11 MB: nascendo dietro l'oblò le leggeva dal disco in un fotogramma solo, 397 ms in CI)
-	out.append_array([MedusaAffacciata.ANIMAZIONI_INSEGUIMENTO, MedusaAffacciata.GESTI])
+	out.append_array(BAMBINI)
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
-	# (l'acqua nei tubi del Serpentone: 9 ms di disco nel suo passo)
-	out.append("res://addons/acqua/materials/acqua_bassa_veloce.tres")
-	# (la lanterna, i vetri e la pioggia di TempestaTorre: la texture del ferro da sola faceva un passo da 99 ms in CI)
-	out.append_array(TempestaTorre.RISORSE)
-	out.append_array(Innesti.risorse(&"torre"))
 	return out
 
 
@@ -339,37 +318,19 @@ func _passi() -> Array:
 		out.append(func(): _modello(i))
 	out.append(_cartelloni_rovinati)
 	out.append(_toppe_torre_A)
-	out.append(func(): GiuntiTralicci.crea(self))
 	out.append(_prepara_dati)
 	out.append_array(_passi_scivoli())
 	out.append_array([_prepara_imbocchi, _checkpoint, _raccolta, _polaroid])
 	out.append_array(_passi_balconata())
 	out.append(_vasca_fondo)
 	out.append(_oblo_lei)
-	# lei dietro l'oblò nasce in cinque passi suoi, nascosta e ferma (prepara_materiali la disegna con la torre): quando
+	# lei dietro l'oblò nasce in tre passi suoi, nascosta e ferma (prepara_materiali la disegna con la torre): quando
 	# compare non si istanzia e non si compila niente (riscontro della v0.3.14)
-	for fase in 2:
-		out.append(func(): if oblo: oblo.prima_di_lei(fase))
 	for fase in 3:
 		out.append(func(): if oblo: oblo.prepara_lei(fase))
 	if crea_luci:
 		out.append_array(_passi_luci())
-	# le cose delle altre squadre (innesti/LEGGIMI.md)
-	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
-	if mastello:
-		out.append(func(): MastelloTorre.crea(self))
-	if scarichi:
-		scarichi_torre = ScarichiTorre.new()
-		scarichi_torre.torre = self
-		out.append(func(): add_child(scarichi_torre))
-		out.append_array(scarichi_torre.passi())
-	if lanterna:
-		tempesta_torre = TempestaTorre.new()
-		tempesta_torre.torre = self
-		out.append(func(): add_child(tempesta_torre))
-		out.append_array(tempesta_torre.passi())
-	out.append(_conta_crea)
 	out.append(_aggiungi_inseguimento)
 	out.append(_fuori_dal_blackout)
 	return out
@@ -381,20 +342,6 @@ func _cartelloni_rovinati() -> void:
 	var prop := get_node_or_null(^"TorreProp")
 	if prop:
 		PosterRovinati.metti(prop, CARTELLONI_ROVINATI)
-
-
-## La conta: comincia quando lei si stacca dall'oblò, finisce imboccando il tubo (_oblo_via) o quando arriva lei.
-func _conta_crea() -> void:
-	if not conta or inseguimento_scena == null:
-		return
-	conta_nodo = ContaTorre.new()
-	conta_nodo.name = "Conta"
-	conta_nodo.torre = self
-	add_child(conta_nodo)
-	if oblo:
-		oblo.staccata.connect(conta_nodo.comincia)
-	conta_nodo.finita.connect(func():
-		GameState.kill_player(&"medusa"))
 
 
 func _aggiungi_inseguimento() -> void:
@@ -413,19 +360,6 @@ func _aggiungi_inseguimento() -> void:
 				discesa_finita.emit())
 
 
-## Pezzi dei modelli che non si mettono più. La balena sgonfia sul fondo: coi tubi degli scarichi davanti restava una forma chiara stesa
-## a terra che al buio sembrava un corpo piccolo (regola di contenuto, 25 dicembre). Nel GLB c'è ancora: per riaverla si toglie da qui.
-const TOLTI: Array[StringName] = [&"prop_balena_gonfiabile_sgonfia_1"]
-
-
-func _togli_pezzi(glb: Node) -> void:
-	for nome in TOLTI:
-		var n := glb.find_child(nome, true, false)
-		if n:
-			n.get_parent().remove_child(n)
-			n.free()
-
-
 ## Mette nella sala il GLB [param i] (0 struttura, 1 scivoli, 2 prop): da [member modelli] (caricati
 ## col thread insieme alla scena) o, se la sala è creata da codice, da DIR.
 func _modello(i: int) -> void:
@@ -436,7 +370,6 @@ func _modello(i: int) -> void:
 	var scena: PackedScene = modelli[i] if i < modelli.size() and modelli[i] else load(DIR + nome + ".glb")
 	var glb: Node3D = scena.instantiate()
 	glb.name = nodo
-	_togli_pezzi(glb)
 	if not _a_pezzi:
 		add_child(glb)
 		return
@@ -640,7 +573,7 @@ func _checkpoint() -> void:
 	for cp in dati["checkpoint"]:
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%s" % String(cp["nome"]).replace(" ", "").replace("-", "m")
-		a.order = ordine_base + i * Checkpoint.PASSO
+		a.order = ordine_base + i
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(3.0, 2.6, 3.0)
@@ -787,7 +720,7 @@ func checkpoint_raggiunto() -> int:
 		if is_instance_valid(checkpoint[i]) and GameState.persist_key(checkpoint[i]) == key:
 			return i
 	var ordine := int(GameState.snapshot.get("order", -1))
-	return clampi((ordine - ordine_base) / Checkpoint.PASSO, -1, checkpoint.size() - 1) if ordine >= ordine_base else -1
+	return clampi(ordine - ordine_base, -1, checkpoint.size() - 1) if ordine >= ordine_base else -1
 
 
 func _polaroid() -> void:
@@ -838,21 +771,13 @@ func _passi_balconata() -> Array:
 func _bambino_balconata(i: int) -> void:
 	var c := b(dati["balconata"]["centro"])
 	var salto := b(dati["balconata"]["primo_salto"])
-	var bimbo: Node3D = (load(BAMBINI[i % BAMBINI.size()]) as PackedScene).instantiate()
+	var bimbo: Node3D = (load(BAMBINI[i % 2]) as PackedScene).instantiate()
 	bimbo.name = "BambinoBalconata%d" % i
-	# (con la reazione di prima, SI_GIRA, la statua parte di spalle: il lampo illuminava quattro schiene)
-	if bimbo is Bambino:
-		(bimbo as Bambino).reazione = Bambino.Reazione.NESSUNA
 	add_child(bimbo)
-	# (per mano: alla distanza a cui le mani si toccano, tutti girati allo stesso modo)
-	bimbo.global_position = c + Vector3((i - 1.5) * BambinoCoro.PASSO_PER_MANO, 0.0, -0.1)
-	var verso := Vector3(bimbo.global_position.x, bimbo.global_position.y, salto.z)
+	bimbo.global_position = c + Vector3(-1.8 + 1.2 * i, 0.0, -0.3)
+	var verso := Vector3(salto.x, bimbo.global_position.y, salto.z)
 	if verso.distance_to(bimbo.global_position) > 0.1:
 		bimbo.look_at(verso, Vector3.UP, true)
-	if bimbo is Bambino:
-		(bimbo as Bambino).osserva()
-		(bimbo as Bambino).gesto(&"per_mano", 0.0)
-		(bimbo as Bambino).posa_adesso()
 	bimbo.visible = false
 	bimbo.process_mode = Node.PROCESS_MODE_DISABLED
 	_bambini.append(bimbo)
@@ -886,8 +811,7 @@ func _lampo_balconata() -> void:
 	luce.global_position = c + Vector3(0, 2.6, 1.2)
 
 
-## Il lampo: la luce bianca sopra la balconata scatta, i bambini ti guardano per un istante; buio; il secondo colpo li mostra
-## aperti, come sono davvero (visione «bambini e squalo», intervento 2); buio, e non c'è più nessuno.
+## Il lampo: la luce bianca sopra la balconata scatta, i bambini si vedono per un istante e spariscono.
 func lampo() -> void:
 	if _lampo_fatto:
 		return
@@ -895,41 +819,17 @@ func lampo() -> void:
 	var luce := get_node_or_null("LuceLampo") as OmniLight3D
 	for bimbo in _bambini:
 		bimbo.visible = true
-		if bimbo is Bambino and is_instance_valid(GameState.player):
-			# (ti guardano in faccia: sei più in alto di loro, a testa bassa si vedeva solo la nuca)
-			bimbo.process_mode = Node.PROCESS_MODE_INHERIT
-			(bimbo as Bambino).fissa(GameState.player.get_eye_position())
-	if lampo_di_verita and is_instance_valid(Grafica) and Grafica.valore("riduci_lampi"):
-		# (riduci i lampi: un colpo solo, che sale e scende piano, già con le facce aperte)
-		for bimbo in _bambini:
-			if bimbo is Bambino:
-				(bimbo as Bambino).rivela()
-		if luce:
-			var tw := create_tween()
-			tw.tween_property(luce, ^"light_energy", 6.0, 0.25)
-			tw.tween_property(luce, ^"light_energy", 0.0, 0.45)
-			await tw.finished
-		_via_i_bambini()
-		return
 	if luce:
 		luce.light_energy = 14.0
 	await get_tree().create_timer(0.12, false).timeout
 	if luce:
 		luce.light_energy = 2.0
 	await get_tree().create_timer(0.08, false).timeout
-	if lampo_di_verita:
-		for bimbo in _bambini:
-			if is_instance_valid(bimbo) and bimbo is Bambino:
-				(bimbo as Bambino).rivela()
 	if luce:
 		luce.light_energy = 16.0
 	await get_tree().create_timer(0.22, false).timeout
 	if luce:
 		luce.light_energy = 0.0
-	_via_i_bambini()
-
-
-func _via_i_bambini() -> void:
 	for bimbo in _bambini:
 		if is_instance_valid(bimbo):
 			bimbo.queue_free()
@@ -1008,8 +908,6 @@ func _oblo_lei() -> void:
 	bocca.global_position = b([38.8, 17.4, FONDO_Z + 1.6])
 	bocca.body_entered.connect(func(corpo):
 		if corpo is Player:
-			if conta_nodo:
-				conta_nodo.chiudi()
 			_oblo_via())
 	inseguimento_aggiunto.connect(func(ins: Node3D):
 		if ins.has_signal(&"lei_compare"):
@@ -1439,87 +1337,12 @@ static func _emissivo(colore: Color, energia: float) -> StandardMaterial3D:
 	return m
 
 
-## Il davanti di una lampada d'emergenza: il vetro rosso bombato e la gabbia di tondino, tutto davanti alla cassetta (che resta il
-## pezzo appoggiato al muro).
-func _vetro_e_gabbia(corpo: Node3D, v: Vector3) -> void:
-	var base := Basis(Vector3.UP.cross(v), Vector3.UP, v)
-	var vetro := MeshInstance3D.new()
-	vetro.name = "Vetro"
-	var sf := SphereMesh.new()
-	sf.radius = 0.5
-	sf.height = 0.5
-	sf.is_hemisphere = true
-	sf.radial_segments = 20
-	sf.rings = 6
-	vetro.mesh = sf
-	# (la semisfera guarda in su: girata col colmo verso la stanza)
-	vetro.transform = Transform3D(base * Basis(Vector3.RIGHT, PI * 0.5) * Basis.from_scale(Vector3(0.23, 0.16, 0.23)), v * 0.0805)
-	var m := _emissivo(ROSSO.darkened(0.25), 1.15)
-	m.roughness = 0.2
-	vetro.material_override = m
-	vetro.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	corpo.add_child(vetro)
-	var gabbia := MeshInstance3D.new()
-	gabbia.name = "Gabbia"
-	gabbia.mesh = _mesh_gabbia_emergenza()
-	gabbia.transform = Transform3D(base, v * 0.08)
-	gabbia.material_override = _materiale_gabbia_emergenza()
-	gabbia.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	corpo.add_child(gabbia)
-
-
-static var _gabbia_emergenza: ArrayMesh
-static var _mat_gabbia_emergenza: StandardMaterial3D
-
-
-static func _materiale_gabbia_emergenza() -> StandardMaterial3D:
-	if _mat_gabbia_emergenza == null:
-		_mat_gabbia_emergenza = _metallo_scuro()
-		_mat_gabbia_emergenza.albedo_color = Color(0.09, 0.085, 0.08)
-	return _mat_gabbia_emergenza
-
-
-## Tre archi in piedi, due di traverso e l'anello che li tiene: tondino da 9 mm, 10 cm davanti alla cassetta.
-static func _mesh_gabbia_emergenza() -> ArrayMesh:
-	if _gabbia_emergenza:
-		return _gabbia_emergenza
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var c := CylinderMesh.new()
-	c.top_radius = 0.0045
-	c.bottom_radius = 0.0045
-	c.height = 1.0
-	c.radial_segments = 6
-	c.rings = 0
-	var linee: Array[PackedVector3Array] = []
-	for dritto in [true, false]:
-		for k: float in ([-0.055, 0.0, 0.055] if dritto else [-0.05, 0.05]):
-			var arco := PackedVector3Array()
-			for i in 9:
-				var a := PI * i / 8.0
-				var lungo := cos(a) * 0.132
-				arco.append(Vector3(k, lungo, sin(a) * 0.105) if dritto else Vector3(lungo, k, sin(a) * 0.105))
-			linee.append(arco)
-	var anello := PackedVector3Array()
-	for i in 17:
-		anello.append(Vector3(cos(TAU * i / 16.0) * 0.134, sin(TAU * i / 16.0) * 0.134, 0.004))
-	linee.append(anello)
-	for l in linee:
-		for i in l.size() - 1:
-			var d := l[i + 1] - l[i]
-			st.append_from(c, 0, Transform3D(Basis(Quaternion(Vector3.UP, d.normalized())) * Basis.from_scale(Vector3(1.0, d.length() + 0.004, 1.0)), (l[i] + l[i + 1]) * 0.5))
-	_gabbia_emergenza = st.commit()
-	return _gabbia_emergenza
-
-
 func _emergenza(radice: Node3D, p: Vector3, verso: Vector3) -> void:
 	var corpo := MeshInstance3D.new()
 	var bx := BoxMesh.new()
 	bx.size = Vector3(0.16, 0.3, 0.3) if absf(verso.x) > 0.5 else Vector3(0.3, 0.3, 0.16)
 	corpo.mesh = bx
-	# (collaudo del 25 dicembre: era un cubo che splendeva bianco, senza vetro né gabbia: sembrava un segnaposto)
-	corpo.material_override = _metallo_scuro()
-	_vetro_e_gabbia(corpo, verso.normalized())
+	corpo.material_override = _emissivo(ROSSO, 6.0)
 	radice.add_child(corpo)
 	corpo.global_position = p
 	var te := Time.get_ticks_usec()
@@ -1674,9 +1497,6 @@ func _faro(radice: Node3D, p: Vector3, mira: Vector3, attacco = null) -> void:
 	corpo.add_child(lente)
 	lente.rotation_degrees = Vector3(90, 0, 0)
 	lente.position = Vector3(0, 0, -0.145)
-	if not has_meta(&"fari"):
-		set_meta(&"fari", [])
-	(get_meta(&"fari") as Array).append([lente])
 	# staffa a U attorno al corpo e braccio fino alla colonna; i due perni reggono il corpo nella staffa (senza, il
 	# corpo stava sospeso a 4 cm dai bracci)
 	for sg in [-1.0, 1.0]:
@@ -1689,7 +1509,6 @@ func _faro(radice: Node3D, p: Vector3, mira: Vector3, attacco = null) -> void:
 		var da := corpo.to_global(Vector3(0, -0.26, 0))
 		_asta(radice, da, _fino_al_sostegno(da, attacco), 0.04, metallo)
 	var l := SpotLight3D.new()
-	(get_meta(&"fari") as Array)[-1].append(l)
 	l.light_color = Color(1.0, 0.88, 0.72)
 	l.light_energy = 16.0
 	l.spot_range = 30.0
@@ -1751,8 +1570,6 @@ static func materiali_campione(crea := true) -> Array[Material]:
 	out.append(PosterRovinati.campione_torre())
 	# (gli stendardi dei bambini nella sala delle condotte: stoffa a ritaglio, dai due lati)
 	out.append(StendardiInseguimento.campione())
-	# (il Serpentone, l'anello sul mare, la lanterna e la pioggia della torre)
-	out.append_array(Serpentone.materiali_campione())
 	if crea:
 		for m in out:
 			m.get_rid()   # lo shader si crea adesso, non al primo uso
@@ -1863,9 +1680,6 @@ func _catena(radice: Node3D, fondo: Vector3) -> void:
 			sf.height = 0.16
 			bulbo.mesh = sf
 			bulbo.material_override = _emissivo(CALDO, 9.0)
-			# (accesa, non fa ombra alla luce del suo grappolo: a 35 cm faceva sul muro est un disco nero di quasi 4 metri, che
-			# sembrava un buco; collaudo della 0.8.0)
-			bulbo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			radice.add_child(bulbo)
 			bulbo.global_position = Vector3(fondo.x + 1.2 + cos(a) * 0.35, y - 0.1 * k, fondo.z + sin(a) * 0.35)
 			# il braccetto dal cavo alla lampadina (senza, le lampadine galleggiavano intorno al cavo)

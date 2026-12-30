@@ -34,7 +34,7 @@ func _ready() -> void:
 	_rebuild()
 	if not Engine.is_editor_hint():
 		add_to_group(&"persist")
-		CodaSala.dopo(self, snap_to_water)
+		snap_to_water.call_deferred()
 
 
 ## Mette subito la piattaforma alla quota giusta (inizio livello, ripartenza dal checkpoint).
@@ -60,7 +60,7 @@ func save_state() -> Dictionary:
 
 func load_state(_data: Dictionary) -> void:
 	# La quota dipende dalla vasca: aspetta che tutte le vasche siano ripristinate.
-	CodaSala.dopo(self, snap_to_water)
+	snap_to_water.call_deferred()
 
 
 func _physics_process(delta: float) -> void:

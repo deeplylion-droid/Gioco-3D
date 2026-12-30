@@ -71,16 +71,6 @@ const STRAPPO := "Medusa_Strappo"
 const PALPEBRE := "Medusa_Palpebre"
 ## Materiale della palpebra: la pelle senza texture (colore della pelle intorno all'occhio, già con la tinta).
 const MATERIALE_PALPEBRE := "res://assets/models/medusa/medusa_palpebre.tres"
-## Col corpo vivo (la pelle di medusa_pelle.gdshader): le parti che gli altri override non nominano.
-const PARTI_VIVE := {"M_radici": "res://assets/models/medusa/medusa_radici_bagnata.tres",
-	"M_corpetto": "res://assets/models/medusa/medusa_corpetto_bagnata.tres",
-	"M_capelli": "res://assets/models/medusa/medusa_capelli_bagnata.tres",
-	"M_occhio_cornea": "res://assets/models/medusa/medusa_occhio_cornea.tres",
-	"M_fauce_carne": "res://assets/models/medusa/medusa_fauce.tres", "M_denti": "res://assets/models/medusa/medusa_denti.tres",
-	"M_strappo": "res://assets/models/medusa/medusa_strappo.tres"}
-
-## Il corpo vivo (cuore, crepe, pupilla), o null se è una bambola asciutta (lo spot).
-var vivo: CorpoLei
 
 var _instance: Node3D
 var _bell: ShaderMaterial
@@ -105,12 +95,6 @@ class OcchioDritto extends SkeletonModifier3D:
 		var sk := get_skeleton()
 		if sk and osso >= 0:
 			sk.set_bone_pose_rotation(osso, sk.get_bone_rest(osso).basis.get_rotation_quaternion())
-
-
-## Il modello già istanziato, se chi la crea l'ha tirato fuori prima, in un altro fotogramma (LeiOblo). Si usa una volta sola.
-var istanza_pronta: Node3D
-## Vero: le ossa morbide non nascono col modello, le mette dopo chi la crea, in un fotogramma loro (LeiOblo.prepara_morbidezza).
-var morbidezza_dopo := false
 
 
 func _ready() -> void:
@@ -195,8 +179,6 @@ func attacca(durata_vene := 0.7, animazione := &"fauce_apre") -> void:
 	var ap := _instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap and animazione != &"" and ap.has_animation(animazione):
 		ap.play(animazione, 0.25)
-	if vivo:
-		vivo.stato(&"furiosa", durata_vene)
 	var occhio := _instance.find_child("Medusa_Occhio", true, false) as MeshInstance3D
 	var m := occhio.get_active_material(0) as ShaderMaterial if occhio else null
 	if m == null:
@@ -232,8 +214,7 @@ func _rebuild() -> void:
 	_bell = null
 	if model == null:
 		return
-	_instance = istanza_pronta if is_instance_valid(istanza_pronta) else model.instantiate() as Node3D
-	istanza_pronta = null
+	_instance = model.instantiate() as Node3D
 	if _instance == null:
 		return
 	_instance.name = "Modello"
@@ -252,7 +233,7 @@ func _rebuild() -> void:
 	var by_name := {}
 	for m in surface_materials:
 		if m:
-			by_name[m.resource_name.trim_suffix("_bagnata")] = m
+			by_name[m.resource_name] = m
 	for mi in _instance.find_children("*", "MeshInstance3D", true, false):
 		# La statua riceve l'illuminazione globale ma non entra nel VoxelGI calcolato in
 		# anticipo: così il calcolo non dipende dal modello della medusa.
@@ -275,28 +256,15 @@ func _rebuild() -> void:
 				(mi as MeshInstance3D).set_surface_override_material(s, by_name[mat.resource_name])
 			if material_map.has(mat.resource_name) and material_map[mat.resource_name] is Material:
 				(mi as MeshInstance3D).set_surface_override_material(s, material_map[mat.resource_name])
-	_vesti_viva()
 	_tinta_strappo()
 	_prepara_palpebre()
 	# il movimento secondario di tentacoli e campana (MorbidezzaLei): da statua a 0, ferma davvero (la posa resta
 	# identica); chi la fa muovere (la fossa, l'inseguimento) lo alza e lo accende
-	if not Engine.is_editor_hint() and not morbidezza_dopo:
+	if not Engine.is_editor_hint():
 		var mo := MorbidezzaLei.su(_instance)
 		if mo:
 			mo.quanto = morbidezza
 	_dopo_rebuild()
-
-
-## Se la pelle è quella viva: cornea e bocca coi loro materiali, e chi muove il cuore (CorpoLei).
-func _vesti_viva() -> void:
-	vivo = CorpoLei.su(_instance) if not Engine.is_editor_hint() else null
-	if vivo == null:
-		return
-	for mi: MeshInstance3D in _instance.find_children("*", "MeshInstance3D", true, false):
-		for s in mi.mesh.get_surface_count() if mi.mesh else 0:
-			var mat := mi.mesh.surface_get_material(s)
-			if mat and PARTI_VIVE.has(mat.resource_name) and mi.get_surface_override_material(s) == null:
-				mi.set_surface_override_material(s, load(PARTI_VIVE[mat.resource_name]))
 
 
 ## Il bordo della pelle strappata (Medusa_Strappo, dentro la blend shape fauce_aperta) prende la
@@ -306,7 +274,7 @@ func _tinta_strappo() -> void:
 	if strappo == null or strappo.mesh == null or strappo.mesh.get_surface_count() == 0:
 		return
 	var base := strappo.mesh.surface_get_material(0) as BaseMaterial3D
-	if base == null or vivo:
+	if base == null:
 		return
 	var tinta := Color(0.74, 0.8, 1.0)
 	var corpo := _instance.find_child("Medusa", true, false) as MeshInstance3D

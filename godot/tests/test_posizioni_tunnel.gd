@@ -8,8 +8,7 @@ extends Node
 
 const SCARTO := 0.001
 ## Quello che si muove da solo mentre si costruisce (galleggia o è animato): non conta.
-const MOBILI := ["Gommoni", "LeiTunnel",
-		"Stazione/BarchettaArancione"]      # (gira nella vasca della stazione da quando il tunnel è costruito)
+const MOBILI := ["Gommoni", "LeiTunnel"]
 
 var _ok := 0
 var _ko := 0

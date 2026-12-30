@@ -14,9 +14,6 @@ extends Node3D
 ## schiarisce verso l'acqua limpida.
 
 const VOLUME_SHADER := preload("res://assets/enigma_acquari/acqua_acquario.gdshader")
-## L'acqua viva (sala, 24 dicembre): stessi colori e stesse dosi, con la luce dentro. Indietro: AcquarioVetro.vivo = false.
-const VIVO_SHADER := preload("res://assets/shaders/sala/acquario_vivo.gdshader")
-static var vivo := true
 const VETRO_SHADER := preload("res://assets/enigma_acquari/vetro_acquario.gdshader")
 const STILI := {
 	"giallo": preload("res://assets/enigma_acquari/acqua_giallo.tres"),
@@ -109,7 +106,7 @@ func _costruisci() -> void:
 	_volume.position.y = s.y * 0.5
 	_volume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_vol_mat = ShaderMaterial.new()
-	_vol_mat.shader = VIVO_SHADER if vivo else VOLUME_SHADER
+	_vol_mat.shader = VOLUME_SHADER
 	_vol_mat.set_shader_parameter("box_size", s)
 	_vol_mat.set_shader_parameter("cylinder", true)
 	_volume.material_override = _vol_mat
@@ -129,9 +126,19 @@ func _costruisci() -> void:
 	_vetro.sorting_offset = VETRO_SOPRA_IL_VOLUME
 	_vetro_mat = ShaderMaterial.new()
 	_vetro_mat.shader = VETRO_SHADER
-	# (pronte da AnticipoSala: NoiseTexture2D le calcolava adesso, a schermo fermo)
-	var nt := RumoreTenuto.dai(512, 0.06, 4, seme(str(get_path())))
-	var st := RumoreTenuto.dai(256, 0.05, 3)
+	var nt := NoiseTexture2D.new()
+	nt.seamless = true
+	nt.noise = FastNoiseLite.new()
+	nt.noise.frequency = 0.06
+	nt.noise.fractal_octaves = 4
+	nt.noise.seed = hash(str(get_path())) % 1000
+	var st := NoiseTexture2D.new()
+	st.seamless = true
+	st.width = 256
+	st.height = 256
+	st.noise = FastNoiseLite.new()
+	st.noise.frequency = 0.05
+	st.noise.fractal_octaves = 3
 	_vetro_mat.set_shader_parameter("noise_tex", nt)
 	_vetro_mat.set_shader_parameter("streak_tex", st)
 	_vetro_mat.set_shader_parameter("grime", sporco)
@@ -140,11 +147,6 @@ func _costruisci() -> void:
 	_vetro_mat.set_shader_parameter("waterline_local", s.y * mf - s.y * 0.5)
 	_vetro.material_override = _vetro_mat
 	add_child(_vetro, false, Node.INTERNAL_MODE_FRONT)
-
-
-## Il rumore di ogni vetro è suo: dal posto che ha nell'albero.
-static func seme(via: String) -> int:
-	return hash(via) % 1000
 
 
 ## Il vetro asciutto e opaco di polvere degli acquari vuoti (0 pulito, 1 polveroso).

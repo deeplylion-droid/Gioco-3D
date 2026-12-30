@@ -22,7 +22,6 @@ var _failed := 0
 
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS     # (il riscaldamento comincia a schermo nero, con l'albero ancora in pausa)
 	_run.call_deferred()
 
 
@@ -71,12 +70,6 @@ func check(cond: bool, what: String) -> void:
 
 
 func _run() -> void:
-	# (i gesti di lei hanno il loro test, tests/squadre/infermeria/test_mosca_cieca.gd: qui il motore di prima)
-	GestiPozze.specchio = false
-	GestiPozze.pianola = false
-	GestiPozze.cerca_a_tentoni = false
-	GestiPozze.applaude = false
-	GestiPozze.tende_mano = false
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = true
 	_cancella_salvataggio()
@@ -89,7 +82,7 @@ func _run() -> void:
 		return _fine()
 	await _fino_alle_pozze()
 	var ingresso := String(GameState.salvataggio().get("checkpoint", ""))
-	check(ingresso.ends_with("CheckpointIngresso") and int(GameState.salvataggio().get("order", 0)) == 145,
+	check(ingresso.ends_with("CheckpointIngresso") and int(GameState.salvataggio().get("order", 0)) == 14,
 		"entrando si scrive il checkpoint d'ingresso, il 14 (%s)" % ingresso)
 	check(e.lei != null and e.lei.fase == LeiPozze.Fase.DORME, "nella stanza vera c'è lei, che dorme")
 	check(e.lei.letale and e.lei.acqua and e.lei.acqua.letale, "letale acceso")
@@ -114,7 +107,7 @@ func _run() -> void:
 		if GameState.is_dying:
 			morto = true
 			break
-	check(morto and GameState.last_death_cause == &"medusa_sotto" and e.lei.prese == 1, "dopo la pausa esce vicino a lui e lo prende: si muore (%s)" % GameState.last_death_cause)
+	check(morto and GameState.last_death_cause == &"medusa" and e.lei.prese == 1, "dopo la pausa esce vicino a lui e lo prende: si muore (%s)" % GameState.last_death_cause)
 	if not morto:
 		return _fine()
 	# la scena della morte vera, poi la ripartenza (se non finisce da sola in 12 s, la si salta come col tasto)

@@ -16,21 +16,6 @@ const GRUPPI := {
 	"Sali": "salire",
 	"Passa la keycard": "tessera",
 	"Appoggia la radiografia": "appoggiare",
-	"Sdraiati": "sdraiati",
-	"Gira": "volantino",
-	"Gira l'argano": "volantino",
-	"Slaccia": "fiocco",
-	"Posa la mano": "appoggiare",
-	"Ascolta": "orecchio",
-	"Siediti": "siediti",
-	"Prendi la paperella": "prendere",
-	"Gira il volantino": "volantino",
-	"Tira il fiocco": "fiocco",
-	"Passa la mano": "passa_mano",
-	"Tira la carta": "tira_carta",
-	"Prova la maniglia": "maniglia",
-	"Suona il fischietto": "fischietto",
-	"Infilati le scarpe": "infila_scarpe",
 }
 ## Le rotelle della cassaforte (CassaforteRotelle), nell'ordine: la parte dell'agnello che segnano.
 const ROTELLE := ["girare_testa", "girare_corpo", "girare_coda"]

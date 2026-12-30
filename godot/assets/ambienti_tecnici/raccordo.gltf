@@ -290,15 +290,7 @@
 				156,
 				157,
 				158,
-				159,
-				160,
-				161,
-				162,
-				163,
-				164,
-				165,
-				166,
-				167
+				159
 			]
 		}
 	],
@@ -795,9 +787,9 @@
 				"collisione":true
 			},
 			"mesh":36,
-			"name":"f2_muro_n_a_alto_col-convcolonly",
+			"name":"f2_muro_n_alto_col-convcolonly",
 			"translation":[
-				43.68000030517578,
+				46.869998931884766,
 				7.137499809265137,
 				-9.25
 			]
@@ -808,9 +800,9 @@
 				"collisione":true
 			},
 			"mesh":37,
-			"name":"f2_muro_n_a_basso_col-convcolonly",
+			"name":"f2_muro_n_basso_col-convcolonly",
 			"translation":[
-				43.68000030517578,
+				46.869998931884766,
 				3.625,
 				-9.25
 			]
@@ -821,71 +813,6 @@
 				"collisione":true
 			},
 			"mesh":38,
-			"name":"f2_muro_n_alto_col-convcolonly",
-			"translation":[
-				47.709999084472656,
-				7.137499809265137,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":39,
-			"name":"f2_muro_n_basso_col-convcolonly",
-			"translation":[
-				47.709999084472656,
-				3.625,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":40,
-			"name":"f2_muro_n_sopra_porta_col-convcolonly",
-			"translation":[
-				44.519996643066406,
-				9.799999237060547,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":41,
-			"name":"f2_muro_n_sotto_porta_alto_col-convcolonly",
-			"translation":[
-				44.519996643066406,
-				5.6875,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":42,
-			"name":"f2_muro_n_sotto_porta_basso_col-convcolonly",
-			"translation":[
-				44.519996643066406,
-				3.625,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":43,
 			"name":"f2_muro_s_alto_col-convcolonly",
 			"translation":[
 				48.04999923706055,
@@ -898,7 +825,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":44,
+			"mesh":39,
 			"name":"f2_muro_s_basso_col-convcolonly",
 			"translation":[
 				48.04999923706055,
@@ -911,7 +838,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":45,
+			"mesh":40,
 			"name":"f2_muro_s_sotto_c2_col-convcolonly",
 			"translation":[
 				44.619998931884766,
@@ -924,7 +851,7 @@
 				"scatola":false,
 				"collisione":true
 			},
-			"mesh":46,
+			"mesh":41,
 			"name":"f2_rampa-convcolonly",
 			"rotation":[
 				0,
@@ -943,7 +870,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":47,
+			"mesh":42,
 			"name":"grata_interni-convcolonly",
 			"translation":[
 				43.5,
@@ -956,7 +883,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":48,
+			"mesh":43,
 			"name":"l1_blocco_col-convcolonly",
 			"translation":[
 				51.44999694824219,
@@ -965,7 +892,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_rc1",
 			"rotation":[
 				0,
@@ -985,7 +912,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_rc1_vetro",
 			"rotation":[
 				0,
@@ -1005,7 +932,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_rc2",
 			"rotation":[
 				0.5,
@@ -1025,7 +952,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_rc2_vetro",
 			"rotation":[
 				0.5,
@@ -1045,7 +972,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_rc3",
 			"rotation":[
 				0.7071068286895752,
@@ -1059,13 +986,13 @@
 				0.17891860008239746
 			],
 			"translation":[
-				45.54999923706055,
+				44.599998474121094,
 				9.550000190734863,
 				-9.100000381469727
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_rc3_vetro",
 			"rotation":[
 				0.7071068286895752,
@@ -1079,13 +1006,13 @@
 				0.17891860008239746
 			],
 			"translation":[
-				45.54999923706055,
+				44.599998474121094,
 				9.550000190734863,
 				-9.100000381469727
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_c2a",
 			"rotation":[
 				0.5,
@@ -1105,7 +1032,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_c2a_vetro",
 			"rotation":[
 				0.5,
@@ -1125,7 +1052,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_c2b",
 			"rotation":[
 				0.5,
@@ -1145,7 +1072,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_c2b_vetro",
 			"rotation":[
 				0.5,
@@ -1165,7 +1092,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_c2c",
 			"rotation":[
 				0.5,
@@ -1185,7 +1112,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_c2c_vetro",
 			"rotation":[
 				0.5,
@@ -1205,7 +1132,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_c3a",
 			"rotation":[
 				0.7071068286895752,
@@ -1225,7 +1152,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_c3a_vetro",
 			"rotation":[
 				0.7071068286895752,
@@ -1245,7 +1172,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_c3b",
 			"rotation":[
 				0,
@@ -1265,7 +1192,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_c3b_vetro",
 			"rotation":[
 				0,
@@ -1285,7 +1212,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_mag_a",
 			"rotation":[
 				0.5,
@@ -1305,7 +1232,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_mag_a_vetro",
 			"rotation":[
 				0.5,
@@ -1325,7 +1252,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_mag_b",
 			"rotation":[
 				0.7071068286895752,
@@ -1345,7 +1272,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_mag_b_vetro",
 			"rotation":[
 				0.7071068286895752,
@@ -1365,7 +1292,7 @@
 			]
 		},
 		{
-			"mesh":49,
+			"mesh":44,
 			"name":"lampada_t7_serranda",
 			"rotation":[
 				0.5,
@@ -1385,7 +1312,7 @@
 			]
 		},
 		{
-			"mesh":50,
+			"mesh":45,
 			"name":"lampada_t7_serranda_vetro",
 			"rotation":[
 				0.5,
@@ -1484,7 +1411,7 @@
 				0.7071068286895752
 			],
 			"translation":[
-				45.54999923706055,
+				44.599998474121094,
 				9.550000190734863,
 				-8.850000381469727
 			]
@@ -1646,7 +1573,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":51,
+			"mesh":46,
 			"name":"mag_muro_e_alto_col-convcolonly",
 			"translation":[
 				23.989999771118164,
@@ -1659,7 +1586,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":52,
+			"mesh":47,
 			"name":"mag_muro_e_basso_col-convcolonly",
 			"translation":[
 				23.989999771118164,
@@ -1672,7 +1599,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":53,
+			"mesh":48,
 			"name":"mag_muro_n_e_alto_col-convcolonly",
 			"translation":[
 				18.989999771118164,
@@ -1685,7 +1612,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":54,
+			"mesh":49,
 			"name":"mag_muro_n_e_basso_col-convcolonly",
 			"translation":[
 				18.989999771118164,
@@ -1698,7 +1625,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":55,
+			"mesh":50,
 			"name":"mag_muro_n_o_alto_col-convcolonly",
 			"translation":[
 				18.989999771118164,
@@ -1711,7 +1638,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":56,
+			"mesh":51,
 			"name":"mag_muro_n_o_basso_col-convcolonly",
 			"translation":[
 				18.989999771118164,
@@ -1724,7 +1651,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":57,
+			"mesh":52,
 			"name":"mag_muro_n_sopra_col-convcolonly",
 			"translation":[
 				18.989999771118164,
@@ -1737,7 +1664,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":58,
+			"mesh":53,
 			"name":"mag_muro_o_alto_col-convcolonly",
 			"translation":[
 				23.989999771118164,
@@ -1750,7 +1677,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":59,
+			"mesh":54,
 			"name":"mag_muro_o_basso_col-convcolonly",
 			"translation":[
 				23.989999771118164,
@@ -1763,7 +1690,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":60,
+			"mesh":55,
 			"name":"mag_muro_s_e_alto_col-convcolonly",
 			"translation":[
 				28.989999771118164,
@@ -1776,7 +1703,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":61,
+			"mesh":56,
 			"name":"mag_muro_s_e_basso_col-convcolonly",
 			"translation":[
 				28.989999771118164,
@@ -1789,7 +1716,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":62,
+			"mesh":57,
 			"name":"mag_muro_s_o_alto_col-convcolonly",
 			"translation":[
 				28.989999771118164,
@@ -1802,7 +1729,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":63,
+			"mesh":58,
 			"name":"mag_muro_s_o_basso_col-convcolonly",
 			"translation":[
 				28.989999771118164,
@@ -1815,7 +1742,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":64,
+			"mesh":59,
 			"name":"mag_muro_s_sopra_col-convcolonly",
 			"translation":[
 				28.989999771118164,
@@ -1828,7 +1755,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":65,
+			"mesh":60,
 			"name":"mag_pav_col-convcolonly",
 			"translation":[
 				23.814998626708984,
@@ -1841,7 +1768,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":66,
+			"mesh":61,
 			"name":"mag_soffitto_col-convcolonly",
 			"translation":[
 				23.989999771118164,
@@ -1850,7 +1777,7 @@
 			]
 		},
 		{
-			"mesh":67,
+			"mesh":62,
 			"name":"mucchio_gonfiabili_0",
 			"rotation":[
 				0,
@@ -1874,7 +1801,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":68,
+			"mesh":63,
 			"name":"mucchio_gonfiabili_0-convcolonly",
 			"translation":[
 				26.440000534057617,
@@ -1883,7 +1810,7 @@
 			]
 		},
 		{
-			"mesh":67,
+			"mesh":62,
 			"name":"mucchio_gonfiabili_1",
 			"rotation":[
 				0,
@@ -1907,7 +1834,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":69,
+			"mesh":64,
 			"name":"mucchio_gonfiabili_1-convcolonly",
 			"translation":[
 				23.040000915527344,
@@ -1916,7 +1843,7 @@
 			]
 		},
 		{
-			"mesh":67,
+			"mesh":62,
 			"name":"mucchio_gonfiabili_2",
 			"rotation":[
 				0,
@@ -1940,7 +1867,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":70,
+			"mesh":65,
 			"name":"mucchio_gonfiabili_2-convcolonly",
 			"translation":[
 				20.84000015258789,
@@ -1949,7 +1876,7 @@
 			]
 		},
 		{
-			"mesh":67,
+			"mesh":62,
 			"name":"mucchio_gonfiabili_3",
 			"rotation":[
 				0,
@@ -1973,7 +1900,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":71,
+			"mesh":66,
 			"name":"mucchio_gonfiabili_3-convcolonly",
 			"translation":[
 				24.239999771118164,
@@ -1982,7 +1909,7 @@
 			]
 		},
 		{
-			"mesh":67,
+			"mesh":62,
 			"name":"mucchio_gonfiabili_4",
 			"rotation":[
 				0,
@@ -2006,7 +1933,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":72,
+			"mesh":67,
 			"name":"mucchio_gonfiabili_4-convcolonly",
 			"translation":[
 				36.5,
@@ -2015,7 +1942,7 @@
 			]
 		},
 		{
-			"mesh":73,
+			"mesh":68,
 			"name":"neon_rc_tubo_sfarfalla",
 			"scale":[
 				0.7363201379776001,
@@ -2029,7 +1956,7 @@
 			]
 		},
 		{
-			"mesh":74,
+			"mesh":69,
 			"name":"plafoniera_rc",
 			"scale":[
 				0.7363201379776001,
@@ -2103,7 +2030,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":75,
+			"mesh":70,
 			"name":"r1_muro_n_alto_col-convcolonly",
 			"translation":[
 				48.44999694824219,
@@ -2116,7 +2043,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":76,
+			"mesh":71,
 			"name":"r1_muro_n_basso_col-convcolonly",
 			"translation":[
 				48.44999694824219,
@@ -2129,7 +2056,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":77,
+			"mesh":72,
 			"name":"r1_muro_s_alto_col-convcolonly",
 			"translation":[
 				48.599998474121094,
@@ -2142,7 +2069,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":78,
+			"mesh":73,
 			"name":"r1_muro_s_basso_col-convcolonly",
 			"translation":[
 				48.599998474121094,
@@ -2155,7 +2082,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":79,
+			"mesh":74,
 			"name":"r1_pavimento_col-convcolonly",
 			"translation":[
 				48.44999694824219,
@@ -2168,7 +2095,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":80,
+			"mesh":75,
 			"name":"r1_soffitto_col-convcolonly",
 			"translation":[
 				48.599998474121094,
@@ -2180,21 +2107,21 @@
 			"extras":{
 				"scatola":true
 			},
-			"mesh":81,
+			"mesh":76,
 			"name":"RACCORDO_dettagli"
 		},
 		{
 			"extras":{
 				"scatola":true
 			},
-			"mesh":82,
+			"mesh":77,
 			"name":"RACCORDO_scale"
 		},
 		{
 			"extras":{
 				"scatola":true
 			},
-			"mesh":83,
+			"mesh":78,
 			"name":"RACCORDO_struttura"
 		},
 		{
@@ -2202,7 +2129,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":84,
+			"mesh":79,
 			"name":"s_muro_e_alto_col-convcolonly",
 			"translation":[
 				52.75,
@@ -2215,7 +2142,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":85,
+			"mesh":80,
 			"name":"s_muro_e_basso_col-convcolonly",
 			"translation":[
 				52.75,
@@ -2228,10 +2155,10 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":86,
-			"name":"s_muro_n_a_alto_col-convcolonly",
+			"mesh":81,
+			"name":"s_muro_n_alto_col-convcolonly",
 			"translation":[
-				50.650001525878906,
+				51.44999694824219,
 				5.912499904632568,
 				-9.25
 			]
@@ -2241,10 +2168,10 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":87,
-			"name":"s_muro_n_a_basso_col-convcolonly",
+			"mesh":82,
+			"name":"s_muro_n_basso_col-convcolonly",
 			"translation":[
-				50.650001525878906,
+				51.44999694824219,
 				4.125,
 				-9.25
 			]
@@ -2254,46 +2181,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":88,
-			"name":"s_muro_n_b_alto_col-convcolonly",
-			"translation":[
-				52.400001525878906,
-				5.912499904632568,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":89,
-			"name":"s_muro_n_b_basso_col-convcolonly",
-			"translation":[
-				52.400001525878906,
-				4.125,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":90,
-			"name":"s_muro_n_sopra_porta_col-convcolonly",
-			"translation":[
-				51.599998474121094,
-				6.512499809265137,
-				-9.25
-			]
-		},
-		{
-			"extras":{
-				"scatola":true,
-				"collisione":true
-			},
-			"mesh":91,
+			"mesh":83,
 			"name":"s_muro_o_alto_col-convcolonly",
 			"translation":[
 				50.44999694824219,
@@ -2306,7 +2194,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":92,
+			"mesh":84,
 			"name":"s_muro_o_basso_col-convcolonly",
 			"translation":[
 				50.44999694824219,
@@ -2319,7 +2207,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":93,
+			"mesh":85,
 			"name":"s_muro_o_sopra_f2_col-convcolonly",
 			"translation":[
 				50.44999694824219,
@@ -2332,7 +2220,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":94,
+			"mesh":86,
 			"name":"s_muro_o_sopra_r1_col-convcolonly",
 			"translation":[
 				50.44999694824219,
@@ -2345,7 +2233,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":95,
+			"mesh":87,
 			"name":"s_muro_s_alto_col-convcolonly",
 			"translation":[
 				51.599998474121094,
@@ -2358,7 +2246,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":96,
+			"mesh":88,
 			"name":"s_muro_s_basso_col-convcolonly",
 			"translation":[
 				51.599998474121094,
@@ -2371,7 +2259,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":97,
+			"mesh":89,
 			"name":"s_pavimento_col-convcolonly",
 			"translation":[
 				51.599998474121094,
@@ -2384,7 +2272,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":98,
+			"mesh":90,
 			"name":"s_soffitto_col-convcolonly",
 			"translation":[
 				51.599998474121094,
@@ -2393,7 +2281,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_0_0",
 			"rotation":[
 				0,
@@ -2417,7 +2305,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":100,
+			"mesh":92,
 			"name":"scaffale_0_0-convcolonly",
 			"translation":[
 				27.440000534057617,
@@ -2426,7 +2314,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_0_1",
 			"scale":[
 				1.2653509378433228,
@@ -2444,7 +2332,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":101,
+			"mesh":93,
 			"name":"scaffale_0_1-convcolonly",
 			"translation":[
 				27.440000534057617,
@@ -2453,7 +2341,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_1_0",
 			"rotation":[
 				0,
@@ -2477,7 +2365,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":102,
+			"mesh":94,
 			"name":"scaffale_1_0-convcolonly",
 			"translation":[
 				25.239999771118164,
@@ -2486,7 +2374,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_1_1",
 			"scale":[
 				1.2653509378433228,
@@ -2504,7 +2392,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":103,
+			"mesh":95,
 			"name":"scaffale_1_1-convcolonly",
 			"translation":[
 				25.239999771118164,
@@ -2513,7 +2401,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_2_0",
 			"rotation":[
 				0,
@@ -2537,7 +2425,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":104,
+			"mesh":96,
 			"name":"scaffale_2_0-convcolonly",
 			"translation":[
 				22.139999389648438,
@@ -2546,7 +2434,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_2_1",
 			"scale":[
 				1.2653509378433228,
@@ -2564,7 +2452,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":105,
+			"mesh":97,
 			"name":"scaffale_2_1-convcolonly",
 			"translation":[
 				22.139999389648438,
@@ -2573,7 +2461,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_3_0",
 			"rotation":[
 				0,
@@ -2597,7 +2485,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":106,
+			"mesh":98,
 			"name":"scaffale_3_0-convcolonly",
 			"translation":[
 				19.940000534057617,
@@ -2606,7 +2494,7 @@
 			]
 		},
 		{
-			"mesh":99,
+			"mesh":91,
 			"name":"scaffale_3_1",
 			"scale":[
 				1.2653509378433228,
@@ -2624,7 +2512,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":107,
+			"mesh":99,
 			"name":"scaffale_3_1-convcolonly",
 			"translation":[
 				19.940000534057617,
@@ -2637,7 +2525,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":108,
+			"mesh":100,
 			"name":"serranda-convcolonly",
 			"translation":[
 				18.989999771118164,
@@ -2650,7 +2538,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":109,
+			"mesh":101,
 			"name":"soglia_serranda_col-convcolonly",
 			"translation":[
 				18.665000915527344,
@@ -2663,7 +2551,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":110,
+			"mesh":102,
 			"name":"sotto_scala_fianco_n_col-convcolonly",
 			"translation":[
 				42.189998626708984,
@@ -2676,7 +2564,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":111,
+			"mesh":103,
 			"name":"sotto_scala_fianco_s_col-convcolonly",
 			"translation":[
 				42.189998626708984,
@@ -2689,7 +2577,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":112,
+			"mesh":104,
 			"name":"sotto_scala_pav_col-convcolonly",
 			"translation":[
 				42.189998626708984,
@@ -2702,7 +2590,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":113,
+			"mesh":105,
 			"name":"t_architrave_col-convcolonly",
 			"translation":[
 				43.599998474121094,
@@ -2715,7 +2603,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":114,
+			"mesh":106,
 			"name":"t_blocco_col-convcolonly",
 			"translation":[
 				44.519996643066406,
@@ -2728,7 +2616,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":115,
+			"mesh":107,
 			"name":"t_pilastro_c2_col-convcolonly",
 			"translation":[
 				43.369998931884766,
@@ -2741,7 +2629,7 @@
 				"scatola":true,
 				"collisione":true
 			},
-			"mesh":116,
+			"mesh":108,
 			"name":"t_soffitto_col-convcolonly",
 			"translation":[
 				44.519996643066406,
@@ -3461,7 +3349,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_n_a_alto_col-convcolonly",
+			"name":"f2_muro_n_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3473,7 +3361,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_n_a_basso_col-convcolonly",
+			"name":"f2_muro_n_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3485,7 +3373,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_n_alto_col-convcolonly",
+			"name":"f2_muro_s_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3497,7 +3385,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_n_basso_col-convcolonly",
+			"name":"f2_muro_s_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3509,7 +3397,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_n_sopra_porta_col-convcolonly",
+			"name":"f2_muro_s_sotto_c2_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3521,7 +3409,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_n_sotto_porta_alto_col-convcolonly",
+			"name":"f2_rampa-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3533,7 +3421,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_n_sotto_porta_basso_col-convcolonly",
+			"name":"grata_interni-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3545,7 +3433,7 @@
 			]
 		},
 		{
-			"name":"f2_muro_s_alto_col-convcolonly",
+			"name":"l1_blocco_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3557,55 +3445,35 @@
 			]
 		},
 		{
-			"name":"f2_muro_s_basso_col-convcolonly",
+			"name":"Mesh_0",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":89,
-						"NORMAL":90
+						"NORMAL":90,
+						"TEXCOORD_0":91
 					},
-					"indices":2
+					"indices":92,
+					"material":0
 				}
 			]
 		},
 		{
-			"name":"f2_muro_s_sotto_c2_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":91,
-						"NORMAL":92
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"f2_rampa-convcolonly",
+			"name":"hq_lampada_muro_vetro",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":93,
-						"NORMAL":94
+						"NORMAL":94,
+						"TEXCOORD_0":95
 					},
-					"indices":2
+					"indices":96,
+					"material":1
 				}
 			]
 		},
 		{
-			"name":"grata_interni-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":95,
-						"NORMAL":96
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"l1_blocco_col-convcolonly",
+			"name":"mag_muro_e_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3617,35 +3485,55 @@
 			]
 		},
 		{
-			"name":"Mesh_0",
+			"name":"mag_muro_e_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":99,
-						"NORMAL":100,
-						"TEXCOORD_0":101
+						"NORMAL":100
 					},
-					"indices":102,
-					"material":0
+					"indices":2
 				}
 			]
 		},
 		{
-			"name":"hq_lampada_muro_vetro",
+			"name":"mag_muro_n_e_alto_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":101,
+						"NORMAL":102
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"mag_muro_n_e_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":103,
-						"NORMAL":104,
-						"TEXCOORD_0":105
+						"NORMAL":104
 					},
-					"indices":106,
-					"material":1
+					"indices":2
 				}
 			]
 		},
 		{
-			"name":"mag_muro_e_alto_col-convcolonly",
+			"name":"mag_muro_n_o_alto_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":105,
+						"NORMAL":106
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"mag_muro_n_o_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3657,7 +3545,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_e_basso_col-convcolonly",
+			"name":"mag_muro_n_sopra_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3669,7 +3557,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_n_e_alto_col-convcolonly",
+			"name":"mag_muro_o_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3681,7 +3569,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_n_e_basso_col-convcolonly",
+			"name":"mag_muro_o_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3693,7 +3581,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_n_o_alto_col-convcolonly",
+			"name":"mag_muro_s_e_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3705,7 +3593,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_n_o_basso_col-convcolonly",
+			"name":"mag_muro_s_e_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3717,7 +3605,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_n_sopra_col-convcolonly",
+			"name":"mag_muro_s_o_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3729,7 +3617,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_o_alto_col-convcolonly",
+			"name":"mag_muro_s_o_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3741,7 +3629,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_o_basso_col-convcolonly",
+			"name":"mag_muro_s_sopra_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3753,7 +3641,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_s_e_alto_col-convcolonly",
+			"name":"mag_pav_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3765,7 +3653,7 @@
 			]
 		},
 		{
-			"name":"mag_muro_s_e_basso_col-convcolonly",
+			"name":"mag_soffitto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3777,31 +3665,21 @@
 			]
 		},
 		{
-			"name":"mag_muro_s_o_alto_col-convcolonly",
+			"name":"Mesh_0.003",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":129,
-						"NORMAL":130
+						"NORMAL":130,
+						"TEXCOORD_0":131
 					},
-					"indices":2
+					"indices":132,
+					"material":2
 				}
 			]
 		},
 		{
-			"name":"mag_muro_s_o_basso_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":131,
-						"NORMAL":132
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"mag_muro_s_sopra_col-convcolonly",
+			"name":"mucchio_gonfiabili_0-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3813,7 +3691,7 @@
 			]
 		},
 		{
-			"name":"mag_pav_col-convcolonly",
+			"name":"mucchio_gonfiabili_1-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3825,7 +3703,7 @@
 			]
 		},
 		{
-			"name":"mag_soffitto_col-convcolonly",
+			"name":"mucchio_gonfiabili_2-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3837,62 +3715,12 @@
 			]
 		},
 		{
-			"name":"Mesh_0.003",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":139,
-						"NORMAL":140,
-						"TEXCOORD_0":141
-					},
-					"indices":142,
-					"material":2
-				}
-			]
-		},
-		{
-			"name":"mucchio_gonfiabili_0-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":143,
-						"NORMAL":144
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"mucchio_gonfiabili_1-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":145,
-						"NORMAL":146
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"mucchio_gonfiabili_2-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":147,
-						"NORMAL":148
-					},
-					"indices":2
-				}
-			]
-		},
-		{
 			"name":"mucchio_gonfiabili_3-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":149,
-						"NORMAL":150
+						"POSITION":139,
+						"NORMAL":140
 					},
 					"indices":2
 				}
@@ -3900,6 +3728,46 @@
 		},
 		{
 			"name":"mucchio_gonfiabili_4-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":141,
+						"NORMAL":142
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"hq_plafoniera_neon_diffusore",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":143,
+						"NORMAL":144,
+						"TEXCOORD_0":145
+					},
+					"indices":146,
+					"material":3
+				}
+			]
+		},
+		{
+			"name":"Mesh_0.001",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":147,
+						"NORMAL":148,
+						"TEXCOORD_0":149
+					},
+					"indices":150,
+					"material":4
+				}
+			]
+		},
+		{
+			"name":"r1_muro_n_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3911,35 +3779,55 @@
 			]
 		},
 		{
-			"name":"hq_plafoniera_neon_diffusore",
+			"name":"r1_muro_n_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":153,
-						"NORMAL":154,
-						"TEXCOORD_0":155
+						"NORMAL":154
 					},
-					"indices":156,
-					"material":3
+					"indices":2
 				}
 			]
 		},
 		{
-			"name":"Mesh_0.001",
+			"name":"r1_muro_s_alto_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":155,
+						"NORMAL":156
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"r1_muro_s_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":157,
-						"NORMAL":158,
-						"TEXCOORD_0":159
+						"NORMAL":158
 					},
-					"indices":160,
-					"material":4
+					"indices":2
 				}
 			]
 		},
 		{
-			"name":"r1_muro_n_alto_col-convcolonly",
+			"name":"r1_pavimento_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":159,
+						"NORMAL":160
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"r1_soffitto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -3951,120 +3839,60 @@
 			]
 		},
 		{
-			"name":"r1_muro_n_basso_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":163,
-						"NORMAL":164
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"r1_muro_s_alto_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":165,
-						"NORMAL":166
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"r1_muro_s_basso_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":167,
-						"NORMAL":168
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"r1_pavimento_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":169,
-						"NORMAL":170
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"r1_soffitto_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":171,
-						"NORMAL":172
-					},
-					"indices":2
-				}
-			]
-		},
-		{
 			"name":"RACCORDO_dettagli",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":173,
-						"NORMAL":174,
-						"TEXCOORD_0":175
+						"POSITION":163,
+						"NORMAL":164,
+						"TEXCOORD_0":165
 					},
-					"indices":176,
+					"indices":166,
 					"material":5
 				},
 				{
 					"attributes":{
-						"POSITION":177,
-						"NORMAL":178,
-						"TEXCOORD_0":179
+						"POSITION":167,
+						"NORMAL":168,
+						"TEXCOORD_0":169
 					},
-					"indices":180,
+					"indices":170,
 					"material":6
 				},
 				{
 					"attributes":{
-						"POSITION":181,
-						"NORMAL":182,
-						"TEXCOORD_0":183
+						"POSITION":171,
+						"NORMAL":172,
+						"TEXCOORD_0":173
 					},
-					"indices":184,
+					"indices":174,
 					"material":7
 				},
 				{
 					"attributes":{
-						"POSITION":185,
-						"NORMAL":186,
-						"TEXCOORD_0":187
+						"POSITION":175,
+						"NORMAL":176,
+						"TEXCOORD_0":177
 					},
-					"indices":188,
+					"indices":178,
 					"material":8
 				},
 				{
 					"attributes":{
-						"POSITION":189,
-						"NORMAL":190,
-						"TEXCOORD_0":191
+						"POSITION":179,
+						"NORMAL":180,
+						"TEXCOORD_0":181
 					},
-					"indices":192,
+					"indices":182,
 					"material":9
 				},
 				{
 					"attributes":{
-						"POSITION":193,
-						"NORMAL":194,
-						"TEXCOORD_0":195
+						"POSITION":183,
+						"NORMAL":184,
+						"TEXCOORD_0":185
 					},
-					"indices":196,
+					"indices":186,
 					"material":10
 				}
 			]
@@ -4074,20 +3902,20 @@
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":197,
-						"NORMAL":198,
-						"TEXCOORD_0":199
+						"POSITION":187,
+						"NORMAL":188,
+						"TEXCOORD_0":189
 					},
-					"indices":200,
+					"indices":190,
 					"material":11
 				},
 				{
 					"attributes":{
-						"POSITION":201,
-						"NORMAL":202,
-						"TEXCOORD_0":203
+						"POSITION":191,
+						"NORMAL":192,
+						"TEXCOORD_0":193
 					},
-					"indices":204,
+					"indices":194,
 					"material":10
 				}
 			]
@@ -4097,62 +3925,122 @@
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":205,
-						"NORMAL":206,
-						"TEXCOORD_0":207
+						"POSITION":195,
+						"NORMAL":196,
+						"TEXCOORD_0":197
 					},
-					"indices":208,
+					"indices":198,
 					"material":12
 				},
 				{
 					"attributes":{
-						"POSITION":209,
-						"NORMAL":210,
-						"TEXCOORD_0":211
+						"POSITION":199,
+						"NORMAL":200,
+						"TEXCOORD_0":201
 					},
-					"indices":212,
+					"indices":202,
 					"material":11
 				},
 				{
 					"attributes":{
-						"POSITION":213,
-						"NORMAL":214,
-						"TEXCOORD_0":215
+						"POSITION":203,
+						"NORMAL":204,
+						"TEXCOORD_0":205
 					},
-					"indices":216,
+					"indices":206,
 					"material":13
 				},
 				{
 					"attributes":{
-						"POSITION":217,
-						"NORMAL":218,
-						"TEXCOORD_0":219
+						"POSITION":207,
+						"NORMAL":208,
+						"TEXCOORD_0":209
 					},
-					"indices":220,
+					"indices":210,
 					"material":14
 				},
 				{
 					"attributes":{
-						"POSITION":221,
-						"NORMAL":222,
-						"TEXCOORD_0":223
+						"POSITION":211,
+						"NORMAL":212,
+						"TEXCOORD_0":213
 					},
-					"indices":224,
+					"indices":214,
 					"material":15
 				},
 				{
 					"attributes":{
-						"POSITION":225,
-						"NORMAL":226,
-						"TEXCOORD_0":227
+						"POSITION":215,
+						"NORMAL":216,
+						"TEXCOORD_0":217
 					},
-					"indices":228,
+					"indices":218,
 					"material":7
 				}
 			]
 		},
 		{
 			"name":"s_muro_e_alto_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":219,
+						"NORMAL":220
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"s_muro_e_basso_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":221,
+						"NORMAL":222
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"s_muro_n_alto_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":223,
+						"NORMAL":224
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"s_muro_n_basso_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":225,
+						"NORMAL":226
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"s_muro_o_alto_col-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":227,
+						"NORMAL":228
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"s_muro_o_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4164,7 +4052,7 @@
 			]
 		},
 		{
-			"name":"s_muro_e_basso_col-convcolonly",
+			"name":"s_muro_o_sopra_f2_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4176,7 +4064,7 @@
 			]
 		},
 		{
-			"name":"s_muro_n_a_alto_col-convcolonly",
+			"name":"s_muro_o_sopra_r1_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4188,7 +4076,7 @@
 			]
 		},
 		{
-			"name":"s_muro_n_a_basso_col-convcolonly",
+			"name":"s_muro_s_alto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4200,7 +4088,7 @@
 			]
 		},
 		{
-			"name":"s_muro_n_b_alto_col-convcolonly",
+			"name":"s_muro_s_basso_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4212,7 +4100,7 @@
 			]
 		},
 		{
-			"name":"s_muro_n_b_basso_col-convcolonly",
+			"name":"s_pavimento_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4224,7 +4112,7 @@
 			]
 		},
 		{
-			"name":"s_muro_n_sopra_porta_col-convcolonly",
+			"name":"s_soffitto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4236,31 +4124,21 @@
 			]
 		},
 		{
-			"name":"s_muro_o_alto_col-convcolonly",
+			"name":"Mesh_0.002",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":243,
-						"NORMAL":244
+						"NORMAL":244,
+						"TEXCOORD_0":245
 					},
-					"indices":2
+					"indices":246,
+					"material":16
 				}
 			]
 		},
 		{
-			"name":"s_muro_o_basso_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":245,
-						"NORMAL":246
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"s_muro_o_sopra_f2_col-convcolonly",
+			"name":"scaffale_0_0-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4272,7 +4150,7 @@
 			]
 		},
 		{
-			"name":"s_muro_o_sopra_r1_col-convcolonly",
+			"name":"scaffale_0_1-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4284,7 +4162,7 @@
 			]
 		},
 		{
-			"name":"s_muro_s_alto_col-convcolonly",
+			"name":"scaffale_1_0-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4296,7 +4174,7 @@
 			]
 		},
 		{
-			"name":"s_muro_s_basso_col-convcolonly",
+			"name":"scaffale_1_1-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4308,7 +4186,7 @@
 			]
 		},
 		{
-			"name":"s_pavimento_col-convcolonly",
+			"name":"scaffale_2_0-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4320,7 +4198,7 @@
 			]
 		},
 		{
-			"name":"s_soffitto_col-convcolonly",
+			"name":"scaffale_2_1-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4332,21 +4210,31 @@
 			]
 		},
 		{
-			"name":"Mesh_0.002",
+			"name":"scaffale_3_0-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":259,
-						"NORMAL":260,
-						"TEXCOORD_0":261
+						"NORMAL":260
 					},
-					"indices":262,
-					"material":16
+					"indices":2
 				}
 			]
 		},
 		{
-			"name":"scaffale_0_0-convcolonly",
+			"name":"scaffale_3_1-convcolonly",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":261,
+						"NORMAL":262
+					},
+					"indices":2
+				}
+			]
+		},
+		{
+			"name":"serranda-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4358,7 +4246,7 @@
 			]
 		},
 		{
-			"name":"scaffale_0_1-convcolonly",
+			"name":"soglia_serranda_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4370,7 +4258,7 @@
 			]
 		},
 		{
-			"name":"scaffale_1_0-convcolonly",
+			"name":"sotto_scala_fianco_n_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4382,7 +4270,7 @@
 			]
 		},
 		{
-			"name":"scaffale_1_1-convcolonly",
+			"name":"sotto_scala_fianco_s_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4394,7 +4282,7 @@
 			]
 		},
 		{
-			"name":"scaffale_2_0-convcolonly",
+			"name":"sotto_scala_pav_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4406,7 +4294,7 @@
 			]
 		},
 		{
-			"name":"scaffale_2_1-convcolonly",
+			"name":"t_architrave_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4418,7 +4306,7 @@
 			]
 		},
 		{
-			"name":"scaffale_3_0-convcolonly",
+			"name":"t_blocco_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4430,7 +4318,7 @@
 			]
 		},
 		{
-			"name":"scaffale_3_1-convcolonly",
+			"name":"t_pilastro_c2_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
@@ -4442,108 +4330,12 @@
 			]
 		},
 		{
-			"name":"serranda-convcolonly",
+			"name":"t_soffitto_col-convcolonly",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":279,
 						"NORMAL":280
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"soglia_serranda_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":281,
-						"NORMAL":282
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"sotto_scala_fianco_n_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":283,
-						"NORMAL":284
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"sotto_scala_fianco_s_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":285,
-						"NORMAL":286
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"sotto_scala_pav_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":287,
-						"NORMAL":288
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"t_architrave_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":289,
-						"NORMAL":290
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"t_blocco_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":291,
-						"NORMAL":292
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"t_pilastro_c2_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":293,
-						"NORMAL":294
-					},
-					"indices":2
-				}
-			]
-		},
-		{
-			"name":"t_soffitto_col-convcolonly",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":295,
-						"NORMAL":296
 					},
 					"indices":2
 				}
@@ -5740,12 +5532,12 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				0.23999786376953125,
+				3.4300003051757812,
 				3.0124998092651367,
 				0.14999961853027344
 			],
 			"min":[
-				-0.23999786376953125,
+				-3.4300003051757812,
 				-3.0124998092651367,
 				-0.14999961853027344
 			],
@@ -5762,12 +5554,12 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				0.23999786376953125,
+				3.4300003051757812,
 				0.5,
 				0.14999961853027344
 			],
 			"min":[
-				-0.23999786376953125,
+				-3.4300003051757812,
 				-0.5,
 				-0.14999961853027344
 			],
@@ -5784,14 +5576,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				2.5900001525878906,
+				2.25,
 				3.0124998092651367,
-				0.14999961853027344
+				0.15000009536743164
 			],
 			"min":[
-				-2.5900001525878906,
+				-2.25,
 				-3.0124998092651367,
-				-0.14999961853027344
+				-0.15000009536743164
 			],
 			"type":"VEC3"
 		},
@@ -5806,14 +5598,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				2.5900001525878906,
+				2.25,
 				0.5,
-				0.14999961853027344
+				0.15000009536743164
 			],
 			"min":[
-				-2.5900001525878906,
+				-2.25,
 				-0.5,
-				-0.14999961853027344
+				-0.15000009536743164
 			],
 			"type":"VEC3"
 		},
@@ -5825,116 +5617,6 @@
 		},
 		{
 			"bufferView":81,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.5999984741210938,
-				0.35000038146972656,
-				0.14999961853027344
-			],
-			"min":[
-				-0.5999984741210938,
-				-0.35000038146972656,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":82,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":83,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.5999984741210938,
-				1.5625,
-				0.14999961853027344
-			],
-			"min":[
-				-0.5999984741210938,
-				-1.5625,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":84,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":85,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.5999984741210938,
-				0.5,
-				0.14999961853027344
-			],
-			"min":[
-				-0.5999984741210938,
-				-0.5,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":86,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":87,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				2.25,
-				3.0124998092651367,
-				0.15000009536743164
-			],
-			"min":[
-				-2.25,
-				-3.0124998092651367,
-				-0.15000009536743164
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":88,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":89,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				2.25,
-				0.5,
-				0.15000009536743164
-			],
-			"min":[
-				-2.25,
-				-0.5,
-				-0.15000009536743164
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":90,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":91,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -5950,13 +5632,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":92,
+			"bufferView":82,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":93,
+			"bufferView":83,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -5972,13 +5654,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":94,
+			"bufferView":84,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":95,
+			"bufferView":85,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -5994,13 +5676,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":96,
+			"bufferView":86,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":97,
+			"bufferView":87,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6016,13 +5698,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":98,
+			"bufferView":88,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":99,
+			"bufferView":89,
 			"componentType":5126,
 			"count":12082,
 			"max":[
@@ -6038,25 +5720,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":100,
+			"bufferView":90,
 			"componentType":5126,
 			"count":12082,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":101,
+			"bufferView":91,
 			"componentType":5126,
 			"count":12082,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":102,
+			"bufferView":92,
 			"componentType":5123,
 			"count":36087,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":103,
+			"bufferView":93,
 			"componentType":5126,
 			"count":4078,
 			"max":[
@@ -6072,25 +5754,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":104,
+			"bufferView":94,
 			"componentType":5126,
 			"count":4078,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":105,
+			"bufferView":95,
 			"componentType":5126,
 			"count":4078,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":106,
+			"bufferView":96,
 			"componentType":5123,
 			"count":9567,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":107,
+			"bufferView":97,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6102,6 +5784,116 @@
 				-5.149999618530273,
 				-1.1499996185302734,
 				-0.14999961853027344
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":98,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":99,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				5.149999618530273,
+				0.5500001907348633,
+				0.14999961853027344
+			],
+			"min":[
+				-5.149999618530273,
+				-0.5500001907348633,
+				-0.14999961853027344
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":100,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":101,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.14999961853027344,
+				1.1499996185302734,
+				1.0500001907348633
+			],
+			"min":[
+				-0.14999961853027344,
+				-1.1499996185302734,
+				-1.0500001907348633
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":102,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":103,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.14999961853027344,
+				0.5500001907348633,
+				1.0500001907348633
+			],
+			"min":[
+				-0.14999961853027344,
+				-0.5500001907348633,
+				-1.0500001907348633
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":104,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":105,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.14999961853027344,
+				1.1499996185302734,
+				1.049999713897705
+			],
+			"min":[
+				-0.14999961853027344,
+				-1.1499996185302734,
+				-1.049999713897705
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":106,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":107,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.14999961853027344,
+				0.5500001907348633,
+				1.049999713897705
+			],
+			"min":[
+				-0.14999961853027344,
+				-0.5500001907348633,
+				-1.049999713897705
 			],
 			"type":"VEC3"
 		},
@@ -6116,14 +5908,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				5.149999618530273,
-				0.5500001907348633,
-				0.14999961853027344
+				0.14999961853027344,
+				0.4499998092651367,
+				0.8999996185302734
 			],
 			"min":[
-				-5.149999618530273,
-				-0.5500001907348633,
-				-0.14999961853027344
+				-0.14999961853027344,
+				-0.4499998092651367,
+				-0.8999996185302734
 			],
 			"type":"VEC3"
 		},
@@ -6138,14 +5930,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				0.14999961853027344,
+				5.149999618530273,
 				1.1499996185302734,
-				1.0500001907348633
+				0.14999961853027344
 			],
 			"min":[
-				-0.14999961853027344,
+				-5.149999618530273,
 				-1.1499996185302734,
-				-1.0500001907348633
+				-0.14999961853027344
 			],
 			"type":"VEC3"
 		},
@@ -6160,14 +5952,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				0.14999961853027344,
+				5.149999618530273,
 				0.5500001907348633,
-				1.0500001907348633
+				0.14999961853027344
 			],
 			"min":[
-				-0.14999961853027344,
+				-5.149999618530273,
 				-0.5500001907348633,
-				-1.0500001907348633
+				-0.14999961853027344
 			],
 			"type":"VEC3"
 		},
@@ -6184,12 +5976,12 @@
 			"max":[
 				0.14999961853027344,
 				1.1499996185302734,
-				1.049999713897705
+				1
 			],
 			"min":[
 				-0.14999961853027344,
 				-1.1499996185302734,
-				-1.049999713897705
+				-1
 			],
 			"type":"VEC3"
 		},
@@ -6206,12 +5998,12 @@
 			"max":[
 				0.14999961853027344,
 				0.5500001907348633,
-				1.049999713897705
+				1
 			],
 			"min":[
 				-0.14999961853027344,
 				-0.5500001907348633,
-				-1.049999713897705
+				-1
 			],
 			"type":"VEC3"
 		},
@@ -6227,13 +6019,13 @@
 			"count":24,
 			"max":[
 				0.14999961853027344,
-				0.4499998092651367,
-				0.8999996185302734
+				1.1499996185302734,
+				1
 			],
 			"min":[
 				-0.14999961853027344,
-				-0.4499998092651367,
-				-0.8999996185302734
+				-1.1499996185302734,
+				-1
 			],
 			"type":"VEC3"
 		},
@@ -6248,14 +6040,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				5.149999618530273,
-				1.1499996185302734,
-				0.14999961853027344
+				0.14999961853027344,
+				0.5500001907348633,
+				1
 			],
 			"min":[
-				-5.149999618530273,
-				-1.1499996185302734,
-				-0.14999961853027344
+				-0.14999961853027344,
+				-0.5500001907348633,
+				-1
 			],
 			"type":"VEC3"
 		},
@@ -6267,116 +6059,6 @@
 		},
 		{
 			"bufferView":123,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				5.149999618530273,
-				0.5500001907348633,
-				0.14999961853027344
-			],
-			"min":[
-				-5.149999618530273,
-				-0.5500001907348633,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":124,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":125,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.14999961853027344,
-				1.1499996185302734,
-				1
-			],
-			"min":[
-				-0.14999961853027344,
-				-1.1499996185302734,
-				-1
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":126,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":127,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.14999961853027344,
-				0.5500001907348633,
-				1
-			],
-			"min":[
-				-0.14999961853027344,
-				-0.5500001907348633,
-				-1
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":128,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":129,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.14999961853027344,
-				1.1499996185302734,
-				1
-			],
-			"min":[
-				-0.14999961853027344,
-				-1.1499996185302734,
-				-1
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":130,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":131,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.14999961853027344,
-				0.5500001907348633,
-				1
-			],
-			"min":[
-				-0.14999961853027344,
-				-0.5500001907348633,
-				-1
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":132,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":133,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6392,13 +6074,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":134,
+			"bufferView":124,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":135,
+			"bufferView":125,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6414,13 +6096,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":136,
+			"bufferView":126,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":137,
+			"bufferView":127,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6436,13 +6118,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":138,
+			"bufferView":128,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":139,
+			"bufferView":129,
 			"componentType":5126,
 			"count":37003,
 			"max":[
@@ -6458,25 +6140,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":140,
+			"bufferView":130,
 			"componentType":5126,
 			"count":37003,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":141,
+			"bufferView":131,
 			"componentType":5126,
 			"count":37003,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":142,
+			"bufferView":132,
 			"componentType":5123,
 			"count":123015,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":143,
+			"bufferView":133,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6492,13 +6174,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":144,
+			"bufferView":134,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":145,
+			"bufferView":135,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6514,13 +6196,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":146,
+			"bufferView":136,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":147,
+			"bufferView":137,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6536,13 +6218,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":148,
+			"bufferView":138,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":149,
+			"bufferView":139,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6558,13 +6240,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":150,
+			"bufferView":140,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":151,
+			"bufferView":141,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6580,13 +6262,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":152,
+			"bufferView":142,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":153,
+			"bufferView":143,
 			"componentType":5126,
 			"count":3275,
 			"max":[
@@ -6602,25 +6284,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":154,
+			"bufferView":144,
 			"componentType":5126,
 			"count":3275,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":155,
+			"bufferView":145,
 			"componentType":5126,
 			"count":3275,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":156,
+			"bufferView":146,
 			"componentType":5123,
 			"count":7992,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":157,
+			"bufferView":147,
 			"componentType":5126,
 			"count":10731,
 			"max":[
@@ -6636,25 +6318,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":158,
+			"bufferView":148,
 			"componentType":5126,
 			"count":10731,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":159,
+			"bufferView":149,
 			"componentType":5126,
 			"count":10731,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":160,
+			"bufferView":150,
 			"componentType":5123,
 			"count":31833,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":161,
+			"bufferView":151,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6670,13 +6352,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":162,
+			"bufferView":152,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":163,
+			"bufferView":153,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6692,13 +6374,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":164,
+			"bufferView":154,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":165,
+			"bufferView":155,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6714,13 +6396,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":166,
+			"bufferView":156,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":167,
+			"bufferView":157,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6736,13 +6418,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":168,
+			"bufferView":158,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":169,
+			"bufferView":159,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6758,13 +6440,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":170,
+			"bufferView":160,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":171,
+			"bufferView":161,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -6780,13 +6462,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":172,
+			"bufferView":162,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":173,
+			"bufferView":163,
 			"componentType":5126,
 			"count":2814,
 			"max":[
@@ -6802,25 +6484,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":174,
+			"bufferView":164,
 			"componentType":5126,
 			"count":2814,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":175,
+			"bufferView":165,
 			"componentType":5126,
 			"count":2814,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":176,
+			"bufferView":166,
 			"componentType":5123,
 			"count":4728,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":177,
+			"bufferView":167,
 			"componentType":5126,
 			"count":4464,
 			"max":[
@@ -6836,25 +6518,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":178,
+			"bufferView":168,
 			"componentType":5126,
 			"count":4464,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":179,
+			"bufferView":169,
 			"componentType":5126,
 			"count":4464,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":180,
+			"bufferView":170,
 			"componentType":5123,
 			"count":7296,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":181,
+			"bufferView":171,
 			"componentType":5126,
 			"count":23392,
 			"max":[
@@ -6870,25 +6552,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":182,
+			"bufferView":172,
 			"componentType":5126,
 			"count":23392,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":183,
+			"bufferView":173,
 			"componentType":5126,
 			"count":23392,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":184,
+			"bufferView":174,
 			"componentType":5123,
 			"count":54048,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":185,
+			"bufferView":175,
 			"componentType":5126,
 			"count":728,
 			"max":[
@@ -6904,25 +6586,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":186,
+			"bufferView":176,
 			"componentType":5126,
 			"count":728,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":187,
+			"bufferView":177,
 			"componentType":5126,
 			"count":728,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":188,
+			"bufferView":178,
 			"componentType":5123,
 			"count":1800,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":189,
+			"bufferView":179,
 			"componentType":5126,
 			"count":1246,
 			"max":[
@@ -6938,25 +6620,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":190,
+			"bufferView":180,
 			"componentType":5126,
 			"count":1246,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":191,
+			"bufferView":181,
 			"componentType":5126,
 			"count":1246,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":192,
+			"bufferView":182,
 			"componentType":5123,
 			"count":5472,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":193,
+			"bufferView":183,
 			"componentType":5126,
 			"count":432,
 			"max":[
@@ -6972,25 +6654,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":194,
+			"bufferView":184,
 			"componentType":5126,
 			"count":432,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":195,
+			"bufferView":185,
 			"componentType":5126,
 			"count":432,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":196,
+			"bufferView":186,
 			"componentType":5123,
 			"count":648,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":197,
+			"bufferView":187,
 			"componentType":5126,
 			"count":10800,
 			"max":[
@@ -7006,25 +6688,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":198,
+			"bufferView":188,
 			"componentType":5126,
 			"count":10800,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":199,
+			"bufferView":189,
 			"componentType":5126,
 			"count":10800,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":200,
+			"bufferView":190,
 			"componentType":5123,
 			"count":16200,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":201,
+			"bufferView":191,
 			"componentType":5126,
 			"count":10800,
 			"max":[
@@ -7040,25 +6722,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":202,
+			"bufferView":192,
 			"componentType":5126,
 			"count":10800,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":203,
+			"bufferView":193,
 			"componentType":5126,
 			"count":10800,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":204,
+			"bufferView":194,
 			"componentType":5123,
 			"count":16200,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":205,
+			"bufferView":195,
 			"componentType":5126,
 			"count":1296,
 			"max":[
@@ -7074,27 +6756,27 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":206,
+			"bufferView":196,
 			"componentType":5126,
 			"count":1296,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":207,
+			"bufferView":197,
 			"componentType":5126,
 			"count":1296,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":208,
+			"bufferView":198,
 			"componentType":5123,
 			"count":1944,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":209,
+			"bufferView":199,
 			"componentType":5126,
-			"count":6912,
+			"count":6264,
 			"max":[
 				52.900001525878906,
 				12.75,
@@ -7108,27 +6790,27 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":210,
+			"bufferView":200,
 			"componentType":5126,
-			"count":6912,
+			"count":6264,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":211,
+			"bufferView":201,
 			"componentType":5126,
-			"count":6912,
+			"count":6264,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":212,
+			"bufferView":202,
 			"componentType":5123,
-			"count":10368,
+			"count":9396,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":213,
+			"bufferView":203,
 			"componentType":5126,
-			"count":8232,
+			"count":7152,
 			"max":[
 				52.900001525878906,
 				12.449999809265137,
@@ -7142,25 +6824,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":214,
+			"bufferView":204,
 			"componentType":5126,
-			"count":8232,
+			"count":7152,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":215,
+			"bufferView":205,
 			"componentType":5126,
-			"count":8232,
+			"count":7152,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":216,
+			"bufferView":206,
 			"componentType":5123,
-			"count":12348,
+			"count":10728,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":217,
+			"bufferView":207,
 			"componentType":5126,
 			"count":1080,
 			"max":[
@@ -7176,25 +6858,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":218,
+			"bufferView":208,
 			"componentType":5126,
 			"count":1080,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":219,
+			"bufferView":209,
 			"componentType":5126,
 			"count":1080,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":220,
+			"bufferView":210,
 			"componentType":5123,
 			"count":1620,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":221,
+			"bufferView":211,
 			"componentType":5126,
 			"count":1296,
 			"max":[
@@ -7210,25 +6892,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":222,
+			"bufferView":212,
 			"componentType":5126,
 			"count":1296,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":223,
+			"bufferView":213,
 			"componentType":5126,
 			"count":1296,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":224,
+			"bufferView":214,
 			"componentType":5123,
 			"count":1944,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":225,
+			"bufferView":215,
 			"componentType":5126,
 			"count":216,
 			"max":[
@@ -7244,25 +6926,25 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":226,
+			"bufferView":216,
 			"componentType":5126,
 			"count":216,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":227,
+			"bufferView":217,
 			"componentType":5126,
 			"count":216,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":228,
+			"bufferView":218,
 			"componentType":5123,
 			"count":324,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":229,
+			"bufferView":219,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7274,6 +6956,116 @@
 				-0.15000152587890625,
 				-3.0999999046325684,
 				-6.049999713897705
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":220,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":221,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.15000152587890625,
+				0.5,
+				6.049999713897705
+			],
+			"min":[
+				-0.15000152587890625,
+				-0.5,
+				-6.049999713897705
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":222,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":223,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				1.1500015258789062,
+				1.2874999046325684,
+				0.14999961853027344
+			],
+			"min":[
+				-1.1500015258789062,
+				-1.2874999046325684,
+				-0.14999961853027344
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":224,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":225,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				1.1500015258789062,
+				0.5,
+				0.14999961853027344
+			],
+			"min":[
+				-1.1500015258789062,
+				-0.5,
+				-0.14999961853027344
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":226,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":227,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.15000152587890625,
+				3.0999999046325684,
+				3.450000047683716
+			],
+			"min":[
+				-0.15000152587890625,
+				-3.0999999046325684,
+				-3.450000047683716
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":228,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":229,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.15000152587890625,
+				0.5,
+				3.450000047683716
+			],
+			"min":[
+				-0.15000152587890625,
+				-0.5,
+				-3.450000047683716
 			],
 			"type":"VEC3"
 		},
@@ -7289,182 +7081,6 @@
 			"count":24,
 			"max":[
 				0.15000152587890625,
-				0.5,
-				6.049999713897705
-			],
-			"min":[
-				-0.15000152587890625,
-				-0.5,
-				-6.049999713897705
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":232,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":233,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.34999847412109375,
-				1.2874999046325684,
-				0.14999961853027344
-			],
-			"min":[
-				-0.34999847412109375,
-				-1.2874999046325684,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":234,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":235,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.34999847412109375,
-				0.5,
-				0.14999961853027344
-			],
-			"min":[
-				-0.34999847412109375,
-				-0.5,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":236,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":237,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.1999969482421875,
-				1.2874999046325684,
-				0.14999961853027344
-			],
-			"min":[
-				-0.1999969482421875,
-				-1.2874999046325684,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":238,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":239,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.1999969482421875,
-				0.5,
-				0.14999961853027344
-			],
-			"min":[
-				-0.1999969482421875,
-				-0.5,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":240,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":241,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.5999984741210938,
-				0.6875,
-				0.14999961853027344
-			],
-			"min":[
-				-0.5999984741210938,
-				-0.6875,
-				-0.14999961853027344
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":242,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":243,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.15000152587890625,
-				3.0999999046325684,
-				3.450000047683716
-			],
-			"min":[
-				-0.15000152587890625,
-				-3.0999999046325684,
-				-3.450000047683716
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":244,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":245,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.15000152587890625,
-				0.5,
-				3.450000047683716
-			],
-			"min":[
-				-0.15000152587890625,
-				-0.5,
-				-3.450000047683716
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":246,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":247,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.15000152587890625,
 				0.4875001907348633,
 				1.3000001907348633
 			],
@@ -7476,13 +7092,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":248,
+			"bufferView":232,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":249,
+			"bufferView":233,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7498,13 +7114,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":250,
+			"bufferView":234,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":251,
+			"bufferView":235,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7520,13 +7136,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":252,
+			"bufferView":236,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":253,
+			"bufferView":237,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7542,13 +7158,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":254,
+			"bufferView":238,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":255,
+			"bufferView":239,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7564,13 +7180,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":256,
+			"bufferView":240,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":257,
+			"bufferView":241,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7586,13 +7202,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":258,
+			"bufferView":242,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":259,
+			"bufferView":243,
 			"componentType":5126,
 			"count":45271,
 			"max":[
@@ -7608,201 +7224,201 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":260,
+			"bufferView":244,
 			"componentType":5126,
 			"count":45271,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":261,
+			"bufferView":245,
 			"componentType":5126,
 			"count":45271,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":262,
+			"bufferView":246,
 			"componentType":5123,
 			"count":112458,
 			"type":"SCALAR"
 		},
 		{
+			"bufferView":247,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":248,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":249,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":250,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":251,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":252,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":253,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":254,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":255,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":256,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":257,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":258,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":259,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":260,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":261,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0.7063312530517578,
+				1.1999998092651367,
+				0.35734081268310547
+			],
+			"min":[
+				-0.7063312530517578,
+				-1.1999998092651367,
+				-0.35734081268310547
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":262,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
 			"bufferView":263,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":264,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":265,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":266,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":267,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":268,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":269,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":270,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":271,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":272,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":273,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":274,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":275,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":276,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":277,
-			"componentType":5126,
-			"count":24,
-			"max":[
-				0.7063312530517578,
-				1.1999998092651367,
-				0.35734081268310547
-			],
-			"min":[
-				-0.7063312530517578,
-				-1.1999998092651367,
-				-0.35734081268310547
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":278,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":279,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7818,13 +7434,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":280,
+			"bufferView":264,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":281,
+			"bufferView":265,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7840,13 +7456,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":282,
+			"bufferView":266,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":283,
+			"bufferView":267,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7862,13 +7478,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":284,
+			"bufferView":268,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":285,
+			"bufferView":269,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7884,13 +7500,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":286,
+			"bufferView":270,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":287,
+			"bufferView":271,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7906,13 +7522,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":288,
+			"bufferView":272,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":289,
+			"bufferView":273,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7928,13 +7544,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":290,
+			"bufferView":274,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":291,
+			"bufferView":275,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7950,13 +7566,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":292,
+			"bufferView":276,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":293,
+			"bufferView":277,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7972,13 +7588,13 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":294,
+			"bufferView":278,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":295,
+			"bufferView":279,
 			"componentType":5126,
 			"count":24,
 			"max":[
@@ -7994,7 +7610,7 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":296,
+			"bufferView":280,
 			"componentType":5126,
 			"count":24,
 			"type":"VEC3"
@@ -8537,111 +8153,111 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
+			"byteLength":144984,
 			"byteOffset":25416,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":25704,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":25992,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":26280,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":26568,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":26856,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":27144,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":27432,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":27720,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":28008,
-			"target":34962
-		},
-		{
-			"buffer":0,
 			"byteLength":144984,
-			"byteOffset":28296,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":144984,
-			"byteOffset":173280,
+			"byteOffset":170400,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":96656,
-			"byteOffset":318264,
+			"byteOffset":315384,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72174,
-			"byteOffset":414920,
+			"byteOffset":412040,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":48936,
-			"byteOffset":487096,
+			"byteOffset":484216,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":48936,
-			"byteOffset":536032,
+			"byteOffset":533152,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32624,
-			"byteOffset":584968,
+			"byteOffset":582088,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":19134,
-			"byteOffset":617592,
+			"byteOffset":614712,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":633848,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":634136,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":634424,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":634712,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":635000,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":635288,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":635576,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":635864,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":636152,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":636440,
+			"target":34962
 		},
 		{
 			"buffer":0,
@@ -8777,195 +8393,195 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
+			"byteLength":444036,
 			"byteOffset":643064,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":643352,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":643640,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":643928,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":644216,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":644504,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":644792,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":645080,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":645368,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":645656,
-			"target":34962
-		},
-		{
-			"buffer":0,
 			"byteLength":444036,
-			"byteOffset":645944,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":444036,
-			"byteOffset":1089980,
+			"byteOffset":1087100,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":296024,
-			"byteOffset":1534016,
+			"byteOffset":1531136,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":246030,
-			"byteOffset":1830040,
+			"byteOffset":1827160,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
+			"byteOffset":2073192,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2073480,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2073768,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2074056,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2074344,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2074632,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2074920,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2075208,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2075496,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2075784,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":39300,
 			"byteOffset":2076072,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2076360,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2076648,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2076936,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2077224,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2077512,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2077800,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2078088,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2078376,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2078664,
-			"target":34962
-		},
-		{
-			"buffer":0,
 			"byteLength":39300,
-			"byteOffset":2078952,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":39300,
-			"byteOffset":2118252,
+			"byteOffset":2115372,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":26200,
-			"byteOffset":2157552,
+			"byteOffset":2154672,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":15984,
-			"byteOffset":2183752,
+			"byteOffset":2180872,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":128772,
-			"byteOffset":2199736,
+			"byteOffset":2196856,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":128772,
-			"byteOffset":2328508,
+			"byteOffset":2325628,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":85848,
-			"byteOffset":2457280,
+			"byteOffset":2454400,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":63666,
-			"byteOffset":2543128,
+			"byteOffset":2540248,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2603916,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2604204,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2604492,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2604780,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2605068,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2605356,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2605644,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2605932,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2606220,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2606508,
+			"target":34962
 		},
 		{
 			"buffer":0,
@@ -8981,806 +8597,710 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
+			"byteLength":33768,
 			"byteOffset":2607372,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2607660,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2607948,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2608236,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2608524,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2608812,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2609100,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2609388,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2609676,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2609964,
-			"target":34962
-		},
-		{
-			"buffer":0,
 			"byteLength":33768,
-			"byteOffset":2610252,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":33768,
-			"byteOffset":2644020,
+			"byteOffset":2641140,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":22512,
-			"byteOffset":2677788,
+			"byteOffset":2674908,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":9456,
-			"byteOffset":2700300,
+			"byteOffset":2697420,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":53568,
-			"byteOffset":2709756,
+			"byteOffset":2706876,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":53568,
-			"byteOffset":2763324,
+			"byteOffset":2760444,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":35712,
-			"byteOffset":2816892,
+			"byteOffset":2814012,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":14592,
-			"byteOffset":2852604,
+			"byteOffset":2849724,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":280704,
-			"byteOffset":2867196,
+			"byteOffset":2864316,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":280704,
-			"byteOffset":3147900,
+			"byteOffset":3145020,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":187136,
-			"byteOffset":3428604,
+			"byteOffset":3425724,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":108096,
-			"byteOffset":3615740,
+			"byteOffset":3612860,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":8736,
-			"byteOffset":3723836,
+			"byteOffset":3720956,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":8736,
-			"byteOffset":3732572,
+			"byteOffset":3729692,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":5824,
-			"byteOffset":3741308,
+			"byteOffset":3738428,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3600,
-			"byteOffset":3747132,
+			"byteOffset":3744252,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":14952,
-			"byteOffset":3750732,
+			"byteOffset":3747852,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":14952,
-			"byteOffset":3765684,
+			"byteOffset":3762804,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":9968,
-			"byteOffset":3780636,
+			"byteOffset":3777756,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":10944,
-			"byteOffset":3790604,
+			"byteOffset":3787724,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":5184,
-			"byteOffset":3801548,
+			"byteOffset":3798668,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":5184,
-			"byteOffset":3806732,
+			"byteOffset":3803852,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3456,
-			"byteOffset":3811916,
+			"byteOffset":3809036,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1296,
-			"byteOffset":3815372,
+			"byteOffset":3812492,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":129600,
-			"byteOffset":3816668,
+			"byteOffset":3813788,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":129600,
-			"byteOffset":3946268,
+			"byteOffset":3943388,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":86400,
-			"byteOffset":4075868,
+			"byteOffset":4072988,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32400,
-			"byteOffset":4162268,
+			"byteOffset":4159388,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":129600,
-			"byteOffset":4194668,
+			"byteOffset":4191788,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":129600,
-			"byteOffset":4324268,
+			"byteOffset":4321388,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":86400,
-			"byteOffset":4453868,
+			"byteOffset":4450988,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":32400,
-			"byteOffset":4540268,
+			"byteOffset":4537388,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":15552,
-			"byteOffset":4572668,
+			"byteOffset":4569788,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":15552,
-			"byteOffset":4588220,
+			"byteOffset":4585340,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":10368,
-			"byteOffset":4603772,
+			"byteOffset":4600892,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3888,
-			"byteOffset":4614140,
+			"byteOffset":4611260,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":82944,
-			"byteOffset":4618028,
+			"byteLength":75168,
+			"byteOffset":4615148,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":82944,
-			"byteOffset":4700972,
+			"byteLength":75168,
+			"byteOffset":4690316,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":55296,
-			"byteOffset":4783916,
+			"byteLength":50112,
+			"byteOffset":4765484,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":20736,
-			"byteOffset":4839212,
+			"byteLength":18792,
+			"byteOffset":4815596,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":98784,
-			"byteOffset":4859948,
+			"byteLength":85824,
+			"byteOffset":4834388,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":98784,
-			"byteOffset":4958732,
+			"byteLength":85824,
+			"byteOffset":4920212,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":65856,
-			"byteOffset":5057516,
+			"byteLength":57216,
+			"byteOffset":5006036,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":24696,
-			"byteOffset":5123372,
+			"byteLength":21456,
+			"byteOffset":5063252,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":12960,
-			"byteOffset":5148068,
+			"byteOffset":5084708,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":12960,
-			"byteOffset":5161028,
+			"byteOffset":5097668,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":8640,
-			"byteOffset":5173988,
+			"byteOffset":5110628,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3240,
-			"byteOffset":5182628,
+			"byteOffset":5119268,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":15552,
-			"byteOffset":5185868,
+			"byteOffset":5122508,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":15552,
-			"byteOffset":5201420,
+			"byteOffset":5138060,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":10368,
-			"byteOffset":5216972,
+			"byteOffset":5153612,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3888,
-			"byteOffset":5227340,
+			"byteOffset":5163980,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":2592,
-			"byteOffset":5231228,
+			"byteOffset":5167868,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2592,
-			"byteOffset":5233820,
+			"byteOffset":5170460,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1728,
-			"byteOffset":5236412,
+			"byteOffset":5173052,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":648,
-			"byteOffset":5238140,
+			"byteOffset":5174780,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5238788,
+			"byteOffset":5175428,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5239076,
+			"byteOffset":5175716,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5239364,
+			"byteOffset":5176004,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5239652,
+			"byteOffset":5176292,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5239940,
+			"byteOffset":5176580,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5240228,
+			"byteOffset":5176868,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5240516,
+			"byteOffset":5177156,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5240804,
+			"byteOffset":5177444,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5241092,
+			"byteOffset":5177732,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5241380,
+			"byteOffset":5178020,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5241668,
+			"byteOffset":5178308,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5241956,
+			"byteOffset":5178596,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5242244,
+			"byteOffset":5178884,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5242532,
+			"byteOffset":5179172,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5242820,
+			"byteOffset":5179460,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5243108,
+			"byteOffset":5179748,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5243396,
+			"byteOffset":5180036,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5243684,
+			"byteOffset":5180324,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5243972,
+			"byteOffset":5180612,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5244260,
+			"byteOffset":5180900,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5244548,
+			"byteOffset":5181188,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5244836,
+			"byteOffset":5181476,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5245124,
+			"byteOffset":5181764,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":5245412,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5245700,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5245988,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5246276,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5246564,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5246852,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5247140,
+			"byteOffset":5182052,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":543252,
-			"byteOffset":5247428,
+			"byteOffset":5182340,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":543252,
-			"byteOffset":5790680,
+			"byteOffset":5725592,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":362168,
-			"byteOffset":6333932,
+			"byteOffset":6268844,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":224916,
-			"byteOffset":6696100,
+			"byteOffset":6631012,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6921016,
+			"byteOffset":6855928,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6921304,
+			"byteOffset":6856216,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6921592,
+			"byteOffset":6856504,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6921880,
+			"byteOffset":6856792,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6922168,
+			"byteOffset":6857080,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6922456,
+			"byteOffset":6857368,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6922744,
+			"byteOffset":6857656,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6923032,
+			"byteOffset":6857944,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6923320,
+			"byteOffset":6858232,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6923608,
+			"byteOffset":6858520,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6923896,
+			"byteOffset":6858808,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6924184,
+			"byteOffset":6859096,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6924472,
+			"byteOffset":6859384,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6924760,
+			"byteOffset":6859672,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6925048,
+			"byteOffset":6859960,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6925336,
+			"byteOffset":6860248,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6925624,
+			"byteOffset":6860536,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6925912,
+			"byteOffset":6860824,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6926200,
+			"byteOffset":6861112,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6926488,
+			"byteOffset":6861400,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6926776,
+			"byteOffset":6861688,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6927064,
+			"byteOffset":6861976,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6927352,
+			"byteOffset":6862264,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6927640,
+			"byteOffset":6862552,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6927928,
+			"byteOffset":6862840,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6928216,
+			"byteOffset":6863128,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6928504,
+			"byteOffset":6863416,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6928792,
+			"byteOffset":6863704,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6929080,
+			"byteOffset":6863992,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6929368,
+			"byteOffset":6864280,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6929656,
+			"byteOffset":6864568,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6929944,
+			"byteOffset":6864856,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6930232,
+			"byteOffset":6865144,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":6930520,
+			"byteOffset":6865432,
 			"target":34962
 		}
 	],
@@ -9792,7 +9312,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":6930808,
+			"byteLength":6865720,
 			"uri":"raccordo.bin"
 		}
 	]
