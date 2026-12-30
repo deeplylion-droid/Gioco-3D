@@ -57,16 +57,34 @@ func _ready() -> void:
 	_nicchie()
 	_emergenza()
 	_altre()
+	PezziVasca.unisci(self, ["FaroColorato", "FaroFila", "Staffa", "Lavamuro", "Conchiglia", "LampadaRibalta", "TuboSipario", "StaffaSipario",
+			"OrecchiaSipario", "LampadinaRiparo", "BraccioRiparo", "PiastraRiparo", "BraccioNicchia", "LampadaGalleria", "VetroLampada"])
 	for l in find_children("*", "Light3D", true, false):
 		(l as Light3D).set_meta(&"risveglio_ignora", true)
 
 
+var _mat_ferro: StandardMaterial3D
+var _mat_accesi := {}
+
+
+## Un ferro solo per tutti: i pezzi collo stesso materiale alla fine diventano una mesh ([method PezziVasca.unisci]).
 func _ferro() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.09, 0.09, 0.10)
-	m.metallic = 0.6
-	m.roughness = 0.45
-	return m
+	if _mat_ferro == null:
+		_mat_ferro = StandardMaterial3D.new()
+		_mat_ferro.albedo_color = Color(0.09, 0.09, 0.10)
+		_mat_ferro.metallic = 0.6
+		_mat_ferro.roughness = 0.45
+	return _mat_ferro
+
+
+## Il vetro acceso di una lampada, uno per colore.
+func _vetro(c: Color, forza: float) -> StandardMaterial3D:
+	var chi := "%s %.2f" % [c.to_html(false), forza]
+	if not _mat_accesi.has(chi):
+		var m := Graybox.lamp_material(c, forza)
+		m.resource_name = "lampada_" + c.to_html(false)
+		_mat_accesi[chi] = m
+	return _mat_accesi[chi]
 
 
 func _seguipersona() -> void:
@@ -214,7 +232,7 @@ func _emergenza() -> void:
 
 func _fai_ribalta() -> void:
 	_mat_ribalta = Graybox.lamp_material(Color(1.0, 0.62, 0.30), 2.0)
-	var guscio := _ferro()
+	var guscio := _ferro().duplicate() as StandardMaterial3D
 	guscio.albedo_color = Color(0.55, 0.42, 0.24)
 	for i in 15:
 		var x := -8.4 + i * 1.2
@@ -291,7 +309,7 @@ func _ripari() -> void:
 		o.shadow_enabled = false
 		add_child(o)
 		_riparo.append(o)
-		PezziVasca.sfera(self, 0.07, r[0], Graybox.lamp_material(Color(1.0, 0.70, 0.35), 3.0), "LampadinaRiparo")
+		PezziVasca.sfera(self, 0.07, r[0], _vetro(Color(1.0, 0.70, 0.35), 3.0), "LampadinaRiparo")
 		var via: Vector3 = ((r[3] as Vector3) - r[0]).normalized()
 		PezziVasca.tra(self, r[0] + via * 0.055, r[3], 0.022, _ferro(), "BraccioRiparo")
 		PezziVasca.tra(self, (r[3] as Vector3) - via * 0.03, r[3], 0.08, _ferro(), "PiastraRiparo")
@@ -311,7 +329,7 @@ func _nicchie() -> void:
 		o.omni_range = 6.0
 		o.shadow_enabled = false
 		add_child(o)
-		PezziVasca.sfera(self, 0.07, q[0], Graybox.lamp_material(q[1], 2.0), "LampadinaNicchia")
+		PezziVasca.sfera(self, 0.07, q[0], _vetro(q[1], 2.0), "LampadinaNicchia")
 		PezziVasca.tra(self, q[0] + Vector3(-0.055, 0, 0), Vector3(-15.6, 2.7, q[0].z), 0.022, _ferro(), "BraccioNicchia")
 	_fila = SpotLight3D.new()
 	_fila.name = "FaroFila"
@@ -353,7 +371,7 @@ func _altre() -> void:
 	for z: float in [-16.6, -7.3, -2.4, 2.6, 7.6]:
 		var q := Vector3(StrutturaShow.GX1 - 0.049, -1.35, z)
 		PezziVasca.box(self, Vector3(0.10, 0.14, 0.26), q, _ferro(), "LampadaGalleria")
-		var v := PezziVasca.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), Graybox.lamp_material(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
+		var v := PezziVasca.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), _vetro(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
 		v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var l := OmniLight3D.new()
 		l.position = q - Vector3(0.35, 0, 0)

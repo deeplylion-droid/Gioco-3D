@@ -29,6 +29,8 @@ func costruisci() -> void:
 		f.call()
 		if a_pezzi and is_inside_tree():
 			await get_tree().process_frame
+	PezziVasca.unisci(self, ["TondoCastello", "PianoCastello", "Corrimano", "PiedeFaro", "Montante", "Montante_scaletta", "Pomo_scaletta",
+			"Fissaggio_scaletta", "Piolo", "AstaFondale", "TiranteFondale", "AstaQuinta", "TiranteQuinta", "Cinghia"])
 
 
 func _sedili() -> void:
@@ -450,6 +452,7 @@ func _vetri() -> void:
 			var b := PezziVasca.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
 			Strati.metti(a, WaterBody.POOL_INTERIOR_LAYER)
 			Strati.metti(b, WaterBody.POOL_INTERIOR_LAYER)
+	PezziVasca.unisci(c, ["Cornice"])
 
 
 ## Sul fondo della vasca, davanti alle finestre: una trentina di altoparlanti presi a tutta la nave, in tondo e in fila per

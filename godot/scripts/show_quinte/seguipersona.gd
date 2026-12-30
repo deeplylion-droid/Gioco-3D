@@ -27,6 +27,8 @@ var luce: SpotLight3D
 var _testa: Node3D
 var acceso := false
 var giri := 0.0
+## 0-1: quanto il fascio prende il colore di lei. Sul telo c'è un colore per volta: quando arriva lei è il suo.
+var tinta := 0.0
 var suoni := true
 
 var _voluti := 0.0
@@ -184,8 +186,10 @@ func _applica() -> void:
 	# una lampadina a dinamo: ai giri bassi la luce cala molto più in fretta dei giri, e diventa brace
 	var k := pow(giri, 2.2)
 	var tremolio := 1.0 + 0.035 * sin(_t * 21.0) + 0.025 * sin(_t * 47.0 + 1.0)
-	luce.light_energy = energia * k * tremolio
-	luce.light_color = BRACE.lerp(CALDO, smoothstep(0.15, 0.85, giri))
+	luce.light_color = BRACE.lerp(CALDO, smoothstep(0.15, 0.85, giri)).lerp(LeiOmbra.ROSA, 0.85 * tinta)
+	# (il 40% vale per il bianco-caldo: quando va a brace o prende il colore di lei non lo è più, e senza questo rallentando si accendeva)
+	var quanto := 1.0 if VarianteLuci.is_bianca(luce.light_color) else VarianteLuci.FATTORE_VARIANTE
+	luce.light_energy = energia * k * tremolio * quanto
 	luce.visible = k > 0.002
 	_mat_lente.emission = luce.light_color
-	_mat_lente.emission_energy_multiplier = 9.0 * k
+	_mat_lente.emission_energy_multiplier = 9.0 * k * quanto

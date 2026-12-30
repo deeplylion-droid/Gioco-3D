@@ -118,8 +118,9 @@ func rimanda(chi: StringName, colore: Color, energia: float, x := 0.0) -> void:
 	if tot > 0.003:
 		c /= tot
 		rimbalzo.light_color = Color(c.x, c.y, c.z)
-		# (senza nebbia volumetrica l'aria non rimanda niente: il telo deve bastare a far vedere le file)
-		rimbalzo.light_energy = tot * (1.0 if int(Grafica.valore("nebbia")) > 0 else 2.5)
+		# (senza nebbia volumetrica l'aria non rimanda niente: il telo deve bastare a far vedere le file. Al 40% di ogni colore, come le lampade
+		# calde che lo accendono: se no cambiando scena la sala si schiariva)
+		rimbalzo.light_energy = tot * (1.0 if int(Grafica.valore("nebbia")) > 0 else 2.5) * (1.0 if VarianteLuci.is_bianca(rimbalzo.light_color) else VarianteLuci.FATTORE_VARIANTE)
 		rimbalzo.position.x = px / tot
 
 
