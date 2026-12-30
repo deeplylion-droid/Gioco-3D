@@ -4,6 +4,10 @@
 Una riga per lavoro, quattro campi separati da |:
     nome | variabili (A=1 B=2, o niente) | test in godot/tests | argomenti dopo la cartella
 {} negli argomenti è la cartella degli scatti; se non c'è, la cartella va davanti. Le righe con # non contano.
+Al posto del test si può scrivere:
+    ci        esegue i test dell'elenco della CI che contengono una delle parole (gli argomenti), come farebbe la build
+    script    esegue uno script di godot/tests senza schermo, per esempio check_scripts.gd (il primo argomento)
+In questi due casi non servono immagini: conta il codice d'uscita, e i registri tornano con gli scatti.
 
 Uso: scatti.py nomi | elenco | esegui <nome>
 Le immagini finiscono in build/scatti/<nome>/, col registro e una riga di tempi e memoria.
@@ -23,7 +27,7 @@ def lavori():
         campi = [c.strip() for c in riga.split("|")]
         if len(campi) != 4 or not re.fullmatch(r"[a-z0-9_-]+", campi[0]) or campi[0] in fuori:
             sys.exit(f"::error::scatti.txt, riga {n}: servono 4 campi e un nome nuovo ({riga})")
-        if not os.path.exists(os.path.join(RADICE, "godot", "tests", campi[2])):
+        if campi[2] not in ("ci", "script") and not os.path.exists(os.path.join(RADICE, "godot", "tests", campi[2])):
             sys.exit(f"::error::scatti.txt, riga {n}: godot/tests/{campi[2]} non c'è")
         fuori[campi[0]] = campi[1:]
     return fuori
@@ -39,6 +43,19 @@ def esegui(nome):
         k, _, x = v.partition("=")
         amb[k] = x
     arg = [a.replace("{}", dove) for a in shlex.split(argomenti)]
+    if test in ("ci", "script"):
+        amb["REGISTRI"] = os.path.join(dove, "registri")
+        comando = (["python3", "tools/ci/test.py", "esegui", *arg] if test == "ci" else
+                   ["godot", "--headless", "--path", "godot", "--script", "res://tests/" + arg[0], "--", *arg[1:]])
+        inizio = time.time()
+        with open(os.path.join(dove, "registro.txt"), "w", encoding="utf-8") as r:
+            esce = subprocess.run(comando, cwd=RADICE, env=amb, stdout=r, stderr=subprocess.STDOUT).returncode
+        righe = open(os.path.join(dove, "registro.txt"), encoding="utf-8", errors="replace").read()
+        conta = [x.strip() for x in righe.splitlines() if re.search(r"^TEST: |ROSSO|FALLITO|CHECK:|Parse Error", x)]
+        riga = "%s: esce %d in %d s\n%s" % (nome, esce, time.time() - inizio, "\n".join("   " + x[:300] for x in conta[:40]))
+        open(os.path.join(dove, "esito.txt"), "w", encoding="utf-8").write(riga + "\n")
+        print(riga + "\n" + righe[-6000:])
+        return esce
     if "{}" not in argomenti:
         arg.insert(0, dove)
     comando = ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", "godot", "--path", "godot", "--rendering-driver", "vulkan", "--fixed-fps", "60",
