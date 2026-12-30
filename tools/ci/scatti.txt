@@ -1,2 +1,8 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52838082110
+# La 0.8.2 con l'immagine di prima (unione di luce): quanto manca alle lampade, dalle camere di com-era.
+interni || scatti_luce.gd | zona=interni cartella={} viste=11.5,1.6,39.55,91.409,-1.643;-2.9,1.6,37.65,3.270,-2.939;0,1.6,29.5,-0.868,-3.468;1.8,1.6,32.35,-93.865,-9.190 stati=viva
+tecnici || scatti_tecnici_luci.gd | {} prima,blackout camera,pompe,vasca alto 30
+fiume | SCATTI_SALA=1 | scatti_fiume_gioco.gd | {} imbarco,ramo,bivio3,approdo
+torre || scatti_torre.gd | {} p0_portone,p2_se6,vista_giu
+tunnel || scatti_sottomarino.gd | {} 02_partenza,30_palombaro,08_volta
+sala-ingresso || scatti_sala.gd | {} sala a_ingresso alto_smaa 30
