@@ -29,8 +29,10 @@ const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 @export_group("Luci")
 @export var energia_emergenza := 2.8
 @export var portata_emergenza := 4.2
-## Con la regia della luce il rosso resta attorno alla lampada, e il freddo del neon si prende il resto del muro.
-@export var portata_emergenza_regia := 3.4
+## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
+## come allora (30 dicembre).
+@export var energia_emergenza_regia := 4.5
+@export var portata_emergenza_regia := 5.5
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
@@ -86,14 +88,14 @@ func _prepara() -> void:
 
 
 ## Il freddo della sala pompe passa dal vetro della porta a metà corridoio e cade sul pavimento, proprio dove si cammina:
-## senza, il primo tratto della strada era nero.
+## appena l'ombra delle sbarre (a 5 il pavimento era la cosa più chiara del corridoio).
 func _luce_dalla_porta() -> void:
 	var porta := _ambienti.find_child("porta_sala_pompe", true, false) as MeshInstance3D
 	if porta == null:
 		return
 	var box := porta.global_transform * porta.get_aabb()
 	var da := Vector3(box.get_center().x, box.position.y + 1.72, box.position.z - 0.12)
-	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 5.0,
+	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 1.5,
 			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 0.5})
 	_dalla_porta.name = "LuceDallaPorta"
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
@@ -124,6 +126,8 @@ func _portata_rosse(regia: bool) -> void:
 	for o in _rosse:
 		if is_instance_valid(o):
 			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
+			if regia and not o.get_parent().has_meta(&"kit_energia"):
+				o.get_parent().set(&"energia", energia_emergenza_regia)
 	if _dalla_porta:
 		_dalla_porta.visible = regia
 	if _oltre_tornello:

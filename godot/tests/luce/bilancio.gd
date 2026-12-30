@@ -2,13 +2,15 @@ extends Node
 ## Il bilancio delle luci: carica una stanza una volta sola e scatta le stesse camere in più varianti, per sapere di quanto
 ## abbassare le lampade nuove prima di toccarle. Gira uguale sulla 0.6.1 (lì c'è solo la variante «com»).
 ##
-## Uso: ... -- res://tests/luce/bilancio.gd <cartella> zona=<nome> [viste=a,b] [varianti=com,com:0.5] [disegni=10]
+## Uso: ... -- res://tests/luce/bilancio.gd <cartella> zona=<nome> [viste=a,b] [varianti=com,com:0.5] [disegni=10] [attesa=12]
 ##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel, infermeria, pozze. Le camere
 ##         sono quelle degli scatti di sempre (com-era, 082, manca); altre si scrivono: viste="x,y,z,mx,my,mz;…" (occhio e punto guardato).
 ##   varianti: «com» il gioco com'è; dopo i due punti il fattore di tutte le lampade; dopo la chiocciola il respiro della luna
 ##         (0-1), per esempio com:0.5@1. Un altro nome è una prova scritta in tests/luce/prove.json: {"zona": {"prova": {"nome del nodo
 ##         (con *), o luce@x,y,z la lampada più vicina": {"proprietà": valore, o "x0.5" per moltiplicare quello di adesso}}}}.
-##         «shader:nome» è un parametro del materiale; «nome/luci» sono le lampade dentro quel nodo.
+##         «shader:nome» è un parametro del materiale, «chiama:funzione» la chiama col valore (e non si torna indietro);
+##         «nome/luci» sono le lampade dentro quel nodo;
+##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po').
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
@@ -75,7 +77,7 @@ func _run() -> void:
 			await get_tree().process_frame
 		for nome: String in viste:
 			_vai(viste[nome])
-			for i in 12:
+			for i in int(o.get("attesa", "12")):
 				await get_tree().process_frame
 			_vai(viste[nome])
 			_fermi()
@@ -136,6 +138,13 @@ func _metti(chi: String, che: Dictionary) -> void:
 		for n in trovati:
 			dentro.append_array(n.find_children("*", "Light3D", true, false))
 		trovati = dentro
+	elif chi.begins_with("res://"):      # (un interruttore: la variabile statica di uno script)
+		var sc: Script = load(chi)
+		for k: String in che:
+			_prima.append([sc, k, sc.get(k), false])
+			sc.set(k, che[k])
+			print("  ", chi.get_file(), " ", k, " = ", sc.get(k))
+		return
 	if chi.begins_with("luce@"):      # (la lampada più vicina a un punto: molte non hanno un nome)
 		var q := chi.trim_prefix("luce@").split_floats(",")
 		trovati = _luci(Vector3(q[0], q[1], q[2]), 1.5).slice(0, 1)
@@ -144,6 +153,9 @@ func _metti(chi: String, che: Dictionary) -> void:
 	for n in trovati:
 		for k: String in che:
 			var o_: Object = n
+			if k.begins_with("chiama:"):
+				n.call(StringName(k.trim_prefix("chiama:")), che[k])
+				continue
 			var via := k
 			var shader := k.begins_with("shader:")
 			if shader:
@@ -204,6 +216,7 @@ func _viste(zona: String) -> Dictionary:
 	match zona:
 		"fiume":
 			var f: Dictionary = load("res://tests/scatti_fiume_gioco.gd").camere()
+			f["galleria"] = [Vector3(-38.2, 0.6, 14.0), Vector3(-38.6, 1.3, 0.0)]      # (la corsia del ritorno, verso l'approdo)
 			for k in ["imbarco", "ramo", "bivio3", "approdo"] if nomi.is_empty() else nomi:
 				tutte[k] = f[k]
 		"torre":

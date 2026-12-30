@@ -21,8 +21,10 @@ func _ready() -> void:
 	m.set_meta(&"posa_voluta", "tacche graffiate nel muro")
 	var l := SpotLight3D.new()
 	l.name = "LuceDiTaglio"
-	l.light_color = Color(1.0, 0.84, 0.62)
-	l.light_energy = 10.0
+	# (fredda e bassa: a 10, calda, era lei a riempire di luce e di nebbia tutta la camera, prima e dopo il blackout)
+	l.light_color = LuciBuio.FREDDO
+	l.light_energy = 0.55
+	l.light_volumetric_fog_energy = 0.2
 	l.spot_range = 17.0
 	l.spot_angle = 26.0
 	l.spot_attenuation = 0.35
@@ -32,3 +34,6 @@ func _ready() -> void:
 	l.position = Vector3(17.2, 1.55, 1.15)
 	l.rotation = Vector3(-0.055, PI / 2.0 + 0.115, 0.0)
 	qui.add_child(l)
+	# al blackout muore con le altre: restano le rosse
+	l.visible = GameState.luci != GameState.Luci.BLACKOUT
+	GameState.luci_cambiate.connect(func(f: int) -> void: l.visible = f != GameState.Luci.BLACKOUT)
