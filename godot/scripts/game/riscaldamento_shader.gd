@@ -43,7 +43,7 @@ var basta_poco := false
 ## Quanto si aspetta in più quando il resto è pronto, e quanto in tutto (s).
 const CODA_S := 4.0
 const TETTO_S := 30.0
-## Prima di tanti secondi non si smette comunque: la prima discesa ne dura di più ([Discesa]).
+## Prima di tanti secondi non si smette comunque: la prima volta, sotto, la barra ha ancora strada da fare.
 const ALMENO_S := 7.0
 ## Falso solo nelle prove che contano le pipeline: si va fino in fondo comunque.
 static var col_tetto := true

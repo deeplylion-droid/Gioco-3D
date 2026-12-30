@@ -111,7 +111,7 @@ func _differenza(a: Image, b: Image) -> float:
 func _dopo(grado: StringName) -> void:
 	Lente.accesa = true
 	Grafica.imposta("profondita_campo", 1)
-	Grafica.imposta("color_grading", Grafica.GRADING_VIVA)
+	Grafica.imposta("color_grading", 1)
 	LutViva.grado(grado, 0.0)
 	Grafica.aggiorna_environment()
 

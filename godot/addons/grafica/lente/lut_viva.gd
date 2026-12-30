@@ -131,7 +131,7 @@ static func _libera(rd: RenderingDevice, rid: Array) -> void:
 
 ## Vero se i colori li fa la LUT viva (l'opzione «Color grading» è quella di serie).
 func usata() -> bool:
-	return texture != null and int(Grafica.valore("color_grading")) == Grafica.GRADING_VIVA
+	return false      # (i colori sono di nuovo le quattro voci di prima; il resto lo toglie la squadra luce)
 
 
 func _process(delta: float) -> void:

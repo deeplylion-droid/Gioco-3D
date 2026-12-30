@@ -168,10 +168,9 @@ func _su_fermata(id: StringName, inizio: bool) -> void:
 	Lei.occupato(&"nanna", true)
 	_yaw = fiume.giocatore.yaw
 	_pitch = fiume.giocatore.pitch
-	# il disegnino: l'omino sdraiato e il tasto per abbassarsi
-	var hud := fiume.giocatore.get_node_or_null(^"HUD")
-	if hud and hud.has_method(&"mostra_cartello"):
-		hud.call(&"mostra_cartello", [["sdraiati", [&"crouch"]]], 6.0)
+	var hud := fiume.giocatore.get_node_or_null(^"HUD") as Hud
+	if hud:
+		hud.mostra_comando("%s: sdraiati", [&"crouch"], 6.0)
 	cominciata.emit()
 
 

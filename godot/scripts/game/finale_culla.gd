@@ -7,7 +7,6 @@ extends Node3D
 ##   await f.parti()              fa tutto, dalla girata al nero; alla fine emette [signal finito]
 ##
 ## Una fase per riga, ognuna col suo interruttore ([member spente]): una riga spenta si salta e le altre non se ne accorgono.
-## F9 «Finale, passo per passo» parte da scenes/racconto/finale_passo.tscn.
 
 signal fase_cambiata(fase: StringName)
 signal finito
@@ -183,7 +182,7 @@ func _costruisci() -> void:
 	_uso = Interactable.new()
 	_uso.name = "Letto"
 	_uso.enabled = false
-	_uso.prompt = tr("Sdraiati")
+	_uso.prompt = "Sdraiati"
 	var forma := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(1.5, 0.9, 2.9)

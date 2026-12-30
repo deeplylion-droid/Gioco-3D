@@ -19,9 +19,13 @@ const PERCORSO := "user://settings.cfg"
 const SEZIONE := "grafica"
 ## Sale quando cambiano i valori di serie che vanno imposti anche a chi ha già salvato.
 ## 2: glow e grana spenti di serie (riscontro dell'utente sulla v0.2.1).
-## 4: la profondità di campo da sì/no diventa Mai / Solo nelle scene / Sempre: chi ce l'aveva accesa passa a «Solo nelle scene».
 ## 3: la grana di nuovo spenta per tutti, una volta (sulla 0.3.16 con la nebbia viola stonava: richiesta dell'utente).
-const VERSIONE := 5
+## 6: l'interfaccia e le luci sono tornate com'erano (dopo la 0.8.2). Le impostazioni scritte dalla 0.7 e dalla 0.8 (4 e 5) avevano altre
+##    voci, e lì la qualità scendeva da sola: di quelle restano schermo, comandi e aiuti; il resto torna di serie e la prova della qualità
+##    si rifà.
+const VERSIONE := 6
+const RESTANO_DALLA_08 := ["modalita_finestra", "risoluzione", "vsync", "limite_fps", "fov", "luminosita", "calibrato", "riduci_lampi", "forme_colori",
+	"sensibilita_mouse", "sensibilita_levetta", "vibrazione", "inverti_y", "oscillazione_camera"]
 const POST_SHADER := preload("res://addons/grafica/post_processing.gdshader")
 
 const RISOLUZIONI: Array[Vector2i] = [
@@ -63,7 +67,7 @@ const PREDEFINITI := {
 	"grana": false,             # di serie spenta: sporcava l'immagine (revisione dell'utente)
 	"vignetta": true,
 	"aberrazione": false,
-	"profondita_campo": 1,      # 0 mai, 1 solo nelle scene (RegiaCamera.fuoco), 2 sempre lontano (com'era fino alla 0.6.1)
+	"profondita_campo": true,   # sfocatura leggera solo in lontananza
 	"movimento_testa": 1.0,     # 0-1: quanto si sentono i colpi alla testa e le onde (RegiaCamera); le scene no
 	"scia_tubi": true,          # la scia della camera nei tubi, nella presa e nella caduta (RegiaCamera.scia)
 	"gocce_occhi": true,        # le gocce sugli occhi (GocceOcchi)
@@ -109,9 +113,7 @@ const OMBRE := [
 	{"dir": 8192, "pos": 8192, "filtro": RenderingServer.SHADOW_QUALITY_SOFT_HIGH, "priorita": 2, "cascate": 4, "distanza": 80.0},
 ]
 
-const GRADING: Array[String] = ["Neutro", "Un colore per zona", "Anni '90 sbiadito", "Bleach bypass", "Notte fredda"]
-## La voce di serie: la LUT viva, un grado per zona (LutViva). «Notte fredda» è il gioco fino alla 0.6.1.
-const GRADING_VIVA := 1
+const GRADING: Array[String] = ["Neutro", "Notte fredda", "Anni '90 sbiadito", "Bleach bypass"]
 
 var valori := {}
 ## Se false le modifiche non vengono scritte su disco (usato dalle catture automatiche).
@@ -269,9 +271,6 @@ func carica() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PERCORSO) != OK:
 		profilo_nuovo = true
-		# (la prima volta: schermo intero senza bordi. Non nelle prove, che hanno la loro finestra)
-		if not OS.get_cmdline_args().has("--script"):
-			valori["modalita_finestra"] = 1
 		for k in PRESET[valori["preset"]]:
 			valori[k] = PRESET[valori["preset"]][k]
 		return
@@ -285,12 +284,17 @@ func carica() -> void:
 		valori["grana"] = false
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 3:
 		valori["grana"] = false
-	if int(cfg.get_value(SEZIONE, "versione", 1)) < 4:
-		valori["profondita_campo"] = 1 if bool(cfg.get_value(SEZIONE, "profondita_campo", true)) else 0
-	# (la 0.8.0 è più pesante: chi non ha mai scelto la qualità a mano rifà la prova, una volta sola. Chi ha una scelta
-	# automatica è sicuro; chi è sull'alto senza traccia di una scelta ha quello di serie da sempre, o l'ha scelto uguale: la prova
-	# non glielo toglie se basta la risoluzione, e se lo toglie lo dice)
-	if int(cfg.get_value(SEZIONE, "versione", 1)) < 5 and not OS.get_cmdline_args().has("--script") \
+	if int(cfg.get_value(SEZIONE, "versione", 1)) in [4, 5]:
+		for k in PREDEFINITI:
+			if k not in RESTANO_DALLA_08:
+				valori[k] = PREDEFINITI[k]
+		for k in PRESET[valori["preset"]]:
+			valori[k] = PRESET[valori["preset"]][k]
+		valori["qualita_provata"] = false
+	# (con le zone nuove il gioco è più pesante della 0.6: chi viene da lì e non ha mai scelto la qualità a mano rifà la prova, una volta
+	# sola. Chi è sull'alto senza traccia di una scelta ha quello di serie, o l'ha scelto uguale: la prova non glielo toglie se basta la
+	# risoluzione)
+	elif int(cfg.get_value(SEZIONE, "versione", 1)) < 4 and not OS.get_cmdline_args().has("--script") \
 			and (String(valori["scelta_automatica"]) != "" or String(valori["preset"]) == "alto"):
 		valori["qualita_provata"] = false
 
@@ -609,21 +613,15 @@ func _applica_post() -> void:
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
 	# (con l'FSR la nitidezza la mette già lui: due insieme facevano aloni attorno ai bordi e grana nel buio)
-	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0,
+	lente.imposta(Lente.BORDI if valori["vignetta"] else 0.0,
 			Lente.NITIDEZZA if int(in_uso("upscaler")) == 0 else 0.0,
 			1.0 if lut_viva.usata() else float(valori["luminosita"]),
 			1.0 if valori["grana"] else 0.0, 1.0 if valori["aberrazione"] else 0.0)
 	# (al preset basso niente fuoco perso ai lati e niente retina: la lente resta quasi sempre asciutta)
 	lente.povera = int(valori["particelle"]) == 0
-	_gocce.massimo = ceili((GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N) * Preferenze.parte(&"gocce"))
+	_gocce.massimo = GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N
 	if not valori["gocce_occhi"]:
 		GocceOcchi.asciuga()
-
-
-## I cursori di Preferenze che toccano la Lente (bordi, gocce) sono cambiati.
-func aggiorna_comodita() -> void:
-	if _post_rect:
-		_applica_post()
 
 
 ## Lente.accesa è cambiato: o la Lente, o il passaggio finale della 0.6.1.
@@ -650,7 +648,7 @@ func _applica_camera() -> void:
 			cam.attributes = attr
 	if attr is CameraAttributesPractical:
 		var a := attr as CameraAttributesPractical
-		a.dof_blur_far_enabled = int(valori["profondita_campo"]) == 2
+		a.dof_blur_far_enabled = bool(valori["profondita_campo"])
 		a.dof_blur_far_distance = 14.0
 		a.dof_blur_far_transition = 10.0
 		a.dof_blur_near_enabled = false
@@ -772,7 +770,7 @@ static func _grading(indice: int, c: Color) -> Color:
 	var l := c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722
 	var v := Vector3(c.r, c.g, c.b)
 	match indice:
-		4:  # Notte fredda: ombre verso il blu-verde, alte luci neutre, un po' desaturato
+		1:  # Notte fredda: ombre verso il blu-verde, alte luci neutre, un po' desaturato
 			v = v.lerp(Vector3(l, l, l), 0.18)
 			var ombra := 1.0 - smoothstep(0.0, 0.55, l)
 			v += Vector3(-0.025, 0.006, 0.035) * ombra

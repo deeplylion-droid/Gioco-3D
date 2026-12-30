@@ -201,12 +201,6 @@ func _paura() -> void:
 	await _passi(12)
 	_check(c.timore.cede() > 0.01, "paura: al buio la presa cede")
 	await _passi(200)
-	Preferenze.imposta(&"meno_movimento", true)
-	c.spavento(1.0, 3.0)
-	c.timore.si_spegne()
-	await _passi(6)
-	_check(c.tremore() == 0.0 and c.timore.cede() == 0.0, "paura: con «meno movimento» le mani stanno ferme")
-	Preferenze.imposta(&"meno_movimento", false)
 
 
 func _corpo() -> void:
