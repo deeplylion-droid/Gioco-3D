@@ -55,7 +55,6 @@ func _run() -> void:
 	var hud := Hud.new()
 	add_child(hud)
 	await get_tree().process_frame
-	var inglese := TranslationServer.get_translation_object("en")
 	for z: String in ZONE:
 		if solo != "" and z != solo:
 			continue
@@ -87,7 +86,11 @@ func _run() -> void:
 			var scritto := hud.invito()
 			# (l'invito lo chiede chi gioca, col giocatore vero: qui l'interfaccia non ne ha uno, e il testo può essere un altro, come per la keycard)
 			check(scritto.begins_with("[E]  ") and scritto.length() > 5, "%s: %s «%s»" % [z, scena.get_path_to(it), scritto])
-			check(String(inglese.get_message(testo)) != "", "%s: «%s» c'è anche in inglese" % [z, testo])
+			# (molti testi si compongono mentre si gioca, «Raccogli» più il nome: si rilegge l'invito con l'altra lingua)
+			TranslationServer.set_locale("en")
+			hud.call(&"_scrivi_invito")
+			check(hud.invito().begins_with("[E]  ") and hud.invito() != scritto, "%s: in inglese «%s»" % [z, hud.invito()])
+			TranslationServer.set_locale("it")
 			hud.call(&"_on_target_changed", null)
 		# (la stanza delle pozze e il tunnel non hanno niente da usare con E; i tecnici da soli nemmeno: le loro porte
 		# sono nella sala)
