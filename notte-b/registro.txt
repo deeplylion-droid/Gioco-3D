@@ -1,0 +1,98 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTI RAPIDE: pronti in 167 s
+TAVOLA (1280.0, 720.0) tono 4 esposizione 1.0 bianco 1.0 contrasto 1.0 sat 1.0
+LUCE nastro_a torce LuceTorcia energia 1.008 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE nastro_a torce @OmniLight3D@219 energia 1.008 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE nastro_a torce @OmniLight3D@240 energia 1.008 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE nastro_a torce @OmniLight3D@256 energia 1.008 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE nastro_a riverbero RiverberoIngresso energia 0.825 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE nastro_a lucine Luce energia 0.550 portata 3.0 att 1.40 colore (1.0, 0.5, 0.16, 1.0) posto (30.3, 3.188284, -5.3375)
+LUCE nastro_a lucine Luce energia 0.550 portata 3.0 att 1.40 colore (1.0, 0.1, 0.04, 1.0) posto (32.12, 3.124049, -0.76)
+LUCE nastro_a lucine Luce energia 0.550 portata 3.0 att 1.40 colore (1.0, 0.5, 0.16, 1.0) posto (35.37368, 2.48939, 4.547368)
+LUCE nastro_a rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE nastro_a rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE nastro_a rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE nastro_a rossa_nastro LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (17.392, 0.41, -10.98909)
+LUCE nastro_a uscita LuceUscita energia 1.600 portata 11.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (0.55, 6.07, -7.08)
+LUCE nastro_a lava LuceCratere energia 1.567 portata 10.0 att 1.50 colore (1.0, 0.2, 0.05, 1.0) posto (22.0, 4.6, 11.0)
+LUCE nastro_a bocca LuceBocca energia 1.254 portata 8.0 att 1.30 colore (1.0, 0.19, 0.045, 1.0) posto (13.7, 0.6, 18.6)
+LUCE nastro_a gola LuceGola energia 0.783 portata 8.0 att 1.30 colore (1.0, 0.21, 0.06, 1.0) posto (26.0, 3.2, 24.4)
+FORMATO 14 (384, 216)
+CAMERA nastro_a [X: (-0.0, 0.0, -1.0), Y: (0.282649, 0.959223, -0.0), Z: (0.959223, -0.282649, -0.0), O: (26.70901, -4.085051, -10.05)] fov 62.00 nebbia_viola 1.0
+PESO nastro_a     visibile 132 disegni 596k, ombre 0 disegni 0k, luci 8, con ombra 0  401 ms
+LUCE nastro_b rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE nastro_b rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE nastro_b rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE nastro_b rossa_nastro LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (17.392, 0.41, -10.98909)
+LUCE nastro_b uscita LuceUscita energia 1.600 portata 11.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (0.55, 6.07, -7.08)
+LUCE nastro_b lava LuceCratere energia 1.567 portata 10.0 att 1.50 colore (1.0, 0.2, 0.05, 1.0) posto (22.0, 4.6, 11.0)
+LUCE nastro_b bocca LuceBocca energia 1.254 portata 8.0 att 1.30 colore (1.0, 0.19, 0.045, 1.0) posto (13.7, 0.6, 18.6)
+LUCE nastro_b gola LuceGola energia 0.783 portata 8.0 att 1.30 colore (1.0, 0.21, 0.06, 1.0) posto (26.0, 3.2, 24.4)
+FORMATO 14 (384, 216)
+CAMERA nastro_b [X: (-0.0, 0.0, -1.0), Y: (0.282649, 0.959223, -0.0), Z: (0.959223, -0.282649, -0.0), O: (8.215789, 3.864525, -10.05)] fov 62.00 nebbia_viola 1.0
+PESO nastro_b     visibile 51 disegni 72k, ombre 0 disegni 0k, luci 8, con ombra 0  131 ms
+LUCE terr_giu rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE terr_giu rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE terr_giu rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE terr_giu rossa_nastro LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (17.392, 0.41, -10.98909)
+LUCE terr_giu uscita LuceUscita energia 1.600 portata 11.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (0.55, 6.07, -7.08)
+LUCE terr_giu lava LuceCratere energia 1.567 portata 10.0 att 1.50 colore (1.0, 0.2, 0.05, 1.0) posto (22.0, 4.6, 11.0)
+LUCE terr_giu bocca LuceBocca energia 1.254 portata 8.0 att 1.30 colore (1.0, 0.19, 0.045, 1.0) posto (13.7, 0.6, 18.6)
+LUCE terr_giu gola LuceGola energia 0.783 portata 8.0 att 1.30 colore (1.0, 0.21, 0.06, 1.0) posto (26.0, 3.2, 24.4)
+FORMATO 14 (384, 216)
+CAMERA terr_giu [X: (-0.33035, 0.0, 0.943858), Y: (0.346936, 0.929995, 0.121428), Z: (-0.877784, 0.367572, -0.307224), O: (4.0, 5.2, -5.6)] fov 62.00 nebbia_viola 1.0
+PESO terr_giu     visibile 217 disegni 1090k, ombre 0 disegni 0k, luci 8, con ombra 0  707 ms
+LUCE balcone rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE balcone rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE balcone rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE balcone rossa_nastro LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (17.392, 0.41, -10.98909)
+LUCE balcone uscita LuceUscita energia 1.600 portata 11.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (0.55, 6.07, -7.08)
+LUCE balcone lava LuceCratere energia 1.567 portata 10.0 att 1.50 colore (1.0, 0.2, 0.05, 1.0) posto (22.0, 4.6, 11.0)
+LUCE balcone bocca LuceBocca energia 1.254 portata 8.0 att 1.30 colore (1.0, 0.19, 0.045, 1.0) posto (13.7, 0.6, 18.6)
+LUCE balcone gola LuceGola energia 0.783 portata 8.0 att 1.30 colore (1.0, 0.21, 0.06, 1.0) posto (26.0, 3.2, 24.4)
+FORMATO 14 (384, 216)
+CAMERA balcone [X: (-0.467421, 0.0, 0.884035), Y: (0.225809, 0.966827, 0.119393), Z: (-0.854709, 0.25543, -0.451915), O: (4.6, 5.2, -3.2)] fov 62.00 nebbia_viola 1.0
+PESO balcone      visibile 203 disegni 1096k, ombre 0 disegni 0k, luci 8, con ombra 0  704 ms
+LUCE balcone_p rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE balcone_p rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE balcone_p rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE balcone_p sole LuceSole energia 5.000 portata 46.0 att 1.00 colore (1.0, 0.1758, 0.0363, 1.0) posto (42.91772, 1.3, 9.142819)
+LUCE balcone_p altre jilly_luce_rapide energia 0.350 portata 5.0 att 1.00 colore (1.0, 0.45, 0.75, 1.0) posto (26.4, -0.29, -3.0)
+LUCE balcone_p rossa_nastro LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (17.392, 0.41, -10.98909)
+LUCE balcone_p uscita LuceUscita energia 1.600 portata 11.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (0.55, 6.07, -7.08)
+LUCE balcone_p lava LuceCratere energia 1.567 portata 10.0 att 1.50 colore (1.0, 0.2, 0.05, 1.0) posto (22.0, 4.6, 11.0)
+LUCE balcone_p bocca LuceBocca energia 1.254 portata 8.0 att 1.30 colore (1.0, 0.19, 0.045, 1.0) posto (13.7, 0.6, 18.6)
+LUCE balcone_p gola LuceGola energia 0.783 portata 8.0 att 1.30 colore (1.0, 0.21, 0.06, 1.0) posto (26.0, 3.2, 24.4)
+FORMATO 14 (384, 216)
+CAMERA balcone_p [X: (-0.467421, 0.0, 0.884035), Y: (0.225809, 0.966827, 0.119393), Z: (-0.854709, 0.25543, -0.451915), O: (4.6, 5.2, -3.2)] fov 62.00 nebbia_viola 1.0
+PESO balcone_p    visibile 203 disegni 1096k, ombre 97 disegni 928k, luci 10, con ombra 1  1099 ms
+LUCE terr_porta rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE terr_porta rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE terr_porta rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE terr_porta sole LuceSole energia 5.000 portata 46.0 att 1.00 colore (1.0, 0.1758, 0.0363, 1.0) posto (42.91772, 1.3, 9.142819)
+LUCE terr_porta rossa_nastro LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (17.392, 0.41, -10.98909)
+LUCE terr_porta uscita LuceUscita energia 1.600 portata 11.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (0.55, 6.07, -7.08)
+LUCE terr_porta lava LuceCratere energia 1.567 portata 10.0 att 1.50 colore (1.0, 0.2, 0.05, 1.0) posto (22.0, 4.6, 11.0)
+LUCE terr_porta bocca LuceBocca energia 1.254 portata 8.0 att 1.30 colore (1.0, 0.19, 0.045, 1.0) posto (13.7, 0.6, 18.6)
+LUCE terr_porta gola LuceGola energia 0.783 portata 8.0 att 1.30 colore (1.0, 0.21, 0.06, 1.0) posto (26.0, 3.2, 24.4)
+FORMATO 14 (384, 216)
+CAMERA terr_porta [X: (-0.464007, 0.0, -0.885832), Y: (-0.111213, 0.992088, 0.058254), Z: (0.878823, 0.125546, -0.460336), O: (4.2, 5.2, -9.2)] fov 62.00 nebbia_viola 1.0
+PESO terr_porta   visibile 48 disegni 85k, ombre 75 disegni 663k, luci 9, con ombra 1  238 ms
+SCATTI RAPIDE: finito
+Killed

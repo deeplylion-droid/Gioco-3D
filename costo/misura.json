@@ -1,0 +1,795 @@
+{
+	"bivio": {
+		"visibile": {
+			"oggetti": 94,
+			"primitive": 517694,
+			"disegni": 76
+		},
+		"ombre": {
+			"oggetti": 53,
+			"primitive": 559885,
+			"disegni": 52
+		},
+		"ombre_massimo": 725634,
+		"sottoviste": {},
+		"ms": 1923.578,
+		"cpu_ms": 1,
+		"gpu_ms": 1452,
+		"processo_ms": 1993.552,
+		"fisica_ms": 0.237,
+		"da_inizio_s": 206.351,
+		"memoria": {
+			"texture": 304,
+			"buffer": 70,
+			"video": 509,
+			"processo": 11564
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 89,
+			"superficie": 550,
+			"disegno": 4,
+			"specializzate": 76
+		},
+		"luci": {
+			"viste": 5,
+			"con_ombra": 1,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"@Node3D@40/Rapide/Sole/LuceSole": [
+					"materiale @Node3D@40/Rapide/Traghetto/GommoneTraghetto/Fondo",
+					"materiale @Node3D@40/Rapide/Giro/GommoneGiallo/Fondo",
+					"materiale @Node3D@40/Rapide/Giro/Acqua_fondo"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 92,
+			"con_shader": 40,
+			"materiali": 31,
+			"shader": 7,
+			"quali": {
+				"res://assets/rapide/shader/roccia_rapide.gdshader": 8,
+				"res://assets/rapide/shader/tela_rapide.gdshader": 1,
+				"res://assets/rapide/shader/pozza_rapide.gdshader": 5,
+				"res://assets/rapide/shader/seta.gdshader": 12,
+				"res://assets/rapide/shader/gomma_vecchia.gdshader": 8,
+				"res://assets/rapide/shader/fenicottero.gdshader": 5,
+				"res://assets/rapide/shader/scaglia.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 1,
+			"quante_particelle": 50,
+			"decal": 9,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				25,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				6
+			],
+			"acqua_di_lei.gd": [
+				0,
+				8
+			],
+			"medusa_affacciata.gd": [
+				2,
+				0
+			],
+			"corpo_lei.gd": [
+				2,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				2
+			],
+			"volto_lei.gd": [
+				2,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"sole_finto.gd": [
+				1,
+				0
+			],
+			"gommone_rapide.gd": [
+				2,
+				0
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"agnello_beve.gd": [
+				1,
+				0
+			],
+			"tubo_rapide.gd": [
+				1,
+				0
+			],
+			"nastro_rapide.gd": [
+				1,
+				0
+			],
+			"nastro_uccelli.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 1222
+	},
+	"gola": {
+		"visibile": {
+			"oggetti": 143,
+			"primitive": 627570,
+			"disegni": 116
+		},
+		"ombre": {
+			"oggetti": 51,
+			"primitive": 479676,
+			"disegni": 50
+		},
+		"ombre_massimo": 479676,
+		"sottoviste": {},
+		"ms": 1541.155,
+		"cpu_ms": 1,
+		"gpu_ms": 1735,
+		"processo_ms": 1100.34,
+		"fisica_ms": 0.272,
+		"da_inizio_s": 227.172,
+		"memoria": {
+			"texture": 304,
+			"buffer": 70,
+			"video": 509,
+			"processo": 11566
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 89,
+			"superficie": 572,
+			"disegno": 4,
+			"specializzate": 80
+		},
+		"luci": {
+			"viste": 5,
+			"con_ombra": 1,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"@Node3D@40/Rapide/Sole/LuceSole": [
+					"materiale @Node3D@40/Rapide/Traghetto/GommoneTraghetto/Fondo",
+					"materiale @Node3D@40/Rapide/Giro/GommoneGiallo/Fondo",
+					"materiale @Node3D@40/Rapide/Giro/Acqua_fondo"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 141,
+			"con_shader": 60,
+			"materiali": 38,
+			"shader": 9,
+			"quali": {
+				"res://assets/rapide/shader/roccia_rapide.gdshader": 8,
+				"res://assets/rapide/shader/tela_rapide.gdshader": 1,
+				"res://assets/rapide/shader/pozza_rapide.gdshader": 6,
+				"res://assets/rapide/shader/seta.gdshader": 18,
+				"res://assets/rapide/shader/gomma_vecchia.gdshader": 16,
+				"res://assets/rapide/shader/gomma_tesa.gdshader": 1,
+				"res://assets/rapide/shader/fenicottero.gdshader": 5,
+				"res://addons/acqua/shaders/wet_surface.gdshader": 4,
+				"res://assets/rapide/shader/scaglia.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 1,
+			"quante_particelle": 50,
+			"decal": 9,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				25,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				6
+			],
+			"acqua_di_lei.gd": [
+				0,
+				8
+			],
+			"medusa_affacciata.gd": [
+				2,
+				0
+			],
+			"corpo_lei.gd": [
+				2,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				2
+			],
+			"volto_lei.gd": [
+				2,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"sole_finto.gd": [
+				1,
+				0
+			],
+			"gommone_rapide.gd": [
+				2,
+				0
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"agnello_beve.gd": [
+				1,
+				0
+			],
+			"tubo_rapide.gd": [
+				1,
+				0
+			],
+			"nastro_rapide.gd": [
+				1,
+				0
+			],
+			"nastro_uccelli.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 1222
+	},
+	"cart1": {
+		"visibile": {
+			"oggetti": 197,
+			"primitive": 917797,
+			"disegni": 161
+		},
+		"ombre": {
+			"oggetti": 69,
+			"primitive": 705096,
+			"disegni": 68
+		},
+		"ombre_massimo": 705096,
+		"sottoviste": {},
+		"ms": 1229.157,
+		"cpu_ms": 1,
+		"gpu_ms": 1611,
+		"processo_ms": 1233.665,
+		"fisica_ms": 0.256,
+		"da_inizio_s": 242.663,
+		"memoria": {
+			"texture": 304,
+			"buffer": 70,
+			"video": 509,
+			"processo": 11567
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 89,
+			"superficie": 572,
+			"disegno": 6,
+			"specializzate": 84
+		},
+		"luci": {
+			"viste": 12,
+			"con_ombra": 1,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"@Node3D@40/Rapide/Sole/LuceSole": [
+					"materiale @Node3D@40/Rapide/Traghetto/GommoneTraghetto/Fondo",
+					"materiale @Node3D@40/Rapide/Giro/GommoneGiallo/Fondo",
+					"materiale @Node3D@40/Rapide/Giro/Acqua_fondo"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 179,
+			"con_shader": 77,
+			"materiali": 42,
+			"shader": 9,
+			"quali": {
+				"res://assets/rapide/shader/roccia_rapide.gdshader": 14,
+				"res://assets/rapide/shader/tela_rapide.gdshader": 1,
+				"res://assets/rapide/shader/pozza_rapide.gdshader": 9,
+				"res://assets/rapide/shader/seta.gdshader": 24,
+				"res://assets/rapide/shader/gomma_vecchia.gdshader": 18,
+				"res://assets/rapide/shader/gomma_tesa.gdshader": 1,
+				"res://assets/rapide/shader/fenicottero.gdshader": 5,
+				"res://addons/acqua/shaders/wet_surface.gdshader": 4,
+				"res://assets/rapide/shader/scaglia.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 1,
+			"quante_particelle": 50,
+			"decal": 9,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				25,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"disegno_pastello.gd": [
+				2,
+				0
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				6
+			],
+			"acqua_di_lei.gd": [
+				0,
+				8
+			],
+			"medusa_affacciata.gd": [
+				2,
+				0
+			],
+			"corpo_lei.gd": [
+				2,
+				0
+			],
+			"water_hitbox.gd": [
+				0,
+				2
+			],
+			"volto_lei.gd": [
+				2,
+				0
+			],
+			"alone_di_lei.gd": [
+				1,
+				0
+			],
+			"sole_finto.gd": [
+				1,
+				0
+			],
+			"gommone_rapide.gd": [
+				2,
+				0
+			],
+			"bambino.gd": [
+				1,
+				0
+			],
+			"agnello_beve.gd": [
+				1,
+				0
+			],
+			"tubo_rapide.gd": [
+				1,
+				0
+			],
+			"nastro_rapide.gd": [
+				1,
+				0
+			],
+			"nastro_uccelli.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 1222
+	}
+}

@@ -1,0 +1,125 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTI RAPIDE: pronti in 191 s
+TAVOLA (1280.0, 720.0) tono 4 esposizione 1.0 bianco 1.0 contrasto 1.0 sat 1.0
+LUCE bivio torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE bivio torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE bivio torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE bivio torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE bivio riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE bivio gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE bivio rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE bivio rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE bivio rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE bivio sole LuceSole energia 6.375 portata 26.0 att 1.00 colore (1.0, 0.1907, 0.0397, 1.0) posto (42.91772, 1.8, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA bivio [X: (-0.620703, -0.0, 0.784046), Y: (0.044751, 0.99837, 0.035428), Z: (-0.782768, 0.057077, -0.619691), O: (31.4, 1.1, -0.2)] fov 62.00 nebbia_viola 0.0
+PESO bivio        visibile 76 disegni 502k, ombre 32 disegni 384k, luci 10, con ombra 1  781 ms
+LUCE spiaggia torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE spiaggia torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE spiaggia torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE spiaggia torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE spiaggia riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE spiaggia gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE spiaggia rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE spiaggia rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE spiaggia rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE spiaggia sole LuceSole energia 5.844 portata 26.0 att 1.00 colore (1.0, 0.1706, 0.0351, 1.0) posto (42.91772, 0.95, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA spiaggia [X: (-0.997459, 0.0, -0.071247), Y: (-0.010543, 0.988992, 0.147596), Z: (0.070463, 0.147972, -0.986478), O: (36.7, 0.75, 8.5)] fov 62.00 nebbia_viola 0.0
+PESO spiaggia     visibile 74 disegni 402k, ombre 32 disegni 281k, luci 10, con ombra 1  489 ms
+LUCE cengia torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE cengia torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE cengia torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE cengia torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE cengia riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE cengia gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE cengia rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE cengia rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE cengia rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE cengia sole LuceSole energia 6.062 portata 26.0 att 1.00 colore (1.0, 0.1758, 0.0363, 1.0) posto (42.91772, 1.3, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA cengia [X: (-0.160071, 0.0, 0.987105), Y: (0.387524, 0.919715, 0.062842), Z: (-0.907856, 0.392586, -0.14722), O: (32.1, 2.6, 9.4)] fov 62.00 nebbia_viola 0.0
+PESO cengia       visibile 49 disegni 327k, ombre 21 disegni 233k, luci 10, con ombra 1  579 ms
+LUCE cengia_giu torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE cengia_giu torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE cengia_giu torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE cengia_giu torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE cengia_giu riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE cengia_giu gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE cengia_giu rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE cengia_giu rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE cengia_giu rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE cengia_giu sole LuceSole energia 5.844 portata 26.0 att 1.00 colore (1.0, 0.1706, 0.0351, 1.0) posto (42.91772, 0.95, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA cengia_giu [X: (-0.948683, 0.0, 0.316228), Y: (0.091714, 0.957019, 0.275143), Z: (-0.302636, 0.290026, -0.907908), O: (31.4, 2.5, 6.8)] fov 62.00 nebbia_viola 0.0
+PESO cengia_giu   visibile 61 disegni 404k, ombre 28 disegni 306k, luci 10, con ombra 1  580 ms
+LUCE gola_giu torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE gola_giu torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE gola_giu torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE gola_giu torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE gola_giu riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE gola_giu gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE gola_giu rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE gola_giu rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE gola_giu rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE gola_giu sole LuceSole energia 5.625 portata 26.0 att 1.00 colore (1.0, 0.17, 0.035, 1.0) posto (42.91772, 0.6, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA gola_giu [X: (-0.822192, 0.0, -0.56921), Y: (-0.139602, 0.969459, 0.201647), Z: (0.551825, 0.245256, -0.797081), O: (35.6, 0.7, 17.8)] fov 62.00 nebbia_viola 0.0
+PESO gola_giu     visibile 49 disegni 251k, ombre 34 disegni 323k, luci 10, con ombra 1  436 ms
+LUCE gola torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE gola torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE gola torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE gola torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE gola riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE gola gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE gola rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE gola rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE gola rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE gola sole LuceSole energia 5.625 portata 26.0 att 1.00 colore (1.0, 0.17, 0.035, 1.0) posto (42.91772, 0.6, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA gola [X: (0.764628, -0.0, 0.644472), Y: (-0.007039, 0.99994, 0.008352), Z: (-0.644434, -0.010923, 0.764582), O: (30.6, -0.1, 24.0)] fov 62.00 nebbia_viola 0.0
+PESO gola         visibile 118 disegni 616k, ombre 50 disegni 468k, luci 10, con ombra 1  930 ms
+LUCE gola_fine torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE gola_fine torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE gola_fine torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE gola_fine torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE gola_fine riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE gola_fine gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE gola_fine rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE gola_fine rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE gola_fine rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE gola_fine sole LuceSole energia 5.500 portata 26.0 att 1.00 colore (1.0, 0.17, 0.035, 1.0) posto (42.91772, 0.1, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA gola_fine [X: (-0.125438, 0.0, -0.992101), Y: (-0.12348, 0.992224, 0.015612), Z: (0.984387, 0.124463, -0.124463), O: (28.7, -0.5, 25.5)] fov 62.00 nebbia_viola 0.0
+PESO gola_fine    visibile 63 disegni 319k, ombre 56 disegni 571k, luci 10, con ombra 1  531 ms
+LUCE imbarco torce LuceTorcia energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (18.4, 1.05, -6.1)
+LUCE imbarco torce @OmniLight3D@219 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (36.6, 1.173762, 0.2)
+LUCE imbarco torce @OmniLight3D@240 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (30.6, 0.343546, 22.4)
+LUCE imbarco torce @OmniLight3D@256 energia 2.200 portata 6.5 att 1.30 colore (1.0, 0.36, 0.1, 1.0) posto (20.7, -0.729734, 24.9)
+LUCE imbarco riverbero RiverberoIngresso energia 1.800 portata 5.5 att 1.20 colore (1.0, 0.24, 0.05, 1.0) posto (3.3, 0.55, 3.1)
+LUCE imbarco gabbia LuceGabbia energia 1.600 portata 8.0 att 1.30 colore (1.0, 0.76, 0.5, 1.0) posto (7.092181, 2.84, 2.938345)
+LUCE imbarco rosse LuceRossa energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (30.43233, 2.73, 5.913823)
+LUCE imbarco rosse @OmniLight3D@327 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (34.25639, 0.88, 22.89016)
+LUCE imbarco rosse @OmniLight3D@328 energia 5.500 portata 7.0 att 1.80 colore (1.0, 0.035, 0.02, 1.0) posto (19.12265, -0.27, 27.78812)
+LUCE imbarco sole LuceSole energia 5.500 portata 26.0 att 1.00 colore (1.0, 0.17, 0.035, 1.0) posto (42.91772, 0.1, 9.142819)
+FORMATO 14 (384, 216)
+CAMERA imbarco [X: (0.393919, -0.0, -0.919145), Y: (-0.177622, 0.98115, -0.076124), Z: (0.901819, 0.193247, 0.386494), O: (21.6, -1.1, 27.0)] fov 62.00 nebbia_viola 0.0
+PESO imbarco      visibile 90 disegni 462k, ombre 0 disegni 0k, luci 10, con ombra 1  522 ms
+SCATTI RAPIDE: finito
+Killed

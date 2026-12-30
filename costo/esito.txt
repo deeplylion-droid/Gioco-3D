@@ -1,0 +1,1 @@
+costo: esce 137 in 271 s, 11.8 GB, 4 immagini, 0 errori di script
