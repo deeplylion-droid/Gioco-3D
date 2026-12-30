@@ -537,6 +537,7 @@ func _leggi_salvataggio(percorso: String) -> Dictionary:
 ## Un'istantanea di una versione vecchia portata a [constant SAVE_VERSION] (una copia: l'originale non cambia). Quelle già
 ## a posto, più nuove o senza versione tornano com'erano. Dalla 1 (0.6.1 e prima): gli ordini dei checkpoint per 10.
 static func converti(data: Dictionary) -> Dictionary:
+	data = _senza_acqua_viva(data)
 	if int(data.get("version", 0)) != 1:
 		return data
 	var d := data.duplicate()
@@ -546,6 +547,22 @@ static func converti(data: Dictionary) -> Dictionary:
 	for fine in ORDINI_CAMBIATI:
 		if String(d.get("checkpoint", "")).ends_with(fine):
 			d["order"] = ORDINI_CAMBIATI[fine]
+	return d
+
+
+## L'acqua di lei, che dalla 0.7 alla 0.8.2 faceva luce nella tanica (il pigmento «lei»), adesso è acqua chiara.
+static func _senza_acqua_viva(data: Dictionary) -> Dictionary:
+	var miscugli := func(d: Dictionary) -> Array:
+		var m := [(d.get("player", {}) as Dictionary).get("water_mix", {})]
+		for o: Variant in (d.get("objects", {}) as Dictionary).values():
+			if o is Dictionary and (o as Dictionary).get("mix") is Dictionary:
+				m.append(o["mix"])
+		return m
+	if not (miscugli.call(data) as Array).any(func(m: Dictionary) -> bool: return m.has("lei")):
+		return data
+	var d := data.duplicate(true)
+	for m: Dictionary in miscugli.call(d):
+		m.erase("lei")
 	return d
 
 
