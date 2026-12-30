@@ -15,12 +15,12 @@ void vertex() {
 	float t = nave_moto.w;
 	vec3 q;
 	if (apre > 0.0) {
-		float h = lungo * mix(0.12, 1.0, pow(s.x, 0.5));
+		float h = lungo * mix(0.10, 1.0, pow(s.x, 0.85));      // più fitta vicino alla lampada
 		float r = apre * h * sqrt(s.y);
 		q = vec3(cos(s.z * TAU) * r, sin(s.z * TAU) * r, -h);
 	} else {
 		float c = s.y * 2.0 - 1.0;
-		q = lungo * mix(0.10, 1.0, sqrt(s.x)) * vec3(sqrt(1.0 - c * c) * vec2(cos(s.z * TAU), sin(s.z * TAU)), c);
+		q = lungo * mix(0.10, 1.0, pow(s.x, 0.85)) * vec3(sqrt(1.0 - c * c) * vec2(cos(s.z * TAU), sin(s.z * TAU)), c);
 	}
 	vec3 p = (lampada * vec4(q, 1.0)).xyz;
 	// scende piano e gira su se' stessa; arrivata in fondo ricomincia, sfumando
@@ -28,7 +28,7 @@ void vertex() {
 	p.y += (0.5 - giro) * 0.55;
 	p += 0.13 * vec3(sin(t * 0.29 + s.x * 40.0), 0.4 * sin(t * 0.21 + s.y * 40.0), sin(t * 0.25 + s.z * 40.0));
 	float d = distance(p, CAMERA_POSITION_WORLD);
-	float misura = 0.0036 * (0.6 + 0.9 * s.w);
+	float misura = 0.0042 * (0.5 + 1.1 * s.w * s.w);
 	float w = max(misura, 1.2 * d / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y));
 	VERTEX = (VIEW_MATRIX * vec4(p, 1.0)).xyz + vec3(VERTEX.xy * w * 2.0, 0.0);
 	NORMAL = vec3(0.0, 0.0, 1.0);
