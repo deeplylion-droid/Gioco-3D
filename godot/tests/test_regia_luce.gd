@@ -1,5 +1,6 @@
 extends Node
-## Il banco luci (RegiaLuce, ZonaLuce, SchedaLuce), il cuore di lei (LuceDiLei) e i ruoli delle luci (VarianteLuci).
+## L'immagine com'era nella 0.6.1 (RegiaLuce non tocca l'ambiente, LUT, fuoco lontano, vignettatura), il cuore di lei
+## (LuceDiLei), i ruoli delle luci e il 40% (LuciBianche).
 ## godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regia_luce.gd
 
 var _male := 0
@@ -20,13 +21,6 @@ func _aspetta(s: float) -> void:
 		await get_tree().process_frame
 
 
-func _scheda(esp: float, alto: Color) -> SchedaLuce:
-	var s := SchedaLuce.new()
-	s.esposizione = esp
-	s.alto = alto
-	return s
-
-
 func _run() -> void:
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
@@ -43,51 +37,29 @@ func _run() -> void:
 	mondo.add_child(cam)
 	cam.make_current()
 	cam.position = Vector3(0, 1, 50)
-	var esp0 := env.tonemap_exposure
-	var amb0 := env.ambient_light_energy
-	var fonte0 := env.ambient_light_source
 	await _aspetta(0.2)
-	_ok("senza zone non tocca niente", RegiaLuce.scheda() == null and is_equal_approx(env.tonemap_exposure, esp0) and env.ambient_light_source == fonte0)
-
-	var a := ZonaLuce.nuova(&"prova_a", AABB(Vector3(-5, 0, -5), Vector3(10, 4, 10)))
-	a.schede = {&"viva": _scheda(1.5, Color.BLUE), &"morta": _scheda(0.6, Color.RED), &"lei": _scheda(3.0, Color.WHITE)}
-	var b := ZonaLuce.nuova(&"prova_b", AABB(Vector3(-1, 0, 4), Vector3(2, 4, 8)))
-	b.schede = {&"viva": _scheda(2.5, Color.GREEN)}
-	mondo.add_child(a)
-	mondo.add_child(b)
+	var prima := _ambiente(env)
+	mondo.add_child(ZonaLuce.nuova(&"interni", AABB(Vector3(-5, 0, -5), Vector3(10, 4, 10))))
 	cam.position = Vector3(0, 1, 0)
-	await _aspetta(0.1)
-	_ok("dopo un salto la scheda vale subito", RegiaLuce.zona == &"prova_a" and is_equal_approx(env.tonemap_exposure, 1.5))
-	_ok("il riempimento ha un verso, dal cielo", env.ambient_light_source == Environment.AMBIENT_SOURCE_SKY and env.sky != null)
-	for i in 30:
-		cam.position.z += 0.17
-		await get_tree().process_frame
-	_ok("fra due zone vince la più piccola", RegiaLuce.zona == &"prova_b")
-	var mezzo := env.tonemap_exposure
-	_ok("passando la porta si sfuma (%.2f)" % mezzo, mezzo > 1.5 and mezzo < 2.5)
-	await _aspetta(2.5)
-	_ok("in due secondi si arriva", is_equal_approx(env.tonemap_exposure, 2.5))
-	RegiaLuce.imposta_fattore(&"prova", 0.5)
-	RegiaLuce.buio = 1.25
-	await _aspetta(0.1)
-	_ok("il fattore e la manopola", is_equal_approx(env.tonemap_exposure, 1.0))
-	RegiaLuce.imposta_fattore(&"prova", 1.0)
-	RegiaLuce.buio = 1.0
-
-	cam.position = Vector3(0, 1, 0)
-	await _aspetta(0.2)
+	await _aspetta(1.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
-	await _aspetta(3.3)
-	_ok("dopo il blackout la zona è morta", RegiaLuce.stato == &"morta" and is_equal_approx(env.tonemap_exposure, 0.6))
-	RegiaLuce.imposta_stato(&"prova_a", &"viva", 0.0)
+	await _aspetta(1.0)
+	_ok("nessuno riscrive l'ambiente: né entrando in una zona né al blackout", _ambiente(env) == prima)
+	_ok("l'esposizione è quella del file", is_equal_approx(env.tonemap_exposure, 1.0) and env.ambient_light_source == Environment.AMBIENT_SOURCE_COLOR)
+	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
+	var lut := env.adjustment_color_correction as ImageTexture3D
+	_ok("la LUT di serie è «Notte fredda», 32 per lato, a 8 bit", Grafica.GRADING[int(Grafica.valore("color_grading"))] == "Notte fredda"
+			and lut != null and lut.get_width() == 32 and lut.get_format() == Image.FORMAT_RGB8)
+	var attr := cam.attributes as CameraAttributesPractical
+	_ok("il fuoco lontano comincia a 14 m", attr != null and attr.dof_blur_far_enabled and is_equal_approx(attr.dof_blur_far_distance, 14.0))
+	_ok("la Lente a riposo è spenta", not Grafica.lente.visible)
+	Lente.palpebre(0.5, 0.0)
 	await _aspetta(0.1)
-	_ok("la regia mette lo stato, subito", is_equal_approx(env.tonemap_exposure, 1.5))
-	RegiaLuce.imposta_stato(&"prova_a", &"", 0.0)
-	RegiaLuce.fissa(_scheda(4.0, Color.WHITE), 0.0)
+	_ok("e si accende quando una scena la chiede", Grafica.lente.visible)
+	Lente.palpebre(0.0, 0.0)
 	await _aspetta(0.1)
-	_ok("una scheda fissa per una scena", is_equal_approx(env.tonemap_exposure, 4.0))
-	RegiaLuce.libera(0.0)
-	await _aspetta(0.1)
+	_ok("poi si rispegne", not Grafica.lente.visible)
+	_ok("la vignettatura a riposo è leggera", Grafica._vignetta.stretta < 0.01)
 
 	# lei
 	var chi := Node3D.new()
@@ -108,7 +80,7 @@ func _run() -> void:
 		LuceDiLei.segnala(chi, 1.0, Vector3(1, 2, 3))
 		await get_tree().process_frame
 	_ok("addosso: 140 (%d in 6 s)" % colpi[0], absi(colpi[0] - 14) <= 1 and LuceDiLei.punto == Vector3(1, 2, 3))
-	_ok("con lei vicina la scheda «lei»", is_equal_approx(env.tonemap_exposure, 3.0))
+	_ok("e la vignettatura si stringe (%.2f)" % Grafica._vignetta.stretta, Grafica._vignetta.stretta > 0.85)
 	LuceDiLei.trattieni(chi, true)
 	await _aspetta(1.0)
 	_ok("trattiene il fiato: il rosa si ferma", LuceDiLei.battito == 0.0)
@@ -165,9 +137,10 @@ func _run() -> void:
 	var morte_in_lista: Array = RegiaLuce._sfoltite.keys().filter(func(id: int) -> bool: return not is_instance_id_valid(id))
 	_ok("liberate, escono dall'elenco (%d)" % morte_in_lista.size(), morte_in_lista.is_empty())
 
-	RegiaLuce.attiva = false
-	await _aspetta(0.1)
-	_ok("spenta, tutto torna com'era", is_equal_approx(env.tonemap_exposure, esp0) and is_equal_approx(env.ambient_light_energy, amb0) and env.ambient_light_source == fonte0)
-	RegiaLuce.attiva = true
 	print("REGIA LUCE: %s" % ("tutto bene" if _male == 0 else "%d controlli falliti" % _male))
 	get_tree().quit(1 if _male else 0)
+
+
+## Quello che RegiaLuce riscriveva: esposizione, contrasto, luce ambiente, nebbia.
+func _ambiente(e: Environment) -> Array:
+	return [e.tonemap_exposure, e.tonemap_agx_contrast, e.ambient_light_source, e.ambient_light_color, e.ambient_light_energy, e.volumetric_fog_density, e.sky]

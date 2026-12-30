@@ -70,9 +70,6 @@ func _prepara() -> void:
 			if crea_gi:
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
-	var z := ZonaLuce.nuova(&"interni", _zona)
-	add_child(z)
-	z.global_transform = Transform3D.IDENTITY
 
 
 ## Il freddo della sala pompe passa dal vetro della porta a metà corridoio e cade sul pavimento, proprio dove si cammina:

@@ -46,6 +46,8 @@ const NOMI_COLORATI := ["giallo", "gialla", "rosa", "rosso", "rossa", "verde", "
 
 ## Il fattore delle luci bianche adesso (1 = piene).
 var fattore := 1.0
+## Solo per le prove (tests/luce/bilancio.gd): tutte le lampade per tanto.
+var prova := 1.0
 
 var _luci: Array[Light3D] = []
 var _materiali: Array[BaseMaterial3D] = []
@@ -183,7 +185,7 @@ func applica() -> void:
 		if not is_instance_valid(l):
 			_luci.remove_at(i)
 			continue
-		var f := _fattore_di(l)
+		var f := _fattore_di(l) * prova
 		if is_equal_approx(f, 1.0):
 			continue
 		_base_luci.append([l, l.light_energy])
@@ -197,41 +199,32 @@ func applica() -> void:
 			continue
 		_base_materiali.append([m, m.emission_energy_multiplier])
 		m.emission_energy_multiplier *= fattore
-	# solo il rimbalzo cotto con le lampade accese (gli interni): negli altri la luce delle lampade, già ridotta, entra dal
-	# vivo, e tagliare il volume intero spegneva due volte anche il rosso, il rosa e la tempesta
 	var gi_visti := {}
 	for i in range(_gi.size() - 1, -1, -1):
 		if not is_instance_valid(_gi[i]):
 			_gi.remove_at(i)
 			continue
 		var d := _gi[i].data
-		if d and not gi_visti.has(d) and (not RegiaLuce.attiva or d.resource_path.contains("/interni/")):
+		if d and not gi_visti.has(d):
 			gi_visti[d] = true
 			_base_gi.append([d, d.energy])
 			d.energy *= fattore
 
 
-## Per quanto si moltiplica la luce [param l]: le bianche delle lampade per [member fattore]; quelle della regia (la meta
-## "ruolo_luce" di RegiaLuce) per il guadagno del loro ruolo nella scheda di adesso, e solo le pratiche, le lampade che si
-## vedono, anche per [member fattore]. Con la meta "luce_piena" (i fulmini) non si tocca; con "luce_cuore" (0..1) batte col cuore di lei.
+## Per quanto si moltiplica la luce [param l]: le bianche delle lampade per [member fattore]. Quelle della regia (la meta
+## "ruolo_luce" di RegiaLuce: chiave, contro, accento) hanno l'energia che si vede, e non si toccano; le pratiche sono lampade
+## come le altre. Con la meta "luce_piena" (i fulmini) non si tocca; con "luce_cuore" (0..1) batte col cuore di lei.
 func _fattore_di(l: Light3D) -> float:
 	if l.has_meta(&"luce_piena"):
 		return 1.0
 	# le luci di lei battono tutte insieme: la meta dice quanto ne resta fra un colpo e l'altro
 	if l.has_meta(&"luce_cuore"):
 		return LuceDiLei.pulsa(float(l.get_meta(&"luce_cuore")), 1.0)
-	# il lampo del risveglio: torna la corrente, ogni lampada è piena
-	if RegiaLuce.attiva and GameState.luci == GameState.Luci.FLASH:
+	if l.get_meta(&"ruolo_luce", &"pratica") != &"pratica":
 		return 1.0
-	var f := 1.0
-	if RegiaLuce.attiva and l.has_meta(&"ruolo_luce"):
-		var r: StringName = l.get_meta(&"ruolo_luce")
-		f = RegiaLuce.guadagno(r)
-		if r != &"pratica":
-			return f
 	if not is_bianca(l.light_color) or _esclusa(l) or _nome_colorato(l.name):
-		return f
-	return f * fattore
+		return 1.0
+	return fattore
 
 
 ## Dopo il disegno: le basi (gli script trovano sempre i loro valori).

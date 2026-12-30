@@ -80,7 +80,7 @@ var _luna_di_scena: Array = []
 func _process(_delta: float) -> void:
 	if cielo == null:
 		var env := get_viewport().find_world_3d().environment
-		if env and env.sky and env.sky.sky_material is ShaderMaterial and (env.sky.sky_material as ShaderMaterial).shader != RegiaLuce.CIELO:
+		if env and env.sky and env.sky.sky_material is ShaderMaterial:
 			cielo = env.sky.sky_material
 	var t: TempestaNave = RegiaLuce.tempesta
 	intensita = t.intensita
