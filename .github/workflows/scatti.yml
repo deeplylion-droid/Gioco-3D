@@ -31,15 +31,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # (prima solo il poco che serve a decidere: chi riusa un giro non scarica i 2 GB del gioco)
           filter: blob:none
           sparse-checkout: |
-            godot
             tools
-            docs/tecnico
-            docs/visione/bilanci
-            docs/release
-            assets_src/audio
-            assets_src/superfici/memoria
+            godot/tests
             .github
 
       - name: I lavori
@@ -58,12 +54,16 @@ jobs:
           if [ -n "$R" ]; then
             B=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$R" --jq .head_sha)
             git fetch -q --depth 1 --filter=blob:none origin "$B"
-            git diff --name-only --diff-filter=d "$B" HEAD -- godot tools > /home/runner/cambiati.txt
-            git diff --name-only --diff-filter=D "$B" HEAD -- godot tools > /home/runner/sopra/tolti.txt
-            tar -cf /home/runner/sopra/sopra.tar -T /home/runner/cambiati.txt
+            # (senza i nomi cambiati: cercarli scaricherebbe i file)
+            git diff --no-renames --name-only --diff-filter=d "$B" HEAD -- godot tools > /home/runner/cambiati.txt
+            git diff --no-renames --name-only --diff-filter=D "$B" HEAD -- godot tools > /home/runner/sopra/tolti.txt
+            if [ -s /home/runner/cambiati.txt ]; then
+              xargs -d '\n' git archive --format=tar -o /home/runner/sopra/sopra.tar HEAD -- < /home/runner/cambiati.txt
+            fi
             echo "riuso il giro $R (${B::8}): $(wc -l < /home/runner/cambiati.txt) file cambiati, $(wc -l < /home/runner/sopra/tolti.txt) tolti"
             echo "da=$R" >> "$GITHUB_OUTPUT"
           else
+            git sparse-checkout set godot tools docs/tecnico docs/visione/bilanci docs/release assets_src/audio assets_src/superfici/memoria .github
             echo "da=$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
           fi
 
