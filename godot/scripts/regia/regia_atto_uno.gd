@@ -8,7 +8,6 @@ extends Node3D
 
 var sala: Node3D
 var interni: Node3D
-var _nello_stanzino := 0.0
 var _sigla_da := -1.0
 var _paperelle: Array[Node3D] = []
 var _paperella_t := 0.0
@@ -80,115 +79,16 @@ func _g() -> Player:
 	return g if g and is_instance_valid(g) else null
 
 
-# --- Interni (1-7) ---------------------------------------------------------------------------
+# --- Interni (3) -------------------------------------------------------------------------------
 
+## Spogliatoi, lava-piedi e stanzino sono quelli della 0.6.1 e lì non succede altro (l'autore, 30 dicembre). Resta il corridoio.
 func _interni() -> void:
-	const FV := PuntoRegista.Sguardo.FUORI_VISTA
-	# 1. il gancio vuoto: un fischietto non c'è più, il cordino dondola ancora
-	var fischietto := _trova(interni, "fischietto_2")
-	if fischietto:
-		var cordino := _cordino(fischietto.global_position)
-		var p := _punto(&"stanzino_fischietto", fischietto.global_position, 1.0, 9.0, FV)
-		p.condizione = func(): return _g().has_item(&"zaino_pompa")
-		p.partito.connect(func():
-			fischietto.visible = false
-			cordino.visible = true
-			_dondola(cordino, 0.5, 5.0))
-		if Regista.visto(&"stanzino_fischietto"):
-			fischietto.visible = false
-			cordino.visible = true
-	# 2. la radio
-	var radio := _trova(interni, "radio")
-	if radio:
-		var p := _punto(&"stanzino_radio", radio.global_position + Vector3.UP * 0.15, 0.8, 6.0, FV, 0.6)
-		p.condizione = func(): return _nello_stanzino > 25.0
-		p.suono = &"radio_tre_note"
 	# 3. qualcosa annusa la fessura della porta dove è scappato lo squalo
 	var porta := _trova(interni, "porta_tagliafuoco")
 	if porta:
 		var p := _punto(&"spogliatoi_annusa", porta.global_position + Vector3(0.35, 0.12, 0.0), 0.5, 3.2)
 		p.suono = &"squalo_annusa"
 		p.suono_db = -6.0
-	# 4. una doccia sola si riapre, calda, mentre esci
-	var docce: Array = interni.get(&"_docce") if interni.get(&"_docce") is Array else []
-	if docce.size() >= 4:
-		var doccia := docce[3] as Node3D
-		var p := _punto(&"spogliatoi_doccia", doccia.global_position + Vector3.DOWN * 1.0, 2.0, 9.0, FV, 1.2)
-		p.condizione = func(): return bool(interni.get(&"_docce_fatte")) and not bool(interni.get(&"docce_aperte"))
-		p.partito.connect(func():
-			doccia.set(&"always_on", true)
-			await get_tree().create_timer(6.0, false).timeout
-			if is_instance_valid(doccia) and not bool(interni.get(&"docce_aperte")):
-				doccia.set(&"always_on", false))
-	# 5. l'armadietto che ha sbattuto è di nuovo chiuso
-	var anta := _trova(interni, "armadietto_sbatte_anta")
-	if anta:
-		var chiusa := anta.transform
-		var p := _punto(&"spogliatoi_armadietto", anta.global_position + Vector3(-0.2, 1.1, 0.0), 1.5, 12.0, FV, 8.0)
-		p.condizione = func(): return bool(interni.get(&"_armadietto_fatto")) and not anta.transform.is_equal_approx(chiusa) and not Vista.vede(anta)
-		p.partito.connect(func(): anta.transform = chiusa)
-	# 6. la grata dell'aria si chiude da dentro, poi zampette che se ne vanno
-	var grata := _trova(interni, "grata_aerazione")
-	if grata:
-		var p := _punto(&"spogliatoi_grata", grata.global_position + Vector3(0.15, -0.2, 0.0), 1.2, 4.5)
-		p.partito.connect(func():
-			Audio.suona(&"anta_chiude", grata)
-			var t := create_tween()
-			t.tween_property(grata, ^"rotation:z", 0.0, 0.72).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			t.tween_interval(0.9)
-			t.tween_callback(func(): Audio.suona(&"zampette_condotto", grata.global_position + Vector3(-0.8, 0.0, 0.0), -3.0)))
-		if Regista.visto(&"spogliatoi_grata"):
-			grata.rotation.z = 0.0
-	# 7. mentre sei nella vasca lava-piedi i neon muoiono dietro di te, dal più lontano; se ti volti si fermano. Da lì non si torna
-	# indietro, e le luci rosse restano: la strada non si spegne mai
-	var neon: Array[Node3D] = []
-	for nome in ["neon_corridoio_2_neon", "neon_spogliatoi_1_neon"]:
-		var n := _trova(interni, nome)
-		if n and n.has_method(&"spegni"):
-			neon.append(n)
-	if neon.size() == 2:
-		var p := _punto(&"lavapiedi_neon", neon[1].global_position, 6.0, 16.0, FV, 0.8)
-		p.condizione = func(): return _g().global_position.z < 28.8 and _g().global_position.z > 25.2
-		p.partito.connect(func():
-			for n in neon:
-				while is_instance_valid(n) and Vista.vede(n):
-					if not is_inside_tree():
-						return
-					await get_tree().create_timer(0.2, false).timeout
-				if is_instance_valid(n):
-					n.call(&"spegni")
-				if not is_inside_tree():
-					return
-				await get_tree().create_timer(2.4, false).timeout)
-
-
-## Il cordino rimasto sul gancio: un nastrino sottile, pronto e nascosto.
-func _cordino(gancio: Vector3) -> Node3D:
-	var perno := Node3D.new()
-	perno.name = "CordinoVuoto"
-	add_child(perno)
-	perno.global_position = gancio + Vector3(0.0, 0.035, 0.0)
-	var m := MeshInstance3D.new()
-	var t := TorusMesh.new()
-	t.inner_radius = 0.047
-	t.outer_radius = 0.050
-	t.rings = 24
-	t.ring_segments = 6
-	m.mesh = t
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.55, 0.07, 0.06)
-	mat.roughness = 0.85
-	m.material_override = mat
-	# (un anello di corda appeso: stretto e lungo)
-	m.basis = Basis(Vector3.RIGHT, PI * 0.5).scaled(Vector3(0.42, 1.6, 1.0))
-	m.position = Vector3(0.0, -0.078, 0.004)
-	perno.add_child(m)
-	perno.visible = false
-	return perno
-
-
-func _dondola(n: Node3D, quanto: float, secondi: float) -> void:
-	create_tween().tween_method(func(k: float): if is_instance_valid(n): n.rotation.z = quanto * sin(k * secondi * TAU * 1.15) * pow(1.0 - k, 1.6), 0.0, 1.0, secondi)
 
 
 # --- Sala e piscina (8-16) --------------------------------------------------------------------
@@ -405,11 +305,6 @@ func _colpi() -> void:
 	var ricordo := RicordoSala.new()
 	ricordo.sala = sala
 	add_child(ricordo)
-	if interni:
-		var orme := ColpoOrme.new()
-		orme.name = "Colpo1Orme"
-		orme.id = &"orme"
-		add_child(orme)
 	var girata := ColpoGirata.new()
 	girata.name = "Colpo2Girata"
 	girata.id = &"si_e_girata"
@@ -459,8 +354,6 @@ func _process(delta: float) -> void:
 	var g := _g()
 	if g == null or not Regista.attivo:
 		return
-	if Regista.zona and Regista.zona.id == &"stanzino":
-		_nello_stanzino += delta
 	if int(Audio.conteggio.get(&"sigla_rovinata", 0)) > 0 and _sigla_da < 0.0:
 		_sigla_da = 0.0
 	if _sigla_da >= 0.0:
