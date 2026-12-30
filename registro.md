@@ -1344,3 +1344,13 @@ Alla ripartenza, nell'ordine:
 - Ordine di unione previsto: prestazioni (cura), interfaccia, regole, stanze (senza il commit «[ponte]»), sala, luce, scena, rapide.
 - All'autore mandati due fogli, torre e tunnel, col buio di prima.
 
+### 30 dicembre, 23:40 UTC — unioni fatte e decisioni
+
+- `lavoro/misto` = 2be1ff356: dentro interfaccia (36 schermate su 38 identiche al pixel alla 0.6.1) e la cura delle ombre (torre da 7.300 disegni d'ombra a 0, immagine uguale), luci bianche a un terzo del tempo.
+- Prossime: regole (mani via, lancia, morti, suoni; getto con l'aspetto della 0.6.1 e la mira nuova), poi stanze, sala, luce, rapide, scena, caricamento.
+- **Lei torna con l'aspetto della 0.6.1** in tutto il gioco: capelli rosa, occhio senza pupilla nera, campana di vetro, tentacoli approvati dall'autore; scheletro e gesti nuovi restano. Nel titolo la statua vecchia. Nelle zone nuove il petto resta coperto.
+- **Squalo**: scheletro nuovo finito (146 ossa, f9bc1c758 su `lavoro/squalo-scheletro`), foglio delle pose mandato all'autore; animazioni in lavorazione, a quattro zampe, video prima di metterlo nel gioco.
+- Sala: superata la vasca i tubi si spengono uno alla volta alle spalle (4 tubi e 5 rosse, come nelle foto che gli sono piaciute).
+- Approvati da me: torre, tunnel, fiume, rapide di giorno, stazione, corridoio dei camerini, deposito. Da finire: sala pompe, camera delle onde, corridoio del risveglio, camerini, notte delle rapide.
+- Da chiedere all'autore in una pagina sola: infermeria e pozze (nuove o com'erano), polvere nella luce e ombre più vere, video dello squalo.
+
