@@ -1,0 +1,168 @@
+::group::verde  1533 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa)
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+MISURA il motore e i globali sono pronti    21135 ms
+MISURA il titolo c'è                       119821 ms (da qui   94418) fotogramma più lungo  94417, nero di fila  94417
+MISURA il titolo, primo fotogramma         121210 ms
+MISURA il titolo si vede tutto             145117 ms (da qui   23907) fotogramma più lungo   8643, nero di fila  96144
+MISURA nuova partita: lo spot parte          6093 ms (da qui    6092) fotogramma più lungo   2080, nero di fila   2080
+MISURA la schermata di caricamento          18044 ms (da qui   11949) fotogramma più lungo  11869, nero di fila   2162
+MISURA la sala è entrata                   573749 ms (da qui  555705) fotogramma più lungo 263830, nero di fila 266802
+MISURA il gioco si comincia a vedere       948933 ms (da qui  375181) fotogramma più lungo 158350, nero di fila 589897
+MISURA il gioco si vede tutto             1062792 ms (da qui  113858) fotogramma più lungo  47064, nero di fila      0
+MISURA: finito
+ERROR: 70 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 1 shaders of type SkyShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 2 shaders of type CanvasShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 4 shaders of type ParticlesShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 11 RIDs of type "StorageBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 146 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 187 RIDs of type "IndexArray" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 187 RIDs of type "IndexBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 19 RIDs of type "VertexArray" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 132 RIDs of type "VertexBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 280 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 933 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 537 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 6 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 56 RID allocations of type 'N10RendererRD11MeshStorage4MeshE' were leaked at exit.
+ERROR: 146 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 77 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: 158 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N24RendererCameraAttributes16CameraAttributesE' were leaked at exit.
+ERROR: 5 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced27FontAdvancedLinkedVariationE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+
+MEMORIA della macchina: al minimo 1443 MB liberi, swap fino a 17920 MB
+::endgroup::
+::group::verde    18 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), prima volta
+godot --headless --path godot --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     1667 ms
+MISURA il titolo c'è                         2134 ms (da qui     192) fotogramma più lungo    275, nero di fila    192
+MISURA il titolo si vede tutto               4494 ms (da qui    2360) fotogramma più lungo      7, nero di fila    413
+MISURA nuova partita: lo spot parte           919 ms (da qui     919) fotogramma più lungo     22, nero di fila     43
+MISURA la schermata di caricamento           1074 ms (da qui     153) fotogramma più lungo    117, nero di fila    198
+MISURA la sala è entrata                    10466 ms (da qui    9392) fotogramma più lungo   2541, nero di fila   2578
+MISURA il gioco si comincia a vedere        10710 ms (da qui     244) fotogramma più lungo     38, nero di fila   2815
+MISURA il gioco si vede tutto               12132 ms (da qui    1422) fotogramma più lungo      8, nero di fila      0
+MISURA: finito
+WARNING: 1069 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 534 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 6 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 139 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 72 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 56 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 155 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N24RendererCameraAttributes16CameraAttributesE' were leaked at exit.
+ERROR: 5 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced27FontAdvancedLinkedVariationE' were leaked at exit.
+
+::endgroup::
+::group::verde    14 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), seconda volta
+godot --headless --path godot --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     1242 ms
+MISURA il titolo c'è                         1523 ms (da qui      85) fotogramma più lungo    196, nero di fila     85
+MISURA il titolo si vede tutto               3882 ms (da qui    2359) fotogramma più lungo      7, nero di fila    305
+MISURA nuova partita: lo spot parte           916 ms (da qui     915) fotogramma più lungo     19, nero di fila     39
+MISURA la schermata di caricamento           1042 ms (da qui     125) fotogramma più lungo     87, nero di fila    165
+MISURA la sala è entrata                     7052 ms (da qui    6010) fotogramma più lungo   2081, nero di fila   2119
+MISURA il gioco si comincia a vedere         7295 ms (da qui     243) fotogramma più lungo     37, nero di fila   2356
+MISURA il gioco si vede tutto                8717 ms (da qui    1422) fotogramma più lungo      8, nero di fila      0
+MISURA: finito
+WARNING: 1069 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 534 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 6 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 139 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 72 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 56 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 155 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N24RendererCameraAttributes16CameraAttributesE' were leaked at exit.
+ERROR: 5 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced27FontAdvancedLinkedVariationE' were leaked at exit.
+
+::endgroup::
+::group::verde    14 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), terza volta
+godot --headless --path godot --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     1237 ms
+MISURA il titolo c'è                         1527 ms (da qui      85) fotogramma più lungo    205, nero di fila     85
+MISURA il titolo si vede tutto               3887 ms (da qui    2360) fotogramma più lungo      7, nero di fila    306
+MISURA nuova partita: lo spot parte           915 ms (da qui     915) fotogramma più lungo     18, nero di fila     39
+MISURA la schermata di caricamento           1040 ms (da qui     123) fotogramma più lungo     85, nero di fila    164
+MISURA la sala è entrata                     7110 ms (da qui    6070) fotogramma più lungo   2078, nero di fila   2119
+MISURA il gioco si comincia a vedere         7353 ms (da qui     243) fotogramma più lungo     38, nero di fila   2356
+MISURA il gioco si vede tutto                8774 ms (da qui    1421) fotogramma più lungo      8, nero di fila      0
+MISURA: finito
+WARNING: 1069 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 534 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 6 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 139 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 72 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 56 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 155 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N24RendererCameraAttributes16CameraAttributesE' were leaked at exit.
+ERROR: 5 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced27FontAdvancedLinkedVariationE' were leaked at exit.
+
+::endgroup::
+TEST: 4 verdi, 0 rossi, 26.3 minuti
