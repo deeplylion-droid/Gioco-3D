@@ -53,6 +53,44 @@ func _colpi(v: Array[float]) -> int:
 	return peggio
 
 
+## Le lampade d'emergenza accese: [quante rosse, la gabbia].
+func _emergenza() -> Array:
+	return [z.guscio._rosse.filter(func(l: OmniLight3D) -> bool: return l.visible and l.light_energy > 1.0).size(), z.guscio._gabbia.visible]
+
+
+## Di giorno: da ogni passo della strada si vede almeno una lampada accesa, e fra una e l'altra non ci sono mai più di sedici metri.
+func _lampade() -> void:
+	check(_emergenza() == [3, true], "tre rosse e la gabbia della pedana, accese %s" % [_emergenza()])
+	var luci: Array = [z.guscio._gabbia]
+	luci.append_array(z.guscio._rosse)
+	luci.append_array(z.guscio._luci_torce)
+	var vive := luci.filter(func(l: OmniLight3D) -> bool: return l.visible).map(func(l: OmniLight3D) -> Vector3: return l.global_position)
+	var strada := PackedVector3Array([Vector3(8.6, 0.6, 0.6)])
+	for s in ["R1", "R2", "R3", "R4", "R5"]:
+		strada.append(PiantaRapide.scoglio(s))
+	for s in ["ALTA", "BASSA", "GOLA"]:
+		strada.append_array(PiantaRapide.strada(s))
+	var ciechi := []
+	for q in strada:
+		var occhi := z.to_global(q + Vector3.UP * 1.6)
+		if not vive.any(func(v: Vector3) -> bool: return z.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(occhi, v, Layers.WORLD)).is_empty()):
+			ciechi.append(q.snapped(Vector3.ONE * 0.1))
+	check(ciechi.is_empty(), "da ogni passo della strada (%d) se ne vede almeno una; ciechi %s" % [strada.size(), ciechi])
+	var lontane := 0.0
+	for v: Vector3 in vive:
+		var vicina := INF
+		for w: Vector3 in vive:
+			if w != v:
+				vicina = minf(vicina, Vector2(w.x - v.x, w.z - v.z).length())
+		lontane = maxf(lontane, vicina)
+	check(lontane < 16.0, "la più sola ne ha un'altra a %.1f m" % lontane)
+	# appese davvero: dietro ogni lampada c'è la roccia, o il palo
+	var vuote := []
+	for l: Node3D in z.guscio.find_children("Lampada*", "Node3D", false, false):
+		vuote.append([String(l.name), snappedf(z.guscio.global_position.distance_to(l.global_position), 0.1)])
+	check(vuote.size() == 4, "appese: %s" % [vuote])
+
+
 func _al(q: Vector3, mira: Vector3) -> void:
 	p.teleport(q)
 	p.look_at_point(mira)
@@ -90,6 +128,8 @@ func _run() -> void:
 	for q in z.tubo.linea:
 		basso = minf(basso, q.y - z.guscio.a_terra(q.x, q.z, q.y - 0.1))
 	check(z.tubo.discese.size() == 4 and z.tubo.linea.size() > 8, "il tubo ha %d giunti e scende a %d pozze" % [z.tubo.linea.size(), z.tubo.discese.size()])
+	print("Le lampade")
+	_lampade()
 	print("L'orma")
 	z.lezione.fatta = true
 	_al(PiantaRapide.scoglio("R2") + Vector3.UP * 0.15, PiantaRapide.scoglio("R3"))
@@ -135,7 +175,7 @@ func _run() -> void:
 	check(forte > 1.5 and lucine > 2.5, "prima di cadere il sole cresce (%.2f) e le lucine che restano sono tutte accese" % forte)
 	check(_colpi(luce) <= 3, "il tremito: al più %d colpi di luce in un secondo" % _colpi(luce))
 	await passi(45)
-	check(z.guscio._m_lucine.all(func(m: StandardMaterial3D) -> bool: return m.emission_energy_multiplier < 0.01) and not z.sole.luce.visible, "tre quarti di secondo dopo è tutto spento")
+	check(z.guscio._m_lucine.all(func(m: StandardMaterial3D) -> bool: return m.emission_energy_multiplier < 0.01) and not z.sole.luce.visible and _emergenza() == [0, false], "tre quarti di secondo dopo è tutto spento, le rosse e la gabbia comprese")
 	var ultimo := 0.0
 	var posa := 0.0
 	for i in 150:
@@ -144,8 +184,10 @@ func _run() -> void:
 			ultimo = z.sole._lampo
 			posa = z.sole._sagoma.z
 	check(ultimo > 0.9 and posa > 1.5, "nel nero l'ultimo lampo: è in piedi")
-	print("Il faro caduto prova a ripartire")
 	z.giro.set_physics_process(false)
+	z.giro._notte(5.1)
+	check(_emergenza() == [3, false], "con la corrente del cratere tornano le tre rosse, la gabbia della pedana no")
+	print("Il faro caduto prova a ripartire")
 	z.sole.metti(SoleFinto.SU_DI_NUOVO, 1.0)
 	await passi(3)
 	check(not z.sole.luce.visible and z.sole._prova == 0.0, "caduto, è spento: nessuna luce")

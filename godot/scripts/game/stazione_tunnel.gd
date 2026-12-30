@@ -608,11 +608,18 @@ func _fai_lanterna(dove: Vector3) -> void:
 	_lanterna.light_color = Color(1.0, 0.70, 0.36)
 	_lanterna.light_energy = LUCE
 	_lanterna.omni_range = 7.0
-	_lanterna.omni_attenuation = 1.6
+	_lanterna.omni_attenuation = 1.5
 	_lanterna.shadow_enabled = true
 	_lanterna.set_meta(&"risveglio_ignora", true)
 	n.add_child(_lanterna)
 	_lanterna.position.y = 0.11
+	# la polvere nella pozza di luce: fuori di lì non si vede, perché non c'è niente che la accenda
+	var pv := Pulviscolo.new()
+	pv.name = "Pulviscolo"
+	pv.volume = Vector3(3.6, 2.4, 3.6)
+	pv.densita = 1.6
+	n.add_child(pv)
+	pv.position.y = -0.4
 	# da fuori, dal mare, un alone caldo: la campana si vede da lontano, dal vetro prima (dentro non c'è)
 	var ma := StandardMaterial3D.new()
 	ma.resource_name = "alone_stazione"
@@ -658,7 +665,7 @@ func _fai_lanterna(dove: Vector3) -> void:
 
 
 ## Quanto accende la lanterna: si vede il 40%, come tutte le bianco-calde. Fa una pozza sotto di sé e basta.
-const LUCE := 2.2
+const LUCE := 3.6
 const ACCESA := 1.15
 ## Appesa sopra la vasca con la sua catena, col fondo a tanto dal pavimento (lì sotto non ci si passa).
 const LANTERNA_Y := 1.72
@@ -891,8 +898,8 @@ func _segnaposti() -> void:
 	var z := ZonaNebbiaViola.new()
 	z.name = "NebbiaViolaStazione"
 	z.quota = Y
-	z.aria = 0.25
-	z.alone = 0.7
+	z.aria = 0.10
+	z.alone = 0.2
 	for q: AABB in [AABB(Vector3(MX - FONDA - 0.2, Y - 0.4, CZ - LUNGA - 0.2), Vector3(FONDA + 0.5, CIMA + 0.6, LUNGA * 2.0 + 0.4)),
 			AABB(Vector3(MX, Y - 0.4, 54.2), Vector3(5.0, 2.8, 12.6))]:
 		var cs := CollisionShape3D.new()

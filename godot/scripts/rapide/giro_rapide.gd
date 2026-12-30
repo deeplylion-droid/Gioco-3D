@@ -400,7 +400,7 @@ func _nastro_e_balcone() -> void:
 	_luce_uscita = OmniLight3D.new()
 	_luce_uscita.name = "LuceUscita"
 	_luce_uscita.light_color = Color(1.0, 0.76, 0.50)
-	_luce_uscita.light_energy = 0.8
+	_luce_uscita.light_energy = 1.6
 	_luce_uscita.omni_range = 11.0
 	_luce_uscita.omni_attenuation = 1.3
 	_luce_uscita.position = Vector3(0.55, 3.62 + 2.45, -7.08)
@@ -557,8 +557,8 @@ func _notte(s: float) -> void:
 		zona.sole.lampeggia(SoleFinto.POSA_IN_PIEDI)
 	if s > CRATERE and _una(&"cratere"):
 		Audio.suona(&"cratere_apre", luce_lava)
-	# (con la corrente del cratere tornano anche le rosse d'emergenza)
-	zona.guscio.rosse(smoothstep(CRATERE + 0.5, CRATERE + 0.6, s))
+	# (il faro cadendo si porta via tutte le lampade: è il nero. Con la corrente del cratere tornano le rosse, la gabbia della pedana no)
+	zona.guscio.rosse(smoothstep(CRATERE + 0.5, CRATERE + 0.6, s), 0.0)
 	_rossa_nastro.visible = s > CRATERE + 0.5
 	var k := smoothstep(CRATERE, CRATERE + 0.7, s) * (0.85 + 0.15 * sin(s * 7.0) * sin(s * 3.1))
 	luce_lava.visible = k > 0.01

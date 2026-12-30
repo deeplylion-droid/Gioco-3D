@@ -140,7 +140,7 @@ func _giorno(q: float) -> void:
 	for l: Light3D in [z.giro.luce_lava, z.giro.luce_bocca, z.giro.luce_gola, z.giro._luce_uscita]:
 		l.visible = false
 	if z.guscio.has_method(&"rosse"):
-		z.guscio.call(&"rosse", 0.0)
+		z.guscio.call(&"rosse", 1.0)
 		(z.giro.get(&"_rossa_nastro") as Light3D).visible = false
 	z.giro._lapilli.emitting = false
 	for w in z.giro._acque:
@@ -181,7 +181,7 @@ func _scatta(n: String, cart: String) -> void:
 	if viola:
 		viola.disabled = not di_notte
 	if n in ["vacanza", "orme_in", "porta", "curva", "pedana"]:
-		z.guscio.accendi_lucine(RapideGioco.LUCINE_DI_GIORNO)
+		z.guscio.accendi_lucine(1.0 if ieri else float(z.get(&"LUCINE_DI_GIORNO")))
 	if n.begins_with("tra"):
 		z.traghetto.fase = [0, 0, 0, TraghettoRapide.Fase.SPINGE, TraghettoRapide.Fase.OFFRE, TraghettoRapide.Fase.VIAGGIO][int(n.get_slice("_", 1))]
 		z.traghetto._t = v[3]
@@ -215,6 +215,10 @@ func _scatta(n: String, cart: String) -> void:
 	if not Grafica.nebbia_viola.in_zona():
 		Grafica.nebbia_viola.quanto = 0.0
 	Grafica.aggiorna_environment()
+	await _fotografa(n, v, prova, cart)
+
+
+func _fotografa(n: String, v: Array, prova: bool, cart: String) -> void:
 	RenderingServer.render_loop_enabled = true
 	await RenderingServer.frame_post_draw            # (il primo costruisce le pipeline: non conta per il tempo)
 	var t := Time.get_ticks_msec()
@@ -241,7 +245,12 @@ func _ogni(n: String, v: Array, prova: bool) -> void:
 		z.fenicotteri.a_braccio(v[0], 0.0)
 	elif n.begins_with("giro") or n.begins_with("nastro"):
 		z.giro.metti(v[3])
-		z.guscio.accendi_lucine(1.0 if v[3] > 21.6 and v[3] < 27.9 else 0.0)
+		var festa: bool = v[3] > 21.6 and v[3] < 27.9
+		z.guscio.accendi_lucine(1.0 if festa else 0.0)
+		if festa:
+			z.guscio.fuoco(1.0)
+			for f in z.guscio.fiamme:
+				f.set_instance_shader_parameter(&"aria", 1.0)
 		var e := z.to_local(z.giro.posto()) + Vector3.UP * 1.6
 		var gt := z.giro.gommone.transform
 		var m := gt * Vector3(0, 0.95, 2.2)

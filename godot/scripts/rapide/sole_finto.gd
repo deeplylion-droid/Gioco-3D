@@ -15,10 +15,12 @@ const QUOTE := {&"inizio": 5.0, &"pedana": 4.2, &"passata_a": 3.2, &"bivio": 1.8
 const DISCO := 3.9
 ## La brace: quanto accende (piena col sole alto, poi sempre meno), fin dove, di che colore. Il colpo del faro caduto è appena più forte della
 ## brace bassa: dura un secondo, ed è l'unica luce che c'è.
-const LUCE := 5.0
-const LUCE_BASSA := 3.2
-const LUCE_PROVA := 4.0
+const LUCE := 8.0
+const LUCE_BASSA := 5.5
+const LUCE_PROVA := 5.0
 const PORTATA := 26.0
+## Nel colpo la luce arriva dappertutto, fino alla terrazza.
+const PORTATA_PROVA := 46.0
 const ROSSO := Color(1.0, 0.28, 0.06)
 const ROSSO_BASSO := Color(1.0, 0.17, 0.035)
 const PERNO := 12.0
@@ -235,6 +237,10 @@ func _applica() -> void:
 	luce.light_color = ROSSO.lerp(ROSSO_BASSO, smoothstep(0.0, 0.9, o))
 	luce.light_energy = lerpf(LUCE, LUCE_BASSA, o) * forza if notte < 0.5 else LUCE_PROVA * _prova
 	luce.visible = luce.light_energy > 0.01
+	# (la portata si tocca solo quando cambia: a ogni cambio l'ombra si ridisegna)
+	var fin_dove := PORTATA if notte < 0.5 else PORTATA_PROVA
+	if luce.spot_range != fin_dove:
+		luce.spot_range = fin_dove
 	# (nel colpo la tela si rivede tutta, per un secondo)
 	var acceso := maxf(forza, _prova)
 	var buio := notte * (1.0 - _prova)
