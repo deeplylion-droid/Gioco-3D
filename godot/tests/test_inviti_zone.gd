@@ -1,9 +1,8 @@
 extends Node
-## Il giro dei disegni dei comandi nelle zone vere (collaudo della 0.6.0: le rotelle della cassaforte dell'infermeria
-## non avevano né disegno né tasto, perché stanno sotto lo Sportello e il test le costruiva figlie dirette). Carica le
-## zone con oggetti da usare, aspetta che i loro script le abbiano montate (_ready, gli oggetti fatti da codice) e per
-## OGNI Interactable abilitato con un testo non vuoto vuole un disegno non vuoto (DisegniComandi.disegno).
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_disegni_zone.gd [zona]
+## Il giro degli inviti nelle zone vere: carica le zone con oggetti da usare, aspetta che i loro script le abbiano montate (_ready, gli
+## oggetti fatti da codice) e per OGNI Interactable abilitato con un testo vuole che l'interfaccia lo scriva a parole, «[E]  testo», e
+## che il testo ci sia anche in inglese.
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_inviti_zone.gd [zona]
 
 const ZONE := {
 	"interni": "res://scenes/interni/interni.tscn",
@@ -18,14 +17,14 @@ const ZONE := {
 	"sala": "res://scenes/sala_principale.tscn",
 }
 
-## Le zone che da sole non hanno oggetti da usare (lì si controlla solo che non ci sia niente senza disegno).
+## Le zone che da sole non hanno oggetti da usare.
 const SENZA := ["tecnici", "pozze", "tunnel"]
 
 var _passed := 0
 var _failed := 0
 
 
-## Chi usa le cose, senza niente in tasca (la keycard che manca ha il suo disegno).
+## Chi usa le cose, senza niente in tasca (la keycard che manca ha il suo testo).
 class Usatore extends Node:
 	func has_item(_id: StringName) -> bool:
 		return false
@@ -52,6 +51,11 @@ func _run() -> void:
 			solo = a
 	var chi := Usatore.new()
 	add_child(chi)
+	Tasti.nota(InputEventKey.new())
+	var hud := Hud.new()
+	add_child(hud)
+	await get_tree().process_frame
+	var inglese := TranslationServer.get_translation_object("en")
 	for z: String in ZONE:
 		if solo != "" and z != solo:
 			continue
@@ -71,7 +75,7 @@ func _run() -> void:
 		var visti := 0
 		for n in scena.find_children("*", "Interactable", true, false):
 			var it := n as Interactable
-			if OS.has_environment("DISEGNI_ELENCO"):
+			if OS.has_environment("INVITI_ELENCO"):
 				print("    %s enabled=%s prompt=«%s»" % [scena.get_path_to(it), it.enabled, it.get_prompt(chi)])
 			if not it.enabled or not it.is_inside_tree():
 				continue
@@ -79,13 +83,12 @@ func _run() -> void:
 			if testo == "":
 				continue
 			visti += 1
-			var d := DisegniComandi.disegno(it, chi)
-			# (per i testi di GRUPPI il disegno dev'essere proprio il loro, non uno qualunque)
-			var chiave := String(it.get(&"prompt"))
-			var giusto: bool = d != "" and DisegniComandi.texture(d) != null
-			if DisegniComandi.GRUPPI.has(chiave) and not (it is LettoreTessera):
-				giusto = giusto and d == DisegniComandi.GRUPPI[chiave]
-			check(giusto, "%s: %s «%s» → %s" % [z, scena.get_path_to(it), testo, d if d != "" else "NIENTE"])
+			hud.call(&"_on_target_changed", it)
+			var scritto := hud.invito()
+			# (l'invito lo chiede chi gioca, col giocatore vero: qui l'interfaccia non ne ha uno, e il testo può essere un altro, come per la keycard)
+			check(scritto.begins_with("[E]  ") and scritto.length() > 5, "%s: %s «%s»" % [z, scena.get_path_to(it), scritto])
+			check(String(inglese.get_message(testo)) != "", "%s: «%s» c'è anche in inglese" % [z, testo])
+			hud.call(&"_on_target_changed", null)
 		# (la stanza delle pozze e il tunnel non hanno niente da usare con E; i tecnici da soli nemmeno: le loro porte
 		# sono nella sala)
 		check(visti > 0 or z in SENZA, "%s: oggetti da usare trovati: %d" % [z, visti])

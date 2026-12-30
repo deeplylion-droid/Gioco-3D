@@ -98,8 +98,8 @@ file = "test_inviti_a_parole.gd"
 
 
 [[test]]
-nome = "Disegni dei comandi (ogni testo ha il suo disegno, le rotelle della cassaforte vera sotto lo Sportello, la keycard che manca) e il giro delle zone vere (ogni oggetto da usare ha il suo disegno) — test_disegni_zone"
-file = "test_disegni_zone.gd"
+nome = "Inviti a parole nelle zone vere (ogni oggetto da usare scrive cosa fa, e c'è anche in inglese)"
+file = "test_inviti_zone.gd"
 
 [[test]]
 nome = "Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)"
