@@ -1,0 +1,4 @@
+# riusa 52838082110
+# Gli interni della 0.8.2 dalle camere di com-era, nella loro posizione dentro la sala (spostati di -9,7 0 40,9).
+interni-luce || scatti_luce.gd | zona=interni cartella={} viste=11.5,1.6,39.55,91.409,-1.643;-2.9,1.6,37.65,3.270,-2.939;0,1.6,29.5,-0.868,-3.468;1.8,1.6,32.35,-93.865,-9.190 stati=viva
+interni-luce-scesa || scatti_luce_scesa.gd | zona=interni cartella={} viste=11.5,1.6,39.55,91.409,-1.643;-2.9,1.6,37.65,3.270,-2.939;0,1.6,29.5,-0.868,-3.468;1.8,1.6,32.35,-93.865,-9.190 stati=viva
