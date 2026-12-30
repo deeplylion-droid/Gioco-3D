@@ -20,7 +20,9 @@ const SERVE := 0.85
 ## I secondi fra una volta e l'altra: se serve, e al più se non serve.
 const PRESTO := 0.5
 const TARDI := 6.0
-## I due quadranti si svuotano a meno di tanti ms l'uno dall'altro (il mezzo secondo del motore, shadow_atlas_realloc_tolerance_msec).
+## I due quadranti si svuotano a meno di tanti ms l'uno dall'altro (il mezzo secondo del motore, shadow_atlas_realloc_tolerance_msec). A
+## fotogrammi più lenti di così, sul renderer software, si svuotano insieme: qualche luce si scambia di posto, e la sua ombra è un filo più
+## fine o più grossa.
 const SUBITO_DOPO := 400
 ## I posti di un quadrante per ogni voce di Viewport.PositionalShadowAtlasQuadrantSubdiv.
 const POSTI := [0, 1, 4, 16, 64, 256, 1024]
@@ -33,8 +35,8 @@ var servite := 0
 var inutili := 0
 var _vista: RID
 var _ultimo := 0
+var _ultimo_ms := 0
 var _da_svuotare: Array[int] = []   # i quadranti, uno per fotogramma
-var _svuotato := 0
 var _di_fila := 0
 var _meno := 0
 var _prima := 0
@@ -73,12 +75,11 @@ func _process(delta: float) -> void:
 	_ultimo = Engine.get_frames_drawn()
 	var n := RenderingServer.viewport_get_render_info(_vista, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW,
 			RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+	var ora := Time.get_ticks_msec()
+	var durata := ora - _ultimo_ms
+	_ultimo_ms = ora
 	if not _da_svuotare.is_empty():
-		# (troppo tardi: chi ha preso posto nel fotogramma prima ne cerca già un altro, e le luci si scambierebbero di posto)
-		if Time.get_ticks_msec() - _svuotato < SUBITO_DOPO:
-			_svuota(_da_svuotare.pop_front())
-		else:
-			_da_svuotare.clear()
+		_svuota(_da_svuotare.pop_front())
 		return
 	if _guarda > 0:
 		_guarda -= 1
@@ -110,8 +111,10 @@ func _process(delta: float) -> void:
 		_meno = 1 << 30
 		_guarda = DOPO
 		_da_svuotare = _quadranti_piccoli()
-		if not _da_svuotare.is_empty():
+		while not _da_svuotare.is_empty():
 			_svuota(_da_svuotare.pop_front())
+			if durata < SUBITO_DOPO:
+				break
 
 
 ## I quadranti dell'atlante coi posti più piccoli dei più grandi, dal più fitto.
@@ -131,4 +134,3 @@ func _svuota(q: int) -> void:
 	var posti: int = POSTI[get_viewport().get_positional_shadow_atlas_quadrant_subdiv(q)]
 	RenderingServer.viewport_set_positional_shadow_atlas_quadrant_subdivision(_vista, q, 0)
 	RenderingServer.viewport_set_positional_shadow_atlas_quadrant_subdivision(_vista, q, posti)
-	_svuotato = Time.get_ticks_msec()
