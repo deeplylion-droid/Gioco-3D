@@ -1,0 +1,1 @@
+condotte-si: esce 0 in 486 s, 10.4 GB, 4 immagini, 0 errori di script
