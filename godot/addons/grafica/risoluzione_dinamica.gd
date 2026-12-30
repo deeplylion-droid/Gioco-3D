@@ -1,26 +1,28 @@
 class_name RisoluzioneDinamica
 extends Node
-## La risoluzione che si adatta da sola: se la scheda video non ce la fa il gioco scende di un gradino, se avanza tempo risale
-## (coordinatore, 25 dicembre, per la 0.8.0: chi ha già giocato non rifà la prova di QualitaAutomatica, e le zone sono più
-## pesanti di prima). Non tocca le scelte del giocatore e non si salva: mette solo una riduzione sopra (Grafica.riduzione).
+## La risoluzione che si adatta da sola: se in un punto la scheda video non ce la fa il gioco scende di un gradino, e passato il momento
+## risale. È una rete per i momenti brutti, non un modo di stare su un preset troppo alto (quello lo sceglie QualitaAutomatica, e chi non ce la
+## fa sta su "medio"): mai sotto 0,77, e gli effetti non li tocca. Non tocca le scelte del giocatore e non si salva: mette solo una
+## riduzione sopra (Grafica.riduzione).
 ## - Conta il tempo della scheda video, mediato su circa un secondo; se il driver non lo dà (0) non fa niente.
 ## - Mai durante caricamenti, pausa, prova della qualità, schermo nero o scena senza giocatore: lì si ricomincia da capo.
 ## - Il cambio aspetta fino a [constant ATTESA_MOMENTO] s un momento in cui non si nota: lo sguardo che gira in fretta.
-## - Se è appena risalita e deve riscendere, non riprova per [constant RIPOSO] s: niente avanti e indietro.
+## - Risale quando al gradino sopra il fotogramma ci starebbe: il tempo di adesso per i punti in più che ci sarebbero da disegnare. Se dopo
+##   essere risalita deve riscendere, non riprova per [constant RIPOSO] s: niente avanti e indietro.
 
-const SOGLIA_SU_MS := 22.0       ## sopra: si scende
-const SOGLIA_GIU_MS := 10.0      ## sotto: si può risalire
+const SOGLIA_SU_MS := 19.0       ## sopra: si scende
+const CI_STA_MS := 15.0          ## se al gradino sopra il fotogramma costerebbe meno di così: si risale
 const TEMPO_SCENDE := 4.0
-const TEMPO_RISALE := 40.0
+const TEMPO_RISALE := 12.0
 const FRA_DUE_CAMBI := 15.0
 const ATTESA_MOMENTO := 6.0
-const RIPOSO := 300.0
+const RIPOSO := 120.0
 ## Quanto dopo una risalita una discesa vuol dire «non doveva risalire».
 const RISALITA_SBAGLIATA := 60.0
 ## Dopo un caricamento, una pausa o un cambio: il tempo di assestarsi, che non conta.
 const ASSESTAMENTO := 1.0
-const SCALE := [0.85, 0.77, 0.67]
-const NITIDEZZA := {0.85: 0.25, 0.77: 0.28, 0.67: 0.3}
+const SCALE := [0.85, 0.77]
+const NITIDEZZA := {0.85: 0.25, 0.77: 0.28}
 ## Lo sguardo che gira in fretta (gradi al secondo).
 const GIRA := 110.0
 
@@ -67,35 +69,26 @@ func _scelta_cambiata(chiave: String, _v: Variant) -> void:
 	_vai(0)
 
 
-## Si comincia dal gradino [param g] (la prova di QualitaAutomatica): 2 è 0,77 e 3 è 0,67, anche se il preset parte già più in basso.
-func parti_da(g: int) -> void:
-	_calcola_gradini()
-	var quale := 0
-	if g > 0:
-		for i in gradini.size():
-			if is_equal_approx(float(gradini[i].get("scala_rendering", 1.0)), SCALE[g - 1]):
-				quale = i
-				break
-	_vai(quale)
-
-
-## Ogni gradino è tutta la riduzione da mettere sopra le scelte del giocatore: prima la risoluzione, poi gli effetti.
+## Ogni gradino è tutta la riduzione da mettere sopra le scelte del giocatore.
 func _calcola_gradini() -> void:
 	gradini = [{}]
-	var r := {}
 	for s: float in SCALE:
 		if s < float(Grafica.valore("scala_rendering")) - 0.01:
-			r = r.duplicate()
-			r["scala_rendering"] = s
+			var r := {"scala_rendering": s}
 			if int(Grafica.valore("upscaler")) == 0:
 				r["upscaler"] = 1
 				r["nitidezza_fsr"] = NITIDEZZA[s]
 			gradini.append(r)
-	for e in [["ssil", 0], ["ssr", 1], ["nebbia", 0]]:
-		if int(Grafica.valore(e[0])) > int(e[1]):
-			r = r.duplicate()
-			r[e[0]] = e[1]
-			gradini.append(r)
+
+
+## Quanto costerebbe al gradino sopra un fotogramma che adesso costa [param ms]: come i punti da disegnare. Le ombre e i triangoli non
+## crescono con la risoluzione, quindi è una stima prudente.
+func previsto(ms: float) -> float:
+	if gradino == 0:
+		return ms
+	var ora := float(gradini[gradino]["scala_rendering"])
+	var su := float((gradini[gradino - 1] as Dictionary).get("scala_rendering", Grafica.valore("scala_rendering")))
+	return ms * (su / ora) * (su / ora)
 
 
 func _process(delta: float) -> void:
@@ -122,7 +115,7 @@ func passo(delta: float, ms: float, momento: bool) -> void:
 		return
 	_media = ms if _media < 0.0 else lerpf(_media, ms, 1.0 - exp(-delta))
 	_sopra = _sopra + delta if _media > SOGLIA_SU_MS else 0.0
-	_sotto = _sotto + delta if _media < SOGLIA_GIU_MS else 0.0
+	_sotto = _sotto + delta if previsto(_media) < CI_STA_MS else 0.0
 	var verso := 0
 	if _sopra >= TEMPO_SCENDE and gradino < gradini.size() - 1:
 		verso = -1
