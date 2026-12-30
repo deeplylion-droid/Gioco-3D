@@ -144,21 +144,25 @@ static func materiale(nome: String, base: String, tinta: Color, metri: float, ru
 
 ## Un pavimento bagnato a chiazze (shaders/scena/bagnato.gdshader), con le stesse texture di [method materiale]. [param acqua]: 0 asciutto,
 ## 0,5 una chiazza ogni tanto. Come le piastrelle degli interni: la riga della lampada sta nell'acqua, non sul pavimento.
-static func bagnato(nome: String, base: String, tinta: Color, metri: float, acqua := 0.5, ruvido := 0.9) -> ShaderMaterial:
+static func bagnato(nome: String, base: String, tinta: Color, metri: float, acqua := 0.5, ruvido := 0.9, colate := 0.0) -> ShaderMaterial:
 	if _materiali.has(nome):
 		return _materiali[nome]
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
 	m.shader = preload("res://shaders/scena/bagnato.gdshader")
-	m.set_shader_parameter(&"colore", load(base + "_col.jpg"))
-	m.set_shader_parameter(&"rilievo", load(base + "_nrm.jpg"))
-	var rgh := "%s_met-%s_rgh.jpg" % [base, base.get_file()]
-	m.set_shader_parameter(&"ruvido", load(rgh if ResourceLoader.exists(rgh) else base + "_rgh.jpg"))
+	# (i nomi delle texture di prima: interni, sala, vasche. La ruvidità sta sempre nel verde)
+	for q: Array in [[&"colore", ["_col.jpg", "_albedo.jpg"]], [&"rilievo", ["_nrm.jpg", "_normal.jpg"]],
+			[&"ruvido", ["_met-%s_rgh.jpg" % base.get_file(), "_rgh.jpg", "_orm.jpg", "_orh.jpg"]]]:
+		for fine: String in q[1]:
+			if ResourceLoader.exists(base + fine):
+				m.set_shader_parameter(q[0], load(base + fine))
+				break
 	m.set_shader_parameter(&"rumore", load(RUMORE))
 	m.set_shader_parameter(&"tinta", tinta)
 	m.set_shader_parameter(&"metri", metri)
 	m.set_shader_parameter(&"acqua", acqua)
 	m.set_shader_parameter(&"ruvidezza", ruvido)
+	m.set_shader_parameter(&"colate", colate)
 	_materiali[nome] = m
 	return m
 
@@ -190,21 +194,15 @@ static func assi_calpestate() -> ShaderMaterial:
 static func assi_nere() -> StandardMaterial3D:
 	return materiale("assi_nere", TI + "legno_panca", Color(0.30, 0.22, 0.19), 1.6, 0.65)
 
-const LAMIERA := Color(0.040, 0.047, 0.036)
-const CEMENTO := Color(0.124, 0.109, 0.098)
-const FERRO := Color(0.055, 0.052, 0.049)      # (piu' scuro della media di prima: col rilievo nuovo prende piu' luce)
+const FERRO := Color(0.055, 0.052, 0.049)
 
-## Lamiera, cemento e ferro vengono dalla pelle della nave (addons/superfici): niente texture proprie nel pacchetto. Le tinte sono
-## il colore medio che si vedeva prima. Senza pelle resta la tinta unita.
-static func _pelle(ricetta: String, tinta: Color, ruvido: float, metallo := 0.0) -> Material:
-	var m := Superfici.materiale(ricetta, "quinte", {"tinta": tinta})
-	return m if m else colore("nudo_" + ricetta, tinta, ruvido, metallo)
+## Lamiera e cemento sono quelli delle stanze di prima, con l'acqua che cola. (Dalla pelle della nave, addons/superfici, i muri neri del teatro
+## costavano due terzi del fotogramma: prova «costo» di tests/squadre/scena/scatti_scena.gd.)
+static func lamiera() -> ShaderMaterial:
+	return bagnato("lamiera_muro", TI + "lamiera_petrolio", Color(0.52, 0.46, 0.49), 2.0, 0.2, 0.85, 0.8)
 
-static func lamiera() -> Material:
-	return _pelle("lamiera_petrolio", LAMIERA, 0.8)
-
-static func cemento() -> Material:
-	return _pelle("cemento", CEMENTO, 0.9)
+static func cemento() -> ShaderMaterial:
+	return bagnato("cemento_muro", TI + "cemento", Color(0.50, 0.46, 0.43), 2.0, 0.6, 0.95, 0.7)
 
 ## La moquette rossa, fradicia: quasi nera dove l'acqua ristagna.
 static func moquette() -> ShaderMaterial:
@@ -234,8 +232,8 @@ static func nylon() -> StandardMaterial3D:
 static func ottone() -> StandardMaterial3D:
 	return colore("ottone", Color(0.62, 0.43, 0.18), 0.35, 0.85)
 
-static func ferro() -> Material:
-	return _pelle("metallo_grezzo", FERRO, 0.5, 0.7)
+static func ferro() -> StandardMaterial3D:
+	return colore("ferro_grezzo", FERRO, 0.5, 0.7)
 
 static func nero() -> StandardMaterial3D:
 	return colore("nero", Color(0.03, 0.028, 0.03), 0.9)
