@@ -25,8 +25,12 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	var arg := OS.get_cmdline_user_args()
 	var quante := int(arg[1]) if arg.size() > 1 else 60
+	# (una scena ci vuole: i rumori della nave cominciano a contare quando cambia)
+	var scena := Node3D.new()
+	get_tree().root.add_child(scena)
+	get_tree().current_scene = scena
 	var p: Player = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
-	add_child(p)
+	scena.add_child(p)
 	p.set_physics_process(false)
 	await _passi(10)
 	GameState.player = p
