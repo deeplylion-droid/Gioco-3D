@@ -1,0 +1,3 @@
+# Gli interni della 0.8.2 dalle camere di com-era: screenshots_interni.gd sulla 0.8.2 non finisce, questo disegna solo i fotogrammi che servono.
+interni-luce || scatti_luce.gd | zona=interni cartella={} viste=21.200,1.6,-1.350,91.409,-1.643;6.800,1.6,-3.250,3.270,-2.939;9.700,1.6,-11.400,-0.868,-3.468;11.500,1.6,-8.550,-93.865,-9.190 stati=viva
+interni-luce-scesa || scatti_luce_scesa.gd | zona=interni cartella={} viste=21.200,1.6,-1.350,91.409,-1.643;6.800,1.6,-3.250,3.270,-2.939;9.700,1.6,-11.400,-0.868,-3.468;11.500,1.6,-8.550,-93.865,-9.190 stati=viva
