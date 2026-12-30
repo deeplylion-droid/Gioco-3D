@@ -59,6 +59,14 @@
    "res://addons/grafica/ombre_vere.gd": {
     "accesa": true
    }
+  },
+  "lei_vicina": {
+   "LampadaCantiere": {
+    "visible": false
+   },
+   "lei": {
+    "vicina": 1.0
+   }
   }
  },
  "tecnici": {
@@ -88,20 +96,16 @@
  "infermeria": {
   "a": {
    "LuceLumino": {
-    "light_energy": "x2.0",
-    "omni_range": 6.5
+    "light_energy": 0.7,
+    "omni_range": 7.0,
+    "omni_attenuation": 0.8
    }
   },
   "b": {
    "LuceLumino": {
-    "light_energy": "x3.5",
-    "omni_range": 8.0
-   },
-   "luce@1.6,2.4,2.9": {
-    "light_energy": "x1.4"
-   },
-   "luce@2.9,2.3,-1.05": {
-    "light_energy": "x1.4"
+    "light_energy": 1.1,
+    "omni_range": 8.0,
+    "omni_attenuation": 0.7
    }
   }
  },
@@ -114,6 +118,11 @@
   "ombre": {
    "res://addons/grafica/ombre_vere.gd": {
     "accesa": true
+   }
+  },
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
    }
   }
  }

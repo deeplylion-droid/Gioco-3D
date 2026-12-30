@@ -10,7 +10,8 @@ extends Node
 ##         (con *), o luce@x,y,z la lampada più vicina": {"proprietà": valore, o "x0.5" per moltiplicare quello di adesso}}}}.
 ##         «shader:nome» è un parametro del materiale, «chiama:funzione» la chiama col valore (e non si torna indietro);
 ##         «nome/luci» sono le lampade dentro quel nodo;
-##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po').
+##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
+##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
@@ -20,7 +21,8 @@ const PARTI := preload("res://tests/collaudo/parti_sala.gd")
 const CAMERE := {
 	"interni": {"corridoio": [Vector3(11.5, 0, 39.55), Vector3(-0.7, 1.25, 39.85)], "corridoio_meta": [Vector3(3.0, 0, 39.6), Vector3(-9.0, 1.3, 39.7)],
 			"spogliatoi": [Vector3(-2.9, 0, 37.65), Vector3(-3.4, 1.15, 28.9)], "lavapiedi": [Vector3(0, 0, 29.5), Vector3(0.1, 1.2, 22.9)],
-			"stanzino": [Vector3(1.8, 0, 32.35), Vector3(5.5, 1.0, 32.6)]},
+			"stanzino": [Vector3(1.8, 0, 32.35), Vector3(5.5, 1.0, 32.6)],
+			"cabine": [Vector3(-10.75, 0, 38.0), Vector3(-10.6, 1.3, 29.0)]},
 	"sala": {"a_ingresso": [Vector3(0, 0, 19.2), Vector3(0, 1.9, 10)], "c_piscina_spiaggia": [Vector3(2, -0.15, -11), Vector3(-1, -1.6, 1.5)],
 			"d_area_bimbi": [Vector3(-12.5, 0, -4.5), Vector3(-12.3, 3.4, -15)]},
 	"buia": {"a_ingresso": [Vector3(0, 0, 19.2), Vector3(0, 1.9, 10)], "serranda": [Vector3(-15, 0, 19), Vector3(-6, 1.5, 4)],
@@ -119,6 +121,12 @@ func _variante(v: String) -> void:
 
 
 var _prima: Array = []      # [oggetto, proprietà, valore di prima, è un parametro dello shader]
+var _lei := 0.0
+
+
+func _process(_delta: float) -> void:
+	if _lei > 0.0 and get_viewport().get_camera_3d():
+		get_node(^"/root/LuceDiLei").call(&"segnala", self, _lei, get_viewport().get_camera_3d().global_position)
 
 
 func _rimetti() -> void:
@@ -129,9 +137,13 @@ func _rimetti() -> void:
 			else:
 				x[0].set(x[1], x[2])
 	_prima.clear()
+	_lei = 0.0
 
 
 func _metti(chi: String, che: Dictionary) -> void:
+	if chi == "lei":
+		_lei = che["vicina"]
+		return
 	var trovati := get_tree().root.find_children(chi.trim_suffix("/luci"), "", true, false)
 	if chi.ends_with("/luci"):      # (le lampade dentro i nodi trovati)
 		var dentro: Array[Node] = []
@@ -291,6 +303,7 @@ func _carica(zona: String) -> void:
 			await _fotogrammi(20)
 			(livello.find_child("LuciTecnici", true, false) as LookTecnici).imposta_stato(2 if zona == "tecnici_buio" else 0)
 		"interni":
+			Engine.set_meta(&"cabine_subito", true)      # (quelle dietro la porta stagna si caricano a richiesta)
 			var ps: RefCounted = PARTI.new()
 			livello = await ps.carica(get_tree(), ["Interni"], SALA, false)
 			p = ps.giocatore
