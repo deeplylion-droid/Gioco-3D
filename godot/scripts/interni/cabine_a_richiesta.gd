@@ -151,6 +151,12 @@ func _guarda_se_servono() -> void:
 	var vicino := DOVE.grow(0.3).has_point(q) or (q.z > -3.0 and q.distance_to(Vector3(0.0, q.y, -1.3)) < LONTANO)
 	if modello.visible != vicino:
 		modello.visible = vicino
+	# (e chi è qui dentro non vede gli spogliatoi e lo stanzino, che stanno dietro i muri: si spengono loro, con le loro otto lampade)
+	var qui := vicino and DOVE.has_point(q) and q.z < -2.4
+	for nome in [^"Spogliatoi", ^"Stanzino"]:
+		var s := _ambienti.get_node_or_null(nome) as Node3D
+		if s and s.visible == qui:
+			s.visible = not qui
 
 
 ## La Polaroid sul comodino dei due grandi, appoggiata alla lampada: si guarda e basta, non è fra le sedici da raccogliere.

@@ -135,12 +135,13 @@ func _process(delta: float) -> void:
 	var attivo: bool = _r.in_corso()
 	if attivo or _acceso or _dirada_t >= 0.0:
 		_fermi = 0
-		nebbia.visible = true
+		_si_vedono(true)
 	else:
-		# senza la scena (finita, o mai partita: una ripartenza, una partenza F9) il volume non serve
+		# senza la scena (finita, o mai partita: una ripartenza, una partenza F9) non servono né il volume né le tre luci a zero, una
+		# delle quali fa ombra
 		_fermi += 1
 		if _fermi > FOTOGRAMMI_PRONTA and nebbia.visible:
-			nebbia.visible = false
+			_si_vedono(false)
 	if attivo and not _acceso and _dirada_t < 0.0:
 		_acceso = true
 		_diradata = 0.0
@@ -181,6 +182,11 @@ func _process(delta: float) -> void:
 		if _diradata >= 1.0:
 			_mat.density = 0.0
 			_dirada_t = -1.0
+
+
+func _si_vedono(si: bool) -> void:
+	for n: Node3D in [nebbia, luce, bordo, riflesso]:
+		n.visible = si
 
 
 ## Quanto è diradata la nebbia (0 densa, 1 sparita); per i test.

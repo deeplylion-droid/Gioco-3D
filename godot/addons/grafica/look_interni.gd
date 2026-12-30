@@ -38,6 +38,10 @@ extends Node3D
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
 
+## La scatola con cui è stato cotto il rimbalzo di una stanza, quando il modello non la dice più da solo (nello spazio degli ambienti): il
+## condotto in fondo alle docce arrivava a x 0,55, adesso è più corto (tools/interni/accorcia_condotto.py).
+const SCATOLE_GI := {&"Spogliatoi": AABB(Vector3(0.55, -0.4, -20.74), Vector3(12.85, 3.5, 17.94))}
+
 var _ambienti: Node3D
 var _zona := AABB()
 var _dentro := false
@@ -66,6 +70,8 @@ func _prepara() -> void:
 	for stanza in _ambienti.get_children():
 		if stanza is Node3D:
 			var box := _aabb(stanza)
+			if SCATOLE_GI.has(stanza.name):
+				box = _ambienti.global_transform * (SCATOLE_GI[stanza.name] as AABB)
 			_zona = box if _zona.size == Vector3.ZERO else _zona.merge(box)
 			if crea_gi:
 				_crea_gi(stanza, box)
@@ -83,6 +89,7 @@ func _luce_dalla_porta() -> void:
 	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 5.0,
 			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 0.5})
 	_dalla_porta.name = "LuceDallaPorta"
+	KitInterni.ombra_da_vicino(_dalla_porta)
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
 	_dalla_porta.visible = RegiaLuce.attiva
 	if int(Grafica.valori["ombre"]) <= 0:

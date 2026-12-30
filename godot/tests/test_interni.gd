@@ -63,6 +63,8 @@ func _run() -> void:
 	Input.action_release(&"move_forward")
 	check(p.global_position.x < start.global_position.x - 0.5, "il giocatore cammina lungo il corridoio")
 
+	await _ombre_nel_corridoio()
+
 	print("Lo zaino sulla rastrelliera dello stanzino")
 	check(not p.water_pack.equipped, "si parte senza zaino")
 	var pack_node: Node3D = level.get_node("Zaino")
@@ -161,6 +163,38 @@ func _run() -> void:
 	print("")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
 	get_tree().quit(1 if _failed > 0 else 0)
+
+
+## Ogni lampada con l'ombra in più si paga in tutto il corridoio: la 0.6.1 ne mostrava tredici, la 0.8.2 venti.
+func _ombre_nel_corridoio() -> void:
+	print("Le lampade con l'ombra che si vedono dal corridoio")
+	var peggio := 0
+	var dove := ""
+	for x: float in [21.2, 18.5, 15.6, 13.0, 10.0, 7.0, 4.0, 1.5]:
+		for yaw: float in [PI / 2.0, -PI / 2.0]:
+			p.teleport(Vector3(x, 0.0, -1.3), yaw, 0.0)
+			await _frames(3)
+			var n := _ombre_in_vista(p.camera)
+			if n > peggio:
+				peggio = n
+				dove = "a x %.1f, verso %s" % [x, "ovest" if yaw > 0.0 else "est"]
+	check(peggio > 0 and peggio <= 13, "sono al più tredici (%d, %s)" % [peggio, dove])
+
+
+func _ombre_in_vista(cam: Camera3D) -> int:
+	var n := 0
+	var piani := cam.get_frustum()
+	for x in level.find_children("*", "Light3D", true, false):
+		var l := x as Light3D
+		if l is DirectionalLight3D or not l.shadow_enabled or not l.is_visible_in_tree():
+			continue
+		var r := l.get_param(Light3D.PARAM_RANGE)
+		var d := l.global_position.distance_to(cam.global_position)
+		if l.distance_fade_enabled and d > l.distance_fade_shadow + l.distance_fade_length:
+			continue
+		if piani.all(func(q: Plane) -> bool: return q.distance_to(l.global_position) < r):
+			n += 1
+	return n
 
 
 ## L'inizio con il mostro-squalo (scripts/interni/risveglio_squalo.gd), fatto girare davvero: la bocca
