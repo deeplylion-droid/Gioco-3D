@@ -173,14 +173,6 @@ func _regista() -> void:
 	check(&"/root/Regista" in GameState.get_tree().get_nodes_in_group(&"persist").map(func(n): return StringName(GameState.persist_key(n))),
 			"si salva coi checkpoint")
 
-	print("Smarrimento")
-	Regista.progresso(&"qui")
-	await _passi(12)
-	Regista.smarrimento = 74.5
-	await _passi(60)
-	check(Regista.smarrimento > 74.5, "chi gira a vuoto: il conto sale, e nessuno aiuta (l'autore, 30 dicembre)")
-	Regista.progresso(&"fatto")
-	check(Regista.smarrimento < 0.1, "un progresso lo azzera")
 	Regista.attivo = false
 
 

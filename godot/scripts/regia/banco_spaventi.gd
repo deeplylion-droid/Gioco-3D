@@ -107,8 +107,8 @@ class InGioco extends CanvasLayer:
 		if not _partito and _t > 2.0 and GameState.player and GameState.player.input_enabled:
 			_partito = true
 			Regista.prova(id)
-		_scritta.text = "%s  (F9 ancora, F10 il prossimo)\n%s   T %.1f   paura %.2f   noia %.2f   smarrito %d s\n%s" % [id,
-				Regista.Stato.keys()[Regista.stato], Regista.tensione, Regista.paura, Regista.noia, int(Regista.smarrimento),
+		_scritta.text = "%s  (F9 ancora, F10 il prossimo)\n%s   T %.1f   paura %.2f   noia %.2f\n%s" % [id,
+				Regista.Stato.keys()[Regista.stato], Regista.tensione, Regista.paura, Regista.noia,
 				Regista.zona.id if Regista.zona else &"-"]
 
 	func _unhandled_key_input(e: InputEvent) -> void:
