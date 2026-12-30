@@ -8,7 +8,7 @@ extends Node3D
 const CABINA := Vector3(2.4, 7.3, 23.2)
 const RITARDO := 0.35
 ## L'energia dei due fari sul fondale.
-const FONDALE := 14.0
+const FONDALE := 18.0
 
 var zona: Node3D
 ## Chi segue il faro: "lei", "giocatore", "punto".
@@ -214,7 +214,7 @@ func _muri_lavati() -> void:
 		o.name = "Lucernario"
 		o.position = q
 		o.light_color = Color(0.46, 0.60, 1.0)
-		o.light_energy = 1.3
+		o.light_energy = 2.3
 		o.omni_range = 14.0
 		o.omni_attenuation = 1.3
 		o.shadow_enabled = false
@@ -301,7 +301,7 @@ func _fai_sipario() -> void:
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).
 func _ripari() -> void:
 	# [dove, portata, energia, da dove pende o sporge]
-	for r in [[Vector3(0, 5.3, 25.6), 8.0, 2.6, Vector3(0, 5.3, 26.0)], [Vector3(-10.0, 3.6, 18.0), 6.0, 1.2, Vector3(-10.4, 3.6, 18.0)],
+	for r in [[Vector3(0, 5.3, 25.6), 8.0, 3.6, Vector3(0, 5.3, 26.0)], [Vector3(-10.0, 3.6, 18.0), 6.0, 1.2, Vector3(-10.4, 3.6, 18.0)],
 			[Vector3(8.0, 2.6, -20.2), 5.0, 1.4, Vector3(8.0, 0.30, -20.2)]]:
 		var o := OmniLight3D.new()
 		o.position = r[0]
@@ -511,30 +511,30 @@ func _scrivi() -> void:
 	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.93, 0.80), caldo)
 	var on := faro
 	spot.light_color = tinta
-	spot.light_energy = 4.8 * on * lerpf(0.35, 1.0, caldo)
+	spot.light_energy = 10.0 * on * lerpf(0.35, 1.0, caldo)
 	spot.visible = on > 0.01
 	cono.visible = on > 0.01
 	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
 	_mat_cono.set_shader_parameter("colore", tinta)
-	_mat_cono.set_shader_parameter("forza", 0.024 * on)      # (l'aria nel fascio scende col faro: 40%)
+	_mat_cono.set_shader_parameter("forza", 0.04 * on)      # (l'aria nel fascio scende col faro: 40%)
 	_lente.emission = tinta
 	_lente.emission_energy_multiplier = 14.0 * on
 	for c in _colorati:
 		c[0].light_energy = c[1] * corrente
 		c[0].visible = corrente > 0.01
-		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.026 * corrente * clampf(float(c[1]) / FONDALE, 0.0, 1.0))
+		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.036 * corrente * clampf(float(c[1]) / FONDALE, 0.0, 1.0))
 	for c in _lavati:
 		c[0].light_energy = 6.0 * c[1] * lerpf(0.25, 1.0, corrente)
 	for o in _ribalta:
-		o.light_energy = 2.6 * corrente
+		o.light_energy = 4.5 * corrente
 		o.visible = corrente > 0.01
 	var fila: bool = zona != null and zona.pubblico != null and zona.pubblico.in_piedi
 	_fila.visible = fila and corrente > 0.01
 	_fila.light_energy = 14.0 * corrente if fila else 0.0
-	riflesso.light_energy = move_toward(riflesso.light_energy, 1.5 * riflesso_a, 0.03)
+	riflesso.light_energy = move_toward(riflesso.light_energy, 3.5 * riflesso_a, 0.07)
 	riflesso.visible = riflesso.light_energy > 0.01
 	for o in _mare:
 		o.light_energy = move_toward(o.light_energy, 2.6 * mare, 0.02)
 		o.visible = o.light_energy > 0.01
-	_mat_ribalta.emission_energy_multiplier = 2.4 * corrente
-	_mat_sipario.set_shader_parameter("forza_luce", 0.05 + 0.70 * corrente)
+	_mat_ribalta.emission_energy_multiplier = 3.2 * corrente
+	_mat_sipario.set_shader_parameter("forza_luce", 0.05 + 1.0 * corrente)

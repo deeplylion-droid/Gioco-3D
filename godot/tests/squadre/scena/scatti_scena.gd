@@ -5,6 +5,7 @@ extends Node
 ## Uso (o una riga di tools/ci/scatti.txt):
 ##   ... --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/scatti_scena.gd <cartella> zona=camerini [viste=a,b]
 ## preset=alto, disegni=12, lancia=1, elenco=1 (le luci accese a ogni vista). I file: <vista>.jpg
+## costo=1: per ogni vista, quanto dura un fotogramma senza un pezzo per volta (sul renderer software: vale il confronto, non il valore).
 
 const OCCHI := 1.6
 
@@ -98,7 +99,61 @@ func _scatta(nome: String, v: Array) -> void:
 		await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.93)
 	_peso(nome)
+	if o.get("costo", "0") == "1":
+		await _costo(nome)
 	RenderingServer.render_loop_enabled = false
+
+
+## Un pezzo per volta si spegne, si disegna un fotogramma a vuoto e se ne misurano due.
+const PEZZI := ["tutto", "specchio", "acqua e specchio", "telo", "fasci", "muri", "luci", "nebbia volumetrica", "SSR SSAO SSIL"]
+
+
+func _costo(nome: String) -> void:
+	for k: String in PEZZI:
+		var spenti := _senza(k)
+		await RenderingServer.frame_post_draw
+		var da := Time.get_ticks_usec()
+		for i in 2:
+			await RenderingServer.frame_post_draw
+		print("COSTO %s, %s%s (%d): %.0f ms" % [nome, "" if k == "tutto" else "senza ", k, spenti.size(), (Time.get_ticks_usec() - da) / 2000.0])
+		for x: Array in spenti:
+			(x[0] as Object).set(x[1], x[2])
+
+
+## Spegne [param pezzo] e ritorna che cosa ha cambiato: [oggetto, proprietà, valore di prima].
+func _senza(pezzo: String) -> Array:
+	var via := []
+	var acque := zona.find_children("*", "WaterBody", true, false)
+	if pezzo.contains("specchio"):
+		for a in acque:
+			var x: Node = a.get(&"_planar")
+			if x:
+				via.append([x.get(&"viewport"), &"render_target_update_mode", SubViewport.UPDATE_DISABLED])
+	var nascosti := []
+	match pezzo:
+		"acqua e specchio": nascosti = acque
+		"telo": nascosti = zona.find_children("Telo", "Node3D", true, false) + zona.find_children("Schizzi_sipario", "Node3D", true, false)
+		"fasci": nascosti = zona.find_children("Nebbia_fascio*", "MeshInstance3D", true, false)
+		"luci": nascosti = zona.find_children("*", "Light3D", true, false)
+		"muri":
+			for n: String in ["Struttura*", "Sala_*", "Palco_*", "Passerella_*", "Platea_*", "Camerino_parato", "Corridoio_parato"]:
+				nascosti.append_array(zona.find_children(n, "MeshInstance3D", true, false))
+		"nebbia volumetrica", "SSR SSAO SSIL":
+			var amb := p.camera.environment
+			if amb == null:
+				amb = (radice.find_children("*", "WorldEnvironment", true, false)[0] as WorldEnvironment).environment
+			for q: StringName in ([&"volumetric_fog_enabled"] if pezzo.begins_with("nebbia") else [&"ssr_enabled", &"ssao_enabled", &"ssil_enabled"]):
+				if amb.get(q):
+					via.append([amb, q, false])
+	for n: Node3D in nascosti:
+		if n.visible:
+			via.append([n, &"visible", false])
+	# si applica, e al posto del valore nuovo si tiene il vecchio
+	for x: Array in via:
+		var prima: Variant = (x[0] as Object).get(x[1])
+		(x[0] as Object).set(x[1], x[2])
+		x[2] = prima
+	return via
 
 
 func _peso(nome: String) -> void:
