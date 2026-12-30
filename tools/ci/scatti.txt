@@ -1,2 +1,11 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
+# Prima e dopo degli ambienti che c'erano già: gli stessi scatti in com-era (0.6.1) e in 082 (0.8.2). Sono per la pagina dell'autore.
 interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+sala-ingresso || scatti_sala.gd | {} sala a_ingresso alto_smaa 30
+sala-piscina || scatti_sala.gd | {} sala c_piscina_spiaggia alto_smaa 30
+sala-bimbi || scatti_sala.gd | {} sala d_area_bimbi alto_smaa 30
+sala-buia | SCATTI_LUCI=BLACKOUT | scatti_sala.gd | {} buia a_ingresso alto_smaa 30
+tecnici || scatti_tecnici_luci.gd | {} prima,blackout camera,pompe,vasca alto 30
+infermeria || scatti_infermeria_gioco.gd | {} luce stanza
+fiume || scatti_fiume_gioco.gd | {} imbarco,ramo
+torre || scatti_torre.gd | {} p0_portone,p2_se6,vista_giu
+tunnel || scatti_sottomarino.gd | {} 02_partenza,30_palombaro,08_volta
