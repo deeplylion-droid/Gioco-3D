@@ -179,7 +179,7 @@ func _luci() -> void:
 		var o := OmniLight3D.new()
 		o.name = "Calda_%s" % d[0]
 		o.light_color = Color(1.0, 0.66, 0.34)
-		o.omni_range = 6.0
+		o.omni_range = 6.5
 		o.omni_attenuation = 1.5
 		o.light_energy = 0.0
 		o.position = Vector3(-33.6, y - 0.55, z)
@@ -199,7 +199,7 @@ func _accendi() -> void:
 		var k: float = float(_forza[FILE_LUCI[i]]) * float(VIVA[FILE_LUCI[i]])
 		luci.fisso(FILE_LUCI[i], k * LUCINA)
 		luci.fisso(StringName(String(FILE_LUCI[i]) + "_o"), k * LUCINA)
-		_omni[i].light_energy = 3.5 * k
+		_omni[i].light_energy = 4.2 * k
 		_omni[i].visible = k > 0.01
 
 
