@@ -22,7 +22,8 @@ const TARDI := 6.0
 ## I posti di un quadrante per ogni voce di Viewport.PositionalShadowAtlasQuadrantSubdiv.
 const POSTI := [0, 1, 4, 16, 64, 256, 1024]
 
-static var attiva := true
+## L'interruttore, per confrontare: OMBRE_A_RIPOSO=0 nell'ambiente, o «godot -- senza_ombre_a_riposo».
+static var attiva := OS.get_environment("OMBRE_A_RIPOSO") != "0" and not OS.get_cmdline_user_args().has("senza_ombre_a_riposo")
 
 ## Quante volte è servita, e quante no (per le prove).
 var servite := 0
