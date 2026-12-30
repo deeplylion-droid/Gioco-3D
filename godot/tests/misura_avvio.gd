@@ -93,8 +93,13 @@ func _titolo() -> void:
 	var peggiore := 0.0
 	while not p.call(&"pronta"):
 		var t := Time.get_ticks_usec()
+		var prima_c: Array = (p.get(&"chieste") as Array).duplicate()
 		await get_tree().process_frame
-		peggiore = maxf(peggiore, (Time.get_ticks_usec() - t) / 1000.0)
+		var ms := (Time.get_ticks_usec() - t) / 1000.0
+		peggiore = maxf(peggiore, ms)
+		if ms > 40.0:
+			_dici("  titolo, fotogramma di %.0f ms: in lettura %s, arrivati %s" % [ms, prima_c.slice(0, 5).map(func(r: String) -> String: return r.get_file()),
+					prima_c.filter(func(r: String) -> bool: return not r in (p.get(&"chieste") as Array)).map(func(r: String) -> String: return r.get_file())])
 	_dici("dal titolo sono già letti %d file (il fotogramma più lungo: %.0f ms)" % [p.call(&"quante_pronte"), peggiore])
 	P.call(&"comincia", get_tree())
 	var t1 := Time.get_ticks_usec()

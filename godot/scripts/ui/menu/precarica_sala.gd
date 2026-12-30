@@ -10,6 +10,8 @@ extends Node
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_CARICAMENTO := "res://scenes/ui/caricamento.tscn"
+## Le altre schermate che si aprono dal titolo: lette prima della sala, si aprono subito anche mentre lei si carica.
+const SCHERMATE: Array[String] = ["res://addons/grafica/menu_opzioni.tscn", "res://scenes/ui/comandi.tscn"]
 ## Quanto si lascia in pace il titolo che compare (s).
 const TITOLO := 3.0
 ## Quanti file insieme mentre si guarda il titolo. Premuto un pulsante, tutti.
@@ -92,6 +94,7 @@ func _process(delta: float) -> void:
 		# il fotogramma in cui lo spot entrava restava fermo 300 ms ad aspettare gli script della sala, e quello della schermata un secondo
 		_prime = LettoreSpot.risorse()
 		_prime.append(SCENA_CARICAMENTO)
+		_prime.append_array(SCHERMATE)
 		_chiedi(_prime)
 		quante += _prime.size()
 	elif not _prime.any(func(r: String) -> bool: return r in chieste):
