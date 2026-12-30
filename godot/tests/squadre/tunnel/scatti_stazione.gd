@@ -77,6 +77,9 @@ func _run() -> void:
 		if v[3] in ["guarda", "cancella"]:
 			sala.lei_tunnel.lei.guarda(v[0])
 		sala.scene._luce_nel_mare()
+		for zn: ZonaNebbiaViola in get_tree().get_nodes_in_group(ZonaNebbiaViola.GRUPPO):
+			zn.controlla_subito()
+		Grafica.nebbia_viola.quanto = 1.0 if Grafica.nebbia_viola.in_zona() else 0.0
 		st._alone.visible = nome == "da_lontano"
 		Engine.time_scale = 6.0
 		for i in 9:
@@ -84,6 +87,9 @@ func _run() -> void:
 		Engine.time_scale = 1.0
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.93)
-		print("salvato ", nome)
+		var vp := get_viewport().get_viewport_rid()
+		print("PESO %-14s visibile %d disegni %dk, ombre %d disegni %dk" % [nome, RenderingServer.viewport_get_render_info(vp, 0, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME),
+				RenderingServer.viewport_get_render_info(vp, 0, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1000, RenderingServer.viewport_get_render_info(vp, 1, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME),
+				RenderingServer.viewport_get_render_info(vp, 1, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1000])
 	print("SCATTI: finito")
 	OS.kill(OS.get_process_id())

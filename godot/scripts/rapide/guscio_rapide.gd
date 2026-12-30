@@ -11,8 +11,10 @@ var m_roccia: ShaderMaterial
 var m_tela: ShaderMaterial
 var m_acqua: ShaderMaterial
 var corpo: StaticBody3D
-## Undici torce finte: posizione della fiamma (R).
+## Dodici torce finte: posizione della fiamma (R). Ne bruciano ancora quattro ([constant TORCE_VIVE]); delle altre resta il palo col braciere, e
+## la seta che pende.
 var torce: Array[Vector3] = []
+## Le fiamme vive: tre lembi per torcia.
 var fiamme: Array[MeshInstance3D] = []
 var _legno: StandardMaterial3D
 var _ferro: StandardMaterial3D
@@ -277,38 +279,44 @@ func _torce() -> void:
 		t.bottom_radius = 0.06
 		t.height = 0.20
 		_mesh(t, _ferro, Vector3(q[0], y + h + 0.08, q[1])).name = "Braciere"
+		var viva := torce.size() in TORCE_VIVE
 		for g in 3:
 			var f := _mesh(fm, mat, Vector3(q[0], y + h + 0.16, q[1]), false)
+			f.name = "Fiamma" if viva else "FiammaSpenta"
 			f.rotation.y = g * PI / 3.0 + q[0]
 			f.set_instance_shader_parameter(&"fase", fmod(q[0] * 0.37 + g * 0.21, 1.0))
-			fiamme.append(f)
+			if viva:
+				fiamme.append(f)
+			else:
+				f.set_instance_shader_parameter(&"aria", 0.0)
 		torce.append(Vector3(q[0], y + h + 0.40, q[1]))
-		# le tre della gola fanno anche luce: lì il sole non arriva, e la strada si deve leggere
-		if q[1] > 14.0:
+		# quelle vive fanno una pozza di luce di quattro metri, e basta: la strada la dice la torcia dopo, col suo riflesso
+		if viva:
 			var o := OmniLight3D.new()
 			o.name = "LuceTorcia"
-			o.light_color = Color(1.0, 0.50, 0.16)
+			o.light_color = Color(1.0, 0.36, 0.10)
 			o.light_energy = LUCE_TORCIA
-			o.omni_range = 9.0
-			o.omni_attenuation = 0.9
+			o.omni_range = 5.5
+			o.omni_attenuation = 1.3
+			o.light_volumetric_fog_energy = 1.5
 			o.position = torce[-1] + Vector3.UP * 0.15
 			o.distance_fade_enabled = true
 			o.distance_fade_begin = 26.0
 			o.set_meta(&"risveglio_ignora", true)
 			add_child(o)
 			_luci_torce.append(o)
-		# (nel riflesso dell'acqua ce ne stanno dodici, contando quella vuota: l'ultima, all'imbarco, non si specchia in niente)
-		if v.size() < 11:
+			# (nel riflesso dell'acqua ce ne stanno dodici: ci vanno solo quelle vive)
 			v.append(Vector4(q[0], y + h + 0.40, q[1], 1.0))
-	v.append(Vector4.ZERO)
+	while v.size() < 12:
+		v.append(Vector4.ZERO)
 	_v_torce = v
-	# l'ingresso: il riverbero del tramonto dietro la curva, basso e radente. È la luce d'oro che si vedeva sotto la porta
+	# l'ingresso: il riverbero della brace dietro la curva, basso e radente. È la riga rossa che si vedeva sotto la porta
 	var o := OmniLight3D.new()
 	o.name = "RiverberoIngresso"
-	o.light_color = Color(1.0, 0.52, 0.17)
+	o.light_color = Color(1.0, 0.24, 0.05)
 	o.light_energy = LUCE_TORCIA
-	o.omni_range = 7.0
-	o.omni_attenuation = 0.8
+	o.omni_range = 5.5
+	o.omni_attenuation = 1.2
 	o.position = Vector3(3.3, 0.55, 3.1)
 	o.distance_fade_enabled = true
 	o.distance_fade_begin = 16.0
@@ -413,9 +421,9 @@ func gommone(pos: Vector3, colore: Color, giro := Vector3.ZERO) -> Node3D:
 	n.rotation = giro
 	add_child(n)
 	if not _gomma.has(colore):
-		var g := StandardMaterial3D.new()
-		g.albedo_color = colore
-		g.roughness = 0.48
+		var g := ShaderMaterial.new()
+		g.shader = load(S + "gomma_vecchia.gdshader")
+		g.set_shader_parameter(&"colore", colore)
 		_gomma[colore] = g
 	var gom: Material = _gomma[colore]
 	var t := TorusMesh.new()
@@ -472,18 +480,28 @@ func _soffitto() -> void:
 	unisci(travi, trave, "Soffitto_travi", false)
 
 
-## Le lucine dell'attrazione: fili di lampadine sopra il canale d'uscita e la spiaggia, spente da trent'anni. Si accendono una volta.
+## Le lucine dell'attrazione: fili di lampadine sopra il canale d'uscita e la spiaggia, bruciate da trent'anni. Ne restano tre che si
+## accendono ancora ([constant LUCINE_VIVE]), ognuna col suo colore e un metro di luce attorno.
 var _lucine: Array[OmniLight3D] = []
 var _m_lucine: Array[StandardMaterial3D] = []
 
 
 func lucine() -> void:
 	var colori := [Color(1.0, 0.62, 0.20), Color(0.95, 0.20, 0.06), Color(0.25, 0.85, 0.55), Color(1.0, 0.85, 0.35)]
-	for c in colori:
+	var morte: Array[StandardMaterial3D] = []
+	for c: Color in colori:
 		var m := StandardMaterial3D.new()
-		m.albedo_color = c * 0.25
+		m.albedo_color = Color(c.r, c.g, c.b).lerp(Color(0.20, 0.19, 0.17), 0.65) * 0.22
+		m.albedo_color.a = 1.0
+		m.roughness = 0.35
+		morte.append(m)
+	for q: Array in LUCINE_VIVE:
+		var m := StandardMaterial3D.new()
+		m.resource_name = "lucina_%s" % q[3]
+		m.albedo_color = (q[2] as Color) * 0.25
+		m.albedo_color.a = 1.0
 		m.emission_enabled = true
-		m.emission = c
+		m.emission = q[2]
 		m.emission_energy_multiplier = 0.0
 		m.roughness = 0.3
 		_m_lucine.append(m)
@@ -492,6 +510,7 @@ func lucine() -> void:
 	sfera.height = 0.16
 	sfera.radial_segments = 10
 	sfera.rings = 6
+	_lucine.resize(LUCINE_VIVE.size())
 	# i pali: uno in mezzo, fra il vulcano e la cengia, e due piantati nella laguna (le palme lì accanto sono più basse delle corde)
 	for q: Vector3 in [PALO_MEZZO, PALO_A, PALO_B]:
 		var palo := CylinderMesh.new()
@@ -501,15 +520,21 @@ func lucine() -> void:
 		palo.height = q.y + 0.12 - y0
 		_mesh(palo, _legno, Vector3(q.x, (q.y + 0.12 + y0) * 0.5, q.z)).name = "Palo"
 	# [da, a, cala]: da una palma all'altra, da una torcia al muro; mai sotto i 2,3 m sulla strada
+	var filo_n := -1
 	for q in [[PALO_A, PALO_B, 0.7], [PALO_B, PALO_MEZZO, 0.9], [PALO_MEZZO, Vector3(40.3, 3.1, 3.6), 0.9], [PALO_B, Vector3(40.3, 3.1, 3.6), 0.7]]:
+		filo_n += 1
 		var n := int(q[0].distance_to(q[1]) / 0.55)
 		var filo := []
 		var bulbi := [[], [], [], []]
+		var vive := []
 		for i in n + 1:
 			var k := float(i) / n
 			var p: Vector3 = q[0].lerp(q[1], k) + Vector3.DOWN * q[2] * sin(k * PI)
 			# (niente lampadina sui due attacchi: finirebbe dentro il palo)
-			if i > 0 and i < n:
+			var viva := _lucina_viva(filo_n, i, n)
+			if viva >= 0:
+				vive.append([viva, p])
+			elif i > 0 and i < n:
 				bulbi[i % 4].append([sfera, Transform3D(Basis.IDENTITY, p)])
 			if i < n:
 				var k2 := float(i + 1) / n
@@ -523,27 +548,29 @@ func lucine() -> void:
 		# (le lampadine sono figlie della loro corda: quando la nave la dondola vanno con lei)
 		var corda := unisci(filo, _ferro, "Lucine_corda", false)
 		for k in 4:
-			unisci(bulbi[k], _m_lucine[k], "Lucine_%d" % k, false, corda)
-		var o := OmniLight3D.new()
-		o.position = (q[0] + q[1]) * 0.5 + Vector3.DOWN * q[2] * 1.3
-		o.light_color = Color(1.0, 0.66, 0.30)
-		o.omni_range = 9.0
-		o.light_energy = 0.0
-		o.visible = false
-		o.set_meta(&"risveglio_ignora", true)
-		add_child(o)
-		_lucine.append(o)
-	# le due che accendono l'acqua del canale, sotto gli scogli
-	for q: Vector3 in [Vector3(30.8, -0.7, 3.5), Vector3(34.0, 0.2, -2.6)]:
-		var o := OmniLight3D.new()
-		o.position = q
-		o.light_color = Color(1.0, 0.60, 0.24)
-		o.omni_range = 8.0
-		o.light_energy = 0.0
-		o.visible = false
-		o.set_meta(&"risveglio_ignora", true)
-		add_child(o)
-		_lucine.append(o)
+			unisci(bulbi[k], morte[k], "Lucine_%d" % k, false, corda)
+		for w: Array in vive:
+			var b := _mesh(sfera, _m_lucine[w[0]], w[1], false, corda)
+			b.name = "LucinaViva_%d" % w[0]
+			var o := OmniLight3D.new()
+			o.name = "Luce"
+			o.light_color = LUCINE_VIVE[w[0]][2]
+			o.omni_range = 3.0
+			o.omni_attenuation = 1.4
+			o.light_energy = 0.0
+			o.visible = false
+			o.set_meta(&"risveglio_ignora", true)
+			b.add_child(o)
+			o.position = Vector3.DOWN * 0.14
+			_lucine[w[0]] = o
+
+
+## Quale lucina viva è la [param i]-esima del filo [param filo] (lungo [param n]), o -1.
+static func _lucina_viva(filo: int, i: int, n: int) -> int:
+	for k in LUCINE_VIVE.size():
+		if LUCINE_VIVE[k][0] == filo and roundi(float(LUCINE_VIVE[k][1]) * n) == i:
+			return k
+	return -1
 
 
 ## Quanto sono accese le lucine (0-1).
@@ -552,24 +579,76 @@ func accendi_lucine(k: float) -> void:
 		lucina(i, k)
 
 
-## Una fila sola, 0-3 (un colore di lampadine e la sua luce; le due dell'acqua vanno con le ultime due file).
+## Una sola delle tre.
 func lucina(i: int, k: float) -> void:
-	_m_lucine[i].emission_energy_multiplier = 5.0 * k
-	for j in _lucine.size():
-		if j == i or j - 2 == i and j >= 4:
-			_lucine[j].light_energy = 3.2 * k
-			_lucine[j].visible = k > 0.01
+	_m_lucine[i].emission_energy_multiplier = 3.0 * k
+	_lucine[i].light_energy = 1.2 * k
+	_lucine[i].visible = k > 0.01
 
 
 func posto_lucine(i: int) -> Node3D:
 	return _lucine[i]
 
 
+## Le tre vive: filo, a che punto del filo, colore, nome (rosse e ambra: mai rosa, che è di lei).
+const LUCINE_VIVE := [[0, 0.62, Color(1.0, 0.50, 0.16), "ambra"], [1, 0.38, Color(1.0, 0.10, 0.04), "rossa"], [2, 0.55, Color(1.0, 0.50, 0.16), "ambra_b"]]
+
+
 ## Dove si attaccano le lucine.
 const PALO_MEZZO := Vector3(29.9, 4.0, 5.6)
 const PALO_A := Vector3(24.8, 3.6, -5.9)
 const PALO_B := Vector3(33.6, 4.2, -5.0)
-const LUCE_TORCIA := 3.0
+## Le rosse d'emergenza, quelle della sala: una sul palo in mezzo, fra il vulcano e la cengia, una sulla parete della gola, sopra l'imbarco.
+## Spente finché c'è il sole; tornano con la corrente del cratere (GiroRapide).
+var _rosse: Array[OmniLight3D] = []
+
+
+func _lampade_rosse() -> void:
+	# sul palo di mezzo, dalla parte della strada
+	var q := PALO_MEZZO + Vector3.DOWN * 1.15
+	var l := LampadaMuro.monta(self, q, Vector3(1.0, -0.35, 0.55), true, 0.056)
+	l.name = "LampadaRossaPalo"
+	_rosse.append(_rossa(l.position + Vector3(0.30, -0.12, 0.17)))
+	# in fondo alla gola: la parete di fuori, sopra la testa, dove si vede dall'imbarco
+	var o := global_position
+	var da := o + Vector3(19.4, -0.15, 25.6)
+	for verso: Vector3 in [Vector3(-0.15, 0, 1), Vector3(-0.7, 0, 0.7), Vector3(0.3, 0, 1)]:
+		var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(da, da + verso.normalized() * 6.0, Layers.WORLD))
+		if h.is_empty():
+			continue
+		var n: Vector3 = h["normal"]
+		var p: Vector3 = h["position"] - o
+		var fuori := Vector3(n.x, 0.0, n.z).normalized()
+		l = LampadaMuro.monta(self, p + fuori * 0.01, fuori + Vector3.DOWN * 0.35)
+		l.name = "LampadaRossaGola"
+		_rosse.append(_rossa(p + fuori * 0.42 + Vector3.DOWN * 0.12))
+		break
+	rosse(0.0)
+
+
+func _rossa(dove: Vector3) -> OmniLight3D:
+	var o := OmniLight3D.new()
+	o.name = "LuceRossa"
+	o.light_color = Color(1.0, 0.035, 0.02)
+	o.omni_range = 7.0
+	o.omni_attenuation = 1.8
+	o.light_volumetric_fog_energy = 2.2
+	o.position = dove
+	o.set_meta(&"risveglio_ignora", true)
+	add_child(o)
+	return o
+
+
+## Quanto sono accese le rosse (0-1).
+func rosse(k: float) -> void:
+	for o in _rosse:
+		o.light_energy = GiroRapide.ROSSA * k
+		o.visible = k > 0.01
+
+
+const LUCE_TORCIA := 0.6
+## Una torcia su tre brucia ancora: dietro R4, sulla spiaggia, al gomito della gola, all'imbarco.
+const TORCE_VIVE := [1, 4, 8, 11]
 var _luci_torce: Array[OmniLight3D] = []
 var _v_torce := PackedVector4Array()
 

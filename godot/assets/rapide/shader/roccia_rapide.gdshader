@@ -1,6 +1,7 @@
 shader_type spatial;
 // Roccia di vetroresina dipinta: gesso sotto la vernice, giunti di stampo, buchi con la rete dentro. Il bagnato è la stessa
 // misura della presa di lei: fin dove la roccia è scura lei arriva, poi una riga di sale, poi è asciutto.
+// Al buio la regola si legge da sola: il bagnato è nero e lucido e ci si specchia la brace, il sale è opaco e non riflette niente.
 render_mode diffuse_burley;
 #include "res://assets/rapide/shader/cielo_rapide.gdshaderinc"
 uniform sampler2D col_tex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -43,10 +44,12 @@ void fragment() {
 	float mac = fbm(v_r.xz * 0.31 + v_r.y * 0.22), strato = vn(vec2(v_r.y * 3.3 + v_r.x * 0.5 + mac, 2.0));
 	a *= tinta * mix(vec3(0.62, 0.50, 0.44), vec3(1.12, 1.02, 0.90), smoothstep(0.25, 0.7, mac)) * mix(0.72, 1.1, strato);
 	a = mix(a, a * vec3(0.46, 0.37, 0.32), cav * 0.85); a = mix(a, a * 1.5 + 0.02, smoothstep(0.35, 0.0, cav) * 0.30);
+	// trent'anni di sale e di fumo: la vernice ha perso metà del colore, e in basso e nelle cavità è quasi nera
+	a = mix(vec3(dot(a, vec3(0.30, 0.59, 0.11))), a, 0.50) * vec3(0.66, 0.63, 0.62) * mix(1.0, 0.62, smoothstep(0.30, 0.75, fbm(v_r.xz * 0.55 + vec2(0.0, v_r.y * 1.7) + 21.0)));
 	float rug = clamp(o.g * 0.95 + 0.06, 0.45, 1.0);
 	// vernice venuta via: gesso chiaro, col bordo; dentro, dove è venuto via anche quello, la rete di ferro
 	float sc = fbm(v_r.xz * 1.25 + vec2(v_r.y * 1.1, -v_r.y * 0.7) + 3.0) + 0.10 * (0.5 - cav);
-	float gesso = smoothstep(0.655, 0.67, sc) * (1.0 - 0.75 * cammina); a = mix(a, vec3(0.40, 0.36, 0.30) * (0.65 + 0.5 * vn(v_r.xz * 9.0 + v_r.y * 7.0)), gesso * 0.80);
+	float gesso = smoothstep(0.655, 0.67, sc) * (1.0 - 0.75 * cammina); a = mix(a, vec3(0.185, 0.170, 0.150) * (0.55 + 0.6 * vn(v_r.xz * 9.0 + v_r.y * 7.0)), gesso * 0.70);
 	a *= 1.0 - 0.45 * smoothstep(0.635, 0.655, sc) * (1.0 - smoothstep(0.655, 0.665, sc));
 	// giunti di stampo: ogni 2,6 m, a filo, con lo stucco spaccato
 	vec3 gj = abs(fract((v_r + vec3(0.25 * sin(v_r.y * 1.3), 0.2 * sin(v_r.x * 0.9), 0.25 * sin(v_r.x * 1.1 + v_r.y))) / vec3(2.63, 3.10, 2.63)) - 0.5) * 2.63;
@@ -71,12 +74,19 @@ void fragment() {
 	float ristagno = su * cammina * smoothstep(0.54, 0.62, fbm(v_r.xz * 0.9 + 11.0) + 0.12 * cav) * step(v_r.y, -0.45);
 	riva = max(riva, smoothstep(0.35, 0.0, v_r.y - piena));
 	float umido = max(max(bagn, riva), ristagno * 0.85);
-	a = mix(a, a * vec3(0.17, 0.18, 0.20), umido * 0.95); a = mix(a, vec3(0.66, 0.64, 0.58), clamp(sale, 0.0, 1.0) * 0.78 * (1.0 - riva));
+	a = mix(a, a * vec3(0.17, 0.18, 0.20), umido * 0.95); a = mix(a, vec3(0.62, 0.60, 0.55), clamp(sale, 0.0, 1.0) * 0.72 * (1.0 - riva));
 	rug = mix(rug, mix(0.16, 0.05, ristagno), umido); float piatto = mix(1.0, 0.45, umido) * (1.0 - 0.92 * ristagno);
 	vec3 nn = normalize(n + (t.x * (abs(n.y) > 0.6 ? vec3(1, 0, 0) : normalize(cross(vec3(0, 1, 0), n))) + t.y * (abs(n.y) > 0.6 ? vec3(0, 0, 1) : vec3(0, 1, 0))) * 0.95 * piatto);
-	ALBEDO = clamp(a, 0.0, 0.85); ROUGHNESS = rug; SPECULAR = mix(0.28, 0.5, umido); AO = ao * mix(1.0, o.r, 0.7); AO_LIGHT_AFFECT = 0.35;
+	ALBEDO = clamp(a, 0.0, 0.85); ROUGHNESS = rug; SPECULAR = mix(0.28, 0.5, umido); float occ = ao * mix(1.0, o.r, 0.7); AO = occ; AO_LIGHT_AFFECT = 0.35;
 	NORMAL = normalize((VIEW_MATRIX * vec4(nn, 0.0)).xyz);
 	vec3 em = vec3(0.0);
+	// il filo della brace sul bagnato: è un riflesso, non una luce. Dove è asciutto, dove c'è il sale e dietro uno spigolo non c'è
+	float specchia = umido * (1.0 - clamp(sale, 0.0, 1.0));
+	if (specchia > 0.02 && rap_sole.w > 0.01) {
+		vec3 v = normalize(v_r - (INV_VIEW_MATRIX[3].xyz - rap_origine)), rf = reflect(v, nn);
+		float fr = 0.03 + 0.97 * pow(1.0 - clamp(dot(-v, nn), 0.0, 1.0), 4.0);
+		em += rap_specchio(v_r, rf) * fr * specchia * smoothstep(-0.02, 0.10, rf.y) * smoothstep(0.25, 0.75, occ) * mix(0.35, 1.0, ristagno);
+	}
 	// la rete di luce che lei fa ballare sulla roccia attorno alla sua pozza
 	if (lei_luce > 0.0) {
 		float dl = length(v_r - lei); vec2 cq = v_r.xz * 1.9 + v_r.y * 1.1;
@@ -87,7 +97,7 @@ void fragment() {
 		float r = length(v_r.xz - RAP_C); float ang = atan(v_r.z - RAP_C.y, v_r.x - RAP_C.x);
 		float sulv = smoothstep(9.8, 8.6, r) * smoothstep(-1.2, 1.0, v_r.y);
 		float c = abs(vn(vec2(ang * 7.0 + sin(v_r.y * 1.1) * 0.7, v_r.y * 0.35)) - 0.5);
-		em += vec3(1.0, 0.15, 0.025) * lava * sulv * (smoothstep(0.035, 0.0, c) * 2.2 * step(0.3, vn(vec2(ang * 5.0, v_r.y * 0.8))) + 0.25 * cav);
+		em += vec3(1.0, 0.11, 0.015) * lava * sulv * (smoothstep(0.028, 0.0, c) * 0.62 * step(0.42, vn(vec2(ang * 5.0, v_r.y * 0.8))) + 0.035 * cav);
 	}
 	EMISSION = em;
 }

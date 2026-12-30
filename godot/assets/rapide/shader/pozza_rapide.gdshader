@@ -36,7 +36,7 @@ void fragment() {
 	// le fiamme di seta: ognuna è una lama sull'acqua
 	for (int i = 0; i < 12; i++) if (torce[i].w > 0.0) {
 		vec3 d = torce[i].xyz - v_r; float k = dot(d, R); vec3 m = d - R * k; float l = length(m * vec3(1.0, 0.55, 1.0));
-		cr += step(0.0, k) * vec3(1.0, 0.50, 0.14) * torce[i].w * (3.2 * smoothstep(0.16, 0.05, l) + 0.18 * exp(-l * 3.0));
+		cr += step(0.0, k) * vec3(1.0, 0.36, 0.09) * torce[i].w * (1.1 * smoothstep(0.16, 0.05, l) + 0.05 * exp(-l * 3.0));
 	}
 	// la roccia davanti
 	float s = 0.10, passo = 0.16; float cop = 0.0; float quota = 0.0; vec2 dove = vec2(0.0);
@@ -46,16 +46,16 @@ void fragment() {
 		float c = smoothstep(-0.04, 0.10, a - r.y); if (c > cop) { cop = c; quota = r.y; dove = r.xz; } if (cop > 0.98) break;
 	}
 	vec2 vs = normalize(vec2(cos(rap_sole.x), sin(rap_sole.x))); float contro = clamp(dot(normalize(R.xz), vs), 0.0, 1.0);
-	vec3 roc = mix(vec3(0.070, 0.028, 0.010), vec3(0.012, 0.008, 0.007), contro) * (0.5 + 0.9 * vn(vec2(quota * 6.0, dot(dove, vec2(1.7, 1.3))))) * mix(rap_sole.w, 0.06, rap_notte);
+	vec3 roc = mix(vec3(0.012, 0.006, 0.004), vec3(0.003, 0.003, 0.0035), contro) * (0.5 + 0.9 * vn(vec2(quota * 6.0, dot(dove, vec2(1.7, 1.3))))) * mix(rap_sole.w, 0.06, rap_notte);
 	cr = mix(cr, roc, cop);
 	float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(-V, n), 0.0, 1.0), 5.0); f = mix(f, 1.0, 0.30);
 	// quanta acqua c'è sotto
 	float z = texture(profondo, SCREEN_UV).r; vec4 pv = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, z, 1.0); float spesso = max(-pv.z / pv.w + VERTEX.z, 0.0);
 	float giu = spesso * abs(V.y); float vela = 1.0 - exp(-giu * 3.2);
-	vec3 fondo = vec3(0.0010, 0.0024, 0.0020) * (0.4 + rap_sole.w);
+	vec3 fondo = vec3(0.0010, 0.0022, 0.0026) * (0.7 + 0.5 * rap_sole.w);
 	// (dove c'è lei l'acqua è lattiginosa: si vede il chiarore, non quello che c'è dentro)
 	float dl = length(vec3(v_r.xz - lei.xz, (v_r.y - lei.y) * 0.8));
-	fondo += vec3(1.0, 0.20, 0.56) * lei_luce * (1.5 * exp(-dl * dl * 0.60) + 0.32 * exp(-dl * 0.85)) * (0.70 + 0.6 * vn(v_r.xz * 2.7 + TIME * 0.35)) * smoothstep(0.05, 0.6, giu);
+	fondo += vec3(1.0, 0.20, 0.56) * lei_luce * (0.85 * exp(-dl * dl * 0.60) + 0.16 * exp(-dl * 0.85)) * (0.70 + 0.6 * vn(v_r.xz * 2.7 + TIME * 0.35)) * smoothstep(0.05, 0.6, giu);
 	vela = mix(vela, 1.0 - exp(-giu * 22.0), clamp(lei_luce, 0.0, 1.0) * exp(-dl * dl * 0.12));
 	float al = clamp(f + (1.0 - f) * vela, 0.0, 1.0) * smoothstep(0.0, 0.03, spesso);
 	ALBEDO = vec3(0.0); ROUGHNESS = 0.25; SPECULAR = 0.0; NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
