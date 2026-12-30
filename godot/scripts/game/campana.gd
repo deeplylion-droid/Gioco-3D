@@ -1,9 +1,9 @@
 class_name Campana
 extends Node3D
 ## La cupola della sala è la campana di lei (docs/visione/reparti/sala.md, sezione 4), e la luna della sala è il suo respiro.
-## - Prima del blackout: la luna viene da nord, bassa, così la pozza coi costoloni arriva fino alla porta; ogni sei battiti
-##   di lei a riposo ([constant RIPOSO], 6,5 s) una nuvola si apre, la ragnatela si accende e cammina. La cupola è quella di
-##   sempre: niente rosa, è solo il primo sospetto.
+## - Chi entra trova la luna di sempre, ferma (SalaDiPrima). Superata la vasca una nuvola la copre, in [constant COPRE] secondi; quando si
+##   riapre viene da nord, bassa, e ogni sei battiti di lei a riposo ([constant RIPOSO], 6,5 s) la ragnatela dei costoloni si accende
+##   sul fondo della piscina e cammina. La cupola è quella di sempre: niente rosa, è solo il primo sospetto.
 ## - Dopo: la stessa luce, allo stesso passo, è rosa e scende nei costoloni dall'oculo al bordo. È l'unico interruttore della
 ##   stanza, e ce l'ha lei: testa sotto la cupola respira; quando sta per uscire si accendono i costoloni dalla sua parte;
 ##   mezzo secondo prima che esca è tutto spento. Affacciata alla fossa resta a metà, col fiato trattenuto; quando se ne va,
@@ -30,6 +30,9 @@ enum Occhio { MAI, OMBRA, APRE, ASPETTA, TROVA, CHIUDE, FATTO }
 
 ## Un respiro a riposo: sei battiti del cuore di lei (55 al minuto).
 const RIPOSO := 6.545
+## Quanto ci mette la nuvola a coprire la luna di prima, e la luna nuova a venire fuori (s).
+const COPRE := 3.0
+const SCOPRE := 2.5
 ## Il più svelto: mai più di un respiro ogni 2,4 s.
 const SVELTO := 2.6
 const CENTRO := Vector3(0.0, 17.0, -5.0)
@@ -85,6 +88,8 @@ var _prima_vetro: Array = []
 var _vestita := false
 var _luna_prima: Array = []
 var _luna_tempesta := 0.0
+var _passa := -1.0      # il passaggio dalla luna di prima (s); -1 non è ancora il momento
+var _luna_piena := 0.0
 
 var _t := 0.0          # dentro il respiro (s)
 var _dura := RIPOSO    # quanto dura questo respiro
@@ -125,6 +130,10 @@ func _prepara() -> void:
 	_luna = r.find_child("luce_luna", true, false) as DirectionalLight3D
 	_ferro = r.find_child("sala_cupola_ferro", true, false) as MeshInstance3D
 	_vetro = r.find_child("sala_cupola_vetro", true, false) as MeshInstance3D
+	if _luna:
+		_luna_piena = _luna.light_energy
+	if SalaDiPrima.adesso() >= SalaDiPrima.Tempo.PISCINA:
+		_passa = COPRE + SCOPRE      # (si riparte da dopo)
 	var l := get_node_or_null(luci)
 	if l:
 		_tempesta = l.get(&"tempesta")
@@ -137,7 +146,7 @@ func _prepara() -> void:
 func _luna_nostra() -> void:
 	if not _luna_prima.is_empty() or _luna == null:
 		return
-	_luna_prima = [_luna.global_basis, _luna.light_energy, _luna.light_color, _luna.light_angular_distance,
+	_luna_prima = [_luna.global_basis, _luna_piena, _luna.light_color, _luna.light_angular_distance,
 			_luna.shadow_opacity, _luna.light_volumetric_fog_energy, _luna.visible]
 	# la ragnatela deve leggersi anche senza lampo: ombra piena, bordo morbido solo da lontano
 	_luna.light_angular_distance = 0.15
@@ -163,7 +172,11 @@ func _process(delta: float) -> void:
 	if not attiva:
 		_rimetti()
 		return
-	if _luna == null:
+	if _luna == null or SalaDiPrima.adesso() < SalaDiPrima.Tempo.PISCINA:
+		return
+	_passa = COPRE + SCOPRE if GameState.luci == GameState.Luci.BLACKOUT else maxf(_passa, 0.0) + delta
+	if _passa < COPRE:
+		_luna.light_energy = _luna_piena * (1.0 - smoothstep(0.0, COPRE, _passa))
 		return
 	_luna_nostra()
 	if _tempesta and &"energia_luna" in _tempesta and float(_tempesta.get(&"energia_luna")) > 0.0:
@@ -198,7 +211,7 @@ func _metti_luna(t: float) -> void:
 		m.set_shader_parameter(&"chiarore", lerpf(0.55, 1.6, k))
 	_luna.visible = true
 	_luna.light_color = LUNA_COLORE
-	_luna.light_energy = lerpf(luna_bassa, luna_alta, k)
+	_luna.light_energy = lerpf(luna_bassa, luna_alta, k) * clampf((_passa - COPRE) / SCOPRE, 0.0, 1.0)
 	_luna.light_volumetric_fog_energy = lerpf(0.4, 0.6, k)
 	_gira_luna(direzione, clampf(t / luna_aperta, 0.0, 1.0) - 0.5)
 

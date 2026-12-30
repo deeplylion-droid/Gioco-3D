@@ -125,6 +125,10 @@ func _nebbia_viola() -> void:
 	add_child(z)
 
 
+func _enter_tree() -> void:
+	SalaDiPrima.entra(self)      # (prima di tutti: chi nasce dopo gli chiede se è già il suo momento)
+
+
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
 	Innesti.monta_dopo(self, &"sala")

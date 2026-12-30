@@ -1,7 +1,8 @@
 extends Node3D
-## La flotta (racconto.md, 6): i fogli bianchi per terra nella sala non sono spazzatura, sono barchette di carta. Tutte con la prua
-## dalla stessa parte; una è arancione, e va dalla parte opposta. Innesto della sala: prende i posti dei fogli del kit di
-## dettagli (det_foglio_1..4) e li spegne. Indietro: ACCESA = false, o --senza-innesti=30_racconto_flotta.
+## La flotta (racconto.md, 6): barchette di carta, tutte con la prua dalla stessa parte; una è arancione, e va dalla parte opposta.
+## Innesto della sala: una per ogni foglio del kit di dettagli (det_foglio_1..4). Prima del blackout per terra ci sono i fogli, com'è
+## sempre stato (SalaDiPrima); poi qualcuno ha riordinato, e quando l'acqua torna nella piscina i fogli sono barche.
+## Indietro: ACCESA = false, o --senza-innesti=30_racconto_flotta.
 
 static var ACCESA := true
 ## Dove guardano tutte (la prua verso il mare, oltre il muro nord).
@@ -32,7 +33,8 @@ const FRA_BARCHE := 0.29
 const CELLA := 0.30
 const PER_PASSO := 60
 
-## A TERRA fino al blackout. Poi hanno riordinato: NASCOSTE finché la piscina è vuota. Quando l'acqua è tornata e nessuno la guarda, A GALLA.
+## A TERRA fino al blackout: ci sono i fogli, le barchette non si vedono. Poi hanno riordinato: NASCOSTE finché la piscina è vuota. Quando
+## l'acqua è tornata e nessuno la guarda, A GALLA.
 enum Stato { A_TERRA, NASCOSTE, A_GALLA }
 
 var stato := Stato.A_TERRA
@@ -110,7 +112,7 @@ func _a_terra() -> void:
 		barchette.multimesh.set_instance_transform(i, _terra[i])
 	barchette.set_meta(&"trasformazioni", _terra.duplicate())
 	arancione.transform = _terra_arancione
-	_mostra(true)
+	_mostra(false)
 
 
 ## L'acqua c'è: si cercano i posti dov'è fonda e libera, un po' per passo, e si mostrano tutte insieme quando nessuno guarda la piscina.
@@ -294,7 +296,6 @@ func _ready() -> void:
 		for n in get_parent().find_children("det_foglio_%d*" % i, "MultiMeshInstance3D", true, false):
 			for t: Transform3D in n.get_meta(&"trasformazioni", []):
 				posti.append(t)
-			(n as Node3D).visible = false
 	if posti.is_empty():
 		return
 	var caso := RandomNumberGenerator.new()
@@ -340,6 +341,7 @@ func _ready() -> void:
 	add_child(barchette)
 	_terra = tr
 	_terra_arancione = arancione.transform
+	_mostra(false)
 
 
 static func _carta(tinta: Color) -> StandardMaterial3D:
