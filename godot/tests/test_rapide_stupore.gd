@@ -1,6 +1,7 @@
 extends Node
 ## Le rapide, quello che deve lasciare a bocca aperta: i due lampi di giorno (la catena, poi il bambino che tira), l'orma ripassata, il
-## momento troppo bello prima che il sole cada, l'ultimo lampo nel nero, le scaglie posate per terra, il tubo che gorgoglia.
+## momento troppo bello prima che il sole cada, l'ultimo lampo nel nero, le scaglie posate per terra, il tubo che gorgoglia, e il faro caduto
+## che ogni tanto prova a ripartire. Mai più di tre colpi di luce al secondo, e con «riduci i lampi» solo chiarori lenti.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_stupore.gd
 var _ok := 0
 var _ko := 0
@@ -23,6 +24,33 @@ func check(c: bool, msg: String) -> void:
 func passi(n: int) -> void:
 	for i in n:
 		await get_tree().physics_frame
+
+
+## Quante volte la luce sale di almeno un decimo dopo essere scesa di almeno un decimo, nel secondo peggiore.
+func _colpi(v: Array[float]) -> int:
+	var salite: Array[int] = []
+	var basso := v[0]
+	var alto := v[0]
+	var su := false
+	for i in v.size():
+		if su:
+			alto = maxf(alto, v[i])
+			if v[i] < alto - 0.1:
+				su = false
+				basso = v[i]
+		else:
+			basso = minf(basso, v[i])
+			if v[i] > basso + 0.1:
+				su = true
+				alto = v[i]
+				salite.append(i)
+	var peggio := 0
+	for i in salite.size():
+		var n := 0
+		for j in range(i, salite.size()):
+			n += int(salite[j] - salite[i] < 60)
+		peggio = maxi(peggio, n)
+	return peggio
 
 
 func _al(q: Vector3, mira: Vector3) -> void:
@@ -98,11 +126,14 @@ func _run() -> void:
 	z.giro.comincia()
 	var forte := 0.0
 	var lucine := 0.0
+	var luce: Array[float] = []
 	while z.giro.fase == GiroRapide.Fase.BELLO:
 		await get_tree().physics_frame
 		forte = maxf(forte, z.sole.forza)
-		lucine = maxf(lucine, z.guscio._m_lucine[3].emission_energy_multiplier)
-	check(forte > 1.5 and lucine > 4.0, "prima di cadere il sole cresce (%.2f) e le lucine sono tutte accese" % forte)
+		lucine = maxf(lucine, z.guscio._m_lucine.reduce(func(m: float, l: StandardMaterial3D) -> float: return minf(m, l.emission_energy_multiplier), INF))
+		luce.append(z.sole.forza)
+	check(forte > 1.5 and lucine > 2.5, "prima di cadere il sole cresce (%.2f) e le lucine che restano sono tutte accese" % forte)
+	check(_colpi(luce) <= 3, "il tremito: al più %d colpi di luce in un secondo" % _colpi(luce))
 	await passi(45)
 	check(z.guscio._m_lucine.all(func(m: StandardMaterial3D) -> bool: return m.emission_energy_multiplier < 0.01) and not z.sole.luce.visible, "tre quarti di secondo dopo è tutto spento")
 	var ultimo := 0.0
@@ -113,6 +144,37 @@ func _run() -> void:
 			ultimo = z.sole._lampo
 			posa = z.sole._sagoma.z
 	check(ultimo > 0.9 and posa > 1.5, "nel nero l'ultimo lampo: è in piedi")
+	print("Il faro caduto prova a ripartire")
+	z.giro.set_physics_process(false)
+	z.sole.metti(SoleFinto.SU_DI_NUOVO, 1.0)
+	await passi(3)
+	check(not z.sole.luce.visible and z.sole._prova == 0.0, "caduto, è spento: nessuna luce")
+	for secondi: float in [0.8, 1.5]:
+		luce.clear()
+		z.sole.prova(secondi)
+		var acceso := 0
+		for i in 150:
+			await get_tree().physics_frame
+			luce.append(z.sole._prova)
+			acceso += int(z.sole._prova > 0.02)
+		check(luce.max() > 0.95 and z.sole._prova == 0.0 and absf(acceso / 60.0 - secondi) < 0.15, "un colpo di %.1f s: si accende e muore (%.2f s)" % [secondi, acceso / 60.0])
+		check(_colpi(luce) <= 3, "al più %d colpi di luce in un secondo" % _colpi(luce))
+	z.giro.fase = GiroRapide.Fase.FATTO
+	z._t_prova = 0.0
+	z._prove = 0
+	p.teleport(Vector3(4.0, 3.75, -8.6))
+	p.look_at_point(Vector3(-20.0, 4.0, -8.0))
+	var quando: Array[float] = []
+	var viste := 0
+	z.sole.prova_iniziata.connect(func(_s: float) -> void: quando.append(Engine.get_physics_frames() / 60.0))
+	var da := Engine.get_physics_frames() / 60.0
+	for i in 60 * 95:
+		await get_tree().physics_frame
+		viste += int(z.lei.modello.visible)
+	var pause := range(1, quando.size()).map(func(i: int) -> float: return quando[i] - quando[i - 1])
+	check(quando.size() >= 3 and quando[0] - da < RapideGioco.PRIMA_PROVA + 0.5, "la prima volta entro %.0f s anche a chi non guarda, poi %d volte in un minuto e mezzo" % [RapideGioco.PRIMA_PROVA, quando.size()])
+	check(pause.all(func(x: float) -> bool: return x > 24.0 and x < 41.0), "fra una e l'altra %s s" % [pause.map(func(x: float) -> int: return int(x))])
+	check(viste > 30 and not z.lei.modello.visible, "lei si vede solo nel colpo di luce (%.1f s in tutto)" % (viste / 60.0))
 	print("Riduci i lampi")
 	Grafica.valori["riduci_lampi"] = true
 	z.sole.lampeggia(SoleFinto.POSA_TIRA)
@@ -125,5 +187,16 @@ func _run() -> void:
 		salto = maxf(salto, absf(z.sole._lampo - prima))
 		prima = z.sole._lampo
 	check(massimo < 0.5 and salto < 0.05, "un chiarore solo, lento (massimo %.2f, salto %.3f a fotogramma)" % [massimo, salto])
+	z.sole.lampo(0.0)
+	z.sole.prova(1.2)
+	massimo = 0.0
+	salto = 0.0
+	prima = 0.0
+	for i in 200:
+		await get_tree().process_frame
+		massimo = maxf(massimo, z.sole._prova)
+		salto = maxf(salto, absf(z.sole._prova - prima))
+		prima = z.sole._prova
+	check(massimo > 0.4 and massimo < 0.55 and salto < 0.03 and prima == 0.0, "anche il faro: metà e lento (massimo %.2f, salto %.3f a fotogramma)" % [massimo, salto])
 	print("TEST rapide stupore: %d ok, %d KO" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)

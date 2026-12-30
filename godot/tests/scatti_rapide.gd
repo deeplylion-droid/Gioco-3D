@@ -3,7 +3,7 @@ extends Node
 ## pesa. Uso (sotto il render.lock):
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --resolution 1280x720 --fixed-fps 60 \
 ##     --script res://tests/run.gd -- res://tests/scatti_rapide.gd <cartella> viste=giorno | notte | nome,nome [preset=alto] [disegni=12]
-##   lancia=1 la mette in mano. (Gira anche sul codice della 0.8.2, con le schede di luce di allora: serve per il prima e dopo.)
+##   lancia=1 la mette in mano. largo=640: più piccoli e quattro volte più svelti (misura.py dà gli stessi numeri). (Gira anche sul codice della 0.8.2, con le schede di luce di allora: serve per il prima e dopo.)
 const GRUPPI := {
 	"giorno": "porta,curva,pedana,cart1,r3,r5,bivio,spiaggia,cengia,cengia_giu,gola_giu,gola,gola_fine,imbarco",
 	"notte": "nero,not_1,not_2,giro_2,giro_7,giro_14,giro_19,giro_22_p,giro_24,nastro_a,nastro_b,terr_giu,terr_giu_p,balcone,balcone_p,terr_porta",
@@ -76,6 +76,8 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	Grafica.ripristina_predefiniti()
 	Grafica.applica_preset(o.get("preset", "alto"))
+	if o.has("largo"):
+		get_window().size = Vector2i(int(o["largo"]), int(o["largo"]) * 9 / 16)
 	RenderingServer.render_loop_enabled = false      # (finché si carica e ci si assesta non si disegna: un fotogramma dura secondi)
 	var r := Node3D.new()
 	get_tree().root.add_child(r)
@@ -90,6 +92,10 @@ func _run() -> void:
 	p.process_mode = Node.PROCESS_MODE_DISABLED
 	p.get_node(^"HUD").visible = false
 	p.water_pack.set_equipped(o.get("lancia", "0") == "1", false)
+	# (la mano del giocatore, da fermo, resta davanti alla camera)
+	var corpo := p.get_node_or_null(^"Head/Camera3D/Corpo") as Node3D
+	if corpo:
+		corpo.visible = false
 	cam = p.camera
 	cam.make_current()
 	z = (load("res://scenes/rapide/rapide.tscn") as PackedScene).instantiate() as RapideGioco
@@ -210,6 +216,7 @@ func _scatta(n: String, cart: String) -> void:
 		Grafica.nebbia_viola.quanto = 0.0
 	Grafica.aggiorna_environment()
 	RenderingServer.render_loop_enabled = true
+	await RenderingServer.frame_post_draw            # (il primo costruisce le pipeline: non conta per il tempo)
 	var t := Time.get_ticks_msec()
 	var disegni := int(o.get("disegni", "12"))
 	for i in disegni:
