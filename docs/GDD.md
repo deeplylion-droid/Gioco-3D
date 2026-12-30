@@ -1017,3 +1017,39 @@ L'autore ha provato la 0.8.1: «Non vedo il trailer iniziale, schermo nero e sen
 - Nessuna attesa senza un tetto, e una schermata che dura più di cinque secondi dice a che punto è.
 - I passaggi fra due pezzi giusti si provano insieme: spot, menu e velo erano provati ognuno da solo (`test_spot_si_vede.gd`).
 - Gli shader si cuociono solo per Vulkan: l'avvio sicuro non passa a DirectX 12 al primo colpo.
+
+## Il ritorno e il gioco misto (26-30 dicembre)
+
+L'autore ha provato la 0.8.x e il 26 dicembre l'ha bocciata: «hai fatto un casino, riporta tutto indietro». Il 30 dicembre ha guardato, stanza per stanza, il prima e il dopo, e ha corretto il tiro: «Le stanze che ti ho segnato che era di aggiungere qualcosa del nuovo, in realtà mi è piaciuto il nuovo, quindi potresti tenere quasi tutto il nuovo bilanciando solo le luci […] per matchare la stessa luminosità del prima che era più buio generalmente».
+
+**Queste righe comandano** sulle sezioni della 0.7 e della 0.8 qui sopra: dove dicono cose diverse, vale questa.
+
+| Stanza | Com'è adesso | Da rinforzare |
+|---|---|---|
+| Corridoio del risveglio | nuova, col buio di prima | nebbia e vapore |
+| Spogliatoi | com'era nella 0.6.1 | |
+| Lava-piedi e tornelli | com'era nella 0.6.1 | superfici più vere |
+| Stanzino dei bagnini | com'era nella 0.6.1 | più buio |
+| Sala, appena entri | com'era nella 0.6.1 | |
+| Piscina a onde, area bimbi, sala dopo il blackout | nuove, col buio di prima | |
+| Sala pompe | nuova, col buio di prima | più buio |
+| Fiume lento, tunnel, torre | nuove, col buio di prima | |
+
+**Torna com'era nella 0.6.1**, in tutto il gioco: l'avvio, il menu, il caricamento, l'inizio («ti alzi e vedi lo squalo»), i comandi scritti a parole, la lancia col suo gesto, le morti e le prese, le regole dello zaino, i suoni di quello che c'era già.
+
+**Via per sempre:** il televisore dell'inizio, le gocce davanti agli occhi, l'omino stilizzato dei comandi, le mani del giocatore e l'animazione nuova della lancia.
+
+**Restano le zone nuove** (rapide, retro della giostra coi disegni falsi, camerini e teatro d'ombre, spettacolo, deposito dei premi, stazione nel tunnel), «da però adattare allo stile del gioco vecchio». Il teatro resta illuminato con le ombre, e i punti in cui le zone si attaccano al gioco vanno bene come sono.
+
+**Le altre risposte del 30 dicembre.**
+- Quanto più buio: come prima, né meno né di più.
+- Vignettatura: sempre, leggera, e più stretta quando lei è vicina.
+- Effetti da fargli vedere: la polvere nella luce e le ombre più vere.
+- Rapide: prima il tramonto che muore, poi, quando il sole cade, il tramonto spento.
+
+**Le regole che ne vengono.**
+- «Mi hai schiarito tutto, cosa schiarisci?»: **non si schiarisce niente**. La luminosità di una stanza si misura contro la 0.6.1, dalle stesse camere: nero, mediana e punte entro mezzo stop. Le soglie minime di luce sul pavimento della 0.7 non valgono più.
+- Quello che gli piace non si cambia senza farglielo vedere prima, su asset veri, e avere il suo sì. Luci e colori compresi.
+- «L'ottimizzazione adesso è terribile, lagga tantissimo»: ogni zona pesa al più il 10% in più della stessa zona nella 0.6.1, e il caricamento non è più lungo.
+- Lo squalo: «dovevi creare uno scheletro epico per quello squalo e animarlo benissimo». Prima si vede in video, poi entra nel gioco.
+- Si resta su Godot («Allora tieni Godot»).

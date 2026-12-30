@@ -8,6 +8,7 @@ uniform float grana = 1.0;          // 0 spenta, 1 normale
 uniform float forza_grana = 0.045;
 uniform float vignetta = 1.0;
 uniform float forza_vignetta = 0.3;
+uniform float stretta = 0.0;        // 0..1: lei è vicina e il nero viene avanti dai bordi (Vignetta)
 uniform float aberrazione = 1.0;
 uniform float forza_aberrazione = 0.0035;
 
@@ -32,7 +33,8 @@ void fragment() {
 	}
 	float asp = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
 	float r = length(d * vec2(asp, 1.0));  // 0 al centro, circa 1 negli angoli in 16:9
-	c *= mix(1.0, 1.0 - smoothstep(0.35, 1.05, r), forza_vignetta * vignetta);
+	float forza = mix(forza_vignetta, max(forza_vignetta, 0.74), stretta);
+	c *= mix(1.0, 1.0 - smoothstep(mix(0.35, 0.14, stretta), mix(1.05, 0.95, stretta), r), forza * vignetta);
 	c = pow(max(c, vec3(0.0)), vec3(1.0 / gamma));
 	if (grana > 0.0) {
 		// Grana animata, un po' più visibile nelle zone scure come sulla pellicola.
@@ -41,5 +43,7 @@ void fragment() {
 		float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
 		c += n * forza_grana * grana * mix(1.0, 0.45, clamp(lum, 0.0, 1.0));
 	}
+	// Mezzo livello su 255, fermo: toglie i gradini che nebbia viola e vignetta fanno nel buio. Non è grana: non si vede.
+	c += (fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) - 0.5) * 0.98 / 255.0;
 	COLOR = vec4(max(c, vec3(0.0)), 1.0);
 }
