@@ -88,7 +88,7 @@ var _prima_vetro: Array = []
 var _vestita := false
 var _luna_prima: Array = []
 var _luna_tempesta := 0.0
-var _passa := -1.0      # il passaggio dalla luna di prima (s); -1 non è ancora il momento
+var _cambio := -1.0     # il passaggio dalla luna di prima (s); -1 non è ancora il momento
 var _luna_piena := 0.0
 
 var _t := 0.0          # dentro il respiro (s)
@@ -133,7 +133,7 @@ func _prepara() -> void:
 	if _luna:
 		_luna_piena = _luna.light_energy
 	if SalaDiPrima.adesso() >= SalaDiPrima.Tempo.PISCINA:
-		_passa = COPRE + SCOPRE      # (si riparte da dopo)
+		_cambio = COPRE + SCOPRE      # (si riparte da dopo)
 	var l := get_node_or_null(luci)
 	if l:
 		_tempesta = l.get(&"tempesta")
@@ -174,9 +174,9 @@ func _process(delta: float) -> void:
 		return
 	if _luna == null or SalaDiPrima.adesso() < SalaDiPrima.Tempo.PISCINA:
 		return
-	_passa = COPRE + SCOPRE if GameState.luci == GameState.Luci.BLACKOUT else maxf(_passa, 0.0) + delta
-	if _passa < COPRE:
-		_luna.light_energy = _luna_piena * (1.0 - smoothstep(0.0, COPRE, _passa))
+	_cambio = COPRE + SCOPRE if GameState.luci == GameState.Luci.BLACKOUT else maxf(_cambio, 0.0) + delta
+	if _cambio < COPRE:
+		_luna.light_energy = _luna_piena * (1.0 - smoothstep(0.0, COPRE, _cambio))
 		return
 	_luna_nostra()
 	if _tempesta and &"energia_luna" in _tempesta and float(_tempesta.get(&"energia_luna")) > 0.0:
@@ -211,7 +211,7 @@ func _metti_luna(t: float) -> void:
 		m.set_shader_parameter(&"chiarore", lerpf(0.55, 1.6, k))
 	_luna.visible = true
 	_luna.light_color = LUNA_COLORE
-	_luna.light_energy = lerpf(luna_bassa, luna_alta, k) * clampf((_passa - COPRE) / SCOPRE, 0.0, 1.0)
+	_luna.light_energy = lerpf(luna_bassa, luna_alta, k) * clampf((_cambio - COPRE) / SCOPRE, 0.0, 1.0)
 	_luna.light_volumetric_fog_energy = lerpf(0.4, 0.6, k)
 	_gira_luna(direzione, clampf(t / luna_aperta, 0.0, 1.0) - 0.5)
 

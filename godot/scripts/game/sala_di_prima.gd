@@ -199,6 +199,12 @@ func _vicino(d: Dorme, p: Vector3) -> bool:
 	return false
 
 
+## A che punto è, e chi dorme ancora (prove e scatti).
+func racconta() -> String:
+	return "%s, dormono: %s" % [Tempo.keys()[_tempo], ", ".join(_dormono.map(func(d: Dorme) -> String:
+		return "%s fino a %s" % [d.nodi[0].name if is_instance_valid(d.nodi[0]) else &"?", Tempo.keys()[d.fino_a]]))]
+
+
 # --- I muri nuovi ------------------------------------------------------------------------------
 
 ## [param subito]: tutti insieme, a schermo ancora nero.
