@@ -88,6 +88,7 @@ func _ready() -> void:
 	_luce.light_energy = 0.0
 	_luce.position = Vector3(0, -0.2, 0.7)
 	_luce.shadow_enabled = false
+	_luce.set_meta(&"risveglio_ignora", true)
 	add_child(_luce)
 	_suono = AudioStreamPlayer3D.new()
 	_suono.name = "Sigla"

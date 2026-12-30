@@ -20,7 +20,7 @@ const BRACE := Color(1.0, 0.30, 0.06)
 @export var portata := 27.0
 ## Ritardo con cui insegue (s).
 @export var ritardo := 0.35
-## Le luci stanno sotto un nodo «jilly_luci»: le lampade chiare del gioco finiscono al 40%, questa no.
+## (è una lampada bianco-calda come le altre: si disegna al 40%)
 var luce: SpotLight3D
 ## Il corpo del faro: cannone di lamiera, forcella e staffa che va indietro fino al muro (30 cm dietro la lente).
 @export var corpo_faro := false
@@ -42,7 +42,7 @@ var _carillon: AudioStreamPlayer3D
 
 func _ready() -> void:
 	var gruppo := Node3D.new()
-	gruppo.name = "jilly_luci"
+	gruppo.name = "Luci"
 	add_child(gruppo)
 	_testa = Node3D.new()
 	_testa.name = "Testa"

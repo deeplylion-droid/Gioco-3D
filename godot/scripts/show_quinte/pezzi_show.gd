@@ -211,7 +211,7 @@ static func moquette() -> ShaderMaterial:
 	return bagnato("moquette", TQ + "moquette", Color(0.265, 0.088, 0.088), 1.2, 0.56, 1.0)
 
 static func velluto() -> StandardMaterial3D:
-	return materiale("velluto", TQ + "velluto", Color(0.40, 0.06, 0.09), 1.5, 1.0)
+	return materiale("velluto", TQ + "velluto", Color(0.215, 0.050, 0.055), 1.5, 0.9)
 
 static func ottone() -> StandardMaterial3D:
 	return colore("ottone", Color(0.62, 0.43, 0.18), 0.35, 0.85)

@@ -248,7 +248,8 @@ func _process(delta: float) -> void:
 
 func _palco_e_retro() -> void:
 	var p := PezziShow.new()
-	var legno := PezziShow.assi()
+	# (un velo d'acqua sulle assi del palco: il telo acceso si vede due volte)
+	var legno := PezziShow.bagnato("assi_palco", PezziShow.TI + "legno_panca", Color(1.0, 0.92, 0.82), 1.6, 0.74, 0.8)
 	# il palco: assi lungo x, da muro a muro, dal telo al bordo
 	var n := 9
 	for i in n:
@@ -378,7 +379,7 @@ func _platea() -> void:
 
 ## Una seggiolina di legno da asilo: sedile a trenta centimetri, schienale tondo.
 func _seggiolina(p: PezziShow, t: Transform3D) -> void:
-	var rosso := PezziShow.materiale("seggiolina", PezziShow.TI + "legno_panca", Color(0.62, 0.13, 0.09), 0.9, 0.6)
+	var rosso := PezziShow.materiale("seggiolina", PezziShow.TI + "legno_panca", Color(1.0, 0.36, 0.28), 0.9, 0.5)
 	p.box(Vector3(0.32, 0.022, 0.30), t * Transform3D(Basis.IDENTITY, Vector3(0, 0.30, 0)), rosso, &"")
 	for a: float in [-1.0, 1.0]:
 		p.tubo(t * Vector3(a * 0.135, 0, -0.125), t * Vector3(a * 0.125, 0.30, -0.11), 0.013, rosso, 6)

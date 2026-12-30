@@ -152,7 +152,7 @@ func _costruisci() -> void:
 	_scalette()
 	await _pausa()
 	luci = LuciShow.new()
-	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
+	luci.name = "LuciDiScena"
 	luci.zona = self
 	add_child(luci)
 	await _pausa()
@@ -190,6 +190,7 @@ func _costruisci() -> void:
 	await _pausa()
 	_sipario_porta = arredo.sipario_porta()
 	_fai_posto()
+	_nebbia_viola()
 	regia = RegiaShow.new()
 	regia.name = "Regia"
 	regia.zona = self
@@ -212,6 +213,20 @@ func _costruisci() -> void:
 
 
 # --- Costruzione ------------------------------------------------------------------------------------------------------
+
+## La nebbia viola della sala grande: anche questa è acqua sua.
+func _nebbia_viola() -> void:
+	var z := ZonaNebbiaViola.new()
+	z.name = "NebbiaViola"
+	z.quota = to_global(Vector3.ZERO).y
+	var cs := CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(26.8, 12.0, 47.8)
+	cs.shape = b
+	cs.position = Vector3(-2.7, 5.6, 2.2)
+	z.add_child(cs)
+	add_child(z)
+
 
 func _acque() -> void:
 	for a in [["Vasca", Vector3(0, 0, 0), Vector2(18, 26), -6.0], ["CanaleA", Vector3(-10.55, 0, 14.55), Vector2(9.3, 3.1), -3.0],
@@ -510,6 +525,7 @@ func _fai_posto() -> void:
 	_luce_posto.spot_angle = 5.5
 	_luce_posto.light_energy = 9.0
 	_luce_posto.shadow_enabled = false
+	_luce_posto.set_meta(&"risveglio_ignora", true)
 	add_child(_luce_posto)
 	_luce_posto.look_at_from_position(to_global(LuciShow.CABINA + Vector3(-0.3, -0.5, -0.3)), to_global(pubblico.vuoto + Vector3(0, 0.15, 0)), Vector3.UP)
 	posto_libero(false)

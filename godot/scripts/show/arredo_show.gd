@@ -35,8 +35,9 @@ func _sedili() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var plastica := StandardMaterial3D.new()
-	plastica.albedo_color = Color(0.60, 0.16, 0.13)
-	plastica.roughness = 0.42
+	# (rossi da stadio, dopo dieci anni d'acqua: il colore è rimasto in fondo)
+	plastica.albedo_color = Color(0.34, 0.085, 0.07)
+	plastica.roughness = 0.30
 	# un sedile a guscio anni '90: seduta, schienale curvo, piantana
 	var fette := 8
 	var prof: Array[Vector2] = [Vector2(-0.24, 0.02), Vector2(-0.10, -0.012), Vector2(0.08, -0.018), Vector2(0.18, 0.02), Vector2(0.225, 0.12), Vector2(0.25, 0.30), Vector2(0.285, 0.42)]
@@ -184,7 +185,7 @@ func _quinte() -> void:
 func _segnapasso() -> void:
 	var bm := BoxMesh.new()
 	bm.size = Vector3(1.30, 0.012, 0.025)
-	bm.material = Graybox.lamp_material(Color(1.0, 0.60, 0.26), 1.1)
+	bm.material = Graybox.lamp_material(Color(1.0, 0.60, 0.26), 0.35)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = bm
@@ -252,8 +253,8 @@ func _pareti() -> void:
 	sm.radial_segments = 8
 	sm.rings = 4
 	for viva: bool in [true, false]:
-		# (una su quattro è bruciata)
-		var suoi := posti.filter(func(t: Transform3D): return (posti.find(t) % 4 != 2) == viva)
+		# (una su quattro è ancora viva: le altre restano appese)
+		var suoi := posti.filter(func(t: Transform3D): return (posti.find(t) % 4 == 2) == viva)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = sm
@@ -501,5 +502,6 @@ func _nido() -> void:
 	l.light_color = Color(1.0, 0.62, 0.32)
 	l.light_energy = 1.1
 	l.omni_range = 5.0
+	l.set_meta(&"risveglio_ignora", true)
 	add_child(l)
 	nido.append(l)

@@ -59,7 +59,7 @@ func _ready() -> void:
 	_tex = ImageTexture.create_from_image(_img)
 	materiale.set_shader_parameter(&"bagnato", _tex)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "LuceDelTelo"
 	add_child(g)
 	rimbalzo = OmniLight3D.new()
 	rimbalzo.name = "Rimbalzo"
