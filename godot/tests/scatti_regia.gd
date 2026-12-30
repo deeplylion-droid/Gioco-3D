@@ -1,6 +1,6 @@
 extends Node
 ## Scatti della regia dagli occhi del giocatore, con la sala a pezzi (parti_sala.gd: la sala intera non sta in memoria).
-## ... scatti_regia.gd <cartella> <quale[,quale]>     quali: orme, girata, orso
+## ... scatti_regia.gd <cartella> <quale[,quale]>     quali: girata, orso
 ## Sotto il render.lock, con almeno 13,5 GB liberi.
 
 ## Dove sta il nodo Tecnici nella sala.

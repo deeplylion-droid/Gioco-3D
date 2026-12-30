@@ -1,22 +1,22 @@
 class_name PortaStagnaInterni
 extends Interactable
 ## La porta stagna in fondo al corridoio dello scafo: si gira il volantino (tre quarti di giro, stride), un passo
-## indietro, e il battente si apre verso di te. Dopo che sei passato la chiude il mare, una volta: chi si volta guarda
-## dall'oblò. Si riapre da tutt'e due i lati.
+## indietro, e il battente si apre verso di te. Dietro ci sono le cabine, che si leggono mentre giri ([member dietro]): il battente
+## si apre quando ci sono. Resta aperta: di là non si esce da nessun'altra parte.
 
 signal volantino_girato     ## finito il giro: chi scambia qualcosa alle spalle lo fa mentre gira ([signal gira])
 signal gira
 signal aperta_del_tutto
-signal richiusa
 
 const GIRO := 1.5
-## Quando comincia il passo indietro (s): prima le mani sono sul volantino.
+## Quando comincia il passo indietro (s): prima si gira.
 const PASSO_DOPO := 0.95
 const APRE := 1.7
 const ANGOLO := 102.0
 
 var is_open := false
-var chiusa_dal_mare := false
+## Le cabine che arrivano quando la si apre.
+var dietro: CabineARichiesta
 var _anta: Node3D
 var _volante: Node3D
 var _riposo: Transform3D
@@ -24,7 +24,6 @@ var _vol_riposo: Transform3D
 var _verso := 1.0
 var _corpo: StaticBody3D
 var _in_moto := false
-var _dentro := false       # il giocatore è passato di là
 
 
 func prepara(anta: Node3D) -> void:
@@ -70,6 +69,8 @@ func apri(p: Player) -> void:
 	if _in_moto or is_open:
 		return
 	_in_moto = true
+	if dietro:
+		dietro.chiedi()
 	gira.emit()
 	Audio.suona(&"cancello_ruota", global_position, -4.0, 1.2)
 	var dal_lato_scafo := p == null or to_local(p.global_position).x > 0.0
@@ -80,8 +81,8 @@ func apri(p: Player) -> void:
 	if p:
 		p.look_at_point(global_position + Vector3(0, 0.1, 0))
 		if dal_lato_scafo:
-			# mentre la ruota fa l'ultimo pezzo del giro, un passo indietro, piano, tenendo gli occhi sulla porta: il battente ha
-			# bisogno di un metro
+			# per i primi due terzi del giro si sta alla ruota; poi, mentre fa l'ultimo pezzo da sola, un passo indietro, piano,
+			# tenendo gli occhi sulla porta: il battente ha bisogno di un metro
 			var da := p.global_position
 			var a := global_position + Vector3(1.62, 0, 0.0)
 			a.y = da.y
@@ -92,6 +93,16 @@ func apri(p: Player) -> void:
 	volantino_girato.emit()
 	if p and is_instance_valid(p):
 		p.input_enabled = true
+	# (chi gioca è libero: se il disco è lento il battente ci mette un attimo di più, e il volantino geme)
+	var lamento := 0.0
+	while dietro and not dietro.ci_sono():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		lamento += get_process_delta_time()
+		if lamento > 1.4:
+			lamento = 0.0
+			Audio.suona(&"cancello_ruota", global_position, -10.0, 0.8)
 	Audio.suona(&"cancello_stagno_apre", global_position, -3.0, 1.1)
 	_corpo.process_mode = Node.PROCESS_MODE_DISABLED
 	var u := create_tween()
@@ -100,37 +111,7 @@ func apri(p: Player) -> void:
 	_corpo.process_mode = Node.PROCESS_MODE_INHERIT
 	is_open = true
 	_in_moto = false
-	_dentro = false
 	aperta_del_tutto.emit()
-
-
-func _physics_process(_delta: float) -> void:
-	# passato di là, la nave si inclina e la porta torna da sola nel suo telaio
-	if not is_open or _in_moto or chiusa_dal_mare or GameState.player == null:
-		return
-	var x := to_local(GameState.player.global_position).x
-	if x < -1.05 and RollioInterni.angolo() < 0.8:
-		chiudi()
-
-
-func chiudi(subito := false) -> void:
-	if not is_open or _in_moto:
-		return
-	chiusa_dal_mare = true
-	is_open = false
-	if subito:
-		_gira_anta(0.0)
-		return
-	_in_moto = true
-	_corpo.process_mode = Node.PROCESS_MODE_DISABLED
-	Audio.suona(&"nave_gemito", global_position, -8.0, 1.1)
-	var u := create_tween()
-	u.tween_method(_gira_anta, 1.0, 0.0, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await u.finished
-	_corpo.process_mode = Node.PROCESS_MODE_INHERIT
-	Audio.suona(&"cancello_fine", global_position, 0.0, 0.9)
-	_in_moto = false
-	richiusa.emit()
 
 
 func _gira_anta(k: float) -> void:
@@ -143,10 +124,12 @@ func _gira_volante(a: float) -> void:
 
 
 func save_state() -> Dictionary:
-	return {"aperta": is_open, "mare": chiusa_dal_mare}
+	return {"aperta": is_open}
 
 
+## (nei salvataggi della 0.8 il mare poteva averla richiusa, e di là si usciva dalle docce: chi l'aveva già aperta la ritrova aperta)
 func load_state(d: Dictionary) -> void:
-	chiusa_dal_mare = bool(d.get("mare", false))
-	is_open = bool(d.get("aperta", false))
+	is_open = bool(d.get("aperta", false)) or bool(d.get("mare", false))
+	if is_open and dietro:
+		dietro.metti_subito()
 	_gira_anta(1.0 if is_open else 0.0)

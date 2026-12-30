@@ -1,0 +1,103 @@
+extends Node
+## Il risveglio con lo squalo, fotogramma per fotogramma, dagli occhi del giocatore: gli interni da soli, nel posto che hanno nella nave
+## e con l'ambiente della sala, il giocatore vero, le bianche al 40%. Gira uguale sulla 0.6.1 e adesso: serve a metterli accanto.
+## Uso: ... --fixed-fps 60 --resolution 1280x720 --script res://tests/run.gd -- res://tests/scatti_inizio.gd <cartella> [t=0.62,2.7,...] [regia=0] [preset=alto]
+## t: i secondi della scena (di serie, quelli che contano). regia=0: senza la regia della luce della 0.7 (RegiaLuce), dove c'è.
+## Dopo la scena: «fine» (torna il controllo), «giu» (ti guardi i piedi), «strada» (ti giri verso gli spogliatoi).
+## I file: <decimi di secondo>_<nome>.jpg. Fra uno scatto e l'altro non si disegna.
+
+const TEMPI := {0.3: "buio", 0.66: "lampo1", 1.42: "lampo2", 2.14: "lampo3", 2.7: "luce", 3.3: "annusa", 4.3: "annusa", 5.3: "apre", 5.89: "morso", 7.0: "pausa",
+	7.7: "morso_chiuso", 8.7: "richiamo", 10.4: "arretra", 12.0: "si_gira", 13.3: "corre", 14.3: "porta", 16.4: "ti_alzi"}
+const POSTO := Vector3(-9.7, 0.0, 40.9)
+
+var o := {}
+var p: Player
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	for a in OS.get_cmdline_user_args().slice(1):
+		o[a.get_slice("=", 0) if "=" in a else "cartella"] = a.substr(a.find("=") + 1)
+	var cartella: String = o.get("cartella", "user://scatti_inizio")
+	DirAccess.make_dir_recursive_absolute(cartella)
+	seed(1)
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	Engine.set_meta(&"precarica_torre_spento", true)
+	Grafica.applica_preset(o.get("preset", "alto"))
+	RenderingServer.render_loop_enabled = false
+	var radice := Node3D.new()
+	radice.name = "InterniSoli"
+	get_tree().root.add_child(radice)
+	get_tree().current_scene = radice
+	var we := WorldEnvironment.new()
+	we.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()
+	we.environment.background_mode = Environment.BG_COLOR
+	we.environment.background_color = Color.BLACK
+	we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
+	radice.add_child(we)
+	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+	radice.add_child(p)
+	p.get_node(^"HUD").visible = false
+	p.water_pack.set_equipped(false, false)
+	var n := (load("res://scenes/interni/interni.tscn") as PackedScene).instantiate() as Node3D
+	n.position = POSTO
+	n.set(&"giocatore_proprio", false)
+	radice.add_child(n)
+	var posto := n.get_node(^"Gioco/Risveglio") as Node3D
+	p.teleport(posto.global_position, posto.global_rotation.y)
+	var regia := get_node_or_null(^"/root/RegiaLuce")
+	if regia and o.get("regia", "1") == "0":
+		regia.set(&"attiva", false)
+	for i in 40:
+		await get_tree().physics_frame
+	Grafica.applica_tutto()
+	n.call(&"fai_risveglio", p, true)
+	var s := n.get_node(^"Gioco/RisveglioSqualo")
+	var t := TEMPI
+	if o.has("t"):
+		t = {}
+		for x in String(o["t"]).split_floats(","):
+			t[x] = TEMPI.get(x, "scena")
+	for quando: float in t:
+		while bool(s.call(&"in_corso")) and float(s.get(&"_t")) < quando:
+			await get_tree().process_frame
+		await _scatta(cartella, "%03d_%s" % [roundi(quando * 10.0), t[quando]], s)
+	while bool(s.call(&"in_corso")):
+		await get_tree().process_frame
+	await get_tree().process_frame
+	await _scatta(cartella, "900_fine", s)
+	for i in 300:      # (la nebbia della scena si dirada)
+		await get_tree().process_frame
+	p.set_look(p.yaw, deg_to_rad(-55.0))
+	await _aspetta(20)
+	await _scatta(cartella, "910_giu", s)
+	p.set_look(p.yaw + PI, deg_to_rad(-12.0))
+	await _aspetta(20)
+	await _scatta(cartella, "920_strada", s)
+	print("SCATTI INIZIO: finito")
+	get_tree().quit()
+
+
+func _aspetta(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+## Si disegna fermi: il tempo della scena non passa, la nebbia e l'antialiasing si assestano.
+func _scatta(cartella: String, nome: String, s: Node) -> void:
+	Grafica.aggiorna_environment()
+	get_tree().paused = true
+	RenderingServer.render_loop_enabled = true
+	for i in 10:
+		await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.92)
+	RenderingServer.render_loop_enabled = false
+	get_tree().paused = false
+	var cam := get_viewport().get_camera_3d()
+	print("SCATTO %s  t %.2f  occhi %s  sguardo %s  rollio %.1f  campo %.0f  %.0f s" % [nome, float(s.get(&"_t")), cam.global_position.snappedf(0.001),
+			(-cam.global_basis.z).snappedf(0.01), rad_to_deg(cam.global_rotation.z), cam.fov, Time.get_ticks_msec() / 1000.0])

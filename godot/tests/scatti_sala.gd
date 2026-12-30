@@ -207,6 +207,7 @@ func _run() -> void:
 					if portone and stato_portone == "auto" and nome in ["j_portone_lontano", "k_portone_vicino"]:
 						portone.call(&"load_state", {"aperto": nome == "k_portone_vicino"})
 					p.teleport(s[0], 0.0, 0.0)
+					await _girati(s[0], s[1])
 					p.look_at_point(s[1])
 					await _frames(settle)
 					p.look_at_point(s[1])
@@ -275,6 +276,17 @@ func _picco_memoria() -> String:
 		if riga.begins_with("VmHWM:"):
 			return "%d MB" % int(int(riga.split(":")[1].strip_edges().split(" ")[0]) / 1024)
 	return "?"
+
+
+## Un attimo di spalle a quello che si fotografa, senza disegnare: le cose che compaiono solo fuori vista (SalaDiPrima) prendono il loro
+## posto, come per chi ci arriva camminando.
+func _girati(da: Vector3, verso: Vector3) -> void:
+	if not ResourceLoader.exists("res://scripts/game/sala_di_prima.gd"):
+		return
+	RenderingServer.render_loop_enabled = false
+	p.look_at_point(da * 2.0 - verso + Vector3.UP * 3.0)
+	await _frames(240)
+	RenderingServer.render_loop_enabled = true
 
 
 func _frames(n: int) -> void:

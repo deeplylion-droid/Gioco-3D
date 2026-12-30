@@ -256,9 +256,6 @@ func _disegna() -> void:
 	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
 	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
 	var fila: Array = [["effetti", _disegna_effetti]]      # [nome, cosa]
-	# la goccia di bava sullo schermo della scena dello squalo (goccia B dalla 0.3.23): il ColorRect vero col suo shader,
-	# acceso (legge lo schermo: anche la copia dello schermo ha le sue pipeline)
-	fila.append(["goccia", func(v: SubViewport) -> void: await riscalda_goccia(v, 3)])
 	# il jumpscare della prima morte per medusa (JumpscareGlitch: lo schermo che si rompe, uno shader che legge lo
 	# schermo): senza, al primo morso 1 pipeline "canvas" (15 novembre). Sullo schermo vero, dietro la schermata di
 	# caricamento, a forza 0 (non cambia niente di quello che si vede): la pipeline è quella del suo framebuffer.
@@ -464,30 +461,6 @@ func _raccogli_segni() -> void:
 static func _nome(m: Material) -> String:
 	var sh: Shader = (m as ShaderMaterial).shader if m is ShaderMaterial else null
 	return sh.resource_path.get_file() if sh else (m.resource_path.get_file() if m.resource_path else m.get_class())
-
-
-## La goccia di bava sullo schermo (RisveglioSqualo, shader goccia_schermo) accesa, col filo e la scia, sopra il
-## SubViewport [param sv], per [param fotogrammi] fotogrammi.
-static func riscalda_goccia(sv: Viewport, fotogrammi := 2) -> void:
-	var c := CanvasLayer.new()
-	c.layer = 2
-	var r := ColorRect.new()
-	r.set_anchors_preset(Control.PRESET_FULL_RECT)
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var m := ShaderMaterial.new()
-	m.shader = RisveglioSqualo.SHADER_GOCCIA
-	m.set_shader_parameter(&"forza", 1.0)
-	m.set_shader_parameter(&"centro", Vector2(0.5, 0.5))
-	m.set_shader_parameter(&"raggio", 0.2)
-	m.set_shader_parameter(&"scia", 2.0)
-	m.set_shader_parameter(&"filo", 1.0)
-	m.set_shader_parameter(&"aggancio", Vector2(0.5, 0.0))
-	r.material = m
-	c.add_child(r)
-	sv.add_child(c)
-	for i in fotogrammi:
-		await RenderingServer.frame_post_draw
-	c.queue_free()
 
 
 ## Il glitch dello schermo del jumpscare (JumpscareGlitch, glitch_schermo.gdshader) acceso a piena forza sopra il

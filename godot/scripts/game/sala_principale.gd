@@ -125,11 +125,15 @@ func _nebbia_viola() -> void:
 	add_child(z)
 
 
+func _enter_tree() -> void:
+	SalaDiPrima.entra(self)      # (prima di tutti: chi nasce dopo gli chiede se è già il suo momento)
+
+
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
 	Innesti.monta_dopo(self, &"sala")
 	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
-	for pezzo: Callable in [_alleggerisci, _setup_hall, _nebbia_viola, SogliaApertura.monta.bind(self), _collega, _setup_tecnici, _parti, _setup_torre]:
+	for pezzo: Callable in [_alleggerisci, _setup_hall, _nebbia_viola, _collega, _setup_tecnici, _parti, _setup_torre]:
 		CodaSala.fai(self, pezzo)
 
 
@@ -395,11 +399,6 @@ func on_pack_taken() -> void:
 
 
 func _on_lamp_trigger(body: Node3D) -> void:
-	# (la prima volta lo accende la soglia, al suo secondo: SogliaSala)
-	var soglia := get_node_or_null(^"Gioco/SogliaSala") as SogliaSala
-	if body is Player and soglia and soglia.attiva and not soglia.fatta:
-		soglia.comincia()
-		return
 	if body is Player and statue_lamp and not statue_lamp.is_on:
 		statue_lamp.turn_on()
 

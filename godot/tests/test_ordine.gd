@@ -1,6 +1,6 @@
 extends Node
-## Ha riordinato (OrdineSala, docs/visione/reparti/sala.md, 6 e 8), nella sala vera: prima c'è disordine (metà cartacce, la
-## flotta con una barca che va dalla parte opposta), dopo il blackout nemmeno un foglio, sei sdrai accatastati e uno al suo posto,
+## Ha riordinato (OrdineSala, docs/visione/reparti/sala.md, 6 e 8), nella sala vera: prima c'è disordine (tutte le cartacce, e i
+## fogli sono fogli), dopo il blackout nemmeno un foglio, sei sdrai accatastati e uno al suo posto,
 ## la palma in piedi, la piscina piena in cui non si entra; tornando a prima del blackout torna tutto com'era.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ordine.gd
 
@@ -46,10 +46,9 @@ func _run() -> void:
 	var quante := 0
 	for g in cartacce:
 		quante += (g as MultiMeshInstance3D).multimesh.instance_count if g is MultiMeshInstance3D else 1
-	check(quante > 120 and quante < 220, "prima: metà delle cartacce (%d)" % quante)
+	check(quante > 300, "prima: tutte le cartacce, com'è sempre stato (%d)" % quante)
 	var flotta := level.find_child("Flotta", true, false) as MultiMeshInstance3D
-	check(flotta != null and flotta.get_meta(&"trasformazioni").all(func(t: Transform3D) -> bool: return t.origin.y > -2.6), "la flotta è per terra (e sul fondo della piscina vuota)")
-	# (i fogli del kit di dettagli li ha già spenti la flotta: devono tornare com'erano, non accesi)
+	check(flotta != null and not flotta.visible and cartacce.all(func(g: Node3D) -> bool: return g.visible), "i fogli sono fogli: nessuna barchetta")
 	var visibili := cartacce.map(func(g: Node3D) -> bool: return g.visible)
 	var sdraio := level.find_child("ogg_lettino_plastica_25", true, false) as Node3D
 	var dove := sdraio.global_position
@@ -68,7 +67,9 @@ func _run() -> void:
 	check(su == 6, "sei sdrai contro la porta (%d)" % su)
 	check((level.find_child("ogg_lettino_plastica_22", true, false) as Node3D).global_position == fermo, "uno resta al suo posto")
 	check(cielo.palma_caduta.global_basis.y.normalized().dot(Vector3.UP) > 0.99, "la palma è in piedi")
-	check(flotta.get_meta(&"trasformazioni").all(func(t: Transform3D) -> bool: return absf(t.origin.x) < 7.0 and t.origin.y < 0.0 and t.origin.z < 5.0), "la flotta galleggia nella piscina")
+	var in_acqua: Array = flotta.get_meta(&"trasformazioni")
+	check(in_acqua.size() > 10 and in_acqua.all(func(t: Transform3D) -> bool: return absf(t.origin.x) < 7.0 and t.origin.y < 0.0 and t.origin.z < 5.0),
+			"la flotta galleggia nella piscina (%d)" % in_acqua.size())
 	p.teleport(Vector3(-8.6, 0.05, -4.0))
 	p.rotation.y = -PI / 2.0
 	await _fisica(5)
