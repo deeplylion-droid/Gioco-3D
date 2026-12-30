@@ -28,6 +28,15 @@ var fattore := 1.0:
 			vetro.set_shader_parameter(&"luce", _luce_vetro * v)
 		fattore = v
 var _luce_vetro := -1.0
+## La nebbia nei fasci.
+const NEBBIA := 5.0
+## Nella scena dello squalo all'inizio gli oblò alle sue spalle sono un controluce sottile che ne disegna il bordo, non un faro: i fasci
+## scendono, e nella nebbia densa della scena quasi non si vedono. La accende risveglio_squalo.gd.
+var controluce := false:
+	set(v):
+		controluce = v
+		for f in fari:
+			f.light_volumetric_fog_energy = NEBBIA * (0.3 if v else 1.0)
 var _immersioni := 0
 var _sotto := false
 var _nastro := 0.0
@@ -47,7 +56,7 @@ func aggiungi(centro: Vector3, mira: Vector3) -> void:
 	f.spot_attenuation = 0.8
 	f.light_size = 0.1
 	f.shadow_enabled = true
-	f.light_volumetric_fog_energy = 5.0
+	f.light_volumetric_fog_energy = NEBBIA
 	add_child(f)
 	f.position = centro
 	f.look_at(to_global(mira))
@@ -86,4 +95,4 @@ func _process(delta: float) -> void:
 		vetro.set_shader_parameter(&"nastro", _nastro)
 	for f in fari:
 		f.light_color = BLU.lerp(VERDE, k)
-		f.light_energy = energia * lerpf(1.0, 0.36, k) * (1.0 + lampo * 2.2) * fattore
+		f.light_energy = energia * lerpf(1.0, 0.36, k) * (1.0 + lampo * 2.2) * fattore * (0.65 if controluce else 1.0)

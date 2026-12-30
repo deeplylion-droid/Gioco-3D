@@ -493,6 +493,7 @@ func _prendi_luci() -> void:
 			_lampade.append(n)
 		elif n is ObloMare:
 			_lampade.append(n)
+			(n as ObloMare).controluce = true
 	_dalla_porta = interni.find_child("LuceDallaPorta", true, false) as Light3D
 	if _dalla_porta:
 		_dalla_porta_piena = _dalla_porta.light_energy
@@ -512,6 +513,8 @@ func _rimetti_luci() -> void:
 	for le in _lampade:
 		if is_instance_valid(le):
 			le.set(&"fattore", 1.0)
+			if le is ObloMare:
+				(le as ObloMare).controluce = false
 	if is_instance_valid(_dalla_porta):
 		_dalla_porta.light_energy = _dalla_porta_piena
 	_dalla_porta = null
