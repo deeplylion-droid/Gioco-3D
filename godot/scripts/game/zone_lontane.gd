@@ -3,8 +3,9 @@ extends RefCounted
 ## Gli script delle zone che la sala apre dopo: torre, condotte, tunnel, Risalita, show, deposito. La sala non le nomina, e non le compila più
 ## prima di aprirsi: erano 50.000 righe su 85.000, metà dell'attesa. Le compila un thread solo ([CompilaScript]):
 ## - partita nuova: appena la sala è entrata, ancora dietro la schermata di caricamento, minuti prima che la prima di queste zone serva;
-## - «Continua», una ripartenza, F9, dalla sala pompe in poi: prima di entrare. Lo stato salvato le rimette in piedi subito, sul thread principale: compilate lì
+## - «Continua» e F9 dalla sala pompe in poi: prima di entrare. Lo stato salvato le rimette in piedi subito, sul thread principale: compilate lì
 ##   fermavano tutto, e se il compilatore era al lavoro si poteva restare fermi per sempre (docs/tecnico/thread/LEGGIMI.md, settima regola).
+## Una morte le trova già tutte. Le prove che aprono la sala da sole non le compilano prima: ognuna compila quello che usa.
 
 const FILE: Array[String] = [
 	"res://scenes/risalita/fiume.tscn", "res://scenes/risalita/infermeria.tscn", "res://scenes/risalita/stanza_pozze.tscn",
@@ -39,7 +40,7 @@ static func prepara() -> void:
 	Game.prepara_gli_script(file())
 
 
-## Chi se ne va (al titolo, o muore nei primi secondi) non le aspetta.
+## Chi se ne va (al titolo, o muore nei primi secondi) non aspetta quelle che mancano.
 static func lascia() -> void:
 	Game.lascia_gli_script(file())
 

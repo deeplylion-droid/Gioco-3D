@@ -336,7 +336,6 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 		albero.current_scene.queue_free()
 		albero.current_scene = null
 		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA)
-		ZoneLontane.prepara()
 		albero.paused = ferma
 		tenuti.clear()
 		return
