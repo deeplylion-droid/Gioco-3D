@@ -197,7 +197,9 @@ func _scatta(coda: String) -> void:
 		await RenderingServer.frame_post_draw
 	var im := get_viewport().get_texture().get_image()
 	_disegna(false)
-	get_tree().paused = fermo
+	if veri:
+		# (solo chi l'ha messo in pausa lo rimette com'era: se il gioco riparte durante lo scatto, fermarlo di nuovo lo lascia al nero)
+		get_tree().paused = fermo
 	_n += 1
 	var nome := "%03d_%s%s" % [_n, tappa.replace(" ", "_").replace("/", "-"), coda]
 	im.resize(960, 540, Image.INTERPOLATE_LANCZOS)
