@@ -143,3 +143,19 @@ Quindi:
 - lo spot, la schermata di caricamento, le opzioni e i comandi si aprono dal titolo dopo `PrecaricaSala.aspetta_le_prime()`, o guardando prima `Game.stato_thread`.
 
 Lo prova `tests/squadre/tecnica/test_carica_senza_fermarsi.gd`: fa la strada dal titolo alla sala con una spia fra i lettori del motore, e cade se il principale legge un file da solo mentre i thread sono al lavoro. Per vedere chi li legge e da che riga c'è lo strumento `tests/chi_carica.gd`.
+
+## Settima regola: nel pool non si compila nessuno script
+
+**Le scene e gli script si chiedono sempre con `Game.carica_in_thread`: prima un thread solo, fuori dal pool, compila gli script che servono (`scripts/game/compila_script.gd`), poi il pool legge la scena.**
+
+In Godot 4.7.2 chi compila uno script (`GDScriptCache::get_full_script`) tiene chiuso il lucchetto degli script finché non ha finito. Se lo script precarica una scena che un altro thread sta già leggendo, aspetta in un ciclo che non lo riapre (`ResourceLoader::_run_load_task`); e se dentro quella scena c'è uno script ancora da compilare, l'altro thread aspetta il lucchetto. Nessuno dei due va avanti: il caricamento resta fermo per sempre, senza errori, col gioco che gira.
+
+Non servono due richieste: anche con una sola, il motore mette nel pool ogni scena precaricata e poi la legge lui, e se un altro thread arriva prima di lui si fermano. In un progetto minimo, con 8 thread nel pool:
+- una scena con uno script, e uno script che la precarica, chiesti insieme: fermi 6 volte su 6;
+- uno script solo che precarica 300 scene con uno script ciascuna: fermo 5 volte su 6, cioè una volta ogni 150-200 scene precaricate.
+
+Succede solo dove il pool fa due caricamenti insieme: i posti a bassa priorità sono il 30% dei thread, quindi da 7 thread in su. **Sulle macchine della CI, con 4 thread, non si vede mai; su quasi tutti i PC di chi gioca sì.** Nella 0.8.2 non poteva succedere, perché gli script si compilavano quasi tutti all'accensione, sul principale (4,7 secondi di attesa prima del titolo).
+
+Con un compilatore solo il lucchetto nel pool non serve più a nessuno: quando una scena ci arriva, i suoi script sono già in memoria.
+
+Lo provano `tests/squadre/tecnica/test_script_nei_thread.gd` (con 12 thread nel pool; con `--come-prima` si ferma) e `test_carica_senza_fermarsi.gd`, che dal titolo alla sala cade se un thread del pool legge anche un solo `.gd`.

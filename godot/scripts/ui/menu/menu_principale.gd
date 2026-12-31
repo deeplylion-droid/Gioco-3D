@@ -404,8 +404,11 @@ func _parti_prova(id: String) -> void:
 	_avviato = true
 	for v in _voci:
 		v.disabled = true
+	var sala := PrecaricaSala.comincia(get_tree())
 	_audio(&"ferma_musica", [0.9])
 	await Dissolvenza.di(get_tree()).scurisci(0.6)
+	if is_instance_valid(sala):
+		await sala.aspetta_le_prime()
 	if not MenuProva.parti(get_tree(), id):
 		# (il file non c'è: si resta nel titolo)
 		_avviato = false

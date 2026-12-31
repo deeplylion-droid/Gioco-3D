@@ -30,6 +30,7 @@ var _dopo: Array[String] = []
 ## I campioni degli shader. Il motore traduce uno shader sul filo principale: letti tutti insieme il titolo si fermava 150 ms, uno per volta no.
 var _campioni_da_leggere: Array[String] = []
 var _campioni_chiesti: Array[String] = []
+var _script_chiesti := false
 var _fretta := false
 var _fra := 0.0
 var _tenute: Array[Resource] = []
@@ -99,6 +100,9 @@ func _process(delta: float) -> void:
 		_chiedi(_prime)
 		quante += _prime.size()
 	elif not _prime.any(func(r: String) -> bool: return r in chieste):
+		if not _script_chiesti:
+			_script_chiesti = true
+			Game.prepara_gli_script(_campioni_da_leggere + _dopo)
 		# (pochi file per volta finché si guarda il titolo; premuto un pulsante, tutti, e gli shader arrivano coi file che li usano)
 		if _fretta and not _campioni_da_leggere.is_empty():
 			var insieme := RiscaldamentoShader.file_dei_campioni()

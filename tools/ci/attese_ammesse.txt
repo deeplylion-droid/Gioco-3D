@@ -35,3 +35,4 @@ godot/scripts/ui/menu/caricamento.gd | _process | load_threaded_get della sala s
 godot/scripts/interni/cabine_a_richiesta.gd | _process | load_threaded_get solo nel ramo THREAD_LOAD_LOADED di Game.stato_thread, aspettato a fotogrammi
 godot/addons/grafica/qualita_automatica.gd | _finite_le_svelte | la wait solo dopo is_task_completed, aspettato a fotogrammi e con un tetto di tempo; il compito è vuoto
 godot/scripts/risalita/deposito/deposito_premi.gd | costruisci_a_pezzi | le texture si aspettano a fotogrammi finché nessuna è più in corso, e la load_threaded_get solo con lo stato THREAD_LOAD_LOADED
+godot/scripts/game/compila_script.gd | avanti | wait_to_finish solo quando il thread non è più vivo (is_alive falso): ha già finito

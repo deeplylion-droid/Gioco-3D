@@ -54,6 +54,12 @@ file = "squadre/tecnica/test_carica_senza_fermarsi.gd"
 fps = 0
 
 [[test]]
+nome = "Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)"
+file = "squadre/tecnica/test_carica_senza_fermarsi.gd"
+thread = 12
+fps = 0
+
+[[test]]
 nome = "I file che leggono i campioni del riscaldamento si chiedono tutti prima ai thread"
 file = "squadre/tecnica/test_carica_senza_fermarsi.gd"
 argomenti = "--campioni"

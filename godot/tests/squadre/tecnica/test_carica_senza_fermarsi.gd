@@ -19,7 +19,9 @@ var _spia := Spia.new()
 ## Segna i file che il principale legge da solo: il motore la interroga per ogni file, prima dei lettori veri.
 class Spia extends ResourceFormatLoader:
 	var letti := {}
+	var script_nel_pool := {}
 	var sempre := false
+	var _m := Mutex.new()
 	var _solo_domande := {}
 
 	func _get_recognized_extensions() -> PackedStringArray:
@@ -32,6 +34,11 @@ class Spia extends ResourceFormatLoader:
 		return ""
 
 	func _recognize_path(path: String, _type: StringName) -> bool:
+		if path.ends_with(".gd") and WorkerThreadPool.get_caller_task_id() != -1:
+			_m.lock()
+			script_nel_pool[path] = true
+			_m.unlock()
+			return false
 		if OS.get_thread_caller_id() != OS.get_main_thread_id() or path.begins_with("res://.godot/") or not (sempre or Game.caricamenti_in_corso()):
 			return false
 		var s := get_stack()
@@ -132,6 +139,7 @@ func _strada() -> void:
 	await _fino_a(pronti, 240.0)
 	check(pronti.call(), "la sala e gli shader sono pronti")
 	check(_spia.letti.is_empty(), "mentre i thread leggevano, il principale non ha letto niente da solo\n%s" % _elenca())
+	check(_spia.script_nel_pool.is_empty(), "nel pool non si è compilato nessuno script (settima regola) %s" % [_spia.script_nel_pool.keys()])
 	await _fino_a(func() -> bool: return _scena() == SALA and is_instance_valid(GameState.player), 120.0)
 	check(_scena() == SALA, "si entra in sala")
 
