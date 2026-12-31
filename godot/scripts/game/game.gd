@@ -139,6 +139,15 @@ func prepara_gli_script(percorsi: Array) -> void:
 		_compila.pronto(p)
 
 
+## Vero quando gli script di [param percorsi] sono compilati. Se no li mette in lista nel loro thread: si richiede al fotogramma dopo. Chi usa
+## una zona senza nominarla la guarda prima di un load() del suo script, che se no la compilerebbe qui, a gioco fermo.
+func script_pronti(percorsi: Array) -> bool:
+	var si := true
+	for p: String in percorsi:
+		si = _compila.pronto(p) and si
+	return si
+
+
 func _chiedi_al_thread(percorso: String, tipo: String) -> Error:
 	if _volte.has(percorso):
 		_volte[percorso] += 1

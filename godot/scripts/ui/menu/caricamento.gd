@@ -102,6 +102,8 @@ func _ready() -> void:
 		_riserva()
 	for r: String in _innesti:
 		Game.carica_in_thread(r, "PackedScene")
+	if _riparte():
+		ZoneLontane.prepara()
 	if Dissolvenza.presente(get_tree()):
 		Dissolvenza.di(get_tree()).schiarisci(0.6)
 
@@ -150,7 +152,7 @@ func _process(delta: float) -> void:
 		if _pacchetto:
 			_anticipo.parti(_pacchetto)
 	var innesti := _innesti.any(func(r: String) -> bool: return Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_IN_PROGRESS)
-	var pezzi := not innesti and (_anticipo == null or _anticipo.finito)
+	var pezzi := not innesti and (_anticipo == null or _anticipo.finito) and (not _riparte() or ZoneLontane.pronte())
 	if _riscaldamento:
 		if st == ResourceLoader.THREAD_LOAD_LOADED and pezzi:
 			# (è rimasto solo lui: finisce in pochi secondi, e quello che manca lo fa dopo)
@@ -164,6 +166,11 @@ func _process(delta: float) -> void:
 	_mostra(move_toward(avanzamento, _vero * fino, delta * 0.6))
 	if st == ResourceLoader.THREAD_LOAD_LOADED and avanzamento >= fino and _trascorso >= tempo_minimo:
 		_entra()
+
+
+## Chi continua una partita può ritrovarsi subito in una zona lontana: i suoi script si aspettano qui ([ZoneLontane]).
+func _riparte() -> bool:
+	return scena == SCENA_SALA and GameState.is_restoring()
 
 
 ## La sala entra con questa schermata ancora davanti ([SogliaCaricamento]).
@@ -240,16 +247,19 @@ func _entra() -> void:
 		# (il primo avvio: la prova della qualità dietro la schermata, o lo schermo ancora nero, che poi si schiarisce da sé)
 		var qualita := QualitaAutomatica.avvia(albero, frame_di_assestamento)
 		if soglia == null:
+			qualita.finita.connect(ZoneLontane.prepara.unbind(1))
 			return
 		qualita.schiarisce = false
 		await qualita.finita
 	if soglia == null:
 		velo.schiarisci(1.6, frame_di_assestamento)
+		ZoneLontane.prepara()
 		return
 	_stato.text = "Pronto"
 	_mostra(1.0)
 	await soglia.via(0.7).finished
 	velo.schiarisci(1.6)
+	ZoneLontane.prepara()
 
 
 func _errore(testo: String) -> void:

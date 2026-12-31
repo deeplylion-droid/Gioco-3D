@@ -3,7 +3,7 @@ extends Node3D
 ## Camerini, tana, teatro d'ombre e fossa (docs/visione/reparti/show_quinte.md). L'origine del nodo è il centro del bordo
 ## del palco: nel mondo [constant ORIGINE]. Si costruisce un passo per fotogramma con [member costruzione_a_pezzi].
 
-const ORIGINE := Vector3(-53.5, 0.0, 30.0)
+const ORIGINE := ZonaQuinte.ORIGINE
 ## Gli ordini dei checkpoint (fra le pozze, 148, e la serranda, 160).
 const ORDINI := {"porta": 151, "tana": 152, "segno_a": 153, "segno_c": 154, "palco": 155}
 

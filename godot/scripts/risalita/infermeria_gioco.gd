@@ -16,15 +16,15 @@ extends Node3D
 
 const DIR := "res://assets/infermeria/"
 const TEX := "res://assets/infermeria/texture/"
-const L := 3.2
+const L := MisureStanze.INFERMERIA_L
 const H := 3.0
 const FASCIA := 1.5
 ## Il vano della cassaforte nel muro est (centro sul filo del muro) e la sua misura.
 const CASSA := Vector3(3.2, 1.3, -1.05)
 const VANO := 0.5
 ## Le porte: [x del centro, larghezza del vano].
-const PORTA_SUD := 1.6
-const PORTA_NORD := -2.2
+const PORTA_SUD := MisureStanze.INFERMERIA_PORTA_SUD
+const PORTA_NORD := MisureStanze.INFERMERIA_PORTA_NORD
 const LARGO_PORTA := 1.0
 ## Secondi per aprire la porta nord col pulsantone (il suono della porta del ponte dura 3,4 s).
 const DURATA_APERTURA_NORD := 2.6

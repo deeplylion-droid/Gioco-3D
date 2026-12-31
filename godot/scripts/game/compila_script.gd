@@ -49,8 +49,9 @@ func avanti() -> void:
 		_thread.start(_lavora.bind(_in_corso.keys()))
 
 
+## (anche con la lista piena e il thread non ancora partito: comincia al prossimo fotogramma)
 func occupato() -> bool:
-	return _thread != null
+	return _thread != null or not _da_fare.is_empty()
 
 
 ## Non comincia altro: chi esce aspetta solo lo script a metà.

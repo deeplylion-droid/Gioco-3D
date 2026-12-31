@@ -318,6 +318,7 @@ func kill_player(cause: StringName = &"generico") -> void:
 	morti_al_checkpoint = morti_al_checkpoint + 1 if dove == _morti_dove else 1
 	_morti_dove = dove
 	player_died.emit(cause)
+	_prepara_le_zone()
 	var seq: Node = load(DEATH_SEQUENCE_SCENE).instantiate()
 	seq.set(&"cause", cause)
 	seq.set(&"breve", morti_al_checkpoint >= 2)
@@ -342,6 +343,7 @@ func respawn() -> void:
 	# aspetta il giocatore nuovo)
 	player = null
 	var sala := get_tree().current_scene
+	_prepara_le_zone()
 	attesa_ripartenza = await Game.aspetta_caricamenti(sala, ATTESA_RIPARTENZA)
 	_ripartenza_in_corso = false
 	if attesa_ripartenza > 0.05:
@@ -368,6 +370,12 @@ func respawn() -> void:
 			get_tree().change_scene_to_file(scene)
 		return
 	await _cambia_in_due_tempi(scene)
+
+
+## Gli script delle zone lontane prima di ripartire nella sala ([ZoneLontane]). Nel gioco ci sono già, da quando si è entrati.
+func _prepara_le_zone() -> void:
+	if String(snapshot.get("scene", "")) == SCENA_SALA:
+		ZoneLontane.prepara()
 
 
 ## La ricarica in due tempi (Game.cambia_scena_in_due_tempi), dal PackedScene del livello tenuto qui: le risorse restano
