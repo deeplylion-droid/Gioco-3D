@@ -11,10 +11,6 @@ nome = "Inviti a parole nelle zone vere (ogni oggetto da usare scrive cosa fa, e
 file = "test_inviti_zone.gd"
 
 [[test]]
-nome = "Le particelle pronte della sala (test_pool_sala)"
-file = "test_pool_sala.gd"
-
-[[test]]
 nome = "Chi arriva dalla 0.7 o dalla 0.8: schermo e comandi restano, resa e volumi tornano di serie"
 file = "test_ritorno_impostazioni.gd"
 

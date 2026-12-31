@@ -281,14 +281,6 @@ func prova(id: StringName) -> bool:
 	return false
 
 
-## Dal banco degli spaventi (F9 nel titolo): si parte da una partenza, e appena in piedi si prova [param id].
-func prova_fra_poco(id: StringName) -> void:
-	_da_provare = id
-	diario = true
-
-
-var _da_provare: StringName = &""
-var _banco: Node = null
 ## Scrive [constant DIARIO] ogni mezzo secondo: tempo, zona, stato, tensione voluta e vera, paura, noia, evento.
 var diario := false
 const DIARIO := "user://regia_diario.csv"
@@ -376,11 +368,6 @@ func _process(delta: float) -> void:
 	_t += delta
 	if diario:
 		_scrivi_diario(delta)
-	if _da_provare != &"":
-		_banco = BancoSpaventi.InGioco.new()
-		_banco.set(&"id", _da_provare)
-		_da_provare = &""
-		GameState.player.get_parent().add_child(_banco)
 	if _t >= 1.0 / LETTURE_AL_SECONDO:
 		_leggi(_t)
 		_t = 0.0
