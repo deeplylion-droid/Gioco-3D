@@ -13,7 +13,8 @@ extends Node
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
 ##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
-##   film=96: dopo lo scatto di ogni prova (non di «com»), altrettanti fotogrammi a 24 al secondo, con la testa che gira appena.
+##   film=96: dopo lo scatto di ogni prova (di «com» se è da sola), altrettanti fotogrammi a 24 al secondo, con la testa che gira
+##         appena; la rossa che gira fa il suo giro (72 fotogrammi: serve anche a misurarne la media).
 ##   peso=1: per ogni camera misura che cosa pesa, togliendo una cosa per volta (ombre, lampade, materiali, rimbalzo, nebbia…).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
 ##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh); la sala senza le altre zone. scala=0.5: disegna a metà
@@ -111,7 +112,7 @@ func _run() -> void:
 			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms, senza disegnarlo %.0f" % [ms, fermi])
 			if o.has("peso"):
 				await _peso(nome)
-			if o.has("film") and v != "com":
+			if o.has("film") and (v != "com" or o.get("varianti", "com") == "com"):
 				await _film(viste[nome], "%s_%s__%s" % [zona, nome, v], int(o["film"]))
 	_disegna(true)      # (con la vista spenta gli interni non uscivano più)
 	get_tree().quit()
@@ -123,6 +124,7 @@ func _film(vista: Array, nome: String, quanti: int) -> void:
 	Engine.time_scale = Engine.physics_ticks_per_second / 24.0      # (la corsa va a 60 fotogrammi al secondo fissi)
 	for i in quanti:
 		var t := i / 24.0
+		_gira(t / 3.0)
 		var k := smoothstep(0.0, 1.0, float(i) / quanti) - 0.5
 		cam.look_at_from_position(vista[0] + Vector3(0, 0.004 * sin(t * 1.9), 0), vista[1])
 		cam.rotate_y(deg_to_rad(1.6 * k))
@@ -411,9 +413,14 @@ func _fermi() -> void:
 			n.set(&"livello_fermo", -0.9)
 		elif &"ferma" in n and n is OmniLight3D:
 			n.set(&"ferma", 1.0)
-		elif n.has_method(&"metti") and n.has_method(&"giro"):      # (la rossa che gira, ferma: giro=0.25 è in faccia per chi parte da 0)
-			n.set_process(false)
-			n.call(&"metti", fposmod(float(o.get("giro", "0.25")) + float(n.get(&"fase")), 1.0))
+	_gira(float(o.get("giro", "0.25")))
+
+
+## Le rosse che girano, ferme a un punto del giro (0-1; a 0,25 è in faccia quella che parte da 0).
+func _gira(g: float) -> void:
+	for n in get_tree().root.find_children("*", "RossoChePassa", true, false):
+		n.set_process(false)
+		n.call(&"metti", fposmod(g + float(n.get(&"fase")), 1.0))
 
 
 # --- le stanze ----------------------------------------------------------------------------------
