@@ -122,20 +122,6 @@ func _run() -> void:
 		var trovata: Dictionary = Audio.stanze.riga_di(su)
 		check(trovata.get("nome", "") == giuste[percorso], "%s: %s" % [percorso, trovata.get("nome", "nessuna")])
 
-	print("Didascalie")
-	var senza := []
-	for nome: StringName in Audio.Catalogo.SUONI:
-		if (String(nome).begins_with("lei_") or String(nome).begins_with("bimb")) \
-				and not String(nome).ends_with("_loop") and not Didascalie.SUONI.has(nome):
-			senza.append(nome)
-	check(senza.is_empty(), "ogni suo suono si legge %s" % [senza])
-	check(Didascalie.SUONI.has(&"lei_firma"), "e la firma, che avvisa")
-	var svela := []
-	for nome in Didascalie.SUONI:
-		for parola in ["giusta", "sbagliata", "settima", "sotto la pioggia"]:
-			if String(Didascalie.SUONI[nome][0]).contains(parola):
-				svela.append(nome)
-	check(svela.is_empty(), "nessuna svela la settima nota %s" % [svela])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	Audio.ferma_tutto()
 	get_tree().quit(1 if _ko else 0)

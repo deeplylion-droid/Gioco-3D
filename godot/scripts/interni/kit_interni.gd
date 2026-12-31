@@ -230,6 +230,7 @@ static func meccanismi(interni: Node3D, ambienti: Node3D) -> void:
 	if not c_e(interni):
 		return
 	_cancelletto(ambienti)
+	_cucitura(interni)
 	var stoffa := StoffaInterni.new()
 	stoffa.name = "Stoffa"
 	interni.add_child(stoffa)
@@ -282,3 +283,53 @@ static func _cancelletto(ambienti: Node3D) -> void:
 	var c := ambienti.find_child("cancelletto", true, false) as MeshInstance3D
 	if c:
 		c.scale = Vector3(0.10, 1.0, 1.0)
+
+
+## Dove il corridoio nuovo incontra gli spogliatoi della 0.6.1 (il passaggio a x 6,0-7,6, alto 2,20): lo spessore del muro vecchio, venti
+## centimetri di vernice liscia fra il cancelletto e la cornice di ferro degli spogliatoi, prende la lamiera del cancelletto, e a terra una
+## soglia copre la riga dove cambia il pavimento. Non sporge: ci si passa come prima. (Non sta in nessuna delle due stanze: la scatola di ogni
+## stanza è quella con cui è stato cotto il suo rimbalzo.)
+static func _cucitura(interni: Node3D) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const DA := -3.002
+	const A := -2.765
+	for b: AABB in [AABB(Vector3(5.99, 0.0, DA), Vector3(0.016, 2.2, A - DA)), AABB(Vector3(7.594, 0.0, DA), Vector3(0.016, 2.2, A - DA)),
+			AABB(Vector3(5.99, 2.194, DA), Vector3(1.62, 0.016, A - DA)), AABB(Vector3(6.006, -0.01, -3.03), Vector3(1.588, 0.017, A + 3.03))]:
+		_scatola(st, b)
+	var m := MeshInstance3D.new()
+	m.name = "CucituraSpogliatoi"
+	m.mesh = st.commit()
+	m.material_override = materiale("pelle_ferro_piatto")
+	(m.material_override as ShaderMaterial).set_shader_parameter(&"origine", interni.global_position)
+	m.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	interni.add_child(m)
+
+
+## Una scatola con quello che serve agli shader del kit: le uv in metri, e nel colore dei vertici muffa e ruggine, di più in basso.
+static func _scatola(st: SurfaceTool, b: AABB) -> void:
+	for asse in 3:
+		var u := (asse + 1) % 3
+		var v := (asse + 2) % 3
+		if u == 1:
+			u = v
+			v = 1
+		for lato in 2:
+			var n := Vector3.ZERO
+			n[asse] = 1.0 if lato == 1 else -1.0
+			var q: Array[Vector3] = []
+			for k: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]:
+				var p := b.position
+				p[asse] += b.size[asse] * lato
+				p[u] += b.size[u] * k.x
+				p[v] += b.size[v] * k.y
+				q.append(p)
+			var ordine := [0, 1, 2, 0, 2, 3]
+			if (q[1] - q[0]).cross(q[2] - q[0]).dot(n) > 0.0:
+				ordine = [0, 2, 1, 0, 3, 2]
+			for i: int in ordine:
+				var p := q[i]
+				st.set_normal(n)
+				st.set_uv(Vector2(p[u], p[v]))
+				st.set_color(Color(0.1, 0.25, 0.30 + 0.25 * clampf(1.0 - p.y / 0.35, 0.0, 1.0), 0.0))
+				st.add_vertex(p)

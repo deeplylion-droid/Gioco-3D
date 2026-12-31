@@ -4,6 +4,10 @@ extends RefCounted
 ## è uno solo, dentro Nave. Una lampada corta segue subito; la catena della torre (28 m) arriva in ritardo, e di più.
 
 const G := 9.81
+## Sotto questi angoli visivi (rad) uno spostamento non si vede: un terzo di pixel a 1080p per la cosa, un pixel per la luce che getta sui
+## muri. La cosa resta dov'è finché non li passa: spostarla ogni volta di un decimo di millimetro costava le ombre di tutte le lampade vicine.
+const INVISIBILE := 0.00033
+const INVISIBILE_LUCE := 0.001
 
 ## Quanto pende rispetto al vero (1: a piombo davvero). Le cose lunghe più di 6 m partono da 1.
 var guadagno := 2.5
@@ -16,6 +20,9 @@ var asse := Vector3.ZERO
 var pende := Vector2.ZERO
 var velocita := Vector2.ZERO
 
+var _messo := Vector2.INF           # l'inclinazione che ha adesso il nodo
+var _braccio := 1.0                 # dal perno al punto più lontano della cosa (m)
+var _getto := 0.0                   # fin dove arriva, all'incirca, la luce che porta (m)
 var _nodo: WeakRef
 var _perno_loc := Vector3.ZERO      # nello spazio del genitore
 var _base := Transform3D.IDENTITY   # com'era (locale)
@@ -35,6 +42,12 @@ func _init(nodo: Node3D, perno: Vector3, quanto_lungo: float, limite_gradi: floa
 		guadagno = 1.0
 	for l in nodo.find_children("*", "Light3D", true, false) + ([nodo] if nodo is Light3D else []):
 		(l as Light3D).light_bake_mode = Light3D.BAKE_DISABLED
+		_getto = maxf(_getto, (l as Light3D).get_param(Light3D.PARAM_RANGE) * 0.6)
+	_braccio = lungo
+	for g in nodo.find_children("*", "GeometryInstance3D", true, false) + ([nodo] if nodo is GeometryInstance3D else []):
+		if (g as Node3D).is_inside_tree():
+			var b: AABB = (g as Node3D).global_transform * (g as GeometryInstance3D).get_aabb()
+			_braccio = maxf(_braccio, (b.get_center() - perno).length() + b.size.length() * 0.5)
 
 
 func vivo() -> bool:
@@ -112,7 +125,10 @@ func muovi(nave: Node, dt: float, quiete := 0.0) -> void:
 	if pende.length() > limite:
 		pende = pende.normalized() * limite
 		velocita *= 0.5
-	_metti(n)
+	var quanto := pende.distance_to(_messo)
+	var lontano := maxf(_dove.distance_to(nave.occhi) - _braccio, 0.3)
+	if quanto * _braccio > INVISIBILE * lontano or quanto * _getto > INVISIBILE_LUCE * lontano:
+		_metti(n)
 
 
 ## Subito nella posa di equilibrio (nave ferma).
@@ -125,6 +141,7 @@ func assesta(nave: Node) -> void:
 
 
 func _metti(n: Node3D) -> void:
+	_messo = pende
 	var verso := Vector3(tan(pende.x), -1.0, tan(pende.y)).normalized()
 	var q := Quaternion(Vector3.DOWN, verso)
 	if asse != Vector3.ZERO:

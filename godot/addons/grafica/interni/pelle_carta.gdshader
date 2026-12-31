@@ -18,11 +18,14 @@ uniform vec4 unghia[3];
 uniform vec4 tesa = vec4(0.0);
 uniform float unghia_larga = 0.016;
 
+// (il tempo passa da una funzione: letto dentro vertex(), o dentro fragment() con lo scarto, il motore crede che cambi anche l'ombra e rifa' a
+// ogni fotogramma quelle di tutte le lampade vicine)
+float adesso() { return TIME; }
 void vertex() {
 	vec3 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - origine;
 	float fase = p.x * 0.9 + p.z * 0.9;
-	float r = sin(TIME * 0.85 + fase) * 0.6 + sin(TIME * 0.31 + fase * 0.4) * 0.4;
-	float s = COLOR.b * (dondolo * (sin(TIME * 1.3 + fase * 3.0) * 0.4) + 0.02 * spinta.x);
+	float r = sin(adesso() * 0.85 + fase) * 0.6 + sin(adesso() * 0.31 + fase * 0.4) * 0.4;
+	float s = COLOR.b * (dondolo * (sin(adesso() * 1.3 + fase * 3.0) * 0.4) + 0.02 * spinta.x);
 	// dove la carta si è scollata: chiazze larghe. Solo in fuori: il ferro è a 8 mm, e tirata indietro la carta ci finiva
 	// dietro (il quarto canale del colore, che lo diceva punto per punto, l'esportazione di Blender non lo scrive)
 	float molle = smoothstep(0.50, 0.72, textureLod(rumore, vec2(p.x - p.z, p.y) * 0.21 + 0.4, 2.0).r);

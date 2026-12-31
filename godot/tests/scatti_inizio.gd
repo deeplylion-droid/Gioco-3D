@@ -1,8 +1,8 @@
 extends Node
 ## Il risveglio con lo squalo, fotogramma per fotogramma, dagli occhi del giocatore: gli interni da soli, nel posto che hanno nella nave
 ## e con l'ambiente della sala, il giocatore vero, le bianche al 40%. Gira uguale sulla 0.6.1 e adesso: serve a metterli accanto.
-## Uso: ... --fixed-fps 60 --resolution 1280x720 --script res://tests/run.gd -- res://tests/scatti_inizio.gd <cartella> [t=0.62,2.7,...] [regia=0] [preset=alto]
-## t: i secondi della scena (di serie, quelli che contano). regia=0: senza la regia della luce della 0.7 (RegiaLuce), dove c'è.
+## Uso: ... --fixed-fps 60 --resolution 1280x720 --script res://tests/run.gd -- res://tests/scatti_inizio.gd <cartella> [t=0.62,2.7,...] [dopo=0] [disegni=10] [preset=alto]
+## t: i secondi della scena (di serie, quelli che contano). dopo=0: senza i tre scatti a scena finita. disegni: fotogrammi disegnati per scatto.
 ## Dopo la scena: «fine» (torna il controllo), «giu» (ti guardi i piedi), «strada» (ti giri verso gli spogliatoi).
 ## I file: <decimi di secondo>_<nome>.jpg. Fra uno scatto e l'altro non si disegna.
 
@@ -50,9 +50,6 @@ func _run() -> void:
 	radice.add_child(n)
 	var posto := n.get_node(^"Gioco/Risveglio") as Node3D
 	p.teleport(posto.global_position, posto.global_rotation.y)
-	var regia := get_node_or_null(^"/root/RegiaLuce")
-	if regia and o.get("regia", "1") == "0":
-		regia.set(&"attiva", false)
 	for i in 40:
 		await get_tree().physics_frame
 	Grafica.applica_tutto()
@@ -67,6 +64,10 @@ func _run() -> void:
 		while bool(s.call(&"in_corso")) and float(s.get(&"_t")) < quando:
 			await get_tree().process_frame
 		await _scatta(cartella, "%03d_%s" % [roundi(quando * 10.0), t[quando]], s)
+	if o.get("dopo", "1") == "0":
+		print("SCATTI INIZIO: finito")
+		get_tree().quit()
+		return
 	while bool(s.call(&"in_corso")):
 		await get_tree().process_frame
 	await get_tree().process_frame
@@ -93,11 +94,11 @@ func _scatta(cartella: String, nome: String, s: Node) -> void:
 	Grafica.aggiorna_environment()
 	get_tree().paused = true
 	RenderingServer.render_loop_enabled = true
-	for i in 10:
+	for i in int(o.get("disegni", "10")):
 		await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.92)
 	RenderingServer.render_loop_enabled = false
 	get_tree().paused = false
 	var cam := get_viewport().get_camera_3d()
-	print("SCATTO %s  t %.2f  occhi %s  sguardo %s  rollio %.1f  campo %.0f  %.0f s" % [nome, float(s.get(&"_t")), cam.global_position.snappedf(0.001),
+	printerr("SCATTO %s  t %.2f  occhi %s  sguardo %s  rollio %.1f  campo %.0f  %.0f s" % [nome, float(s.get(&"_t")), cam.global_position.snappedf(0.001),
 			(-cam.global_basis.z).snappedf(0.01), rad_to_deg(cam.global_rotation.z), cam.fov, Time.get_ticks_msec() / 1000.0])

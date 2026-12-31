@@ -88,9 +88,8 @@ var _pelle_mi: MeshInstance3D
 var _pelle_bind: Array = []  # per ogni bind della skin: [osso dello scheletro, matrice di bind]
 var _rinculo := 0.0
 var _spinta := Vector3.ZERO  # di quanto la camera è spostata fuori dalla pelle (nello spazio del mondo)
-var _lampade: Array = []     # le lampade del corridoio (LuceEmergenza, la conchiglia, gli oblò): si spengono nel buio
-var _dalla_porta: Light3D    # il freddo che passa dal vetro della porta della sala pompe (LookInterni)
-var _dalla_porta_piena := 0.0
+const LuciDiPrima := preload("res://scripts/interni/luci_di_prima.gd")
+var luci: LuciDiPrima        # il corridoio rosso della 0.6.1, solo per la scena
 var _vetri: Array = []       # [vetro della lampada, il suo materiale acceso, la sua emissione]
 var _luce := 1.0             # quanto è accesa la luce del corridoio adesso (0 nel buio, 1 nei lampi e dopo)
 var _luce_lampo: OmniLight3D  # nei lampi: la lampada più vicina che illumina lui (solo lui)
@@ -115,6 +114,7 @@ func _ready() -> void:
 	var atmosfera := AtmosferaSqualo.new()
 	atmosfera.name = "Atmosfera"
 	add_child(atmosfera)
+	CodaSala.dopo(self, _crea_luci)
 	CodaSala.dopo(self, _crea_contorno)
 
 
@@ -487,8 +487,7 @@ func _suoni_e_porta(R: float, E: float, porta_t: float) -> void:
 			_anim.pause()
 
 
-## Le luci del corridoio (dalla 0.3.23): le LuceEmergenza e i vetri delle loro lampade dentro [constant CORRIDOIO]. Nel corridoio
-## dello scafo anche la conchiglia, gli oblò e il freddo che passa dalla porta: con una sola accesa lui si vedrebbe già al buio.
+## Le luci del corridoio (dalla 0.3.23): quelle della scena ([LuciDiPrima]) e i vetri delle lampade dentro [constant CORRIDOIO].
 ## I vetri prendono un loro materiale (lo stesso shader: niente pipeline nuove) per spegnersi senza toccare quelli delle
 ## altre stanze.
 func _prendi_luci() -> void:
@@ -496,14 +495,8 @@ func _prendi_luci() -> void:
 	var interni := get_parent().get_parent() if get_parent() else null
 	if interni == null:
 		return
-	for n in interni.find_children("*", "Node3D", true, false):
-		if (n is LuceEmergenza or n is LuceConchiglia) and CORRIDOIO.has_point(to_local((n as Node3D).global_position)):
-			_lampade.append(n)
-		elif n is ObloMare:
-			_lampade.append(n)
-	_dalla_porta = interni.find_child("LuceDallaPorta", true, false) as Light3D
-	if _dalla_porta:
-		_dalla_porta_piena = _dalla_porta.light_energy
+	if luci:
+		luci.accendi()
 	for n in interni.find_children("*_vetro", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
 		if not CORRIDOIO.has_point(to_local(mi.global_position)):
@@ -517,18 +510,20 @@ func _prendi_luci() -> void:
 
 
 func _rimetti_luci() -> void:
-	for le in _lampade:
-		if is_instance_valid(le):
-			le.set(&"fattore", 1.0)
-	if is_instance_valid(_dalla_porta):
-		_dalla_porta.light_energy = _dalla_porta_piena
-	_dalla_porta = null
 	for v in _vetri:
 		if is_instance_valid(v[0]):
 			(v[0] as MeshInstance3D).material_override = null
-	_lampade.clear()
 	_vetri.clear()
 	_luce = 1.0
+
+
+func _crea_luci() -> void:
+	var interni := get_parent().get_parent() as Node3D if get_parent() else null
+	if interni and is_inside_tree() and luci == null:
+		luci = LuciDiPrima.new()
+		luci.name = "LuciDiPrima"
+		interni.add_child(luci)
+		luci.prepara(interni)
 
 
 ## Quanto è accesa la luce del corridoio all'istante [param t] (0-1): quasi spenta nel buio, accesa nei lampi (che
@@ -575,26 +570,18 @@ func _luci_del_buio() -> void:
 			var verso := (_p.camera.global_position - testa) * Vector3(1, 0, 1)
 			verso = verso.normalized() if verso.length() > 0.01 else Vector3.ZERO
 			_luce_lampo.global_position = Vector3(testa.x, 0.0, testa.z) + verso * 1.3 + Vector3.UP * 2.3
-	for le in _lampade:
-		if is_instance_valid(le):
-			le.set(&"fattore", _luce)
-	if is_instance_valid(_dalla_porta):
-		_dalla_porta.light_energy = _dalla_porta_piena * _luce
+	if luci:
+		luci.imposta(_luce)
+		# ti rialzi, e lui se n'è andato: dal rosso di allora alla luce del corridoio nuovo
+		if _t >= float(tempi.get("porta", 10.0)) + 1.9:
+			luci.passa()
 	for v in _vetri:
 		(v[1] as BaseMaterial3D).emission_energy_multiplier = float(v[2]) * _luce
 
 
 ## La lampada del corridoio più vicina allo squalo (per lo scatto del relè quando la luce sfarfalla).
 func _lampada_vicina() -> Vector3:
-	var radice := _bone_mondo("radice")
-	var meglio: Node3D = null
-	for le in _lampade:
-		if not is_instance_valid(le) or le is ObloMare:
-			continue
-		var n := le as Node3D
-		if meglio == null or n.global_position.distance_to(radice) < meglio.global_position.distance_to(radice):
-			meglio = n
-	return meglio.global_position if meglio else to_global(Vector3(0.0, 2.4, -1.5))
+	return luci.vicina(_bone_mondo("radice")) if luci else to_global(Vector3(0.0, 2.4, -1.5))
 
 
 ## La luce della corsa: dietro e sopra di lui, dalla parte del giocatore; si accende quando si gira verso la
@@ -705,6 +692,8 @@ func _exit_tree() -> void:
 	# (la scena interrotta, il livello che se ne va: le lampade e i vetri del corridoio tornano com'erano)
 	if _attivo:
 		_rimetti_luci()
+		if is_instance_valid(luci):
+			luci.basta()
 		RegiaCamera.lascia(&"risveglio", 0.0)
 
 

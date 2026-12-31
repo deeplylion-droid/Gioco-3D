@@ -56,7 +56,7 @@ func load_state(d: Dictionary) -> void:
 
 
 func quieto() -> bool:
-	return not attiva or bool(Preferenze.valore(&"meno_movimento"))
+	return not attiva
 
 
 ## Uno spavento: [param forza] 0-1, che passa in [param durata] secondi.
