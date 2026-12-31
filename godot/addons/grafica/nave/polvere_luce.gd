@@ -13,6 +13,8 @@ const OGNI := 0.3
 const LONTANO := 13.0
 ## Quanto sfuma quando una lampada prende il posto di un'altra (al secondo).
 const SFUMA := 0.9
+## Fuori, sotto la pioggia, la polvere non c'è.
+const FUORI := [&"torre"]
 
 class Posto:
 	var mi: MultiMeshInstance3D
@@ -76,7 +78,7 @@ func _scegli(cam: Camera3D) -> void:
 	for p in _posti:
 		if is_instance_valid(p.luce):
 			p.luce.remove_meta(&"polvere_vista")
-	if not accesa or int(Grafica.valore("particelle")) == 0:
+	if not accesa or int(Grafica.valore("particelle")) == 0 or (Nave.zona and Nave.zona.id in FUORI):
 		return
 	var da := cam.global_position
 	var avanti := -cam.global_basis.z
