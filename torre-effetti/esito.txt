@@ -1,0 +1,1 @@
+torre-effetti: esce 0 in 472 s, 9.9 GB, 18 immagini, 0 errori di script
