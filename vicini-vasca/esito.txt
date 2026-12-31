@@ -1,0 +1,1 @@
+vicini-vasca: esce 0 in 522 s, 6.6 GB, 10 immagini, 0 errori di script
