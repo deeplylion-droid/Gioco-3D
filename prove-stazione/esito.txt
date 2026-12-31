@@ -1,0 +1,2 @@
+prove-stazione: esce 0 in 142 s
+   TEST: 3 verdi, 0 rossi, 2.4 minuti

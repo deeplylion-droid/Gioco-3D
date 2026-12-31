@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La mappa
+  ok  14 specchi, tutte le 8 acque
+  (specchi senza un riparo entro 14 m: 0; ripari: 16)
+  ok  da 14 specchi su 14 può uscire, col tempo di scappare
+Il silenzio e il rumore
+  ok  un posto asciutto accanto a rapide_D1_0 (a 1.9 m)
+  ok  venti secondi fermo e zitto sull'asciutto: non viene (0)
+  ok  la sua mente sa che sei nelle rapide
+  ok  fai rumore: viene ["ascolta", "vai", "avvisa"]
+  ok  nelle rapide l'orecchio è aperto
+Le pozze svuotate e le scene
+  ok  una pozza vuota: di lì non sente e non esce
+  ok  durante una scena la mente aspetta
+  ok  fuori dalle rapide è di nuovo libera
+RISULTATO: 10 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 634 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

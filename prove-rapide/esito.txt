@@ -1,0 +1,2 @@
+prove-rapide: esce 0 in 224 s
+   TEST: 11 verdi, 0 rossi, 3.7 minuti

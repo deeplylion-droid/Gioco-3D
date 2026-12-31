@@ -1,0 +1,29 @@
+[
+ {
+  "nome": "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di",
+  "id": "7dd66c0193",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 112.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_stazione.gd",
+  "id": "fc2dbbc62f",
+  "da": "godot/tests/squadre/tunnel/test_stazione.gd",
+  "secondi": 16.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_strada_intera.gd",
+  "id": "dfcbeeec1d",
+  "da": "godot/tests/squadre/tunnel/test_strada_intera.gd",
+  "secondi": 14.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
