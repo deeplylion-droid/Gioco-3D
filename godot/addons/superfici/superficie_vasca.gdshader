@@ -112,8 +112,12 @@ void fragment() {
 	float pozza = immerso ? 0.0 : puddle_mask(wp, s.h, pozzanghere, scala_pozze, ng.y);
 	s.bagnato = immerso ? 0.55 : max(s.bagnato, max(umido * 0.55, pozza));
 	sup_bagna(s);
-	vec3 giri = water_drop_rings(wp.xz);
-	s.n += vec2(-giri.x, giri.y) * max(pozza, umido * 0.2) * su;
+	// (i cerchi delle gocce si cercano solo dove si vedono, per terra e sul bagnato: sono ventiquattro letture)
+	float cerchi = max(pozza, umido * 0.2) * su;
+	if (cerchi > 0.0) {
+		vec3 giri = water_drop_rings(wp.xz);
+		s.n += vec2(-giri.x, giri.y) * cerchi;
+	}
 	s.cav = mix(s.cav, 1.0, pozza);
 	float spec = 0.5;
 	if (immerso) {                     // sott'acqua il riflesso quasi sparisce

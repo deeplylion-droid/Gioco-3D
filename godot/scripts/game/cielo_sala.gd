@@ -69,6 +69,13 @@ func _vene() -> void:
 		for i in 13:
 			punti.append(c.sample_baked(c.get_baked_length() * i / 12.0))
 		SalaDiPrima.nascondi([v.find_child(t[0], true, false), _collisione(c, t[2], t[3])], SalaDiPrima.Tempo.PISCINA, punti, t[2])
+	# prima del blackout il rosso non fa ombra: toglieva la luna a chi sta sul bordo della piscina ad aspirare e spruzzare, e la lancia
+	# restava una sagoma nera (nella 0.6.1 era a colori). Dopo sì, anche alla luna (lo strato glielo darebbe OmbreFerme, se la facesse già)
+	var rosso := v.find_child("sala_vena_rossa", true, false) as MeshInstance3D
+	rosso.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	SalaDiPrima.aspetta(self, SalaDiPrima.Tempo.BUIO, func() -> void:
+		rosso.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		Strati.metti(rosso, rosso.layers | OmbreFerme.STRATO_LUNA))
 
 
 func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:

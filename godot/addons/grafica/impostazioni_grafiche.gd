@@ -603,7 +603,7 @@ func _applica_camera() -> void:
 	if attr == null:
 		var w := get_viewport().find_world_3d()
 		for we in get_tree().root.find_children("*", "WorldEnvironment", true, false):
-			if (we as WorldEnvironment).camera_attributes:
+			if (we as WorldEnvironment).camera_attributes and we.get_viewport().find_world_3d() == w:
 				attr = (we as WorldEnvironment).camera_attributes
 		if attr == null and w:
 			attr = CameraAttributesPractical.new()

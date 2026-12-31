@@ -49,7 +49,9 @@ func _process(_delta: float) -> void:
 func _setup_environment() -> void:
 	# stesso ambiente della scena ma lineare (niente tonemap ne' bagliore): i valori finiscono
 	# nell'illuminazione dell'acqua, che poi passa dal tonemap della camera principale
-	var we := get_tree().root.find_children("*", "WorldEnvironment", true, false)
+	# (solo di questo mondo: durante il caricamento c'è anche quello della camera nascosta, OcchioVuoto)
+	var mondo := get_viewport().find_world_3d()
+	var we := get_tree().root.find_children("*", "WorldEnvironment", true, false).filter(func(n: Node) -> bool: return n.get_viewport().find_world_3d() == mondo)
 	var env: Environment = null
 	if not we.is_empty() and we[0].environment:
 		env = we[0].environment.duplicate()

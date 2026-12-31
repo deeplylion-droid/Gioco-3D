@@ -116,6 +116,12 @@ func _regia_luci() -> LuciSalaRegia:
 	return livello.find_child("RegiaDellaSala", true, false) as LuciSalaRegia
 
 
+## Lo scivolo rosso fa ombra (x), e la fa alla luna (y).
+func _ombra_del_rosso() -> Vector2i:
+	var r := livello.find_child("sala_vena_rossa", true, false) as MeshInstance3D
+	return Vector2i(int(r.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF), int(r.layers & OmbreFerme.STRATO_LUNA != 0))
+
+
 ## Quante lampade hanno il vetro acceso: [tubi, rosse], dai triangoli della mesh.
 func _vetri_accesi() -> Array[int]:
 	var r: Array[int] = [0, 0]
@@ -260,6 +266,7 @@ func _run() -> void:
 			"palme e scivoli hanno preso posto (%s; %s)" % [_nomi(comparse), _regola().racconta().left(120)])
 	check(viste.is_empty(), "niente è comparso mentre era inquadrato %s" % str(viste))
 	check(piscina.all(func(n: Node) -> bool: return not n is CollisionObject3D or _corpi_vivi(n) > 0), "e adesso hanno i loro corpi")
+	check(_ombra_del_rosso() == Vector2i(0, 0), "lo scivolo rosso non toglie la luna a chi aspira sul bordo %s" % _ombra_del_rosso())
 	_controlla_sonno(buio)
 	check(luna_min < 0.02 and luna.light_energy > 0.02 and not luna.global_basis.is_equal_approx(luna_prima),
 			"una nuvola ha coperto la luna, ed è tornata da un'altra parte (minimo %.2f, adesso %.2f)" % [luna_min, luna.light_energy])
@@ -333,6 +340,7 @@ func _controlla_buio(prima: Array[Node]) -> void:
 	check(m.x >= 50, "i muri sono quelli nuovi (%d superfici su %d; le altre sono vetri, insegne e oggetti)" % [m.x, m.y])
 	var l := _lampade()
 	check(l[0] == 0 and l[1] == 5 and _vetri_accesi() == [0, 5], "tubi e rosse di prima sono morti, tranne sulle uscite (%d e %d, vetri %s)" % [l[0], l[1], str(_vetri_accesi())])
+	check(_ombra_del_rosso() == Vector2i(1, 1), "lo scivolo rosso fa ombra, anche alla luna %s" % _ombra_del_rosso())
 	var basse := livello.find_children("RossaBassa*", "Light3D", true, false).filter(func(n: Light3D) -> bool: return n.is_visible_in_tree())
 	check(basse.size() == 8, "otto rosse basse fanno le sagome (%d)" % basse.size())
 	check(_nave().visible and _nave().vetri != null, "piove, e dietro gli oblò c'è il mare")
