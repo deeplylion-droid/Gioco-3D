@@ -12,6 +12,13 @@ const GRUPPI := {
 ## «viste=vicini»: gli oggetti piccoli appesi o appoggiati, da mezzo metro, da due parti, con una luce sulla camera: si vede se toccano.
 const VICINI := ["LampadaRossaCurva", "LampadaGabbiaPedana", "LampadaRossaPalo", "LampadaRossaBocca", "LampadaRossaGola", "LucinaViva_0", "LucinaViva_1", "LucinaViva_2", "LampadaGabbiaUscita",
 	"LampadaNastro0", "LampadaNastro1", "LampadaNastro2", "Braciere", "Paletto", "FoglioUscita", "GommoneArenato"]
+## Coi vicini, anche i piedi dei modelli piantati nella roccia e i fili delle lucine: [il punto (R), da dove lo si guarda].
+const PIEDI := {
+	"palma_a": [Vector3(12.7, -0.9, -6.3), Vector3(12.2, 1.7, 0.1)], "palma_e": [Vector3(36.3, 0.5, -2.75), Vector3(31.5, 1.1, -0.1)], "palma_f": [Vector3(40.3, -0.1, 3.6), Vector3(38.35, 0.9, 5.0)],
+	"palma_g": [Vector3(39.6, -0.7, 17.0), Vector3(36.2, 0.7, 14.5)], "palma_h": [Vector3(38.3, -0.9, 19.9), Vector3(35.3, 0.4, 19.0)], "palma_i": [Vector3(8.4, 1.1, 7.3), Vector3(10.4, 2.2, 4.2)],
+	"totem": [Vector3(35.95, -0.9, -0.65), Vector3(33.4, 0.9, 0.6)], "tartaruga": [Vector3(37.6, -0.6, 13.35), Vector3(35.7, 0.7, 11.4)], "fili": [Vector3(40.13, 3.1, 3.07), Vector3(38.35, 0.9, 5.0)],
+	"liana": [Vector3(6.6, 3.8, 5.0), Vector3(9.4, 2.2, 3.4)],
+}
 const VISTE := {   # occhio, mira, quota del sole, campo
 	"cart1": [Vector3(10.6, 2.2, -1.2), Vector3(30.0, 1.9, 4.6), 4.2, 75.0],
 	"galleria": [Vector3(6.4, 2.0, 3.2), Vector3(30.0, 3.2, 6.6), 5.0, 75.0],
@@ -177,6 +184,17 @@ func _vicini(cart: String) -> void:
 			RenderingServer.render_loop_enabled = false
 			k += 1
 		print("VICINO %s: grande %s, in %s" % [nome, scatola.size.snapped(Vector3.ONE * 0.01), z.to_local(c).snapped(Vector3.ONE * 0.01)])
+	for nome: String in PIEDI:
+		var c: Vector3 = PIEDI[nome][0]
+		var occhio: Vector3 = c + ((PIEDI[nome][1] as Vector3) - c).limit_length(2.3)
+		p.teleport(z.to_global(occhio) - Vector3.UP * p.stand_eye_height, 0.0, 0.0)
+		cam.look_at_from_position(z.to_global(occhio), z.to_global(c))
+		Grafica.aggiorna_environment()
+		RenderingServer.render_loop_enabled = true
+		for i in 5:
+			await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(cart.path_join("vic_piede_%s.jpg" % nome), 0.92)
+		RenderingServer.render_loop_enabled = false
 	lume.queue_free()
 
 

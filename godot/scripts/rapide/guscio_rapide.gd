@@ -309,11 +309,15 @@ func _torce() -> void:
 		c.bottom_radius = 0.045
 		# (piantato per quattro centimetri: su una roccia in pendenza il piede, da una parte, restava staccato)
 		c.height = h + 0.04
+		c.radial_segments = 12
+		c.rings = 0
 		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.02, q[1])).name = "Paletto"
 		var t := CylinderMesh.new()
 		t.top_radius = 0.13
 		t.bottom_radius = 0.06
 		t.height = 0.20
+		t.radial_segments = 16
+		t.rings = 0
 		_mesh(t, _ferro, Vector3(q[0], y + h + 0.08, q[1])).name = "Braciere"
 		var viva := torce.size() in TORCE_VIVE
 		for g in 3:
@@ -370,16 +374,15 @@ func _torce() -> void:
 
 
 func _giungla() -> void:
-	# [modello, x, z, gradi, altezza, inclinazione]
-	for q in [["palma_finta", 12.7, -6.3, 20, 5.2, 0.10], ["palma_finta", 25.6, -5.5, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
-			["palma_finta", 36.6, -2.6, 40, 5.0, -0.16], ["palma_finta", 40.3, 3.6, 300, 6.0, 0.12], ["palma_finta", 39.9, 17.0, 10, 5.6, -0.14], ["palma_finta", 38.0, 19.6, 160, 4.8, 0.10],
-			["palma_finta", 8.0, 6.6, 60, 5.4, 0.12], ["palma_finta", 30.4, 6.0, 250, 0.0, 0.0], ["totem_tiki", 19.9, -6.2, 170, 3.3, 0.05], ["totem_tiki", 36.3, -0.6, 235, 2.9, -0.06],
+	# [modello, x, z, gradi, altezza, inclinazione, quanto è piantato]. Il posto e l'affondo sono calcolati una volta sulla roccia: il piede poggia
+	# tutto, e i vasi non restano sollevati dalla parte a valle
+	for q: Array in [["palma_finta", 12.7, -6.3, 20, 5.2, 0.10, 0.58], ["palma_finta", 25.6, -5.5, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
+			["palma_finta", 36.3, -2.75, 40, 5.0, -0.16, 0.19], ["palma_finta", 40.3, 3.6, 300, 6.0, 0.12, 0.49], ["palma_finta", 39.6, 17.0, 10, 5.6, -0.14, 0.10], ["palma_finta", 38.3, 19.9, 160, 4.8, 0.10, 0.08],
+			["palma_finta", 8.4, 7.3, 60, 5.4, 0.12, 0.12], ["totem_tiki", 19.9, -6.2, 170, 3.3, 0.05], ["totem_tiki", 35.95, -0.65, 235, 2.9, -0.06, 0.07],
 			["fiori", 14.4, -6.4, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 41.4, 9.8, 30, 0.9, 0.0], ["fiori", 23.2, -6.1, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
-			["scimmia", 29.6, 2.1, -60, 1.25, 0.0], ["pappagallo", 36.9, 16.3, 210, 0.9, 0.0], ["tartaruga", 37.6, 12.9, 120, 0.7, 0.0], ["capanna_tiki", 13.3, 8.5, 120, 2.6, 0.0]]:
-		if q[4] == 0.0:
-			continue
+			["scimmia", 29.6, 2.1, -60, 1.25, 0.0], ["pappagallo", 36.9, 16.3, 210, 0.9, 0.0], ["tartaruga", 37.6, 13.35, 120, 0.7, 0.0, 0.03], ["capanna_tiki", 13.3, 8.5, 120, 2.6, 0.0]]:
 		var y := a_terra(q[1], q[2])
-		var n := modello(q[0], Vector3(q[1], y - 0.05, q[2]), q[3], q[4])
+		var n := modello(q[0], Vector3(q[1], y - (q[6] if q.size() > 6 else 0.05), q[2]), q[3], q[4])
 		n.rotation.z = q[5]
 		await zona.respiro()
 	# le liane dall'alto, solo dove non si passa
@@ -390,7 +393,7 @@ func _giungla() -> void:
 		var da := global_position + Vector3(q[0], q[2] - 0.25, q[1]) - verso * 3.0
 		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(da, da + verso * 6.0, Layers.WORLD))
 		if not h.is_empty():
-			modello("liane", h["position"] - global_position + Vector3.UP * 0.25 - verso * 0.05, q[0] * 40.0, q[3])
+			modello("liane", h["position"] - global_position + Vector3.UP * 0.25 - verso * 0.15, q[0] * 40.0, q[3])
 			await zona.respiro()
 	# le barche in secca
 	gommone(Vector3(14.3, -0.95 - GommoneRapide.PESCA, -3.9), Color(0.88, 0.62, 0.10), Vector3(0.02, 1.4, 0.03))
@@ -564,7 +567,7 @@ func lucine() -> void:
 		_mesh(palo, _legno, Vector3(q.x, (q.y + 0.12 + y0) * 0.5, q.z)).name = "Palo"
 	# [da, a, cala]: da una palma all'altra, da una torcia al muro; mai sotto i 2,3 m sulla strada
 	var filo_n := -1
-	for q in [[PALO_A, PALO_B, 0.7], [PALO_B, PALO_MEZZO, 0.9], [PALO_MEZZO, Vector3(40.3, 3.1, 3.6), 0.9], [PALO_B, Vector3(40.3, 3.1, 3.6), 0.7]]:
+	for q in [[PALO_A, PALO_B, 0.7], [PALO_B, PALO_MEZZO, 0.9], [PALO_MEZZO, PALMA_FILI, 0.9], [PALO_B, PALMA_FILI, 0.7]]:
 		filo_n += 1
 		var n := int(q[0].distance_to(q[1]) / 0.55)
 		var filo := []
@@ -641,6 +644,8 @@ const LUCINE_VIVE := [[0, 0.62, Color(1.0, 0.50, 0.16), "ambra"], [1, 0.38, Colo
 const PALO_MEZZO := Vector3(29.9, 4.0, 5.6)
 const PALO_A := Vector3(24.8, 3.6, -5.9)
 const PALO_B := Vector3(33.6, 4.2, -5.0)
+## (dentro il tronco della palma piantata in (40,3; 3,6): a tre metri d'altezza il tronco sta lì, e i fili finivano nel vuoto a mezzo metro)
+const PALMA_FILI := Vector3(40.13, 3.1, 3.07)
 ## Le lampade d'emergenza, le stesse della sala: una ogni dodici-quindici metri, sul punto dove si va. Una gabbia sopra la bocca della galleria,
 ## alle spalle di chi esce sulla pedana; una rossa sul palo in mezzo (la si vede già dalla curva: di lì passa la strada alta); una sul muro in
 ## faccia alla bocca della gola; una in fondo, sopra l'imbarco; e una alla prima curva della galleria, in faccia alla porta. Il faro cadendo se
@@ -659,7 +664,8 @@ func _lampade() -> void:
 	# sopra l'arco della galleria, verso la pedana (qui la roccia è quasi piana: la gobba più alta sporge di otto centimetri)
 	var h := _muro(Vector3(9.4, 3.2, 3.2), Vector3(-1, 0, 0), 4.0)
 	if not h.is_empty():
-		var l := gabbia_a_muro(self, "LampadaGabbiaPedana", h[0], h[1], 0.09)
+		var l := gabbia_a_muro(self, "LampadaGabbiaPedana", h[0] + (h[1] as Vector3) * 0.09, h[1])
+		_piazzola(l.transform, Vector3(0.40, 0.50, 0.24))
 		_globo = (l.find_child("globo", true, false) as MeshInstance3D).material_override
 		# (un cono e non una sfera: dietro c'è la galleria, e senza ombre la luce passava la roccia)
 		_gabbia = SpotLight3D.new()
@@ -684,6 +690,13 @@ func _lampade() -> void:
 	var q := PALO_MEZZO + Vector3.DOWN * 1.15
 	var lp := LampadaMuro.monta(self, q, Vector3(1.0, -0.35, 0.55), true, 0.056)
 	lp.name = "LampadaRossaPalo"
+	# (il collare stringe la staffa al palo: due millimetri più largo)
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.058
+	cm.bottom_radius = 0.058
+	cm.height = 0.06
+	cm.radial_segments = 24
+	_mesh(cm, _ferro, Vector3(q.x, float(lp.get_meta(&"y_contatto")), q.z), false).name = "Collare"
 	_rosse.append(_rossa(lp.position + Vector3(0.30, -0.12, 0.17)))
 	# in faccia alla bocca della gola: si vede dalla spiaggia e dalla cengia, è lì che si va (mezzo metro sopra il tubo di bambù)
 	_rossa_a_muro("LampadaRossaBocca", Vector3(33.0, 1.6, 21.8), Vector3(0.77, 0, 0.635))
@@ -701,12 +714,19 @@ func _rossa_a_muro(nome: String, da: Vector3, verso: Vector3, quanto := 1.0, spo
 	var p: Vector3 = h[0] + n * sporge
 	var l := LampadaMuro.monta(self, p, n + Vector3.DOWN * 0.35)
 	l.name = nome
-	var piastra := l.get_node(^"Piastra") as MeshInstance3D
-	var b := BoxMesh.new()
-	b.size = Vector3(0.36, 0.19, 0.20)
-	_mesh(b, _cemento(), Vector3(0.0, 0.0, -LampadaMuro.PIASTRA.z * 0.5 - b.size.z * 0.5), false, piastra).name = "Piazzola"
+	_piazzola(l.transform * (l.get_node(^"Piastra") as Node3D).transform * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, -LampadaMuro.PIASTRA.z * 0.5)), Vector3(0.36, 0.19, 0.20))
 	_rosse.append(_rossa(p + n * 0.40 + Vector3.DOWN * 0.12, quanto))
 	return _rosse[-1]
+
+
+## Una piazzola di cemento gettata sulla roccia: [param dove] è il centro della sua faccia davanti, un millimetro dietro quello che regge, e guarda
+## verso +Z. È un pezzo della roccia, non della lampada: ci sta dentro per metà apposta.
+func _piazzola(dove: Transform3D, misura: Vector3) -> void:
+	var b := BoxMesh.new()
+	b.size = misura
+	var m := _mesh(b, _cemento(), Vector3.ZERO, false, get_node(^"Roccia"))
+	m.transform = dove * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, -misura.z * 0.5 - 0.001))
+	m.name = "Piazzola"
 
 
 var _m_cemento: StandardMaterial3D
@@ -723,13 +743,12 @@ func _cemento() -> StandardMaterial3D:
 	return _m_cemento
 
 
-## La lampada a gabbia della sala su un muro: [param p] un punto del muro, [param fuori] verso la stanza. Sulla roccia, che è a gobbe, sta su
-## una piazzola di cemento che sporge di [param sporge] m e le copre.
-func gabbia_a_muro(padre: Node3D, nome: String, p: Vector3, fuori: Vector3, sporge := 0.0) -> Node3D:
+## La lampada a gabbia della sala su un muro: [param p] un punto del muro, [param fuori] verso la stanza.
+func gabbia_a_muro(padre: Node3D, nome: String, p: Vector3, fuori: Vector3) -> Node3D:
 	var n := Vector3(fuori.x, 0.0, fuori.z).normalized()
 	var l := (load("res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
 	l.name = nome
-	l.transform = Transform3D(Basis.looking_at(-n, Vector3.UP), p + n * (sporge + 0.001))
+	l.transform = Transform3D(Basis.looking_at(-n, Vector3.UP), p + n * 0.001)
 	padre.add_child(l)
 	for g: GeometryInstance3D in l.find_children("*", "GeometryInstance3D", true, false):
 		g.lod_bias = 0.5
@@ -742,10 +761,6 @@ func gabbia_a_muro(padre: Node3D, nome: String, p: Vector3, fuori: Vector3, spor
 	vetro.emission = Color(1.0, 0.76, 0.50)
 	vetro.emission_energy_multiplier = GLOBO
 	(l.find_child("globo", true, false) as MeshInstance3D).material_override = vetro
-	if sporge > 0.0:
-		var b := BoxMesh.new()
-		b.size = Vector3(0.40, 0.50, 0.24)
-		_mesh(b, _cemento(), Vector3(0.0, 0.0, -b.size.z * 0.5), false, l).name = "Piazzola"
 	return l
 
 
