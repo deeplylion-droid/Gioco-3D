@@ -50,3 +50,21 @@ func check(c: bool, cosa: String) -> void:
 func _salva(n: int) -> void:
 	super._salva(n)
 	o.finisci()
+
+
+## Come quella della strada, ma con più pazienza: su una macchina senza scheda video, con lo schermo finto, la sala arriva dopo quattro o cinque minuti.
+func _aspetta_sala() -> bool:
+	var t0 := Time.get_ticks_msec()
+	await get_tree().process_frame
+	while Time.get_ticks_msec() - t0 < 1200000:
+		await get_tree().process_frame
+		var c := get_tree().current_scene
+		if c and c.scene_file_path == LEVEL and p and p.is_inside_tree() and not GameState.is_restoring() and p.input_enabled:
+			break
+	level = get_tree().current_scene
+	tec = level.get_node_or_null(^"Tecnici") as Node3D if level else null
+	ris = level.get_node_or_null(^"Risalita") as Node3D if level else null
+	check(p != null and p.input_enabled, "si gioca, in %s (%.0f s di attesa)" % [
+			p.global_position.snapped(Vector3.ONE * 0.01) if p else "?", (Time.get_ticks_msec() - t0) / 1000.0])
+	check(await s.finche(func() -> bool: return Dissolvenza.schermo_libero(get_tree()), 20.0), "e si vede: il velo nero si è tolto")
+	return not _fermo

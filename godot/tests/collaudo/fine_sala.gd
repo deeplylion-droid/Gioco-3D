@@ -43,6 +43,11 @@ func _sala_leggera(_al_buio: bool) -> void:
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	_fase(o.get("fase", "prima"))
 	await _fotogrammi(240)
+	# (la luce che ogni acqua rimanda sui muri viene da una cattura che qui, col disegno spento, resta quella delle lampade accese: nel gioco
+	# al buio è quasi niente)
+	for w in livello.find_children("*", "", true, false):
+		if &"luce_media" in w:
+			w.set(&"luce_media", Color(0, 0, 0))
 
 
 ## Chi tiene un nodo delle zone tolte lo perde prima (se no resta in mano un nodo morto).

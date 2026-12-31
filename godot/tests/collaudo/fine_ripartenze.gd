@@ -111,7 +111,7 @@ func _arriva(nome: String) -> bool:
 	var t0 := Time.get_ticks_msec()
 	# (il caricamento non si disegna: si guarda da quando la schermata comincia ad andarsene)
 	var arrivato := false
-	while Time.get_ticks_msec() - t0 < 400000:
+	while Time.get_ticks_msec() - t0 < 1200000:
 		await get_tree().process_frame
 		var s := get_tree().root.get_node_or_null(^"SogliaCaricamento")
 		var via := s == null or bool(s.get(&"_va"))
