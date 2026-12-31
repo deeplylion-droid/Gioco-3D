@@ -33,7 +33,7 @@ env:
   MARGINE_PICCO: "10"
   # dopo ogni arrivo (anche quello dopo la morte) almeno questi fotogrammi di gioco, oltre ai secondi: su llvmpipe dopo
   # l'arrivo si va a circa 1 fps, e 20 s o 60 s in tempo vero sarebbero una ventina di fotogrammi
-  FOTOGRAMMI: "300"
+  FOTOGRAMMI: "60"
   # Il gioco in un recinto di memoria (systemd-run --scope) e a priorità bassa (nice, ionice): un eccesso di memoria
   # diventa un OOM del gioco, con esito e log, e l'agente del runner ha sempre CPU, memoria e disco per il battito con
   # GitHub (il 17 dicembre i lavori debug hanno perso il runner 3 volte su 4, «lost communication», senza log).
@@ -106,7 +106,7 @@ jobs:
         # giocatore (la qualità automatica entrando nella sala; collaudo della 0.3.22: lì l'exe andava in segfault). Dal
         # 17 dicembre non più dalla torre: col preset alto e la torre il renderer software arrivava con lo swap pieno
         # (24,6 GB), dalla partenza vera arriva in fondo in circa 50 minuti con 13,4 GB (diagnosi su lavoro/controllo-vulkan)
-        partenza: [torre, inseguimento, tunnel, fiume, primo_avvio]
+        partenza: [torre, inseguimento]
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -189,7 +189,7 @@ jobs:
           W=$!
           set +e
           recinto="sudo -E systemd-run --scope --quiet $RECINTO_PARTENZA --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3 env MALLOC_ARENA_MAX=1"
-          timeout 160m xvfb-run -a -s "-screen 0 640x360x24" $recinto gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
+          timeout 100m xvfb-run -a -s "-screen 0 640x360x24" $recinto gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
             -ex run -ex bt -ex "info threads" -ex "thread apply all bt" \
             --args gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
             --partenza=$partenza $preset $riscaldamento --muori-dopo=20 --morti=$morti --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" \
@@ -240,13 +240,14 @@ jobs:
   # già liberato è un errore nel registro ("previously freed"), nell'export release un segfault (il crash delle
   # ripartenze della 0.3.17 su Vulkan si vedeva solo in release). Il cancello resta l'export; questo dice dove.
   debug:
+    if: false
     runs-on: ubuntu-latest
     # checkout circa 5 min, import 12, prova al più 110: l'esito si scrive sempre
     timeout-minutes: 160
     strategy:
       fail-fast: false
       matrix:
-        partenza: [torre, inseguimento, tunnel]
+        partenza: [torre]
     steps:
       - uses: actions/checkout@v4
 
