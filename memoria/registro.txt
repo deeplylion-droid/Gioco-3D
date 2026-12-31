@@ -1,0 +1,350 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== run.gd res://tests/_memoria_lei.gd res://tests/_lei_sola.tscn: esce 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ZONA res://tests/_lei_sola.tscn: texture 117 MB (28 uniche), mesh 9 MB (12 uniche), totale 126 MB
+  di cui texture non compresse: 0 MB
+PARTI (ognuna da sola) | texture MB | mesh MB | texture
+  LeiSola/Medusa | 117 | 9 | 28
+TEXTURE PIÙ GRANDI | MB | com'è | usata da
+  22.4 | medusa_medusa_normal_4k.jpg, 4096x4096 RGTC_RG | LeiSola/Medusa
+  22.4 | medusa_normal_4k.jpg, 4096x4096 RGTC_RG | LeiSola/Medusa
+  11.2 | medusa_medusa_colore_4k.jpg, 4096x4096 DXT1 | LeiSola/Medusa
+  11.2 | medusa_medusa_ruvidezza_4k.jpg, 4096x4096 DXT1 | LeiSola/Medusa
+  11.2 | medusa_colore_4k.jpg, 4096x4096 DXT1 | LeiSola/Medusa
+  5.6 | campana_base_alfa.png, 2048x2048 DXT5 | LeiSola/Medusa
+  5.6 | medusa_campana_base_alfa.png, 2048x2048 DXT5 | LeiSola/Medusa
+  2.8 | tentacoli_normal.png, 1024x2048 RGTC_RG | LeiSola/Medusa
+  2.8 | medusa_tentacoli_normal.png, 1024x2048 RGTC_RG | LeiSola/Medusa
+  2.8 | occhio_bulbo_venato.png, 2048x2048 DXT1 | LeiSola/Medusa
+  2.8 | occhio_bulbo_calmo.png, 2048x2048 DXT1 | LeiSola/Medusa
+  2.8 | medusa_occhio_bulbo_calmo.png, 2048x2048 DXT1 | LeiSola/Medusa
+  2.8 | medusa_campana_emissione.png, 2048x2048 DXT1 | LeiSola/Medusa
+  2.8 | campana_emissione.png, 2048x2048 DXT1 | LeiSola/Medusa
+  1.4 | tentacoli_base.jpg, 1024x2048 DXT1 | LeiSola/Medusa
+  1.4 | tentacoli_emissione.jpg, 1024x2048 DXT1 | LeiSola/Medusa
+  1.4 | medusa_tentacoli_emissione.jpg, 1024x2048 DXT1 | LeiSola/Medusa
+  1.4 | medusa_tentacoli_base.jpg, 1024x2048 DXT1 | LeiSola/Medusa
+  0.7 | medusa_ciocche_normal.png, 512x1024 RGTC_RG | LeiSola/Medusa
+  0.7 | ciocche_normal.png, 512x1024 RGTC_RG | LeiSola/Medusa
+  0.3 | medusa_ciocche_base.jpg, 512x1024 DXT1 | LeiSola/Medusa
+  0.3 | medusa_ciocche_emissione.jpg, 512x1024 DXT1 | LeiSola/Medusa
+  0.3 | ciocche_base.jpg, 512x1024 DXT1 | LeiSola/Medusa
+  0.3 | ciocche_emissione.jpg, 512x1024 DXT1 | LeiSola/Medusa
+  0.0 | medusa_campana_interno.png, 8x256 DXT1 | LeiSola/Medusa
+memoria statica di Godot (RAM) 329 MB
+WARNING: 272 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+== run.gd res://tests/_memoria_lei.gd res://scenes/ui/menu_principale.tscn: esce 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 1 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 2 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ERROR: Index p_pass = 3 is out of bounds (draw_passes.size() = 1).
+   at: get_draw_pass_mesh (scene/3d/gpu_particles_3d.cpp:309)
+   GDScript backtrace (most recent call first):
+       [0] _nodo (res://tests/collaudo/memoria_video.gd:122)
+       [1] _nodo (res://tests/_memoria_lei.gd:6)
+       [2] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [3] _nodo (res://tests/_memoria_lei.gd:6)
+       [4] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [5] _nodo (res://tests/_memoria_lei.gd:6)
+       [6] _nodo (res://tests/collaudo/memoria_video.gd:132)
+       [7] _nodo (res://tests/_memoria_lei.gd:6)
+       [8] _run (res://tests/collaudo/memoria_video.gd:75)
+ZONA res://scenes/ui/menu_principale.tscn: texture 176 MB (86 uniche), mesh 17 MB (98 uniche), totale 193 MB
+  di cui texture non compresse: 5 MB
+PARTI (ognuna da sola) | texture MB | mesh MB | texture
+  MenuPrincipale/Statua | 140 | 9 | 54
+  MenuPrincipale/Sfondo | 31 | 7 | 27
+  MenuPrincipale/Manifesto | 5 | 0 | 2
+TEXTURE PIÙ GRANDI | MB | com'è | usata da
+  22.4 | medusa_medusa_normal_4k.jpg, 4096x4096 RGTC_RG | MenuPrincipale/Statua
+  22.4 | medusa_normal_4k.jpg, 4096x4096 RGTC_RG | MenuPrincipale/Statua
+  11.2 | medusa_medusa_ruvidezza_4k.jpg, 4096x4096 DXT1 | MenuPrincipale/Statua
+  11.2 | medusa_medusa_colore_4k.jpg, 4096x4096 DXT1 | MenuPrincipale/Statua
+  11.2 | medusa_colore_4k.jpg, 4096x4096 DXT1 | MenuPrincipale/Statua
+  5.6 | campana_base_alfa.png, 2048x2048 DXT5 | MenuPrincipale/Statua
+  5.6 | medusa_campana_base_alfa.png, 2048x2048 DXT5 | MenuPrincipale/Statua
+  5.6 | sala_cupola_vetro_cupola_col.png, 2048x2048 DXT5 | MenuPrincipale/Sfondo
+  4.6 | logo_jilly_jubilee.png, 1290x674 RGBA8 non compressa | MenuPrincipale/Manifesto
+  2.8 | tentacoli_normal.png, 1024x2048 RGTC_RG | MenuPrincipale/Statua
+  2.8 | medusa_tentacoli_normal.png, 1024x2048 RGTC_RG | MenuPrincipale/Statua
+  2.8 | occhio_bulbo_calmo.png, 2048x2048 DXT1 | MenuPrincipale/Statua
+  2.8 | medusa_occhio_bulbo_calmo.png, 2048x2048 DXT1 | MenuPrincipale/Statua
+  2.8 | campana_emissione.png, 2048x2048 DXT1 | MenuPrincipale/Statua
+  2.8 | sala_cupola_ferro_cupola_col.jpg, 2048x2048 DXT1 | MenuPrincipale/Sfondo
+  2.8 | medusa_campana_emissione.png, 2048x2048 DXT1 | MenuPrincipale/Statua
+  2.8 | occhio_bulbo_venato.png, 2048x2048 DXT1 | MenuPrincipale/Statua
+  2.8 | sala_architettura_parete_col.jpg, 2048x2048 DXT1 | MenuPrincipale/Sfondo
+  1.6 | insegna_insegna_rug.jpg, 2048x1140 DXT1 | MenuPrincipale/Sfondo
+  1.6 | insegna_insegna_col.jpg, 2048x1140 DXT1 | MenuPrincipale/Sfondo
+  1.6 | insegna_insegna_nor.jpg, 2048x1140 DXT1 | MenuPrincipale/Sfondo
+  1.4 | piedistallo_mosaico_blu_nrm.jpg, 1024x1024 RGTC_RG | MenuPrincipale/Statua
+  1.4 | piedistallo_antiscivolo_nrm.jpg, 1024x1024 RGTC_RG | MenuPrincipale/Statua
+  1.4 | sala_architettura_intonaco_scrostato_nrm.jpg, 1024x1024 RGTC_RG | MenuPrincipale/Sfondo
+  1.4 | piedistallo_acciaio_inox_nrm.jpg, 1024x1024 RGTC_RG | MenuPrincipale/Statua
+memoria statica di Godot (RAM) 400 MB
+WARNING: 270 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+WARNING: 273 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
