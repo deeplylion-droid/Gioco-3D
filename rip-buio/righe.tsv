@@ -1,0 +1,177 @@
+0.0	sala_buio continua	INIZIA
+0.00	sala_buio continua	ok	la partenza c'è
+996.1	VICINI	sala_buio continua	AriaCorridoio/Sbuffo0
+996.6	VICINI	sala_buio continua	LuciSala/@GPUParticles3D@1705, NebbiaViola/Nebbia
+997.07	sala_buio continua	ok	sala_buio_continua: la sala arriva (301 s di orologio)
+997.1	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_sala_buio_continua
+997.2	VICINI	sala_buio_continua	NebbiaViola/Nebbia
+997.6	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_sala_buio_continua
+997.85	sala_buio_continua	NERO	schermata di caricamento	durato 997.7 s
+998.1	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_sala_buio_continua
+998.20	sala_buio_continua	NERO	velo	durato 0.3 s
+998.6	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_sala_buio_continua
+999.1	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_sala_buio_continua
+999.6	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	006_sala_buio_continua
+999.85	sala_buio_continua	SPARISCE	OcchioVuoto/@MeshInstance3D@113	a 25.4 m	larga 1.68 m	in (0.0, 0.0, -2.0)	occhi (-15.0, 1.6, 19.3)
+999.92	sala_buio_continua	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/FerriLanterna	a 43.8 m	larga 30.09 m	in (30.1, 15.8, -15.0)	occhi (-15.0, 1.6, 19.3)
+999.92	sala_buio_continua	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna	a 44.0 m	larga 29.82 m	in (30.1, 15.8, -15.0)	occhi (-15.0, 1.6, 19.3)
+1000.08	sala_buio_continua	ok	sala_buio_continua: si vede dopo 2.3 s
+1000.08	sala_buio_continua	ok	sala_buio_continua: i comandi dopo 0.0 s
+1000.08	sala_buio_continua	ok	sala_buio_continua: nei primi 3 s non si muore da soli
+1000.08	sala_buio_continua	ok	sala_buio_continua: in piedi a (-15.0, 0.0, 19.3)
+1000.08	sala_buio_continua	ok	sala_buio_continua: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+1000.1	sala_buio_CheckpointSerranda_morte	INIZIA
+1000.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	007_sala_buio_CheckpointSerranda_morte
+1001.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	008_sala_buio_CheckpointSerranda_morte
+1002.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	009_sala_buio_CheckpointSerranda_morte
+1003.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	010_sala_buio_CheckpointSerranda_morte
+1004.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	011_sala_buio_CheckpointSerranda_morte
+1005.1	sala_buio_CheckpointSerranda_morte	(0.0, 0.0, 0.0)	fermo	morto	-			012_sala_buio_CheckpointSerranda_morte
+1005.13	sala_buio_CheckpointSerranda	MORTE	durata 5.0 s
+1005.4	VICINI	sala_buio_CheckpointSerranda_morte	
+1005.57	sala_buio_CheckpointSerranda_morte	ok	sala_buio_CheckpointSerranda_riparte: la sala arriva (13 s di orologio)
+1005.6	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano			013_sala_buio_CheckpointSerranda_riparte
+1005.78	sala_buio_CheckpointSerranda_riparte	NERO	GameState/DeathSequence/@ColorRect@2485	durato 3.8 s
+1005.9	VICINI	sala_buio_CheckpointSerranda_riparte	NebbiaViola/Nebbia
+1006.1	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	014_sala_buio_CheckpointSerranda_riparte
+1006.6	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	015_sala_buio_CheckpointSerranda_riparte
+1007.1	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	016_sala_buio_CheckpointSerranda_riparte
+1007.6	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	017_sala_buio_CheckpointSerranda_riparte
+1008.1	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	018_sala_buio_CheckpointSerranda_riparte
+1008.58	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: si vede dopo 0.1 s
+1008.58	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: i comandi dopo 0.0 s
+1008.58	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: nei primi 3 s non si muore da soli
+1008.58	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: in piedi a (-15.0, 0.0, 19.3)
+1008.58	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+1008.58	sala_buio_CheckpointSerranda_riparte	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@4455	a 7.4 m	larga 3.27 m	in (-11.3, 0.0, -5.0)	occhi (-18.3, 3.2, -0.5)
+1008.60	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@4455	a 23.6 m	larga 3.27 m	in (-11.3, 0.0, -5.0)	occhi (-15.0, 1.6, 19.3)
+1008.62	sala_buio_CheckpointSerranda_riparte	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@4455	a 7.4 m	larga 3.27 m	in (-11.3, 0.0, -5.0)	occhi (-18.3, 3.2, -0.5)
+1008.63	sala_buio_CheckpointSerranda_riparte	ok	Gioco/CheckpointAreaBimbi: entrando si salva (in (-18.3, 1.5, -0.5), si riparte da (-18.3, 0.0, -0.5))
+1008.83	sala_buio_CheckpointSerranda_riparte	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@4449	a 6.1 m	larga 36.49 m	in (-2.8, 16.9, -5.0)	occhi (-18.3, 2.9, -0.5)
+1009.6	sala_buio_CheckpointAreaBimbi_morte	INIZIA
+1009.7	sala_buio_CheckpointAreaBimbi_morte	(-18.3, 0.0, -0.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	019_sala_buio_CheckpointAreaBimbi_morte
+1010.7	sala_buio_CheckpointAreaBimbi_morte	(-18.3, 0.0, -0.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	020_sala_buio_CheckpointAreaBimbi_morte
+1011.7	sala_buio_CheckpointAreaBimbi_morte	(-18.3, 0.0, -0.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	021_sala_buio_CheckpointAreaBimbi_morte
+1012.7	sala_buio_CheckpointAreaBimbi_morte	(-18.3, 0.0, -0.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	022_sala_buio_CheckpointAreaBimbi_morte
+1013.7	sala_buio_CheckpointAreaBimbi_morte	(-18.3, 0.0, -0.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	023_sala_buio_CheckpointAreaBimbi_morte
+1014.7	sala_buio_CheckpointAreaBimbi_morte	(0.0, 0.0, 0.0)	fermo	morto	-			024_sala_buio_CheckpointAreaBimbi_morte
+1014.70	sala_buio_CheckpointAreaBimbi	MORTE	durata 5.0 s
+1014.7	VICINI	sala_buio_CheckpointAreaBimbi_morte	
+1015.08	sala_buio_CheckpointAreaBimbi_morte	ok	sala_buio_CheckpointAreaBimbi_riparte: la sala arriva (11 s di orologio)
+1015.1	sala_buio_CheckpointAreaBimbi_riparte	(-18.3, 0.0, -0.5)	comandi		in mano			025_sala_buio_CheckpointAreaBimbi_riparte
+1015.23	sala_buio_CheckpointAreaBimbi_riparte	NERO	GameState/DeathSequence/@ColorRect@5549	durato 3.7 s
+1015.2	VICINI	sala_buio_CheckpointAreaBimbi_riparte	NebbiaViola/Nebbia
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5799	a 1.5 m	larga 0.05 m	in (-18.2, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5813	a 1.5 m	larga 0.05 m	in (-18.2, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5814	a 1.5 m	larga 0.05 m	in (-18.2, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5882	a 1.5 m	larga 0.06 m	in (-18.1, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5883	a 1.5 m	larga 0.06 m	in (-18.1, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5884	a 1.5 m	larga 0.07 m	in (-18.1, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5902	a 1.5 m	larga 0.05 m	in (-18.0, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.27	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@5903	a 1.5 m	larga 0.05 m	in (-18.0, 1.6, -2.0)	occhi (-18.3, 1.6, -0.5)
+1015.6	sala_buio_CheckpointAreaBimbi_riparte	(-18.3, 0.0, -0.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	026_sala_buio_CheckpointAreaBimbi_riparte
+1016.1	sala_buio_CheckpointAreaBimbi_riparte	(-18.3, 0.0, -0.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	027_sala_buio_CheckpointAreaBimbi_riparte
+1016.6	sala_buio_CheckpointAreaBimbi_riparte	(-18.3, 0.0, -0.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	028_sala_buio_CheckpointAreaBimbi_riparte
+1017.1	sala_buio_CheckpointAreaBimbi_riparte	(-18.3, 0.0, -0.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	029_sala_buio_CheckpointAreaBimbi_riparte
+1017.6	sala_buio_CheckpointAreaBimbi_riparte	(-18.3, 0.0, -0.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	030_sala_buio_CheckpointAreaBimbi_riparte
+1018.10	sala_buio_CheckpointAreaBimbi_riparte	ok	sala_buio_CheckpointAreaBimbi_riparte: si vede dopo 0.1 s
+1018.10	sala_buio_CheckpointAreaBimbi_riparte	ok	sala_buio_CheckpointAreaBimbi_riparte: i comandi dopo 0.0 s
+1018.10	sala_buio_CheckpointAreaBimbi_riparte	ok	sala_buio_CheckpointAreaBimbi_riparte: nei primi 3 s non si muore da soli
+1018.10	sala_buio_CheckpointAreaBimbi_riparte	ok	sala_buio_CheckpointAreaBimbi_riparte: in piedi a (-18.3, 0.0, -0.5)
+1018.10	sala_buio_CheckpointAreaBimbi_riparte	ok	sala_buio_CheckpointAreaBimbi_riparte: dove dice il salvataggio ((-18.3, 0.0, -0.5))
+1018.10	sala_buio_CheckpointAreaBimbi_riparte	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@7168	a 7.6 m	larga 3.54 m	in (10.0, 0.0, -11.8)	occhi (2.0, 3.0, -12.6)
+1018.12	sala_buio_CheckpointAreaBimbi_riparte	SPARISCE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@7168	a 29.1 m	larga 3.54 m	in (10.0, 0.0, -11.8)	occhi (-18.3, 1.6, -0.5)
+1018.13	sala_buio_CheckpointAreaBimbi_riparte	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@7168	a 7.6 m	larga 3.54 m	in (10.0, 0.0, -11.8)	occhi (2.0, 3.0, -12.6)
+1018.15	sala_buio_CheckpointAreaBimbi_riparte	ok	Gioco/CheckpointSpiaggiaBuio: entrando si salva (in (2.0, 1.4, -12.6), si riparte da (2.0, -0.1, -12.6))
+1019.2	sala_buio_CheckpointSpiaggiaBuio_morte	INIZIA
+1019.2	sala_buio_CheckpointSpiaggiaBuio_morte	(2.0, 0.0, -12.6)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	031_sala_buio_CheckpointSpiaggiaBuio_morte
+1020.2	sala_buio_CheckpointSpiaggiaBuio_morte	(2.0, 0.0, -12.6)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	032_sala_buio_CheckpointSpiaggiaBuio_morte
+1021.2	sala_buio_CheckpointSpiaggiaBuio_morte	(2.0, 0.0, -12.6)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	033_sala_buio_CheckpointSpiaggiaBuio_morte
+1022.2	sala_buio_CheckpointSpiaggiaBuio_morte	(2.0, 0.0, -12.6)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	034_sala_buio_CheckpointSpiaggiaBuio_morte
+1023.2	sala_buio_CheckpointSpiaggiaBuio_morte	(2.0, 0.0, -12.6)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	035_sala_buio_CheckpointSpiaggiaBuio_morte
+1024.2	sala_buio_CheckpointSpiaggiaBuio_morte	(0.0, 0.0, 0.0)	fermo	morto	-			036_sala_buio_CheckpointSpiaggiaBuio_morte
+1024.22	sala_buio_CheckpointSpiaggiaBuio	MORTE	durata 5.0 s
+1024.5	VICINI	sala_buio_CheckpointSpiaggiaBuio_morte	AriaCorridoio/Sbuffo0
+1024.58	sala_buio_CheckpointSpiaggiaBuio_morte	ok	sala_buio_CheckpointSpiaggiaBuio_riparte: la sala arriva (7 s di orologio)
+1024.6	sala_buio_CheckpointSpiaggiaBuio_riparte	(2.0, -0.1, -12.6)	comandi		in mano			037_sala_buio_CheckpointSpiaggiaBuio_riparte
+1024.80	sala_buio_CheckpointSpiaggiaBuio_riparte	NERO	GameState/DeathSequence/@ColorRect@8278	durato 3.8 s
+1024.93	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Luci/@Node3D@10452/@MeshInstance3D@10453	a 27.5 m	larga 0.94 m	in (26.7, -9.7, -19.1)	occhi (2.0, 1.6, -12.6)
+1024.97	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Luci/@MultiMeshInstance3D@10590	a 28.4 m	larga 3.82 m	in (27.5, -10.6, -21.6)	occhi (2.0, 1.6, -12.6)
+1024.98	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Luci/@MultiMeshInstance3D@10596	a 37.3 m	larga 3.82 m	in (37.6, -13.6, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.02	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/34_racconto_metro/MetroDelleAltezze	a 19.2 m	larga 1.62 m	in (20.2, 1.1, -18.7)	occhi (2.0, 1.6, -12.6)
+1025.02	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Mastello/Secchio	a 28.7 m	larga 1.83 m	in (27.7, -11.6, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.02	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Mastello/Pelo	a 29.0 m	larga 0.89 m	in (27.7, -11.3, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.1	VICINI	sala_buio_CheckpointSpiaggiaBuio_riparte	NebbiaViola/Nebbia
+1025.08	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/FerriLanterna	a 21.9 m	larga 30.09 m	in (30.1, 15.8, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.08	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna	a 22.0 m	larga 29.82 m	in (30.1, 15.8, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.10	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_grigliati	a 44.1 m	larga 51.63 m	in (59.2, -26.4, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.10	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_struttura	a 38.9 m	larga 62.20 m	in (59.3, -23.3, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.1	sala_buio_CheckpointSpiaggiaBuio_riparte	(2.0, 0.0, -12.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	038_sala_buio_CheckpointSpiaggiaBuio_riparte
+1025.18	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Luci/@MeshInstance3D@10727	a 44.8 m	larga 12.89 m	in (45.0, -12.4, -22.5)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/TorreStruttura/acqua_raccolta_4	a 32.5 m	larga 7.05 m	in (31.0, -16.1, -21.4)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/TorreStruttura/torre_A	a 18.0 m	larga 51.58 m	in (30.1, -7.0, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/TorreStruttura/torre_A_grigliati	a 18.0 m	larga 38.70 m	in (29.8, -5.4, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/TorreScivoli/discesa_2_0	a 30.4 m	larga 4.47 m	in (33.0, -5.9, -8.1)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/TorreScivoli/discesa_4_0	a 29.6 m	larga 4.82 m	in (29.1, -12.0, -22.1)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/GiuntiTralicci	a 22.1 m	larga 37.03 m	in (31.0, -3.9, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/Luci/@Node3D@10452/@MeshInstance3D@10453	a 27.5 m	larga 0.94 m	in (26.7, -9.7, -19.1)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/Luci/@MultiMeshInstance3D@10590	a 28.4 m	larga 3.82 m	in (27.5, -10.6, -21.6)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/Luci/@MultiMeshInstance3D@10596	a 37.3 m	larga 3.82 m	in (37.6, -13.6, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/34_racconto_metro/MetroDelleAltezze	a 19.2 m	larga 1.62 m	in (20.2, 1.1, -18.7)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/Mastello/Secchio	a 28.7 m	larga 1.83 m	in (27.7, -11.6, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/Mastello/Pelo	a 29.0 m	larga 0.89 m	in (27.7, -11.3, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/TempestaTorre/FerriLanterna	a 21.9 m	larga 30.09 m	in (30.1, 15.8, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna	a 22.0 m	larga 29.82 m	in (30.1, 15.8, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_grigliati	a 44.1 m	larga 51.63 m	in (59.2, -26.4, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_struttura	a 38.9 m	larga 62.20 m	in (59.3, -23.3, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.30	sala_buio_CheckpointSpiaggiaBuio_riparte	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Luci/@MeshInstance3D@10727	a 44.8 m	larga 12.89 m	in (45.0, -12.4, -22.5)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TorreStruttura/acqua_raccolta_4	a 32.5 m	larga 7.05 m	in (31.0, -16.1, -21.4)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TorreStruttura/torre_A	a 18.0 m	larga 51.58 m	in (30.1, -7.0, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TorreStruttura/torre_A_grigliati	a 18.0 m	larga 38.70 m	in (29.8, -5.4, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TorreScivoli/discesa_2_0	a 30.4 m	larga 4.47 m	in (33.0, -5.9, -8.1)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TorreScivoli/discesa_4_0	a 29.6 m	larga 4.82 m	in (29.1, -12.0, -22.1)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/GiuntiTralicci	a 22.1 m	larga 37.03 m	in (31.0, -3.9, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Luci/@Node3D@10452/@MeshInstance3D@10453	a 27.5 m	larga 0.94 m	in (26.7, -9.7, -19.1)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Luci/@MultiMeshInstance3D@10590	a 28.4 m	larga 3.82 m	in (27.5, -10.6, -21.6)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Luci/@MultiMeshInstance3D@10596	a 37.3 m	larga 3.82 m	in (37.6, -13.6, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/34_racconto_metro/MetroDelleAltezze	a 19.2 m	larga 1.62 m	in (20.2, 1.1, -18.7)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Mastello/Secchio	a 28.7 m	larga 1.83 m	in (27.7, -11.6, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/Mastello/Pelo	a 29.0 m	larga 0.89 m	in (27.7, -11.3, -18.5)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/FerriLanterna	a 21.9 m	larga 30.09 m	in (30.1, 15.8, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna	a 22.0 m	larga 29.82 m	in (30.1, 15.8, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_grigliati	a 44.1 m	larga 51.63 m	in (59.2, -26.4, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_struttura	a 38.9 m	larga 62.20 m	in (59.3, -23.3, -15.0)	occhi (2.0, 1.6, -12.6)
+1025.48	sala_buio_CheckpointSpiaggiaBuio_riparte	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Luci/@MeshInstance3D@10727	a 44.8 m	larga 12.89 m	in (45.0, -12.4, -22.5)	occhi (2.0, 1.6, -12.6)
+1025.6	sala_buio_CheckpointSpiaggiaBuio_riparte	(2.0, 0.0, -12.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	039_sala_buio_CheckpointSpiaggiaBuio_riparte
+1026.1	sala_buio_CheckpointSpiaggiaBuio_riparte	(2.0, 0.0, -12.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	040_sala_buio_CheckpointSpiaggiaBuio_riparte
+1026.6	sala_buio_CheckpointSpiaggiaBuio_riparte	(2.0, 0.0, -12.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	041_sala_buio_CheckpointSpiaggiaBuio_riparte
+1027.1	sala_buio_CheckpointSpiaggiaBuio_riparte	(2.0, 0.0, -12.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	042_sala_buio_CheckpointSpiaggiaBuio_riparte
+1027.60	sala_buio_CheckpointSpiaggiaBuio_riparte	ok	sala_buio_CheckpointSpiaggiaBuio_riparte: si vede dopo 0.1 s
+1027.60	sala_buio_CheckpointSpiaggiaBuio_riparte	ok	sala_buio_CheckpointSpiaggiaBuio_riparte: i comandi dopo 0.0 s
+1027.60	sala_buio_CheckpointSpiaggiaBuio_riparte	ok	sala_buio_CheckpointSpiaggiaBuio_riparte: nei primi 3 s non si muore da soli
+1027.60	sala_buio_CheckpointSpiaggiaBuio_riparte	ok	sala_buio_CheckpointSpiaggiaBuio_riparte: in piedi a (2.0, -0.05, -12.59)
+1027.60	sala_buio_CheckpointSpiaggiaBuio_riparte	ok	sala_buio_CheckpointSpiaggiaBuio_riparte: dove dice il salvataggio ((2.0, -0.1, -12.6))
+CONTO	1	SPARISCE OcchioVuoto
+CONTO	6	SPARISCE SalaPrincipale/SalaTorre/TempestaTorre
+CONTO	5	COMPARE SalaPrincipale/LuciSala/SalaNave
+CONTO	2	SPARISCE SalaPrincipale/LuciSala/SalaNave
+CONTO	8	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/Gorgo
+CONTO	2	SPARISCE SalaPrincipale/SalaTorre/Luci/@Node3D@10452
+CONTO	4	SPARISCE SalaPrincipale/SalaTorre/Luci
+CONTO	2	SPARISCE SalaPrincipale/SalaTorre/34_racconto_metro
+CONTO	4	SPARISCE SalaPrincipale/SalaTorre/Mastello
+CONTO	4	SPARISCE SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura
+CONTO	2	SPARISCE SalaPrincipale/SalaTorre/SalaInseguimento/Luci
+CONTO	3	COMPARE SalaPrincipale/SalaTorre/TorreStruttura
+CONTO	2	COMPARE SalaPrincipale/SalaTorre/TorreScivoli
+CONTO	1	COMPARE SalaPrincipale/SalaTorre
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/Luci/@Node3D@10452
+CONTO	2	COMPARE SalaPrincipale/SalaTorre/Luci
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/34_racconto_metro
+CONTO	2	COMPARE SalaPrincipale/SalaTorre/Mastello
+CONTO	2	COMPARE SalaPrincipale/SalaTorre/TempestaTorre
+CONTO	2	COMPARE SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/SalaInseguimento/Luci
+CONTO	3	SPARISCE SalaPrincipale/SalaTorre/TorreStruttura
+CONTO	2	SPARISCE SalaPrincipale/SalaTorre/TorreScivoli
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre

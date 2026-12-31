@@ -1,0 +1,113 @@
+0.0	tunnel continua	INIZIA
+0.00	tunnel continua	ok	la partenza c'è
+889.2	VICINI	tunnel continua	MareFuori/Cupola, MareFuori/Neve
+889.7	VICINI	tunnel continua	NebbiaViola/Nebbia
+890.17	tunnel continua	ok	tunnel_continua: la sala arriva (282 s di orologio)
+890.2	tunnel_continua	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_tunnel_continua
+890.7	tunnel_continua	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_tunnel_continua
+890.87	tunnel_continua	NERO	schermata di caricamento	durato 890.7 s
+891.22	tunnel_continua	NERO	velo	durato 0.3 s
+891.2	tunnel_continua	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_tunnel_continua
+891.7	tunnel_continua	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_tunnel_continua
+892.2	tunnel_continua	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_tunnel_continua
+892.7	tunnel_continua	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	006_tunnel_continua
+893.02	tunnel_continua	SPARISCE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (38.0, -28.5, -0.9)	occhi (38.0, -28.4, -1.0)
+893.18	tunnel_continua	ok	tunnel_continua: si vede dopo 2.3 s
+893.18	tunnel_continua	ok	tunnel_continua: i comandi dopo 0.0 s
+893.18	tunnel_continua	ok	tunnel_continua: nei primi 3 s non si muore da soli
+893.18	tunnel_continua	ok	tunnel_continua: in piedi a (38.0, -30.0, -1.0)
+893.18	tunnel_continua	ok	tunnel_continua: dove dice il salvataggio ((38.0, -30.0, -1.0))
+893.2	tunnel_Checkpoint_6_morte	INIZIA
+893.2	tunnel_Checkpoint_6_morte	(38.0, -30.0, -1.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	007_tunnel_Checkpoint_6_morte
+894.2	tunnel_Checkpoint_6_morte	(38.0, -30.0, -1.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	008_tunnel_Checkpoint_6_morte
+895.2	tunnel_Checkpoint_6_morte	(38.0, -30.0, -1.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	009_tunnel_Checkpoint_6_morte
+896.2	tunnel_Checkpoint_6_morte	(38.0, -30.0, -1.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	010_tunnel_Checkpoint_6_morte
+897.2	tunnel_Checkpoint_6_morte	(38.0, -30.0, -1.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	011_tunnel_Checkpoint_6_morte
+898.0	VICINI	tunnel_Checkpoint_6_morte	AriaVicina/@MultiMeshInstance3D@13, NebbiaViola/Nebbia
+898.2	tunnel_Checkpoint_6_morte	(0.0, 0.0, 0.0)	fermo	morto	-			012_tunnel_Checkpoint_6_morte
+898.23	tunnel_Checkpoint_6	MORTE	durata 5.0 s
+898.5	VICINI	tunnel_Checkpoint_6_morte	
+898.60	tunnel_Checkpoint_6_morte	ok	tunnel_Checkpoint_6_riparte: la sala arriva (5 s di orologio)
+898.6	tunnel_Checkpoint_6_riparte	(38.0, -30.0, -1.0)	comandi		in mano			013_tunnel_Checkpoint_6_riparte
+899.0	VICINI	tunnel_Checkpoint_6_riparte	MareFuori/Cupola, MareFuori/Neve
+899.1	tunnel_Checkpoint_6_riparte	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	014_tunnel_Checkpoint_6_riparte
+899.27	tunnel_Checkpoint_6_riparte	NERO	GameState/DeathSequence/@ColorRect@3267	durato 4.3 s
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3537	a 1.5 m	larga 0.05 m	in (38.1, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3551	a 1.5 m	larga 0.05 m	in (38.1, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3552	a 1.5 m	larga 0.05 m	in (38.1, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3620	a 1.5 m	larga 0.06 m	in (38.2, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3621	a 1.5 m	larga 0.06 m	in (38.2, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3622	a 1.5 m	larga 0.07 m	in (38.2, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3640	a 1.5 m	larga 0.05 m	in (38.3, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.32	tunnel_Checkpoint_6_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3641	a 1.5 m	larga 0.05 m	in (38.3, -28.4, 0.5)	occhi (38.0, -28.4, -1.0)
+899.5	VICINI	tunnel_Checkpoint_6_riparte	NebbiaViola/Nebbia
+899.6	tunnel_Checkpoint_6_riparte	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	015_tunnel_Checkpoint_6_riparte
+900.1	tunnel_Checkpoint_6_riparte	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	016_tunnel_Checkpoint_6_riparte
+900.6	tunnel_Checkpoint_6_riparte	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	017_tunnel_Checkpoint_6_riparte
+901.1	tunnel_Checkpoint_6_riparte	(38.0, -30.0, -1.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	018_tunnel_Checkpoint_6_riparte
+901.62	tunnel_Checkpoint_6_riparte	ok	tunnel_Checkpoint_6_riparte: si vede dopo 0.7 s
+901.62	tunnel_Checkpoint_6_riparte	ok	tunnel_Checkpoint_6_riparte: i comandi dopo 0.0 s
+901.62	tunnel_Checkpoint_6_riparte	ok	tunnel_Checkpoint_6_riparte: nei primi 3 s non si muore da soli
+901.62	tunnel_Checkpoint_6_riparte	ok	tunnel_Checkpoint_6_riparte: in piedi a (38.0, -30.0, -1.0)
+901.62	tunnel_Checkpoint_6_riparte	ok	tunnel_Checkpoint_6_riparte: dove dice il salvataggio ((38.0, -30.0, -1.0))
+901.63	tunnel_Checkpoint_6_riparte	COMPARE	SalaPrincipale/SalaSottomarino/MareFuori/Riflesso_168	a 8.9 m	larga 36.36 m	in (3.4, -30.2, 86.0)	occhi (3.4, -27.1, 111.4)
+901.67	tunnel_Checkpoint_6_riparte	ok	SalaSottomarino/Checkpoint_160: entrando si salva (in (3.4, -28.8, 111.4), si riparte da (-1.5, -30.0, 112.5))
+901.95	tunnel_Checkpoint_6_riparte	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (3.4, -27.7, 111.3)	occhi (3.4, -27.6, 111.4)
+902.1	VICINI	tunnel_Checkpoint_6_riparte	AriaVicina/@MultiMeshInstance3D@13, MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+902.7	tunnel_Checkpoint_160_morte	INIZIA
+902.7	tunnel_Checkpoint_160_morte	(3.4, -30.9, 111.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	019_tunnel_Checkpoint_160_morte
+903.1	VICINI	tunnel_Checkpoint_160_morte	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+903.7	tunnel_Checkpoint_160_morte	(3.4, -30.9, 111.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	020_tunnel_Checkpoint_160_morte
+904.7	tunnel_Checkpoint_160_morte	(3.4, -30.9, 111.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	021_tunnel_Checkpoint_160_morte
+905.7	tunnel_Checkpoint_160_morte	(3.4, -30.9, 111.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	022_tunnel_Checkpoint_160_morte
+906.7	tunnel_Checkpoint_160_morte	(3.4, -30.9, 111.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	023_tunnel_Checkpoint_160_morte
+907.7	tunnel_Checkpoint_160_morte	(0.0, 0.0, 0.0)	fermo	morto	-			024_tunnel_Checkpoint_160_morte
+907.73	tunnel_Checkpoint_160	MORTE	durata 5.0 s
+907.8	VICINI	tunnel_Checkpoint_160_morte	
+908.20	tunnel_Checkpoint_160_morte	ok	tunnel_Checkpoint_160_riparte: la sala arriva (8 s di orologio)
+908.2	tunnel_Checkpoint_160_riparte	(-1.5, -30.0, 112.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	025_tunnel_Checkpoint_160_riparte
+908.7	tunnel_Checkpoint_160_riparte	(-1.5, -30.0, 112.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	026_tunnel_Checkpoint_160_riparte
+908.8	VICINI	tunnel_Checkpoint_160_riparte	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+908.95	tunnel_Checkpoint_160_riparte	NERO	GameState/DeathSequence/@ColorRect@6416	durato 4.4 s
+909.2	tunnel_Checkpoint_160_riparte	(-1.5, -30.0, 112.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	027_tunnel_Checkpoint_160_riparte
+909.7	tunnel_Checkpoint_160_riparte	(-1.5, -30.0, 112.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	028_tunnel_Checkpoint_160_riparte
+910.2	tunnel_Checkpoint_160_riparte	(-1.5, -30.0, 112.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	029_tunnel_Checkpoint_160_riparte
+910.7	tunnel_Checkpoint_160_riparte	(-1.5, -30.0, 112.5)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	030_tunnel_Checkpoint_160_riparte
+911.22	tunnel_Checkpoint_160_riparte	ok	tunnel_Checkpoint_160_riparte: si vede dopo 0.7 s
+911.22	tunnel_Checkpoint_160_riparte	ok	tunnel_Checkpoint_160_riparte: i comandi dopo 0.0 s
+911.22	tunnel_Checkpoint_160_riparte	ok	tunnel_Checkpoint_160_riparte: nei primi 3 s non si muore da soli
+911.22	tunnel_Checkpoint_160_riparte	ok	tunnel_Checkpoint_160_riparte: in piedi a (-1.48, -30.0, 112.54)
+911.22	tunnel_Checkpoint_160_riparte	ok	tunnel_Checkpoint_160_riparte: dove dice il salvataggio ((-1.48, -30.0, 112.54))
+911.23	tunnel_Checkpoint_160_riparte	SPARISCE	SalaPrincipale/SalaSottomarino/Stazione/LanternaStazione/alone_acqua	a 0.0 m	larga 10.82 m	in (-4.0, -28.3, 60.5)	occhi (-3.0, -27.1, 60.5)
+911.27	tunnel_Checkpoint_160_riparte	ok	SalaSottomarino/Checkpoint_211: entrando si salva (in (-3.0, -28.8, 60.5), si riparte da (-2.1, -30.0, 63.9))
+912.3	tunnel_Checkpoint_211_morte	INIZIA
+912.3	tunnel_Checkpoint_211_morte	(-3.0, -28.7, 60.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	031_tunnel_Checkpoint_211_morte
+912.9	VICINI	tunnel_Checkpoint_211_morte	Luce/Fascio, MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+913.3	tunnel_Checkpoint_211_morte	(-3.0, -28.7, 60.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	032_tunnel_Checkpoint_211_morte
+914.3	tunnel_Checkpoint_211_morte	(-3.0, -28.7, 60.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	033_tunnel_Checkpoint_211_morte
+915.3	tunnel_Checkpoint_211_morte	(-3.0, -28.7, 60.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	034_tunnel_Checkpoint_211_morte
+916.3	tunnel_Checkpoint_211_morte	(-3.0, -28.7, 60.5)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	035_tunnel_Checkpoint_211_morte
+917.3	tunnel_Checkpoint_211_morte	(0.0, 0.0, 0.0)	fermo	morto	-			036_tunnel_Checkpoint_211_morte
+917.33	tunnel_Checkpoint_211	MORTE	durata 5.0 s
+917.6	VICINI	tunnel_Checkpoint_211_morte	
+917.75	tunnel_Checkpoint_211_morte	ok	tunnel_Checkpoint_211_riparte: la sala arriva (6 s di orologio)
+917.8	tunnel_Checkpoint_211_riparte	(-2.1, -30.0, 63.9)	comandi		in mano			037_tunnel_Checkpoint_211_riparte
+918.1	VICINI	tunnel_Checkpoint_211_riparte	MareFuori/Cupola, MareFuori/Neve
+918.3	tunnel_Checkpoint_211_riparte	(-2.1, -30.0, 63.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	038_tunnel_Checkpoint_211_riparte
+918.52	tunnel_Checkpoint_211_riparte	NERO	GameState/DeathSequence/@ColorRect@9565	durato 4.4 s
+918.6	VICINI	tunnel_Checkpoint_211_riparte	GrataStazione/Sbarre, MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+918.8	tunnel_Checkpoint_211_riparte	(-2.1, -30.0, 63.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	039_tunnel_Checkpoint_211_riparte
+919.1	VICINI	tunnel_Checkpoint_211_riparte	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+919.3	tunnel_Checkpoint_211_riparte	(-2.1, -30.0, 63.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	040_tunnel_Checkpoint_211_riparte
+919.8	tunnel_Checkpoint_211_riparte	(-2.1, -30.0, 63.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	041_tunnel_Checkpoint_211_riparte
+920.3	tunnel_Checkpoint_211_riparte	(-2.1, -30.0, 63.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	042_tunnel_Checkpoint_211_riparte
+920.77	tunnel_Checkpoint_211_riparte	ok	tunnel_Checkpoint_211_riparte: si vede dopo 0.7 s
+920.77	tunnel_Checkpoint_211_riparte	ok	tunnel_Checkpoint_211_riparte: i comandi dopo 0.0 s
+920.77	tunnel_Checkpoint_211_riparte	ok	tunnel_Checkpoint_211_riparte: nei primi 3 s non si muore da soli
+920.77	tunnel_Checkpoint_211_riparte	ok	tunnel_Checkpoint_211_riparte: in piedi a (-2.1, -30.0, 63.9)
+920.77	tunnel_Checkpoint_211_riparte	ok	tunnel_Checkpoint_211_riparte: dove dice il salvataggio ((-2.1, -30.0, 63.9))
+CONTO	1	SPARISCE Nave/AriaVicina
+CONTO	8	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/Gorgo
+CONTO	1	COMPARE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	1	COMPARE Nave/AriaVicina
+CONTO	1	SPARISCE SalaPrincipale/SalaSottomarino/Stazione/LanternaStazione
