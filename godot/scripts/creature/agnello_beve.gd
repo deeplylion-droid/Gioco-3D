@@ -23,6 +23,7 @@ func _ready() -> void:
 		return
 	add_to_group(&"agnello_beve")
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "Lana"
 	var cs := CollisionShape3D.new()
 	var c := CapsuleShape3D.new()

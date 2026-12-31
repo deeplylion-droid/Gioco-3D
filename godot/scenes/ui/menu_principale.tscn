@@ -4,8 +4,8 @@
 [ext_resource type="Script" path="res://addons/grafica/tempesta.gd" id="2_temp"]
 [ext_resource type="PackedScene" path="res://assets/menu/piedistallo.glb" id="3_pied"]
 [ext_resource type="Script" path="res://scripts/environment/medusa_statue.gd" id="4_med"]
-[ext_resource type="PackedScene" path="res://assets/models/medusa/medusa.glb" id="5_glb"]
-[ext_resource type="Material" path="res://assets/models/medusa/medusa_campana.tres" id="6_camp"]
+[ext_resource type="PackedScene" path="res://assets/menu/medusa_titolo.glb" id="5_glb"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_campana_spot.tres" id="6_camp"]
 [ext_resource type="Material" path="res://assets/models/medusa/medusa_tentacoli.tres" id="7_tent"]
 [ext_resource type="Script" path="res://addons/grafica/luce_emergenza.gd" id="8_emer"]
 [ext_resource type="Script" path="res://addons/grafica/pulviscolo.gd" id="9_polv"]
@@ -13,7 +13,8 @@
 [ext_resource type="Material" path="res://assets/models/medusa/medusa_orbita.tres" id="11_orbita"]
 [ext_resource type="Material" path="res://assets/models/medusa/medusa_ciocche.tres" id="12_ciocche"]
 [ext_resource type="Material" path="res://assets/models/medusa/medusa_mani.tres" id="13_mani"]
-[ext_resource type="Material" path="res://assets/models/medusa/medusa_occhio.tres" id="14_occhio"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_occhio_spot.tres" id="14_occhio"]
+[ext_resource type="Material" path="res://assets/menu/medusa_titolo_capelli.tres" id="16_capelli"]
 [ext_resource type="Script" path="res://scripts/ui/menu/menu_sfondo.gd" id="15_sfondo"]
 
 [sub_resource type="Environment" id="Environment_titolo"]
@@ -96,7 +97,7 @@ script = ExtResource("4_med")
 model = ExtResource("5_glb")
 bell_material = ExtResource("6_camp")
 tentacle_material = ExtResource("7_tent")
-surface_materials = Array[Material]([ExtResource("10_pelle"), ExtResource("11_orbita"), ExtResource("12_ciocche"), ExtResource("13_mani"), ExtResource("14_occhio")])
+surface_materials = Array[Material]([ExtResource("10_pelle"), ExtResource("11_orbita"), ExtResource("12_ciocche"), ExtResource("13_mani"), ExtResource("14_occhio"), ExtResource("16_capelli")])
 
 [node name="LuceCampana" type="OmniLight3D" parent="Statua"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)

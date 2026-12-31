@@ -14,7 +14,7 @@ const PARTENZA := {"risveglio": "sala_pompe", "spogliatoi": "sala_pompe", "stanz
 	"sala": "sala_pompe", "piscina": "sala_pompe", "onde": "sala_pompe", "sala_pompe": "sala_pompe", "scala_servizio": "pozze",
 	"sala_buio": "sala_buio", "acquari": "sala_buio",
 	"rapide": "rapide", "fiume": "fiume", "infermeria": "pozze", "pozze": "pozze", "torre": "torre", "tunnel_fine": "tunnel", "stazione": "stazione"}
-const NOMI := {"orme": "Le orme dentro le tue", "si_e_girata": "Si è girata", "cam3": "CAM 3", "passo_in_piu": "Un passo in più",
+const NOMI := {"si_e_girata": "Si è girata", "cam3": "CAM 3", "passo_in_piu": "Un passo in più",
 	"sei_piedi": "Sei paia di piedi", "occhio_lente": "L'occhio nella lente", "bussa": "Bussa col tuo ritmo"}
 
 signal scelto(id: String, partenza: String)
@@ -25,7 +25,7 @@ static var da_provare: StringName = &""
 
 ## [id, nome, zona, partenza], prima i colpi. Solo quelli che nelle zone di adesso ci sono.
 static func voci() -> Array:
-	var out := [["sonno", "Ti sei addormentato", "ovunque", "sala_pompe"]]
+	var out := []
 	for z in Regista.curva.get("zone", {}):
 		var c := String(Regista.curva["zone"][z]["colpo"])
 		if NOMI.has(c) and PARTENZA.has(z):
@@ -38,8 +38,7 @@ static func voci() -> Array:
 
 
 ## Gli eventi che hanno già il loro punto nel livello.
-const FATTI := ["stanzino_fischietto", "stanzino_radio", "spogliatoi_annusa", "spogliatoi_doccia", "spogliatoi_armadietto", "spogliatoi_grata",
-	"lavapiedi_neon", "sala_pallone", "sala_orsacchiotto", "sala_sigla", "sala_secchio", "sala_onda_cupola", "sala_vasca_respira", "piscina_mano",
+const FATTI := ["spogliatoi_annusa", "sala_orsacchiotto", "sala_secchio", "sala_vasca_respira",
 	"onde_pala", "onde_corre_nel_tubo", "sala_pompe_bolle", "fiume_teste", "fiume_festa", "fiume_scatolone", "infermeria_attesa", "infermeria_giostrina", "infermeria_cavallo", "infermeria_tenda",
 	"pozze_cerchi", "torre_pallone", "tunnel_bussa", "rapide_ciabattine", "rapide_pastello"]
 
@@ -108,8 +107,8 @@ class InGioco extends CanvasLayer:
 		if not _partito and _t > 2.0 and GameState.player and GameState.player.input_enabled:
 			_partito = true
 			Regista.prova(id)
-		_scritta.text = "%s  (F9 ancora, F10 il prossimo)\n%s   T %.1f   paura %.2f   noia %.2f   smarrito %d s\n%s" % [id,
-				Regista.Stato.keys()[Regista.stato], Regista.tensione, Regista.paura, Regista.noia, int(Regista.smarrimento),
+		_scritta.text = "%s  (F9 ancora, F10 il prossimo)\n%s   T %.1f   paura %.2f   noia %.2f\n%s" % [id,
+				Regista.Stato.keys()[Regista.stato], Regista.tensione, Regista.paura, Regista.noia,
 				Regista.zona.id if Regista.zona else &"-"]
 
 	func _unhandled_key_input(e: InputEvent) -> void:

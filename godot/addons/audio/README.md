@@ -7,18 +7,6 @@ stinger di morte e dei bambini, filtro sott'acqua, volumi e pannello delle opzio
 I suoni sono in `res://audio/` (OGG Vorbis, mono quelli posizionati, stereo fondi e musica):
 fonti e licenze in `res://audio/LICENZE.md`, script che li generano in `assets_src/audio/`.
 
-## La build di stupore (24 dicembre): chi dirige
-
-`missaggio.gd` (bus, quadri, silenzio; livelli in `missaggio.json`), `stanze.gd` (la voce delle stanze, i muri, i varchi; righe in
-`stanze.json`), `respiro_nave.gd` (gemiti solo al fine corsa di `Nave`), `voce_acqua.gd` (la firma di lei, le gocce, la bolla sorda),
-`corpo.gd` (passi, fiato, bagnato), `nascosta.gd` (canta dal primo secondo), `copione.gd` (i momenti chiave, `copioni.json`), `spartito.gd`
-(le altezze: la settima nota). Come si usano: in testa a ogni file, e in `docs/visione/richieste_audio.md`. Tornare al suono della 0.6.1:
-`--audio-vecchio` sulla riga di comando, o l'interruttore scritto in testa a ogni file. Le parti qui sotto su bus, fondi e
-riverbero descrivono la 0.6.1.
-
-Il controllo: `assets_src/audio/controllo.py` (i file, dopo la compressione), `godot/tests/audio/banco_suono.gd` e `banco_lei.gd` (il Master
-registrato, giudicato da `assets_src/audio/misura_banco.py`), `test_respiro_nave.gd`, `test_copioni.gd`. Tutti in CI.
-
 ## Integrazione: una riga
 
 In `project.godot`, sezione `[autoload]`, dopo `GameState`:
@@ -242,6 +230,19 @@ Audio.volume_cambiato.connect(func(chiave, valore): ...)
 I nomi dei suoni (con le varianti) sono in `catalogo.gd`, generato. Taratura (bus, volume, distanze
 3D, variazione di tono) in cima ad `audio.gd`: `TARATURA`, `LOOP_3D`, `FONDI`. Opzioni:
 `pavimento_bagnato`, `suoni_interfaccia`, `inietta_nel_menu`, `eventi_casuali`.
+
+## Le stanze e le zone nuove (0.7 e 0.8)
+
+Il missaggio è quello della 0.6.1: stessi bus, stessi volumi. I suoni nati dopo erano fatti per un altro missaggio, e `Audio.ALZA` li alza
+di quanto serve perché abbiano la stessa forza di quelli della 0.6.1 della stessa famiglia (misurata sui file: la mediana del mezzo secondo
+più forte). Vale dappertutto, da `suona()` e dai loop; un suono nuovo si aggiunge a una di quelle righe, o a nessuna se è già forte uguale.
+
+- `Audio.silenzio(secondi, db)`: silenzio vero, l'ambiente a -60 dB; `rompi_silenzio()`, `in_silenzio()`. Lo chiama il Regista prima che lei esca.
+- `Audio.nave(parla)`: se falso la nave non scricchiola a caso (mentre lei arriva).
+- `Audio.quadro(nome, secondi, acceso)`: per un momento il mondo si allontana (`Audio.QUADRI`: la stazione, il fonendoscopio, l'anello di vetro…).
+- `Audio.viaggia(nome, percorso, metri al secondo)`: un suono che corre lungo una fila di punti.
+- `Audio.corsa` (`corsa_tubo.gd`): il vento e i giunti dentro gli scarichi; si sveglia col giocatore sul binario e poi dorme.
+- `Audio.Spartito`, `Audio.NastroUccelli`, `Audio.ContaLei`: la sigla a banda del deposito, gli uccelli del fiume, la conta di lei.
 
 ## Volumi e pannello
 
