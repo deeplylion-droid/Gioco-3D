@@ -1,0 +1,374 @@
+10:03:02 PROVA t=373 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=2244 dall_arrivo=0 picco_video=1729 MB video=1671 MB texture=1220 MB buffer=259 MB oggetti=18146 fps=2 pipeline=5/388/586/0/15
+[New LWP 2574]
+[New LWP 2573]
+[New LWP 2559]
+[New LWP 2556]
+[New LWP 2555]
+[New LWP 2554]
+[New LWP 2553]
+[New LWP 2552]
+[New LWP 2551]
+[New LWP 2550]
+[New LWP 2549]
+[New LWP 2548]
+[New LWP 2547]
+[New LWP 2546]
+[New LWP 2545]
+[New LWP 2544]
+[New LWP 2543]
+[New LWP 2542]
+[New LWP 2540]
+[New LWP 2538]
+[New LWP 2537]
+[New LWP 2536]
+[New LWP 2535]
+[New LWP 2534]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  Id   Target Id                                          Frame 
+* 1    Thread 0x7f60cdcaeb40 (LWP 2531) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  2    Thread 0x7f60a71f36c0 (LWP 2574) "WSI swapchain e" 0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  3    Thread 0x7f60a61f26c0 (LWP 2573) "WSI swapchain q" 0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  4    Thread 0x7f60a51f16c0 (LWP 2559) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  5    Thread 0x7f60a81f46c0 (LWP 2556) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  6    Thread 0x7f60ab1f56c0 (LWP 2555) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  7    Thread 0x7f60ac1f66c0 (LWP 2554) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  8    Thread 0x7f60ad1f76c0 (LWP 2553) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  9    Thread 0x7f60b01f86c0 (LWP 2552) "godot:disk$0"    0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  10   Thread 0x7f60b11f96c0 (LWP 2551) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  11   Thread 0x7f60b21fa6c0 (LWP 2550) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  12   Thread 0x7f60b31fb6c0 (LWP 2549) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  13   Thread 0x7f60b41fc6c0 (LWP 2548) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  14   Thread 0x7f60b51fd6c0 (LWP 2547) "llvmpipe-3"      0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  15   Thread 0x7f60b61fe6c0 (LWP 2546) "llvmpipe-2"      0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  16   Thread 0x7f60b71ff6c0 (LWP 2545) "llvmpipe-1"      0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  17   Thread 0x7f60b95ff6c0 (LWP 2544) "llvmpipe-0"      0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  18   Thread 0x7f60bc1ff6c0 (LWP 2543) "godot"           0x00007f60cdbbc363 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  19   Thread 0x7f60c7aca6c0 (LWP 2542) "async-io"        0x00000000051ad8c2 in ?? ()
+  20   Thread 0x7f60c7ecc6c0 (LWP 2540) "godot"           0x00007f60cdb3cb2d in syscall () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  21   Thread 0x7f60c93fb6c0 (LWP 2538) "WorkerThread 3"  0x00007f60cdb3cb2d in syscall () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  22   Thread 0x7f60ca3fc6c0 (LWP 2537) "WorkerThread 2"  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  23   Thread 0x7f60cb3fd6c0 (LWP 2536) "WorkerThread 1"  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  24   Thread 0x7f60cc3fe6c0 (LWP 2535) "WorkerThread 0"  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+  25   Thread 0x7f60cd3ff6c0 (LWP 2534) "godot"           0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 25 (Thread 0x7f60cd3ff6c0 (LWP 2534) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00000000044f3da3 in ?? ()
+#5  0x0000000004406195 in ?? ()
+#6  0x00000000052e6c23 in ?? ()
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 24 (Thread 0x7f60cc3fe6c0 (LWP 2535) "WorkerThread 0"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x000000000490545d in ?? ()
+#5  0x0000000004406195 in ?? ()
+#6  0x00000000052e6c23 in ?? ()
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 23 (Thread 0x7f60cb3fd6c0 (LWP 2536) "WorkerThread 1"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x000000000490545d in ?? ()
+#5  0x0000000004406195 in ?? ()
+#6  0x00000000052e6c23 in ?? ()
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 22 (Thread 0x7f60ca3fc6c0 (LWP 2537) "WorkerThread 2"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x000000000490545d in ?? ()
+#5  0x0000000004406195 in ?? ()
+#6  0x00000000052e6c23 in ?? ()
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 21 (Thread 0x7f60c93fb6c0 (LWP 2538) "WorkerThread 3"):
+#0  0x00007f60cdb3cb2d in syscall () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60b73bf3fa in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#2  0x00007f60b731c5ff in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#3  0x00007f60b731cbc5 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#4  0x00007f60b731d7d9 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00000000018d398e in ?? ()
+#6  0x0000000003c87fd2 in ?? ()
+#7  0x0000000003f09477 in ?? ()
+#8  0x0000000003ea4e9c in ?? ()
+#9  0x0000000004905085 in ?? ()
+#10 0x000000000490535c in ?? ()
+#11 0x0000000004406195 in ?? ()
+#12 0x00000000052e6c23 in ?? ()
+#13 0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#14 0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 20 (Thread 0x7f60c7ecc6c0 (LWP 2540) "godot"):
+#0  0x00007f60cdb3cb2d in syscall () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00000000051cdd51 in ?? ()
+#2  0x000000000517cf02 in ?? ()
+#3  0x000000000517b4fa in ?? ()
+#4  0x00000000051f93a0 in ?? ()
+#5  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#6  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 19 (Thread 0x7f60c7aca6c0 (LWP 2542) "async-io"):
+#0  0x00000000051ad8c2 in ?? ()
+#1  0x00000000051acd3c in ?? ()
+#2  0x00000000051acc84 in ?? ()
+#3  0x00000000051f93a0 in ?? ()
+#4  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#5  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 18 (Thread 0x7f60bc1ff6c0 (LWP 2543) "godot"):
+#0  0x00007f60cdbbc363 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cda4d323 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cda4d0f5 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cda4d111 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60cda4d0f5 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#5  0x00007f60cda4d0f5 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#6  0x00007f60cda4d111 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#7  0x00007f60cda4d111 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cda4d631 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#9  0x00007f60cda4d7ec in qsort_r () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#10 0x00007f60c2baceb5 in llvm::LiveRangeCalc::findReachingDefs(llvm::LiveRange&, llvm::MachineBasicBlock&, llvm::SlotIndex, llvm::Register, llvm::ArrayRef<llvm::SlotIndex>) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#11 0x00007f60c2bacb6a in llvm::LiveRangeCalc::extend(llvm::LiveRange&, llvm::SlotIndex, llvm::Register, llvm::ArrayRef<llvm::SlotIndex>) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#12 0x00007f60c2baff94 in llvm::LiveIntervalCalc::extendToUses(llvm::LiveRange&, llvm::Register, llvm::LaneBitmask, llvm::LiveInterval*) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#13 0x00007f60c2bafafb in llvm::LiveIntervalCalc::calculate(llvm::LiveInterval&, bool) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#14 0x00007f60c2b94857 in llvm::LiveIntervals::computeVirtRegs() () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#15 0x00007f60c2b93b02 in llvm::LiveIntervals::analyze(llvm::MachineFunction&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#16 0x00007f60c2b93912 in llvm::LiveIntervalsWrapperPass::runOnMachineFunction(llvm::MachineFunction&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#17 0x00007f60c2c38332 in llvm::MachineFunctionPass::runOnFunction(llvm::Function&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#18 0x00007f60c292ab2f in llvm::FPPassManager::runOnFunction(llvm::Function&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#19 0x00007f60c29301dd in llvm::FPPassManager::runOnModule(llvm::Module&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#20 0x00007f60c292b27c in llvm::legacy::PassManagerImpl::run(llvm::Module&) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#21 0x00007f60c4979ca4 in llvm::MCJIT::emitObject(llvm::Module*) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#22 0x00007f60c4979ebe in llvm::MCJIT::generateCodeForModule(llvm::Module*) () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#23 0x00007f60c497a81e in llvm::MCJIT::finalizeObject() () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#24 0x00007f60c48e04c7 in LLVMGetPointerToGlobal () from /usr/lib/x86_64-linux-gnu/libLLVM.so.22.1
+#25 0x00007f60b746e1d8 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#26 0x00007f60b76719ef in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#27 0x00007f60b7671fb2 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#28 0x00007f60b7733820 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#29 0x00007f60b7733d48 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#30 0x00007f60b767296e in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#31 0x00007f60b76a7958 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#32 0x00007f60b7685318 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#33 0x00007f60b7312412 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#34 0x00007f60b7314f65 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#35 0x00007f60b72fdd97 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#36 0x00007f60b7282c39 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#37 0x00007f60b728328d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#38 0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#39 0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 17 (Thread 0x7f60b95ff6c0 (LWP 2544) "llvmpipe-0"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b768becf in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 16 (Thread 0x7f60b71ff6c0 (LWP 2545) "llvmpipe-1"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b768becf in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 15 (Thread 0x7f60b61fe6c0 (LWP 2546) "llvmpipe-2"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b768becf in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 14 (Thread 0x7f60b51fd6c0 (LWP 2547) "llvmpipe-3"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b768becf in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 13 (Thread 0x7f60b41fc6c0 (LWP 2548) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b7684a6c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 12 (Thread 0x7f60b31fb6c0 (LWP 2549) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b7684a6c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 11 (Thread 0x7f60b21fa6c0 (LWP 2550) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b7684a6c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 10 (Thread 0x7f60b11f96c0 (LWP 2551) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b7684a6c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 9 (Thread 0x7f60b01f86c0 (LWP 2552) "godot:disk$0"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b73c7bdc in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 8 (Thread 0x7f60ad1f76c0 (LWP 2553) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa844c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdb3c5a1 in select () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00000000004bc1fb in ?? ()
+#4  0x00000000004de9fd in ?? ()
+#5  0x0000000004406195 in ?? ()
+#6  0x00000000052e6c23 in ?? ()
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 7 (Thread 0x7f60ac1f66c0 (LWP 2554) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaf7d42 in clock_nanosleep () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdb07a07 in nanosleep () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x0000000004d9a34a in ?? ()
+#5  0x00000000005252aa in ?? ()
+#6  0x0000000004406195 in ?? ()
+#7  0x00000000052e6c23 in ?? ()
+#8  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#9  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 6 (Thread 0x7f60ab1f56c0 (LWP 2555) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaf7d42 in clock_nanosleep () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdb07a07 in nanosleep () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60cdb3f1ba in usleep () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#5  0x00000000004a7de5 in ?? ()
+#6  0x0000000004406195 in ?? ()
+#7  0x00000000052e6c23 in ?? ()
+#8  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#9  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 5 (Thread 0x7f60a81f46c0 (LWP 2556) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaf7d42 in clock_nanosleep () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdb07a07 in nanosleep () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x0000000004d9a34a in ?? ()
+#5  0x0000000003b051a3 in ?? ()
+#6  0x0000000004406195 in ?? ()
+#7  0x00000000052e6c23 in ?? ()
+#8  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#9  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 4 (Thread 0x7f60a51f16c0 (LWP 2559) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00000000006e23d6 in ?? ()
+#5  0x00000000052e6c23 in ?? ()
+#6  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#7  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 3 (Thread 0x7f60a61f26c0 (LWP 2573) "WSI swapchain q"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab4c2 in pthread_cond_timedwait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b73bb63d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b725e767 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 2 (Thread 0x7f60a71f36c0 (LWP 2574) "WSI swapchain e"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b73bb66d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b725f64d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b741029c in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60cdaabf2b in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#8  0x00007f60cdb3f65c in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+
+Thread 1 (Thread 0x7f60cdcaeb40 (LWP 2531) "godot"):
+#0  0x00007f60cdab4852 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f60cdaa83bc in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f60cdaa8797 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f60cdaab207 in pthread_cond_wait () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f60b741035d in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007f60b7319fda in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f60b7281735 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f60b7282ee6 in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f60b72536bf in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#9  0x00007f60b7257e6e in ?? () from /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+#10 0x00000000018aa1af in ?? ()
+#11 0x0000000003c57d36 in ?? ()
+#12 0x0000000003c8d1af in ?? ()
+#13 0x0000000003e06be5 in ?? ()
+#14 0x0000000000566334 in ?? ()
+#15 0x000000000042c157 in ?? ()
+#16 0x00007f60cda2a8c1 in ?? () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#17 0x00007f60cda2a9d8 in __libc_start_main () from /usr/lib/x86_64-linux-gnu/libc.so.6
+#18 0x000000000048a6da in ?? ()
+[Inferior 1 (process 2531) detached]

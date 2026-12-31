@@ -1,0 +1,4 @@
+esce 137 in 1497 s, 3 tracce
+   09:57:44 PROVA: preset basso
+   09:57:44 PROVA: parto da inseguimento -> true
+   10:03:02 PROVA: ARRIVATO a 373 s, giocatore a (4.8, 0.0, 39.6)

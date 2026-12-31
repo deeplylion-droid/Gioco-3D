@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+PROVA: preset basso
+PROVA: parto da torre -> true
+PROVA t=92 scena=Caricamento caricamenti=true pos=- fotogrammi=77 dall_arrivo=0 picco_video=563 MB video=563 MB texture=377 MB buffer=26 MB oggetti=4925 fps=16 pipeline=3/92/40/0/15
+PROVA t=97 scena=Caricamento caricamenti=true pos=- fotogrammi=166 dall_arrivo=0 picco_video=575 MB video=575 MB texture=388 MB buffer=27 MB oggetti=4935 fps=17 pipeline=3/99/40/0/15
+PROVA t=102 scena=Caricamento caricamenti=true pos=- fotogrammi=262 dall_arrivo=0 picco_video=575 MB video=575 MB texture=388 MB buffer=27 MB oggetti=4936 fps=19 pipeline=3/99/40/0/15
+PROVA t=107 scena=Caricamento caricamenti=true pos=- fotogrammi=359 dall_arrivo=0 picco_video=575 MB video=575 MB texture=388 MB buffer=27 MB oggetti=4936 fps=18 pipeline=3/99/40/0/15
+PROVA t=112 scena=Caricamento caricamenti=true pos=- fotogrammi=454 dall_arrivo=0 picco_video=575 MB video=575 MB texture=388 MB buffer=27 MB oggetti=4936 fps=18 pipeline=3/99/40/0/15
+PROVA t=117 scena=Caricamento caricamenti=true pos=- fotogrammi=548 dall_arrivo=0 picco_video=575 MB video=575 MB texture=388 MB buffer=27 MB oggetti=4940 fps=18 pipeline=3/99/40/0/15
+PROVA t=122 scena=Caricamento caricamenti=true pos=- fotogrammi=638 dall_arrivo=0 picco_video=576 MB video=576 MB texture=388 MB buffer=28 MB oggetti=4991 fps=15 pipeline=3/106/40/0/15
+PROVA t=127 scena=Caricamento caricamenti=true pos=- fotogrammi=732 dall_arrivo=0 picco_video=576 MB video=576 MB texture=388 MB buffer=28 MB oggetti=4989 fps=20 pipeline=3/106/40/0/15
+PROVA t=132 scena=Caricamento caricamenti=true pos=- fotogrammi=828 dall_arrivo=0 picco_video=576 MB video=576 MB texture=388 MB buffer=28 MB oggetti=4991 fps=19 pipeline=3/106/40/0/15
+PROVA t=137 scena=Caricamento caricamenti=true pos=- fotogrammi=922 dall_arrivo=0 picco_video=576 MB video=576 MB texture=388 MB buffer=28 MB oggetti=4992 fps=19 pipeline=3/106/40/0/15
+PROVA t=142 scena=Caricamento caricamenti=true pos=- fotogrammi=1008 dall_arrivo=0 picco_video=576 MB video=576 MB texture=388 MB buffer=28 MB oggetti=5019 fps=18 pipeline=3/106/40/0/15
+PROVA t=147 scena=Caricamento caricamenti=true pos=- fotogrammi=1104 dall_arrivo=0 picco_video=576 MB video=576 MB texture=388 MB buffer=28 MB oggetti=5019 fps=20 pipeline=3/106/40/0/15
+PROVA t=152 scena=Caricamento caricamenti=true pos=- fotogrammi=1202 dall_arrivo=0 picco_video=576 MB video=576 MB texture=388 MB buffer=28 MB oggetti=5019 fps=21 pipeline=3/106/40/0/15
+PROVA t=159 scena=Caricamento caricamenti=true pos=- fotogrammi=1296 dall_arrivo=0 picco_video=612 MB video=612 MB texture=418 MB buffer=34 MB oggetti=5235 fps=17 pipeline=3/131/40/0/15
+PROVA t=166 scena=Caricamento caricamenti=true pos=- fotogrammi=1378 dall_arrivo=0 picco_video=653 MB video=653 MB texture=443 MB buffer=50 MB oggetti=5422 fps=12 pipeline=3/163/40/0/15
+PROVA t=172 scena=Caricamento caricamenti=true pos=- fotogrammi=1465 dall_arrivo=0 picco_video=758 MB video=758 MB texture=540 MB buffer=58 MB oggetti=5893 fps=17 pipeline=3/191/40/0/15
+PROVA t=179 scena=Caricamento caricamenti=true pos=- fotogrammi=1553 dall_arrivo=0 picco_video=790 MB video=790 MB texture=556 MB buffer=66 MB oggetti=6154 fps=17 pipeline=3/211/40/0/15
+PROVA t=185 scena=Caricamento caricamenti=true pos=- fotogrammi=1637 dall_arrivo=0 picco_video=914 MB video=914 MB texture=651 MB buffer=95 MB oggetti=6555 fps=16 pipeline=3/240/40/0/15
+PROVA t=193 scena=Caricamento caricamenti=true pos=- fotogrammi=1722 dall_arrivo=0 picco_video=1054 MB video=1054 MB texture=778 MB buffer=108 MB oggetti=7162 fps=16 pipeline=3/275/40/0/15
+PROVA t=200 scena=Caricamento caricamenti=true pos=- fotogrammi=1805 dall_arrivo=0 picco_video=1145 MB video=1145 MB texture=834 MB buffer=119 MB oggetti=7411 fps=5 pipeline=3/307/40/0/15
+PROVA t=207 scena=Caricamento caricamenti=true pos=- fotogrammi=1886 dall_arrivo=0 picco_video=1396 MB video=1396 MB texture=1029 MB buffer=175 MB oggetti=8300 fps=12 pipeline=3/342/40/0/15
+PROVA t=227 scena=SalaPrincipale caricamenti=false pos=- fotogrammi=1979 dall_arrivo=0 picco_video=1434 MB video=1434 MB texture=1059 MB buffer=183 MB oggetti=10338 fps=31 pipeline=4/356/76/0/15
+PROVA: ARRIVATO a 382 s, giocatore a (4.8, 0.0, 39.6)
+PROVA t=382 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1979 dall_arrivo=0 picco_video=1729 MB video=1645 MB texture=1212 MB buffer=241 MB oggetti=15801 fps=2 pipeline=4/388/465/0/15
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:386)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:59)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:701)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] svuota (res://scripts/game/coda_sala.gd:190)
+         [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+Killed

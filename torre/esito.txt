@@ -1,0 +1,4 @@
+esce 137 in 1116 s, 3 tracce
+   09:57:42 PROVA: preset basso
+   09:57:42 PROVA: parto da torre -> true
+   10:02:51 PROVA: ARRIVATO a 382 s, giocatore a (4.8, 0.0, 39.6)
