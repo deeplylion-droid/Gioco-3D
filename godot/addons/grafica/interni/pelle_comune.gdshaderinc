@@ -1,8 +1,9 @@
 // Quello che ferro, legno e carta degli interni hanno in comune (docs/visione/reparti/interni.md, intervento 1):
 // il rumore nello spazio della zona, la vecchia linea del mare, i bordi in rilievo dal gradiente di un'altezza.
 
-uniform sampler2D rumore : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D colature : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
+// (senza filtro anisotropo: sono macchie lisce, e lette così una decina di volte per pixel erano il costo più grosso del corridoio)
+uniform sampler2D rumore : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform sampler2D colature : hint_default_black, filter_linear_mipmap, repeat_enable;
 // dove sta lo zero degli interni nel mondo (dentro la sala sono spostati): la mette KitInterni
 uniform vec3 origine = vec3(0.0);
 // la vecchia linea dell'acqua: quota = x + y * (x della zona), un piano solo per tutte le stanze
@@ -15,6 +16,12 @@ float rum(vec2 p) { return texture(rumore, p).r; }
 
 // due ottave lontane fra loro, allargate a 0..1 pieno
 float rum2(vec2 p) { return clamp((0.68 * rum(p) + 0.32 * rum(p * 5.3 + 0.37) - 0.5) * 1.9 + 0.5, 0.0, 1.0); }
+
+// Le letture che servono solo in pochi punti stanno dentro un if. Lì dentro le derivate non valgono: il livello di mip si calcola prima, da
+// quanto si sposta il punto fra un pixel e l'altro (per le texture da 1024, come rumore e colature).
+float mip(vec2 dx, vec2 dy) { return log2(max(length(dx), length(dy)) * 1024.0 + 1e-5); }
+float ruml(vec2 p, float l) { return textureLod(rumore, p, l).r; }
+float ruml2(vec2 p, float l) { return clamp((0.68 * ruml(p, l) + 0.32 * ruml(p * 5.3 + 0.37, l + 2.406) - 0.5) * 1.9 + 0.5, 0.0, 1.0); }
 
 float hash21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -32,7 +39,11 @@ float vrum(vec2 p) {
 
 // quanto il punto è sotto la vecchia linea: 1 sotto, 0 sopra, col bordo frastagliato
 float sotto_linea(vec3 p, out float distanza) {
-	distanza = p.y - (linea_mare.x + linea_mare.y * p.x) - (rum(vec2(p.x - p.z, 0.3) * 0.7) - 0.5) * 0.05;
+	distanza = p.y - (linea_mare.x + linea_mare.y * p.x);
+	vec2 q = vec2(p.x - p.z, 0.3) * 0.7;
+	float l = mip(dFdx(q), dFdy(q));
+	// (più su di 25 cm la linea non conta più niente)
+	if (distanza < 0.25) { distanza -= (ruml(q, l) - 0.5) * 0.05; }
 	return 1.0 - smoothstep(-0.012, 0.012, distanza);
 }
 

@@ -16,7 +16,7 @@ void vertex() {
 
 void fragment() {
 	vec2 q = UV;
-	float medio = rum2(q * 1.6 + 0.2);
+	float lq = mip(dFdx(q), dFdy(q));
 	float fine = rum(q * 8.0);
 	float grande = rum2(q * 0.37 + 0.9);
 	vec3 t = texture(vena, q * vec2(0.8, 1.15)).rgb;
@@ -34,12 +34,20 @@ void fragment() {
 	float rgh = mix(lucido + fine * 0.10, 0.80, via);
 	// la linea del mare e il limo sotto
 	alb = mix(alb, alb * vec3(0.50, 0.56, 0.45), sotto * 0.8);
-	float sale = smoothstep(0.035, 0.0, abs(dist - 0.010)) * smoothstep(0.35, 0.62, medio + fine * 0.3);
+	float sale = smoothstep(0.035, 0.0, abs(dist - 0.010));
+	if (sale > 0.0) {
+		sale *= smoothstep(0.35, 0.62, ruml2(q * 1.6 + 0.2, lq + 0.678) + fine * 0.3);
+	}
 	alb = mix(alb, vec3(0.55, 0.53, 0.46), sale * 0.6);
 	rgh = mix(rgh, 0.9, sale);
 	// la riga delle mani: grasso scuro, lustro, coi bordi che si perdono; più forte dove si svolta
-	float mano = smoothstep(0.052, 0.018, abs(pz.y - quota_mani - (rum(vec2(lung * 0.7, 0.5)) - 0.5) * 0.035));
-	mano *= 0.55 + 0.45 * rum2(vec2(lung * 2.3, pz.y * 9.0));
+	vec2 lx = dFdx(vec2(lung, pz.y));
+	vec2 ly = dFdy(vec2(lung, pz.y));
+	float mano = 0.0;
+	if (abs(pz.y - quota_mani) < 0.07) {
+		mano = smoothstep(0.052, 0.018, abs(pz.y - quota_mani - (ruml(vec2(lung * 0.7, 0.5), mip(lx * vec2(0.7, 0.0), ly * vec2(0.7, 0.0))) - 0.5) * 0.035));
+		mano *= 0.55 + 0.45 * ruml2(vec2(lung * 2.3, pz.y * 9.0), mip(lx * vec2(2.3, 9.0), ly * vec2(2.3, 9.0)));
+	}
 	alb = mix(alb, alb * vec3(0.34, 0.32, 0.30), mano * 0.85);
 	rgh = mix(rgh, 0.13, mano * 0.8);
 	float h = -via * 0.0006 + l * 0.00022 * mix(0.4, 1.6, via) + sale * fine * 0.0008 - mano * 0.0002;
