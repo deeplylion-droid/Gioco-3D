@@ -20,7 +20,7 @@ var _dati: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
+	var legno := DepositoPremi.pelle("legno_panca")
 	var urti := StaticBody3D.new()
 	urti.name = "Urti"
 	add_child(urti)
@@ -71,11 +71,15 @@ func _ready() -> void:
 		_mm.set_instance_transform(i, xf)
 		_scrivi(i)
 	var mi := MultiMeshInstance3D.new()
+	# (l'ombra la fanno gli scaffali: questi sono 400 mila triangoli per ogni lampada, tutti insieme anche se se ne vede uno)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.name = "Peluche"
 	mi.multimesh = _mm
 	mi.material_override = _mat
 	mi.set_meta(&"trasformazioni", posti)
 	add_child(mi)
+	# (le assi in una mesh sola per angolo di stanza)
+	PezziVasca.unisci(self, ["Asse_"], 8.0)
 
 
 func _punto(lungo_z: bool, q: float, muro: float, y: float) -> Vector3:

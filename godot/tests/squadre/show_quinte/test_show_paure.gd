@@ -1,6 +1,6 @@
 extends Node
-## Le due paure della 0.8.0: lei che ti ruba l'ombra (segno B, una volta sola: dura il giusto, non ti prende, e alla fine è
-## tutto al suo posto) e il riflesso che disobbedisce (prima non ci sei, poi ti copia, poi alza la mano e passa dai costumi).
+## Le due paure dei camerini e del teatro: lei che ti ruba l'ombra (segno B, una volta sola: dura il giusto, non ti prende, e alla fine è
+## tutto al suo posto) e lo specchio (tu non ci sei mai; ti volti, resti fermo, e i costumi si aprono da soli, di là e di qua).
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show_quinte/test_show_paure.gd
 
 var _ok := 0
@@ -118,25 +118,24 @@ func _specchio() -> void:
 	p.look_at_point(Vector3(-36.6, 1.5, 39.0))
 	s.accendi()
 	await fisica(60 * 7)
-	var gi: GemellaGiacca = s._giacca
 	check(s._costumi.is_visible_in_tree(), "i costumi coprono la porta nascosta")
-	check(gi.fase == GemellaGiacca.Fase.ATTENDE and not gi._corpo.visible, "prima non ci sei (%s)" % GemellaGiacca.Fase.keys()[gi.fase])
+	check(s._passo == 1, "guardi: non ci sei, e non succede niente (%d)" % s._passo)
+	check(s.find_children("*", "Skeleton3D", true, false).is_empty(), "nello specchio non c'è nessun corpo")
 	p.look_at_point(Vector3(-37.0, 1.5, 44.0))
 	await fisica(40)
-	check(gi.fase == GemellaGiacca.Fase.COPIA and gi._corpo.visible, "ti volti, e ci sei")
+	check(s._passo == 2, "ti volti")
 	p.look_at_point(Vector3(-36.6, 1.5, 39.0))
-	await fisica(10)
-	var q := gi._corpo.global_position
-	check(absf(q.x - p.global_position.x) < 0.05 and absf(q.z - (78.0 - p.global_position.z)) < 0.05, "il riflesso è dove deve stare")
-	await fisica(60 * 4)
-	check(gi._alza > 0.9 and gi.fase == GemellaGiacca.Fase.MANO, "resti fermo: alza la mano")
 	var mosse := 0.0
 	var t := 0
-	while gi.fase != GemellaGiacca.Fase.ANDATA and t < 60 * 15:
+	while s._passo != 4 and t < 60 * 15:
 		await get_tree().physics_frame
 		t += 1
 		mosse = maxf(mosse, s._costumi.scosta)
-	check(gi.fase == GemellaGiacca.Fase.ANDATA and not gi._corpo.visible, "se ne va dai costumi in %.1f s" % (t / 60.0))
+	check(s._passo == 4, "torni a guardare e resti fermo: qualcuno passa, in %.1f s" % (t / 60.0))
+	for i in 40:
+		await get_tree().physics_frame
+		mosse = maxf(mosse, s._costumi.scosta)
 	check(mosse > 0.3, "e i costumi veri, dietro di te, si scostano (%.2f)" % mosse)
 	await fisica(60 * 5)
 	check(s._costumi.scosta < 0.3, "poi tornano chiusi")
+	check(SpecchioGemello.VIVE.size() == SpecchioGemello.LAMPADINE / 2, "metà delle lampadine sono bruciate (%d vive)" % SpecchioGemello.VIVE.size())

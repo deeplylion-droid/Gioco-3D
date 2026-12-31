@@ -37,6 +37,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _aspetto > 0 and not RenderingServer.render_loop_enabled and Time.get_ticks_msec() - _aspetto > 60000:
 		RenderingServer.render_loop_enabled = true
+		RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), true)
 		print("SCATTI VERI: la zona non è pronta dopo un minuto, da qui si disegna anche mentre carica")
 
 
@@ -55,6 +56,7 @@ func _run() -> void:
 	Grafica.applica_preset(o.get("preset", "alto"))
 	# finché si carica e si aspetta non si disegna: sul renderer software un fotogramma dura secondi
 	RenderingServer.render_loop_enabled = false
+	RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), false)
 	var radice := Node3D.new()
 	radice.name = "ZonaSola"
 	get_tree().root.add_child(radice)
@@ -99,6 +101,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	_aspetto = 0
 	RenderingServer.render_loop_enabled = false
+	RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), false)
 	await _assestata()
 	Grafica.applica_tutto()
 	var fatti := 0
@@ -113,10 +116,12 @@ func _run() -> void:
 				await get_tree().process_frame
 			Grafica.aggiorna_environment()
 			RenderingServer.render_loop_enabled = true
+			RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), true)
 			for i in int(o.get("disegni", "12")):
 				await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg(cartella.path_join("%s_%s.jpg" % [nome, st]), 0.92)
 			RenderingServer.render_loop_enabled = false
+			RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), false)
 			print("SCATTO %s_%s  occhi %s  nebbia viola %.0f%%  %.0f s" % [nome, st, p.camera.global_position.snappedf(0.01),
 					Grafica.nebbia_viola.quanto * 100.0, Time.get_ticks_msec() / 1000.0])
 			if p.camera.global_position.distance_to(viste[nome][0]) > 0.02:

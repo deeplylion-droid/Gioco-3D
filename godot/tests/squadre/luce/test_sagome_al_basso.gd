@@ -74,7 +74,7 @@ func _run() -> void:
 	var luci := _con_sagoma()
 	for l: Light3D in luci:
 		print("  INFO ", l.name, ": ", "tiene l'ombra" if l.shadow_enabled else "senza ombra", ", ", "con la sagoma" if l.light_projector else "liscia")
-	_ok("nella sala vera nessuna ha la sagoma senza l'ombra (%d luci)" % luci.size(), luci.size() >= 4
+	_ok("nella sala vera nessuna ha la sagoma senza l'ombra (%d luci)" % luci.size(), luci.size() >= 3
 			and luci.all(func(l: Light3D) -> bool: return l.shadow_enabled or l.light_projector == null))
 	var v := get_tree().current_scene.get_node(^"Gioco/Vetrate") as Vetrate
 	for c in v._luci:

@@ -121,6 +121,13 @@ void fragment() {
 		base = mix(vec3(0.78, 0.76, 0.68), vec3(0.50, 0.62, 0.52), 0.35 * (s1 + s2));
 	}
 	base *= 0.80 + 0.24 * noise(m * 1.7);
+	// dieci anni al buio e all'umido: il colore se n'e' andato, restano aloni larghi e la muffa a grappoli, in alto e negli angoli
+	base = mix(base, vec3(dot(base, vec3(0.35, 0.5, 0.15))) * vec3(1.0, 0.94, 0.80), 0.45);
+	float macchia = smoothstep(0.42, 0.72, noise(m * 0.62 + 5.1) * 0.65 + noise(m * 1.9 + 1.7) * 0.35);
+	base *= mix(vec3(1.0), vec3(0.52, 0.45, 0.34), macchia * 0.85);
+	float ang = smoothstep(5.2, 8.2, abs(m.x - misura.x * 0.5)) * 0.35 + smoothstep(2.2, 0.0, m.y) * 0.30;
+	float muffa = smoothstep(0.62, 0.86, noise(m * 0.9 + 9.3) + ang) * smoothstep(0.45, 0.75, noise(m * 21.0) * 0.6 + noise(m * 47.0) * 0.4);
+	base = mix(base, vec3(0.035, 0.040, 0.032), muffa * 0.80);
 	// le maree: l'acqua e' salita e scesa, ogni volta una riga
 	float alt = misura.y - m.y + 0.09 * (noise(m * vec2(2.1, 0.8)) - 0.5);
 	float marea = 1.0 - smoothstep(0.25, 1.35, alt);
