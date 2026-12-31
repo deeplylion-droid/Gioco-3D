@@ -586,6 +586,8 @@ func _luci() -> void:
 
 
 func _process(delta: float) -> void:
+	if film == null:
+		return      # (sta ancora leggendo le texture dei muri)
 	_t += delta
 	_lei_passa()
 	if lampada:
