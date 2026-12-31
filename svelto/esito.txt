@@ -1,0 +1,1 @@
+svelto: esce 137 in 340 s, 8.9 GB, 15 immagini, 0 errori di script
