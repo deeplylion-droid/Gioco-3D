@@ -171,7 +171,7 @@ func _tratto_1() -> void:
 		if not await s.vai("di nuovo alla turbina", [Vector3(0, 0, 26.6), Vector3(0, 0, 25.0), Vector3(0.6, 0, 23.3)]):
 			return
 	check(porta.is_open, "la turbina alza la saracinesca")
-	if _fermo or not await s.chinato("accovacciati sotto la saracinesca che si è inceppata", [Vector3(0, 0, 21.5), Vector3(0, 0, 20.3), Vector3(0, 0, 18.5)]):
+	if _fermo or not await s.vai("in piedi sotto la saracinesca, che è salita tutta", [Vector3(0, 0, 21.5), Vector3(0, 0, 20.3), Vector3(0, 0, 18.5)]):
 		return
 	if not await s.vai("nella sala, fino alla statua", [Vector3(0, 0, 14.4)]):
 		return

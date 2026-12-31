@@ -38,7 +38,7 @@ func _run() -> void:
 	while level.get(&"sala_torre") == null and Time.get_ticks_msec() - t0 < 120000:
 		await get_tree().process_frame
 	var sala: Node = level.get(&"sala_torre")
-	var ancora := ResourceLoader.load_threaded_get_status(scena) == ResourceLoader.THREAD_LOAD_IN_PROGRESS
+	var ancora: bool = Game.stato_thread(scena) == ResourceLoader.THREAD_LOAD_IN_PROGRESS
 	check(sala != null and sala.is_inside_tree(), "passata l'attesa la torre arriva dal thread, senza bloccare (%.1f s)" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	print("  (il thread a quel punto: %s)" % ("ancora in corso" if ancora else "finito"))
 	await get_tree().process_frame

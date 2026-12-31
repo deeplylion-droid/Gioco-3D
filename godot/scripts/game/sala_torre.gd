@@ -41,7 +41,7 @@ const CARTELLONI_ROVINATI := {
 }
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := ColoriLuce.LEI
+const ROSA := Color(1.0, 0.32, 0.62)
 ## La quota del fondo della sala (Blender, torre_proposte.FONDO).
 const FONDO_Z := -20.0
 ## I quattro del coro (visione «bambini e squalo», 5): gli stessi del girotondo del finale, per mano.
@@ -260,7 +260,7 @@ func _aspetta_precarica() -> void:
 ## camera del giocatore e quelle dei riflessi dell'acqua non lo disegnano, e le luci messe lì non le illuminano. Era
 ## 1 << 19, lo stesso dell'acqua (WaterBody.WATER_LAYER) e di quello che il lampo della tempesta esclude, che la camera
 ## del giocatore disegna (collaudo del 25 ottobre).
-const STRATO_PREPARA := 1 << 15
+const STRATO_PREPARA := Strati.PREPARA
 ## La struttura della torre (torre_A) che non fa ombra con le lampade d'emergenza del muro est (vedi [method _emergenza]):
 ## sta solo su questo strato, che quelle lampade tolgono da chi fa ombra (shadow_caster_mask); le altre luci, le camere
 ## e i riflessi la prendono come prima (hanno tutti gli strati).
@@ -277,20 +277,14 @@ const MURO_CONDOTTE_X := 40.0
 func prepara_materiali(principale: Viewport, fotogrammi := 4) -> void:
 	if principale == null or not is_inside_tree():
 		return
-	# lei dietro l'oblò, visibile e ferma nella sua posa, si disegna con la torre (oblò leggeri di mascotte): a metà nella
-	# posa del distacco, e alla fine il giro intorno all'oblò nella sua luce (con la lancia sotto una luce come la sua),
-	# ancora sullo strato fuori vista
+	# lei dietro l'oblò, visibile e ferma nella sua posa, si disegna con la torre (oblò leggeri di mascotte): a metà nella posa del distacco
 	var con_oblo := oblo != null and is_instance_valid(oblo)
 	if con_oblo:
 		oblo.mostra_per_preparare()
 	var a_meta := func() -> void:
 		if oblo and is_instance_valid(oblo):
 			oblo.stacco_per_preparare()
-	var alla_fine := func() -> void:
-		if oblo and is_instance_valid(oblo) and is_inside_tree():
-			await oblo.giro_nella_sua_luce(principale)
-	await RiscaldamentoShader.disegna_fuori_vista(self, principale, fotogrammi, a_meta if con_oblo else Callable(),
-			alla_fine if con_oblo else Callable())
+	await RiscaldamentoShader.disegna_fuori_vista(self, principale, fotogrammi, a_meta if con_oblo else Callable())
 	if con_oblo and is_instance_valid(oblo):
 		oblo.fine_preparazione()
 

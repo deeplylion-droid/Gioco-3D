@@ -302,6 +302,10 @@ func _inviti(zona: String) -> void:
 	var p := (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
 	radice.add_child(p)
 	p.camera.make_current()
+	# (è fermo, senza la sua logica: quello che porta davanti agli occhi gli resterebbe sul viso)
+	for n in p.camera.get_children():
+		if n is Node3D:
+			(n as Node3D).hide()
 	var z: Node3D = (load(zona) as PackedScene).instantiate() if zona.ends_with(".tscn") else load(zona).new()
 	if &"giocatore_proprio" in z:
 		z.set(&"giocatore_proprio", false)

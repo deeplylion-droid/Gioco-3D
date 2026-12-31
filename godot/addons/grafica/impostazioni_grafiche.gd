@@ -340,6 +340,7 @@ func _applica_chiave(chiave: String) -> void:
 			_applica_finestra()
 		"ombre":
 			_applica_ombre()
+			_applica_viewport()
 		"gi":
 			_applica_environment()
 			_applica_gi()
@@ -413,8 +414,9 @@ func _applica_viewport() -> void:
 		ProjectSettings.set_setting(MSAA_PROGETTO, int(vp.msaa_3d))
 	vp.use_debanding = true
 	var q := int(valori["qualita_texture"])
-	vp.anisotropic_filtering_level = [Viewport.ANISOTROPY_2X, Viewport.ANISOTROPY_4X,
-		Viewport.ANISOTROPY_16X][clampi(q, 0, 2)]
+	# (16x solo con «ultra»: con i muri pieni di letture costa, e fra 4x e 16x nel corridoio l'immagine cambia di 0,09 su 255)
+	vp.anisotropic_filtering_level = Viewport.ANISOTROPY_2X if q <= 0 else (
+			Viewport.ANISOTROPY_16X if q >= 2 and int(valori["ombre"]) >= 4 else Viewport.ANISOTROPY_4X)
 	# Bias dei mipmap: valori positivi = texture più sfocate e leggere da campionare.
 	# Godot aggiunge da solo il bias negativo necessario quando la scala è < 1.
 	vp.texture_mipmap_bias = [0.75, 0.25, 0.0][clampi(q, 0, 2)]
@@ -590,8 +592,6 @@ func _applica_post() -> void:
 	m.set_shader_parameter("grana", 1.0 if valori["grana"] else 0.0)
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
-	# (al preset basso niente fuoco perso ai lati e niente retina)
-	lente.povera = int(valori["particelle"]) == 0
 
 
 ## Profondità di campo leggera: sfoca solo ciò che è lontano (non i dettagli vicini).

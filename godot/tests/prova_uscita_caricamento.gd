@@ -104,7 +104,8 @@ func _run() -> void:
 		print("sala uscita, ora quit")
 	# la stessa misura di Game.esci (lo stato nel ResourceLoader), non il flag della sala: la torre può essere già
 	# caricata prima che la sala la ritiri (CI di lavoro/godot 2a7ac4d9: "torre 0.3", "aspettati" mancava)
-	var in_corso := ResourceLoader.load_threaded_get_status(torre) == ResourceLoader.THREAD_LOAD_IN_PROGRESS
+	# (o si stanno ancora compilando i suoi script: CompilaScript)
+	var in_corso := ResourceLoader.load_threaded_get_status(torre) == ResourceLoader.THREAD_LOAD_IN_PROGRESS or Game._compila.occupato()
 	print("USCITA con la torre in caricamento: %s" % ("IN CORSO" if in_corso else "già finita"))
 	_esci()
 

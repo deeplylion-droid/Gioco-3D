@@ -2105,6 +2105,10 @@ class Statua:
 	## Nell'inseguimento: cerca l'AnimationPlayer a ogni fotogramma finché c'è (la prima salita può partire
 	## subito), poi segue le animazioni.
 	func _inseguimento(a) -> bool:
+		if l:
+			# (nascosta sotto la vasca della sala pompe, finché la sua luce non passa, non si sente)
+			var acqua := n.get_parent()
+			l.volume = 0.0 if acqua.has_meta(&"lei_tace") and not bool(acqua.get(&"abilitata")) else 1.0
 		if not is_instance_valid(ap):
 			ap = n.find_child("AnimationPlayer", true, false) as AnimationPlayer
 			if ap == null:

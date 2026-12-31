@@ -78,26 +78,24 @@ func _run() -> void:
 	z.free()
 	await _fotogrammi(3)
 
-	print("PROVA STRATI: la morte a metà del riscaldamento a pezzi")
+	print("PROVA STRATI: la morte mentre si aspettano i thread, prima di disegnare fuori vista")
 	z = _zona(6)
 	await _fotogrammi(3)
-	var prima := {}
-	for m in z.find_children("*", "MeshInstance3D", true, false):
-		prima[m.name] = (m as MeshInstance3D).layers
-	RiscaldamentoShader.disegna_a_pezzi(z, get_viewport(), 2)
-	await _fotogrammi(5)
 	var rimessi := [false]
+	RiscaldamentoShader.disegna_fuori_vista(z, get_viewport(), 2)
 	z.tree_exiting.connect(func() -> void:
-		rimessi[0] = z.find_children("*", "MeshInstance3D", true, false).all(
-				func(m: Node) -> bool: return (m as MeshInstance3D).layers == prima[m.name]))
-	z.queue_free()
+		rimessi[0] = z.find_children("*", "VisualInstance3D", true, false).all(
+				func(v: Node) -> bool: return (v as VisualInstance3D).layers == 1))
+	z.free()
 	await _fotogrammi(8)
-	check(rimessi[0], "a metà dei pezzi, la zona che esce dalla scena ha già gli strati di prima")
+	check(rimessi[0], "la zona che esce dalla scena mentre si aspetta ha già gli strati di prima")
 
 	print("PROVA STRATI: la morte a metà del riscaldamento fuori vista")
 	z = _zona(6)
 	await _fotogrammi(3)
 	RiscaldamentoShader.disegna_fuori_vista(z, get_viewport(), 6)
+	while z.get_node_or_null(^"PreparaMateriali") == null and DisplayServer.get_name() != "headless":
+		await _fotogrammi(1)
 	await _fotogrammi(2)
 	rimessi[0] = false
 	z.tree_exiting.connect(func() -> void:
