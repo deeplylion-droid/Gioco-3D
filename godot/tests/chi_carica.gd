@@ -2,7 +2,7 @@ extends "res://tests/misura_attesa.gd"
 ## Strumento: chi legge dei file sul thread principale (load) dal titolo alla sala, mentre i thread caricano. Ognuno di questi si può fermare
 ## per sempre: se il file, o uno di quelli che usa, lo sta leggendo un thread che a sua volta aspetta il principale, nessuno dei due va avanti
 ## (docs/tecnico/thread/LEGGIMI.md, sesta regola). Stampa la riga di codice che chiama e i file.
-## Uso: godot [--headless] --path godot --script res://tests/run.gd -- res://tests/chi_carica.gd [cartella] [preset] [--misura=320x180]
+## Uso: godot [--headless] --path godot --script res://tests/run.gd -- res://tests/chi_carica.gd [cartella] [preset] [--misura=320x180] [--solo-caricamento]
 
 
 class Spia extends ResourceFormatLoader:
@@ -43,6 +43,7 @@ class Spia extends ResourceFormatLoader:
 
 
 var _spia := Spia.new()
+var _finito := false
 
 
 func _ready() -> void:
@@ -53,6 +54,19 @@ func _ready() -> void:
 	ResourceLoader.add_resource_format_loader(_spia, true)
 	tree_exiting.connect(func() -> void: ResourceLoader.remove_resource_format_loader(_spia))
 	super()
+
+
+## Con --solo-caricamento si smette quando la schermata di caricamento ha finito (col renderer software il resto dura mezz'ora).
+func _process(_delta: float) -> void:
+	var c := get_tree().current_scene
+	if _finito or c == null or c.scene_file_path != "res://scenes/ui/caricamento.tscn" or not OS.get_cmdline_user_args().has("--solo-caricamento"):
+		return
+	var a: Variant = c.get(&"_anticipo")
+	var r: Variant = c.get(&"_riscaldamento")
+	if is_instance_valid(a) and a.finito and is_instance_valid(r) and r.concluso:
+		_finito = true
+		_memoria("a schermata finita")
+		Game.esci(0)
 
 
 func _memoria(quando: String) -> void:
