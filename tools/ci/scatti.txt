@@ -1,2 +1,8 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52894036059
+# Sala pompe e scala di servizio col codice unito (Jilly), e la ricerca della lampada rosa del corridoio del personale.
+cerca || luce/_cerca.gd | {}
+tecnici || luce/bilancio.gd | {} zona=tecnici varianti=com disegni=8
+tecnici-buio || luce/bilancio.gd | {} zona=tecnici_buio varianti=com disegni=8
+scale-a || luce/bilancio.gd | {} zona=scale viste=tratto varianti=com giro=0.92 scala=0.6 film=72
+scale-b || luce/bilancio.gd | {} zona=scale viste=cima varianti=com giro=0.59 scala=0.6 film=72
+scale-c || luce/bilancio.gd | {} zona=scale viste=piede,piano varianti=com giro=0.25 scala=0.6 film=72
