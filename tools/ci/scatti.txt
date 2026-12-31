@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52864774629
+posto || script | run.gd res://tests/controllo_posizionamento.gd rapide sottomarino
+prove-rapide || ci | rapide
+script || script | check_scripts.gd
+vicini || scatti_rapide.gd | {} viste=vicini largo=800
+giorno || scatti_rapide.gd | {} viste=porta,curva,pedana,cart1,r3,r5,bivio,spiaggia,cengia,gola_giu,gola,imbarco disegni=8 largo=640
+notte || scatti_rapide.gd | {} viste=nero,not_1,not_2_b,corri_b,giro_2,giro_7,giro_14,giro_19_b,balcone,nastro_a,nastro_b,terr_giu disegni=8 largo=640
