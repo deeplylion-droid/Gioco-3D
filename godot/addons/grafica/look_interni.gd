@@ -11,6 +11,9 @@ extends Node3D
 ## - crea un VoxelGI per stanza, con i dati cotti in [member cartella_gi] se ci sono;
 ## - quando la camera è dentro gli interni le dà [member ambiente] e [member attributi]
 ##   (in gioco gli interni stanno dentro la sala, che ha un Environment diverso).
+## L'ambiente è quello della parte tecnica (AmbienteHorror, luce ambiente fredda e bassa, esposizione 1,4, nebbia 0,02): nella 0.6.1 la
+## scatola di LookTecnici copriva anche gli interni e la camera vedeva quello, dal risveglio fino alla sala. Il file di allora
+## (esposizione 1, più luce ambiente) giocando non si vedeva mai, solo negli scatti con la stanza da sola.
 
 ## Dove stanno gli interni in sala_principale.tscn.
 const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
@@ -64,6 +67,8 @@ const ARIA_CORRIDOIO := preload("res://addons/grafica/interni/aria_corridoio.gd"
 
 func _ready() -> void:
 	_ambienti = get_parent().get_node_or_null(percorso_ambienti) as Node3D
+	GameState.luci_cambiate.connect(_su_luci)
+	_su_luci(GameState.luci)
 	# Le luci le crea interni.gd nel suo _ready, che arriva dopo quello dei figli.
 	CodaSala.dopo(self, _prepara)
 
@@ -410,6 +415,13 @@ func _process(_delta: float) -> void:
 		cam.attributes = _cam_attr_prima
 	if is_instance_valid(Grafica):
 		Grafica.aggiorna_environment()
+
+
+## Dopo il blackout, come nella parte tecnica: niente luce ambiente, nebbia più fitta.
+func _su_luci(fase: int) -> void:
+	var buio := fase == GameState.Luci.BLACKOUT
+	ambiente.ambient_light_energy = 0.0 if buio else 0.1
+	ambiente.volumetric_fog_density = 0.03 if buio else 0.02
 
 
 static func _aabb(n: Node3D) -> AABB:
