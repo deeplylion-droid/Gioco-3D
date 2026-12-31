@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    la torta è montata
+  ok    il muro delle notti è montato
+  ok    prima del blackout le candeline sono intere
+  NO    la prima si spegne quando ti avvicini (0)
+  NO    e restando lì non se ne spegne un'altra
+  NO    al ritorno ne manca un'altra, cinque in tutto: [0, 0, 0, 0, 0, 0]
+  NO    si salvano
+  NO    31_racconto_torta: niente ci sta dentro ["det_foglio_4 (-8.95, 0.0, 18.45)"]
+  ok    il muro è piano e libero sotto le tacche (0 punti no)
+  ok    MuroNotti: niente ci sta dentro []
+test_innesti_racconto: 5 ERRORI
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

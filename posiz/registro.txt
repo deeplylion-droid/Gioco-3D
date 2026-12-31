@@ -1,0 +1,679 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 101 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  MultiMesh: 1223 istanze controllate come mesh
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 2 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 2 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 2 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 2 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 2 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 2 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 0 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: get_blend_shape_value (scene/3d/mesh_instance_3d.cpp:173)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1766)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+ERROR: Index p_blend_shape = 1 is out of bounds ((int)blend_shape_tracks.size() = 0).
+   at: set_blend_shape_value (scene/3d/mesh_instance_3d.cpp:179)
+   GDScript backtrace (most recent call first):
+       [0] _togli_forme (res://scripts/environment/morbidezza_lei.gd:1767)
+       [1] _campana_forme (res://scripts/environment/morbidezza_lei.gd:1745)
+       [2] _process_modification (res://scripts/environment/morbidezza_lei.gd:676)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura_ombra_vera.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  mesh con scheletro nella posa del momento (modificatori compresi): 51
+  3435 mesh visibili
+  nascoste all'inizio (non controllate): 148 parti, 1855 mesh
+    NASCOSTA 30_racconto_flotta/BarchettaArancione · 1 mesh
+    NASCOSTA 31_racconto_torta · 13 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@2880 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@2881 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@2882 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@2883 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@2884 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@2885 · 1 mesh
+    NASCOSTA CieloSala/Vene/sala_vena_rossa · 1 mesh
+    NASCOSTA CieloSala/Vene/sala_vena_turchese · 1 mesh
+    NASCOSTA CieloSala/palma_0 · 1 mesh
+    NASCOSTA CieloSala/palma_1 · 1 mesh
+    NASCOSTA CieloSala/palma_2 · 1 mesh
+    NASCOSTA CieloSala/palma_3 · 1 mesh
+    NASCOSTA CieloSala/palma_caduta · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3012/@MeshInstance3D@3013 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3012/@MeshInstance3D@3014 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3012/@MeshInstance3D@3015 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3012/@MeshInstance3D@3016 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3018/@MeshInstance3D@3019 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3018/@MeshInstance3D@3020 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3018/@MeshInstance3D@3021 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3018/@MeshInstance3D@3022 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3024/@MeshInstance3D@3025 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3024/@MeshInstance3D@3026 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3024/@MeshInstance3D@3027 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3024/@MeshInstance3D@3028 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3030/@MeshInstance3D@3031 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3030/@MeshInstance3D@3032 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3030/@MeshInstance3D@3033 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@3030/@MeshInstance3D@3034 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37 · 5 mesh
+    NASCOSTA LuciSala/SalaNave · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/PolliceGiu · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/PolvereVetroresina · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 12 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@3355 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Regia/Colpo9Lente/Occhio · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 836 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 334 mesh
+    NASCOSTA Risalita/StanzaPozze · 164 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Sala/Architettura/sala_lampade_ferri/sala_lampade_spente · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@105/@MeshInstance3D@106 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@105/@MeshInstance3D@107 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@105/@MeshInstance3D@108 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@105/@MeshInstance3D@109 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@105/@MeshInstance3D@110 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@105/@MeshInstance3D@111 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@113/@MeshInstance3D@114 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@113/@MeshInstance3D@115 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@113/@MeshInstance3D@116 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@113/@MeshInstance3D@117 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@113/@MeshInstance3D@118 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@113/@MeshInstance3D@119 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@121/@MeshInstance3D@123 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@121/@MeshInstance3D@124 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@121/@MeshInstance3D@125 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@121/@MeshInstance3D@126 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@121/@MeshInstance3D@127 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@129/@MeshInstance3D@130 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@129/@MeshInstance3D@131 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@129/@MeshInstance3D@132 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@129/@MeshInstance3D@133 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@129/@MeshInstance3D@134 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@129/@MeshInstance3D@135 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@137/@MeshInstance3D@138 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@137/@MeshInstance3D@139 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@137/@MeshInstance3D@140 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@137/@MeshInstance3D@141 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@137/@MeshInstance3D@142 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@137/@MeshInstance3D@143 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@97/@MeshInstance3D@100 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@97/@MeshInstance3D@101 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@97/@MeshInstance3D@102 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@97/@MeshInstance3D@103 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@97/@MeshInstance3D@98 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@97/@MeshInstance3D@99 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@90 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@91 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@92 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@93 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@94 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@95 · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo · 1 mesh
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@6769:<StaticBody3D#1901210926571>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=37830}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@6969:<StaticBody3D#1907921813370>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@6977:<StaticBody3D#1908207026058>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=3600}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@6979:<StaticBody3D#1908290912142>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=37830}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@7611:<StaticBody3D#1929262433391>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@7619:<StaticBody3D#1929547646079>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=3600}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@7621:<StaticBody3D#1929631532163>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=37830}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@8011:<StaticBody3D#1942600320903>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@8019:<StaticBody3D#1942885533591>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=3600}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@8021:<StaticBody3D#1942969419675>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  3165 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  30820 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 21
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 45
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (1133 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 723 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: rapide_sala
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:389)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:61)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:696)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] fai (res://scripts/game/coda_sala.gd:50)
+         [5] _prepara (res://addons/grafica/look_sala.gd:113)
+  MultiMesh: 1223 istanze controllate come mesh
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura_ombra_vera.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  mesh con scheletro nella posa del momento (modificatori compresi): 12
+  3717 mesh visibili
+  nascoste all'inizio (non controllate): 162 parti, 1919 mesh
+    NASCOSTA 30_racconto_flotta/BarchettaArancione · 1 mesh
+    NASCOSTA 31_racconto_torta · 13 mesh
+    NASCOSTA 60_rapide_innesto/@MeshInstance3D@13907 · 1 mesh
+    NASCOSTA 60_rapide_innesto/FondoNero · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/Agnellino/BambinoAgnello · 3 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/LeiRapide/@Node3D@14175 · 13 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13974 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13975 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13976 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13977 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13978 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13979 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13980 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13981 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13982 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13983 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@13984 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/PastelloPedana · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/ciabatta · 1 mesh
+    NASCOSTA 60_rapide_innesto/RigaDOro · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@13386 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@13387 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@13388 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@13389 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@13390 · 1 mesh
+    NASCOSTA CieloSala/Vene/sala_vena_rossa · 1 mesh
+    NASCOSTA CieloSala/Vene/sala_vena_turchese · 1 mesh
+    NASCOSTA CieloSala/palma_0 · 1 mesh
+    NASCOSTA CieloSala/palma_1 · 1 mesh
+    NASCOSTA CieloSala/palma_2 · 1 mesh
+    NASCOSTA CieloSala/palma_3 · 1 mesh
+    NASCOSTA CieloSala/palma_caduta · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13517/@MeshInstance3D@13519 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13517/@MeshInstance3D@13520 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13517/@MeshInstance3D@13521 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13523/@MeshInstance3D@13526 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13523/@MeshInstance3D@13527 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13529/@MeshInstance3D@13531 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13529/@MeshInstance3D@13532 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13529/@MeshInstance3D@13533 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13535/@MeshInstance3D@13537 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13535/@MeshInstance3D@13538 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@13535/@MeshInstance3D@13539 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36 · 5 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37 · 5 mesh
+    NASCOSTA LuciSala/SalaNave · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/PolliceGiu · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/PolvereVetroresina · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 12 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@13860 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Regia/Colpo9Lente/Occhio · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 836 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 334 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 164 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Sala/Architettura/sala_lampade_ferri/sala_lampade_spente · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10602/@MeshInstance3D@10604 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10602/@MeshInstance3D@10605 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10602/@MeshInstance3D@10606 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10602/@MeshInstance3D@10607 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10602/@MeshInstance3D@10608 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10610/@MeshInstance3D@10611 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10610/@MeshInstance3D@10612 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10610/@MeshInstance3D@10613 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10610/@MeshInstance3D@10614 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10610/@MeshInstance3D@10615 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10610/@MeshInstance3D@10616 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10618/@MeshInstance3D@10619 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10618/@MeshInstance3D@10620 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10618/@MeshInstance3D@10621 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10618/@MeshInstance3D@10622 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10618/@MeshInstance3D@10623 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10618/@MeshInstance3D@10624 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10626/@MeshInstance3D@10627 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10626/@MeshInstance3D@10628 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10626/@MeshInstance3D@10629 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10626/@MeshInstance3D@10630 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10626/@MeshInstance3D@10631 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10626/@MeshInstance3D@10632 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10634/@MeshInstance3D@10635 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10634/@MeshInstance3D@10636 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10634/@MeshInstance3D@10637 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10634/@MeshInstance3D@10638 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10634/@MeshInstance3D@10639 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10634/@MeshInstance3D@10640 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10642/@MeshInstance3D@10643 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10642/@MeshInstance3D@10644 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10642/@MeshInstance3D@10645 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10642/@MeshInstance3D@10646 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10642/@MeshInstance3D@10647 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@10642/@MeshInstance3D@10648 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@10596 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@10597 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@10598 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@10599 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@10600 · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo · 1 mesh
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@17673:<StaticBody3D#21305638289226>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1027)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:334)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:811)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  3410 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  32223 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 1
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 3
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (1762 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 221 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: interni_dopo
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:389)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:61)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:696)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] fai (res://scripts/game/coda_sala.gd:50)
+         [5] _prepara (res://addons/grafica/look_sala.gd:113)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Gioco/EnigmaAcquari/BambinoAcquari/@SubViewport@25475/@Camera3D@25474" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)

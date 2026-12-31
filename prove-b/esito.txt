@@ -1,0 +1,4 @@
+prove-b: esce 1 in 1409 s
+   ::group::ROSSO     6 s  Banco luci, cuore di lei, ruoli delle luci
+   TEST: 15 verdi, 1 rossi, 23.5 minuti
+   ROSSO Banco luci, cuore di lei, ruoli delle luci

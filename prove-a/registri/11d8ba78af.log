@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  (caricata in 6.0 s)
+  ok  la sala entra a pezzi
+  (124 fotogrammi, i più lunghi [89, 66, 64, 63, 62, 56, 52, 50] ms)
+  ok  nessun fotogramma sopra 400 ms (89)
+  ok  la fila è finita
+  ok  il gioco non resta in pausa
+  ok  la scena è la sala
+  ok  la schermata di caricamento se n'è andata
+  ok  la regia ha trovato i suoi oggetti
+  ok  c'è l'innesto 20_atmosfera_zone.tscn
+  ok  c'è l'innesto 30_racconto_flotta.tscn
+  ok  c'è l'innesto 31_racconto_torta.tscn
+  ok  c'è l'innesto 60_rapide_innesto.tscn
+  ok  c'è l'innesto 10_materiali_pelle.tscn
+  ok  c'è l'innesto 30_racconto_notti.tscn
+  ok  ogni nodo ha il proprietario di prima (0 no: [])
+  ok  le 6 Polaroid della sala stanno al loro posto (spostate: [])
+  ok  il giocatore si sveglia e riprende i comandi
+RISULTATO: 16 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 690 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

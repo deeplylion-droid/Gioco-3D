@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La scena dello squalo
+  ok  dal primo fotogramma alla fine la camera ha sempre l'aria del corridoio (1039 fotogrammi, 0 con un'altra)
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+Giocando di fila
+  ok  prima del blackout in sala c'è l'aria della sala
+  ok  giù per il pozzo: in fondo c'è l'aria giusta
+  ok  giù per il pozzo: e ci arriva piano (esposizione da 1.00 a 1.40, il salto più grande in un fotogramma è 0.028)
+  ok  il raccordo arriva da solo, nascosto (0.2 s)
+  ok  il rimbalzo del raccordo sta attorno al raccordo ([P: (-18.6, -9.650001, 19.55), S: (28.3, 13.65, 35.01)])
+  ok  e non in mezzo alla sala
+  ok  nel raccordo l'aria è quella dei tecnici
+  ok  dalla serranda alla sala: in fondo c'è l'aria giusta
+  ok  dalla serranda alla sala: e ci arriva piano (esposizione da 1.40 a 1.00, il salto più grande in un fotogramma è 0.028)
+  ok  dopo il blackout in sala c'è l'aria della sala
+La catasta
+  ok  gli sdraio sono contro la porta
+  ok  davanti alla catasta si passa (72 su 72)
+  ok  da ogni posto dove si arriva si torna in sala (64512 posti guardati in 0.4 s, 1287 in cima a qualcosa)
+  ok  e la porta resta chiusa: di là non si torna (0 posti)
+    da (-0.9, 0.02, 18.4) mentre arriva: fermo a (-0.36, 0.0, 16.85), poi a (-0.36, 0.0, 13.96)
+    da (0.17, 0.02, 19.2) mentre arriva: fermo a (-0.36, 0.0, 16.85), poi a (-0.36, 0.0, 13.96)
+    da (-0.36, 0.02, 18.85) mentre arriva: fermo a (-0.36, 0.0, 16.85), poi a (-0.36, 0.0, 13.96)
+    da (0.0, 0.02, 19.2) mentre arriva: fermo a (-0.36, 0.0, 16.85), poi a (-0.36, 0.0, 13.96)
+    da (-0.36, 1.5, 18.6): fermo a (-0.36, 1.61, 18.6), poi a (-0.36, 0.0, 13.96)
+    da (0.2, 1.6, 19.3): fermo a (0.2, 1.61, 19.3), poi a (0.2, 0.0, 13.96)
+    da (0.75, 0.02, 19.3): fermo a (1.0, 0.0, 18.13), poi a (1.01, 0.0, 13.96)
+    da (-1.7, 0.02, 19.3): fermo a (-1.72, 0.0, 19.3), poi a (-1.73, 0.0, 13.95)
+  ok  chi era lì mentre arrivava, e chi ci sta sopra o accanto, se ne va camminando
+  ok  chi riparte da un checkpoint dopo il blackout non nasce dentro niente (9)
+Ripartendo dalla serranda
+  ok  si riparte lì, al buio (a 0.00 m)
+  ok  in sala c'è l'aria della sala
+  ok  il rimbalzo del raccordo sta attorno al raccordo ([P: (-18.6, -9.650001, 19.55), S: (28.3, 13.65, 35.01)])
+  ok  e non in mezzo alla sala
+  ok  nel raccordo l'aria è quella dei tecnici
+RISULTATO: 22 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 572 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

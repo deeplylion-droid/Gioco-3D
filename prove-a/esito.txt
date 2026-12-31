@@ -1,0 +1,4 @@
+prove-a: esce 1 in 298 s
+   ::group::ROSSO    13 s  squadre/racconto/test_innesti_racconto.gd
+   TEST: 14 verdi, 1 rossi, 5.0 minuti
+   ROSSO squadre/racconto/test_innesti_racconto.gd

@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    ci sono la tappa 7, gli interni e gli ambienti tecnici
+  ok    c'è il marker marker_t7_inizio
+  ok    c'è il marker marker_t7_magazzino
+  ok    c'è il marker marker_t7_serranda
+  ok    c'è il marker marker_t7_inizio_scia
+Prima del risveglio
+  ok    si parte con le luci di prima
+  ok    la medusa è nella vasca, le docce chiuse
+  ok    c'è la serranda del magazzino dei gonfiabili
+  ok    dalla sala la serranda è chiusa e non si passa (z 19.90)
+  ok    chiusa, le lamelle arrivano fino a terra (35)
+Il blackout (dopo la leva della sala pompe)
+  ok    parte il ritorno al buio
+  ok    la medusa non c'è più
+  ok    le lampade dell'insegna di Jilly si spengono
+  ok    una scia di bava rosa a terra (37.5 m)
+  ok    la scia comincia dalla vasca, sotto dove era affacciata ((-0.62, 0.0, 12.33))
+  ok    la bava sul bordo da dove si è tirata fuori e giù per il muro della vasca
+  ok    e arriva all'area bimbi, alla fossa ((-14.7, 0.0, -6.1))
+  ok    sempre a terra, senza passare sopra le vasche
+  ok    la bava è continua: appoggiata al pavimento, mai sotto (0) né staccata (0) su 832 vertici
+  ok    dal bordo della vasca gocciola ancora
+  ok    con la strada B le docce non scorrono e negli spogliatoi non c'è vapore
+  ok    la porta "sala pompe" degli interni resta chiusa
+  ok    senza corrente il pulsante della sigla non fa niente
+  ok    il lampione è spento
+  ok    l'acqua della vasca si muove ancora (3 increspature)
+Dalla porta della sala pompe su per il raccordo
+  ok    checkpoint: appena fuori dalla porta col maniglione (Tecnici/Logica/Checkpoint/CheckpointT7Inizio)
+rocce nei buchi: 124
+AttesaZone: risalita non ancora pronta, si aspetta senza bloccare
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 4 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+AttesaZone: risalita pronta dopo 633 ms di attesa
+  ok    su per le due rampe fino al pianerottolo: checkpoint (Tecnici/Logica/Checkpoint/CheckpointRaccordo)
+  ok    la grata chiude la scala degli interni
+Il corridoio C2: la grata dopo il buco, la porta di servizio e la scala verso il fiume
+  ok    su per la scala di C2 fino al buco dell'agnellino (y 0.00)
+  bloccato in (-5.54502, 0.000523, 45.90999) andando verso (-9.000002, 0.0, 45.91)
+  ok    la grata dopo il buco non si passa (x -5.55)
+  ok    la grata chiude C2 subito dopo il buco
+  ok    il fiume e l'infermeria sono caricati prima della porta di servizio (0 fotogrammi)
+  ok    dalla porta di servizio giù per la scala fino al capannone del fiume ((-7.436633, -5.39926, 66.00877))
+  ok    checkpoint: all'ingresso del capannone (Risalita/Fiume/Checkpoint/CheckpointIngresso)
+Dalla scala di servizio dell'infermeria, il corridoio C3, il magazzino e la serranda
+  ok    dalla porta di C3 al magazzino, al livello della sala (y 0.00)
+  ok    nel magazzino dei gonfiabili: checkpoint (Tecnici/Logica/Checkpoint/CheckpointMagazzino)
+  ok    la serranda è ancora chiusa
+  ok    accanto alla serranda c'è il lettore della keycard, rosso
+  ok    senza keycard, davanti alla serranda resta chiusa
+  ok    guardando il lettore si passa la keycard col tasto E: diventa verde
+  ok    ci arrivi dal magazzino e la serranda si alza
+  ok    fin dove è modellata: la barra a 1,95 m (7 lamelle sotto l'architrave)
+  ok    sotto la serranda, nella sala: checkpoint (Tecnici/Logica/Checkpoint/CheckpointSerranda)
+Nella sala, lungo la scia
+  ok    dalla serranda si arriva alla scia ((-15.0, 0.0, 12.4))
+  ok    la scia esce dal cordone della vasca (al punto 5)
+  ok    si segue la scia fino all'area bimbi (Gioco/CheckpointAreaBimbi)
+  ok    la demo non finisce sulla scia: va avanti con la tappa 8
+Si riparte dalla serranda
+  ok    si riparte appena fuori dalla serranda, al buio ((-15.0, 0.0, 19.3))
+  ok    guardando a nord, verso la scia (yaw 0.00)
+Si riparte da prima del risveglio
+  ok    la medusa torna nella vasca e la scia sparisce
+
+RISULTATO: 50 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 652 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
