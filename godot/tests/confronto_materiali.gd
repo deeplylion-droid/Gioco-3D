@@ -59,6 +59,13 @@ func _run() -> void:
 					print("MATERIALI   rivesto %s: %d superfici" % [via, Superfici.applica(muro, "sala")])
 	for i in 60:
 		await get_tree().process_frame
+	if a.has("--cabine"):
+		# (si vedono solo quando chi gioca è lì)
+		GameState.player.global_position = Vector3(-0.95, 0.1, -5.0)
+		for c in get_tree().root.find_children("*", "CabineARichiesta", true, false):
+			c.call(&"_guarda_se_servono")
+		for i in 20:
+			await get_tree().process_frame
 	get_window().size = misura
 	_cam = Camera3D.new()
 	_cam.fov = 62.0

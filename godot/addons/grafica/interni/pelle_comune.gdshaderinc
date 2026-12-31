@@ -14,9 +14,10 @@ varying vec3 nz;      // normale nel mondo
 
 // Il livello di mip si calcola una volta per pixel, da quanto si sposta il punto fra un pixel e l'altro (per le texture da 1024, come rumore
 // e colature), e serve a tutte le letture, anche a quelle dentro un if, dove le derivate non valgono. Di taglio l'impronta di un pixel è
-// stretta e lunga: si prende il livello a metà fra i due lati (al più due sotto quello lungo), se no le macchie lontane si sfocano.
+// stretta e lunga: si prende il livello a metà fra i due lati (al più due sotto quello lungo), se no le macchie lontane si sfocano. E mezzo
+// livello più nitido: il filtro anisotropo di prima leggeva due punti anche guardando il muro di fronte, uno per lato del pixel.
 float mip(vec2 dx, vec2 dy) {
-	return max(0.5 * log2(abs(dx.x * dy.y - dx.y * dy.x) + 1e-12), log2(max(length(dx), length(dy)) + 1e-6) - 2.0) + 10.0;
+	return max(0.5 * log2(abs(dx.x * dy.y - dx.y * dy.x) + 1e-12), log2(max(length(dx), length(dy)) + 1e-6) - 2.0) + 9.5;
 }
 float ruml(vec2 p, float l) { return textureLod(rumore, p, l).r; }
 // due ottave lontane fra loro, allargate a 0..1 pieno
