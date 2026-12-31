@@ -108,9 +108,10 @@ static func _piastrelle(nome: String, shader: Shader) -> ShaderMaterial:
 
 # --- Il lava-piedi e i tornelli ----------------------------------------------------------------
 
-## Superfici più vere (l'autore, 30 dicembre): texture, colori e luce sono quelli della 0.6.1; la ceramica però è bagnata e posata a mano.
-## I muri sono una mesh sola con le docce, che restano com'erano: lo shader guarda la zona.
+## Superfici più vere (l'autore, 30 dicembre): texture, colori e luce sono quelli della 0.6.1; la ceramica però è bagnata e posata a mano,
+## e l'acciaio dei tornelli ha quarant'anni. I muri sono una mesh sola con le docce, che restano com'erano: lo shader guarda la zona.
 const BAGNATE := preload("res://shaders/interni/lavapiedi_piastrelle.gdshader")
+const METALLO := preload("res://shaders/interni/metallo_vissuto.gdshader")
 const LAVAPIEDI := AABB(Vector3(8.5, -0.6, -20.75), Vector3(2.4, 3.3, 9.7))
 const VASCA := AABB(Vector3(8.6, -0.2, -14.4), Vector3(2.2, 0.2, 2.0))
 ## In una ripetizione della texture: piastrelle per lungo e per alto, e di quanto è sfalsata una fila dall'altra.
@@ -136,6 +137,20 @@ static func _lavapiedi(spogliatoi: Node3D) -> void:
 		sm.set_shader_parameter("griglia", g[0])
 		sm.set_shader_parameter("sfalsa", g[1])
 		muri.set_surface_override_material(i, sm)
+	for t in [["tornello_rotore", 1.0], ["tornello_telaio", 0.3]]:
+		var n := spogliatoi.find_child(t[0], true, false) as MeshInstance3D
+		var b := n.mesh.surface_get_material(0) as BaseMaterial3D if n else null
+		if b == null:
+			continue
+		var sm := ShaderMaterial.new()
+		sm.shader = METALLO
+		sm.set_shader_parameter("albedo_tex", b.albedo_texture)
+		sm.set_shader_parameter("normal_tex", b.normal_texture)
+		sm.set_shader_parameter("orm_tex", b.roughness_texture)
+		sm.set_shader_parameter("rumore", load(SHT + "rumore.png"))
+		sm.set_shader_parameter("colature", load(SHT + "colature.png"))
+		sm.set_shader_parameter("quanto_mani", t[1])
+		n.set_surface_override_material(0, sm)
 
 
 ## Quante colature di ruggine si sono chieste dall'inizio della scena (si mette una su due).
