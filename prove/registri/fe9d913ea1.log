@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  la tessera è ancora sulla cassa: lei non conta
+I ripari
+  ok  accovacciato dietro il riparo 0 non ti vede (-34.6, -4.6, 21.7)
+  ok         e sa che è quello
+  ok  accovacciato dietro il riparo 1 non ti vede (-32.0, -4.6, 21.7)
+  ok         e sa che è quello
+  ok  fra uno e l'altro sei allo scoperto
+La conta
+  ok  ripresa la tessera affiora e conta: dieci note (10)
+  ok  sta nel boccaporto, sotto il soffitto (occhio (-32.7, -4.0, 23.7))
+  ok  il riparo portato via non copre più
+L'argano
+  ok  guardi la ruota: c'è scritto di tenere premuto (Gira l'argano (tieni premuto))
+  ok  guardi la ruota e tieni il tasto: le mani la prendono
+  ok  due secondi di manovella: la cabina scende di due undicesimi (0.82)
+  ok  smette di contare: la catena la tiene lei, e un attimo per mollare c'è
+  ok  chi continua a tirare non fa più ridere
+  ok  molli: le mani lasciano
+  ok  salvata e ricaricata, la cabina è dov'era
+  ok  nel canyon nord smette
+  ok  e se ne va in 1.1 s
+RISULTATO: 18 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 624 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

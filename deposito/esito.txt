@@ -1,0 +1,1 @@
+deposito: esce 0 in 378 s, 5.7 GB, 13 immagini, 0 errori di script

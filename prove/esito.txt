@@ -1,0 +1,6 @@
+prove: esce 1 in 627 s
+   ::group::ROSSO    18 s  I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti
+   FALLITO fiume: luci 76, tetto 75 (0.6.1: 47). Si toglie qualcosa, o il tetto si decide in docs/visione/bilanci/fiume.json
+   FALLITO fiume: luci 76, tetto 75 (0.6.1: 47). Si toglie qualcosa, o il tetto si decide in docs/visione/bilanci/fiume.json
+   TEST: 21 verdi, 1 rossi, 10.5 minuti
+   ROSSO I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti
