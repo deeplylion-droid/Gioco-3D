@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    gli arredi ci sono
+  ok    niente nello spazio di lei {  }
+  ok    niente sulle banchine fra 0,35 e 2 m {  }
+  ok    la tartaruga sta sopra -24,0 (basso -23.940)
+  ok    la tartaruga non entra nella volta (0 punti dentro)
+  ok    tre catene (3)
+  ok    catena_tartaruga_0: tocca guscio (0.0 mm) e piastra (2.0 mm)
+  ok    piastra_tartaruga_0 a filo della volta
+  ok    catena_tartaruga_1: tocca guscio (0.0 mm) e piastra (2.0 mm)
+  ok    piastra_tartaruga_1 a filo della volta
+  ok    catena_tartaruga_2: tocca guscio (0.0 mm) e piastra (2.0 mm)
+  ok    piastra_tartaruga_2 a filo della volta
+  ok    Reti/rete_stelle_325 tocca il muro (1.0 mm), dentro al massimo 3.0 mm
+  ok    Reti/rete_stelle_333 tocca il muro (1.0 mm), dentro al massimo 3.0 mm
+  ok    Reti/rete_stelle_388 tocca il muro (0.2 mm), dentro al massimo 4.3 mm
+  ok    Approdo/salvagente_fosforescente tocca il muro (0.8 mm), dentro al massimo 0.0 mm
+  ok    Approdo/fanale_rosso tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Approdo/fanale_verde tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Approdo/cartello_portello_494 tocca il muro (0.9 mm), dentro al massimo 0.0 mm
+  ok    Approdo/cartello_portello_521 tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Approdo/vetrina_vuota tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Tartaruga/faretto_362 tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Tartaruga/faretto_369 tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    nell'abisso niente lampade gialle (0) né oblò piccoli (0)
+  ok    nell'abisso 6 lampade blu e 45 lucine
+  ok    pesci (A): 22
+  ok    oblò grandi dell'abisso (A): 0
+RISULTATO: 27 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

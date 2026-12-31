@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    a 1.6 m/s: compare fuori dal vetro alla prima vetrata (s 31.2)
+  ok    a 1.6 m/s: resta fuori dal tubo (al più vicino 1.1 m dal vetro)
+  ok    a 1.6 m/s: ti passa sopra finché c'è il vetro (s 60)
+  ok    a 1.6 m/s: una miccia sola
+  ok    a 1.6 m/s: poi insegue (dopo 44.1 s, a s 74)
+  ok    a 1.6 m/s: comincia a 18 m (17.7)
+  ok    a 4.4 m/s: compare fuori dal vetro alla prima vetrata (s 31.5)
+  ok    a 4.4 m/s: resta fuori dal tubo (al più vicino 1.1 m dal vetro)
+  ok    a 4.4 m/s: ti passa sopra finché c'è il vetro (s 56)
+  ok    a 4.4 m/s: una miccia sola
+  ok    a 4.4 m/s: poi insegue (dopo 20.9 s, a s 95)
+  ok    a 4.4 m/s: comincia a 18 m (17.9)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: MareEntra.azzera (res://scripts/game/mare_entra.gd:395)
+          GDScript backtrace (most recent call first):
+              [0] azzera (res://scripts/game/mare_entra.gd:395)
+              [1] riparti_da (res://scripts/game/sala_sottomarino.gd:3033)
+              [2] _ripartenza (res://tests/squadre/tunnel/test_scene_tunnel.gd:109)
+              [3] _run (res://tests/squadre/tunnel/test_scene_tunnel.gd:48)
+              [4] _entrata (res://tests/squadre/tunnel/test_scene_tunnel.gd:103)
+  ok    da F9 o da Continua, se non l'hai mai vista, l'entrata dal vetro c'è
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: MareEntra.azzera (res://scripts/game/mare_entra.gd:395)
+          GDScript backtrace (most recent call first):
+              [0] azzera (res://scripts/game/mare_entra.gd:395)
+              [1] riparti_da (res://scripts/game/sala_sottomarino.gd:3033)
+              [2] _ripartenza (res://tests/squadre/tunnel/test_scene_tunnel.gd:113)
+              [3] _run (res://tests/squadre/tunnel/test_scene_tunnel.gd:48)
+              [4] _entrata (res://tests/squadre/tunnel/test_scene_tunnel.gd:103)
+  ok    dopo una morte niente scena: riemerge dalla presa come oggi
+  ok    con entrata_di_vetro spenta riemerge a 14 m, come nella 0.6.1
+  ok    giro 1: l'occhio si è aperto una volta sola a partita
+  ok    giro 1: lì non prende nessuno
+  ok    giro 1: poi l'inseguimento c'è
+  ok    giro 2: l'occhio si è aperto una volta sola a partita
+  ok    giro 2: lì non prende nessuno
+  ok    giro 2: poi l'inseguimento c'è
+RISULTATO: 21 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1015 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

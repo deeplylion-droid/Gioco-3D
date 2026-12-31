@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    200 corse: batte una volta sola in ognuna (0 sbagliate)
+  ok    mai a meno di 5 m da te (la più vicina 5.3)
+  ok    sempre prima della scala del portello (la più tarda a s 509)
+  ok    prima di 506 si ferma almeno a un metro dal vetro (2.37)
+  ok    di corsa: batte con lui fra s 507.8 e 507.8
+  ok    di corsa: finché la vedi non passa i 2.9 m/s, un pendolo pesante
+  ok    di corsa: dall'altra parte arriva a 3.7 m, il terzo ramo è a 5,2
+  ok    al passo: batte con lui fra s 508.0 e 508.1
+  ok    al passo: finché la vedi non passa i 2.9 m/s, un pendolo pesante
+  ok    al passo: dall'altra parte arriva a 4.3 m, il terzo ramo è a 5,2
+  ok    a pezzi: corre, si ferma 5 s a s 490: batte con lui fra s 507.8 e 507.8
+  ok    a pezzi: corre, si ferma 5 s a s 490: finché la vedi non passa i 3.8 m/s, un pendolo pesante
+  ok    a pezzi: corre, si ferma 5 s a s 490: dall'altra parte arriva a 3.7 m, il terzo ramo è a 5,2
+  ok    fermo 5 s a s 504, poi corre: batte con lui fra s 509.3 e 509.3
+  ok    fermo 5 s a s 504, poi corre: finché la vedi non passa i 2.8 m/s, un pendolo pesante
+  ok    fermo 5 s a s 504, poi corre: dall'altra parte arriva a 3.8 m, il terzo ramo è a 5,2
+  ok    da fermo: agli estremi quasi immobile per 0.8 s al più, strappo 0.01 m/s
+  ok    con mare_entra spento l'àncora sfiora e basta
+  ok    ripartendo oltre il vetro è già rotto, e l'acqua è già alta
+  ok    l'acqua sopra le banchine: 0.18 m, sotto il ginocchio
+  ok    l'acqua che sale guarda in su (0 triangoli al contrario)
+  ok    i suoi passi si sentono e basta: non frena, non si beve, si salta
+  ok    sulle banchine arriva dopo 4.2 s
+  ok    al portello il rosa è a 1.1 m da te
+  ok    chiuso il portello, il buio
+  ok    a s 540 i passi sono nell'acqua
+  ok    a s 549 i passi sono asciutti, sulla scala
+  ok    se sei voltato o lei colpisce, il filamento non parte
+  ok    chi corre: la cresta lo sorpassa a s 515, l'acqua gli è ai piedi a s 534
+  ok    un filamento lo supera di 7.0 m, da s 527
+  ok    una volta sola a partita
+RISULTATO: 31 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1053 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

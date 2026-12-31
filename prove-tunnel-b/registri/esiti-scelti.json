@@ -1,0 +1,233 @@
+[
+ {
+  "nome": "L'officina dei suoni (picco, coda, giunta dei cicli, continua, famiglie, altezze, la settima nota che non deve suonare; eccezioni in assets_src/audio/controllo_ammessi.json)",
+  "id": "94bbfa8f0e",
+  "da": "tools/ci/elenco/audio.toml",
+  "secondi": 97.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del canto di sirena di lei nel tunnel (solo mentre insegue, una frase alla volta, tace e riparte dopo la morte)",
+  "id": "3b049d3baf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della distanza di lei nei passaggi obbligati del tunnel (gommoni e gallerie basse; mai sotto gli 8 m finché non sbagli, se cadi in acqua ti prende; nessuna carica lì, la prima dopo 2 s di banchina)",
+  "id": "b516cf545d",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 105.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della carica di lei nel tunnel (a 8 m dopo circa 15 s, il canto tace, la finestra di 3 s e poi di 2, la respinta a 18 m, la presa, circa tre respinte per serbatoio, la ricarica dal canale in 2 s)",
+  "id": "0423e3f233",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 64.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del finale nel gioco vero (F9 Tunnel, dopo una morte nell'ultimo tratto, con Continua, una seconda volta)",
+  "id": "e237e73e24",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 377.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della stanza delle pozze colorate sulla strada vera (dalla partenza F9 del fiume, Continua a metà e da risolto, su per la scala di servizio fino a C3)",
+  "id": "d8aeb85300",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 43.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Posto delle pipeline del tunnel nel pool (Vulkan software)",
+  "id": "dcc06afafd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 121.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Posto delle pipeline del tunnel nel pool (pool a 2 thread e 2 giri, il caso che con sei compiti del tunnel insieme si bloccava)",
+  "id": "a6edaf3ed7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 48.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle ripartenze dal primo checkpoint del tunnel (F9 Tunnel, due morti, Continua; niente fotogrammi sopra 150 ms a schermo chiaro, stampati i tre più lunghi, lei al timer di 2 s, le forme tenute uguali a quelle da capo)",
+  "id": "f8fb55fe95",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 74.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del tunnel che esce durante l'attesa dell'involucro della lampada (ogni compito del thread aspettato una volta, niente «Invalid Task ID»)",
+  "id": "0ec13db8bb",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del tunnel che non si congela aspettando i compiti nel thread (compiti in ritardo apposta; aspetta_facce, uscita dalla scena, costruzione a pezzi; limite di tempo)",
+  "id": "423b88ec7e",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 21.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei compiti del tunnel ad alta priorità (non tengono il posto a bassa priorità del pool; un caricamento nel thread non aspetta la loro fila; limite di tempo)",
+  "id": "4645089daf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 16.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I contatori della partita e il riepilogo di fine capitolo (tempo, morti, Polaroid; morte, Continua, partita nuova, ritorno al titolo)",
+  "id": "2ab760a959",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 174.4,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "KO  con un salvataggio rotto Continua non c'è",
+   "KO  con un salvataggio di un'altra versione Continua non c'è",
+   "KO  con il salvataggio e il file temporaneo rotti Continua non c'è"
+  ]
+ },
+ {
+  "nome": "Continua dopo un crash vero (un processo raggiunge un checkpoint e si uccide, uno nuovo continua da lì)",
+  "id": "d85d05325c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 28.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I salvataggi veri della 0.6.1 e della 0.8 si riaprono da «Continua»",
+  "id": "c1ee58c8e0",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 65.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di",
+  "id": "7dd66c0193",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 175.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti",
+  "id": "0ed2fa1f71",
+  "da": "godot/tests/squadre/tecnica/test_conti.gd",
+  "secondi": 20.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_ancora.gd",
+  "id": "0cab037e85",
+  "da": "godot/tests/squadre/tunnel/test_ancora.gd",
+  "secondi": 9.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_finale_partitura.gd",
+  "id": "e841f53750",
+  "da": "godot/tests/squadre/tunnel/test_finale_partitura.gd",
+  "secondi": 11.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_mare_acceso.gd",
+  "id": "6e24a0674c",
+  "da": "godot/tests/squadre/tunnel/test_mare_acceso.gd",
+  "secondi": 6.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_mosse.gd",
+  "id": "4012858263",
+  "da": "godot/tests/squadre/tunnel/test_mosse.gd",
+  "secondi": 13.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_scene_tunnel.gd",
+  "id": "105ce08cb9",
+  "da": "godot/tests/squadre/tunnel/test_scene_tunnel.gd",
+  "secondi": 7.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_stazione.gd",
+  "id": "fc2dbbc62f",
+  "da": "godot/tests/squadre/tunnel/test_stazione.gd",
+  "secondi": 23.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_strada_intera.gd",
+  "id": "dfcbeeec1d",
+  "da": "godot/tests/squadre/tunnel/test_strada_intera.gd",
+  "secondi": 29.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

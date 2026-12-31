@@ -1,0 +1,2 @@
+posto: esce 1 in 218 s
+   FALLITO nessun caso nuovo di posizionamento (24 nuovi, 63 già noti, 122 eccezioni non più trovate)

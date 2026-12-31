@@ -1,0 +1,349 @@
+::group::verde   350 s  Test dei tentacoli morbidi nel tunnel sottomarino (presa, strada intera, curve; pelle vera bloccante, costo solo stampato)
+godot --headless --path godot --fixed-fps 30 --script res://tests/run.gd -- res://tests/test_morbidezza_tunnel.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+forme del tunnel: 653 in 1881 ms, 224 fotogrammi
+forme date alla morbidezza: 670 in 3 ms
+== presa: lei riemerge dalla presa dopo SB1 e parte
+  presa: 153 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 7.4 m/s; tratti 1.00-1.00; dalla posa al più 1.10 m; costo medio 0.98, 95% 1.11, massimo 8.23, primi fotogrammi 8.23 ms
+    tratto più corto f26 k2 i4 1.00 (nella posa 1.00) (33.49675, -29.05276, -8.747989) -> (33.5303, -29.20578, -8.804636)
+  ok  presa: registrati 153 fotogrammi
+  presa, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  presa: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  presa: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  presa: i tentacoli si muovono davvero (al più 1.10 m dalla posa)
+  ok  presa: niente scatti (7.4 m/s più della posa)
+  ok  presa: tratti vicini alla lunghezza di riposo (1.00-1.00)
+  (CI: solo stampato) ok  presa: costo sotto 4 ms in media e 8 nel 95% (0.98 e 1.11)
+== strada: corri a 5.8 m/s fino all'approdo, un getto in faccia ogni 120 m
+  ok  strada: 5 getti in faccia (ritrae)
+  strada: 2639 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 10.6 m/s; tratti 0.99-1.03; dalla posa al più 1.33 m; costo medio 0.98, 95% 1.12, massimo 3.95, primi fotogrammi 1.48 ms
+    tratto più corto f1059 k3 i8 0.99 (nella posa 1.00) (8.130146, -29.10957, 61.65468) -> (8.038897, -29.42832, 61.89436)
+  ok  strada: registrati 2639 fotogrammi
+  strada, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  strada: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  strada: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  strada: i tentacoli si muovono davvero (al più 1.33 m dalla posa)
+  ok  strada: niente scatti (10.6 m/s più della posa)
+  ok  strada: tratti vicini alla lunghezza di riposo (0.99-1.03)
+  (CI: solo stampato) ok  strada: costo sotto 4 ms in media e 8 nel 95% (0.98 e 1.12)
+== curva a U a 140 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 140 m, a guado: ti prende
+  curva a U a 140 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.4 m/s; tratti 0.96-1.01; dalla posa al più 1.57 m; costo medio 1.06, 95% 1.55, massimo 2.17, primi fotogrammi 1.36 ms
+    tratto più corto f166 k3 i6 0.96 (nella posa 1.00) (25.01069, -29.13643, 120.3014) -> (25.11407, -29.44962, 120.1094)
+  ok  curva a U a 140 m, a guado: registrati 210 fotogrammi
+  curva a U a 140 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  curva a U a 140 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 140 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 140 m, a guado: i tentacoli si muovono davvero (al più 1.57 m dalla posa)
+  ok  curva a U a 140 m, a guado: niente scatti (11.4 m/s più della posa)
+  ok  curva a U a 140 m, a guado: tratti vicini alla lunghezza di riposo (0.96-1.01)
+  (CI: solo stampato) ok  curva a U a 140 m, a guado: costo sotto 4 ms in media e 8 nel 95% (1.06 e 1.55)
+== curva a U a 291 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 291 m, a guado: ti prende
+  curva a U a 291 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.1 m/s; tratti 0.94-1.02; dalla posa al più 1.82 m; costo medio 0.94, 95% 1.16, massimo 1.81, primi fotogrammi 1.81 ms
+    tratto più corto f0 k4 i7 0.94 (nella posa 1.00) (5.101312, -29.09448, 8.919436) -> (5.256571, -29.44113, 8.989758)
+  ok  curva a U a 291 m, a guado: registrati 210 fotogrammi
+  curva a U a 291 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  curva a U a 291 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 291 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 291 m, a guado: i tentacoli si muovono davvero (al più 1.82 m dalla posa)
+  ok  curva a U a 291 m, a guado: niente scatti (11.1 m/s più della posa)
+  ok  curva a U a 291 m, a guado: tratti vicini alla lunghezza di riposo (0.94-1.02)
+  (CI: solo stampato) ok  curva a U a 291 m, a guado: costo sotto 4 ms in media e 8 nel 95% (0.94 e 1.16)
+== curva a U a 442 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 442 m, a guado: ti prende
+  curva a U a 442 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.3 m/s; tratti 1.00-1.00; dalla posa al più 1.62 m; costo medio 0.90, 95% 1.04, massimo 1.69, primi fotogrammi 1.34 ms
+    tratto più corto f130 k4 i1 1.00 (nella posa 1.00) (-30.12731, -26.92433, 116.2214) -> (-30.22063, -27.32989, 116.1622)
+  ok  curva a U a 442 m, a guado: registrati 210 fotogrammi
+  curva a U a 442 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  curva a U a 442 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 442 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 442 m, a guado: i tentacoli si muovono davvero (al più 1.62 m dalla posa)
+  ok  curva a U a 442 m, a guado: niente scatti (11.3 m/s più della posa)
+  ok  curva a U a 442 m, a guado: tratti vicini alla lunghezza di riposo (1.00-1.00)
+  (CI: solo stampato) ok  curva a U a 442 m, a guado: costo sotto 4 ms in media e 8 nel 95% (0.90 e 1.04)
+== schianto: il portello si chiude e lei sbatte sull'oblò
+  schianto: 188 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 14.0 m/s; tratti 0.98-1.03; dalla posa al più 1.59 m; costo medio 1.34, 95% 2.43, massimo 6.71, primi fotogrammi 1.25 ms
+    tratto più corto f103 k22 i1 0.98 (nella posa 1.00) (-57.14694, -27.30637, 22.75117) -> (-57.23669, -27.82056, 22.50091)
+  ok  schianto: registrati 188 fotogrammi
+  schianto, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  schianto: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  schianto: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  schianto: i tentacoli si muovono davvero (al più 1.59 m dalla posa)
+  ok  schianto: niente scatti (14.0 m/s più della posa)
+  ok  schianto: tratti vicini alla lunghezza di riposo (0.98-1.03)
+  (CI: solo stampato) ok  schianto: costo sotto 4 ms in media e 8 nel 95% (1.34 e 2.43)
+RISULTATO: 40 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1044 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     5 s  Materiali campione del tunnel sottomarino (ogni shader del tunnel ha il suo, niente scatti la prima volta)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni_tunnel.gd controlla
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ok  ogni shader del tunnel (44) ha il suo campione (0 mancano)
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    73 s  Test del guado nel canale del tunnel sottomarino (velocità, risalita, aspirazione)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_guado.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Velocità a guado
+  ok      nell'acqua camminando 2,0 m/s (2.00)
+  ok      nell'acqua correndo 2,0 m/s (2.00)
+  ok      nell'acqua accovacciati 1,2 m/s (1.20)
+  ok      sulla banchina si cammina come sempre (3.40)
+  ok      sulla banchina si corre come sempre (5.80)
+Salto
+  ok      nell'acqua del canale il salto non parte (salito [0.0, 0.0, 0.0] m)
+  ok      sulla banchina si salta (1.04 m)
+Risalita dal canale
+  ok      da 30 punti del canale (presa e approdo compresi) si risale camminando, senza saltare, in meno di 6 s più il guado (peggiore 5.7 s)
+Uscite di sbieco
+  ok      di sbieco (30°, 45°, 60°, avanti e indietro) da 18 punti si esce camminando entro 4 s: 105 prove, peggiore 3.5 s (3 contro un ostacolo della banchina, non contano)
+Aspirazione dal canale
+  ok      lo zaino aspira dal canale e dalla banchina in 8 punti a caso []
+  ok      l'acqua del canale non finisce: 3 serbatoi pieni di fila dallo stesso punto (3)
+RISULTATO: 11 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 974 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    45 s  Test del parkour sui gommoni del tunnel sottomarino (salti veri, appoggio, corde, compenetrazioni)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_parkour_gommoni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Disposizione dei gommoni
+    s 74: 2 gommoni, salti [1.0, 1.39, 1.0]
+    s 138: 2 gommoni, salti [1.2, 1.78, 1.2]
+    s 268: 3 gommoni, salti [1.4, 1.8, 1.8, 1.4]
+    s 348: 3 gommoni, salti [1.6, 2.2, 2.0, 1.6]
+    s 484: 4 gommoni, salti [1.8, 2.4, 2.2, 2.4, 1.8]
+  ok      attraversamenti di 2-4 gommoni con salti fra 1 e 2,5 m []
+Compenetrazioni
+  ok      i gommoni non toccano muri, banchine, gradini, ostacoli né altri gommoni []
+  ok      i gommoni stanno sotto lo spazio di lei []
+Corde
+  ok      le corde partono dalla maniglia e arrivano all'anello mentre il gommone si muove []
+  ok      le corde si muovono col gommone (85 volte)
+  ok      le corde stanno sopra l'acqua e sotto lo spazio di lei []
+  ok      le corde non attraversano niente []
+  ok      le facce delle corde guardano fuori (0 rovesciate su 2240)
+Appoggio sui gommoni
+  ok      fermi sul tubolare non si scivola via (3 s) []
+  ok      il dondolio non sbalza chi sta sopra []
+  ok      dal fondo del gommone si esce in meno di 6 s []
+Attraversamenti col salto vero
+  ok      attraversamento a s 74 camminando e correndo, in 3 momenti del dondolio ["passo t0.0: 4.1 s", "passo t1.3: 4.1 s", "passo t2.7: 4.1 s", "corsa t0.0: 3.5 s", "corsa t1.3: 3.4 s", "corsa t2.7: 3.4 s"]
+  ok      attraversamento a s 138 camminando e correndo, in 3 momenti del dondolio ["passo t0.0: 4.2 s", "passo t1.3: 4.2 s", "passo t2.7: 4.2 s", "corsa t0.0: 3.5 s", "corsa t1.3: 3.5 s", "corsa t2.7: 3.4 s"]
+  ok      attraversamento a s 268 camminando e correndo, in 3 momenti del dondolio ["passo t0.0: 5.7 s", "passo t1.3: 5.7 s", "passo t2.7: 5.7 s", "corsa t0.0: 4.6 s", "corsa t1.3: 4.6 s", "corsa t2.7: 4.6 s"]
+  ok      attraversamento a s 348 camminando e correndo, in 3 momenti del dondolio ["passo t0.0: 5.9 s", "passo t1.3: 5.8 s", "passo t2.7: 5.8 s", "corsa t0.0: 4.7 s", "corsa t1.3: 4.7 s", "corsa t2.7: 4.7 s"]
+  ok      attraversamento a s 484 camminando e correndo, in 3 momenti del dondolio ["passo t0.0: 7.3 s", "passo t1.3: 7.4 s", "passo t2.7: 7.4 s", "corsa t0.0: 5.9 s", "corsa t1.3: 5.9 s", "corsa t2.7: 5.9 s"]
+RISULTATO: 16 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1005 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    16 s  Test delle gallerie di servizio del tunnel sottomarino (dentro col giocatore vero, centrati e spostati di 30 cm, senza fermarsi)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_gallerie_sottomarino.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    galleria 425, centrati: si passa senza fermarsi (s 439.9 di 439.9 in 17.0 s; fermo al più 0.02 s)
+  ok    galleria 425, 30 cm a destra: si passa senza fermarsi (s 439.9 di 439.9 in 18.1 s; fermo al più 0.00 s)
+  ok    galleria 425, 30 cm a sinistra: si passa senza fermarsi (s 439.9 di 439.9 in 16.2 s; fermo al più 0.00 s)
+RISULTATO: 3 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1032 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    39 s  Test del finale del tunnel sottomarino (E dalla camera stagna da vicino e da lontano, il battente non spinge, lo schianto si vede)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_portello_sottomarino.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    0.3 m: con E si chiude il portello
+  ok    0.3 m: il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    0.3 m: lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    0.3 m (di lato 0.6 m): con E si chiude il portello
+  ok    0.3 m (di lato 0.6 m): il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    0.3 m (di lato 0.6 m): lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    0.6 m: con E si chiude il portello
+  ok    0.6 m: il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    0.6 m: lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    0.6 m (di lato 0.6 m): con E si chiude il portello
+  ok    0.6 m (di lato 0.6 m): il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    0.6 m (di lato 0.6 m): lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    1.0 m: con E si chiude il portello
+  ok    1.0 m: il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    1.0 m: lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    1.0 m (di lato 0.6 m): con E si chiude il portello
+  ok    1.0 m (di lato 0.6 m): il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    1.0 m (di lato 0.6 m): lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    1.5 m: con E si chiude il portello
+  ok    1.5 m: il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    1.5 m: lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    1.5 m (di lato 0.6 m): con E si chiude il portello
+  ok    1.5 m (di lato 0.6 m): il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    1.5 m (di lato 0.6 m): lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    2.2 m: con E si chiude il portello
+  ok    2.2 m: il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    2.2 m: lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+  ok    2.2 m (di lato 0.6 m): con E si chiude il portello
+  ok    2.2 m (di lato 0.6 m): il giocatore va sull'asse a 2.2 m e il battente non lo sposta (mosso 0.000 m, a 2.20 m, di lato 0.00 m)
+  ok    2.2 m (di lato 0.6 m): lo schianto si vede, l'oblò al centro della vista (62 fotogrammi su 62, peggio 0.0 gradi)
+RISULTATO: 30 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1033 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  Test delle forme salvate del tunnel sottomarino (come quelle calcolate; l'involucro come tutte le facce)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_forme_tunnel.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  corallo: c'è il file delle forme
+  ok  corallo/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 178 punti)
+  ok  corallo/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1556 mm)
+  ok  corallo: il gioco usa le forme salvate
+  ok  forziere: c'è il file delle forme
+  ok  forziere/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 146 punti)
+  ok  forziere/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1159 mm)
+  ok  forziere: il gioco usa le forme salvate
+  ok  pesce_vetroresina: c'è il file delle forme
+  ok  pesce_vetroresina/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 384 punti)
+  ok  pesce_vetroresina/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.2353 mm)
+  ok  pesce_vetroresina: il gioco usa le forme salvate
+  ok  salvagente: c'è il file delle forme
+  ok  salvagente/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 472 punti)
+  ok  salvagente/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1636 mm)
+  ok  salvagente: il gioco usa le forme salvate
+  ok  tartaruga: c'è il file delle forme
+  ok  tartaruga/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 690 punti)
+  ok  tartaruga/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.2061 mm)
+  ok  tartaruga: il gioco usa le forme salvate
+  ok  ancora: c'è il file delle forme
+  ok  ancora/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 362 punti)
+  ok  ancora/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1746 mm)
+  ok  ancora: il gioco usa le forme salvate
+  ok  palombaro: c'è il file delle forme
+  ok  palombaro/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 529 punti)
+  ok  palombaro/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1816 mm)
+  ok  palombaro: il gioco usa le forme salvate
+RISULTATO: 28 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    15 s  Test delle posizioni del tunnel sottomarino (con e senza le scorciatoie dei blocchi, scarto sotto 1 mm)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_posizioni_tunnel.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  stessi nodi (3316 e 3316)
+  ok  stessi tipi nello stesso ordine (0 diversi)
+  ok  ogni nodo fermo nello stesso posto: scarto massimo 0.0929 mm (Relitto/Ancora), rotazione 0.000034
+  ok  stesse forme di collisione (0 diverse)
+RISULTATO: 4 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    91 s  test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_lei_tunnel.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  riemerge
+  ok  insegue a bocca aperta ([&"inseguimento/riemerge", &"inseguimento/insegue_aperta", &"inseguimento/insegue_morde", &"inseguimento/ritrae"])
+  ok  vicina morde (insegue_morde)
+  ok  il getto in faccia dà il segnale (1)
+  ok  si ritrae e poi torna a inseguire
+  ok  in curva si inclina (al più 12.0 gradi)
+  ok  lo schianto: contro 1, finito 1
+  tunnel: 1483 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 30.2 m/s; tratti 0.99-1.01; dalla posa al più 1.58 m; costo medio 0.84, 95% 0.90, massimo 10.52, primi fotogrammi 10.52 ms
+    tratto più corto f3 k5 i1 0.99 (nella posa 1.00) (0.18825, -1.380256, -0.8689) -> (0.135996, -0.988977, -0.851883)
+  ok  nessun tratto dei tentacoli attraversa il tunnel (0)
+  tunnel, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  la pelle vera dei tentacoli fuori dal tunnel (0 vertici, al più 0.0 cm)
+RISULTATO: 9 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1009 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    11 s  test_sottomarino: Test del tunnel del viaggio sottomarino (SalaSottomarino), senza schermo: la geometria costruita dalla strada.
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_sottomarino.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+costruito in 1789 ms, 3346 nodi
+  ok      banchine col pavimento a quota piano su tutta la strada
+  ok      canale col fondo su tutta la strada
+  ok      volta ad almeno 6,5 m sopra l'acqua
+  ok      dalla porta del bacino si entra nel tunnel (niente davanti)
+  ok      il passaggio della porta ha il pavimento
+  ok      lo spazio di lei è libero su tutta la strada
+  ok      gli ostacoli chiudono la banchina (non si passa e non si scavalcano)
+  ok      il gradino continuo per risalire dal canale (due scalini) c'è lungo tutte e due le rive
+  ok      il portello si chiude, il volantino gira restando attaccato, poi la fine
+RISULTATO: 9 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1058 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    27 s  test_sottomarino_arredi: Test degli arredi di ambienti-1 nel tunnel del viaggio sottomarino (SottomarinoArrediA1), senza schermo:
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_sottomarino_arredi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    gli arredi ci sono
+  ok    niente nello spazio di lei {  }
+  ok    niente sulle banchine fra 0,35 e 2 m {  }
+  ok    la tartaruga sta sopra -24,0 (basso -23.940)
+  ok    la tartaruga non entra nella volta (0 punti dentro)
+  ok    tre catene (3)
+  ok    catena_tartaruga_0: tocca guscio (0.0 mm) e piastra (2.0 mm)
+  ok    piastra_tartaruga_0 a filo della volta
+  ok    catena_tartaruga_1: tocca guscio (0.0 mm) e piastra (2.0 mm)
+  ok    piastra_tartaruga_1 a filo della volta
+  ok    catena_tartaruga_2: tocca guscio (0.0 mm) e piastra (2.0 mm)
+  ok    piastra_tartaruga_2 a filo della volta
+  ok    Reti/rete_stelle_325 tocca il muro (1.0 mm), dentro al massimo 3.0 mm
+  ok    Reti/rete_stelle_333 tocca il muro (1.0 mm), dentro al massimo 3.0 mm
+  ok    Reti/rete_stelle_388 tocca il muro (0.2 mm), dentro al massimo 4.3 mm
+  ok    Approdo/salvagente_fosforescente tocca il muro (0.8 mm), dentro al massimo 0.0 mm
+  ok    Approdo/fanale_rosso tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Approdo/fanale_verde tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Approdo/cartello_portello_494 tocca il muro (0.9 mm), dentro al massimo 0.0 mm
+  ok    Approdo/cartello_portello_521 tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Approdo/vetrina_vuota tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Tartaruga/faretto_362 tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    Tartaruga/faretto_369 tocca il muro (1.0 mm), dentro al massimo 0.0 mm
+  ok    nell'abisso niente lampade gialle (0) né oblò piccoli (0)
+  ok    nell'abisso 6 lampade blu e 45 lucine
+  ok    pesci (A): 22
+  ok    oblò grandi dell'abisso (A): 0
+RISULTATO: 27 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    58 s  test_sottomarino_lei: Test di lei che insegue nel tunnel sottomarino (SalaSottomarino), senza schermo, con un bersaglio finto al pos
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_sottomarino_lei.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok      se corri resta fra 8 e 18 m e non ti prende
+  ok      se cammini ti raggiunge, morde a vuoto e ti prende
+  ok      se ti fermi ti prende
+  ok      il getto in faccia la rimanda indietro di circa 6 m e la ferma 2 s
+  ok      nella galleria di servizio non ti prende
+RISULTATO: 5 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1051 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 12 verdi, 0 rossi, 12.3 minuti

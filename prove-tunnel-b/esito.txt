@@ -1,0 +1,4 @@
+prove-tunnel-b: esce 1 in 1552 s
+   ::group::ROSSO   174 s  Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)
+   TEST: 24 verdi, 1 rossi, 25.9 minuti
+   ROSSO Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)

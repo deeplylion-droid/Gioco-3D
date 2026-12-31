@@ -1,0 +1,110 @@
+[
+ {
+  "nome": "Test dei tentacoli morbidi nel tunnel sottomarino (presa, strada intera, curve; pelle vera bloccante, costo solo stampato)",
+  "id": "beaa1cfdd3",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 349.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Materiali campione del tunnel sottomarino (ogni shader del tunnel ha il suo, niente scatti la prima volta)",
+  "id": "9cec3f28c9",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del guado nel canale del tunnel sottomarino (velocità, risalita, aspirazione)",
+  "id": "1c3d810b81",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 73.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del parkour sui gommoni del tunnel sottomarino (salti veri, appoggio, corde, compenetrazioni)",
+  "id": "e9ad971ca7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 44.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle gallerie di servizio del tunnel sottomarino (dentro col giocatore vero, centrati e spostati di 30 cm, senza fermarsi)",
+  "id": "f9bf8e972a",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 16.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del finale del tunnel sottomarino (E dalla camera stagna da vicino e da lontano, il battente non spinge, lo schianto si vede)",
+  "id": "d557c670ed",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 39.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle forme salvate del tunnel sottomarino (come quelle calcolate; l'involucro come tutte le facce)",
+  "id": "5c9a2c3416",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 7.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle posizioni del tunnel sottomarino (con e senza le scorciatoie dei blocchi, scarto sotto 1 mm)",
+  "id": "18ab9b053f",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 14.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di",
+  "id": "7dd66c0193",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 90.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_sottomarino: Test del tunnel del viaggio sottomarino (SalaSottomarino), senza schermo: la geometria costruita dalla strada.",
+  "id": "2ff15dcfe7",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 10.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_sottomarino_arredi: Test degli arredi di ambienti-1 nel tunnel del viaggio sottomarino (SottomarinoArrediA1), senza schermo:",
+  "id": "d63ea6c34b",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 26.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_sottomarino_lei: Test di lei che insegue nel tunnel sottomarino (SalaSottomarino), senza schermo, con un bersaglio finto al pos",
+  "id": "b78c5949c3",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 58.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

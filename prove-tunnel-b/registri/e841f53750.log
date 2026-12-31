@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+tutte accese
+  ok    tutte accese: si arriva alla fine
+  ok    tutte accese: tutte le righe hanno il loro istante
+  ok    tutte accese: istanti giusti (scarto al più 0.083 s)
+  ok    tutte accese: mai un bambino visibile insieme a lei
+  ok    le fasi in ordine: ["schianto", "stacca", "silenzio", "girata", "foglio", "girotondo", "giu", "barca", "foto", "culla", "quiete", "mani", "tocchi", "flash", "nero", "fine"]
+tutte spente
+  ok    tutte spente: si arriva alla fine
+  ok    tutte spente: tutte le righe hanno il loro istante
+  ok    tutte spente: istanti giusti (scarto al più 0.083 s)
+  ok    tutte spente: mai un bambino visibile insieme a lei
+dispari spente
+  ok    dispari spente: si arriva alla fine
+  ok    dispari spente: tutte le righe hanno il loro istante
+  ok    dispari spente: istanti giusti (scarto al più 0.083 s)
+  ok    dispari spente: mai un bambino visibile insieme a lei
+pari spente
+  ok    pari spente: si arriva alla fine
+  ok    pari spente: tutte le righe hanno il loro istante
+  ok    pari spente: istanti giusti (scarto al più 0.083 s)
+  ok    pari spente: mai un bambino visibile insieme a lei
+RISULTATO: 17 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 996 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

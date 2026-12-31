@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  corallo: c'è il file delle forme
+  ok  corallo/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 178 punti)
+  ok  corallo/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1556 mm)
+  ok  corallo: il gioco usa le forme salvate
+  ok  forziere: c'è il file delle forme
+  ok  forziere/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 146 punti)
+  ok  forziere/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1159 mm)
+  ok  forziere: il gioco usa le forme salvate
+  ok  pesce_vetroresina: c'è il file delle forme
+  ok  pesce_vetroresina/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 384 punti)
+  ok  pesce_vetroresina/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.2353 mm)
+  ok  pesce_vetroresina: il gioco usa le forme salvate
+  ok  salvagente: c'è il file delle forme
+  ok  salvagente/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 472 punti)
+  ok  salvagente/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1636 mm)
+  ok  salvagente: il gioco usa le forme salvate
+  ok  tartaruga: c'è il file delle forme
+  ok  tartaruga/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 690 punti)
+  ok  tartaruga/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.2061 mm)
+  ok  tartaruga: il gioco usa le forme salvate
+  ok  ancora: c'è il file delle forme
+  ok  ancora/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 362 punti)
+  ok  ancora/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1746 mm)
+  ok  ancora: il gioco usa le forme salvate
+  ok  palombaro: c'è il file delle forme
+  ok  palombaro/Mesh_0: salvate come calcolate adesso (collisione 0.0000 mm, involucro 0.0000 mm, 32 e 529 punti)
+  ok  palombaro/Mesh_0: sporgenze e appoggi dell'involucro come su tutte le facce (400 direzioni, scarto 0.1816 mm)
+  ok  palombaro: il gioco usa le forme salvate
+RISULTATO: 28 controlli ok, 0 falliti
+PROVA FINITA: verde

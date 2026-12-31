@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  stessi nodi (3316 e 3316)
+  ok  stessi tipi nello stesso ordine (0 diversi)
+  ok  ogni nodo fermo nello stesso posto: scarto massimo 0.0929 mm (Relitto/Ancora), rotazione 0.000034
+  ok  stesse forme di collisione (0 diverse)
+RISULTATO: 4 controlli ok, 0 falliti
+PROVA FINITA: verde

@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Velocità a guado
+  ok      nell'acqua camminando 2,0 m/s (2.00)
+  ok      nell'acqua correndo 2,0 m/s (2.00)
+  ok      nell'acqua accovacciati 1,2 m/s (1.20)
+  ok      sulla banchina si cammina come sempre (3.40)
+  ok      sulla banchina si corre come sempre (5.80)
+Salto
+  ok      nell'acqua del canale il salto non parte (salito [0.0, 0.0, 0.0] m)
+  ok      sulla banchina si salta (1.04 m)
+Risalita dal canale
+  ok      da 30 punti del canale (presa e approdo compresi) si risale camminando, senza saltare, in meno di 6 s più il guado (peggiore 5.7 s)
+Uscite di sbieco
+  ok      di sbieco (30°, 45°, 60°, avanti e indietro) da 18 punti si esce camminando entro 4 s: 105 prove, peggiore 3.5 s (3 contro un ostacolo della banchina, non contano)
+Aspirazione dal canale
+  ok      lo zaino aspira dal canale e dalla banchina in 8 punti a caso []
+  ok      l'acqua del canale non finisce: 3 serbatoi pieni di fila dallo stesso punto (3)
+RISULTATO: 11 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 974 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

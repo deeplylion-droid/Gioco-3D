@@ -1,0 +1,182 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+    corre a 74 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 74 m, corre: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 74 m, corre: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    si gira a 74 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo inf s
+  ok      attraversamento a 74 m, si gira: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 74 m, si gira: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    lento a 74 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 74 m, lento: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 74 m, lento: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+  ok      attraversamento a 74 m: se cadi in acqua e resti lì ti prende
+    corre a 138 m: all'atterraggio 7.99 m, minimo dopo 7.99 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 138 m, corre: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 138 m, corre: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    si gira a 138 m: all'atterraggio 7.99 m, minimo dopo 7.98 m, cariche nel passaggio 0, la prima dopo inf s
+  ok      attraversamento a 138 m, si gira: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 138 m, si gira: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    lento a 138 m: all'atterraggio 7.99 m, minimo dopo 7.99 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 138 m, lento: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 138 m, lento: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+  ok      attraversamento a 138 m: se cadi in acqua e resti lì ti prende
+    corre a 268 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 268 m, corre: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 268 m, corre: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+ERROR: The axis Vector3 (0.0, -0.999374, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] vai (res://scripts/game/lei_tunnel.gd:257)
+       [1] _metti_lei (res://scripts/game/sala_sottomarino.gd:2785)
+       [2] _process (res://scripts/game/sala_sottomarino.gd:2911)
+    si gira a 268 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo inf s
+  ok      attraversamento a 268 m, si gira: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 268 m, si gira: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    lento a 268 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 268 m, lento: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 268 m, lento: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+  ok      attraversamento a 268 m: se cadi in acqua e resti lì ti prende
+    corre a 348 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 348 m, corre: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 348 m, corre: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    si gira a 348 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo inf s
+  ok      attraversamento a 348 m, si gira: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 348 m, si gira: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    lento a 348 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.02 s
+  ok      attraversamento a 348 m, lento: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 348 m, lento: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+  ok      attraversamento a 348 m: se cadi in acqua e resti lì ti prende
+    corre a 484 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.03 s
+  ok      attraversamento a 484 m, corre: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 484 m, corre: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    si gira a 484 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo inf s
+  ok      attraversamento a 484 m, si gira: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 484 m, si gira: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+    lento a 484 m: all'atterraggio 8.00 m, minimo dopo 8.00 m, cariche nel passaggio 0, la prima dopo 2.03 s
+  ok      attraversamento a 484 m, lento: all'atterraggio lei è almeno a 8 m e non ti prende
+  ok      attraversamento a 484 m, lento: nessuna carica nel passaggio, la prima dopo 2 s di banchina
+  ok      attraversamento a 484 m: se cadi in acqua e resti lì ti prende
+    galleria a 425 m: all'uscita 8.00 m, minimo dopo 7.14 m, cariche dentro 0, la prima dopo 2.40 s
+  ok      galleria a 425 m: all'uscita lei è almeno a 8 m e non ti prende
+  ok      galleria a 425 m: nessuna carica dentro, la prima dopo 2 s di banchina
+    approdo: minimo 8.00 m, cariche 0
+  ok      approdo: guado, scala e pontile con lei sempre ad almeno 8 m, senza cariche
+  ok      portello: mentre si chiude lei si ferma
+RISULTATO: 39 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1047 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

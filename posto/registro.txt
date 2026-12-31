@@ -1,0 +1,605 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Scena res://scenes/rapide/rapide.tscn
+  319 mesh visibili
+  nascoste all'inizio (non controllate): 21 parti, 47 mesh
+    NASCOSTA Agnellino/BambinoAgnello · 3 mesh
+    NASCOSTA Giro/Acqua_gorgo · 1 mesh
+    NASCOSTA Giro/Acqua_onda0 · 1 mesh
+    NASCOSTA Giro/Acqua_onda1 · 1 mesh
+    NASCOSTA Giro/Acqua_onda2 · 1 mesh
+    NASCOSTA LeiRapide/@Node3D@241 · 13 mesh
+    NASCOSTA Lei_laguna_a/LeiNellAcqua · 13 mesh
+    NASCOSTA Lei_laguna_a/LuceSottacqua/AloneDiLei · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@100 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@90 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@91 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@92 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@93 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@94 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@95 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@96 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@97 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@98 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@99 · 1 mesh
+    NASCOSTA RegiaZone/PastelloPedana · 1 mesh
+    NASCOSTA RegiaZone/ciabatta · 1 mesh
+  283 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 2
+  0 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 9
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (12 s)
+Scena res://scenes/rapide/rapide.tscn
+  stato: rapide_notte
+  323 mesh visibili
+  nascoste all'inizio (non controllate): 17 parti, 43 mesh
+    NASCOSTA Agnellino/BambinoAgnello · 3 mesh
+    NASCOSTA LeiRapide/@Node3D@1279 · 13 mesh
+    NASCOSTA Lei_laguna_a/LeiNellAcqua · 13 mesh
+    NASCOSTA Lei_laguna_a/LuceSottacqua/AloneDiLei · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1116 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1117 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1118 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1119 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1120 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1121 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1122 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1123 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1124 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1125 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@1126 · 1 mesh
+    NASCOSTA RegiaZone/PastelloPedana · 1 mesh
+    NASCOSTA RegiaZone/ciabatta · 1 mesh
+  283 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 1
+  0 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (12 s)
+Scena res://scenes/rapide/rapide.tscn
+  stato: rapide_dopo
+  323 mesh visibili
+  nascoste all'inizio (non controllate): 17 parti, 43 mesh
+    NASCOSTA Agnellino/BambinoAgnello · 3 mesh
+    NASCOSTA LeiRapide/@Node3D@2313 · 13 mesh
+    NASCOSTA Lei_laguna_a/LeiNellAcqua · 13 mesh
+    NASCOSTA Lei_laguna_a/LuceSottacqua/AloneDiLei · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2150 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2151 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2152 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2153 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2154 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2155 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2156 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2157 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2158 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2159 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@2160 · 1 mesh
+    NASCOSTA RegiaZone/PastelloPedana · 1 mesh
+    NASCOSTA RegiaZone/ciabatta · 1 mesh
+  286 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 1
+  0 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 3
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (11 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 41 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: rapide_sala
+  MultiMesh: 1047 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 17
+  3636 mesh visibili
+  nascoste all'inizio (non controllate): 182 parti, 1888 mesh
+    NASCOSTA 60_rapide_innesto/@MeshInstance3D@6492 · 1 mesh
+    NASCOSTA 60_rapide_innesto/FondoNero · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/Agnellino/BambinoAgnello · 3 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/LeiRapide/@Node3D@6810 · 13 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6642 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6643 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6644 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6645 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6646 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6647 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6648 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6649 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6650 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6651 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/@Node3D@6652 · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/PastelloPedana · 1 mesh
+    NASCOSTA 60_rapide_innesto/Rapide/RegiaZone/ciabatta · 1 mesh
+    NASCOSTA 60_rapide_innesto/RigaDOro · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@5959 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@5960 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@5961 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@5962 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@5963 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Interni/31_apertura_televisore/RiflessoTubo · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine/figura_mano · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/mani_serranda · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/regalo_telo · 1 mesh
+    NASCOSTA Interni/DocceNote/GocciaNota0 · 1 mesh
+    NASCOSTA Interni/DocceNote/GocciaNota1 · 1 mesh
+    NASCOSTA Interni/DocceNote/GocciaNota2 · 1 mesh
+    NASCOSTA Interni/DocceNote/GocciaNota3 · 1 mesh
+    NASCOSTA Interni/DocceNote/GocciaNota4 · 1 mesh
+    NASCOSTA Interni/DocceNote/GocciaNota5 · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA Interni/SeiSullaPanca/Telo1 · 1 mesh
+    NASCOSTA Interni/SeiSullaPanca/Telo2 · 1 mesh
+    NASCOSTA Interni/SeiSullaPanca/Telo3 · 1 mesh
+    NASCOSTA Interni/SeiSullaPanca/Telo4 · 1 mesh
+    NASCOSTA Interni/SeiSullaPanca/Telo5 · 1 mesh
+    NASCOSTA Interni/SeiSullaPanca/Telo6 · 1 mesh
+    NASCOSTA Interni/Zaino · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6109/@MeshInstance3D@6110 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6109/@MeshInstance3D@6112 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6109/@MeshInstance3D@6113 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6115/@MeshInstance3D@6116 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6115/@MeshInstance3D@6118 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6115/@MeshInstance3D@6119 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6121/@MeshInstance3D@6123 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6121/@MeshInstance3D@6124 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6121/@MeshInstance3D@6125 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6127/@MeshInstance3D@6129 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6127/@MeshInstance3D@6130 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@6127/@MeshInstance3D@6131 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@6142 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/PolliceGiu · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/PolvereVetroresina · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@6442 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@6443 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Regia/Colpo9Lente/Occhio · 1 mesh
+    NASCOSTA Regia/CordinoVuoto · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 838 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 336 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 14 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 172 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3195/@MeshInstance3D@3196 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3195/@MeshInstance3D@3197 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3195/@MeshInstance3D@3198 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3195/@MeshInstance3D@3199 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3195/@MeshInstance3D@3200 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3195/@MeshInstance3D@3201 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3203/@MeshInstance3D@3204 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3203/@MeshInstance3D@3205 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3203/@MeshInstance3D@3206 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3203/@MeshInstance3D@3207 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3203/@MeshInstance3D@3208 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3203/@MeshInstance3D@3209 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3211/@MeshInstance3D@3212 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3211/@MeshInstance3D@3213 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3211/@MeshInstance3D@3214 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3211/@MeshInstance3D@3215 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3211/@MeshInstance3D@3216 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3211/@MeshInstance3D@3217 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3219/@MeshInstance3D@3220 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3219/@MeshInstance3D@3221 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3219/@MeshInstance3D@3222 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3219/@MeshInstance3D@3223 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3219/@MeshInstance3D@3224 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3219/@MeshInstance3D@3225 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3227/@MeshInstance3D@3228 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3227/@MeshInstance3D@3229 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3227/@MeshInstance3D@3230 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3227/@MeshInstance3D@3231 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3227/@MeshInstance3D@3232 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3227/@MeshInstance3D@3233 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3235/@MeshInstance3D@3236 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3235/@MeshInstance3D@3237 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3235/@MeshInstance3D@3238 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3235/@MeshInstance3D@3239 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3235/@MeshInstance3D@3240 · 1 mesh
+    NASCOSTA Vasca/Medusa/@Node3D@3235/@MeshInstance3D@3241 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@3189 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@3190 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@3191 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@3192 · 1 mesh
+    NASCOSTA Vasca/Medusa/Gocce/@MeshInstance3D@3193 · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola · 1 mesh
+    NASCOSTA Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo · 1 mesh
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@9875:<StaticBody3D#27649304988451>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1024)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:332)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:808)
+  3321 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 2
+  32440 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 27
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 11
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (82 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: sottomarino_t0
+  MultiMesh: 99 istanze controllate come mesh
+  1185 mesh visibili
+  nascoste all'inizio (non controllate): 20 parti, 108 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0 · 4 mesh
+    NASCOSTA BambinoFinale1 · 3 mesh
+    NASCOSTA BambinoFinale2 · 3 mesh
+    NASCOSTA BambinoFinale3 · 4 mesh
+    NASCOSTA BambinoFinale4 · 3 mesh
+    NASCOSTA BambinoFinale5 · 4 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1011 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40260 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 30
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 1
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (13 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: sottomarino_t1
+  MultiMesh: 99 istanze controllate come mesh
+  1185 mesh visibili
+  nascoste all'inizio (non controllate): 20 parti, 108 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0 · 4 mesh
+    NASCOSTA BambinoFinale1 · 3 mesh
+    NASCOSTA BambinoFinale2 · 3 mesh
+    NASCOSTA BambinoFinale3 · 4 mesh
+    NASCOSTA BambinoFinale4 · 3 mesh
+    NASCOSTA BambinoFinale5 · 4 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1011 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40260 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (13 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: sottomarino_t2
+  MultiMesh: 99 istanze controllate come mesh
+  1185 mesh visibili
+  nascoste all'inizio (non controllate): 20 parti, 108 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0 · 4 mesh
+    NASCOSTA BambinoFinale1 · 3 mesh
+    NASCOSTA BambinoFinale2 · 3 mesh
+    NASCOSTA BambinoFinale3 · 4 mesh
+    NASCOSTA BambinoFinale4 · 3 mesh
+    NASCOSTA BambinoFinale5 · 4 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1011 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40260 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (13 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: stazione_disegno
+  MultiMesh: 99 istanze controllate come mesh
+  1185 mesh visibili
+  nascoste all'inizio (non controllate): 20 parti, 108 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0 · 4 mesh
+    NASCOSTA BambinoFinale1 · 3 mesh
+    NASCOSTA BambinoFinale2 · 3 mesh
+    NASCOSTA BambinoFinale3 · 4 mesh
+    NASCOSTA BambinoFinale4 · 3 mesh
+    NASCOSTA BambinoFinale5 · 4 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1011 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40259 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (14 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: stazione_finita
+  MultiMesh: 99 istanze controllate come mesh
+  1185 mesh visibili
+  nascoste all'inizio (non controllate): 20 parti, 108 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0 · 4 mesh
+    NASCOSTA BambinoFinale1 · 3 mesh
+    NASCOSTA BambinoFinale2 · 3 mesh
+    NASCOSTA BambinoFinale3 · 4 mesh
+    NASCOSTA BambinoFinale4 · 3 mesh
+    NASCOSTA BambinoFinale5 · 4 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1011 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40257 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (13 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: finale_fermi
+  MultiMesh: 99 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 6
+  1185 mesh visibili
+  nascoste all'inizio (non controllate): 23 parti, 102 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA BambinoFinale0/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale1/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale2/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale3/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA BambinoFinale3/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale4/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale5/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA BambinoFinale5/Rivelato · 2 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1011 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40260 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (13 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: finale_porge
+  MultiMesh: 99 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 6
+  1185 mesh visibili
+  nascoste all'inizio (non controllate): 23 parti, 102 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA BambinoFinale0/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale1/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale2/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale3/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA BambinoFinale3/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale4/Rivelato · 2 mesh
+    NASCOSTA BambinoFinale5/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA BambinoFinale5/Rivelato · 2 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1011 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40260 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (15 s)
+  parti nascoste all'inizio mai controllate: 59 (vedi il rapporto, "Copertura")
+  MultiMesh non controllati: 44
+rapporto: /home/runner/work/Gioco-3D/Gioco-3D/build/posizionamento/rapporto.md
+  FALLITO nessun caso nuovo di posizionamento (24 nuovi, 63 già noti, 122 eccezioni non più trovate)
+  casi da correggere (non "voluto"): 0
+  ok    nessun caso da correggere (0 da correggere; passano solo i casi "voluto", decisi dall'utente)
+    NUOVO rapide · staccato · Guscio/LampadaRossaPalo/Mesh_0 · [30.13, 2.85, 5.74] · la sua forma sfiora Guscio/Palo, ma la mesh vera non lo tocca: fra i due più di 5 mm (distanza vera, vertice contro faccia; sotto, il primo appoggio è a 347.5 cm)
+    NUOVO rapide · staccato · Guscio/Paletto5 · [36.6, -0.17, 0.2] · tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a 443.0 cm. Con lui, staccati insieme, 4 oggetti che si reggono solo fra loro: Braciere5, Fiamma6, Fiamma5, Fiamma4.
+    NUOVO rapide · compenetra · Guscio/LampadaRossaCurva/Piastra/Piazzola · [3.36, 2.21, 1.9] · il 50% dei suoi vertici è dentro Guscio/Roccia/roccia_01
+    NUOVO rapide · compenetra · Guscio/LampadaGabbiaPedana/Piazzola · [6.42, 3.2, 3.2] · passa dentro Guscio/Roccia/roccia_01 per 9 cm (nel pieno, per esempio, in (6.54, 3.38, 3.06))
+    NUOVO rapide · compenetra · Guscio/liane/Mesh_0 · [6.57, 3.5, 5.02] · passa dentro Guscio/Roccia/roccia_01 per 18 cm (nel pieno, per esempio, in (6.38, 3.9, 4.99))
+    NUOVO rapide · compenetra · Guscio/LampadaRossaGola/Piastra/Piazzola · [20.08, 0.21, 28.74] · il 50% dei suoi vertici è dentro Guscio/Roccia/roccia_24
+    NUOVO rapide · compenetra · Guscio/LampadaRossaGola/Piastra · [20.12, 0.21, 28.64] · il 25% dei suoi vertici è dentro Guscio/LampadaRossaGola/Piastra/Piazzola
+    NUOVO rapide · compenetra · Guscio/LampadaRossaBocca/Piastra/Piazzola · [34.69, 1.61, 23.21] · il 50% dei suoi vertici è dentro Guscio/Roccia/roccia_43
+    NUOVO rapide · compenetra · Guscio/@Node3D@194/Mesh_0 · [40.9, 0.23, 3.29] · passa dentro Guscio/Roccia/roccia_51 per 9 cm (nel pieno, per esempio, in (40.75, 0.44, 3.33)) [modello: palma_finta.glb]
+    NUOVO rapide · compenetra · Guscio/tartaruga/Mesh_0 · [37.6, -1.42, 12.9] · il 48% dei suoi vertici è dentro Guscio/Roccia/roccia_42
+    NUOVO rapide · compenetra · Guscio/LampadaRossaBocca/Piastra · [34.61, 1.61, 23.15] · il 50% dei suoi vertici è dentro Guscio/LampadaRossaBocca/Piastra/Piazzola
+    NUOVO rapide · staccato · Guscio/Braciere5 · [36.6, 0.7, 0.2] · tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a 153.0 cm. Con lui, staccati insieme, 3 oggetti che si reggono solo fra loro: Fiamma6, Fiamma4, Fiamma5. (stato: rapide_notte)
+    NUOVO rapide · staccato · Guscio/Fiamma5 · [36.6, 1.08, 0.2] · tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a 16.0 cm. Con lui, staccati insieme, 2 oggetti che si reggono solo fra loro: Fiamma4, Fiamma6. (stato: rapide_dopo)
+    NUOVO rapide · staccato · 60_rapide_innesto/Rapide/Guscio/LampadaRossaPalo/Mesh_0 · [39.53, -2.58, 58.7] · la sua forma sfiora 60_rapide_innesto/Rapide/Guscio/Palo, ma la mesh vera non lo tocca: fra i due più di 5 mm (distanza vera, vertice contro faccia; sotto, il primo appoggio è a 347.5 cm) (stato: rapide_sala)
+    NUOVO rapide · staccato · 60_rapide_innesto/Rapide/Guscio/Paletto5 · [46.0, -5.6, 53.16] · tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a 443.0 cm. Con lui, staccati insieme, 4 oggetti che si reggono solo fra loro: Braciere5, Fiamma4, Fiamma6, Fiamma5. (stato: rapide_sala)
+    NUOVO rapide · ingombro · 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_01 · [11.0, -1.96, 54.25] · nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -1.96), senza collisione (si attraversa) (stato: rapide_sala)
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/LampadaRossaCurva/Piastra/Piazzola · [12.76, -3.21, 54.86] · il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_01 (stato: rapide_sala)
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/LampadaGabbiaPedana/Piazzola · [15.82, -2.23, 56.16] · passa dentro 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_01 per 9 cm (nel pieno, per esempio, in (15.94, -2.05, 56.02)) (stato: rapide_sala)
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/liane/Mesh_0 · [15.97, -1.93, 57.98] · passa dentro 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_01 per 18 cm (nel pieno, per esempio, in (15.78, -1.52, 57.95)) (stato: rapide_sala)
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/LampadaRossaCurva/Piastra · [12.66, -3.21, 54.89] · il 25% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Guscio/LampadaRossaCurva/Piastra/Piazzola (stato: rapide_sala)
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/LampadaRossaGola/Piastra/Piazzola · [29.48, -5.21, 81.7] · il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_24 (stato: rapide_sala)
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/LampadaRossaBocca/Piastra/Piazzola · [44.09, -3.81, 76.17] · il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_43 (stato: rapide_sala)
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/@Node3D@6763/Mesh_0 · [50.3, -5.19, 56.25] · passa dentro 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_51 per 9 cm (nel pieno, per esempio, in (50.15, -4.99, 56.29)) (stato: rapide_sala) [modello: palma_finta.glb]
+    NUOVO rapide · compenetra · 60_rapide_innesto/Rapide/Guscio/tartaruga/Mesh_0 · [47.0, -6.85, 65.86] · il 48% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Guscio/Roccia/roccia_42 (stato: rapide_sala)
+
+RISULTATO: 1 controlli ok, 1 falliti

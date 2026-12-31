@@ -1,0 +1,78 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+forme del tunnel: 653 in 1881 ms, 224 fotogrammi
+forme date alla morbidezza: 670 in 3 ms
+== presa: lei riemerge dalla presa dopo SB1 e parte
+  presa: 153 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 7.4 m/s; tratti 1.00-1.00; dalla posa al più 1.10 m; costo medio 0.98, 95% 1.11, massimo 8.23, primi fotogrammi 8.23 ms
+    tratto più corto f26 k2 i4 1.00 (nella posa 1.00) (33.49675, -29.05276, -8.747989) -> (33.5303, -29.20578, -8.804636)
+  ok  presa: registrati 153 fotogrammi
+  presa, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  presa: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  presa: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  presa: i tentacoli si muovono davvero (al più 1.10 m dalla posa)
+  ok  presa: niente scatti (7.4 m/s più della posa)
+  ok  presa: tratti vicini alla lunghezza di riposo (1.00-1.00)
+  (CI: solo stampato) ok  presa: costo sotto 4 ms in media e 8 nel 95% (0.98 e 1.11)
+== strada: corri a 5.8 m/s fino all'approdo, un getto in faccia ogni 120 m
+  ok  strada: 5 getti in faccia (ritrae)
+  strada: 2639 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 10.6 m/s; tratti 0.99-1.03; dalla posa al più 1.33 m; costo medio 0.98, 95% 1.12, massimo 3.95, primi fotogrammi 1.48 ms
+    tratto più corto f1059 k3 i8 0.99 (nella posa 1.00) (8.130146, -29.10957, 61.65468) -> (8.038897, -29.42832, 61.89436)
+  ok  strada: registrati 2639 fotogrammi
+  strada, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  strada: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  strada: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  strada: i tentacoli si muovono davvero (al più 1.33 m dalla posa)
+  ok  strada: niente scatti (10.6 m/s più della posa)
+  ok  strada: tratti vicini alla lunghezza di riposo (0.99-1.03)
+  (CI: solo stampato) ok  strada: costo sotto 4 ms in media e 8 nel 95% (0.98 e 1.12)
+== curva a U a 140 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 140 m, a guado: ti prende
+  curva a U a 140 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.4 m/s; tratti 0.96-1.01; dalla posa al più 1.57 m; costo medio 1.06, 95% 1.55, massimo 2.17, primi fotogrammi 1.36 ms
+    tratto più corto f166 k3 i6 0.96 (nella posa 1.00) (25.01069, -29.13643, 120.3014) -> (25.11407, -29.44962, 120.1094)
+  ok  curva a U a 140 m, a guado: registrati 210 fotogrammi
+  curva a U a 140 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  curva a U a 140 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 140 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 140 m, a guado: i tentacoli si muovono davvero (al più 1.57 m dalla posa)
+  ok  curva a U a 140 m, a guado: niente scatti (11.4 m/s più della posa)
+  ok  curva a U a 140 m, a guado: tratti vicini alla lunghezza di riposo (0.96-1.01)
+  (CI: solo stampato) ok  curva a U a 140 m, a guado: costo sotto 4 ms in media e 8 nel 95% (1.06 e 1.55)
+== curva a U a 291 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 291 m, a guado: ti prende
+  curva a U a 291 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.1 m/s; tratti 0.94-1.02; dalla posa al più 1.82 m; costo medio 0.94, 95% 1.16, massimo 1.81, primi fotogrammi 1.81 ms
+    tratto più corto f0 k4 i7 0.94 (nella posa 1.00) (5.101312, -29.09448, 8.919436) -> (5.256571, -29.44113, 8.989758)
+  ok  curva a U a 291 m, a guado: registrati 210 fotogrammi
+  curva a U a 291 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  curva a U a 291 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 291 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 291 m, a guado: i tentacoli si muovono davvero (al più 1.82 m dalla posa)
+  ok  curva a U a 291 m, a guado: niente scatti (11.1 m/s più della posa)
+  ok  curva a U a 291 m, a guado: tratti vicini alla lunghezza di riposo (0.94-1.02)
+  (CI: solo stampato) ok  curva a U a 291 m, a guado: costo sotto 4 ms in media e 8 nel 95% (0.94 e 1.16)
+== curva a U a 442 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 442 m, a guado: ti prende
+  curva a U a 442 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.3 m/s; tratti 1.00-1.00; dalla posa al più 1.62 m; costo medio 0.90, 95% 1.04, massimo 1.69, primi fotogrammi 1.34 ms
+    tratto più corto f130 k4 i1 1.00 (nella posa 1.00) (-30.12731, -26.92433, 116.2214) -> (-30.22063, -27.32989, 116.1622)
+  ok  curva a U a 442 m, a guado: registrati 210 fotogrammi
+  curva a U a 442 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  curva a U a 442 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 442 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 442 m, a guado: i tentacoli si muovono davvero (al più 1.62 m dalla posa)
+  ok  curva a U a 442 m, a guado: niente scatti (11.3 m/s più della posa)
+  ok  curva a U a 442 m, a guado: tratti vicini alla lunghezza di riposo (1.00-1.00)
+  (CI: solo stampato) ok  curva a U a 442 m, a guado: costo sotto 4 ms in media e 8 nel 95% (0.90 e 1.04)
+== schianto: il portello si chiude e lei sbatte sull'oblò
+  schianto: 188 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 14.0 m/s; tratti 0.98-1.03; dalla posa al più 1.59 m; costo medio 1.34, 95% 2.43, massimo 6.71, primi fotogrammi 1.25 ms
+    tratto più corto f103 k22 i1 0.98 (nella posa 1.00) (-57.14694, -27.30637, 22.75117) -> (-57.23669, -27.82056, 22.50091)
+  ok  schianto: registrati 188 fotogrammi
+  schianto, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 4259 vertici per fotogramma
+  ok  schianto: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  schianto: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  schianto: i tentacoli si muovono davvero (al più 1.59 m dalla posa)
+  ok  schianto: niente scatti (14.0 m/s più della posa)
+  ok  schianto: tratti vicini alla lunghezza di riposo (0.98-1.03)
+  (CI: solo stampato) ok  schianto: costo sotto 4 ms in media e 8 nel 95% (1.34 e 2.43)
+RISULTATO: 40 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1044 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

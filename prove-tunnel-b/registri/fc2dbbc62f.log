@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    la stazione c'è
+  ok    nel collo basso, accovacciati
+  ok    si entra nella campana e la grata cala (grata)
+  ok    comincia il silenzio, lei non insegue più
+  ok    la grata è giù
+  ok    dentro si sta in piedi
+  ok    indietro non si torna
+  ok    dieci secondi: lei non si vede, non succede niente
+  ok    la barchetta arancione gira
+  ok    l'interruttore c'è
+  ok    si arriva al quadro
+  ok    otto lucine: sette rosse e la verde della balena
+  ok    dopo tre secondi la corrente va via
+  ok    la porta è ancora chiusa
+  ok    lei arriva solo dopo 50 s dalla grata
+  ok    disegna, e la porta si apre
+  ok    lei sta fuori dal vetro
+  ok    si va alla porta
+  ok    sulla soglia cancella te
+  ok    si esce sulla banchina
+  ok    la lanterna si spegne, lei va via
+  ok    appena fuori la strada tace
+  ok    poi riprende, a 9.9 m
+  ok    di qua dalla paratia
+  ok    i checkpoint crescono: ["Checkpoint_6 600", "Checkpoint_160 610", "Checkpoint_211 613", "Checkpoint_224 616", "Checkpoint_300 620", "Checkpoint_400 625", "Checkpoint_445 630", "Checkpoint_535 635"]
+  ok    Checkpoint_211: si riparte coi piedi per terra
+  ok    Checkpoint_211: silenzio, lei non c'è
+  ok    dentro la campana
+  ok    Checkpoint_224: si riparte coi piedi per terra
+  ok    Checkpoint_224: finita, lei insegue
+  ok    da prima della stazione: aperta, tutto da rifare
+RISULTATO: 31 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 991 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
