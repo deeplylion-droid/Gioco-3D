@@ -180,7 +180,8 @@ func _segna(i: int) -> void:
 	if i < SEGNI.size():
 		teatro.accendi_lampadine(SEGNI[i] - 0.75, SEGNI[i] + 0.75, 0.55, 0.0)
 	else:
-		teatro.accendi_lampadine(-2.0, -1.0, 0.0, 0.0)
+		# (dopo l'ultimo segno si va al palco: nel nero restano quelle in punta alla passerella, un posto dove andare)
+		teatro.accendi_lampadine(TeatroOmbre.LUNGA - 1.4, TeatroOmbre.LUNGA, 0.4, 0.0)
 
 
 ## Dove deve guardare il faro perché chi sta in [param p] (mondo) sia nel cono con tutta l'ombra sul telo.
@@ -433,7 +434,6 @@ func _tradisci() -> void:
 	SuoniShow.suona(self, "risatina", faro.global_position, 0.0)
 	tradita.emit()
 	teatro.telo.parametro(&"strappo", Vector3.ZERO)
-	teatro.accendi_lampadine(0, 0, 0.0, 0.0)
 	faro.spegni()
 	_chiamata = false
 	lei.vattene(MANO_RESTA)

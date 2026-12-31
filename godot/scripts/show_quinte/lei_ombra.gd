@@ -53,7 +53,7 @@ func _ready() -> void:
 	lampada.spot_angle = 40.0
 	lampada.spot_attenuation = 0.7
 	lampada.spot_angle_attenuation = 1.1
-	lampada.light_size = 0.04
+	# (senza misura: così l'orlo lo ammorbidisce il filtro delle ombre. Con quattro centimetri non lo faceva nessuno, e da vicino era a scalini)
 	lampada.light_volumetric_fog_energy = 0.0
 	lampada.shadow_enabled = true
 	lampada.shadow_bias = 0.04

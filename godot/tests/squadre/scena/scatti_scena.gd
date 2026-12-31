@@ -70,7 +70,7 @@ func _run() -> void:
 	if o.get("vicino", "0") == "1":
 		await _vicini(nome)
 		print("SCENA: finito")
-		get_tree().quit()
+		Game.esci()
 		return
 	var tutte: Dictionary = call(&"_viste_" + nome)
 	var chieste := String(o.get("viste", "")).split(",", false)
@@ -82,21 +82,30 @@ func _run() -> void:
 	if o.get("vicino", "0") == "anche":
 		await _vicini(nome)
 	print("SCENA: finito")
-	get_tree().quit()
+	Game.esci()
 
 
 ## Da vicino: [nodo (o un punto del mondo), da che parte si guarda, a che distanza]. La luce in mano è della prova: deve far vedere gli stacchi.
 const VICINI := {
 	"camerini": [["RossaVestibolo", Vector3(0.6, -0.25, -1.0), 0.8], ["NeonCorridoio", Vector3(0.9, -0.55, 0.5), 1.3], ["RossaCamerino", Vector3(1.0, 0.25, 0.7), 0.8],
 			["RossaForesta", Vector3(1.0, -0.2, 0.4), 0.8], ["RossaPlatea", Vector3(0.5, -0.2, 1.0), 0.8], ["RossaCabina", Vector3(1.0, -0.2, 0.5), 0.8],
-			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9]],
+			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9],
+			[Vector3(-36.45, 2.80, 42.0), Vector3(0.7, -0.15, 0.7), 0.8], [Vector3(-40.7, 1.2, 47.3), Vector3(1.0, 0.45, -0.7), 1.5],
+			[Vector3(-37.9, 0.85, 39.2), Vector3(0.35, 0.8, 1.0), 1.1]],
 	"teatro": [["NylonDavanti", Vector3(0.3, 0.6, -1.0), 2.3], ["NylonDietro", Vector3(-0.4, 0.5, 1.0), 2.0], ["NylonDietro", Vector3(1.0, 0.25, -0.35), 2.0],
-			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(1.0, -0.2, -0.5), 0.8]],
+			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(0.5, -0.2, -1.0), 0.8],
+			[Vector3(-53.757, 0.97, 22.505), Vector3(0.6, 0.45, 1.0), 1.0], [Vector3(-53.48, 0.45, 33.55), Vector3(0.9, 0.25, -0.6), 1.1],
+			[Vector3(-58.06, 0.0, 36.45), Vector3(0.8, 0.7, 0.4), 0.8], [Vector3(-46.55, 0.1, 32.1), Vector3(0.6, 0.6, -0.7), 1.0]],
 	"deposito": [["NeonNord", Vector3(-0.5, -0.5, 1.0), 1.5], ["RossaCanyon", Vector3(0.5, -0.2, -1.0), 0.8], ["LampadaStorta", Vector3(0.12, -0.35, 1.0), 1.9],
-			["Pacco", Vector3(0.7, 0.35, 1.0), 2.0], ["Coperta", Vector3(0.6, 0.6, -0.8), 1.9]],
-	"labirinto": [["RossaCieli", Vector3(0.6, -0.2, 1.0), 0.8], ["LampadaCielo1", Vector3(0.6, -0.5, 1.0), 1.6]],
+			["Pacco", Vector3(0.7, 0.35, 1.0), 2.0], ["Coperta", Vector3(0.6, 0.6, -0.8), 1.9],
+			[Vector3(-33.9, -0.68, 28.95), Vector3(0.7, -0.45, -0.8), 0.9], [Vector3(-36.3, -4.5, 26.0), Vector3(1.0, 0.12, 0.25), 1.2],
+			[Vector3(-32.95, -2.95, 29.78), Vector3(0.1, -0.1, -1.0), 0.8]],
+	"labirinto": [["RossaCieli", Vector3(0.6, -0.2, 1.0), 0.8], ["LampadaCielo1", Vector3(0.6, -0.5, 1.0), 1.6],
+			[Vector3(-37.0, 0.7, -5.33), Vector3(-0.35, 0.3, 1.0), 2.2]],
 	"vasca": [["RossaOvest", Vector3(1.0, -0.2, 0.5), 0.8], ["RossaEst", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaNicchia", Vector3(1.0, -0.2, 0.5), 0.8],
-			["Quinta", Vector3(0.6, 0.0, 1.0), 4.5], ["Mantovana", Vector3(0.1, -0.2, 1.0), 6.0]],
+			["Quinta", Vector3(0.6, 0.0, 1.0), 4.5], ["Mantovana", Vector3(0.1, -0.2, 1.0), 6.0],
+			[Vector3(-46.85, 1.0, 13.14), Vector3(0.9, 0.05, -0.7), 1.0], [Vector3(-46.85, 1.0, 13.14), Vector3(-0.8, 0.5, -0.8), 1.0],
+			[Vector3(-60.4, 0.3, 8.12), Vector3(0.5, 0.75, 1.0), 1.7], [Vector3(-50.54, 1.85, 15.4), Vector3(0.4, 0.3, -1.0), 1.5], [Vector3(-51.95, 2.7, 18.1), Vector3(0.9, 0.25, -0.8), 1.3]],
 }
 
 
@@ -344,8 +353,11 @@ func _viste_teatro() -> Dictionary:
 		"06_recita_87": [_t(f), _t(telo), "_recita", 87.4, 6],
 		"07_segno_a": [_t(TeatroOmbre.passerella(OmbraEsca.SEGNI[0])), _t(Vector3(2.2, 1.6, TeatroOmbre.TELO_Z)), "_segno", 0, 110],
 		"08_segno_c": [_t(TeatroOmbre.passerella(OmbraEsca.SEGNI[2])), _t(Vector3(1.0, 1.6, TeatroOmbre.TELO_Z)), "_segno", 2, 110],
-		"09_buio": [_t(TeatroOmbre.passerella(6.4)), _t(Vector3(0.5, 1.4, TeatroOmbre.TELO_Z)), "_buio", null, 60],
+		"09_buio": [_t(TeatroOmbre.passerella(6.4)), _t(TeatroOmbre.passerella(OmbraEsca.SEGNI[2]) + Vector3(-1.2, 0.9, -1.2)), "_buio", 2, 60],
+		"13_tradita": [_t(TeatroOmbre.passerella(OmbraEsca.SFILATA_FINE)), _t(TeatroOmbre.passerella(TeatroOmbre.LUNGA) + Vector3(0, 0.7, 0)), "_buio", 3, 60],
+		"14_platea_indietro": [_t(TeatroOmbre.passerella(11.0)), _t(Vector3(-0.8, 0.3, 12.0)), "_buio", 3, 60],
 		"10_palco": [_t(SiparioBagnato.POSTO), _t(Vector3(0, 1.72, TeatroOmbre.TELO_Z)), "_sul_palco", null, 200],
+		"15_sipario_lei": [_t(SiparioBagnato.POSTO), _t(Vector3(0, 1.72, TeatroOmbre.TELO_Z)), "_sipario_lei", 2.2, 4],
 		"11_dietro_scala": [_t(Vector3(-0.6, 0, -5.6)), _t(Vector3(2.4, 0.8, -8.0)), "_dietro", null, 60],
 		"12_dietro_muro": [_t(Vector3(-0.6, 0, -5.6)), _t(Vector3(-3.4, 1.4, -8.2)), "_dietro", null, 30],
 	}
@@ -385,8 +397,10 @@ func _segno(i: int) -> void:
 	await _passi(6)
 
 
-func _buio(_a: Variant) -> void:
+## Il faro è spento e lei è sotto: resta quello che dice dove andare (il segno [param i], o 3: il palco).
+func _buio(i: int) -> void:
 	var g := (zona as QuinteShow).regola
+	g._segna(i)
 	g.faro.spegni(false)
 	g.lei.vattene(0.05)
 	g.letale = false
@@ -396,10 +410,30 @@ func _buio(_a: Variant) -> void:
 
 func _sul_palco(_a: Variant) -> void:
 	var q := zona as QuinteShow
+	if q.recita.in_corso:
+		q.recita._fine_spettacolo()
+		q.recita.in_corso = false
+	q.sipario.chiama(false)
 	q.regola.comincia(3)
+	# (sul palco si arriva dopo il tradimento: lei dal telo se n'è già andata, e il faro torna del suo colore)
+	q.regola.lei.vattene(0.3)
+	await _passi(80)
 	q.regola.faro.accendi()
 	q.sipario.comincia()
 	await _passi(60 * 5)
+
+
+## Il primo getto sulla boa, e poi [param s] secondi: la stoffa bagnata è un vetro, e dietro c'è lei.
+func _sipario_lei(s: float) -> void:
+	var q := zona as QuinteShow
+	if q.sipario.fase == SiparioBagnato.Fase.ASPETTA:
+		await _sul_palco(null)
+	while q.sipario.fase == SiparioBagnato.Fase.OMBRA:
+		await _passi(10)
+	for i in 6:
+		q.sipario._su_getto(0.1, q.sipario.boa.global_position, Vector3.FORWARD)
+		await _passi(4)
+	await _passi(int(60 * s) - 24)
 
 
 func _dietro(_a: Variant) -> void:
@@ -558,4 +592,5 @@ func _viste_labirinto() -> Dictionary:
 		"09_notte": [c.call("C9", 0.4, 0.0), c.call("A9") + su],
 		"10_corridoio": [c.call("A8", 0.0, 0.4), c.call("A3") + su],
 		"11_corridoio_fine": [c.call("A4"), c.call("A1", 0.0, 2.0) + su],
+		"12_approdo": [zona.to_global(Vector3(-37.0, 0, 1.2)), zona.to_global(Vector3(-33.6, 0.9, -4.0))],
 	}

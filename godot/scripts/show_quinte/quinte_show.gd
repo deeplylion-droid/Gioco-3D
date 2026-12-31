@@ -241,7 +241,8 @@ func _physics_process(delta: float) -> void:
 		if teatro.visible != si:
 			for n: Node3D in [teatro, regola, recita, sipario, dietro, sedia]:
 				n.visible = si
-		# (la foresta dei costumi sta dietro un muro finché non si arriva ai costumi del camerino: né disegnata né nelle ombre)
+		# (la foresta dei costumi sta dietro un muro, e il suo vano è coperto dalle strisce, che cominciano ad aprirsi a 92 cm, cioè a z 43,2: fino
+		# a lì né disegnata né nelle ombre)
 		var q := p.global_position
 		si = q.z > 43.2 or q.x < -40.5
 		for k in 2:

@@ -287,8 +287,9 @@ func _bancali() -> void:
 	const P := 1.0
 	for k in 4:
 		var y := FONDO + k * 0.15
+		var alto := 0.125 if k == 3 else 0.15      # (sotto non ci sono le assi, e i travetti si toccano: stanno sott'acqua)
 		for z in [-0.45, 0.0, 0.45]:
-			_scatola(st, Vector3(L - 0.01, 0.125, 0.09), Vector3(0, y + 0.0625, z))
+			_scatola(st, Vector3(L - 0.01, alto, 0.09), Vector3(0, y + alto * 0.5, z))
 		if k == 3:
 			for i in 7:
 				_scatola(st, Vector3(0.125, 0.025, P - 0.01), Vector3(-0.53 + i * 0.1767, y + 0.1375, 0))
