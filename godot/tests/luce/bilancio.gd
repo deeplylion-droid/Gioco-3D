@@ -12,7 +12,9 @@ extends Node
 ##         «nome/luci» sono le lampade dentro quel nodo;
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
+##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
+##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh). scala=0.5: disegna a metà risoluzione, per tarare in fretta.
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -31,7 +33,7 @@ const CAMERE := {
 			"vasca": [Vector3(39.6, 0, 3.1), Vector3(36, -0.2, 0.4)]},
 	"fiume": {}, "torre": {}, "tunnel": {},
 	"infermeria": {"stanza": [Vector3(1.6, 0.05, 3.0), Vector3(-0.6, 1.0, -2.0)], "lettino": [Vector3(1.2, 0, 0.6), Vector3(2.75, 0.7, 2.1)],
-			"lastre": [Vector3(0.5, 0, -1.2), Vector3(0.5, 1.4, -3.2)]},
+			"lastre": [Vector3(0.5, 0, -1.2), Vector3(0.5, 1.4, -3.2)], "lumino": [Vector3(0.6, 0, -0.6), Vector3(-1.2, 1.2, 3.2)]},
 	"pozze": {"ingresso": [Vector3(0, 0, 3.4), Vector3(0, 0.2, -2)], "angolo": [Vector3(-3.4, 0, 3.4), Vector3(2, 0, -2)],
 			"fondo": [Vector3(3.4, 0, -3.4), Vector3(-2, 0, 2)]},
 }
@@ -66,6 +68,10 @@ func _run() -> void:
 		Engine.set_meta(m, true)
 	Grafica.applica_preset("alto")
 	Grafica.imposta("antialiasing", 2)
+	if Grafica.valori.has("risoluzione_dinamica"):      # (sul renderer software scenderebbe di qualità da sola)
+		Grafica.imposta("risoluzione_dinamica", false)
+	if o.has("scala"):
+		Grafica.imposta("scala_rendering", float(o["scala"]))
 	RenderingServer.render_loop_enabled = false      # finché si carica non si disegna
 	var zona: String = o.get("zona", "")
 	await _carica(zona)
@@ -88,13 +94,18 @@ func _run() -> void:
 			if DisplayServer.get_name() == "headless":      # (senza schermo: solo l'elenco delle lampade)
 				continue
 			RenderingServer.render_loop_enabled = true
-			for i in int(o.get("disegni", "10")):
+			var quanti := int(o.get("disegni", "10"))
+			var da := 0
+			for i in quanti:
 				await RenderingServer.frame_post_draw
+				if i == quanti / 2 - 1:      # (la prima metà compila e si assesta: il tempo si prende sulla seconda)
+					da = Time.get_ticks_usec()
+			var ms := (Time.get_ticks_usec() - da) / 1000.0 / maxf(quanti - quanti / 2, 1.0)
 			var img := get_viewport().get_texture().get_image()
 			RenderingServer.render_loop_enabled = false
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
-			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s")
+			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms" % ms)
 	get_tree().quit()
 
 
@@ -143,6 +154,21 @@ func _rimetti() -> void:
 func _metti(chi: String, che: Dictionary) -> void:
 	if chi == "lei":
 		_lei = che["vicina"]
+		return
+	if chi == "ambiente":
+		var e := AmbienteHorror.crea(false)      # (come LookTecnici._crea_ambiente)
+		e.background_mode = Environment.BG_COLOR
+		e.background_color = Color.BLACK
+		e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		e.ambient_light_color = Color(0.35, 0.55, 0.65)
+		e.ambient_light_energy = 0.1
+		_prima.append([cam, &"environment", cam.environment, false])
+		cam.environment = e
+		for n in get_tree().root.find_children("*", "LookInterni", true, false):      # (appena la camera entra le danno il loro: si cambia anche lì)
+			_prima.append([n, &"ambiente", n.get(&"ambiente"), false])
+			n.set(&"ambiente", e)
+		Grafica.aggiorna_environment()
+		print("  ambiente dei tecnici: esposizione ", e.tonemap_exposure, " nebbia ", e.volumetric_fog_density)
 		return
 	var trovati := get_tree().root.find_children(chi.trim_suffix("/luci"), "", true, false)
 	if chi.ends_with("/luci"):      # (le lampade dentro i nodi trovati)
@@ -220,10 +246,17 @@ func _viste(zona: String) -> Dictionary:
 	var out := {}
 	if ";" in chieste or chieste.count(",") == 5 and chieste.get_slice(",", 0).is_valid_float():
 		for r in chieste.split(";", false):
+			if not "," in r:      # (un nome in mezzo ai numeri)
+				out.merge(_per_nome(zona, [r]))
+				continue
 			var c := r.split_floats(",")
-			out["v%02d" % out.size()] = [Vector3(c[0], c[1], c[2]), Vector3(c[3], c[4], c[5])]
+			# (il giocatore si mette dai piedi)
+			out["v%02d" % out.size()] = [Vector3(c[0], c[1] - (0.0 if cam else p.stand_eye_height), c[2]), Vector3(c[3], c[4], c[5])]
 		return out
-	var nomi := chieste.split(",", false)
+	return _per_nome(zona, Array(chieste.split(",", false)))
+
+
+func _per_nome(zona: String, nomi: Array) -> Dictionary:
 	var tutte := {}
 	match zona:
 		"fiume":
@@ -267,10 +300,18 @@ func _fermi() -> void:
 	for n in get_tree().root.find_children("*", "Neon", true, false):
 		if (n as Neon).modalita == Neon.Modalita.SFARFALLA:
 			(n as Neon).modalita = Neon.Modalita.STABILE
-			(n as Neon).livello = 1.0
+		if (n as Neon).modalita in [Neon.Modalita.STABILE, Neon.Modalita.GUASTO]:      # (accesi, anche se erano a metà di uno sfarfallio)
+			n.set(&"_raffica", 0.0)
+			n.set(&"_attesa", 1000.0)
+			n.call(&"_applica", 1.0)
 	for n in get_tree().root.find_children("*", "LuceEmergenza", true, false):      # (quelle che pulsano, piene)
 		if (n as LuceEmergenza).modalita == LuceEmergenza.Modalita.PULSANTE:
 			(n as LuceEmergenza).modalita = LuceEmergenza.Modalita.FISSA
+	for n in get_tree().root.find_children("*", "", true, false):      # (la lampada a conchiglia che muore, piena; il mare negli oblò, basso: il fascio blu intero)
+		if &"livello_fermo" in n:
+			n.set(&"livello_fermo", -0.9)
+		elif &"ferma" in n and n is OmniLight3D:
+			n.set(&"ferma", 1.0)
 
 
 # --- le stanze ----------------------------------------------------------------------------------
@@ -304,29 +345,19 @@ func _carica(zona: String) -> void:
 			(livello.find_child("LuciTecnici", true, false) as LookTecnici).imposta_stato(2 if zona == "tecnici_buio" else 0)
 		"interni":
 			Engine.set_meta(&"cabine_subito", true)      # (quelle dietro la porta stagna si caricano a richiesta)
-			var ps: RefCounted = PARTI.new()
-			livello = await ps.carica(get_tree(), ["Interni"], SALA, false)
-			p = ps.giocatore
-			p.process_mode = Node.PROCESS_MODE_DISABLED
+			if o.has("da_sola"):      # (senza passare dalla sala: molta meno memoria, per gli scatti in locale)
+				var i := (load("res://scenes/interni/interni.tscn") as PackedScene).instantiate() as Node3D
+				i.set(&"giocatore_proprio", false)
+				i.position = Vector3(-9.7, 0.0, 40.9)
+				await _col_giocatore(i, GameState.Luci.PRIMA_DEL_RISVEGLIO)
+			else:
+				var ps: RefCounted = PARTI.new()
+				livello = await ps.carica(get_tree(), ["Interni"], SALA, false)
+				p = ps.giocatore
+				p.process_mode = Node.PROCESS_MODE_DISABLED
 			_camera()
 		"infermeria", "pozze":
-			livello = Node3D.new()
-			get_tree().root.add_child(livello)
-			get_tree().current_scene = livello
-			var we := WorldEnvironment.new()
-			we.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()
-			we.environment.background_mode = Environment.BG_COLOR
-			we.environment.background_color = Color.BLACK
-			we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
-			livello.add_child(we)
-			GameState.luci = GameState.Luci.BLACKOUT
-			p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
-			livello.add_child(p)
-			p.process_mode = Node.PROCESS_MODE_DISABLED
-			p.stand_eye_height = 1.6
-			_senza_mano()
-			livello.add_child((load(DA_SOLE[zona]) as PackedScene).instantiate())
-			await _fotogrammi(200)
+			await _col_giocatore((load(DA_SOLE[zona]) as PackedScene).instantiate() as Node3D, GameState.Luci.BLACKOUT)
 		"fiume", "torre", "tunnel":
 			var we := WorldEnvironment.new()
 			we.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()
@@ -344,6 +375,28 @@ func _carica(zona: String) -> void:
 			livello = _sala
 			_camera()
 			await _fotogrammi(60)
+
+
+## La stanza da sola, con l'ambiente della sala e il giocatore vero, fermo (come scatti_veri.gd).
+func _col_giocatore(stanza: Node3D, luci: int) -> void:
+	livello = Node3D.new()
+	get_tree().root.add_child(livello)
+	get_tree().current_scene = livello
+	var we := WorldEnvironment.new()
+	we.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()
+	we.environment.background_mode = Environment.BG_COLOR
+	we.environment.background_color = Color.BLACK
+	we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
+	livello.add_child(we)
+	GameState.luci = luci as GameState.Luci
+	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+	livello.add_child(p)
+	p.process_mode = Node.PROCESS_MODE_DISABLED
+	p.stand_eye_height = 1.6
+	p.water_pack.set_equipped(false, false)      # (senza lancia, come gli scatti della 0.6.1 di queste stanze)
+	_senza_mano()
+	livello.add_child(stanza)
+	await _fotogrammi(200)
 
 
 func _camera() -> void:

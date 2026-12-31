@@ -28,7 +28,7 @@ var _versi: Array[Vector4] = [Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.
 var _eclissi := Vector3.INF
 var _eclissi_raggio := 0.0
 ## Quanto valgono i fari sommersi: luce, vetro e chiarore nell'acqua insieme (a 1 schiarivano il fiume; 30 dicembre).
-const FARI_PIENI := 0.5
+const FARI_PIENI := 0.4
 var _forza_fari := FARI_PIENI
 var _fari_voluti := FARI_PIENI
 var _vicini: Array = []

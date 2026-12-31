@@ -271,7 +271,7 @@ func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
 		q.light_energy = energia_quadri * (2.0 if festa else 0.4)
 	if _portello:
 		_portello.visible = nuova == &"nave"
-		_portello.light_energy = LuciBuio.finale(_portello.light_color, 1.2)
+		_portello.light_energy = LuciBuio.finale(_portello.light_color, 1.4)
 	for l in _altre:
 		l.visible = festa or nuova == &"nave"
 	for e in _emissioni_servizio:
@@ -517,6 +517,8 @@ func _prepara_emergenza(ambienti: Node3D) -> void:
 			_portello.light_color = colore_servizio
 			_portello.set_meta(&"servizio", 1.2)
 			_portello.shadow_enabled = true
+			if _portello is OmniLight3D:      # (dal modello arrivava lunga quattro chilometri: nella sua ombra ci finiva tutto)
+				(_portello as OmniLight3D).omni_range = 14.0
 	# I vetri rossi delle lampade a muro e le cupole: si accendono con le luci d'emergenza.
 	var fatti := {}
 	for mi in ambienti.find_children("*", "MeshInstance3D", true, false):

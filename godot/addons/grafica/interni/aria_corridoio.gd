@@ -10,7 +10,7 @@ static var accesa := true
 
 const TERRA := preload("res://addons/grafica/interni/nebbia_a_terra.gdshader")
 ## Il pavimento del corridoio (spazio di Interni): x 0-22, z -2,6-0.
-const PAVIMENTO := AABB(Vector3(0.1, -0.05, -2.6), Vector3(21.8, 0.55, 2.6))
+const PAVIMENTO := AABB(Vector3(0.1, -0.05, -2.6), Vector3(21.8, 0.70, 2.6))
 ## [dove esce (sotto la valvola), verso dove, ogni quanti secondi, quanto dura]
 const BOCCHE := [[Vector3(15.9, 2.36, -2.28), Vector3(-0.15, -1.0, 0.45), 5.3, 1.7], [Vector3(4.9, 2.36, -2.28), Vector3(0.2, -1.0, 0.40), 7.9, 2.3]]
 

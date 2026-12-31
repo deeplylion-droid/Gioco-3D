@@ -23,7 +23,7 @@ func _ready() -> void:
 	l.name = "LuceDiTaglio"
 	# (fredda e bassa: a 10, calda, era lei a riempire di luce e di nebbia tutta la camera, prima e dopo il blackout)
 	l.light_color = LuciBuio.FREDDO
-	l.light_energy = 0.55
+	l.light_energy = 0.45
 	l.light_volumetric_fog_energy = 0.2
 	l.spot_range = 17.0
 	l.spot_angle = 26.0

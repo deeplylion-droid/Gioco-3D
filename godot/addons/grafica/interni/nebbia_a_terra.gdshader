@@ -3,8 +3,8 @@
 shader_type fog;
 
 uniform sampler3D rumore : filter_linear, repeat_enable;
-uniform float densita = 0.55;
-uniform vec3 colore : source_color = vec3(0.34, 0.38, 0.42);
+uniform float densita = 3.0;
+uniform vec3 colore : source_color = vec3(0.46, 0.50, 0.55);
 
 void fog() {
 	float alto = (WORLD_POSITION.y - (OBJECT_POSITION.y - SIZE.y * 0.5)) / SIZE.y;

@@ -7,12 +7,14 @@ extends Node3D
 static var accesa := false
 
 const SHADER := preload("res://addons/grafica/nave/polvere_luce.gdshader")
-const GRANELLI := 170
+const GRANELLI := 260
 const POSTI := 2
 const OGNI := 0.3
 const LONTANO := 13.0
 ## Quanto sfuma quando una lampada prende il posto di un'altra (al secondo).
 const SFUMA := 0.9
+## Fuori, sotto la pioggia, la polvere non c'è.
+const FUORI := [&"torre"]
 
 class Posto:
 	var mi: MultiMeshInstance3D
@@ -76,7 +78,7 @@ func _scegli(cam: Camera3D) -> void:
 	for p in _posti:
 		if is_instance_valid(p.luce):
 			p.luce.remove_meta(&"polvere_vista")
-	if not accesa or int(Grafica.valore("particelle")) == 0:
+	if not accesa or int(Grafica.valore("particelle")) == 0 or (Nave.zona and Nave.zona.id in FUORI):
 		return
 	var da := cam.global_position
 	var avanti := -cam.global_basis.z
@@ -109,10 +111,12 @@ func _scegli(cam: Camera3D) -> void:
 func _metti(p: Posto) -> void:
 	var l := p.luce
 	var spot := l as SpotLight3D
-	var lungo := minf(l.get_param(Light3D.PARAM_RANGE) * 0.65, 4.5 if spot else 2.2)
+	var lungo := minf(l.get_param(Light3D.PARAM_RANGE) * 0.65, 3.6 if spot else 1.5)
 	p.mat.set_shader_parameter(&"lampada", l.global_transform.orthonormalized())
 	p.mat.set_shader_parameter(&"lungo", lungo)
 	p.mat.set_shader_parameter(&"apre", tan(deg_to_rad(minf(spot.spot_angle, 60.0))) * 0.85 if spot else 0.0)
 	p.mat.set_shader_parameter(&"quanta", p.quanta)
+	var c := l.light_color.srgb_to_linear() * minf(l.light_energy * float(LuciBianche.call(&"_fattore_di", l)), 5.0)
+	p.mat.set_shader_parameter(&"luce", Vector3(c.r, c.g, c.b))
 	p.mi.global_position = l.global_position
 	p.mi.custom_aabb = AABB(Vector3.ONE * -(lungo + 0.6), Vector3.ONE * (lungo + 0.6) * 2.0)
