@@ -137,17 +137,67 @@ func _scatta(nome: String) -> void:
 	_n += 1
 	if _n < int(_opz("da", "0")) or _n > int(_opz("a", "999")):
 		return
+	# a gioco fermo: le lampade che tremano farebbero rifare il rimbalzo a ogni fotogramma (due minuti l'uno, senza scheda video)
+	Engine.time_scale = 0.0
+	get_tree().paused = true
 	RenderingServer.render_loop_enabled = true
-	for i in int(_opz("disegni", "14")):
-		await get_tree().process_frame
-	await RenderingServer.frame_post_draw
 	var file := "%s_%02d.jpg" % [nome, _n]
-	get_viewport().get_texture().get_image().save_jpg(_dove.path_join(file), 0.92)
+	await _disegna(file)
+	for v in _opz("varianti", "").split(",", false):
+		var indietro := _prova(v)
+		await _disegna("%s_%02d_%s.jpg" % [nome, _n, v])
+		indietro.call()
 	RenderingServer.render_loop_enabled = false
+	get_tree().paused = false
+	Engine.time_scale = 1.0
 	var chi := livello.get_node_or_null(^"SalaDiPrima")
 	print("%s a %s, %.0f s, %s%s" % [file, p.global_position.snapped(Vector3.ONE * 0.1), Time.get_ticks_msec() / 1000.0,
 			String(chi.call(&"racconta")) + _tubi() if chi else "0.6.1",
 			_peso()])
+
+
+func _disegna(file: String) -> void:
+	for i in int(_opz("disegni", "14")):
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(_dove.path_join(file), 0.92)
+
+
+## (varianti=…: lo stesso scatto cambiando una cosa. colmo: il respiro della cupola al massimo; luna0.25: quanta luna fra un respiro e
+## l'altro; senza_rosa, senza_basse, senza_uscite, senza_luna: senza quelle lampade.) Torna come si rimette tutto.
+func _prova(v: String) -> Callable:
+	var campana := livello.get_node_or_null(^"Gioco/Campana")
+	if v == "colmo":
+		campana.call(&"posa_respiro", 1.8)
+		return func() -> void:
+			campana.call(&"_scrivi", 0.0, 0.0, 0.0)
+			campana.call(&"_luna_rosa", 0.0)
+	if v.begins_with("luna"):
+		var prima: float = campana.get(&"luna_al_buio")
+		campana.set(&"luna_al_buio", float(v.trim_prefix("luna")))
+		campana.call(&"_luna_rosa", 0.0)
+		return func() -> void:
+			campana.set(&"luna_al_buio", prima)
+			campana.call(&"_luna_rosa", 0.0)
+	var spente := livello.find_children("*", "Light3D", true, false).filter(func(l: Light3D) -> bool: return l.is_visible_in_tree() and _e_di(l, v))
+	for l: Light3D in spente:
+		l.hide()
+	return func() -> void:
+		for l: Light3D in spente:
+			l.show()
+
+
+func _e_di(l: Light3D, quali: String) -> bool:
+	match quali:
+		"senza_rosa":
+			return l.light_color.h > 0.72 and l.light_color.h < 0.97 and l.light_color.s > 0.3
+		"senza_basse":
+			return String(l.name).begins_with("RossaBassa")
+		"senza_uscite":
+			return String(l.name).begins_with("luce_emergenza")
+		"senza_luna":
+			return l is DirectionalLight3D
+	return false
 
 
 ## Quanto costa questa vista: disegni e triangoli, quelli delle ombre rifatte in questo fotogramma, le lampade con l'ombra in vista, la memoria.
