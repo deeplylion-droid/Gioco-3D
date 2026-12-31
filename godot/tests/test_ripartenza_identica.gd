@@ -7,13 +7,12 @@ extends Node
 
 ## Voci che cambiano da sole, col tempo o a sorte, o che la sala a pezzi fa diverse apposta.
 const A_PARTE := {
-	"SorgenteBava2": "la sala intera ne metteva due per la stessa bava; a pezzi una sola",
 	"Serpentone/": "le copie d'ombra: a pezzi si fanno prima che arrivi la torre, come nella partita nuova",
 	"FascioRosso": "gira", "RestoRosso": "gira", "LuceLampo": "il temporale", "Gommoni/": "galleggiano",
 	"Presenza_agnellino": "il posto fra i peluche si estrae", "paperella_fermacarte": "si sposta da sola quando non la guardi (RitorniSala)",
 	"Stanza/Sala/Parete/Lui": "lo stesso posto estratto", "persist Risalita/Deposito/Zona/Stanza/Sala": "lo stesso posto estratto",
 	"Scia/@Node3D/@": "le gocce che cadono", "Scia/Gocciolatoio/@": "le gocce che cadono", "GocceNellaPozza/@": "le gocce che cadono", "LuciSala/@Node3D/@": "le gocce che cadono",
-	"@AudioStreamPlayer3D": "Stanze sposta il lettore verso il varco più vicino a chi ascolta",
+	"@AudioStreamPlayer3D": "i ronzii stanno sulle lampade più vicine a chi ascolta",
 	"Rapide/Giro/": "le copie d'ombra, come per il Serpentone",
 	"BambinoDelNo/Cera/Testa": "segue la testa solo quando si vede: la zona lontana è nascosta", "Vetrata/LuceNeon": "aggiornate solo quando la stanza si vede",
 	"Player/HUD/": "la riga dei comandi se ne va da sola", "Monitor/Telecamera/": "«REC» lampeggia",

@@ -14,6 +14,6 @@ void fragment() {
 	float righe = smoothstep(0.58, 0.74, s + 0.04 * sin(g * 5.0)); float vivo = smoothstep(0.0, 0.4, forza);
 	vec3 n = normalize(vec3((s - 0.5) * 0.8, 1.0, (fbm(u * 1.4 + 5.0) - 0.5) * 0.8)); NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	float fr = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
-	ALBEDO = vec3(0.20, 0.20, 0.19) * righe * vivo; ROUGHNESS = mix(0.2, 0.9, righe);
-	EMISSION = vec3(0.002, 0.004, 0.005) + vec3(1.0, 0.17, 0.52) * vivo * (0.60 * exp(-r * 0.85) + 0.02) * (0.45 + s) + vec3(0.42, 0.055, 0.008) * fr * (0.5 + s) * vivo;
+	ALBEDO = vec3(0.11, 0.115, 0.12) * righe * vivo; ROUGHNESS = mix(0.2, 0.9, righe);
+	EMISSION = vec3(0.002, 0.004, 0.005) + vec3(1.0, 0.17, 0.52) * vivo * (0.34 * exp(-r * 0.95) + 0.004) * (0.45 + s) + vec3(0.15, 0.018, 0.003) * fr * (0.5 + s) * vivo;
 }

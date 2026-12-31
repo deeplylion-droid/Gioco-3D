@@ -45,6 +45,9 @@ func prepara() -> void:
 	_lucina.visible = false
 	_lucina.set_meta(&"risveglio_ignora", true)
 	add_child(_lucina)
+	# (prima del blackout gli acquari sono chiusi: qui non gira niente)
+	GameState.luci_cambiate.connect(func(_f: Variant) -> void: set_process(GameState.luci == GameState.Luci.BLACKOUT))
+	set_process(GameState.luci == GameState.Luci.BLACKOUT)
 
 
 ## Il lato lontano del vetro: un pezzo di cilindro che guarda verso +Z.

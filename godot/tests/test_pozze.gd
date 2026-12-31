@@ -43,7 +43,7 @@ func _run() -> void:
 	# (i gesti di lei hanno il loro test, tests/squadre/infermeria/test_mosca_cieca.gd: qui il motore di prima)
 	GestiPozze.specchio = false
 	GestiPozze.pianola = false
-	GestiPozze.cerca_a_tentoni = false
+	GestiPozze.sandaletti = false
 	GestiPozze.applaude = false
 	GestiPozze.tende_mano = false
 	Game.pause_on_focus_loss = false

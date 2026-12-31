@@ -222,7 +222,7 @@ func _stanza() -> void:
 	_collisioni.name = "CollisioneGrigliato"
 	_collisioni.collision_layer = muri.collision_layer
 	_collisioni.collision_mask = muri.collision_mask
-	_collisioni.set_meta(Materie.META, &"grata")
+	_collisioni.set_meta(&"superficie", &"grata")
 	add_child(_collisioni)
 	for d in [[Vector3(2.0 * m, 0.2, m - g), Vector3(0, 0, -(m + g) * 0.5)], [Vector3(2.0 * m, 0.2, m - g), Vector3(0, 0, (m + g) * 0.5)],
 			[Vector3(m - g, 0.2, 2.0 * g), Vector3(-(m + g) * 0.5, 0, 0)], [Vector3(m - g, 0.2, 2.0 * g), Vector3((m + g) * 0.5, 0, 0)]]:

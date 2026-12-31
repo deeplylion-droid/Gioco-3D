@@ -19,10 +19,10 @@ func _run() -> void:
 	p.add_item(&"zaino_pompa", 1, "")
 	p.water_pack.set_equipped(true, false)
 	p.teleport(Vector3(-33.25, DepositoPremi.PIANO, 21.45))
-	p.look_at_point(g.centro())
+	p.look_at_point(preload("res://tests/strada_passi.gd").centro_di(g))
 	for i in 100:
 		await get_tree().physics_frame
-	p.look_at_point(g.centro())
+	p.look_at_point(preload("res://tests/strada_passi.gd").centro_di(g))
 	for i in 48:
 		await get_tree().physics_frame
 	await _scatto(a[1], "guardato")

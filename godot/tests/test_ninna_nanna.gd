@@ -87,6 +87,7 @@ func _run() -> void:
 	check(await _fino(func() -> bool: return nn.in_corso(), 40.0), "la corrente si ferma")
 	check(absf(fl.s - GalleriaNanna.FERMATA_S) < 0.1 and casa.galleria._forza > 0.9, "a %.1f m, sotto le stelle" % fl.s)
 	var mano := INF
+	var via := false
 	var specchio := 0.0
 	var occhi := INF
 	var pend := 0.0
@@ -99,6 +100,7 @@ func _run() -> void:
 		pend = maxf(pend, fl.pendenza())
 		if nn._mano > 0.95 and nn.fase == NinnaNanna.Fase.CULLA:
 			mano = minf(mano, nn._braccio.polso.distance_to(p.get_eye_position()))
+			via = via or LanciaRiposta.via(p)
 		if _ev.fine > 0:
 			break
 	check(_ev.fine == 1 and _ev.ric == 0 and _ev.presa == 0, "chi non tocca niente passa alla prima")
@@ -106,6 +108,7 @@ func _run() -> void:
 	check(specchio > 0.99, "l'acqua è diventata uno specchio")
 	check(occhi > 0.28 and occhi < 0.42, "sdraiato, gli occhi a %.2f m dal pelo" % occhi)
 	check(mano > 0.12 and mano < 0.4, "la mano sulla fronte, a %.2f m dagli occhi" % mano)
+	check(via, "la lancia non sta in mezzo")
 	check(pend > 3.0 and pend < 7.5, "la culla, fino a %.1f gradi" % pend)
 	check(nn._su > 0.99 and nn._telo.visible, "l'asciugamano resta addosso")
 	var fuori := [false]
@@ -113,6 +116,7 @@ func _run() -> void:
 	check(await _fino(func() -> bool: return fuori[0], 60.0), "e si arriva all'approdo")
 	await _passi(150)
 	check(casa.acqua.calma < 0.05 and not p.seduto, "l'acqua corre di nuovo e si è in piedi")
+	check(p.water_pack.view_model.visible and p.get_node_or_null(^"LanciaRiposta") == null, "con la lancia in mano")
 	var q := casa.to_local(p.global_position)
 	check(p.is_on_floor() and absf(q.y) < 0.1 and q.z < 2.4, "sulla banchina, davanti alla porta (%s)" % str(q.snappedf(0.1)))
 

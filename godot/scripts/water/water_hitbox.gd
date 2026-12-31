@@ -8,9 +8,10 @@ extends Area3D
 ##   var b := WaterHitbox.new()
 ##   b.classe = WaterHitbox.Classe.TENUTA     # tocco 0,5 l, tenuta 3 l, sforzo 8 l
 ##   b.progresso.connect(func(k): ...)        # 0-1: cresce colpendo, cala da solo di [member perdita] l/s
-##   b.riuscito.connect(apri)                 # una volta; poi resta a 1 finché non chiami riarma()
-##   b.add_child(RispostaBersaglio.new())     # tremito, nota, luce e scatto uguali per tutti
+##   b.riuscito.connect(apri)                 # una volta; poi resta a 1
 ## Con LIBERO (di serie) non cambia niente rispetto a prima: arriva solo water_hit.
+## Se sta dentro o a fior di pelle di una cosa solida (un peluche, una leva), il getto si ferma sulla cosa: il bersaglio va messo nel gruppo
+## [constant SOTTO_LA_PELLE], e WaterPack lo cerca lì sotto. Solo quelli del gruppo: gli enigmi di prima restano com'erano.
 ## Chi vuole sapere CHE acqua è arrivata legge [member miscuglio] dentro water_hit (WaterMix: chiara, sua, colorata).
 
 ## Colpito dal getto. [param amount]: litri arrivati in questo tick fisico.
@@ -21,7 +22,7 @@ signal progresso(k: float)
 ## Colpito abbastanza: è fatta.
 signal riuscito
 
-const GRUPPO := &"bersagli_acqua"
+const SOTTO_LA_PELLE := &"sotto_la_pelle"
 
 enum Classe { LIBERO, TOCCO, TENUTA, SFORZO }
 const LITRI := {Classe.LIBERO: 0.0, Classe.TOCCO: 0.5, Classe.TENUTA: 3.0, Classe.SFORZO: 8.0}
@@ -59,8 +60,8 @@ func _init() -> void:
 	set_physics_process(false)
 
 
-## Il bersaglio che sta dentro o a fior di pelle della cosa solida colpita in [param punto], o null: un peluche, un
-## interruttore o una leva hanno il corpo solido davanti al loro bersaglio, e senza questo l'acqua si fermava lì.
+## Il bersaglio del gruppo [constant SOTTO_LA_PELLE] che sta dentro o a fior di pelle della cosa solida colpita in [param punto], o null: un
+## peluche, un interruttore o una leva hanno il corpo solido davanti al loro bersaglio, e senza questo l'acqua si fermava lì.
 static func sotto_la_pelle(spazio: PhysicsDirectSpaceState3D, punto: Vector3, raggio := 0.09) -> WaterHitbox:
 	if _sonda == null:
 		_sonda = PhysicsShapeQueryParameters3D.new()
@@ -70,17 +71,19 @@ static func sotto_la_pelle(spazio: PhysicsDirectSpaceState3D, punto: Vector3, ra
 		_sonda.collide_with_bodies = false
 	(_sonda.shape as SphereShape3D).radius = raggio
 	_sonda.transform = Transform3D(Basis.IDENTITY, punto)
-	for r in spazio.intersect_shape(_sonda, 2):
-		if r.collider is WaterHitbox and (r.collider as WaterHitbox).attivo:
-			return r.collider
+	for r in spazio.intersect_shape(_sonda, 8):
+		var b := r.collider as WaterHitbox
+		if b and b.attivo and b.is_in_group(SOTTO_LA_PELLE):
+			return b
 	return null
 
 
 static var _sonda: PhysicsShapeQueryParameters3D
 
 
-func _enter_tree() -> void:
-	add_to_group(GRUPPO)
+func _ready() -> void:
+	# (il motore accende da sé il passo di fisica a chi ce l'ha, dopo _init: senza questa riga lo farebbe a vuoto ogni bersaglio del gioco)
+	set_physics_process(classe != Classe.LIBERO)
 
 
 func receive_water(amount: float, point: Vector3, direction: Vector3, mix := {}) -> void:
@@ -106,29 +109,7 @@ func soglia() -> float:
 
 ## Da 0 a 1.
 func avanzamento() -> float:
-	return clampf(litri / soglia(), 0.0, 1.0) if classe != Classe.LIBERO else _dichiarato
-
-
-var _dichiarato := 0.0
-
-
-## Per chi tiene già il suo conto (una paratia che si apre a tempo, un pulsante che si rilascia): dice a che punto è, e
-## il mirino e RispostaBersaglio lo mostrano come per tutti gli altri. Con [member classe] LIBERO.
-func dichiara(k: float) -> void:
-	var prima := _dichiarato
-	_dichiarato = clampf(k, 0.0, 1.0)
-	fatto = _dichiarato >= 1.0
-	if _dichiarato != prima:
-		progresso.emit(_dichiarato)
-		if fatto:
-			riuscito.emit()
-
-
-## Pronto a ricominciare (un pulsante che si può premere di nuovo).
-func riarma() -> void:
-	fatto = false
-	litri = 0.0
-	_di()
+	return clampf(litri / soglia(), 0.0, 1.0) if classe != Classe.LIBERO else 0.0
 
 
 func _physics_process(delta: float) -> void:

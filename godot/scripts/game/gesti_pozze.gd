@@ -5,36 +5,24 @@ extends Node
 ## - SPECCHIO: prima che tu tolga un colore, la sua luce sta nella pozza di fronte alla tua e ti copia, in ritardo.
 ## - LA PIANOLA: quando nuota, ogni pozza che sfiora suona: turchese mi, viola re, arancione si, bianco sol; il rosa è il do,
 ##   che non suona: un tonfo vuoto, come i colori che hai tolto. È la coda della sua ninna nanna, mai la stessa strada.
-## - MOSCA CIECA: nelle pozze ha la testa sotto, non ti vede: ti sente. La prima uscita trova un paio di sandaletti, li mette
-##   punta contro punta, li lascia: non si sono mossi. Poi, quando la mano sbatte vicino a te, tasta a sinistra e a destra per
-##   [constant CERCA] s: se non fai rumore torna giù. Il rumore è quello di SensoDiLei (solo l'udito), e la chiama: accorcia la
-##   pausa e sceglie la pozza.
+## - I SANDALETTI: la prima uscita trova un paio di sandaletti, li mette punta contro punta, li lascia. Quando prende lei
+##   valgono le regole di sempre (LeiPozze, AcquaDiLei): la pozza più vicina a te, la mano alla caviglia.
 ## - APPLAUDE: se sbagli, quando l'acqua è tornata, due mani dalla pozza in mezzo battono tre volte.
 ## - TENDE LA MANO: risolto, dalla pozza accanto alla porta una mano col palmo in su, con un cerotto. Se passi piano si chiude
 ##   sul niente; se corri sbatte: ti ha sentito, ma non ti prende.
 
 static var specchio := true
 static var pianola := true
-static var cerca_a_tentoni := true
+static var sandaletti := true
 static var applaude := true
 static var tende_mano := true
 
 const LIB := &"infermeria"
+const LIBRERIA := "res://assets/models/medusa/medusa_infermeria.res"
 ## Le note, nell'ordine della ninna nanna. "" = il do muto.
 const SPARTITO: Array[String] = [WaterMix.TURCHESE, WaterMix.VIOLA, WaterMix.ARANCIONE, WaterMix.BIANCO_LATTE, WaterMix.ROSA]
 const NOTE := {WaterMix.TURCHESE: &"pozza_mi", WaterMix.VIOLA: &"pozza_re", WaterMix.ARANCIONE: &"pozza_si",
 		WaterMix.BIANCO_LATTE: &"pozza_sol", WaterMix.ROSA: &"pozza_tonfo"}
-## Quanto tasta (s), quanto rumore basta (SensoDiLei, udito) e sotto quanto ti tocca comunque (m).
-const CERCA := 3.2
-const RUMORE_BASTA := 0.12
-const TOCCA := 0.55
-## Il grigliato cede appena ti muovi: sopra questa velocità (m/s) per [constant PASSO_PER] s ti ha sentito.
-const PASSO_V := 0.35
-const PASSO_PER := 0.1
-## Appena sbattuta: il tempo di fermarsi (s).
-const GRAZIA := 0.4
-## Con tanto rumore la pausa si accorcia, mai sotto (s).
-const PAUSA_MINIMA := 8.0
 ## Il ritardo dello specchio (s).
 const RITARDO := 0.4
 ## Dove stanno i sandaletti: la pozza bianca d'angolo a nord-est, il lato della passerella a est; nel marker (x, z).
@@ -44,7 +32,7 @@ const SANDALI := Vector3(0.10, 0.0, 0.46)
 var lei: LeiPozze
 var enigma: EnigmaPozze
 var acqua: AcquaDiLei
-## Che cosa sta facendo adesso: &"", &"sandali", &"cerca", &"applauso", &"offre".
+## Che cosa sta facendo adesso: &"", &"sandali", &"applauso", &"offre".
 var gesto: StringName = &""
 ## Le note suonate (per i test): i nomi dei colori, &"tonfo" per quelle vuote.
 var suonate: Array[StringName] = []
@@ -61,11 +49,8 @@ var _marker_centro: Marker3D
 var _marker_porta: Marker3D
 var _tempo_su := 0.0
 var _avviso := 0.0
-var _palpate := 0
-var _in_moto := 0.0
 var _chiusa := false
 var _cerotto: Node3D
-var _da_riposo := 0.0
 var _rng := RandomNumberGenerator.new()
 
 
@@ -87,7 +72,7 @@ func _anima(nome: String, fondi := 0.0, indietro := false) -> float:
 	if ap == null:
 		return 1.0
 	if not ap.has_animation_library(LIB):
-		ap.add_animation_library(LIB, load(SottoLePozze.LIBRERIA) as AnimationLibrary)
+		ap.add_animation_library(LIB, load(LIBRERIA) as AnimationLibrary)
 	var n := StringName(String(LIB) + "/" + nome)
 	acqua._lei.animazione = n
 	if indietro:
@@ -101,7 +86,7 @@ func _anima(nome: String, fondi := 0.0, indietro := false) -> float:
 ## segnale, e coprirebbe il gesto. Ritorna subito la durata.
 func _anima_dopo(nome: String, fondi := 0.0) -> float:
 	_anima.call_deferred(nome, fondi)
-	var a := (load(SottoLePozze.LIBRERIA) as AnimationLibrary).get_animation(nome)
+	var a := (load(LIBRERIA) as AnimationLibrary).get_animation(nome)
 	return a.length if a else 1.0
 
 
@@ -214,10 +199,10 @@ func _nota_suona(nome: StringName, dove: Vector3, chi: StringName) -> void:
 	Audio.suona(nome, dove + Vector3.UP * 0.5, -3.0)
 
 
-# --- Mosca cieca ----------------------------------------------------------------------------------------------------
+# --- I sandaletti ---------------------------------------------------------------------------------------------------
 
 func _metti_sandali() -> void:
-	if not cerca_a_tentoni:
+	if not sandaletti:
 		return
 	var t := enigma.get_node_or_null(POZZA_SANDALI) as WaterTank
 	if t == null:
@@ -241,7 +226,7 @@ func _metti_sandali() -> void:
 
 ## La prossima uscita dimostrativa è quella dei sandaletti (se il giocatore non le è vicino e la pozza bianca è piena).
 func pozza_sandali() -> WaterTank:
-	if not cerca_a_tentoni or _marker_sandali == null or _sandali.size() < 2:
+	if not sandaletti or _marker_sandali == null or _sandali.size() < 2:
 		return null
 	var t := enigma.get_node(POZZA_SANDALI) as WaterTank
 	var g := lei._giocatore()
@@ -254,53 +239,6 @@ func marker_per(t: WaterTank) -> Marker3D:
 	return _marker_sandali if t == enigma.get_node_or_null(POZZA_SANDALI) and acqua.prossima_dimostrativa() and _marker_sandali else null
 
 
-## Il punto dell'ultimo rumore, se è nella stanza: lei va lì, non dove sei. (INF se non ce n'è.)
-func ultimo_rumore() -> Vector3:
-	return _rumore if cerca_a_tentoni and _eta_rumore < 6.0 else Vector3.INF
-
-
-var _rumore := Vector3.INF
-var _eta_rumore := INF
-
-
-func _ascolta(delta: float) -> void:
-	_eta_rumore += delta
-	if not cerca_a_tentoni or lei.fase != LeiPozze.Fase.GIRA:
-		return
-	var u := SensoDiLei.udito()
-	_da_riposo += delta
-	if u < 0.25:
-		return
-	var s := SensoDiLei.sentito_da(acqua.punto_luce if acqua.in_giro() else enigma.global_position, func(_p: Vector3) -> float: return 0.0, true)
-	var q := lei._locale(s.dove)
-	if absf(q.x) < 4.3 and absf(q.z) < 4.3 and absf(q.y) < 3.7:
-		_rumore = s.dove
-		_eta_rumore = 0.0
-		# ogni rumore accorcia la pausa, mai sotto PAUSA_MINIMA
-		if _da_riposo > PAUSA_MINIMA and lei._t < 0.0:
-			lei._t += delta * 4.0 * u
-
-
-## È uscita dove sta il giocatore: tasta. Ritorna vero se lo ha trovato.
-func _tasta() -> bool:
-	var g := lei._giocatore()
-	if g == null or not lei.letale or GameState.is_dying or acqua._dimostrativa:
-		return false
-	var d := lei._distanza_da(g.global_position, acqua._punto)
-	if d > acqua.portata_mano:
-		return false
-	if _t > 0.15 and d < TOCCA:
-		return true
-	if _t > GRAZIA and Vector2(g.velocity.x, g.velocity.z).length() > PASSO_V:
-		_in_moto += get_physics_process_delta_time()
-	else:
-		_in_moto = 0.0
-	if _in_moto >= PASSO_PER:
-		return true
-	return _t > GRAZIA and SensoDiLei.udito() > RUMORE_BASTA \
-			and lei._distanza_da(SensoDiLei.dove(), acqua._punto) <= acqua.portata_mano + 0.3
-
-
 # --- I momenti ------------------------------------------------------------------------------------------------------
 
 func _su_fase(f: AcquaDiLei.Fase) -> void:
@@ -309,12 +247,9 @@ func _su_fase(f: AcquaDiLei.Fase) -> void:
 		AcquaDiLei.Fase.ARRIVA:
 			_coda.clear()
 			acqua.tempo_su = _tempo_su
-			if gesto in [&"", &"cerca", &"sandali"]:
-				gesto = &""
-				if cerca_a_tentoni:
-					gesto = &"sandali" if acqua._dimostrativa and acqua._punto == _marker_sandali else &"cerca"
-				# (mentre tasta la presa la decide il rumore, non il tempo)
-				acqua.letale = lei.letale and gesto != &"cerca"
+			if gesto in [&"", &"sandali"]:
+				gesto = &"sandali" if sandaletti and acqua._dimostrativa and acqua._punto == _marker_sandali else &""
+				acqua.letale = lei.letale
 		AcquaDiLei.Fase.ESCE:
 			if gesto == &"applauso":
 				acqua._durata = _anima("pozza_applaude")
@@ -326,11 +261,6 @@ func _su_fase(f: AcquaDiLei.Fase) -> void:
 			match gesto:
 				&"sandali":
 					acqua.tempo_su = _anima_dopo("pozza_sandali") + 0.05
-				&"cerca":
-					acqua.tempo_su = CERCA + 0.05
-					_palpate = 0
-					_in_moto = 0.0
-					_anima_dopo("pozza_tasta")
 				&"offre":
 					_chiusa = false
 					acqua.tempo_su = 1.0e6
@@ -343,7 +273,6 @@ func _su_fase(f: AcquaDiLei.Fase) -> void:
 				acqua.avviso = _avviso
 				acqua.letale = lei.letale
 				gesto = &""
-			_da_riposo = 0.0
 
 
 ## Il gesto è finito sott'acqua: lei sparisce lì (senza la discesa di sempre, che riparte dalla mano sul grigliato).
@@ -365,17 +294,9 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	if pianola:
 		_suona()
-	_ascolta(delta)
 	if acqua.fase != AcquaDiLei.Fase.SU:
 		return
 	match gesto:
-		&"cerca":
-			for k in [0.55, 1.02, 1.75, 2.20]:
-				if _t >= float(k) and _palpate <= [0.55, 1.02, 1.75, 2.20].find(k):
-					_palpate += 1
-					Audio.suona(&"lei_tasta", acqua._punto.global_position, -1.0)
-			if _tasta():
-				acqua._prendi()
 		&"sandali":
 			_muovi_sandali()
 		&"offre":
@@ -456,7 +377,6 @@ func _offre() -> void:
 		if corre:
 			_fine_offre = _t + _anima("pozza_offre_scatto", 0.05)
 			Audio.suona(&"atterraggio_acqua", _marker_porta.global_position, 0.0, 1.4)
-			SensoDiLei.rumore(_marker_porta.global_position, 0.7, &"porta", 1.0)
 		else:
 			_fine_offre = _t + _anima("pozza_offre_chiude", 0.12)
 		if _cerotto and corre:

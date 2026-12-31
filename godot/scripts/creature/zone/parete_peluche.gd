@@ -133,6 +133,7 @@ func _ready() -> void:
 ## Il getto addosso a lui: non scappa, chiude gli occhi.
 func _bersaglio() -> void:
 	var h := WaterHitbox.new()
+	h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	h.name = "Lui"
 	var f := CollisionShape3D.new()
 	var sf := SphereShape3D.new()
