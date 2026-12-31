@@ -31,7 +31,7 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	Regista.attivo = true
-	# (con un nome dopo il test se ne prova uno solo: eventi, orme, girata, passo, piedi, lente, sonno, ricordo)
+	# (con un nome dopo il test se ne prova uno solo: eventi, girata, passo, piedi, lente, sonno, ricordo)
 	var solo := OS.get_cmdline_user_args().slice(1)
 	for i in 3000:
 		# (si comincia in piedi: il risveglio all'inizio della partita tiene la camera per terra)
@@ -40,7 +40,7 @@ func _run() -> void:
 		await get_tree().physics_frame
 	# (nel test nessuno tocca niente per minuti: il colpo del sonno partirebbe da solo in mezzo agli altri)
 	(regia.get_node(^"ColpoSonno") as ColpoSonno).acceso = false
-	for q in ["eventi", "orme", "girata", "passo", "cam3", "piedi", "lente", "sonno", "ricordo"]:
+	for q in ["eventi", "girata", "passo", "cam3", "piedi", "lente", "sonno", "ricordo"]:
 		if solo.is_empty() or q in solo:
 			await call(StringName("_" + q))
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
@@ -87,35 +87,6 @@ func _eventi() -> void:
 	var box := (palla as MeshInstance3D).get_aabb()
 	var sotto := (palla.global_transform * box.get_center()).y - box.size.y * 0.5 * palla.global_basis.y.length()
 	check(d > 1.5 and d < 2.4 and absf(sotto) < 0.05, "il pallone si ferma a %.1f m, a terra (%.3f)" % [d, sotto])
-
-
-func _orme() -> void:
-	print("Colpo 1: le orme dentro le tue")
-	var c := regia.get_node(^"Colpo1Orme") as ColpoOrme
-	Regista.azzera()
-	c.scena_di_prova(g)
-	await _passi(3)
-	var mie := c._mie.filter(func(d): return d.visible).size()
-	check(mie == 4, "uscendo dall'acqua lascia le impronte (%d)" % mie)
-	# guardandole non succede
-	g.set_look(PI, deg_to_rad(-35.0))
-	await _passi(90)
-	check(c._sue.filter(func(d): return d.visible).is_empty(), "finché le guarda non cambia niente")
-	g.set_look(0.0, 0.0)
-	await _passi(90)
-	var sue := c._sue.filter(func(d): return d.visible)
-	check(sue.size() == 4 and Regista.visto(&"orme") and Regista.stato == Regista.Stato.COLPO, "di spalle: una piccola in ognuna (%d)" % sue.size())
-	check(c._pari.all(func(d): return d.visible and absf((d as Node3D).global_position.distance_to(g.global_position) - 0.62) < 0.05), "e due pari dietro i talloni")
-	# oltre il tornello continua, e nella sala smette
-	g.velocity = Vector3(0, 0, -1.5)
-	g.teleport(Vector3(0.1, 0.05, 23.6), 0.0)
-	g.velocity = Vector3(0, 0, -1.5)
-	c._passo(&"", true, 1.0)
-	await _passi(80)
-	check(c._sue.filter(func(d): return d.visible).size() == 5, "dopo il tornello ti segue ancora")
-	g.teleport(Vector3(0.1, 0.05, 18.0), 0.0)
-	await _passi(40)
-	check(not c.in_corso and not c._pari[0].visible, "nella sala no")
 
 
 func _girata() -> void:

@@ -4,7 +4,7 @@ extends Node3D
 ## ferma rifà la sua ombra solo se dentro qualcosa si muove, e qualcosa si muoveva sempre. Qui:
 ## - chi si anima solo nel vertice (la carta che respira) fa ombra con una copia ferma, che non fa rifare niente;
 ## - le particelle non fanno ombra;
-## - chi si muove sempre (la medusa, le tende delle docce, i giocattoli a mollo) fa ombra solo da vicino;
+## - chi si muove sempre (la medusa, i giocattoli a mollo) fa ombra solo da vicino;
 ## - le lampade importate dai GLB senza raggio (4.096 m) hanno un raggio vero;
 ## - la luna e il lampo, che si rifanno per forza ogni volta, disegnano solo il guscio della sala, le cose grandi e quelle che
 ##   stanno sotto la cupola; al posto delle stanze, che sono tutte a nord e al coperto, c'è un tetto solo.
@@ -34,7 +34,7 @@ const SPEGNIMENTO := 6.0
 const GRANDE := 2.2
 const MINIMA := 0.25
 ## Chi si muove sempre, e da quanto lontano (m) la sua ombra non si vede più.
-const VIVI := {^"Vasca/Medusa": 6.5, ^"Interni/Ambienti/Spogliatoi:tenda_doccia_*": 6.0, ^"Interni/Ambienti/Cabine:porta_*": 6.0, ^"Piscina/EnigmaGiocattoli/Giocattoli": 10.0}
+const VIVI := {^"Vasca/Medusa": 6.5, ^"Piscina/EnigmaGiocattoli/Giocattoli": 10.0}
 
 static var attive := true
 ## Dopo quanto comincia (s): il primo disegno ha già preparato le pipeline delle ombre di chi poi si spegne da lontano.

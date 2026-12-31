@@ -1,10 +1,10 @@
 extends Node
-## La campana e la soglia della sala (docs/visione/reparti/sala.md, interventi 1, 3 e 4), con lei finta e la cupola vera:
+## La campana della sala (docs/visione/reparti/sala.md, interventi 1 e 4), con lei finta e la cupola vera:
 ## - la luna accende il pavimento davanti alla porta (il conto dei raggi per il foro della cupola);
 ## - prima del blackout niente rosa; dopo respira, mai più di un respiro ogni 2,4 s;
 ## - spenta mezzo secondo prima di ogni uscita (la fase SILENZIO di AcquaDiLei comincia al buio);
 ## - a metà e ferma mentre lei è alla fossa, l'ultima espirazione, poi morta;
-## - l'occhio una volta sola, e si salva; la soglia: i tempi, il terzo neon guasto, saltata nelle ripartenze.
+## - l'occhio una volta sola, e si salva.
 
 class LeiFinta extends Node3D:
 	var acqua: AcquaDiLei
@@ -59,9 +59,6 @@ func _run() -> void:
 	var c := Campana.new()
 	c.name = "Campana"
 	gioco.add_child(c)
-	var s := SogliaSala.new()
-	s.name = "SogliaSala"
-	gioco.add_child(s)
 	var cam := Camera3D.new()
 	r.add_child(cam)
 	get_tree().root.add_child(r)
@@ -82,19 +79,6 @@ func _run() -> void:
 	var luna := sala.find_child("luce_luna", true, false) as DirectionalLight3D
 	var ferro := sala.find_child("sala_cupola_ferro", true, false) as MeshInstance3D
 	var di_sempre := ferro.get_surface_override_material(0)     # (null, o quello delle Superfici)
-	check("finché la soglia non parte la nuvola è chiusa", c.tenuta and is_equal_approx(luna.light_energy, c.luna_bassa))
-
-	print("--- la soglia")
-	var visti := []
-	s.tempo.connect(func(n: StringName) -> void: visti.append([n, s._t]))
-	s.comincia()
-	await _passa(60 * 13 + 10)
-	check("sette tempi, in ordine: %s" % str(visti.map(func(v): return v[0])), visti.size() == 7 and visti[2][0] == &"lampo")
-	check("il lampo a 2 s, il lampione a 7", absf(visti[2][1] - 2.0) < 0.05 and absf(visti[4][1] - 7.0) < 0.05)
-	check("il terzo neon non ce la fa, gli altri sì", (s._neon[2][0] as Light3D).light_energy == 0.0 and (s._neon[0][0] as Light3D).light_energy > 0.0)
-	check("poi la luna respira", not c.tenuta)
-	s.comincia()
-	check("una volta sola", not s.in_corso)
 	var alta := 0.0
 	for i in 420:
 		await get_tree().process_frame

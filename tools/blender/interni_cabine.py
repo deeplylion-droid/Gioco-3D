@@ -3,7 +3,9 @@ Uso: /home/user/tools/blender-venv/bin/python tools/blender/interni_cabine.py   
 Coordinate di ambienti1_build.py: combacia con corridoio, spogliatoi e stanzino.
   corridoio  x -1,7..-0,2  y 0,6..12,9  h 2,25     si entra dalla porta stagna (x 0, y 0,8-1,8)
   cabina     x 0..2,8      y 6,6..10,2  h 2,25     dietro la porta storta (est, y 7,4)
-  biancheria x 0..2,8      y 11,4..12,9 h 2,25     dal corridoio (y 11,55-12,45) alle docce (x 2,8, y 11,7-12,6)"""
+  biancheria x 0..2,8      y 11,4..12,9 h 2,25     dal corridoio (y 11,55-12,45); in fondo l'armadio della biancheria
+Dietro il muro in fondo ci sono le docce degli spogliatoi, quelle della 0.6.1: lì non c'è nessuna porta, e la biancheria è un vicolo. La
+loro presa d'aria (tools/interni/accorcia_condotto.py) finisce dentro l'armadio."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
@@ -23,7 +25,6 @@ ANIMALI = {('W', 3.0): 'granchio', ('W', 5.2): 'pesce', ('W', 7.4): 'stella', ('
 CAB = (0.0, 6.6, 2.8, 10.2)
 BIA = (0.0, 11.4, 2.8, 12.9)
 VARCO_BIA = (11.55, 12.45, 2.03)
-VARCO_DOCCE = (11.70, 12.60, 2.03)
 VARCO_SCAFO = (0.80, 1.80, 2.05)
 
 
@@ -372,6 +373,7 @@ def grandi(bx0, bx1, ya, yb):
 # ------------------------------------------------------------------ la biancheria
 def biancheria(M):
     x0, y0, x1, y1 = BIA
+    x1 -= 0.012         # (il muro delle docce finisce proprio a 2,8: la lamiera ci sta davanti, non dentro)
     C = K.Mucchio('biancheria')
     W, E, S, N = K.Parete('W', x0), K.Parete('E', x1), K.Parete('S', y0), K.Parete('N', y1)
     # muri di ferro bianco: è una stanza di servizio
@@ -388,16 +390,15 @@ def biancheria(M):
                     C.parete_scatola('pelle_ferro_piatto', par, uu, uu + 0.05, 0, 0.018, 0, za + 0.05, 0.004, (0, 0.2, 0.35, 0))
                 C.parete_scatola('pelle_ferro_piatto', par, a, b, 0, 0.018, za, za + 0.05, 0.004, (0, 0.2, 0.35, 0))
             u = b
-    liscio(W, y0, y1, [VARCO_BIA]); liscio(E, y0, y1, [VARCO_DOCCE]); liscio(S, x0, x1, []); liscio(N, x0, x1, [])
+    liscio(W, y0, y1, [VARCO_BIA]); liscio(E, y0, y1, []); liscio(S, x0, x1, []); liscio(N, x0, x1, [])
     st = K.muro_dietro(S, x0, x1, CH, [], 0.12, mat=M['nero']) + K.muro_dietro(N, x0, x1, CH, [], 0.10, mat=M['nero'])
     pavimento(C, x0, y0, x1, y1, 'pelle_moquette', collide=True)
-    C.scatola('pelle_ferro_piatto', (x1, VARCO_DOCCE[0], -0.02), (x1 + 0.2, VARCO_DOCCE[1], 0.008), 0.002, (0, 0.3, 0.6, 0))
     C.scatola('pelle_moquette', (CX1, VARCO_BIA[0], -0.02), (x0, VARCO_BIA[1], 0.0), 0)
-    # le mazzette dei due varchi
-    for (xa, xb, (a, b, za)) in ((CX1, x0, VARCO_BIA), (x1, x1 + 0.2, VARCO_DOCCE)):
-        for y, s in ((a, -1), (b, 1)):
-            C.scatola('pelle_ferro_piatto', (xa, y, 0), (xb, y + s * 0.01, za), 0, (0, 0.3, 0.4, 0))
-        C.scatola('pelle_ferro_piatto', (xa, a, za), (xb, b, za + 0.01), 0, (0, 0.3, 0.4, 0))
+    # le mazzette del varco
+    a, b, za = VARCO_BIA
+    for y, s in ((a, -1), (b, 1)):
+        C.scatola('pelle_ferro_piatto', (CX1, y, 0), (x0, y + s * 0.01, za), 0, (0, 0.3, 0.4, 0))
+    C.scatola('pelle_ferro_piatto', (CX1, a, za), (x0, b, za + 0.01), 0, (0, 0.3, 0.4, 0))
     soffitto(C, x0, y0, x1, y1, CH, [])
     # scaffali a nord, fondi 40 cm: montanti di tubo bianco, ripiani di rete, e le pile
     A = K.Mucchio('biancheria_asciugamani')
@@ -419,7 +420,6 @@ def biancheria(M):
                 K.pila(A, (a + 0.025 + w * (j + 0.5), yf + prof * 0.5, z), w * 0.955, prof * 0.90, n if i + 1 < len(quote) else min(n, 3), seme=seme, storta=0.0025)
                 seme += 1
     scaffale(0.02, 1.18, 0.40, (0.16, 0.60, 1.04, 1.48, 1.90), y1)
-    scaffale(2.22, 2.78, 0.30, (0.16, 0.60, 1.04, 1.48, 1.90), y1)
     # sopra il tavolo due ripiani a muro
     scaffale(1.18, 2.22, 0.30, (1.72,), y1, da_z=1.70)
     # il tavolo da piega
@@ -430,7 +430,40 @@ def biancheria(M):
     C.scatola('pelle_ferro_piatto', (1.24, 12.46, 0.24), (2.16, 12.88, 0.26), 0.004, (0, 0.2, 0.4, 0))
     K.pila(A, (1.42, 12.67, 0.26), 0.30, 0.30, 5, seme=901); K.pila(A, (1.98, 12.67, 0.26), 0.30, 0.30, 3, seme=902)
     K.pila(A, (1.335, 12.60, 0.84), 0.19, 0.26, 2, seme=903)
-    L.col_scatola((0, 12.5, 0), (1.18, y1, 2.1)); L.col_scatola((1.18, 12.44, 0), (2.22, y1, 0.84)); L.col_scatola((2.22, 12.6, 0), (2.8, y1, 2.1))
+    # in fondo, da muro a muro: l'armadio basso, chiuso, col piano di legno; sopra, tre ripiani con le pile girate verso chi entra
+    fx, ya, yb = 2.42, y0 + 0.015, y1 - 0.015
+    C.scatola('pelle_ferro_piatto', (fx + 0.06, ya, 0.0), (x1, yb, 0.07), 0, (0, 0.4, 0.7, 0))
+    C.scatola('pelle_ferro_piatto', (fx, ya, 0.07), (x1, yb, 0.785), 0.003, (0, 0.25, 0.4, 0))
+    larga = (yb - ya) / 3
+    for i in range(3):
+        ua, ub = ya + larga * i + 0.004, ya + larga * (i + 1) - 0.004
+        C.scatola('pelle_ferro_piatto', (fx - 0.018, ua, 0.085), (fx, ub, 0.772), 0.005, (0, 0.2, 0.35, 0))
+        # la maniglia: le prime due ante si aprono una verso l'altra
+        ym = ub - 0.045 if i == 0 else ua + 0.045
+        C.cilindro('pelle_ottone', (fx - 0.042, ym, 0.56), (fx - 0.042, ym, 0.68), 0.006, 12, (0, 0.3, 0.3, 0))
+        for z in (0.575, 0.665):
+            C.cilindro('pelle_ottone', (fx - 0.042, ym, z), (fx - 0.016, ym, z), 0.005, 10, (0, 0.3, 0.3, 0))
+    C.scatola('pelle_legno', (fx - 0.03, ya - 0.012, 0.785), (x1, yb + 0.012, 0.825), 0.006, (0, 0.2, 0, 0))
+    def pila_est(cx, cy, z, larg, prof, n):
+        # (come K.pila, girata: la piega davanti guarda la porta)
+        nonlocal seme
+        r = random.Random(seme); q = -0.004
+        for i in range(n):
+            hh = 0.074 * r.uniform(0.94, 1.06)
+            K.asciugamano_piegato(A, Vector((cx + r.uniform(-1, 1) * 0.00125, cy + r.uniform(-1, 1) * 0.0025, z + q)), larg, prof, hh, -math.pi / 2 + r.uniform(-1, 1) * 0.005, seme * 31 + i)
+            q += hh * 0.97
+        seme += 1
+    for y in (ya + 0.014, (ya + yb) / 2, yb - 0.014):
+        for x in (fx + 0.064, x1 - 0.014):
+            C.cilindro('pelle_ferro_piatto', (x, y, 0.825), (x, y, 2.10), 0.012, 12, (0, 0.2, 0.35, 0))
+    w = (yb - ya - 0.05) / 4
+    for k, z in enumerate((1.16, 1.54, 1.90)):
+        C.scatola('pelle_ferro_piatto', (fx + 0.05, ya, z - 0.018), (x1, yb, z), 0.004, (0, 0.25, 0.4, 0))
+        for j in range(4):
+            pila_est(fx + 0.05 + 0.165, ya + 0.025 + w * (j + 0.5), z, w * 0.95, 0.30, (4, 3, 3)[k])
+    # sul piano, le lenzuola che aspettavano di essere messe via
+    pila_est(x1 - 0.20, ya + 0.26, 0.825, 0.34, 0.31, 3); pila_est(x1 - 0.20, ya + 0.64, 0.825, 0.34, 0.31, 2)
+    L.col_scatola((0, 12.5, 0), (1.18, y1, 2.1)); L.col_scatola((1.18, 12.44, 0), (2.22, y1, 0.84)); L.col_scatola((fx - 0.02, y0, 0), (x1, y1, 2.1))
     C.oggetto(); A.oggetto(angolo=60)
     fig = importa('figura_meta', 'figura_meta', 0.74, 'z', (1.74, 12.70, 0.84), 0)
     mano_di_spugna(fig)
