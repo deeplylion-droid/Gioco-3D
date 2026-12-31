@@ -11,6 +11,8 @@ var scala := 0.6
 var spia := true
 ## Vero: tutto disegnato svelto, come regole_guarda.gd (la partita intera coi materiali veri non sta nella memoria di quelle macchine).
 var svelto := false
+## Dove si scatta più fitto: [da, a, ogni] in secondi.
+var fitto: Array = []
 ## Si comincia a contare subito (le ripartenze guardano anche la fine del caricamento).
 var da_subito := false
 
@@ -68,7 +70,11 @@ func _process(delta: float) -> void:
 			print("RISULTATO: %d scatti, 0 falliti" % _n)
 			get_tree().quit(0)
 			return
-		if _t >= ogni and not _occupato:
+		var passo := ogni
+		for f: Array in fitto:
+			if _tempo >= float(f[0]) and _tempo < float(f[1]):
+				passo = float(f[2])
+		if _t >= passo and not _occupato:
 			_t = 0.0
 			if _tempo >= da and _tempo < a:
 				_scatta("")

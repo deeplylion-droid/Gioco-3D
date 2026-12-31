@@ -1,7 +1,7 @@
 extends "res://tests/test_strada_080.gd"
 ## La strada intera di test_strada_080, un tratto per volta, filmata da fine_guarda.gd col disegno vero vicino alla camera.
 ## Uso: fine_strada.gd <cartella> tratto=4 [modo=foto|righe] [ogni=2] [da=0 a=60: secondi di gioco del tratto] [vicino=34] [scala=0.6]
-##      [disegni=3] [preset=alto] --senza-riscaldamento
+##      [disegni=3] [preset=alto] [svelto=1] [fitto=92.9:94.6:0.2,95.3:96.3:0.15: da, a, ogni quanto] --senza-riscaldamento
 
 const GUARDA := preload("res://tests/collaudo/fine_guarda.gd")
 var o: Node
@@ -23,6 +23,8 @@ func _ready() -> void:
 	o.vicino = float(a.get("vicino", "34"))
 	o.scala = float(a.get("scala", "0.6"))
 	o.svelto = a.get("svelto", "0") == "1"
+	for x in String(a.get("fitto", "")).split(",", false):
+		o.fitto.append([float(x.get_slice(":", 0)), float(x.get_slice(":", 1)), float(x.get_slice(":", 2))])
 	o.tappa = "tratto " + String(a.get("tratto", "1"))
 	_grafica(o.modo, a.get("preset", "alto"), o.scala)
 	get_tree().root.add_child.call_deferred(o)
