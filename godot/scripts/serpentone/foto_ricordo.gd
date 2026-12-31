@@ -18,6 +18,7 @@ const DA := Vector3(0.10, 0.50, -1.35)
 const VERSO := Vector3(-0.10, 0.02, -3.0)
 const CAMPO := 40.0
 const CERATA := preload("res://shaders/serpentone/cerata_foto.gdshader")
+const CIOCCHE := preload("res://scripts/serpentone/ciocche_foto.gd")
 ## La lancia nello zaino: da che parte sta la punta, quanto sporge sopra la spalla (m), dove parte dalla spalla, quanto è grande.
 const LANCIA_SU := Vector3(0.34, 0.92, -0.20)
 const LANCIA_ALTA := 0.40
@@ -256,7 +257,7 @@ func _posa_lei(st: StrozzaTubo, corpo: Node3D, cam: Camera3D) -> void:
 	st.bersaglio = cam.global_position
 	_lei.global_position = centro
 	# il collo entra nella parete (dritta nel tubo non ci sta): davanti le scendono le sue ciocche
-	var ciocche := CioccheFoto.crea()
+	var ciocche := CIOCCHE.crea()
 	_sv.add_child(ciocche)
 	ciocche.global_transform = Transform3D(b, centro)
 	var vivo: Object = CorpoLei.di(_lei)

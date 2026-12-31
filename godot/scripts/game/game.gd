@@ -85,18 +85,16 @@ var ritardo_thread_test := 0.0
 var _richiesto_ms := {}
 
 
-## Quante scene e mesh si danno insieme al caricamento nel thread: i thread del pool meno due. Un caricamento che trova uno shader ancora
-## da compilare tiene fermo quello shader finché il pool non l'ha compilato; se tutti i thread del pool sono caricamenti che vogliono lo
-## stesso shader, nessuno resta a compilarlo e il gioco si ferma per sempre, principale compreso (docs/tecnico/thread/LEGGIMI.md, quinta
-## regola; visto il 25 dicembre con 4 thread e la cache degli shader vuota). Le altre aspettano in fila.
-var insieme := maxi(1, _thread_del_pool() - 2)
+## Quante scene e mesh si danno insieme al caricamento nel thread: uno in meno dei posti a bassa priorità del pool, che i caricamenti dividono con
+## le pipeline compilate in sottofondo. Chi carica una mesh aspetta il renderer, e il renderer (sul principale) a volte aspetta una di quelle
+## pipeline: se i posti li tengono tutti i caricamenti, nessuno la compila e il gioco si ferma per sempre (docs/tecnico/thread/LEGGIMI.md, quinta e
+## decima regola; visto il 25 dicembre con la cache degli shader vuota, e il 31 morendo nella torre con 4 thread). Le altre aspettano in fila.
+var insieme := maxi(1, mini(_thread_del_pool() - 2, _posti_bassa() - 1))
 ## Le richieste in attesa, [percorso, tipo], nell'ordine in cui sono arrivate, e quante volte è stato chiesto ogni percorso.
 var _in_fila: Array = []
 var _volte := {}
-## I percorsi della fila già dati al thread e non ancora finiti: quando (ms).
+## I percorsi della fila già dati al thread e non ancora finiti.
 var _dati := {}
-## Un file che resta in caricamento più di così non tiene più il suo posto: gli altri vanno avanti.
-const POSTO_MS := 20000
 ## Gli script delle scene si compilano prima, in un thread solo: vedi CompilaScript.
 var _compila := CompilaScript.new()
 
@@ -106,22 +104,24 @@ static func _thread_del_pool() -> int:
 	return n if n > 0 else OS.get_processor_count()
 
 
+## I posti a bassa priorità del pool, contati come fa il motore (WorkerThreadPool::init).
+static func _posti_bassa() -> int:
+	var n := _thread_del_pool()
+	return clampi(int(n * float(ProjectSettings.get_setting("threading/worker_pool/low_priority_thread_ratio", 0.3))), 1, maxi(1, n - 1))
+
+
 ## Vero per i file che possono contenere mesh e materiali: solo quelli possono aspettare uno shader.
 static func _con_shader(percorso: String, tipo: String) -> bool:
 	return tipo != "VoxelGIData" and percorso.get_extension().to_lower() in ["tscn", "scn", "glb", "gltf", "res", "tres", "obj", "mesh", "material"]
 
 
-## Quanti file si possono dare adesso al thread. Chi è in caricamento da più di [constant POSTO_MS] non tiene più il suo posto, ma un thread del
-## pool resta libero comunque: con la coda piena di pipeline (4 thread, la torre appena vista) i posti scadevano uno dopo l'altro e si arrivava a
-## 19 caricamenti insieme.
+## Quanti file si possono dare adesso al thread. (Chi carica da tanto tiene il suo posto: quando dopo 20 secondi lo cedeva, con la coda piena di
+## pipeline si arrivava a 19 caricamenti insieme.)
 func _posti() -> int:
-	var attivi := 0
 	for p: String in _dati.keys():
 		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			_dati.erase(p)
-		elif Time.get_ticks_msec() - int(_dati[p]) <= POSTO_MS:
-			attivi += 1
-	return mini(insieme - attivi, maxi(1, _thread_del_pool() - 1) - _dati.size())
+	return insieme - _dati.size()
 
 
 ## Dà al thread le richieste in fila che hanno già gli script compilati, finché ce ne stanno.
@@ -138,7 +138,7 @@ func _manda_avanti() -> void:
 		for i in int(_volte[e[0]]):
 			ResourceLoader.load_threaded_request(e[0], e[1])
 		_volte.erase(e[0])
-		_dati[e[0]] = Time.get_ticks_msec()
+		_dati[e[0]] = true
 
 
 ## Compila adesso, nel thread degli script, quello che serve a [param percorsi]: chi li chiederà uno per volta non aspetta ogni volta.

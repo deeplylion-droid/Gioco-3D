@@ -197,6 +197,10 @@ anti_aliasing/quality/screen_space_aa=2
 anti_aliasing/quality/smaa_edge_detection_threshold=0.02
 rendering_device/d3d12/max_resource_descriptors=524288
 
+[threading]
+
+worker_pool/low_priority_thread_ratio=0.5
+
 [shader_globals]
 
 lei_battito={

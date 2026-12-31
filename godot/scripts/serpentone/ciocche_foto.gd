@@ -1,4 +1,4 @@
-class_name CioccheFoto
+extends RefCounted
 ## Le ciocche che nella foto ricordo le scendono davanti al collo, dove il collo entra nella parete del tubo
 ## (l'autore, 31 dicembre: «copri leggermente dove si vede che il suo collo si infila nel tubo, mettici qualcosa davanti»).
 ## Fatte come le altre sue ciocche (Medusa_Ciocche): un nastro spesso, stretto in punta e all'attacco, UV.y dalla punta alla radice, il

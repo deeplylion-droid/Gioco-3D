@@ -2,7 +2,8 @@ extends Node
 ## Una morte, o il ritorno al titolo, coi caricamenti in fondo a una coda lenta (docs/tecnico/thread/LEGGIMI.md, nona regola). Nella 0.9.0, con 4
 ## thread, appena arrivati nella torre i file del tunnel aspettavano dietro a più di 800 pipeline: dopo 60 s la ripartenza andava avanti lo stesso
 ## e il gioco si fermava per sempre. Qui la coda la tiene ferma un tappo: Game.aspetta_caricamenti non si arrende finché il tappo c'è, finisce a file
-## arrivati, e si arrende solo se un file non avanza più anche a coda libera. E i caricamenti non occupano mai tutto il pool.
+## arrivati, e si arrende solo se un file non avanza più anche a coda libera. E i caricamenti lasciano
+## sempre un posto alle pipeline (decima regola).
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_ripartenza_coda_lenta.gd
 
 const FILE: Array[String] = ["res://assets/ambiente/sala/sala_area_bimbi.glb", "res://scenes/player/lance/lancia_c1.tscn", "res://scenes/ui/album_polaroid.tscn",
@@ -30,8 +31,7 @@ func _ready() -> void:
 ## Occupa tutti i posti a bassa priorità del pool, dove stanno anche i caricamenti.
 func _tappa() -> void:
 	_tieni = true
-	var n := Game._thread_del_pool()
-	for i in clampi(int(n * float(ProjectSettings.get_setting("threading/worker_pool/low_priority_thread_ratio", 0.3))), 1, maxi(1, n - 1)):
+	for i in Game._posti_bassa():
 		_tappi.append(WorkerThreadPool.add_task(_tappo, false, "tappo"))
 
 
@@ -71,6 +71,7 @@ func _run() -> void:
 	for f in FILE:
 		if ResourceLoader.exists(f) and not ResourceLoader.has_cached(f):
 			file.append(f)
+	check(Game._posti_bassa() >= 2, "con %d thread i posti a bassa priorità sono almeno due (%d)" % [Game._thread_del_pool(), Game._posti_bassa()])
 	check(file.size() >= 4, "file non ancora in memoria per la prova: %d" % file.size())
 	Game.prepara_gli_script(file)
 	while Game.caricamenti_in_corso():
@@ -84,13 +85,9 @@ func _run() -> void:
 	_aspetta(1.0)
 	await _pausa(3.5)
 	check(_attesa < 0.0, "dopo 3,5 s non si è arreso (il limite è 1 s da quando niente si muove più)")
-	# i posti scaduti: chi è in caricamento da troppo lascia il suo, ma un thread resta libero
-	for i in 12:
-		for f: String in Game._dati.keys():
-			Game._dati[f] = int(Game._dati[f]) - Game.POSTO_MS * 2
-		await get_tree().process_frame
+	# un posto a bassa priorità resta sempre alle pipeline, per quanto si aspetti
 	var insieme := _in_mano_ai_thread(file)
-	check(insieme <= maxi(1, Game._thread_del_pool() - 1), "coi posti scaduti i caricamenti non occupano tutto il pool (%d su %d thread)" % [insieme, Game._thread_del_pool()])
+	check(insieme <= maxi(1, Game._posti_bassa() - 1), "i caricamenti lasciano libero un posto a bassa priorità (%d su %d posti, %d thread)" % [insieme, Game._posti_bassa(), Game._thread_del_pool()])
 	await _stappa()
 	var t0 := Time.get_ticks_msec()
 	while _attesa < 0.0 and Time.get_ticks_msec() - t0 < 60000:
