@@ -1,0 +1,29 @@
+[
+ {
+  "nome": "Controllo dei varchi (il corpo del giocatore passa da ogni porta della strada; blocca la build)",
+  "id": "9ec7221865",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 16.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Controllo del cielo (dalla strada del capitolo non si vede il cielo da nessun buco; blocca la build)",
+  "id": "3f2fc62b6a",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 56.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Una texture sola per tutti i modelli che usano la stessa immagine",
+  "id": "4cbf12f153",
+  "da": "godot/tests/squadre/materiali/test_texture_comuni.gd",
+  "secondi": 3.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

@@ -1,0 +1,2 @@
+ci-posiz: esce 0 in 686 s
+   TEST: 1 verdi, 0 rossi, 11.4 minuti

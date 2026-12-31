@@ -1,0 +1,2 @@
+ci-mondo: esce 0 in 76 s
+   TEST: 3 verdi, 0 rossi, 1.3 minuti
