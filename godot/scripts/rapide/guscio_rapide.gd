@@ -375,7 +375,8 @@ func _torce() -> void:
 func _giungla() -> void:
 	# [modello, x, z, gradi, altezza, inclinazione, quanto è piantato]. Il posto e l'affondo sono calcolati una volta sulla roccia: il piede poggia
 	# tutto, e i vasi non restano sollevati dalla parte a valle
-	for q: Array in [["palma_finta", 12.7, -6.3, 20, 5.2, 0.10, 0.58], ["palma_finta", 25.6, -5.5, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
+	# (la prima è sul pendio: il vaso sta tutto sotto, dalla roccia esce solo il tronco)
+	for q: Array in [["palma_finta", 12.7, -6.3, 20, 5.8, 0.10, 1.25], ["palma_finta", 25.6, -5.5, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
 			["palma_finta", 36.3, -2.75, 40, 5.0, -0.16, 0.19], ["palma_finta", 40.3, 3.6, 300, 6.0, 0.12, 0.49], ["palma_finta", 39.6, 17.0, 10, 5.6, -0.14, 0.10], ["palma_finta", 38.3, 19.9, 160, 4.8, 0.10, 0.08],
 			["palma_finta", 8.4, 7.3, 60, 5.4, 0.12, 0.12], ["totem_tiki", 19.9, -6.2, 170, 3.3, 0.05], ["totem_tiki", 35.95, -0.65, 235, 2.9, -0.06, 0.07],
 			["fiori", 14.4, -6.4, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 41.4, 9.8, 30, 0.9, 0.0], ["fiori", 23.2, -6.1, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
