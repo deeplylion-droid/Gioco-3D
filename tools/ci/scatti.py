@@ -7,6 +7,7 @@ Una riga per lavoro, quattro campi separati da |:
 Al posto del test si può scrivere:
     ci        esegue i test dell'elenco della CI che contengono una delle parole (gli argomenti), come farebbe la build
     script    esegue uno script di godot/tests senza schermo, per esempio check_scripts.gd (il primo argomento)
+    sh        esegue uno script di shell del progetto, per esempio tools/ci/robustezza.sh 12 nuova 8
     gioco     il gioco vero, dal titolo, coi suoi argomenti (--partenza=torre --preset=basso ...: menu_principale.gd), come la prova su
               Vulkan ma dal progetto. Se resta fermo ad aspettare un caricamento, le tracce di tutti i thread (tracce_*.txt)
 In questi casi non servono immagini: conta il codice d'uscita, e i registri tornano con gli scatti.
@@ -29,7 +30,7 @@ def lavori():
         campi = [c.strip() for c in riga.split("|")]
         if len(campi) != 4 or not re.fullmatch(r"[a-z0-9_-]+", campi[0]) or campi[0] in fuori:
             sys.exit(f"::error::scatti.txt, riga {n}: servono 4 campi e un nome nuovo ({riga})")
-        if campi[2] not in ("ci", "script", "gioco") and not os.path.exists(os.path.join(RADICE, "godot", "tests", campi[2])):
+        if campi[2] not in ("ci", "script", "sh", "gioco") and not os.path.exists(os.path.join(RADICE, "godot", "tests", campi[2])):
             sys.exit(f"::error::scatti.txt, riga {n}: godot/tests/{campi[2]} non c'è")
         fuori[campi[0]] = campi[1:]
     return fuori
@@ -143,9 +144,9 @@ def esegui(nome):
     arg = [a.replace("{}", dove) for a in shlex.split(argomenti)]
     if test == "gioco":
         return gioco(dove, amb, arg)
-    if test in ("ci", "script"):
+    if test in ("ci", "script", "sh"):
         amb["REGISTRI"] = os.path.join(dove, "registri")
-        comando = (["python3", "tools/ci/test.py", "esegui", *arg] if test == "ci" else
+        comando = (["python3", "tools/ci/test.py", "esegui", *arg] if test == "ci" else ["bash", *arg] if test == "sh" else
                    ["godot", "--headless", "--path", "godot", "--script", "res://tests/" + arg[0], "--", *arg[1:]])
         inizio = time.time()
         with open(os.path.join(dove, "registro.txt"), "w", encoding="utf-8") as r:
