@@ -1,0 +1,83 @@
+[
+ {
+  "nome": "Test degli interni (corridoio, spogliatoi, stanzino)",
+  "id": "f24ec92cab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 17.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della luce viola e della nebbia della scena dello squalo",
+  "id": "53060422af",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 7.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I campioni delle squadre compilano, una cartella per volta (Vulkan software)",
+  "id": "508558c1c2",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 413.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/interni/test_cabine.gd",
+  "id": "e852bda79a",
+  "da": "godot/tests/squadre/interni/test_cabine.gd",
+  "secondi": 6.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/interni/test_squalo_corridoio.gd",
+  "id": "92b488dfda",
+  "da": "godot/tests/squadre/interni/test_squalo_corridoio.gd",
+  "secondi": 9.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Superfici: strati interi e neutri, ricette, zone, piani, spigoli",
+  "id": "118f10fff0",
+  "da": "godot/tests/squadre/materiali/test_superfici.gd",
+  "secondi": 2.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Una texture sola per tutti i modelli che usano la stessa immagine",
+  "id": "4cbf12f153",
+  "da": "godot/tests/squadre/materiali/test_texture_comuni.gd",
+  "secondi": 2.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/sala/test_shader_senza_salti.gd",
+  "id": "0bd010c5eb",
+  "da": "godot/tests/squadre/sala/test_shader_senza_salti.gd",
+  "secondi": 1.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 18.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
