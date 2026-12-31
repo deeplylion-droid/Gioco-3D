@@ -31,7 +31,8 @@ var stato := Stato.DA_RUBARE
 var _attesa := 0.0
 var lettore: LettoreTessera
 var scivolo: ScivoloPacchi
-var stanza: DepositoPremi
+## (DepositoPremi, che qui non si nomina: vedi DepositoARichiesta)
+var stanza: Node3D
 ## La zona è pronta (il deposito costruito): prima non si ruba niente.
 var pronto := false
 var _alone: OmniLight3D
@@ -129,7 +130,7 @@ func gia_ripresa() -> void:
 
 
 ## La stanza c'è: la tessera è sulla sua cassa in fondo al covo, se è stata rubata e non ancora ripresa.
-func entra(s: DepositoPremi) -> void:
+func entra(s: Node3D) -> void:
 	stanza = s
 	pronto = true
 	_metti_tessera()
@@ -146,6 +147,7 @@ func _metti_tessera() -> void:
 		return
 	_presa = Pickup.new()
 	_presa.name = "TesseraRitrovata"
+	_presa.add_to_group(Interactor.LARGHE)
 	_presa.item_id = TESSERA
 	_presa.item_name = "Keycard"
 	var f := CollisionShape3D.new()
@@ -244,8 +246,7 @@ func _ruba(p: Player) -> void:
 	_fuga = 0.0
 	_alone.visible = true
 	_alone.light_energy = 1.8
-	# l'urto alla gamba: l'occhio cede di lato e torna
-	RegiaCamera.colpo(Vector3(1, 0, 0.4), 5.0, 3.0)
+	# l'urto alla gamba
 	p.velocity += Vector3(0.9, 0, 0.5)
 	Audio.suona(&"gomma_cade", p.global_position + Vector3.UP * 0.5, 0.0)
 	Audio.suona(&"sonaglio", p.global_position + Vector3(-0.6, 0.6, 0.6), 2.0)
@@ -261,10 +262,6 @@ func _ruba(p: Player) -> void:
 	for q: Vector3 in FUGA.slice(1):
 		strada.append(q)
 	_corpo.corri(strada)
-	# (la sinistra sale con le dita chiuse su niente: squadra mani)
-	var mani := Corpo.di(GameState.player) if is_instance_valid(GameState.player) else null
-	if mani:
-		mani.tradisce.mano_vuota()
 	rubata.emit()
 
 
@@ -322,7 +319,7 @@ func _guida(p: Player, delta: float) -> void:
 	if meta > _s + 0.8 or (_ferma < 0.1 and meta > _s):
 		_s = minf(meta, _s + 5.0 * delta)
 	_ferma = 0.0 if _s > prima else _ferma + delta
-	var dove := _via(_s) + Vector3(0, DepositoPremi.PIANO + 0.45 + absf(sin(_t * 9.0)) * 0.10 * float(_s > prima), 0)
+	var dove := _via(_s) + Vector3(0, DepositoARichiesta.PIANO + 0.45 + absf(sin(_t * 9.0)) * 0.10 * float(_s > prima), 0)
 	var arrivato: bool = _s >= _lunga[-1] - 0.01
 	stanza.lume("a", dove, 1.5, CALDO, 0.0 if arrivato else 2.6 * (0.85 + 0.15 * sin(_t * 13.0)))
 	_alone.visible = not arrivato

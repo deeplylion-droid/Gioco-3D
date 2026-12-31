@@ -10,7 +10,9 @@ godot/scripts/game/game.gd | esci | load_threaded_get solo con lo stato THREAD_L
 godot/scripts/ui/menu/caricamento.gd | _entra | si chiama solo dopo lo stato THREAD_LOAD_LOADED (o con la scena già caricata da load)
 godot/scripts/game/sala_principale.gd | _process | load_threaded_get della torre solo con lo stato THREAD_LOAD_LOADED
 godot/scripts/game/sala_principale.gd | _aggiorna_sottomarino | load_threaded_get del tunnel solo con lo stato THREAD_LOAD_LOADED
-godot/scripts/game/riscaldamento_shader.gd | _scena_in_thread | aspetta a fotogrammi finché lo stato non è più THREAD_LOAD_IN_PROGRESS
+godot/scripts/game/riscaldamento_shader.gd | _nel_thread | aspetta a fotogrammi finché lo stato non è più THREAD_LOAD_IN_PROGRESS: la load_threaded_get trova il caricamento finito
+godot/scripts/game/riscaldamento_shader.gd | _run | i file dei campioni si aspettano a fotogrammi, uno dopo l'altro, finché lo stato non è più THREAD_LOAD_IN_PROGRESS; la load_threaded_get solo dopo
+godot/scripts/game/riscaldamento_shader.gd | pipeline_pronte | la wait solo dopo is_task_completed, aspettato a fotogrammi e con un tetto di tempo; il compito è vuoto (_niente)
 godot/scripts/game/riscaldamento_shader.gd | _thread_liberi | la wait solo dopo is_task_completed, aspettato a fotogrammi; il compito è vuoto (_niente): dice solo che la fila è arrivata lì
 godot/scripts/game/riscaldamento_shader.gd | _raccogli_segni | la wait solo dopo is_task_completed: un segno non ancora passato si lascia dov'è
 godot/scripts/game/riscaldamento_dopo.gd | _libero | la wait solo dopo is_task_completed; il compito è vuoto (_niente)
@@ -22,11 +24,15 @@ godot/scripts/risalita/risalita_gioco.gd | _carica_subito | (correzione del 17/1
 godot/scripts/tecnici/raccordo_a_richiesta.gd | _process | la load_threaded_get solo nel ramo THREAD_LOAD_LOADED di Game.stato_thread, aspettato a fotogrammi
 godot/scripts/show_quinte/zona_quinte.gd | _chiedi | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dopo che nessuna richiesta è più in corso (se una lo è, si torna e si riprova al fotogramma dopo)
 godot/addons/grafica/dati_gi.gd | carica | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dopo averlo aspettato a fotogrammi
-godot/scripts/ui/foto/foto_del_luogo.gd | _raccogli_compito | la wait solo dopo is_task_completed; il compito (_scrivi) lavora su un'immagine già in memoria e scrive un file, niente RenderingServer
-godot/scripts/ui/menu/precarica_sala.gd | _process | load_threaded_get solo con lo stato THREAD_LOAD_LOADED; chi sta ancora caricando si salta fino al fotogramma dopo
+godot/scripts/ui/menu/precarica_sala.gd | _raccogli | load_threaded_get solo con lo stato THREAD_LOAD_LOADED; chi sta ancora caricando si salta fino al fotogramma dopo
+godot/scripts/ui/menu/precarica_sala.gd | _scalda | la wait solo dopo is_task_completed: finché il segno non è passato si torna, e si riprova al fotogramma dopo; il compito è vuoto (_niente)
+godot/scripts/ui/menu/precarica_sala.gd | _exit_tree | la wait solo dopo is_task_completed: un segno non ancora passato si lascia dov'è, lo chiude il motore
 godot/scripts/rapide/innesto_rapide.gd | _process | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dopo che nessuna richiesta è più in corso (se una lo è, si torna)
 godot/scripts/show/zona_vasca.gd | _chiedi | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dopo che nessuna richiesta è più in corso (se una lo è, si torna)
 godot/scripts/game/anticipo_sala.gd | _process | load_threaded_get solo con lo stato THREAD_LOAD_LOADED (chi sta ancora caricando si salta); la wait solo dopo is_task_completed
 godot/scripts/game/anticipo_sala.gd | _exit_tree | la wait solo dopo is_task_completed: un calcolo ancora in corso non si aspetta
 godot/scripts/ui/menu/caricamento.gd | _process | load_threaded_get della sala solo con lo stato THREAD_LOAD_LOADED
-godot/scripts/ui/stile/disegno_pastello.gd | pronto | si arriva lì solo quando nessuno dei file è più in caricamento, e si prende solo quello con lo stato THREAD_LOAD_LOADED
+godot/scripts/interni/cabine_a_richiesta.gd | _process | load_threaded_get solo nel ramo THREAD_LOAD_LOADED di Game.stato_thread, aspettato a fotogrammi
+godot/addons/grafica/qualita_automatica.gd | _finite_le_svelte | la wait solo dopo is_task_completed, aspettato a fotogrammi e con un tetto di tempo; il compito è vuoto
+godot/scripts/risalita/deposito/deposito_premi.gd | costruisci_a_pezzi | le texture si aspettano a fotogrammi finché nessuna è più in corso, e la load_threaded_get solo con lo stato THREAD_LOAD_LOADED
+godot/scripts/game/compila_script.gd | avanti | wait_to_finish solo quando il thread non è più vivo (is_alive falso): ha già finito

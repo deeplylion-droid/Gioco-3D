@@ -8,7 +8,11 @@ extends Node3D
 const SCENA := "res://scenes/show_quinte/quinte_show.tscn"
 const RISORSE := ["res://assets/show_quinte/tutu.glb", "res://assets/show_quinte/scarpine.glb", "res://assets/show_quinte/macchina_del_sole.glb",
 	"res://assets/show_quinte/lavagna_luminosa.glb", "res://assets/show_quinte/pupazzo_polpo.glb", "res://assets/show_quinte/grancassa.glb",
-	"res://assets/show_quinte/lei_ombra.res", "res://assets/show_quinte/texture/moquette_col.jpg", "res://assets/show_quinte/texture/velluto_col.jpg"]
+	"res://assets/show_quinte/lei_ombra.res", "res://assets/models/medusa/medusa_occhio.tres", "res://assets/show_quinte/texture/moquette_col.jpg", "res://assets/show_quinte/texture/velluto_col.jpg",
+	"res://assets/show_quinte/texture/moquette_nrm.jpg", "res://assets/show_quinte/texture/velluto_nrm.jpg",
+	PezziShow.TI + "lamiera_petrolio_col.jpg", PezziShow.TI + "lamiera_petrolio_nrm.jpg", PezziShow.TI + "lamiera_petrolio_met-lamiera_petrolio_rgh.jpg",
+	PezziShow.TI + "cemento_col.jpg", PezziShow.TI + "cemento_nrm.jpg", PezziShow.TI + "cemento_met-cemento_rgh.jpg",
+	PezziShow.TI + "legno_panca_col.jpg", PezziShow.TI + "legno_panca_nrm.jpg", PezziShow.TI + "legno_panca_met-legno_panca_rgh.jpg"]
 const ZONA := &"show_quinte"
 const PORTA := Vector3(-18.6, 0.0, 39.55)
 ## Dove serve, dalle pozze (145) in poi, entro tanto dalla porta o dal teatro.
@@ -17,8 +21,12 @@ const VICINO := 34.0
 const ORDINI_DENTRO := 151
 const LONTANO := 46.0
 
+## Dove sta l'origine delle quinte nel mondo.
+const ORIGINE := Vector3(-53.5, 0.0, 30.0)
+
 static var attivo := true
-var quinte: QuinteShow
+## (QuinteShow, che qui non si nomina: si porta dietro teatro e camerini, e la sala li compilerebbe prima di aprirsi)
+var quinte: Node3D
 var _porta: Node3D
 var _chiesta := false
 var _nasce := false
@@ -37,8 +45,8 @@ func _ready() -> void:
 
 ## Tutta insieme, dietro lo schermo nero della ripartenza.
 func _subito() -> void:
-	var z := (load(SCENA) as PackedScene).instantiate() as QuinteShow
-	z.position = QuinteShow.ORIGINE
+	var z := (load(SCENA) as PackedScene).instantiate() as Node3D
+	z.position = ORIGINE
 	add_child(z)
 	quinte = z
 	AttesaZone.pronta(ZONA)
@@ -59,18 +67,17 @@ func _fai_porta() -> void:
 	for s: float in [-1.0, 1.0]:
 		for q: Vector2 in [Vector2(0.28, 0.52), Vector2(0.72, 0.52)]:
 			p.box(Vector3(0.34, 0.62, 0.014), Vector3(q.x, q.y, s * 0.03), PezziShow.assi(), &"")
+		p.tubo(Vector3(0.92, 0.98, s * 0.022), Vector3(0.92, 0.98, s * 0.045), 0.013, PezziShow.ottone())      # (il collo: senza, il pomello stava per aria)
 		p.sfera(Vector3(0.92, 0.98, s * 0.065), 0.032, PezziShow.ottone())
 	# i cardini: dallo stipite all'anta (se no l'anta sta nel vano senza toccare niente)
 	for y: float in [0.32, 1.78]:
 		p.box(Vector3(0.046, 0.12, 0.03), Vector3(-0.003, y, 0), PezziShow.ottone(), &"")
 	p.chiudi(_porta, "Anta")
-	var c := CameriniShow.new()
 	var st := PezziShow.new()
-	c._stella(st, Vector3(0.5, 1.38, -0.026), 0.17, -1.0)
-	c.free()
+	st.stella(Vector3(0.5, 1.38, -0.026), 0.17, -1.0)
 	st.chiudi(_porta, "Stella", false)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "SottoLaPorta"
 	add_child(g)
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.62, 0.28)
@@ -130,9 +137,9 @@ func _chiedi() -> void:
 			scena = q as PackedScene
 		else:
 			_tenute.append(q)
-	var z := scena.instantiate() as QuinteShow
+	var z := scena.instantiate() as Node3D
 	z.costruzione_a_pezzi = true
-	z.position = QuinteShow.ORIGINE
+	z.position = ORIGINE
 	z.visible = false
 	z.process_mode = Node.PROCESS_MODE_DISABLED
 	GameState.in_costruzione(z)

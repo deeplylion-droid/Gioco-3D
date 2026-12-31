@@ -108,6 +108,13 @@ float sup_hash(vec2 p) {
 	return fract((p.x + p.y) * p.x);
 }
 
+// Il livello di mip di un rumore, da quanto si sposta il punto fra un pixel e l'altro: serve anche dentro un if, dove le derivate non valgono.
+// Di taglio l'impronta di un pixel e' stretta e lunga: si prende il livello a meta' fra i due lati (al piu' due sotto quello lungo), se no le
+// macchie lontane si sfocano.
+float sup_mip(int lato, vec2 dx, vec2 dy) {
+	return max(0.5 * log2(abs(dx.x * dy.y - dx.y * dy.x) + 1e-12), log2(max(length(dx), length(dy)) + 1e-6) - 2.0) + log2(float(lato));
+}
+
 // L'altezza dal pavimento giusto (nave a piu' piani).
 float sup_altezza(float y) {
 	vec4 d = vec4(y) - piani + 0.02;
@@ -144,6 +151,45 @@ void sup_assi(vec3 n, out vec3 T, out vec3 B) {
 	}
 }
 
+// I rumori per chi parte da sup_spoglia: si possono chiedere anche dentro un if, solo dove servono.
+void sup_rumori(inout Sup s) {
+	float l = sup_mip(textureSize(rumore, 0).x, s.dx, s.dy);
+	s.n1 = textureLod(rumore, s.uv * 0.62 + 0.17, l - 0.690).r;
+	s.n2 = textureLod(rumore, s.uv * 2.9 + 0.53, l + 1.536).r;
+	s.macro = textureLod(rumore, s.uv * 0.11 + 0.4, l - 3.184).r;
+}
+
+// Senza rumori e senza bordi: per gli oggetti, che hanno le loro texture (superficie_oggetto).
+Sup sup_spoglia(vec3 p, vec3 ng, vec2 uv, vec3 vista) {
+	Sup s;
+	s.p = p;
+	s.ng = ng;
+	s.uv = uv;
+	s.dx = dFdx(uv);
+	s.dy = dFdy(uv);
+	s.px = max(length(s.dx), length(s.dy));
+	s.dist = length(vista);
+	s.vert = 1.0 - smoothstep(0.55, 0.75, abs(ng.y));
+	s.alt = sup_altezza(p.y);
+	s.mem = texture(memoria, (mem_da_mondo * vec4(p + ng * 0.03, 1.0)).xyz);
+	s.n1 = 0.5;
+	s.n2 = 0.5;
+	s.macro = 0.5;
+	s.dv = 9.0;
+	s.dc = 9.0;
+	s.smusso = vec3(0.0);
+	s.alb = vec3(0.5);
+	s.rgh = 0.5;
+	s.met = 0.0;
+	s.cav = 1.0;
+	s.h = 0.5;
+	s.n = vec2(0.0);
+	s.emi = vec3(0.0);
+	s.bagnato = 0.0;
+	s.solco = 0.0;
+	return s;
+}
+
 // p, ng nel mondo; uv in metri con v in giu'; bordi = CUSTOM0 (xyz distanze, w 1 se ci sono); vista = VERTEX; nv = NORMAL
 Sup sup_nuova(vec3 p, vec3 ng, vec2 uv, vec4 bordi, vec3 vista, vec3 nv, mat4 da_vista) {
 	Sup s;
@@ -157,9 +203,7 @@ Sup sup_nuova(vec3 p, vec3 ng, vec2 uv, vec4 bordi, vec3 vista, vec3 nv, mat4 da
 	s.vert = 1.0 - smoothstep(0.55, 0.75, abs(ng.y));
 	s.alt = sup_altezza(p.y);
 	s.mem = texture(memoria, (mem_da_mondo * vec4(p + ng * 0.03, 1.0)).xyz);
-	s.n1 = texture(rumore, uv * 0.62 + 0.17).r;
-	s.n2 = texture(rumore, uv * 2.9 + 0.53).r;
-	s.macro = texture(rumore, uv * 0.11 + 0.4).r;
+	sup_rumori(s);
 	s.dv = 9.0;
 	s.dc = 9.0;
 	s.smusso = vec3(0.0);
@@ -321,6 +365,10 @@ void sup_mazzo(inout Sup s, float carte, vec3 seconda, vec3 fuga_col, float mezz
 
 // IL MARE: ferro dove l'acqua lo tocca, colature con una sorgente, calcare. Solo dove lo dice la memoria e sugli spigoli.
 void sup_mare(inout Sup s) {
+	// lungo il muro e in altezza, e quanto si spostano fra un pixel e l'altro
+	vec2 m = vec2(s.uv.x, s.alt);
+	vec2 mx = dFdx(m);
+	vec2 my = dFdy(m);
 	float dove = s.mem.g * forza_ferro * (0.60 + 0.30 * s.solco + 0.25 * smoothstep(0.20, 0.0, s.dc));
 	// (da lontano lo spigolo consumato sta sotto un pixel: si spegne invece di sfarfallare)
 	float w = usura * (1.5 * max(s.mem.b, s.mem.g) + 1.3 * smoothstep(0.48, 0.66, s.n1)) + 1e-5;
@@ -328,11 +376,19 @@ void sup_mare(inout Sup s) {
 	if (ferro_sparso > 0.0) {
 		// sui muri la ruggine e' scesa con l'acqua: veli larghi e lunghi, senza bordo. Per terra la vernice l'hanno
 		// consumata i passi: isole grandi, col bordo, e sotto il ferro
-		float vela = texture(rumore, vec2(s.uv.x * 0.42 + 0.03 * s.n1, s.alt * 0.075 + 0.31)).r;
-		float fine_v = texture(rumore, vec2(s.uv.x * 1.9, s.alt * 0.16 + 0.7)).r;
-		float muro = smoothstep(0.32, 0.60, vela * 0.62 + fine_v * 0.20 + s.n1 * 0.18) * s.vert;
-		float isole = texture(rumore, s.uv * 0.27 + 0.61).r * 0.60 + s.n1 * 0.28 + s.n2 * 0.12;
-		float terra = smoothstep(0.38, 0.52, isole) * smoothstep(0.5, 0.8, s.ng.y);
+		float muro = s.vert;
+		if (muro > 0.0) {
+			vec2 k = vec2(0.42, 0.075);
+			float vela = textureLod(rumore, vec2(s.uv.x * 0.42 + 0.03 * s.n1, s.alt * 0.075 + 0.31), sup_mip(textureSize(rumore, 0).x, mx * k, my * k)).r;
+			k = vec2(1.9, 0.16);
+			float fine_v = textureLod(rumore, vec2(s.uv.x * 1.9, s.alt * 0.16 + 0.7), sup_mip(textureSize(rumore, 0).x, mx * k, my * k)).r;
+			muro *= smoothstep(0.32, 0.60, vela * 0.62 + fine_v * 0.20 + s.n1 * 0.18);
+		}
+		float terra = smoothstep(0.5, 0.8, s.ng.y);
+		if (terra > 0.0) {
+			float isole = textureLod(rumore, s.uv * 0.27 + 0.61, sup_mip(textureSize(rumore, 0).x, s.dx * 0.27, s.dy * 0.27)).r * 0.60 + s.n1 * 0.28 + s.n2 * 0.12;
+			terra *= smoothstep(0.38, 0.52, isole);
+		}
 		s.alb = mix(s.alb, s.alb * vec3(0.92, 0.58, 0.40), ferro_sparso * max(muro, terra * 0.7));
 		s.rgh = mix(s.rgh, 0.80, ferro_sparso * muro * 0.6);
 		dove = max(dove, ferro_sparso * max(muro * 0.42, terra * 1.25));
@@ -344,17 +400,29 @@ void sup_mare(inout Sup s) {
 		float labbro = smoothstep(so - 0.045, so - 0.004, q) * (1.0 - stacco);
 		float marcio = smoothstep(so + 0.03, so + 0.13, q);
 		float alone = smoothstep(so - 0.16, so, q) * (1.0 - stacco);
-		vec4 a1 = textureGrad(bib_a, vec3(s.uv + 0.2, float(strato_sotto)), s.dx, s.dy);
-		vec4 b1 = textureGrad(bib_b, vec3(s.uv + 0.2, float(strato_sotto)), s.dx, s.dy);
-		vec4 a2 = textureGrad(bib_a, vec3(s.uv * 1.1, float(strato_ferro)), s.dx * 1.1, s.dy * 1.1);
-		vec4 b2 = textureGrad(bib_b, vec3(s.uv * 1.1, float(strato_ferro)), s.dx * 1.1, s.dy * 1.1);
 		s.alb = mix(s.alb, s.alb * vec3(0.84, 0.70, 0.55), alone * 0.5);
 		s.alb = mix(s.alb, s.alb * 1.12, labbro * 0.7);
-		s.alb = mix(s.alb, mix(a1.rgb * tinta_sotto, a2.rgb * tinta_ferro, marcio) * 4.673, stacco);
-		s.n = mix(s.n, mix(b1.rg, b2.rg, marcio) * 2.0 - 1.0, stacco);
-		s.rgh = mix(s.rgh, mix(b1.b, b2.b, marcio), stacco);
-		s.cav = mix(s.cav, b2.a, marcio) * mix(1.0, 0.72, stacco * (1.0 - smoothstep(so + 0.012, so + 0.05, q)));
-		s.met = mix(s.met, 0.2 * step(0.5, float(strato_ferro == 1)), stacco * (1.0 - marcio));
+		// (quello che c'e' sotto si legge solo dove la vernice si e' staccata; il marcio comincia quando e' gia' staccata tutta, e quasi
+		// ovunque ce n'e' uno solo dei due)
+		if (stacco > 0.0) {
+			vec4 a1 = vec4(0.0);
+			vec4 b1 = vec4(0.0);
+			vec4 a2 = vec4(0.0);
+			vec4 b2 = vec4(0.0);
+			if (marcio < 1.0) {
+				a1 = textureGrad(bib_a, vec3(s.uv + 0.2, float(strato_sotto)), s.dx, s.dy);
+				b1 = textureGrad(bib_b, vec3(s.uv + 0.2, float(strato_sotto)), s.dx, s.dy);
+			}
+			if (marcio > 0.0) {
+				a2 = textureGrad(bib_a, vec3(s.uv * 1.1, float(strato_ferro)), s.dx * 1.1, s.dy * 1.1);
+				b2 = textureGrad(bib_b, vec3(s.uv * 1.1, float(strato_ferro)), s.dx * 1.1, s.dy * 1.1);
+			}
+			s.alb = mix(s.alb, mix(a1.rgb * tinta_sotto, a2.rgb * tinta_ferro, marcio) * 4.673, stacco);
+			s.n = mix(s.n, mix(b1.rg, b2.rg, marcio) * 2.0 - 1.0, stacco);
+			s.rgh = mix(s.rgh, mix(b1.b, b2.b, marcio), stacco);
+			s.cav = mix(s.cav, b2.a, marcio) * mix(1.0, 0.72, stacco * (1.0 - smoothstep(so + 0.012, so + 0.05, q)));
+			s.met = mix(s.met, 0.2 * step(0.5, float(strato_ferro == 1)), stacco * (1.0 - marcio));
+		}
 	}
 	float acqua = max(s.mem.r * forza_acqua, sup_velo(s.p, s.ng, s.px));
 	if (acqua > 0.015) {
@@ -362,8 +430,15 @@ void sup_mare(inout Sup s) {
 		vec3 asse;
 		vec3 su_muro;
 		sup_assi(s.ng, asse, su_muro);
-		float x = s.uv.x + giu * sup_pende(asse);
-		float c = texture(colature, vec2(x * 0.62 + 0.012 * s.n1, giu * 0.13)).r;
+		float pende = sup_pende(asse);
+		float x = s.uv.x + giu * pende;
+		vec2 dax = vec2(mx.x + mx.y * pende, mx.y);
+		vec2 day = vec2(my.x + my.y * pende, my.y);
+		// (per terra l'acqua non cola: niente da leggere)
+		float c = 0.5;
+		if (s.vert > 0.0) {
+			c = textureLod(colature, vec2(x * 0.62 + 0.012 * s.n1, giu * 0.13), sup_mip(textureSize(colature, 0).x, dax * vec2(0.62, 0.13), day * vec2(0.62, 0.13))).r;
+		}
 		float cola = s.vert * smoothstep(0.78 - acqua * 0.34, 1.02 - acqua * 0.34, c * 0.72 + s.n1 * 0.28) * smoothstep(0.03, 0.30, acqua);
 		s.alb = mix(s.alb, s.alb * mix(vec3(0.66, 0.60, 0.50), vec3(0.64, 0.42, 0.27), clamp(s.mem.g * 1.3, 0.0, 1.0)), cola * 0.5);
 		// il calcare: una riga secca dove l'acqua si e' fermata
@@ -371,11 +446,14 @@ void sup_mare(inout Sup s) {
 		float calc = smoothstep(0.030, 0.004, abs(riva - 0.27)) * smoothstep(0.45, 0.65, s.n2 * 0.55 + s.h * 0.45);
 		s.alb = mix(s.alb, vec3(0.42, 0.41, 0.385), calc * 0.16);
 		s.rgh = mix(s.rgh, 0.88, calc * 0.5);
-		float corre = texture(colature, vec2(x * 1.9 + 0.37, giu * 0.20 + sup_tempo() * 0.05)).r;
 		float um = smoothstep(0.34, 0.80, acqua + (c - 0.5) * 0.5 * s.vert);
-		float rivolo = s.vert * smoothstep(0.66, 0.80, corre) * smoothstep(0.35, 0.70, acqua);
+		float rivolo = s.vert * smoothstep(0.35, 0.70, acqua);
+		if (rivolo > 0.0) {
+			float corre = textureLod(colature, vec2(x * 1.9 + 0.37, giu * 0.20 + sup_tempo() * 0.05), sup_mip(textureSize(colature, 0).x, dax * vec2(1.9, 0.20), day * vec2(1.9, 0.20))).r;
+			rivolo *= smoothstep(0.66, 0.80, corre);
+			s.n.x += (corre - 0.70) * rivolo * 1.6;
+		}
 		s.bagnato = max(s.bagnato, max(um * 0.55, rivolo));
-		s.n.x += (corre - 0.70) * rivolo * 1.6;
 	}
 }
 
@@ -422,7 +500,7 @@ void sup_mani(inout Sup s) {
 	if (m < 0.01) {
 		return;
 	}
-	m *= smoothstep(0.10, 0.50, s.n1 * 0.5 + 0.5 * texture(rumore, vec2(s.uv.x * 0.45, s.uv.y * 3.1)).r);
+	m *= smoothstep(0.10, 0.50, s.n1 * 0.5 + 0.5 * textureLod(rumore, vec2(s.uv.x * 0.45, s.uv.y * 3.1), sup_mip(textureSize(rumore, 0).x, s.dx * vec2(0.45, 3.1), s.dy * vec2(0.45, 3.1))).r);
 	s.rgh = mix(s.rgh, 0.17, m * 0.8);
 	s.alb = mix(s.alb, s.alb * vec3(0.90, 0.86, 0.79), m * 0.5);
 	s.n *= 1.0 - 0.6 * m;

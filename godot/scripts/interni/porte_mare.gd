@@ -27,6 +27,7 @@ class Porta:
 	var corpo: CollisionObject3D
 	var angolo := 0.0         # gradi, adesso
 	var chiusa := true
+	var ombra: MeshInstance3D    # chi fa ombra al suo posto (_ombra_ferma)
 
 var porte: Array[Porta] = []
 var respiri := 0
@@ -54,6 +55,7 @@ func prepara(radice: Node3D) -> void:
 		p.verso = signf(Vector3.UP.cross(braccio).x) * (1.0 if p.est else -1.0)
 		p.centro = p.riposo * bb.get_center()
 		p.corpo = _corpo(p.nodo, bb)
+		p.ombra = _ombra_ferma(n as MeshInstance3D)
 		porte.append(p)
 	porte.sort_custom(func(a: Porta, b: Porta) -> bool: return a.nodo.position.z > b.nodo.position.z)
 	for i in porte.size():
@@ -61,6 +63,28 @@ func prepara(radice: Node3D) -> void:
 		if porte[i].storta:
 			_maniglia(porte[i])
 	add_to_group(&"persist")
+
+
+## Un'anta che segue il mare non sta mai ferma, e la sua ombra farebbe rifare a ogni fotogramma quella di tutte le lampade vicine: al posto
+## suo fa ombra una copia che resta chiusa.
+func _ombra_ferma(m: MeshInstance3D) -> MeshInstance3D:
+	var c := MeshInstance3D.new()
+	c.name = String(m.name) + "_ombra"
+	c.mesh = m.mesh
+	c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	c.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	m.get_parent().add_child(c)
+	c.transform = m.transform
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return c
+
+
+## La storta, quando si è aperta, resta ferma: da lì in poi l'ombra è la sua, e dal vano passa la luce della cabina.
+func _ombra_sua(p: Porta) -> void:
+	if p and p.ombra:
+		p.ombra.queue_free()
+		p.ombra = null
+		(p.nodo as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 func _corpo(n: Node3D, bb: AABB) -> CollisionObject3D:
@@ -82,6 +106,7 @@ func _corpo(n: Node3D, bb: AABB) -> CollisionObject3D:
 func _maniglia(p: Porta) -> void:
 	_usa = Interactable.new()
 	_usa.name = "ApriStorta"
+	_usa.add_to_group(Interactor.LARGHE)
 	_usa.prompt = "Apri"
 	_usa.enabled = false
 	var cs := CollisionShape3D.new()
@@ -109,6 +134,7 @@ func spalanca() -> void:
 	if _usa:
 		_usa.enabled = false
 	_libera_vano()
+	_ombra_sua(porta_storta())
 	_suona(porta_storta(), &"porta_aperta", -10.0, 1.15)
 
 
@@ -180,6 +206,7 @@ func _guarda_storta(g: float, giocatore: Node3D) -> void:
 	if (contro and d > 1.5 and d < 5.0) or (_oltre and avanti > 1.5):
 		stato = 1
 		_ferme = FERME
+		_ombra_sua(p)
 		if _usa:
 			_usa.enabled = true
 		storta_aperta.emit()
@@ -202,6 +229,7 @@ func load_state(d: Dictionary) -> void:
 		_usa.enabled = stato == 1
 	var p := porta_storta()
 	if p and stato > 0:
+		_ombra_sua(p)
 		p.angolo = STORTA if stato == 1 else SPALANCATA
 		if stato == 2:
 			_libera_vano()

@@ -33,13 +33,22 @@ func guarda(q: Vector3) -> void:
 	p.look_at_point(q)
 
 
+## Il centro della forma di una cosa, nel mondo: l'origine del nodo a volte sta altrove (un cassetto ce l'ha in fondo).
+static func centro_di(cosa: Node3D) -> Vector3:
+	for c in cosa.get_children(true):
+		var cs := c as CollisionShape3D
+		if cs and cs.shape and not cs.disabled:
+			return cs.global_transform * cs.shape.get_debug_mesh().get_aabb().get_center()
+	return cosa.global_position
+
+
 ## Preme E guardando [param cosa], finché [param fatto] non è vera (chi gioca ci riprova), al più [param volte].
 func usa(cosa: Node3D, fatto: Callable, volte := 3, pausa := 60) -> bool:
 	for k in volte:
 		if fatto.call():
 			return true
 		if cosa and is_instance_valid(cosa):
-			guarda((cosa as Interactable).centro() if cosa is Interactable else cosa.global_position)
+			guarda(centro_di(cosa))
 		await passi(4)
 		Input.action_press(&"interact")
 		await passi(2)
@@ -75,10 +84,13 @@ func cammina(t: Vector3, secondi := 15.0, vicino := 0.3) -> bool:
 		if p == null:
 			break
 		var d := t - p.global_position
-		if Vector2(d.x, d.z).length() < vicino:
+		var quanto := Vector2(d.x, d.z).length()
+		if quanto < vicino:
 			arrivato = true
 			break
 		p.set_look(atan2(-d.x, -d.z), 0.0)
+		# (per fermarsi in un punto preciso si va piano nell'ultimo passo: di slancio ci si gira intorno, e dall'isola si cadeva)
+		Input.action_press(&"move_forward", 0.5 if vicino < 0.2 and quanto < 0.6 else 1.0)
 		await chi.get_tree().physics_frame
 		if i % 60 == 59 and p:
 			fermo = fermo + 1 if p.global_position.distance_to(prima) < 0.05 else 0
@@ -122,24 +134,19 @@ func contro_chi() -> String:
 	return ", contro " + ", ".join(nomi.keys()) if not nomi.is_empty() else ""
 
 
-## Lo zaino-pompa sulla rastrelliera: il primo E tira il fiocco, il secondo lo prende.
+## Lo zaino-pompa sulla rastrelliera: una E.
 func prendi_zaino(sala: Node) -> void:
 	var z := sala.find_children("*", "PackPickup", true, false)
 	if z.is_empty():
 		check.call(false, "nello stanzino non c'è lo zaino-pompa")
 		return
 	var preso := func() -> bool: return p.water_pack.equipped and p.has_item(&"zaino_pompa")
-	var regalo := (z[0] as Node).get_node_or_null(^"../../Regalo") as Interactable
-	if regalo and regalo.enabled:
-		await usa(regalo, func() -> bool: return not is_instance_valid(regalo) or not regalo.enabled, 2, 150)
-		await finche(func() -> bool: return is_instance_valid(z[0]) and (z[0] as Interactable).enabled, 4.0)
 	await passi(30)
 	await usa(z[0] as Node3D, preso, 3, 150)
 	if not preso.call():
 		var o := z[0] as Interactable
-		print("  (diagnosi: regalo %s, zaino acceso %s, gesto in corso %s, centro %s, occhi %s, mano su %s)" % [regalo.enabled if regalo else "-", o.enabled,
-				Corpo.di(p).gesti.in_corso, o.centro(), p.get_eye_position(), p.interactor._find_target()])
-	check.call(preso.call(), "nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in %s, la mano su %s)" % [
+		print("  (diagnosi: zaino acceso %s, posto %s, occhi %s, mira su %s)" % [o.enabled, o.global_position, p.get_eye_position(), p.interactor._find_target()])
+	check.call(preso.call(), "nello stanzino si prende lo zaino-pompa (in %s, la mano su %s)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
 
 
@@ -161,7 +168,7 @@ func deposito(sala: Node) -> void:
 	check.call(absf(p.global_position.y - DepositoPremi.PIANO) < 0.1, "giù per lo scivolo dei pacchi, in piedi nel deposito (%s)" % p.global_position.snapped(Vector3.ONE * 0.01))
 	await vai("il canyon e la sala fino alla parete dei premi", [Vector3(-26.1, 0, 28.8), Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0, 26.0), Vector3(-28.8, 0, 29.1),
 		Vector3(-31.4, 0, 29.2), Vector3(-32.95, 0, 28.75), Vector3(-34.4, 0, 29.2), Vector3(-35.45, 0, 29.1)])
-	var parete := d.stanza.premi
+	var parete: SalaPremi = d.stanza.premi
 	var lui := parete.parete.bambino.global_position + Vector3.UP * 0.5
 	await cammina(Vector3(-35.35, 0, clampf(lui.z, 23.6, 29.3)))
 	# (visto da vicino, ci si volta un attimo e si riguarda: i suoi occhi sono spenti)
@@ -173,7 +180,7 @@ func deposito(sala: Node) -> void:
 	await passi(200)
 	check.call(parete.risolta, "fra i peluche si trova lui guardandolo: scappa e la tenda cade")
 	await vai("nel covo", [Vector3(-35.4, 0, 26.0), Vector3(-38.6, 0, 26.0)])
-	var covo := d.stanza.covo
+	var covo: CovoDeposito = d.stanza.covo
 	var presa := covo.cassetta.get_node_or_null(^"TesseraRitrovata") as Pickup
 	if p.water_pack.tank_amount < 3.0:
 		print("  (scorciatoia: nella tanica non c'era acqua, 6 litri)")
@@ -189,7 +196,7 @@ func deposito(sala: Node) -> void:
 	await vai("mentre lei conta, fino all'argano", [Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)])
 	# (si tiene premuto finché conta; quando tace, dietro il riparo; poi si torna a girare)
 	for giro in 6:
-		guarda(d.argano.centro())
+		guarda(centro_di(d.argano))
 		await passi(4)
 		Input.action_press(&"interact")
 		check.call(await finche(func() -> bool: return d.argano.gira(), 2.0), "col tasto giù le mani prendono la ruota")

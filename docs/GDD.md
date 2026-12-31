@@ -1017,3 +1017,59 @@ L'autore ha provato la 0.8.1: «Non vedo il trailer iniziale, schermo nero e sen
 - Nessuna attesa senza un tetto, e una schermata che dura più di cinque secondi dice a che punto è.
 - I passaggi fra due pezzi giusti si provano insieme: spot, menu e velo erano provati ognuno da solo (`test_spot_si_vede.gd`).
 - Gli shader si cuociono solo per Vulkan: l'avvio sicuro non passa a DirectX 12 al primo colpo.
+
+## Il ritorno e il gioco misto (26-30 dicembre)
+
+L'autore ha provato la 0.8.x e il 26 dicembre l'ha bocciata: «hai fatto un casino, riporta tutto indietro». Il 30 dicembre ha guardato, stanza per stanza, il prima e il dopo, e ha corretto il tiro: «Le stanze che ti ho segnato che era di aggiungere qualcosa del nuovo, in realtà mi è piaciuto il nuovo, quindi potresti tenere quasi tutto il nuovo bilanciando solo le luci […] per matchare la stessa luminosità del prima che era più buio generalmente».
+
+**Queste righe comandano** sulle sezioni della 0.7 e della 0.8 qui sopra: dove dicono cose diverse, vale questa.
+
+| Stanza | Com'è adesso | Da rinforzare |
+|---|---|---|
+| Corridoio del risveglio | nuova, col buio di prima | nebbia e vapore |
+| Spogliatoi | com'era nella 0.6.1 | |
+| Lava-piedi e tornelli | com'era nella 0.6.1 | superfici più vere |
+| Stanzino dei bagnini | com'era nella 0.6.1 | più buio |
+| Sala, appena entri | com'era nella 0.6.1 | |
+| Piscina a onde, area bimbi, sala dopo il blackout | nuove, col buio di prima | |
+| Sala pompe | nuova, col buio di prima | più buio |
+| Fiume lento, tunnel, torre | nuove, col buio di prima | |
+
+**Torna com'era nella 0.6.1**, in tutto il gioco: l'avvio, il menu, il caricamento, l'inizio («ti alzi e vedi lo squalo»), i comandi scritti a parole, la lancia col suo gesto, le morti e le prese, le regole dello zaino, i suoni di quello che c'era già.
+
+**Via per sempre:** il televisore dell'inizio, le gocce davanti agli occhi, l'omino stilizzato dei comandi, le mani del giocatore e l'animazione nuova della lancia.
+
+**Restano le zone nuove** (rapide, retro della giostra coi disegni falsi, camerini e teatro d'ombre, spettacolo, deposito dei premi, stazione nel tunnel), «da però adattare allo stile del gioco vecchio». Il teatro resta illuminato con le ombre, e i punti in cui le zone si attaccano al gioco vanno bene come sono.
+
+**Le altre risposte del 30 dicembre.**
+- Quanto più buio: come prima, né meno né di più.
+- Vignettatura: sempre, leggera, e più stretta quando lei è vicina.
+- Effetti da fargli vedere: la polvere nella luce e le ombre più vere.
+- Rapide: prima il tramonto che muore, poi, quando il sole cade, il tramonto spento.
+
+**Le regole che ne vengono.**
+- «Mi hai schiarito tutto, cosa schiarisci?»: **non si schiarisce niente**. La luminosità di una stanza si misura contro la 0.6.1, dalle stesse camere: nero, mediana e punte entro mezzo stop. Le soglie minime di luce sul pavimento della 0.7 non valgono più.
+- Quello che gli piace non si cambia senza farglielo vedere prima, su asset veri, e avere il suo sì. Luci e colori compresi.
+- «L'ottimizzazione adesso è terribile, lagga tantissimo»: ogni zona pesa al più il 10% in più della stessa zona nella 0.6.1, e il caricamento non è più lungo.
+- Lo squalo: «dovevi creare uno scheletro epico per quello squalo e animarlo benissimo». Prima si vede in video, poi entra nel gioco.
+- Si resta su Godot («Allora tieni Godot»).
+
+**Come sono venute le stanze (31 dicembre).**
+- **Interni**: dal risveglio alla sala l'aria è quella dei locali tecnici (cielo nero, luce ambiente quasi a zero, esposizione 1,4), com'era giocando nella 0.6.1. Il corridoio nuovo ha le rosse di allora; durante la scena dello squalo ci sono solo le otto luci rosse e il viola della 0.6.1, poi sfumano in tre secondi e mezzo.
+- **Cabine**: si entra dalla porta stagna e si torna indietro da lì. Si caricano solo quando la porta si apre.
+- **Sala in due età**: chi entra vede quella della 0.6.1. Superata la vasca centrale compaiono, mai inquadrate, le cose nuove di piscina e area bimbi, e i neon si spengono uno alla volta alle spalle, a partire da quelli che non si guardano. Dal blackout è tutta quella nuova.
+- **Rapide col sole**: un tramonto che muore, che accende quello che ha davanti e lascia il resto in sagoma. Una lampada rossa o a gabbia ogni 12-15 metri, sul punto dove si va.
+- **Rapide, caduto il sole**: nero, il vulcano batte, un filo di freddo dal boccaporto. Dalla terrazza il faro caduto prova a ripartire circa ogni mezzo minuto: un secondo di rosso e si vede tutto. Mai più di tre colpi di luce al secondo; con «riduci i lampi» la luce sale e scende piano.
+- **Stazione**: una pozza di luce sola sotto la lanterna, una lampada morta, pavimento bagnato e ruggine. Il freddo viene dal mare.
+- **Camerini**: lampadine quasi tutte morte (nel corridoio ne restano due), carta a strisce umida e scollata, moquette fradicia, un neon freddo in fondo che chiama. Lo specchio ha quattro lampadine vive, una rossa bassa sta sotto il tavolo, il lampadario è solo una sagoma. Dei costumi si vedono due file, in controluce davanti a una rossa.
+- **Teatro d'ombre**: sul telo una luce e un colore per scena; quando c'è Jilly il faro prende il suo rosa. Il telo manda un filo di luce in sala, due rosse d'emergenza restano accese in platea, sulle seggioline c'è il nylon. Nel nero resta acceso il posto dove andare: le lampadine del segno dopo, o quelle in punta alla passerella. Sul palco il faro è più basso.
+- **Spettacolo nella vasca**: la luce sta sul palco. Due lavaparete, tre rosse come quelle della sala, lucernario blu, nebbia viola, sipario di velluto strappato. La tribuna è al buio: delle sagome si vede il profilo.
+- **Deposito dei premi**: una lampada storta, una rossa in fondo al canyon, un neon blu che sfarfalla a nord, metà ghirlanda morta. Dei peluche si vedono le prime file. Il rosa sale dal boccaporto ogni 31 secondi, solo quando passa Jilly.
+- **Retro della giostra**: una lampada col cappello per ogni cielo dipinto, teli macchiati e strappati agli angoli, sopra il capannone è nero. In fondo alla colonna giusta una rossa dice dove girare.
+- **Muri di teatro, vasca e deposito**: le texture delle stanze vecchie con l'acqua che cola, uno shader solo.
+- **La lancia**: aspetto, gesto e getto della 0.6.1; della 0.8 resta la mira, che va dove si guarda.
+- **Il finale** è quello del 15 novembre: il nuovo usava le mani e la foto dell'inizio, che non ci sono più. Resta in git.
+- **Lei** ha di nuovo l'aspetto approvato a ottobre (capelli, occhio, campana, nastri), sulle ossa e coi gesti nuovi. Nelle zone nuove il petto è sempre coperto.
+- **Le ombre più vere** sono state provate e tolte: non si notavano, e sulle sbarre sottili facevano il bordo seghettato.
+- **Le cose tolte** (televisore, gocce, omino, mani, icone, menu e finale nuovi, corpo nuovo di lei) non sono perse: stanno tutte intere nel tag `v0.8.2` e nella sua Release.
+

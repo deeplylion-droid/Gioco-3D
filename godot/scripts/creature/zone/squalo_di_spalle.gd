@@ -47,6 +47,7 @@ func _ready() -> void:
 		corpo.add_child(f)
 	add_child(corpo)
 	var h := WaterHitbox.new()
+	h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	h.name = "Pelle"
 	var fh := CollisionShape3D.new()
 	var ch := CapsuleShape3D.new()

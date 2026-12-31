@@ -95,6 +95,20 @@ func _run() -> void:
 		await _frames(20)
 		var e := _errori_audio(da)
 		check(e.is_empty(), "giro %d: liberate a pezzi, nessun errore dell'audio né delle luci" % (giro + 1), e)
+	# l'aria del corridoio e una bocchetta dell'acqua comandano i figli a ogni fotogramma: entrando nella torre restavano un po' senza
+	var da_aria := _errori.copia().size()
+	var aria := (load("res://addons/grafica/interni/aria_corridoio.gd") as GDScript).new() as Node3D
+	var bocchetta := WaterInlet.new()
+	for n: Node3D in [aria, bocchetta]:
+		add_child(n)
+	await _frames(5)
+	check(aria.get_child_count() >= 3 and bocchetta.get_child_count() >= 2, "l'aria del corridoio e la bocchetta hanno i loro figli")
+	for n: Node3D in [aria, bocchetta]:
+		AccensioneAPezzi.libera(n, 0.0)
+	await _frames(20)
+	check(not is_instance_valid(aria) and not is_instance_valid(bocchetta), "liberate a pezzi, non ci sono più")
+	var e_aria := _errori_audio(da_aria)
+	check(e_aria.is_empty(), "e nessuna ha comandato un figlio che non c'era più", e_aria)
 	# e la chiusura vera con le lampade ancora accese e una liberazione a pezzi a metà
 	var da_fine := _errori.copia().size()
 	var ultime := _crea()

@@ -36,7 +36,7 @@ const BANCA := 1.4
 const VASCA := 3.6
 const CONCA := 3.0
 ## Il capannone: da X0 a X1, da Z0 a Z1, alto TETTO.
-const X0 := -41.0
+const X0 := MisureStanze.FIUME_X0
 const X1 := 28.6
 const Z0 := -28.6
 const Z1 := 28.6
@@ -58,6 +58,7 @@ const MURO_APPRODO := -30.5
 const MURO_PIAZZA := 3.6
 const Z_PIAZZA_NORD := -22.2
 ## Dove finisce la fila delle transenne, davanti alla cabina dell'imbarco.
+const PILA_CIAMBELLE := Vector3(-VASCA - 1.64, 0, -VASCA - 5.6)
 const FINE_FILA := Vector3(-VASCA - 3.2, 0, -VASCA - 3.4)
 ## Le lampade calde del corridoio delle pile, dall'ingresso all'imbarco: le tre appese alle pile e le due del muro nord.
 ## Al 20% di com'erano nella 0.3.16, luce e globo, come le lampade tonde del tunnel (riscontro dell'utente sulla 0.3.19:
@@ -1142,7 +1143,7 @@ func _lampada_calda(pos: Vector3, rot_y: float, energia := 3.0, roccia: Node3D =
 
 ## Lampada d'emergenza rossa (modello Meshy + luce), che guarda verso [param verso]: [param pos] è sulla faccia
 ## del muro (o della roccia), dove la staffa si appoggia con la sua piastra.
-func _lampada_rossa(pos: Vector3, verso: Vector3, roccia: Node3D = null) -> void:
+func _lampada_rossa(pos: Vector3, verso: Vector3, roccia: Node3D = null, ombra := false) -> void:
 	var l := LampadaMuro.monta(self, pos, verso)
 	if roccia:
 		# sulla roccia la piastra non sta dove [param pos] (il centro della staffa è più su o più giù): si misura la
@@ -1154,7 +1155,10 @@ func _lampada_rossa(pos: Vector3, verso: Vector3, roccia: Node3D = null) -> void
 		var punto: Vector3 = await _su_roccia(roccia, dietro, n, LampadaMuro.PIASTRA.x * 0.5 - 0.01, LampadaMuro.PIASTRA.y * 0.5 - 0.01)
 		# (la roccia leggera ha facce grandi: fra un punto e l'altro della griglia la piastra restava a più di 5 mm, qui entra di 6)
 		l.position += n * ((punto - dietro).dot(n) + (-0.006 if ROCCIA_LEGGERA else 0.001))
-	_luce(l.position + verso.normalized() * 0.3, Color(1.0, 0.18, 0.12), 2.6, 9.0)
+	_luce(l.position + verso.normalized() * 0.3, Color(1.0, 0.18, 0.12), 2.6, 9.0, ombra)
+	if ombra:      # (la lampada non fa ombra alla sua luce: sul muro resterebbe una macchia nera)
+		for g in l.find_children("*", "GeometryInstance3D", true, false):
+			(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Porta [param l] contro la faccia vera di [param roccia], guardando lungo [param davanti]: dai vertici veri del suo retro
@@ -1535,8 +1539,6 @@ func _logica() -> void:
 	fiume.discesa = global_basis * (Vector3(0.0, 0.0, -1.4) if NANNA else Vector3(-2.6, 0.0, 0.0)) + Vector3(0.0, -GALLA + 0.05, 0.0)
 	fiume.modello_ciambella = load(DIR + "ciambella.glb")
 	fiume.seduto = LUCI_GIOSTRA
-	if LUCI_GIOSTRA:
-		fiume.modello_gambe = load("res://assets/fiume_stupore/gambe.glb")
 	# (il fiume entra coi suoi tratti, poi le paratie una per pezzo, al loro posto fra i figli: dopo i tratti, prima
 	# della ciambella. Tutto insieme era il pezzo più lungo della costruzione a pezzi, 70 ms)
 	add_child(fiume)
@@ -3181,11 +3183,12 @@ func _imbarco() -> void:
 	var sotto := 0.0
 	for i in 3:
 		await _pausa()
-		# (un metro più in là dalla riva: lì ora c'è la roccia, vedi _rocce_imbarco)
-		var ci := _metti("ciambella", Vector3(-VASCA - 2.0, 0.0, -VASCA - 5.6), i * 37.0)
+		# (un metro più in là dalla riva: lì ora c'è la roccia, vedi _rocce_imbarco; e 36 cm più in là dalla fila, dove il piede della
+		# transenna caduta entrava di 13 cm nella prima)
+		var ci := _metti("ciambella", PILA_CIAMBELLE, i * 37.0)
 		_a_terra(ci, sotto)
 		sotto = _cima(ci)
-	_ostacolo(Vector3(-VASCA - 2.0, 0, -VASCA - 5.6), 0.6, sotto)
+	_ostacolo(PILA_CIAMBELLE, 0.6, sotto)
 	# (quella della conca del bivio 1 un po' più in là: toccava la guida della chiusa; quella fra il bivio 2 e il 3 mezzo
 	# metro verso il centro del canale: entrava nella parete, controllo del 23 ottobre)
 	# (quelle lungo la strada giusta, nella conca del bivio 1, fra il bivio 2 e il 3 e all'uscita, stanno sulla riva:
@@ -3314,8 +3317,9 @@ func _approdo() -> void:
 		# il muro, accanto alla porta del personale: dal fiume si esce a piedi di qui
 		PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, APPRODO.y + 2.55), 140.0)
 	_lampada_calda(Vector3(X0, 3.0, PORTA_Z - 1.6), 90.0, 3.0)
-	if not NANNA:      # (il rosso entrava dal portale e spegneva il blu della Galleria: in fondo si vede solo la calda)
-		_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0))
+	# la rossa accanto alla porta: accende i muri e dice «si va lì». Con la Galleria fa ombra: se no attraversa il muro e ne
+	# spegne il blu
+	_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0), null, NANNA)
 	for z in ([] if LabirintoCieli.attivo else [-14.0] if NANNA else [-14.0, 14.0]):      # (il palco la porterebbe ad altezza testa)
 		_lampada_calda(Vector3(xm - 0.15, 3.0, z), -90.0, 2.5 if z < 0.0 else 0.0)
 
@@ -3328,11 +3332,12 @@ func _approdo_galleria() -> void:
 	sc.name = "Scaletta"
 	# (i corrimano stanno sull'orlo: non ci si passa attraverso)
 	_muro_box(Vector3(0.8, 0.75, 0.5), Vector3(APPRODO.x + 1.1, 0.375, 2.37), null)
-	# (col labirinto davanti alla porta scende la sua scala: la ciambella e il salvagente stanno dall'altra parte)
+	# (col labirinto davanti alla porta scende la sua scala: la ciambella sta dall'altra parte, il salvagente contro la quinta in fondo, fra la
+	# grata e la scala)
 	_a_terra(_metti("ciambella", Vector3(-31.6, 0, -2.2) if LabirintoCieli.attivo else Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
-	var xs := -36.9 if LabirintoCieli.attivo else -35.9
-	_metti("salvagente", Vector3(xs, 0, PORTA_Z - 2.7), 0.0)
-	_ostacolo(Vector3(xs, 0, PORTA_Z - 2.7), 0.5, 1.4)
+	var salva := Vector3(-37.0, 0, LabirintoCieli.Z0 + LabirintoCieli.SPESSO + 0.09) if LabirintoCieli.attivo else Vector3(-35.9, 0, PORTA_Z - 2.7)
+	_metti("salvagente", salva, 0.0)
+	_ostacolo(salva, 0.5, 1.4)
 	_metti("ciabatta", Vector3(-38.9, 0, -1.7), 200.0)
 	PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, 2.0), 140.0)
 

@@ -62,7 +62,8 @@ const ONDA_PASSA := Vector2(0.55, 1.7)
 const ONDA_FASI := [[-3.0, &"annuncio"], [0.0, &"vuoto"], [0.5, &"colpo"], [2.0, &"coda"], [6.0, &"fine"]]
 ## Le stanze che non hanno una ZonaNave loro, per nome di ZonaRegista: [forza, aria]. Le altre restano com'erano.
 const ZONE := {
-	&"risveglio": [0.25, 0.4], &"spogliatoi": [0.25, 0.45], &"stanzino": [0.25, 0.35], &"lavapiedi": [0.3, 0.45],
+	# (spogliatoi, stanzino e lava-piedi sono quelli della 0.6.1: lì la nave sta ferma, e l'aria è pulita)
+	&"risveglio": [0.25, 0.4], &"spogliatoi": [0.0, 0.0], &"stanzino": [0.0, 0.0], &"lavapiedi": [0.0, 0.0],
 	&"sala": [0.35, 0.5], &"piscina": [0.35, 0.5], &"onde": [0.3, 0.5], &"sala_pompe": [0.3, 0.6],
 	&"rapide": [0.45, 0.6], &"raccordo": [0.45, 0.5], &"fiume": [0.45, 0.6], &"disegni": [0.45, 0.45],
 	&"infermeria": [0.45, 0.4], &"pozze": [0.45, 0.45], &"scala_servizio": [0.5, 0.5], &"camerini": [0.5, 0.5],
@@ -128,6 +129,8 @@ var _fermo := false
 var _du := 0.0
 var _zone: Array[ZonaNave] = []
 var _appesi: Array[Appeso] = []
+## Da dove si guarda (Appeso: quanto si deve spostare una cosa perché si veda).
+var occhi := Vector3.ZERO
 var _vicini: Array[Appeso] = []
 var _giro_t := 0.0
 var _spinte: Array = []        # [gradi, secondi, passati]
@@ -321,6 +324,9 @@ func _process(delta: float) -> void:
 		_calcola()
 		_cerca_estremo(prima, dt)
 		_meta_t = maxf(_meta_t - dt, 0.0)
+		var cam := _camera()
+		if cam:
+			occhi = cam.global_position
 		for a in _vicini:
 			a.muovi(self, dt, _quiete)
 	else:

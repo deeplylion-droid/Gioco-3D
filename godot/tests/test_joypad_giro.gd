@@ -74,7 +74,7 @@ func _focus() -> Control:
 
 func _pulsante(radice: Node, testo: String) -> Button:
 	for b in radice.find_children("*", "Button", true, false):
-		if (b as Button).text.to_lower() == testo.to_lower():
+		if (b as Button).text == testo:
 			return b
 	return null
 
@@ -91,7 +91,8 @@ func _run() -> void:
 	GameState.snapshot = {"scene": "res://finta.tscn"}
 	await _premi(JOY_BUTTON_A)
 	var spot: Node = null
-	for i in 200:
+	var ts := Time.get_ticks_msec()      # (lo spot parte quando i thread l'hanno letto: secondi veri, non fotogrammi)
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		for n in get_tree().root.get_children():
 			if n is LettoreSpot:
@@ -216,7 +217,7 @@ func _run() -> void:
 	else:
 		check(false, "nella pausa c'è l'album delle Polaroid")
 	await _premi(JOY_BUTTON_START)
-	await _frames(30)     # (l'acqua cala in 0,28 s, e il gioco riparte a schermo libero)
+	await _frames(3)
 	check(not get_tree().paused and not overlay.visible, "Start riprende il gioco")
 
 	print("Una morte, saltata tenendo A")
@@ -226,11 +227,13 @@ func _run() -> void:
 	for n in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		if n.get_script() and String(n.get_script().resource_path).ends_with("death_sequence.gd"):
 			ds = n
-	check(ds != null and ds.find_children("*", "Label", true, false).is_empty(), "la scena di morte non scrive niente")
+	var invito := String((ds.get(&"_hint") as Label).text) if ds else ""
+	check(ds != null and invito.contains("A"), "la scena di morte dice di tenere A («%s»)" % invito)
 	var t_morte := Time.get_ticks_msec()
 	await _tieni(JOY_BUTTON_A, 3.0, func(): return not GameState.is_dying)
 	var ripartito := false
-	for i in 1200:
+	# (secondi veri, non fotogrammi: chi muore appena entrato aspetta lo script che si sta compilando)
+	while Time.get_ticks_msec() - t_morte < 20000:
 		await get_tree().process_frame
 		if not GameState.is_dying and GameState.player and is_instance_valid(GameState.player) and GameState.player != p:
 			ripartito = true
@@ -260,7 +263,8 @@ func _run() -> void:
 	await _premi(JOY_BUTTON_A)
 	var chiuso := not is_instance_valid(rc) or bool(rc.get(&"_fatto"))
 	var al_titolo := false
-	for i in 2400:
+	var t_titolo := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t_titolo < 20000:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		if s and s.scene_file_path == TITOLO:

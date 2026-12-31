@@ -100,7 +100,6 @@
 [ext_resource type="Script" path="res://scripts/game/ombre_ferme.gd" id="ombre_ferme"]
 [ext_resource type="Script" path="res://scripts/game/ritorni_sala.gd" id="ritorni_sala"]
 [ext_resource type="Script" path="res://scripts/game/muri_che_coprono.gd" id="muri_che_coprono"]
-[ext_resource type="Script" path="res://scripts/game/soglia_sala.gd" id="sala_soglia"]
 [ext_resource type="Script" path="res://scripts/game/cielo_sala.gd" id="sala_cielo"]
 [ext_resource type="Script" path="res://scripts/game/ordine.gd" id="sala_ordine"]
 [ext_resource type="Script" path="res://scripts/game/vetrate.gd" id="sala_vetrate"]
@@ -326,6 +325,7 @@ tentacoli_contro_i_muri = true
 punti_gocce = PackedVector3Array(-0.6, 0.91, 2.1600008, 0.6, 0.91, 2.1600008, 0, 1.42, 1.8700008, -0.35, 1.3, 1.8299999, 0.38, 1.28, 1.8299999, -1.48, 1, 2.1500006, 1.48, 1, 2.1500006)
 model = ExtResource("32_lfyp4")
 bell_material = ExtResource("33_sgyl4")
+ombra_fino_a = 6.5
 material_map = {
 "M_capelli": ExtResource("35_pubrr"),
 "M_ciocche": ExtResource("38_glood"),
@@ -1057,10 +1057,6 @@ script = ExtResource("ombre_ferme")
 
 [node name="Campana" type="Node3D" parent="Gioco"]
 script = ExtResource("sala_campana")
-
-[node name="SogliaSala" type="Node3D" parent="Gioco" node_paths=PackedStringArray("lampione")]
-script = ExtResource("sala_soglia")
-lampione = NodePath("../../Vasca/Sfarfallio")
 
 [node name="CieloSala" type="Node3D" parent="."]
 script = ExtResource("sala_cielo")

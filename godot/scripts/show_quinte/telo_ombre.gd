@@ -59,11 +59,11 @@ func _ready() -> void:
 	_tex = ImageTexture.create_from_image(_img)
 	materiale.set_shader_parameter(&"bagnato", _tex)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "LuceDelTelo"
 	add_child(g)
 	rimbalzo = OmniLight3D.new()
 	rimbalzo.name = "Rimbalzo"
-	rimbalzo.omni_range = 11.0
+	rimbalzo.omni_range = 12.0
 	rimbalzo.omni_attenuation = 1.0
 	rimbalzo.light_size = 1.5
 	# (niente disco bianco nell'acqua: lo specchio della fossa fa già vedere il telo vero)
@@ -75,6 +75,7 @@ func _ready() -> void:
 	rimbalzo.set_meta(&"risveglio_ignora", true)
 	g.add_child(rimbalzo)
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "BersaglioTelo"
 	bersaglio.add_child(_scatola(Vector3(LARGO, ALTO, 0.12)))
 	bersaglio.position.y = ALTO * 0.5
@@ -118,8 +119,9 @@ func rimanda(chi: StringName, colore: Color, energia: float, x := 0.0) -> void:
 	if tot > 0.003:
 		c /= tot
 		rimbalzo.light_color = Color(c.x, c.y, c.z)
-		# (senza nebbia volumetrica l'aria non rimanda niente: il telo deve bastare a far vedere le file)
-		rimbalzo.light_energy = tot * (1.0 if int(Grafica.valore("nebbia")) > 0 else 2.5)
+		# (senza nebbia volumetrica l'aria non rimanda niente: il telo deve bastare a far vedere le file. Al 40% di ogni colore, come le lampade
+		# calde che lo accendono: se no cambiando scena la sala si schiariva)
+		rimbalzo.light_energy = tot * (1.0 if int(Grafica.valore("nebbia")) > 0 else 2.5) * (1.0 if VarianteLuci.is_bianca(rimbalzo.light_color) else VarianteLuci.FATTORE_VARIANTE)
 		rimbalzo.position.x = px / tot
 
 

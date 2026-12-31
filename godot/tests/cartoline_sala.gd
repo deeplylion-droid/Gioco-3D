@@ -188,14 +188,7 @@ func metti_campana() -> void:
 	n.name = "Campana"
 	await aspetta(2)
 	n.set_process(false)
-	if soglia:
-		soglia.free()
 	if n.get(&"attiva"):
-		soglia = Node3D.new()
-		soglia.set_script(_dal_disco("res://scripts/game/soglia_sala.gd"))
-		soglia.set(&"attiva", false)
-		soglia.set(&"campana", ^"../Campana")
-		radice.add_child(soglia)
 		if ordine:
 			ordine.disfa()
 			ordine.free()
@@ -220,7 +213,6 @@ func _dal_disco(quale: String) -> GDScript:
 
 var campana: Node3D
 var cielo: Node3D
-var soglia: Node3D
 var ordine: Node3D
 
 

@@ -157,7 +157,7 @@ func _run() -> void:
 	check(int(GameState.snapshot.get("order", 0)) == 164, "checkpoint dei premi")
 
 	print("La sala dei premi")
-	var sala := d.stanza.premi
+	var sala: SalaPremi = d.stanza.premi
 	var w := sala.parete
 	check(w.peluche.size() == w.colonne * w.file and sala.piccoli._dati.size() > 100, "la parete piena, %d piccoli sugli scaffali" % sala.piccoli._dati.size())
 	check(not sala.spenta and sala._omni[0].light_energy > 1.0, "la luce è calda")

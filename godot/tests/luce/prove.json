@@ -1,0 +1,142 @@
+{
+ "interni": {
+  "polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": true
+   }
+  },
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  },
+  "senza_aria": {
+   "AriaCorridoio": {
+    "visible": false
+   }
+  },
+  "tecnici": {
+   "ambiente": {
+    "di": "tecnici"
+   }
+  },
+  "r8": {
+   "luce_emergenza_04_rossa": {
+    "energia": 8.0
+   },
+   "luce_emergenza_05_rossa": {
+    "energia": 8.0
+   }
+  },
+  "r14": {
+   "luce_emergenza_04_rossa": {
+    "energia": 14.0
+   },
+   "luce_emergenza_05_rossa": {
+    "energia": 14.0
+   }
+  }
+ },
+ "tecnici": {
+  "polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": true
+   }
+  },
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "tecnici_buio": {
+  "polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": true
+   }
+  },
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "sala": {
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "buia": {
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  },
+  "b6": {
+   "RossaBassa*": {
+    "light_energy": "x0.6"
+   }
+  },
+  "b4": {
+   "RossaBassa*": {
+    "light_energy": "x0.4"
+   }
+  },
+  "piena": {
+   "Campana": {
+    "chiama:comanda": "sotto"
+   }
+  },
+  "piena6": {
+   "Campana": {
+    "chiama:comanda": "sotto",
+    "rosa_forza": 0.4
+   },
+   "RossaBassa*": {
+    "light_energy": "x0.6"
+   }
+  }
+ },
+ "fiume": {
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "tunnel": {
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "torre": {
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "infermeria": {
+  "polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": true
+   }
+  },
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "pozze": {
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ }
+}

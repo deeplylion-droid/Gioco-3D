@@ -95,7 +95,7 @@ func _run() -> void:
 	while not AttesaZone.e_pronta(&"show_quinte") and Time.get_ticks_msec() - t0 < 120000:
 		await get_tree().process_frame
 	check(AttesaZone.e_pronta(&"show_quinte"), "la porta degli artisti è pronta")
-	var q := ris.quinte.quinte
+	var q: QuinteShow = ris.quinte.quinte
 	_f0 = Engine.get_physics_frames()
 	_prima = _f0
 	await fisica(60)
@@ -108,16 +108,21 @@ func _run() -> void:
 	p.look_at_point(Vector3(-36.6, 1.5, 45.0))
 	await fisica(50)
 	p.look_at_point(Vector3(-36.6, 1.5, 39.0))
-	check(await finche(func(): return q.camerini.specchio._giacca.fase == GemellaGiacca.Fase.ANDATA, 30.0), "il riflesso alza la mano e se ne va dai costumi")
+	check(await finche(func(): return q.camerini.specchio._passo == 4, 30.0), "ti volti, torni a guardare, e qualcuno passa fra i costumi")
 	tappa("specchio")
 	check(await cammina([Vector3(-34.0, 0, 42.6), Vector3(-34.0, 0, 44.75), Vector3(-34.0, 0, 46.3), Vector3(-40.3, 0, 46.4), Vector3(-40.8, 0, 47.0), Vector3(-42.6, 0, 47.0)]), "attraverso i costumi, nella tana")
-	check(q.camerini.specchio._giacca.fase == GemellaGiacca.Fase.DI_SPALLE, "chi torna indietro lo trova di spalle")
 	await fisica(60 * 8)
 	tappa("costumi e tana")
 	check(await cammina([Vector3(-44.6, 0, 46.55), Vector3(-46.9, 0, 46.5), Vector3(-46.9, -0.36, 44.8), Vector3(-46.0, -0.36, 41.6)]), "nella platea")
+	p.add_item(&"zaino_pompa", 1, "Zaino-pompa")
+	p.water_pack.set_equipped(true, false)
 	p.teleport(q.to_global(Vector3(0, TeatroOmbre.PLATEA + 0.03, 11.6)))
 	check(await finche(func(): return q.stato_recita == 1, 10.0), "comincia lo spettacolo d'ombre")
+	await fisica(90)
+	check(LanciaRiposta.via(p), "davanti al telo la lancia non sta in mezzo")
 	check(await finche(func(): return q.stato_recita == 2, 140.0), "e finisce")
+	await fisica(60)
+	check(p.water_pack.view_model.visible and not LanciaRiposta.via(p), "e poi torna in mano")
 	tappa("spettacolo")
 	p.teleport(Vector3(-46.0, -0.3, 41.6))
 	var g := q.regola
@@ -162,7 +167,7 @@ func _run() -> void:
 	t0 = Time.get_ticks_msec()
 	while ris.vasca_show.vasca == null and Time.get_ticks_msec() - t0 < 180000:
 		await get_tree().process_frame
-	var v := ris.vasca_show.vasca
+	var v: VascaShow = ris.vasca_show.vasca
 	check(v != null, "la vasca dello show c'è")
 	if v:
 		print("  (lo spettacolo delle quattro si salta: ha le sue prove)")

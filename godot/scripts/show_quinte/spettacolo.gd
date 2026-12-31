@@ -41,7 +41,7 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	lastra = LastraOmbre.new()
 	vista.add_child(lastra)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "LuciSpettacolo"
 	add_child(g)
 	_calda = SpotLight3D.new()
 	_calda.name = "LavagnaLuminosa"
@@ -53,7 +53,6 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	_calda.spot_angle = 60.0
 	_calda.spot_attenuation = 0.7
 	_calda.spot_angle_attenuation = 0.35
-	_calda.light_size = 0.03
 	_calda.light_volumetric_fog_energy = 0.0
 	_calda.shadow_enabled = true
 	_calda.shadow_bias = 0.04
@@ -66,6 +65,8 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	_rosa.name = "RosaDalCanale"
 	_rosa.position = Vector3(0, -0.3, -3.6)
 	_rosa.light_color = LeiOmbra.ROSA
+	# (prende l'acqua e le assi, non la stoffa: sul telo una luce sola, e un colore per scena)
+	_rosa.light_cull_mask = 0xFFFFF & ~TeloOmbre.STRATO_TELO   # strati: fuori scena (il nodo è appena nato)
 	_rosa.omni_range = 5.0
 	_rosa.light_energy = 0.0
 	_rosa.visible = false
@@ -99,15 +100,8 @@ func comincia(da := 0.0) -> void:
 	teatro.accendi_lampadine(-1, -1, 0.0, 0.0)
 	# (il campo si stringe piano: 62 gradi, poi 52)
 	RegiaCamera.campo(&"teatro_ombre", -10.0, 7.0)
-	_lancia(true)
-
-
-## Durante lo spettacolo la lancia sta appesa: davanti al telo non c'è niente di tuo.
-func _lancia(giu: bool) -> void:
-	var p := GameState.player
-	var c := Corpo.di(p) if p and is_instance_valid(p) else null
-	if c:
-		c.lancia(Corpo.Lancia.APPESA if giu else Corpo.Lancia.AUTO)
+	# (davanti al telo non c'è niente di tuo)
+	LanciaRiposta.metti(GameState.player, &"teatro_ombre")
 
 
 ## Una volta sola quando il tempo passa [param quando].
@@ -140,7 +134,8 @@ func _process(delta: float) -> void:
 	var piena := smoothstep(0.0, 0.9, t) * (1.0 - smoothstep(88.0, 91.6, t))
 	_calda.light_energy = 17.0 * piena * (0.96 + 0.04 * sin(t * 31.0))
 	var tinta := Color(1.0, 0.84, 0.58).lerp(Color(0.32, 0.50, 1.0), smoothstep(31.0, 35.0, t) * 0.9).lerp(Color(0.95, 0.42, 0.70), smoothstep(50.0, 54.0, t) * 0.8)
-	teatro.telo.rimanda(&"lavagna", tinta, 0.85 * piena)
+	# (un telo di otto metri acceso si sente in tutta la sala: le file, i muri e l'acqua prendono il colore della scena)
+	teatro.telo.rimanda(&"lavagna", tinta, 4.0 * piena)
 	if _ora(DURA, prima):
 		_fine_spettacolo()
 
@@ -156,9 +151,9 @@ func _giri() -> void:
 	if t > 88.0:
 		g = 0.65 * (1.0 - smoothstep(88.0, 91.8, t))
 	_carillon.pitch_scale = maxf(0.35 + 0.65 * g, 0.05)
-	_carillon.volume_db = linear_to_db(maxf(g, 0.0001)) - 3.0
+	_carillon.volume_db = linear_to_db(maxf(g, 0.0001)) - 3.0 + Audio.ALZA_COSE
 	if _ventola:
-		_ventola.volume_db = -14.0 if t < 91.0 else -60.0
+		_ventola.volume_db = -14.0 + Audio.ALZA_COSE if t < 91.0 else -60.0
 
 
 func _lei(prima: float) -> void:
@@ -170,7 +165,7 @@ func _lei(prima: float) -> void:
 	# dal bordo di sotto filtra rosa: non è la lampada
 	var rosa := smoothstep(49.5, 53.0, t) * (1.0 - smoothstep(88.0, 91.0, t))
 	_rosa.visible = rosa > 0.01
-	_rosa.light_energy = 2.6 * rosa * (0.8 + 0.2 * sin(t * 2.1))
+	_rosa.light_energy = 1.5 * rosa * (0.8 + 0.2 * sin(t * 2.1))
 	if _ora(50.4, prima):
 		l.solo_ombra_calda = true
 		l.altezza_fissa = -0.75
@@ -201,7 +196,7 @@ func _fine_spettacolo() -> void:
 	_calda.light_energy = 0.0
 	_rosa.visible = false
 	teatro.telo.rimanda(&"lavagna", Color.WHITE, 0.0)
-	_lancia(false)
+	LanciaRiposta.togli(GameState.player, &"teatro_ombre")
 	vista.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	lastra.modo = &"vuota"
 	lastra.occhio = 0.0

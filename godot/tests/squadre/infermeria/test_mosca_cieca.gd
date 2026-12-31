@@ -1,7 +1,6 @@
 extends Node
-## I gesti di lei nelle pozze (GestiPozze): lo specchio, la pianola, mosca cieca (fermi: 0 prese su 10; un passo: presa; il
-## rumore lontano sceglie la pozza), i sandaletti, l'applauso allo sbaglio, la mano tesa quando è risolto. E la cassaforte
-## che risponde (PozzettoInfermeria).
+## I gesti di lei nelle pozze (GestiPozze): lo specchio, la pianola, i sandaletti, l'applauso allo sbaglio, la mano tesa quando è
+## risolto; e la presa, che è quella della 0.6.1 (a portata ti prende, fermo o no). E la cassaforte che risponde (PozzettoInfermeria).
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/infermeria/test_mosca_cieca.gd
 
 const F := AcquaDiLei.Fase
@@ -112,54 +111,14 @@ func _run() -> void:
 	check(await _fase(F.CALMA, 12.0) and e.lei.prese == 0, "li lascia e torna giù")
 	check(not gesti._sandali[0].transform.is_equal_approx(prima), "e non sono più com'erano")
 
-	print("4. Mosca cieca")
-	var prese := 0
-	var tastate := 0
-	var largo := 0.0
-	for k in 10:
-		if not await _chiama(Vector3(0, 0, 3.65)):
-			continue
-		if await _fase(F.SU, 6.0) and gesti.gesto == &"cerca":
-			tastate += 1
-			if k == 1:
-				var m := (poz.get_node(^"Vetrata") as VetrataPozze).mano
-				await _secondi(1.6)
-				var te := e.to_local(g.global_position)
-				var d := m.punta.distance_to(Vector2(te.x, te.z))
-				check(m.su_di_te and m.forza > 0.95 and d < 1.6, "sul soffitto le dita della sua ombra sono sopra di te (a %.1f m)" % d)
-				check(m.polso.distance_to(m.punta) > 1.8, "ed è enorme (%.1f m dal polso alla punta)" % m.polso.distance_to(m.punta))
-				await _fase(F.CALMA, 8.0)
-				for i in 180:
-					if m.forza <= 0.0 or not m.su_di_te:
-						break
-					await get_tree().process_frame
-				check(m.forza <= 0.01 or not m.su_di_te, "torna giù, e la mano ti lascia")
-			if k == 0:
-				var a := INF
-				var b2 := -INF
-				while acqua.fase == F.SU:
-					var x := (acqua._punto.global_transform.affine_inverse() * _dita()).x
-					a = minf(a, x)
-					b2 = maxf(b2, x)
-					await get_tree().physics_frame
-				largo = b2 - a
-		if k != 1:
-			await _fase(F.CALMA, 8.0)
-		if GameState.is_dying:
-			prese += 1
-			break
-	check(largo > 0.25, "la mano spazza %.0f cm da una parte all'altra" % (largo * 100.0))
-	check(tastate == 10 and prese == 0, "fermo a 85 cm: tasta %d volte su 10 e non ti trova (%d prese)" % [tastate, prese])
+	print("4. La presa di prima")
 	await _chiama(Vector3(0, 0, 3.65))
 	await _fase(F.SU, 6.0)
-	await _secondi(0.8)
-	Input.action_press(&"move_left")
-	for i in 90:
+	for i in 120:
 		await get_tree().physics_frame
 		if GameState.is_dying:
 			break
-	Input.action_release(&"move_left")
-	check(GameState.is_dying and e.lei.prese == 1, "un passo, e ti ha trovato")
+	check(GameState.is_dying and GameState.last_death_cause == &"medusa" and e.lei.prese == 1, "fermo a 85 cm: la mano ti prende alla caviglia, come nella 0.6.1")
 	var seq: Node = GameState.get(&"_death_sequence")
 	if is_instance_valid(seq):
 		seq.free()
@@ -167,11 +126,6 @@ func _run() -> void:
 	GameState.player = g
 	g.input_enabled = true
 	await _fine_presa()
-	await _metti(Vector3(0, 0, 3.35))
-	SensoDiLei.rumore(e.to_global(Vector3(-3.6, 0.5, 0.0)), 0.9, &"lamiera", 2.0)
-	await _secondi(0.3)
-	var b := e.lei._bersaglio()
-	check(b != null and e.to_local(b.global_position).x < -2.0, "un rumore sul muro ovest, e va là (%s)" % (str(b.name) if b else "niente"))
 
 	print("5. L'applauso e la mano tesa")
 	e.lei.prima_attesa = 1000.0
@@ -216,12 +170,6 @@ func _run() -> void:
 	check(int(Audio.conteggio.get(&"lei_nocca", 0)) == 12, "una volta sola")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
-
-
-## La punta del medio di lei, nel mondo.
-func _dita() -> Vector3:
-	var sk := acqua._scheletro()
-	return sk.global_transform * sk.get_bone_global_pose(sk.find_bone("medio_3.R")).origin
 
 
 func _centro(n: Node3D) -> Vector3:

@@ -34,26 +34,23 @@ const AIUTO_GRATA := 240.0
 
 
 var _bassa := false
-var _usa_lancia := 0.0
 
 
-## Quando lei è in scena davanti a te la lancia pende: se no la copre, che sta in mezzo allo schermo. Appena spruzzi o
-## aspiri torna su, e si riabbassa due secondi e mezzo dopo.
-func _tieni_la_lancia(delta: float) -> void:
+## Quando lei è in scena davanti a te la lancia si abbassa: se no la copre, che sta in mezzo allo schermo. Appena spruzzi o
+## aspiri torna su da sola (LanciaRiposta).
+func _tieni_la_lancia() -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p):
 		_bassa = false   # (la zona nasce prima del giocatore: la posa si mette quando lui c'è)
 		return
-	_usa_lancia = maxf(_usa_lancia - delta, 0.0)
-	if Input.is_action_pressed(&"spray") or Input.is_action_pressed(&"suck"):
-		_usa_lancia = 2.5
-	var giu := _usa_lancia <= 0.0 and _da_guardare(p)
+	var giu := _da_guardare(p)
 	if giu == _bassa:
 		return
-	var c := Corpo.di(p)
-	if c:
-		c.lancia(Corpo.Lancia.APPESA if giu else Corpo.Lancia.AUTO)
-		_bassa = giu
+	_bassa = giu
+	if giu:
+		LanciaRiposta.metti(p, &"vasca_show")
+	else:
+		LanciaRiposta.togli(p, &"vasca_show")
 
 
 func _da_guardare(p: Player) -> bool:
@@ -580,8 +577,12 @@ func _su_ultima(intero: bool) -> void:
 		if not await _dopo(1.2, id): return
 		_foto()
 		return
-	# (campana, silenzio, e a 2 s lei la canta giusta: addons/audio/copioni.json)
-	Audio.copione(&"show_do", {"campana": z.campane._tubi[CampaneShow.DO], "lei": z.lei.corpo})
+	# (la campana, un secondo di silenzio, e a 2 s lei la canta giusta)
+	Audio.suona(&"nota_campana", z.campane._tubi[CampaneShow.DO], 3.0)
+	get_tree().create_timer(0.9, false).timeout.connect(func() -> void: Audio.silenzio(1.1))
+	get_tree().create_timer(2.0, false).timeout.connect(func() -> void:
+		if is_instance_valid(z) and is_instance_valid(z.lei):
+			Audio.suona(&"lei_settima_giusta", z.lei.corpo, 2.0))
 	z.lei.clip("ascolta", 0.3)
 	if not await _dopo(4.0, id): return
 	# un istante: posa il mento sulle mani e ti guarda, grande, e non c'è altro
@@ -657,7 +658,7 @@ func fase(_f: ReteShow.Fase) -> void:
 func _physics_process(delta: float) -> void:
 	if zona == null or not zona.pronta:
 		return
-	_tieni_la_lancia(delta)
+	_tieni_la_lancia()
 	_seduta()
 	if _porta_cassa:
 		var c: Node3D = zona.casse["A"]

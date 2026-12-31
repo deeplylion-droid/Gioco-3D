@@ -4,13 +4,15 @@ extends Colpo
 ## arancione e uno zaino. Alzi la lancia, la alza. Sei tu. Accanto a te un bambino con la testa a cubo tiene il tubo del tuo
 ## zaino. Ti volti: nessuno. Nell'angolo da cui ti riprende c'è una telecamera di carta, a pastello. Sul monitor il bambino
 ## saluta; neve.
-## La telecamera vede uno strato suo ([constant STRATO]): il corpo del giocatore (CorpoOmbra della squadra mani) e il bambino
-## stanno solo lì. Il monitor si ridisegna 8 volte al secondo, solo mentre lo si può guardare.
+## Il corpo del giocatore (CorpoOmbra) e il bambino stanno dove sta il giocatore, ma solo su [constant STRATO]: li vede la
+## telecamera, non i suoi occhi. Il monitor si ridisegna 8 volte al secondo, solo mentre lo si può guardare.
 
 const CORPO := "res://scripts/player/mani_corpo_ombra.gd"
 const BAMBINO := "res://scenes/creature/bambino_cubo.tscn"
 const CARTA := "res://assets/regia/telecamera_di_carta.png"
-const STRATO := 1 << 11
+## Lo strato fuori vista: non lo disegnano la camera del giocatore, i riflessi dell'acqua e le sue catture. (Era 1 << 11, che la camera del
+## giocatore disegna: per nove secondi si aveva il proprio braccio davanti agli occhi.)
+const STRATO := Strati.PREPARA
 const LATO := Vector2i(320, 240)
 const AL_SECONDO := 8.0
 const DURATA := 9.0

@@ -17,17 +17,23 @@ const FORME := {"sala_struttura_gioco": true, "QUADRO_elettrico": false, "QUADRO
 const SAGOME: Array[StringName] = [&"sbarre"]
 ## Le mesh che Posa e LookInterni interrogano coi raggi appena la sala entra.
 const TRIANGOLI := ["sala_struttura_gioco", "sala_pareti_basse", "sala_pareti_alte", "sala_pavimento", "sala_obloi", "sala_lampade",
-		"arrivo_bordi", "corridoio_statico", "scafo_ferro", "spogliatoi_statico", "spogliatoi_pelle", "stanzino_statico", "stanzino_pelle", "TURBINA_1",
+		"arrivo_bordi", "corridoio_statico", "scafo_ferro", "spogliatoi_statico", "stanzino_statico", "TURBINA_1",
 		"FILTRO_1"]
 
 var finito := false
 var _pacchetto: PackedScene
 var _chiesti: Array[String] = []
 var _tenuti: Array[Resource] = []
-var _pezzi: Array[Callable] = []
-var _lavoro := -1
-var _dopo: Callable
+## I calcoli da fare, [corsia, cosa], e quelli in corso nei thread, [compito, dopo, corsia]. Ne vanno fino a [constant INSIEME] insieme, ma chi
+## scrive nella stessa cache ([constant IN_FILA]) uno dopo l'altro, e le forme dopo i triangoli: si leggono dalle stesse mesh.
+var _pezzi: Array = []
+var _lavori: Array = []
+const INSIEME := 4
+const IN_FILA: Array[StringName] = [&"forme", &"rumori"]
 var _avviato := false
+var _con_la_sala := false
+## Quanti caricamenti insieme permette Game quando qui non si calcola niente.
+var _insieme := Game.insieme
 var _resta := 60      # fotogrammi, dopo l'ingresso
 
 
@@ -68,45 +74,101 @@ func _process(_delta: float) -> void:
 			_tenuti.append(ResourceLoader.load_threaded_get(f))
 		if Time.get_ticks_usec() - t0 > MS * 1000.0:
 			return
-	if not _chiesti.is_empty() or _pacchetto == null:
+	if not _chiesti.is_empty():
 		return
+	# (prima i calcoli che non hanno bisogno della sala, mentre lei si legge ancora)
 	if not _avviato:
 		_avviato = true
 		_elenca()
 		return
-	if _lavoro >= 0:
-		if not WorkerThreadPool.is_task_completed(_lavoro):
-			return
-		WorkerThreadPool.wait_for_task_completion(_lavoro)
-		_lavoro = -1
-		if _dopo.is_valid():
-			_dopo.call()
-	while _lavoro < 0 and not _pezzi.is_empty() and Time.get_ticks_usec() - t0 < MS * 1000.0:
-		(_pezzi.pop_front() as Callable).call()
-	finito = _lavoro < 0 and _pezzi.is_empty()
+	if _pacchetto and not _con_la_sala:
+		_con_la_sala = true
+		_elenca_sala()
+		return
+	for e: Array in _lavori.duplicate():
+		if WorkerThreadPool.is_task_completed(e[0]):
+			WorkerThreadPool.wait_for_task_completion(e[0])
+			_lavori.erase(e)
+			if (e[1] as Callable).is_valid():
+				(e[1] as Callable).call()
+	# (chi legge una mesh aspetta il filo principale, e un caricamento può aspettare una pipeline: se tenessero tutti i thread, e il filo
+	# principale aspettasse una pipeline anche lui, il gioco si fermerebbe per sempre. Con dei caricamenti in corso se ne fa uno per volta, e
+	# quelli in più tolgono posto ai caricamenti che cominciano dopo: un thread resta sempre libero)
+	var quanti := 1 if Game.caricamenti_in_corso() else clampi(_insieme, 1, INSIEME)
+	var k := 0
+	while k < _pezzi.size() and _lavori.size() < quanti and Time.get_ticks_usec() - t0 < MS * 1000.0:
+		if _aspetta(_pezzi[k][0]):
+			k += 1
+			continue
+		var p: Array = _pezzi.pop_at(k)
+		_corsia = p[0]
+		(p[1] as Callable).call()
+	Game.insieme = maxi(1, _insieme - maxi(_lavori.size() - 1, 0))
+	finito = _con_la_sala and _lavori.is_empty() and _pezzi.is_empty()
+
+
+## Vero se un calcolo della corsia [param c] non può ancora partire.
+func _aspetta(c: StringName) -> bool:
+	if c in IN_FILA and _lavori.any(func(e: Array) -> bool: return e[2] == c):
+		return true
+	return c == &"forme" and (_lavori + _pezzi).any(func(e: Array) -> bool: return e[-1 if e.size() == 3 else 0] == &"triangoli")
 
 
 ## Chi esce a metà caricamento non aspetta il calcolo in corso, che finisce da solo: fra i calcoli c'è chi crea texture, e per quelle serve
 ## il thread principale. Aspettarlo da qui poteva bloccare il gioco.
 func _exit_tree() -> void:
-	if _lavoro >= 0 and WorkerThreadPool.is_task_completed(_lavoro):
-		WorkerThreadPool.wait_for_task_completion(_lavoro)
-	_lavoro = -1
+	Game.insieme = _insieme
+	for e: Array in _lavori:
+		if WorkerThreadPool.is_task_completed(e[0]):
+			WorkerThreadPool.wait_for_task_completion(e[0])
+	_lavori.clear()
+
+
+## La corsia del calcolo che si sta facendo partire.
+var _corsia := &""
 
 
 ## Un calcolo in un thread; [param dopo] mette da parte il risultato, nel fotogramma in cui è pronto.
 func _in_thread(cosa: Callable, dopo: Callable) -> void:
-	_dopo = dopo
-	_lavoro = WorkerThreadPool.add_task(cosa, false, "AnticipoSala")
+	if OS.has_environment("CODA_TEMPI"):
+		var nuda := cosa
+		var corsia := _corsia
+		cosa = func() -> void:
+			var t := Time.get_ticks_usec()
+			nuda.call()
+			print("  anticipo %s: da %d ms, %.0f ms" % [corsia, t / 1000, (Time.get_ticks_usec() - t) / 1000.0])
+	_lavori.append([WorkerThreadPool.add_task(cosa, true, "AnticipoSala"), dopo, _corsia])
 
 
 func _elenca() -> void:
-	# (le mesh sono risorse del pacchetto, le stesse che avrà la sala: la copia fuori scena si butta subito)
+	for f: String in STATUE:
+		var st := (load(f) as PackedScene).instantiate()
+		for mi: MeshInstance3D in st.find_children("*", "MeshInstance3D", true, false):
+			if mi.mesh:
+				_pezzi.append([&"forme", _forma.bind(String(mi.name), mi.mesh, false)])
+		st.free()
+	var cuore := (load(CuorePompe.DOVE + "cuore_pompe.glb") as PackedScene).instantiate()
+	for mi: MeshInstance3D in cuore.find_children("INSEGNA*", "MeshInstance3D", true, false):
+		_pezzi.append([&"forme", _forma.bind(String(mi.name), mi.mesh, false)])
+	cuore.free()
+	_pezzi.append([&"", _carattere])
+	for v in ["Giallo", "Misto", "Blu"]:
+		var seme := AcquarioVetro.seme("/root/SalaPrincipale/Gioco/EnigmaAcquari/Acquario%s/Vetro" % v)
+		_pezzi.append([&"rumori", _in_thread.bind(RumoreTenuto.dai.bind(512, 0.06, 4, seme), Callable())])
+	_pezzi.append([&"rumori", _in_thread.bind(RumoreTenuto.dai.bind(256, 0.05, 3), Callable())])
+	_pezzi.append([&"", _lut])
+	_pezzi.append([&"", _strati])
+	for s in SAGOME:
+		_pezzi.append([&"", _in_thread.bind(SagomeLuce.dai.bind(s), Callable())])
+
+
+## I calcoli sulle mesh della sala: sono risorse del pacchetto, le stesse che avrà lei (la copia fuori scena si butta subito).
+func _elenca_sala() -> void:
 	var copia := _pacchetto.instantiate()
 	for n: String in FORME:
 		var mi := copia.find_child(n, true, false) as MeshInstance3D
 		if mi and mi.mesh:
-			_pezzi.append(_forma.bind(n, mi.mesh, FORME[n]))
+			_pezzi.append([&"forme", _forma.bind(n, mi.mesh, FORME[n])])
 	var tri := []
 	for n: String in TRIANGOLI:
 		for mi: MeshInstance3D in copia.find_children(n, "MeshInstance3D", true, false):
@@ -114,26 +176,7 @@ func _elenca() -> void:
 				tri.append(mi.mesh)
 	copia.free()
 	for m: Mesh in tri:
-		_pezzi.append(_triangoli.bind(m))
-	for f: String in STATUE:
-		var st := (load(f) as PackedScene).instantiate()
-		for mi: MeshInstance3D in st.find_children("*", "MeshInstance3D", true, false):
-			if mi.mesh:
-				_pezzi.append(_forma.bind(String(mi.name), mi.mesh, false))
-		st.free()
-	var cuore := (load(CuorePompe.DOVE + "cuore_pompe.glb") as PackedScene).instantiate()
-	for mi: MeshInstance3D in cuore.find_children("INSEGNA*", "MeshInstance3D", true, false):
-		_pezzi.append(_forma.bind(String(mi.name), mi.mesh, false))
-	cuore.free()
-	_pezzi.append(_carattere)
-	for v in ["Giallo", "Misto", "Blu"]:
-		var seme := AcquarioVetro.seme("/root/SalaPrincipale/Gioco/EnigmaAcquari/Acquario%s/Vetro" % v)
-		_pezzi.append(_in_thread.bind(RumoreTenuto.dai.bind(512, 0.06, 4, seme), Callable()))
-	_pezzi.append(_in_thread.bind(RumoreTenuto.dai.bind(256, 0.05, 3), Callable()))
-	_pezzi.append(_lut)
-	_pezzi.append(_strati)
-	for s in SAGOME:
-		_pezzi.append(_in_thread.bind(SagomeLuce.dai.bind(s), Callable()))
+		_pezzi.append([&"triangoli", _triangoli.bind(m)])
 
 
 func _forma(nome: String, m: Mesh, doppia: bool) -> void:

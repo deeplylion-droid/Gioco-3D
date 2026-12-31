@@ -44,12 +44,18 @@ const ZONE := [
 	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_fine", "parti": ["VascaShow"]},
 	# le quinte dello show (nella sala le carica ZonaQuinte, solo dalle pozze in poi): la scena da sola
 	{"scena": "res://scenes/show_quinte/quinte_show.tscn", "zona": "show_quinte"},
+	# il deposito dei premi e il labirinto dei cieli dipinti nascono da codice, a richiesta: una scena di prova li monta da soli
+	{"scena": "res://tests/squadre/scena/prova_deposito.tscn", "zona": "deposito"},
+	{"scena": "res://tests/squadre/scena/prova_labirinto.tscn", "zona": "labirinto"},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
 	# acquari davanti al portone "tutto compenetrato o fluttuante"). Si prepara lo stato ([method _prepara]) e
 	# si controllano solo le parti elencate; i casi già trovati nello stato iniziale non si ripetono.
 	# gli stati indicati dalle squadre (22 ottobre): quello che cambia più avanti nel gioco
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "interni", "stato": "interni_dopo", "parti": ["Interni"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "lei_fossa", "parti": ["Gioco/LeiSbuca"]},
+	# sala (30 dicembre): superata la vasca prendono posto palme, scivoli in alto e barchette (SalaDiPrima): chi entra non li ha
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "superata_la_vasca",
+			"parti": ["CieloSala", "30_racconto_flotta", "Sala/Dettagli"]},
 	# sala (24 dicembre): dopo il blackout qualcuno ha riordinato (OrdineSala): sdrai accatastati, pila, palma dritta, piscina piena
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
 			"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
@@ -71,10 +77,8 @@ const ZONE := [
 	# il magazzino dopo la serranda (0.8.0): il deposito dei premi non c'è più, davanti ai due vani le serrandine calate
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "magazzino_chiuso",
 			"parti": ["Tecnici/Ambienti/Raccordo/VaniChiusi"]},
-	# infermeria (0.8.0): la sedia vuota col biglietto e il quadretto (TurnoInfermeria), e il risveglio sul lettino con le
-	# seggioline intorno, l'orsetto seduto e la tenda scostata (RicoveroInfermeria)
+	# infermeria (0.8.0): la sedia vuota col biglietto e il quadretto (TurnoInfermeria)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_turno", "parti": ["Risalita/Infermeria"]},
-	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_ricovero", "parti": ["Risalita/Infermeria"]},
 	# gli oblò dei corridoi con lei dietro il vetro (ObloLei): ferma nella sua posa, coi tentacoli contro la vasca
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_oblo",
 			"parti": ["Risalita/ObloFiume", "Risalita/ObloPersonale", "Risalita/ObloServizio"]},
@@ -250,6 +254,7 @@ func _run() -> void:
 	# le stanze della Risalita sempre caricate (nascoste col giocatore lontano), come prima del 23 ottobre: nel giro
 	# iniziale il corridoio della zona del personale poggia su di loro, e lì si guarda nel giro che le mostra
 	Engine.set_meta(&"risalita_subito", true)
+	Engine.set_meta(&"cabine_subito", true)     # (se no nascono quando si apre la porta stagna: CabineARichiesta)
 	var solo := Array(OS.get_cmdline_user_args().slice(1))
 	# parte=K/N: solo i giri K, K+N, K+2N... di ZONE. La CI li fa in lavori paralleli: tutte le parti insieme sono tutti i giri
 	var parte := 0
@@ -441,11 +446,19 @@ func _prepara(stato: String) -> void:
 			for i in 30:
 				await get_tree().physics_frame
 			return
+		"superata_la_vasca":
+			for i in 5:
+				await get_tree().physics_frame
+			SalaDiPrima.vai_subito(SalaDiPrima.Tempo.PISCINA)
+			for i in 10:
+				await get_tree().physics_frame
+			return
 		"riordinato", "ritorni":
 			var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
 			# (appena nato, l'ordine guarda le luci in differita e, prima del blackout, si disfa: si aspetta che l'abbia fatto)
 			for i in 5:
 				await get_tree().physics_frame
+			SalaDiPrima.vai_subito(SalaDiPrima.Tempo.BUIO)      # (le palme, la torta: chi entra non le ha)
 			if ordine:
 				ordine.riordina()
 			if stato == "ritorni":
@@ -597,22 +610,15 @@ func _prepara(stato: String) -> void:
 			for i in 240:
 				await get_tree().physics_frame
 			return
-		"infermeria_turno", "infermeria_ricovero":
+		"infermeria_turno":
 			_mostra_risalita()
 			var sm := _radice.get_node_or_null(^"Risalita/Infermeria")
 			var sala := sm.get(&"sala_attesa") as SalaAttesa if sm else null
 			if sala == null:
 				return
 			sm.get_node(^"Interruttore").set(&"powered", true)
-			if stato == "infermeria_turno":
-				sala.call(&"_vai_via")
-				(sm.get(&"turno") as TurnoInfermeria).get(&"_biglietto").set(&"visible", true)
-			else:
-				var ric := sm.get(&"ricovero") as RicoveroInfermeria
-				sala.siedi_al_suo_posto(sm.get(&"orsetto") as Node3D)
-				sala.in_cerchio(RicoveroInfermeria.CERCHIO)
-				ric.call(&"_taglia_tenda")
-				ric.call(&"_apri_tela", 1.0)
+			sala.call(&"_vai_via")
+			(sm.get(&"turno") as TurnoInfermeria).get(&"_biglietto").set(&"visible", true)
 			for i in 30:
 				await get_tree().physics_frame
 			return

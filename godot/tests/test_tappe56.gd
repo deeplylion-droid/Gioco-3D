@@ -86,9 +86,7 @@ func _run() -> void:
 	check(doppione == null or not doppione.visible, "il coperchio doppione in cima al pozzo è nascosto")
 	check(porta_sala != null, "c'è il portello della sala")
 
-	# Lo zaino: quello dello stanzino (con gli interni), dentro il regalo da scartare, o della rastrelliera.
-	for r in level.find_children("*", "RegaloZaino", true, false):
-		(r as RegaloZaino).scarta(true)
+	# Lo zaino: quello dello stanzino (con gli interni) o della rastrelliera.
 	var picks := level.find_children("*", "PackPickup", true, false)
 	if picks.size() > 0:
 		(picks[0] as PackPickup).interact(p)
@@ -430,6 +428,10 @@ func _run() -> void:
 	await _hold(&"spray", 60)
 	check(leva.abbassata, "il getto tira giù la leva")
 	check(GameState.luci == GameState.Luci.FLASH, "tutte le luci si accendono (flash)")
+	# (i segnaposto dei modelli, migliaia di candele senza ombre: riaccesi col lampo bruciavano di bianco e di rosso tutta la sala, attraverso i muri)
+	var bruciano := level.find_children("*", "Light3D", true, false).filter(func(l: Node) -> bool:
+		return (l as Light3D).is_visible_in_tree() and (l as Light3D).light_energy > LuciRisveglio.SEGNAPOSTO)
+	check(bruciano.is_empty(), "e le lampade segnaposto dei modelli restano spente (%d accese)" % bruciano.size())
 	for pm in ris.pompe:
 		check(pm.stato == Pompa.Stato.RUGGISCE, "la pompa %s ruggisce" % pm.name)
 	await _frames(int(ris.durata_flash * 60) + 10)

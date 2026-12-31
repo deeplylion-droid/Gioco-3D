@@ -49,30 +49,20 @@ func _run() -> void:
 	for s: Dictionary in _d.scatti:
 		for v: String in s.get("imposta", {}):
 			Grafica.imposta(v, s.imposta[v])
-		if s.has("cubo") and LanternaViva.attuale:
-			LanternaViva.attuale._omni.omni_shadow_mode = OmniLight3D.SHADOW_CUBE if s.cubo else OmniLight3D.SHADOW_DUAL_PARABOLOID
 		var z := p.water_pack
 		z.set_tank_amount(0.0)
 		p.teleport(_v(s.pos), 0.0, 0.0)
 		p.look_at_point(_v(s.guarda))
 		var l := float(s.get("litri", 20.0))
 		z.set_tank_amount(l)
-		var viva := float(s.get("viva", 0.0))
-		if viva > 0.0:
-			z.set_water_mix({WaterMix.VIVA: viva / l})
-		z.pressione = 1.0
 		await _f(int(s.get("attesa", 30)))
 		var az := String(s.get("azione", ""))
 		if az != "":
 			Input.action_press(az)
 			await _f(int(s.get("tieni", 30)))
-		var lan := LanternaViva.attuale
-		if lan and viva > 0.0:
-			lan.set(&"_fase", float(s.get("batte", 0.12)))
-			await _f(1)
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(_cart.path_join(String(s.nome) + ".jpg"), 0.92)
-		print("salvato ", s.nome, " mix ", z.water_mix, " l ", z.tank_amount, " materia ", z.impatti.materia if &"impatti" in z else &"")
+		print("salvato ", s.nome, " mix ", z.water_mix, " l ", z.tank_amount)
 		if az != "":
 			Input.action_release(az)
 		await _f(8)

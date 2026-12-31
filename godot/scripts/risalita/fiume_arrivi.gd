@@ -50,6 +50,7 @@ var _loop_onda: Node
 
 func _ready() -> void:
 	_bordo = WaterHitbox.new()
+	_bordo.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	_bordo.name = "ManoSulBordo"
 	var f := CollisionShape3D.new()
 	var sf := SphereShape3D.new()

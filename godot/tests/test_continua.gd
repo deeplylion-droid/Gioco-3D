@@ -64,8 +64,6 @@ func _run() -> void:
 	await _titolo_senza_e_con()
 	var prima := true
 	for p in MenuProva.disponibili():
-		if p.has("scena"):
-			continue     # (una scena da sola, senza istantanea: il finale passo per passo)
 		var id: String = p["id"]
 		if id == "inizio" or (not solo.is_empty() and not id in solo):
 			continue
@@ -234,7 +232,8 @@ func _domanda_nuova_partita() -> void:
 	await _premi_tasto(KEY_ENTER)
 	t.call(&"nuova_partita")
 	var spot: Array = []
-	for i in 200:
+	var ts := Time.get_ticks_msec()      # (lo spot parte quando i thread l'hanno letto: secondi veri, non fotogrammi)
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		spot = get_tree().root.get_children().filter(func(n): return n is LettoreSpot)
 		if not spot.is_empty():
@@ -317,6 +316,8 @@ func _clic(c: Control, volte := 1) -> void:
 func _cancella() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_PATH))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEMPORANEO))
+	# (la copia di riserva: se resta da una prova di prima, con un salvataggio rotto Continua c'è, ed è giusto)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.RISERVA))
 
 
 func _scrivi(testo: String, percorso := GameState.SAVE_PATH) -> void:

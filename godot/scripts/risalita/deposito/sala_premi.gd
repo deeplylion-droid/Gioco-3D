@@ -18,6 +18,11 @@ const PARETE_Z := 30.0
 const BUCO_C := [5, 7]
 const BUCO_R := 2
 const FILE_LUCI := [&"sud", &"mezzo", &"nord"]
+## Quanto è viva ogni fila: quella sulla porta fa ancora luce, in mezzo restano due brace, a nord sono tutte morte (lì c'è il neon). Così della
+## parete si vedono due o tre file di peluche, e le altre si indovinano dagli occhi.
+const VIVA := {&"sud": 1.0, &"mezzo": 0.35, &"nord": 0.0}
+## (l'emissione delle lucine non passa dal 40% delle lampade: qui è già scesa)
+const LUCINA := 0.40
 const PINZA := Vector3(-32.95, F, 29.78)
 
 var parete: ParetePeluche
@@ -64,7 +69,7 @@ func _metti_parete() -> void:
 	parete.aperto.connect(func(da_solo: bool) -> void:
 		if da_solo:
 			_andato_da_solo())
-	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
+	var legno := DepositoPremi.pelle("legno_panca")
 	var w: float = parete.casella.x
 	var x0 := DepositoPremi.MURO_E
 	var fondo := 0.50
@@ -83,8 +88,9 @@ func _metti_parete() -> void:
 		var tratti := [[PARETE_Z - largo, b0], [b1, PARETE_Z]] if r < BUCO_R else [[PARETE_Z - largo, PARETE_Z]]
 		for t in tratti:
 			_asse("Ripiano", Vector3(x0, y, t[0]), Vector3(x0 + fondo, y + 0.03, t[1]), legno)
-		if r > 0 and r < BUCO_R:
-			# in mezzo restano due tondini di ferro che li reggono, sotto le cosce e dietro (con uno solo sembravano per aria)
+		if r < BUCO_R:
+			# in mezzo restano due tondini di ferro che li reggono, sotto le cosce e dietro (con uno solo sembravano per aria), anche la fila
+			# più bassa: il ripiano lì non c'è
 			for x: float in [0.14, 0.40]:
 				_asse("Filo", Vector3(x0 + x, y + 0.012, b0), Vector3(x0 + x + 0.018, y + 0.03, b1), Superfici.nudo("metallo_grezzo"))
 	for z in [PARETE_Z - largo, PARETE_Z - 9.0 * w, b0, b1, PARETE_Z - 2.0 * w, PARETE_Z]:
@@ -166,16 +172,17 @@ func _luci() -> void:
 	luci.name = "Lampadine"
 	add_child(luci)
 	var y := TETTO - 0.36
+	var su := TETTO - 0.321      # (i fili sono legati sotto l'ala delle travi, a filo)
 	for d in [[&"sud", 28.95], [&"mezzo", 25.35], [&"nord", 21.75]]:
 		var z: float = d[1]
-		luci.aggiungi_filo(d[0], [[Vector3(-33.9, y, z), 0.0], [Vector3(-31.4, y, z), 2.5]], 0.12)
-		luci.aggiungi_filo(StringName(String(d[0]) + "_o"), [[Vector3(DepositoPremi.MURO_E + 0.01, y, z), 0.0], [Vector3(-33.9, y, z), 2.75]], 0.12)
+		luci.aggiungi_filo(d[0], [[Vector3(-33.9, su, z), 0.0], [Vector3(-31.4, su, z), 2.5]], 0.12, 0.5)
+		luci.aggiungi_filo(StringName(String(d[0]) + "_o"), [[Vector3(DepositoPremi.MURO_E - 0.002, su, z), 0.0], [Vector3(-33.9, su, z), 2.75]], 0.12, 0.5)
 		_forza[d[0]] = 1.0
 		var o := OmniLight3D.new()
 		o.name = "Calda_%s" % d[0]
 		o.light_color = Color(1.0, 0.66, 0.34)
-		o.omni_range = 7.5
-		o.omni_attenuation = 1.0
+		o.omni_range = 6.5
+		o.omni_attenuation = 1.5
 		o.light_energy = 0.0
 		o.position = Vector3(-33.6, y - 0.55, z)
 		o.set_meta(&"risveglio_ignora", true)
@@ -191,10 +198,10 @@ func _accendi() -> void:
 	if m:
 		m.light_energy = 1.4 * float(_forza[&"nord"])
 	for i in 3:
-		var k: float = _forza[FILE_LUCI[i]]
-		luci.fisso(FILE_LUCI[i], k)
-		luci.fisso(StringName(String(FILE_LUCI[i]) + "_o"), k)
-		_omni[i].light_energy = 5.5 * k
+		var k: float = float(_forza[FILE_LUCI[i]]) * float(VIVA[FILE_LUCI[i]])
+		luci.fisso(FILE_LUCI[i], k * LUCINA)
+		luci.fisso(StringName(String(FILE_LUCI[i]) + "_o"), k * LUCINA)
+		_omni[i].light_energy = 4.2 * k
 		_omni[i].visible = k > 0.01
 
 
@@ -203,10 +210,10 @@ func spegni(subito := false) -> void:
 	if spenta:
 		return
 	spenta = true
-	# (anche il raso di luce sulla passerella: mentre lei conta è buio)
-	var raso := _stanza.get_node_or_null(^"RasoNord") as Light3D if _stanza else null
-	if raso:
-		create_tween().tween_property(raso, ^"light_energy", raso.light_energy * 0.12, 0.05 if subito else 2.4)
+	# (anche il neon della passerella: mentre lei conta è buio, e ogni tanto prova a riaccendersi)
+	var neon := _stanza.get_node_or_null(^"NeonNord") as Neon if _stanza else null
+	if neon:
+		neon.modalita = Neon.Modalita.MORENTE
 	if subito:
 		for n in FILE_LUCI:
 			_forza[n] = 0.0
@@ -301,7 +308,7 @@ func _macchinetta() -> void:
 	_pinza = Node3D.new()
 	_pinza.name = "Pinza"
 	m.add_child(_pinza)
-	_asse("Carrello", Vector3(-0.05, -0.025, -0.05), Vector3(0.05, 0.02, 0.05), ferro, _pinza)
+	_asse("Carrello", Vector3(-0.05, -0.025, -0.05), Vector3(0.05, 0.026, 0.05), ferro, _pinza)
 	_cavo = _asse("Cavo", Vector3(-0.004, -1.0, -0.004), Vector3(0.004, 0.0, 0.004), ferro, _pinza)
 	var testa := Node3D.new()
 	testa.name = "Testa"
@@ -322,7 +329,7 @@ func _macchinetta() -> void:
 		p.rotation.x = 0.7
 	var o := OmniLight3D.new()
 	o.name = "LuceMacchinetta"
-	o.light_color = Color(1.0, 0.62, 0.50)
+	o.light_color = Color(1.0, 0.72, 0.42)
 	o.light_energy = 1.4
 	o.omni_range = 1.9
 	o.position = Vector3(0, 1.62, 0)

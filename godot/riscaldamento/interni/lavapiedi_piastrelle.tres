@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/interni/lavapiedi_piastrelle.gdshader" id="1_lavap"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_lavap")
+shader_parameter/albedo_tex = null
+shader_parameter/normal_tex = null
+shader_parameter/rough_tex = null
+shader_parameter/altezza_tex = null
+shader_parameter/rumore = null
+shader_parameter/tinta = null
+shader_parameter/piastrelle_per_lato = null
+shader_parameter/variazione_piastrelle = null
+shader_parameter/profondita_fughe = null
+shader_parameter/bagnato = null
+shader_parameter/sporco = null
+shader_parameter/chiazze_rumore = null
+shader_parameter/maschera_pozze = null
+shader_parameter/rettangolo_pozze = null
+shader_parameter/zona = null
+shader_parameter/quota = null
+shader_parameter/vasca = null
+shader_parameter/colature = null
+shader_parameter/griglia = null
+shader_parameter/sfalsa = null
+shader_parameter/storte = null
+shader_parameter/calcare = null
+shader_parameter/velo_acqua = null
+shader_parameter/smalto = null
+shader_parameter/rivoli = null

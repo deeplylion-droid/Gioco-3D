@@ -68,7 +68,7 @@ func _scalda() -> void:
 		_da_nodo(n, "effetti", true)
 	for p in ["res://assets/models/medusa/medusa.glb", RiscaldamentoShader.LANCIA]:
 		_da_nodo((load(p) as PackedScene).instantiate(), p, true)
-	for sh: Shader in [RisveglioSqualo.SHADER_GOCCIA, JumpscareGlitch.SHADER]:
+	for sh: Shader in [JumpscareGlitch.SHADER]:
 		_caldi["sh:" + sh.resource_path] = "riscaldamento"
 	Engine.set_meta(&"risalita_subito", true)
 	Engine.set_meta(&"precarica_torre_spento", true)

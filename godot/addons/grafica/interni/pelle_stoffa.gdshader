@@ -17,11 +17,12 @@ void vertex() {
 
 void fragment() {
 	vec2 q = UV;
+	float lq = mip(dFdx(q), dFdy(q));
 	// i riccioli: grumi di 6 mm e fili di 2 mm
-	float a = vrum(q * 165.0) * 0.6 + rum2(q * 2.3) * 0.4;
+	float a = vrum(q * 165.0) * 0.6 + ruml2(q * 2.3, lq + 1.202) * 0.4;
 	float b = vrum(q * 480.0 + 3.7);
 	float vicino = 1.0 - smoothstep(1.5, 5.0, length(VERTEX));
-	vec3 alb = colore * mix(0.86, 1.04, rum2(q * 1.3 + pz.xz * 0.7)) * mix(1.0, mix(0.88, 1.03, b), vicino);
+	vec3 alb = colore * mix(0.86, 1.04, ruml2(q * 1.3 + pz.xz * 0.7, lq + 0.7)) * mix(1.0, mix(0.88, 1.03, b), vicino);
 	if (disegno) {
 		alb *= mix(1.0, 1.55, texture(goffratura, q * 1.9).b);
 	}

@@ -72,7 +72,7 @@ func costruisci(soffitto: float) -> void:
 ## La lampadina di servizio accanto al vano, nella sua gabbietta: dal buio dietro il telo si vede dove si va.
 func _lampada() -> void:
 	var n := Node3D.new()
-	n.name = "jilly_luci"
+	n.name = "LampadaServizio"
 	n.position = Vector3(-1.06, 2.02, 0.0)
 	add_child(n)
 	var p := PezziShow.new()
@@ -89,7 +89,7 @@ func _lampada() -> void:
 	var l := OmniLight3D.new()
 	l.name = "Luce"
 	l.light_color = Color(1.0, 0.66, 0.34)
-	l.light_energy = 3.2
+	l.light_energy = 5.5
 	l.omni_range = 5.5
 	l.omni_attenuation = 1.2
 	# (un metro davanti al muro: a filo la luce strisciava e la quinta restava nera)

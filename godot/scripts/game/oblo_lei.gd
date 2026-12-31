@@ -124,7 +124,6 @@ var _corpo: StaticBody3D
 
 
 func _ready() -> void:
-	LeiTiRifa.aggancia_a(self)
 	add_to_group(&"persist")
 	_costruisci()
 
@@ -643,11 +642,12 @@ func _metti_la_faccia() -> void:
 	var m := lei.lei if lei else null
 	if m == null:
 		return
-	m.bambola = 1.0
-	if m.pausa:
-		# (premuta contro il vetro la testa non si piega: ci entrerebbe)
-		m.pausa.inclinata = 0.4 if posa == "sbircia" and Lei.gioca() else 0.0
 	_broncio = _RICORDI.broncio() and posa == "schiacciata"
+	# (da bambola, con la testa che tiene la posa, solo se sbircia o ti dà le spalle: premuta contro il vetro si muove tutta insieme, com'è
+	# nell'animazione. Se no viso e ciocche restavano dieci centimetri più avanti del busto e ci passavano attraverso)
+	m.bambola = 1.0 if _broncio or posa.begins_with("sbircia") else 0.0
+	if m.pausa:
+		m.pausa.inclinata = 0.4 if posa == "sbircia" and Lei.gioca() else 0.0
 	_broncio_t = 0.0
 	_colpetti = false
 	m.rotation.y = PI if _broncio else 0.0
@@ -677,6 +677,7 @@ func _col_broncio(delta: float, d: float, ang: float, libera: bool, dentro: bool
 			var tw := m.create_tween().set_parallel()
 			tw.tween_property(m, ^"rotation:y", 0.0, 1.5).set_trans(Tween.TRANS_SINE)
 			tw.tween_property(m, ^"position:z", 0.0, 1.5).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(m, ^"bambola", 0.0, 1.2)
 			tw.chain().tween_callback(m.volto.palpebra_lenta)
 			stato = Stato.VISTA
 			vista.emit()
@@ -795,119 +796,19 @@ func fine_preparazione() -> void:
 	_riscaldata = true
 
 
-## Disegna lei una volta fuori vista (una camera sua in un SubViewport con le impostazioni di [param principale] e lo
-## stesso mondo; lei e la sua luce su uno strato che la camera del gioco non disegna): le pipeline dei suoi materiali,
-## e quelle dell'oblò e del corridoio nella sua luce, si compilano adesso. Da chiamare dopo [method prepara_lei], a schermo nero o col vetro fuori vista.
-func prepara_materiali_lei(principale: Viewport, fotogrammi := 6) -> void:
+## Disegna lei una volta fuori vista (RiscaldamentoShader.disegna_fuori_vista), a metà nella posa del distacco. Da chiamare dopo
+## [method prepara_lei]. (Fino alla 0.8.2 un pezzo per volta e poi in giro per la zona nella sua luce: 75 fotogrammi per ogni oblò, tre oblò
+## insieme appena si entrava nella sala, ognuno con le ombre di tutta la zona da rifare. Le pipeline adesso le preparano i thread.)
+func prepara_materiali_lei(principale: Viewport) -> void:
 	if lei == null or principale == null or not is_inside_tree() or stato != Stato.ATTESA or _riscaldata:
 		return
 	if DisplayServer.get_name() == "headless":
 		_riscaldata = true
 		return
 	mostra_per_preparare()
-	# un pezzo di lei per volta, nel mondo della zona, sullo strato fuori vista (RiscaldamentoShader.disegna_a_pezzi; lo
-	# strato si cambia solo alle parti visibili e la sua luce resta accesa per tutti, così si compilano anche le ombre
-	# dei muri nella sua luce); poi tutta insieme nella posa del distacco e il giro intorno all'oblò nella sua luce
-	var alla_fine := func() -> void:
-		if is_inside_tree():
-			await giro_nella_sua_luce(principale)
-	await RiscaldamentoShader.disegna_a_pezzi(lei, principale, maxi(1, fotogrammi / 3), stacco_per_preparare, alla_fine)
+	# (caricato e non nominato: questo file si compila all'accensione)
+	await (load("res://scripts/game/riscaldamento_shader.gd") as GDScript).call(&"disegna_fuori_vista", lei, principale, 2, stacco_per_preparare)
 	fine_preparazione()
-
-
-## Una vista fuori schermo per la preparazione: un SubViewport con le impostazioni di [param principale] e lo stesso
-## mondo, con una camera larga che vede tutti gli strati (figlio di questo nodo; chi la usa la libera).
-func _vista_preparazione(principale: Viewport) -> SubViewport:
-	var sv := SubViewport.new()
-	sv.name = "PreparaLei"
-	sv.size = Vector2i(320, 180)
-	sv.msaa_3d = principale.msaa_3d
-	sv.screen_space_aa = principale.screen_space_aa
-	sv.use_taa = principale.use_taa
-	sv.use_debanding = principale.use_debanding
-	sv.use_hdr_2d = principale.use_hdr_2d
-	sv.positional_shadow_atlas_size = principale.positional_shadow_atlas_size
-	sv.positional_shadow_atlas_16_bits = principale.positional_shadow_atlas_16_bits
-	sv.world_3d = principale.find_world_3d()
-	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	var cam := Camera3D.new()
-	var cam_gioco := principale.get_camera_3d()
-	if cam_gioco:
-		cam.environment = cam_gioco.environment
-		cam.attributes = cam_gioco.attributes
-	cam.fov = 100.0
-	sv.add_child(cam)
-	add_child(sv)
-	cam.current = true
-	return sv
-
-
-## Il giro nella sua luce (collaudo di grafica-2: alla comparsa, con la camera vera, 8 pipeline "draw" e 22 s di
-## fotogramma su llvmpipe). Nel blackout intorno all'oblò nessuna luce omni tocca i muri, il pavimento, la cornice o la
-## lancia in mano: il motore li disegna con le luci omni spente (una specializzazione), e quando si accende la luce rosa
-## di lei deve compilare quella con le luci accese. Qui, con lei mostrata e la sua luce accesa (sullo strato fuori
-## vista), una camera fuori schermo si gira intorno dal corridoio davanti al vetro (sei direzioni, larga), guarda dai
-## punti della [member zona], e poi guarda il modello in mano al giocatore sotto una luce di prova come la sua (sullo
-## stesso strato: il gioco non la usa).
-func giro_nella_sua_luce(principale: Viewport, fotogrammi := 2) -> void:
-	if lei == null or lei.lei == null or not lei.lei.visible or principale == null or not is_inside_tree():
-		return
-	var sv := _vista_preparazione(principale)
-	var cam := sv.get_child(0) as Camera3D
-	var centro := global_transform * Vector3(0.0, -0.4, 2.0)
-	var b := global_basis
-	for d: Vector3 in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT, Vector3.DOWN, Vector3.UP]:
-		var dove := (b * d).normalized()
-		cam.look_at_from_position(centro, centro + dove, Vector3.UP if absf(dove.y) < 0.9 else b * Vector3.FORWARD)
-		for i in fotogrammi:
-			await get_tree().process_frame
-			RiscaldamentoShader.segno("giro_nella_sua_luce: direzione %s, fotogramma %d" % [d, i])
-			if not is_inside_tree():
-				sv.queue_free()
-				return
-	# e dagli occhi del giocatore nei punti della zona da cui può vederla (il centro e i quattro angoli), verso il vetro
-	# e dalla parte opposta
-	if zona.size != Vector3.ZERO:
-		var vetro := centro_vetro()
-		var punti: Array[Vector3] = [zona.get_center()]
-		for sx in [0.15, 0.85]:
-			for sz in [0.15, 0.85]:
-				punti.append(zona.position + zona.size * Vector3(sx, 0.5, sz))
-		for p0 in punti:
-			var pt := Vector3(p0.x, zona.position.y + 1.6, p0.z)
-			for verso: float in [1.0, -1.0]:
-				var mira := pt + (vetro - pt) * verso
-				if mira.distance_to(pt) < 0.1:
-					continue
-				cam.look_at_from_position(pt, mira, Vector3.UP)
-				for i in fotogrammi:
-					await get_tree().process_frame
-					RiscaldamentoShader.segno("giro_nella_sua_luce: punto %s, fotogramma %d" % [pt, i])
-					if not is_inside_tree():
-						sv.queue_free()
-						return
-	var gioc := GameState.player
-	if gioc and is_instance_valid(gioc) and gioc.camera and gioc.is_inside_tree():
-		var luce := OmniLight3D.new()
-		Strati.metti(luce, SalaTorre.STRATO_PREPARA)   # (prima di entrare nell'albero: nessuno strato cambiato dopo)
-		luce.light_color = LeiOblo.ROSA
-		luce.light_energy = 4.0
-		luce.omni_range = 4.0
-		luce.shadow_enabled = true
-		luce.position = Vector3(0.0, 0.6, -1.5)
-		gioc.camera.add_child(luce)
-		cam.fov = gioc.camera.fov
-		cam.global_transform = gioc.camera.global_transform
-		for i in fotogrammi + 1:
-			# (l'oblò esce dalla scena a metà: si smette, e la luce e la vista si liberano lo stesso)
-			if not is_inside_tree():
-				break
-			await get_tree().process_frame
-			RiscaldamentoShader.segno("giro_nella_sua_luce: occhi del giocatore, fotogramma %d" % i)
-		# (se a metà è sparita la camera del giocatore, un cambio di scena, la luce se n'è andata con lei: mascotte)
-		if is_instance_valid(luce):
-			luce.queue_free()
-	sv.queue_free()
 
 
 func _mostra() -> void:
@@ -962,7 +863,6 @@ func _riscalda() -> void:
 	vp.msaa_3d = vista.msaa_3d
 	vp.use_taa = vista.use_taa
 	vp.screen_space_aa = vista.screen_space_aa
-	vp.positional_shadow_atlas_size = vista.positional_shadow_atlas_size
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(vp)
 	var cam := Camera3D.new()

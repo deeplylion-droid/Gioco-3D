@@ -92,6 +92,28 @@ const IMPRONTE_FINE := 0.32
 var _fatto := false
 
 
+## Un materiale per ogni shader di un disegno (carta e nastro, pastelli del foglio, pastello per terra con la cera accesa), per
+## prepararli prima (SalaTorre.materiali_campione): nati col foglio, mentre la torre si monta a pezzi, erano 100-200 ms in un fotogramma.
+static func materiali_campione() -> Array[Material]:
+	var acceso := StandardMaterial3D.new()
+	acceso.emission_enabled = true
+	var out: Array[Material] = [StandardMaterial3D.new(), acceso]
+	if ResourceLoader.exists(PASTELLO):
+		var p := (load(PASTELLO) as PackedScene).instantiate()
+		for mi: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
+			for k in mi.mesh.get_surface_count():
+				var m := mi.mesh.surface_get_material(k) as StandardMaterial3D
+				if m == null:
+					continue
+				out.append(m)
+				if m.resource_name.contains("cera"):
+					var c := m.duplicate() as StandardMaterial3D
+					c.emission_enabled = true
+					out.append(c)
+		p.free()
+	return out
+
+
 func _ready() -> void:
 	_fatto = true
 	_costruisci()

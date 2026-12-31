@@ -115,7 +115,6 @@ func _prepara() -> void:
 
 func _prepara_luci() -> void:
 	_imposta_ambiente()
-	add_child(ZonaLuce.nuova(&"sala", AABB(sala_centro - sala_dimensioni * 0.5, sala_dimensioni)))
 	_regola_luci(_sala)
 	_prepara_ritratto()
 
@@ -133,11 +132,11 @@ func _prepara_effetti() -> void:
 
 
 func _prepara_regia() -> void:
-	if crea_controluce and not RegiaLuce.attiva:   # (della statua di prima: su di lei c'è ControluceLei)
+	if crea_controluce:
 		_crea_controluce()
 	if crea_area_bimbi:
 		_crea_area_bimbi()
-	# la regia della luce: quali lampade vivono, i controluce, le rosse basse del blackout
+	# la regia della luce dopo il blackout: quali lampade vivono, le rosse basse, i lumini
 	regia = LuciSalaRegia.new()
 	regia.name = "RegiaDellaSala"
 	add_child(regia)
@@ -210,13 +209,12 @@ func _crea_area_bimbi() -> void:
 				lamp.material_override = materiali[colore]
 			radice.add_child(lamp)
 			lamp.global_position = p + Vector3.DOWN * 0.06
-			# Una luce vera ogni sei lampadine accese (tre fino alla 0.7.0; le altre sono solo emissive).
-			if not rotta and n % (6 if RegiaLuce.attiva else 3) == 1:
+			# Una luce vera ogni tre lampadine accese (le altre sono solo emissive).
+			if not rotta and n % 3 == 1:
 				var o := OmniLight3D.new()
 				o.light_color = colore
 				o.light_energy = energia_festone
-				o.omni_range = 4.0 if RegiaLuce.attiva else 3.2
-				RegiaLuce.ruolo(o, &"accento")
+				o.omni_range = 3.2
 				o.omni_attenuation = 1.4
 				o.light_volumetric_fog_energy = 1.2
 				o.light_specular = 0.6
@@ -416,9 +414,14 @@ func _crea_controluce() -> void:
 
 
 func _imposta_ambiente() -> void:
+	# Solo quello di questo mondo. Entrando dal caricamento nell'albero c'è anche la camera nascosta di OcchioVuoto, che ha un mondo e un ambiente suoi e
+	# dopo trenta fotogrammi se ne va: dalla 0.8.2 la sala dava il suo ambiente a lei, e restava senza cielo, nebbia, tonalità e riflessi fino alla prima
+	# morte (collaudo del 31 dicembre; test_occhio_vuoto.gd).
+	var mondo := get_viewport().find_world_3d()
 	var we: WorldEnvironment = null
-	for n in get_tree().root.find_children("*", "WorldEnvironment", true, false):
-		we = n
+	for n: WorldEnvironment in get_tree().root.find_children("*", "WorldEnvironment", true, false):
+		if n.get_viewport().find_world_3d() == mondo:
+			we = n
 	if we == null:
 		we = WorldEnvironment.new()
 		we.name = "AmbienteSala"

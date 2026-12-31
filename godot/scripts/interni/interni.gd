@@ -1,6 +1,8 @@
 extends Node3D
 ## Inizio del capitolo 1: corridoio del ponte inferiore (risveglio), spogliatoi con docce,
 ## corridoio lava-piedi con tornello e saracinesca, stanzino dei bagnini con lo zaino-pompa.
+## Il corridoio è quello dello scafo della 0.8 (KitInterni), con le cabine dietro la porta stagna (CabineARichiesta); le altre
+## stanze sono quelle della 0.6.1.
 ## Modelli: assets/ambienti_interni/*.gltf (sorgente e script in assets_src/ambienti_interni).
 ##
 ## Da sola (scena principale o F3) crea il giocatore sdraiato nel corridoio, l'Environment e
@@ -24,14 +26,6 @@ const LUCE_EMERGENZA_SCRIPT := preload("res://addons/grafica/luce_emergenza.gd")
 @export var risveglio_animato := true
 ## Secondi delle docce che si aprono da sole.
 @export var durata_docce := 6.0
-
-## Il cancelletto fra lo scafo e gli spogliatoi è aperto: si passa di lì come nella 0.6.1, e le cabine sono una strada in più.
-## Falso: il cancelletto è chiuso e si passa solo dalle cabine (docs/visione/reparti/interni.md, intervento 4).
-@export var strada_vecchia := true
-## Il regalo da scartare, la lampada della vaschetta che muore, la saracinesca che si inceppa e poi cade (accesi dalla 0.8.0).
-@export var regalo_attivo := true
-@export var vaschetta_muore := true
-@export var serranda_cade := true
 
 @onready var ambienti: Node3D = $Ambienti
 @onready var corridoio: Node3D = $Ambienti/Corridoio
@@ -200,8 +194,6 @@ func _rastrelliera() -> void:
 			continue
 		var g := _gancio(ras, "Gancio_" + nome, GANCI_SALVAGENTI[nome])
 		anello.global_position -= Vector3.UP * CALO_SALVAGENTI
-		if nome == "salvagente_rastrelliera_1":
-			anello.global_position += global_basis * Vector3(0, 0, 0.16)      # fa posto al regalo
 		var c := _cordino(anello, g.global_position + Vector3.DOWN * FILO_GANCIO_R)
 		c.name = "cordino_" + nome
 		c.material_override = corda
@@ -327,6 +319,22 @@ func _lampada_tornelli() -> void:
 	add_child(neon)
 
 
+## Nel lava-piedi la ceramica bagnata e l'acciaio dei tornelli hanno qualcosa da riflettere: la stanza stessa, fotografata una volta sola al
+## caricamento (la luce lì è ferma). Bassa: deve far luccicare, non schiarire.
+func _riflessi_lavapiedi() -> void:
+	var s := ReflectionProbe.new()
+	s.name = "RiflessiLavapiedi"
+	s.size = Vector3(2.2, 2.6, 9.5)
+	s.box_projection = true
+	s.interior = true
+	s.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+	s.intensity = 0.9
+	s.max_distance = 12.0
+	s.blend_distance = 0.4
+	add_child(s)
+	s.position = Vector3(9.7, 1.1, -15.95)
+
+
 ## La Polaroid 2 attaccata con lo scotch fuori dallo sportello chiuso dell'armadietto rosso, sotto la lampada
 ## rossa degli spogliatoi, sulle feritoie (scelta A dell'utente, 23 ottobre): prima stava sul ripiano
 ## dell'armadietto aperto, e al buio era nero pieno. Le feritoie (15 x 21 cm, alette che sporgono 2 cm) sono l'unico
@@ -396,9 +404,7 @@ func _prepara_luci() -> void:
 	for tubo in ambienti.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
 		var neon: Node3D = NEON_SCRIPT.new()
 		neon.name = String(tubo.name).replace("_tubo_sfarfalla", "_neon")
-		# SFARFALLA; quello degli spogliatoi è MORENTE: quasi sempre spento, ogni tanto ci prova. La stanza si legge con la
-		# lampada dello stanzino, il vapore delle docce e il bianco in fondo; accesa fissa era un verde piatto (25 dicembre)
-		neon.set(&"modalita", 3 if String(neon.name).begins_with("neon_spogliatoi") else 1)
+		neon.set(&"modalita", 1)          # SFARFALLA
 		neon.set(&"colore", Color(0.78, 1.0, 0.9))
 		# Il Neon va montato completo (tubo del modello + luce) PRIMA di entrare nella scena:
 		# se entra vuoto si costruisce da solo un'altra plafoniera con un'altra luce (neon doppi)
@@ -418,6 +424,7 @@ func _prepara_luci() -> void:
 		neon.add_child(luce)
 		genitore.add_child(neon)
 	_lampada_tornelli()
+	_riflessi_lavapiedi()
 	# La lucina del pulsante del tornello: solo un alone sul pulsante.
 	var spia := ambienti.find_child("luce_pulsante_tornello", true, false) as OmniLight3D
 	if spia:
@@ -425,8 +432,12 @@ func _prepara_luci() -> void:
 		spia.omni_range = 1.2
 		spia.shadow_enabled = false
 	# Le luci rosse del modello diventano LuceEmergenza (lampada del modello, luce dell'addon).
+	# (le stanze si contano dopo le otto che c'erano nel corridoio della 0.6.1, anche se quello nuovo ne ha tre: chi fa ombra e chi
+	# pulsa negli spogliatoi e nello stanzino resta chi era)
 	var i := 0
 	for l in ambienti.find_children("luce_emergenza_*_luce", "Light3D", true, false):
+		if i < 8 and l.get_parent().name != &"Corridoio":
+			i = 8
 		var le: Node3D = LUCE_EMERGENZA_SCRIPT.new()
 		le.name = String(l.name).replace("_luce", "_rossa")
 		# Una ogni quattro pulsa piano; quella sopra la porta della sala pompe pure.
@@ -487,7 +498,7 @@ func apri_docce(aperte: bool) -> void:
 
 
 func _on_trigger_docce(body: Node3D) -> void:
-	if _docce_fatte or not body is Player or has_node(^"DocceNote"):   # (col kit le docce le conduce DocceNote)
+	if _docce_fatte or not body is Player:
 		return
 	_docce_fatte = true
 	apri_docce(true)

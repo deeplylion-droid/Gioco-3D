@@ -19,11 +19,14 @@ float casuale(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
+// (il tempo passa da una funzione: letto dentro vertex(), o dentro fragment() con lo scarto, il motore crede che cambi anche l'ombra e rifa' a
+// ogni fotogramma quelle di tutte le lampade vicine)
+float adesso() { return TIME; }
 void fragment() {
 	vec2 c = UV - 0.5;
 	// Vetro curvo: l'immagine si gonfia un poco verso i bordi.
 	vec2 uv = 0.5 + c * (1.0 + 0.1 * dot(c, c));
-	float t = TIME;
+	float t = adesso();
 	vec3 img = texture(immagine, uv).rgb;
 	float grigio = dot(img, vec3(0.3, 0.59, 0.11));
 	vec3 col = mix(vec3(grigio), img, 0.35) * tinta;

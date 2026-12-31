@@ -5,10 +5,14 @@ extends Node3D
 ## nel corridoio d'uscita con la saracinesca chiusa alle spalle. Finché non è pronta il vano sopra la tribuna resta buio.
 
 const SCENA := "res://scenes/show/vasca_show.tscn"
+const SALA := "res://assets/ambiente/sala/sala_architettura_"
+const MATTONI := "res://addons/acqua/textures/superfici/piastrelle_pavimento"
 const RISORSE := ["res://assets/show/medusa_show.res", "res://assets/show/cartone.jpg", "res://assets/show/fondale.jpg",
 	"res://assets/show/assi_col.jpg", "res://assets/show/assi_nrm.jpg", "res://assets/show/assi_orm.jpg", "res://assets/fiume_lento/ciabatta.glb",
 	"res://assets/fiume_lento/altoparlante.glb", "res://assets/fiume_lento/salvagente.glb", "res://assets/show/velluto_col.jpg", "res://assets/show/velluto_nrm.jpg",
-	"res://assets/models/medusa/medusa_spot.res", "res://assets/models/medusa/medusa_tentacoli_bagnata.tres"]
+	"res://assets/models/medusa/medusa_spot.res", "res://assets/models/medusa/medusa_tentacoli_bagnata.tres",
+	SALA + "cemento_col.jpg", SALA + "cemento_nrm.jpg", SALA + "cemento_orm.jpg", SALA + "metallo_col.jpg", SALA + "metallo_verniciato_nrm.jpg",
+	SALA + "metallo_verniciato_orm.jpg", MATTONI + "_albedo.jpg", MATTONI + "_normal.jpg", MATTONI + "_orh.jpg"]
 const ZONA := &"vasca_show"
 ## Dal secondo segno del teatro d'ombre in poi.
 const ORDINE_DA := 154
@@ -16,7 +20,12 @@ const ORDINE_A := 160
 ## Il volume della zona nel mondo (tribuna, vasca, palco, galleria).
 const VOLUME := AABB(Vector3(-64.4, -7.0, -27.0), Vector3(28.8, 19.0, 48.6))
 
-var vasca: VascaShow
+## Gli ordini delle tappe dello show, e dove sta la vasca nel mondo.
+const ORDINI := {&"tribuna": 156, &"bordo": 157, &"isola": 158, &"palco": 159}
+const POSTO_NEL_MONDO := Vector3(-48, 0, -5)
+
+## (VascaShow, che qui non si nomina: si porta dietro tutto lo show, e la sala lo compilerebbe prima di aprirsi)
+var vasca: Node3D
 var uscita: UscitaShow
 var _buio: StaticBody3D
 var _gola: StaticBody3D
@@ -34,7 +43,7 @@ func _ready() -> void:
 	if GameState.is_restoring():
 		if _oltre():
 			uscita.chiudi(true)
-		elif _ordine() >= VascaShow.ORDINI[&"tribuna"] and _ordine() < ORDINE_A:
+		elif _ordine() >= ORDINI[&"tribuna"] and _ordine() < ORDINE_A:
 			_subito()
 
 
@@ -85,15 +94,15 @@ func _pronta(si: bool) -> void:
 
 ## Tutta insieme, dietro lo schermo nero della ripartenza.
 func _subito() -> void:
-	var z := (load(SCENA) as PackedScene).instantiate() as VascaShow
+	var z := (load(SCENA) as PackedScene).instantiate() as Node3D
 	z.name = "VascaShow"
 	z.aspetta_giocatore = true
-	z.position = VascaShow.POSTO_NEL_MONDO
+	z.position = POSTO_NEL_MONDO
 	add_child(z)
 	_entra(z)
 
 
-func _entra(z: VascaShow) -> void:
+func _entra(z: Node3D) -> void:
 	vasca = z
 	z.uscito.connect(_su_uscito)
 	uscita.collega(z)
@@ -137,11 +146,11 @@ func _chiedi() -> void:
 			scena = q as PackedScene
 		else:
 			_tenute.append(q)
-	var z := scena.instantiate() as VascaShow
+	var z := scena.instantiate() as Node3D
 	z.name = "VascaShow"
 	z.costruzione_a_pezzi = true
 	z.aspetta_giocatore = true
-	z.position = VascaShow.POSTO_NEL_MONDO
+	z.position = POSTO_NEL_MONDO
 	z.visible = false
 	z.process_mode = Node.PROCESS_MODE_DISABLED
 	GameState.in_costruzione(z)
@@ -185,4 +194,4 @@ func lavori_in_corso() -> bool:
 
 ## Vero quando il giocatore è già nella vasca: le quinte si possono togliere.
 static func quinte_finite() -> bool:
-	return int(GameState.snapshot.get("order", -1)) >= VascaShow.ORDINI[&"bordo"]
+	return int(GameState.snapshot.get("order", -1)) >= ORDINI[&"bordo"]

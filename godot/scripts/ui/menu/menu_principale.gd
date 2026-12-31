@@ -23,11 +23,6 @@ const LOGO_RETTANGOLO := Rect2(91, 30, 431, 225)
 @export var statua: Node3D
 @export var tempesta: Tempesta
 
-## La messa in scena «Il vetro» (MenuScena, docs/visione/reparti/menu.md). Spenta: il titolo di prima, identico.
-@export var messa_in_scena := true
-## Il vetro che si rompe su «Nuova partita» (PassaggioMenu). Spento: la dissolvenza di prima.
-@export var passaggio := true
-
 @export_group("Camera")
 ## Secondi della salita dal piedistallo al viso; poi la camera resta sul viso e respira appena.
 @export var durata_salita := 40.0
@@ -56,36 +51,23 @@ var _testata: Control
 var _logo: TextureRect
 var _sottomenu: CanvasLayer
 var _pausa_fuoco := true
-## La messa in scena «Il vetro», se c'è.
-var _scena: MenuScena
-var _ultima_voce: Button
 ## La partenza da riga di comando (vedi [method _partenza_da_riga]) si guarda una volta sola, al primo titolo.
 static var _riga_fatta := false
-## Quello che il titolo ricorda, e la visita di questo avvio (MenuRegia).
-static var _memoria: MenuMemoria
-static var visita := &"normale"
-## Per le prove, dove l'ora e il salvataggio non devono contare: normale, ritorno, alba, notte (vuota: quella vera).
-static var visita_forzata := &""
 ## Il file di --registro-prova (vuoto: nessuno).
 static var _registro_prova := ""
 
 
 func _ready() -> void:
-	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta_dopo(self, &"menu")
 	# Nel titolo niente pausa (né con Esc né quando la finestra perde il fuoco) e mouse libero.
 	_pausa_fuoco = Game.pause_on_focus_loss
 	Game.pause_on_focus_loss = false
 	Game.release_mouse()
 	_costruisci_interfaccia()
-	if messa_in_scena:
-		_metti_in_scena()
 	_aggiorna_camera(0.0)
 	# Si entra dal nero (anche tornando dal gioco), con la sigla pulita.
 	var velo := Dissolvenza.di(get_tree())
 	velo.nero()
-	# (con la messa in scena il nero lo fa già l'acqua: si emerge)
-	velo.schiarisci(0.8 if messa_in_scena else 2.4, 2)
+	velo.schiarisci(2.4, 2)
 	_audio(&"ferma_tutto")
 	_audio(&"musica_titolo")
 	_voci[0].grab_focus.call_deferred()
@@ -93,6 +75,8 @@ func _ready() -> void:
 	# l'ultima volta il gioco si è chiuso di colpo: prima di tutto la domanda dell'avvio sicuro (AvvioSicuro)
 	if AvvioSicuro.da_chiedere():
 		_chiedi_avvio_sicuro.call_deferred()
+	# (la sala si carica mentre si guarda il titolo)
+	PrecaricaSala.comincia(get_tree(), PrecaricaSala.TITOLO)
 
 
 ## Per le prove (il controllo "Prova su Vulkan" della CI, .github/workflows/prova_vulkan.yml, e il collaudo), dopo il --
@@ -259,11 +243,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_aggiorna_camera(delta)
-	if _scena:
-		_scena.sospesa = is_instance_valid(_sottomenu) or _avviato
-		# con lei al vetro le voci si attenuano appena: si leggono e rispondono sempre
-		_menu.modulate.a = move_toward(_menu.modulate.a, 0.75 if _scena.regia.al_vetro() else 1.0, delta)
-	if _scena == null and not _lampo_finale and _t > durata_salita * 0.93 and tempesta:
+	if not _lampo_finale and _t > durata_salita * 0.93 and tempesta:
 		# Quando la camera arriva al viso, un lampo vicino.
 		_lampo_finale = true
 		tempesta.lampo_ora(1.35, 0.7, PI * 0.8)
@@ -353,26 +333,16 @@ func _avvia_nuova_partita() -> void:
 	for v in _voci:
 		v.disabled = true
 	GameState.reset_progress()
-	if _memoria and _memoria.capitolo_finito:
-		# si ricomincia da capo: anche il titolo
-		_memoria.capitolo_finito = false
-		_memoria.scrivi()
+	# (la sala, se non ha già cominciato mentre si guardava il titolo, comincia a caricarsi adesso, nel thread, e non quando finisce lo spot)
+	var sala := PrecaricaSala.comincia(get_tree())
 	_audio(&"ferma_musica", [0.9])
-	if _scena and _scena.visite:
-		_scena.visite.abbassa()
-	if _scena and passaggio:
-		# il vetro si rompe e si affonda: il nero in fondo è già quello dello spot
-		var rotto := PassaggioMenu.rompi(get_tree(), _scena)
-		await rotto.finito
-		Dissolvenza.di(get_tree()).nero()
-		rotto.queue_free()
-	else:
-		await Dissolvenza.di(get_tree()).scurisci(0.9)
+	await Dissolvenza.di(get_tree()).scurisci(0.9)
+	if is_instance_valid(sala):
+		await sala.a_schermo_nero()
 	# lo spot VHS della crociera (GDD, "Lo spot della crociera Jubilee"), poi il risveglio: si salta tenendo premuto un
 	# tasto, alla fine il lettore passa da solo al caricamento. Il titolo sotto si ferma e non si disegna più.
 	process_mode = Node.PROCESS_MODE_DISABLED
 	visible = false
-	AffondoNero.prepara(get_tree())
 	LettoreSpot.avvia(get_tree(), SCENA_CARICAMENTO)
 
 
@@ -383,13 +353,11 @@ func continua() -> void:
 	_avviato = true
 	for v in _voci:
 		v.disabled = true
+	var sala := PrecaricaSala.comincia(get_tree()) if String(GameState.salvataggio().get("scene", "")) == PrecaricaSala.SCENA_SALA else null
 	_audio(&"ferma_musica", [0.9])
-	if _scena and _scena.visite:
-		# lei si gira, e quando ti ha visto viene il nero
-		var giro := _scena.visite.girati()
-		if giro > 0.0:
-			await get_tree().create_timer(giro + 0.25).timeout
 	await Dissolvenza.di(get_tree()).scurisci(0.6)
+	if is_instance_valid(sala):
+		await sala.aspetta_le_prime()
 	if not GameState.continue_from_disk():
 		# (il salvataggio si è guastato nel frattempo: si resta nel titolo)
 		_avviato = false
@@ -407,9 +375,6 @@ func apri_comandi() -> void:
 
 
 func esci() -> void:
-	if _memoria:
-		_memoria.uscito_da_esci = true
-		_memoria.scrivi()
 	Game.esci()
 
 
@@ -439,8 +404,11 @@ func _parti_prova(id: String) -> void:
 	_avviato = true
 	for v in _voci:
 		v.disabled = true
+	var sala := PrecaricaSala.comincia(get_tree())
 	_audio(&"ferma_musica", [0.9])
 	await Dissolvenza.di(get_tree()).scurisci(0.6)
+	if is_instance_valid(sala):
+		await sala.aspetta_le_prime()
 	if not MenuProva.parti(get_tree(), id):
 		# (il file non c'è: si resta nel titolo)
 		_avviato = false
@@ -458,6 +426,11 @@ func _audio(metodo: StringName, argomenti := []) -> void:
 
 
 func _apri(scena: String, controllo: NodePath, voce: Button) -> void:
+	# (se la sta leggendo un thread si aspetta a fotogrammi: con load() ci si può fermare per sempre)
+	while Game.stato_thread(scena) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	if _avviato or is_instance_valid(_sottomenu):
 		return
 	_sottomenu = load(scena).instantiate()
@@ -483,84 +456,10 @@ func sottomenu() -> CanvasLayer:
 	return _sottomenu if is_instance_valid(_sottomenu) else null
 
 
-func _metti_in_scena() -> void:
-	_scena = MenuScena.new()
-	_scena.name = "Scena"
-	_scena.camera = camera
-	_scena.statua = statua.get_node(^"Medusa") as MedusaStatue
-	_scena.tempesta = tempesta
-	_scena.sfondo = get_node_or_null(^"Sfondo") as MenuSfondo
-	_scena.logo = _logo
-	add_child(_scena)
-	_scena.prepara(self)
-	# la memoria: un'apertura per avvio del gioco, non per ogni ritorno al titolo
-	if _memoria == null:
-		_memoria = MenuMemoria.leggi()
-		MenuMemoria.viva = _memoria
-		var giorni := _memoria.apri(Time.get_unix_time_from_system())
-		var caso := RandomNumberGenerator.new()
-		caso.randomize()
-		visita = MenuRegia.scegli_visita({"aperture": _memoria.aperture, "chiuso_male": AvvioSicuro.da_chiedere(),
-				"giorni_via": giorni, "ultima": _memoria.ultima_visita}, caso)
-		_memoria.uscito_da_esci = false
-		_memoria.segna_visita(visita)
-		_memoria.scrivi()
-	# quello che è successo da poco vince, e si guarda ogni volta che si torna al titolo
-	var ora_visita := MenuRegia.visita_di_stato({"chiuso_male": AvvioSicuro.da_chiedere(), "capitolo_finito": _memoria.capitolo_finito,
-			"a_meta": GameState.has_save()})
-	var di_notte := MenuRegia.notte(Time.get_datetime_dict_from_system()["hour"])
-	if ora_visita == &"":
-		ora_visita = visita
-	for a: String in OS.get_cmdline_user_args():
-		if a.begins_with("--visita="):
-			visita_forzata = StringName(a.get_slice("=", 1))
-	if visita_forzata != &"":
-		ora_visita = visita_forzata
-		di_notte = visita_forzata == &"notte"
-	_scena.ombra = 1.0 if _memoria.faccina else 0.0
-	_scena.qualcuno_arriva = not GameState.has_save() and not _memoria.capitolo_finito and ora_visita != &"avvio_sicuro"
-	_scena.regia.marea = ora_visita != &"avvio_sicuro"
-	_scena.regia.evento.connect(func(nome: StringName):
-		if nome == &"disegna" and not _memoria.faccina:
-			_memoria.faccina = true
-			_memoria.scrivi()
-		elif nome == &"al_vetro":
-			_memoria.volte_al_vetro += 1
-			_memoria.scrivi())
-	_scena.visita(ora_visita, di_notte and ora_visita != &"alba", [get_node(^"LuceEmergenzaSinistra"), get_node(^"LuceEmergenzaDestra")])
-	for v in _voci:
-		v.focus_entered.connect(func():
-			_scena.voce_scelta(v.get_global_rect().get_center())
-			if _ultima_voce and _ultima_voce != v and _menu.visible:
-				_scena.goccia(v.name)
-			_ultima_voce = v)
-		v.pressed.connect(func(): _scena.goccia(v.name, true))
-
-
-## Solo guardare: chi si muove e chi preme. Le voci ricevono tutto come sempre, nello stesso fotogramma.
-func _input(event: InputEvent) -> void:
-	if _scena == null or _avviato:
-		return
-	if event is InputEventMouseMotion:
-		var m := event as InputEventMouseMotion
-		if m.relative.length() > 0.5:
-			_scena.puntatore(m.position, m.velocity.length())
-	elif (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) and event.is_pressed() \
-			and not event.is_echo():
-		_scena.tocco()
-	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5:
-		_scena.tocco()
-
-
-## La messa in scena «Il vetro» (null con messa_in_scena spenta).
-func scena() -> MenuScena:
-	return _scena
-
-
 # --- Camera -------------------------------------------------------------------------------
 
 func _aggiorna_camera(_delta: float) -> void:
-	if _scena or camera == null or statua == null:
+	if camera == null or statua == null:
 		return
 	var k := clampf(_t / maxf(durata_salita, 0.01), 0.0, 1.0)
 	var s := k * k * (3.0 - 2.0 * k)
@@ -623,7 +522,7 @@ func _costruisci_interfaccia() -> void:
 	fondo.add_child(testata)
 	_testata = testata
 	var linea := ColorRect.new()
-	linea.color = TreMani.accento()
+	linea.color = StileMenu.ROSSO
 	linea.custom_minimum_size = Vector2(72, 3)
 	linea.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	testata.add_child(linea)
@@ -660,22 +559,6 @@ func _costruisci_interfaccia() -> void:
 	_voci.append(_voce_opzioni)
 	_voce_comandi = _voce("Comandi", "Comandi", apri_comandi)
 	_voci.append(_voce_comandi)
-	if messa_in_scena:
-		# posti fissi: le voci ogni 52 pixel da y 312, «Esci» sempre a 572, sotto il pelo dell'acqua
-		_menu.position.y = 312
-		_menu.add_theme_constant_override("separation", 52 - int(_voce_nuova.get_combined_minimum_size().y))
-		var vuoto := Control.new()
-		vuoto.name = "Vuoto"
-		vuoto.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var prima := _voci.size()
-		# (sugli schermi più alti di 16:9 il pelo scende: «Esci» scende con lui)
-		var posa := func():
-			var piu := maxf(get_viewport().get_visible_rect().size.y - 720.0, 0.0)
-			vuoto.custom_minimum_size.y = maxf(572.0 + piu * 0.8 - 312.0 - 52.0 * prima - _menu.get_theme_constant("separation"), 0.0)
-		posa.call()
-		get_viewport().size_changed.connect(posa)
-		tree_exiting.connect(func(): get_viewport().size_changed.disconnect(posa))
-		_menu.add_child(vuoto)
 	_voci.append(_voce("Esci", "Esci", esci))
 	StileMenu.collega_voci(_voci)
 
@@ -684,7 +567,5 @@ func _voce(nome: String, testo: String, azione: Callable) -> Button:
 	var b := StileMenu.voce(testo)
 	b.name = nome
 	b.pressed.connect(azione)
-	if messa_in_scena:
-		b.set_meta(&"suono_suo", true)      # (suona d'acqua, MenuScena.goccia: né clic né ui_fuoco)
 	_menu.add_child(b)
 	return b

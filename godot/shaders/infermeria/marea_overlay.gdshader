@@ -2,7 +2,8 @@
 // Un velo sopra i materiali veri (material_overlay): sotto la riga scurisce e lucida, sulla riga lascia il sale in rilievo,
 // sotto ci sono tre righe più vecchie; sopra niente, solo un filo di polvere. Uno solo per tutta la stanza.
 shader_type spatial;
-render_mode blend_mix, depth_draw_never, cull_back, shadows_disabled;
+// (con le ombre: senza, la luce rosa di lei passava il muro dalla vasca dell'oblò e si specchiava sul bagnato, un punto bianco nel corridoio)
+render_mode blend_mix, depth_draw_never, cull_back;
 
 global uniform sampler2D water_noise_tex;
 /** Il pavimento della stanza, nel mondo. */

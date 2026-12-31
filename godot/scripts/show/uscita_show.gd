@@ -37,7 +37,8 @@ var pericolo: Material
 var giallo: Material
 var _corpo: StaticBody3D
 var _anta: AnimatableBody3D
-var _vasca: VascaShow
+var _vasca: Node3D      ## (VascaShow: vedi ZonaVasca.vasca)
+var _guardia: OmniLight3D      ## (la lampada blu sulla parete destra della vasca, ParetePalco)
 var _raccordo_fatto := false
 
 
@@ -52,6 +53,7 @@ func costruisci() -> void:
 	_sopra()
 	_saracinesca()
 	_lampade()
+	PezziVasca.unisci(self, ["Pavimento", "Soffitto", "Zoccolo", "Lamiere", "Gradino", "Bordo", "Guida", "Muro"], 10.0, "MuriUscita")
 	if chiusa:
 		_metti_anta(0.0)
 
@@ -84,7 +86,8 @@ func _giu() -> void:
 	_box(Vector3(x0 - 0.2, -0.95, 4.0), Vector3(SX1 + 0.2, -0.70, SZ0), cemento, true, "Soffitto")
 	_muro(Vector3(x0 - 0.2, GIU, 4.0), Vector3(x0, -0.95, SZ0), GIU)
 	_muro(Vector3(x0 - 0.2, GIU, SZ0), Vector3(SX0, -0.70, SZ0 + 0.2), GIU)
-	_muro(Vector3(-36.0, GIU, 3.8), Vector3(SX1 + 0.2, -0.95, 4.0), GIU)
+	# (quattro millimetri davanti alla testa del muro della galleria, larga trenta centimetri: sullo stesso piano sfarfallavano)
+	_muro(Vector3(-36.0, GIU, 3.8), Vector3(SX1 + 0.2, -0.95, 4.004), GIU)
 	_muro(Vector3(SX1, GIU, 4.0), Vector3(SX1 + 0.2, -0.95, SZ0), GIU)
 
 
@@ -106,7 +109,10 @@ func _scala() -> void:
 	# i fianchi, e il soffitto: sale coi gradini dal pianerottolo al corridoio di sopra
 	for x: float in [SX0 - 0.2, SX1]:
 		_muro(Vector3(x, GIU - 0.3, SZ0 + (0.2 if x < SX0 else 0.0)), Vector3(x + 0.2, ALTO, SZ1), GIU)
-	_muro(Vector3(SX0, -0.95, SZ0 - 0.2), Vector3(SX1, ALTO, SZ0), -0.95)
+	# sopra il pianerottolo: l'architrave, largo fin dietro i due fianchi, e a ovest il pezzo fra il suo muro e il fianco (restava una fessura di
+	# venti centimetri, e di là si vedeva il retro della vasca)
+	_muro(Vector3(SX0 - 0.2, -0.70, SZ0 - 0.2), Vector3(SX1 + 0.2, ALTO, SZ0), -0.95)
+	_muro(Vector3(SX0 - 0.2, -0.70, SZ0), Vector3(SX0, ALTO, SZ0 + 0.2), GIU)
 	_box(Vector3(SX0 - 0.2, ALTO, SZ0 - 0.2), Vector3(SX1 + 0.2, ALTO + 0.2, SZ1), cemento, true, "Soffitto")
 	# il corrimano giallo sul fianco est, con le staffe al muro
 	var ra := Vector3(SX1 - 0.07, GIU + a + 0.95, SZ0 + 0.1)
@@ -207,7 +213,7 @@ func _lampade() -> void:
 
 # --- Il giocatore ------------------------------------------------------------------------------------------------------
 
-func collega(v: VascaShow) -> void:
+func collega(v: Node3D) -> void:
 	_vasca = v
 
 
@@ -218,8 +224,14 @@ func _physics_process(_delta: float) -> void:
 	if chiusa or p == null or not is_instance_valid(p) or GameState.is_dying or _vasca == null or not is_instance_valid(_vasca):
 		return
 	var q := p.global_position
+	# (non fa ombra, e da dietro il muro tingeva di blu il fianco della scala: chi è nella galleria o qui la vasca da sopra non la vede, e si spegne)
+	var qui := q.x > -37.0 or (q.x > -38.5 and q.y < -1.0)
+	if qui and not is_instance_valid(_guardia):
+		_guardia = _vasca.find_child("LuceGuardia", true, false) as OmniLight3D
+	if is_instance_valid(_guardia):
+		_guardia.visible = not qui
 	if q.x > SX0 - 0.1 and q.x < SX1 + 0.1 and q.y > -0.3 and q.y < 1.5 and q.z > Z_SARACINESCA + 1.6 and q.z < Z_SARACINESCA + 8.0:
-		GameState.capture_snapshot("show_uscita", VascaShow.ORDINI[&"palco"],
+		GameState.capture_snapshot("show_uscita", ZonaVasca.ORDINI[&"palco"],
 				Transform3D(Basis(Vector3.UP, PI), Vector3((SX0 + SX1) * 0.5, 0.05, Z_SARACINESCA + 2.4)))
 		var v := _vasca
 		_vasca = null

@@ -73,6 +73,7 @@ func _ready() -> void:
 		return
 	metti(quale)
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "Testa"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()

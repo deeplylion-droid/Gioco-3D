@@ -8,8 +8,6 @@ extends Node3D
 
 var sala: Node3D
 var interni: Node3D
-var _nello_stanzino := 0.0
-var _sigla_da := -1.0
 var _paperelle: Array[Node3D] = []
 var _paperella_t := 0.0
 
@@ -41,8 +39,6 @@ func _zone() -> void:
 			[&"sala_pompe", AABB(Vector3(-4.2, -11.2, 25.7), Vector3(12.8, 8.0, 22.4))]]:
 		var b: AABB = z[1]
 		var zona := ZonaRegista.crea(z[0], b.get_center(), b.size)
-		if z[0] == &"sala":
-			zona.cartolina = true
 		add_child(zona)
 	GameState.luci_cambiate.connect(func(_f): _al_buio())
 	_al_buio()
@@ -80,133 +76,29 @@ func _g() -> Player:
 	return g if g and is_instance_valid(g) else null
 
 
-# --- Interni (1-7) ---------------------------------------------------------------------------
+# --- Interni (3) -------------------------------------------------------------------------------
 
+## Spogliatoi, lava-piedi e stanzino sono quelli della 0.6.1 e lì non succede altro (l'autore, 30 dicembre). Resta il corridoio.
 func _interni() -> void:
-	const FV := PuntoRegista.Sguardo.FUORI_VISTA
-	# 1. il gancio vuoto: un fischietto non c'è più, il cordino dondola ancora
-	var fischietto := _trova(interni, "fischietto_2")
-	if fischietto:
-		var cordino := _cordino(fischietto.global_position)
-		var p := _punto(&"stanzino_fischietto", fischietto.global_position, 1.0, 9.0, FV)
-		p.condizione = func(): return _g().has_item(&"zaino_pompa")
-		p.partito.connect(func():
-			fischietto.visible = false
-			cordino.visible = true
-			_dondola(cordino, 0.5, 5.0))
-		if Regista.visto(&"stanzino_fischietto"):
-			fischietto.visible = false
-			cordino.visible = true
-	# 2. la radio
-	var radio := _trova(interni, "radio")
-	if radio:
-		var p := _punto(&"stanzino_radio", radio.global_position + Vector3.UP * 0.15, 0.8, 6.0, FV, 0.6)
-		p.condizione = func(): return _nello_stanzino > 25.0
-		p.suono = &"radio_tre_note"
 	# 3. qualcosa annusa la fessura della porta dove è scappato lo squalo
 	var porta := _trova(interni, "porta_tagliafuoco")
 	if porta:
 		var p := _punto(&"spogliatoi_annusa", porta.global_position + Vector3(0.35, 0.12, 0.0), 0.5, 3.2)
 		p.suono = &"squalo_annusa"
 		p.suono_db = -6.0
-	# 4. una doccia sola si riapre, calda, mentre esci
-	var docce: Array = interni.get(&"_docce") if interni.get(&"_docce") is Array else []
-	if docce.size() >= 4:
-		var doccia := docce[3] as Node3D
-		var p := _punto(&"spogliatoi_doccia", doccia.global_position + Vector3.DOWN * 1.0, 2.0, 9.0, FV, 1.2)
-		p.condizione = func(): return bool(interni.get(&"_docce_fatte")) and not bool(interni.get(&"docce_aperte"))
-		p.partito.connect(func():
-			doccia.set(&"always_on", true)
-			await get_tree().create_timer(6.0, false).timeout
-			if is_instance_valid(doccia) and not bool(interni.get(&"docce_aperte")):
-				doccia.set(&"always_on", false))
-	# 5. l'armadietto che ha sbattuto è di nuovo chiuso
-	var anta := _trova(interni, "armadietto_sbatte_anta")
-	if anta:
-		var chiusa := anta.transform
-		var p := _punto(&"spogliatoi_armadietto", anta.global_position + Vector3(-0.2, 1.1, 0.0), 1.5, 12.0, FV, 8.0)
-		p.condizione = func(): return bool(interni.get(&"_armadietto_fatto")) and not anta.transform.is_equal_approx(chiusa) and not Vista.vede(anta)
-		p.partito.connect(func(): anta.transform = chiusa)
-	# 6. la grata dell'aria si chiude da dentro, poi zampette che se ne vanno
-	var grata := _trova(interni, "grata_aerazione")
-	if grata:
-		var p := _punto(&"spogliatoi_grata", grata.global_position + Vector3(0.15, -0.2, 0.0), 1.2, 4.5)
-		p.partito.connect(func():
-			Audio.suona(&"anta_chiude", grata)
-			var t := create_tween()
-			t.tween_property(grata, ^"rotation:z", 0.0, 0.72).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			t.tween_interval(0.9)
-			t.tween_callback(func(): Audio.suona(&"zampette_condotto", grata.global_position + Vector3(-0.8, 0.0, 0.0), -3.0)))
-		if Regista.visto(&"spogliatoi_grata"):
-			grata.rotation.z = 0.0
-	# 7. mentre sei nella vasca lava-piedi i neon muoiono dietro di te, dal più lontano; se ti volti si fermano. Da lì non si torna
-	# indietro, e le luci rosse restano: la strada non si spegne mai
-	var neon: Array[Node3D] = []
-	for nome in ["neon_corridoio_2_neon", "neon_spogliatoi_1_neon"]:
-		var n := _trova(interni, nome)
-		if n and n.has_method(&"spegni"):
-			neon.append(n)
-	if neon.size() == 2:
-		var p := _punto(&"lavapiedi_neon", neon[1].global_position, 6.0, 16.0, FV, 0.8)
-		p.condizione = func(): return _g().global_position.z < 28.8 and _g().global_position.z > 25.2
-		p.partito.connect(func():
-			for n in neon:
-				while is_instance_valid(n) and Vista.vede(n):
-					if not is_inside_tree():
-						return
-					await get_tree().create_timer(0.2, false).timeout
-				if is_instance_valid(n):
-					n.call(&"spegni")
-				if not is_inside_tree():
-					return
-				await get_tree().create_timer(2.4, false).timeout)
 
 
-## Il cordino rimasto sul gancio: un nastrino sottile, pronto e nascosto.
-func _cordino(gancio: Vector3) -> Node3D:
-	var perno := Node3D.new()
-	perno.name = "CordinoVuoto"
-	add_child(perno)
-	perno.global_position = gancio + Vector3(0.0, 0.035, 0.0)
-	var m := MeshInstance3D.new()
-	var t := TorusMesh.new()
-	t.inner_radius = 0.047
-	t.outer_radius = 0.050
-	t.rings = 24
-	t.ring_segments = 6
-	m.mesh = t
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.55, 0.07, 0.06)
-	mat.roughness = 0.85
-	m.material_override = mat
-	# (un anello di corda appeso: stretto e lungo)
-	m.basis = Basis(Vector3.RIGHT, PI * 0.5).scaled(Vector3(0.42, 1.6, 1.0))
-	m.position = Vector3(0.0, -0.078, 0.004)
-	perno.add_child(m)
-	perno.visible = false
-	return perno
+# --- Piscina e area bimbi (9, 10, 12, 15) ----------------------------------------------------------
 
-
-func _dondola(n: Node3D, quanto: float, secondi: float) -> void:
-	create_tween().tween_method(func(k: float): if is_instance_valid(n): n.rotation.z = quanto * sin(k * secondi * TAU * 1.15) * pow(1.0 - k, 1.6), 0.0, 1.0, secondi)
-
-
-# --- Sala e piscina (8-16) --------------------------------------------------------------------
-
+## Le luci sono ancora accese, e chi gioca ha già superato la vasca: prima, la sala è quella di sempre e non succede niente (SalaDiPrima).
 func _luce_normale() -> bool:
-	return GameState.luci == GameState.Luci.PRIMA_DEL_RISVEGLIO
+	return GameState.luci == GameState.Luci.PRIMA_DEL_RISVEGLIO and SalaDiPrima.adesso() >= SalaDiPrima.Tempo.PISCINA
 
 
+## La sala appena entri è quella della 0.6.1: il pallone, la sigla, l'onda sulla cupola e il lampione che esita non ci sono più
+## (l'autore, 30 dicembre). Resta quello che succede nella piscina e nell'area bimbi.
 func _sala() -> void:
 	const FV := PuntoRegista.Sguardo.FUORI_VISTA
-	# 8. un pallone rotola col rollio e si ferma a due passi da te
-	for n in sala.find_children("ogg_pallone_spiaggia_*", "MeshInstance3D", true, false):
-		var palla := n as Node3D
-		if palla.global_position.y < -0.05 or palla.global_position.y > 0.1:
-			continue
-		var p := _punto(&"sala_pallone", palla.global_position + Vector3.UP * 0.2, 3.6, 8.5)
-		p.condizione = func(): return _luce_normale() and _strada_del_pallone(palla) != Vector3.INF
-		p.partito.connect(_rotola.bind(palla))
 	# 9. l'orsacchiotto grande si è seduto sullo sdraio accanto a dove lavoravi
 	var orso := _trova(sala, "ogg_orsacchiotto_grande_10")
 	var sdraio := _trova(sala, "ogg_lettino_plastica_22")
@@ -224,15 +116,6 @@ func _sala() -> void:
 		var pap := _trova(sala, "ogg_paperella_gigante_%d" % i)
 		if pap:
 			_paperelle.append(pap)
-	# 11. la sigla riparte da sola, più lenta, e muore prima della fine
-	var tasto := sala.get_node_or_null(^"Vasca/PulsanteSigla") as Node3D
-	if tasto:
-		var p := _punto(&"sala_sigla", tasto.global_position + Vector3.UP * 0.3, 10.0, 34.0)
-		p.condizione = func(): return _luce_normale() and _sigla_da >= 40.0 and _sigla_da < 420.0 and not Audio.sigla_in_corso()
-		p.partito.connect(func():
-			var s := Audio.suona(&"sigla_rovinata", null, -9.0, 0.80)
-			await get_tree().create_timer(6.4, false).timeout
-			Audio.spegni_voce(s, 1.1))
 	# 12. il secchio gigante si inclina di otto gradi e versa un filo d'acqua dove eri un attimo fa
 	var secchio := _trova(sala, "sala_secchio_gigante")
 	if secchio:
@@ -254,13 +137,6 @@ func _sala() -> void:
 			t.tween_interval(3.4)
 			t.tween_callback(func(): filo.set(&"always_on", false))
 			t.tween_property(secchio, ^"rotation:x", 0.0, 2.2).set_trans(Tween.TRANS_SINE))
-	# 14. un'onda batte sullo scafo: la sala pende di lato, tutto quello che è appeso la segue. La grande onda sulla cupola è una sola per
-	# partita, quella del portone (atmosfera): prima del blackout il mare sulla cupola l'ha già mostrato la traversata
-	var onda := _punto(&"sala_onda_cupola", Vector3(0.0, 2.0, 2.0), 0.0, 26.0)
-	onda.condizione = func(): return _luce_normale() and Nave.attiva
-	onda.partito.connect(func():
-		Nave.spinta(3.2, 2.4)
-		Audio.suona(&"nave_scricchiolio", Vector3(0.0, 9.0, -6.0), 1.0, 0.72))
 	# 15. la vasca d'arrivo respira: due cerchi larghi, e basta
 	var acqua := sala.get_node_or_null(^"Vasche/AcquaVascaArrivo") as Node3D
 	var corpo := _acqua_di(acqua)
@@ -274,15 +150,6 @@ func _sala() -> void:
 				if not is_inside_tree():
 					return
 				await get_tree().create_timer(3.6, false).timeout)
-	# 16. il lampione della vasca esita: solo prima che lei si giri
-	var sfarf := sala.get_node_or_null(^"Vasca/Sfarfallio")
-	if sfarf and sfarf.has_method(&"turn_on"):
-		var p := _punto(&"piscina_mano", Vector3(0.0, 2.4, 11.0), 6.0, 20.0)
-		p.condizione = func(): return _luce_normale() and not Regista.visto(&"si_e_girata") and float(sfarf.get(&"_level") if sfarf.get(&"_level") != null else 1.0) > 0.5
-		p.partito.connect(func():
-			sfarf.call(&"turn_off")
-			await get_tree().create_timer(0.35, false).timeout
-			sfarf.call(&"turn_on"))
 
 
 ## L'orsacchiotto seduto sullo sdraio 22, girato verso la piscina (nel mondo; da scatti_regia.gd).
@@ -298,53 +165,6 @@ static func _acqua_di(n: Node) -> Node:
 		if f.has_method(&"add_impulse"):
 			return f
 	return null
-
-
-## Dove si ferma il pallone: a due passi dal giocatore, in piano e senza niente in mezzo. INF: da qui non si può.
-func _strada_del_pallone(palla: Node3D) -> Vector3:
-	var g := _g()
-	var da := palla.global_position
-	var verso := (g.global_position - da) * Vector3(1, 0, 1)
-	if absf(g.global_position.y - da.y) > 0.15 or verso.length() < 3.2:
-		return Vector3.INF
-	var a := g.global_position - verso.normalized() * 1.9
-	a.y = da.y
-	var spazio := get_world_3d().direct_space_state
-	var fuori: Array[RID] = []
-	for c in palla.find_children("*", "CollisionObject3D", true, false):
-		fuori.append((c as CollisionObject3D).get_rid())
-	for lato: float in [-0.22, 0.22]:
-		var s: Vector3 = verso.normalized().cross(Vector3.UP) * lato + Vector3.UP * 0.22
-		var q := PhysicsRayQueryParameters3D.create(da + s, a + s, Layers.WORLD | Layers.BARRIERS)
-		q.exclude = fuori
-		if not spazio.intersect_ray(q).is_empty():
-			return Vector3.INF
-	# (e il pavimento c'è, lungo tutta la strada)
-	for k in 6:
-		var x := da.lerp(a, k / 5.0)
-		var q := PhysicsRayQueryParameters3D.create(x + Vector3.UP * 0.5, x + Vector3.DOWN * 0.12, Layers.WORLD)
-		q.exclude = fuori
-		if spazio.intersect_ray(q).is_empty():
-			return Vector3.INF
-	return a
-
-
-func _rotola(palla: Node3D) -> void:
-	var a := _strada_del_pallone(palla)
-	if a == Vector3.INF:
-		return
-	# (rotola attorno al suo centro vero, e il centro resta alla sua altezza)
-	var prima := palla.global_transform
-	var ing := Vista.ingombro(palla)
-	var c0 := ing.get_center()
-	var raggio := maxf(ing.size.y * 0.5, 0.1)
-	var strada := a - prima.origin
-	strada.y = 0.0
-	var asse := Vector3.UP.cross(strada.normalized()).normalized()
-	Audio.suona(&"pallone_rotola", palla, 0.0)
-	create_tween().tween_method(func(k: float):
-		var gira := Basis(asse, k * strada.length() / raggio)
-		palla.global_transform = Transform3D(gira, c0 + strada * k - gira * c0) * prima, 0.0, 1.0, 4.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 # --- Sotto la sala (17-19) ----------------------------------------------------------------------
@@ -399,17 +219,9 @@ func _tecnici() -> void:
 # --- I colpi ------------------------------------------------------------------------------------
 
 func _colpi() -> void:
-	var sonno := ColpoSonno.new()
-	sonno.name = "ColpoSonno"
-	add_child(sonno)
 	var ricordo := RicordoSala.new()
 	ricordo.sala = sala
 	add_child(ricordo)
-	if interni:
-		var orme := ColpoOrme.new()
-		orme.name = "Colpo1Orme"
-		orme.id = &"orme"
-		add_child(orme)
 	var girata := ColpoGirata.new()
 	girata.name = "Colpo2Girata"
 	girata.id = &"si_e_girata"
@@ -459,12 +271,6 @@ func _process(delta: float) -> void:
 	var g := _g()
 	if g == null or not Regista.attivo:
 		return
-	if Regista.zona and Regista.zona.id == &"stanzino":
-		_nello_stanzino += delta
-	if int(Audio.conteggio.get(&"sigla_rovinata", 0)) > 0 and _sigla_da < 0.0:
-		_sigla_da = 0.0
-	if _sigla_da >= 0.0:
-		_sigla_da += delta
 	_paperella_t += delta
 	if _paperella_t > 1.5:
 		_paperella_t = 0.0

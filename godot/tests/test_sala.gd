@@ -55,8 +55,7 @@ func _run() -> void:
 
 	print("La riga dei comandi")
 	check(bloccato and not riga_nella_scena, "durante il risveglio non c'è la riga dei comandi sopra la scena")
-	# (dal 24 dicembre i cartelli ci sono solo con «Aiuti: tutti», di serie no: Hud.tutto)
-	check(_riga_comandi() == Hud.tutto(), "quando il giocatore riprende i comandi compare solo con «Aiuti: tutti» (%s)" % Hud.tutto())
+	check(_riga_comandi(), "compare quando il giocatore riprende i comandi")
 
 	print("La sala: architettura, collisioni e medusa")
 	check(level.get_node_or_null("Sala/Architettura") != null, "l'architettura della sala è caricata")
@@ -103,10 +102,9 @@ func _run() -> void:
 	check(medusa != null and medusa.get_model_instance() != null, "la medusa è affacciata alla vasca")
 	var strappo := medusa.get_model_instance().find_child("Medusa_Strappo", true, false) as MeshInstance3D
 	var ap := medusa.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
-	# (la pelle viva di jilly-corpo: lo stesso controllo di test_menu)
-	var sm := strappo.get_surface_override_material(0) as ShaderMaterial if strappo else null
-	check(strappo != null and not strappo.visible and sm != null and sm.shader.resource_path.ends_with("medusa_bocca.gdshader"),
-			"lo strappo della fauce è nascosto, con la pelle viva della bocca")
+	var sm := strappo.get_surface_override_material(0) as BaseMaterial3D if strappo else null
+	check(strappo != null and not strappo.visible and sm != null and sm.vertex_color_use_as_albedo
+			and sm.albedo_color.is_equal_approx(Color(0.7, 0.76, 0.96)), "lo strappo della fauce è nascosto, con la tinta della pelle bagnata")
 	check(ap != null and ap.is_playing() and ap.current_animation == "affacciata", "con l'animazione affacciata in ciclo")
 	var eye := medusa.get_eye_position()
 	check(absf(eye.y - 1.63) < 0.1 and absf(eye.x) < 0.15 and eye.z > 11.5 and eye.z < 12.1, "l'occhio è sopra il bordo, all'altezza dei tuoi occhi (%s)" % eye)
@@ -147,8 +145,6 @@ func _run() -> void:
 	if interni:
 		# Con gli interni lo zaino è nello stanzino dei bagnini: si prende da lì.
 		check(level.get_node_or_null("PostazioneBagnini") == null, "con gli interni la rastrelliera della sala non c'è")
-		for r in interni.find_children("*", "RegaloZaino", true, false):
-			(r as RegaloZaino).scarta(true)
 		var picks := interni.find_children("*", "PackPickup", true, false)
 		check(picks.size() == 1, "lo zaino è nello stanzino degli interni")
 		var pack_holder: Node = (picks[0] as Node).get(&"remove_node") if picks.size() > 0 else null
@@ -179,9 +175,7 @@ func _run() -> void:
 	Input.action_press(&"move_forward")
 	await _frames(50)
 	Input.action_release(&"move_forward")
-	check(not lamp.is_on, "sulla soglia la lampada aspetta il suo momento (SogliaSala)")
-	await _frames(60 * 7)
-	check(lamp.is_on, "sette secondi dopo la porta la lampada si accende")
+	check(lamp.is_on, "avvicinandosi la lampada si accende")
 	# Ripartendo da un checkpoint oltre il lampione, o con "Continua" da un salvataggio (anche
 	# della v0.2.0), la lampada è già accesa: lo stesso percorso di GameState al caricamento.
 	lamp.turn_off()
@@ -372,12 +366,9 @@ func _run() -> void:
 			check(bool(d.get(&"is_open")), "la saracinesca si alza")
 			p.teleport(Vector3(0.0, 0.0, 21.4), 0.0, 0.0)
 			await _frames(3)
-			# (si inceppa a 1,15 m, tenuta dalle dita: ci si passa accovacciati)
-			Input.action_press(&"crouch")
 			Input.action_press(&"move_forward")
-			await _frames(260 if bool(d.get(&"cade")) else 150)
+			await _frames(150)
 			Input.action_release(&"move_forward")
-			Input.action_release(&"crouch")
 			check(p.global_position.z < 19.4, "dagli spogliatoi si entra nella sala (z %.2f)" % p.global_position.z)
 
 	print("La medusa ti segue con l'occhio")
@@ -604,8 +595,7 @@ func _svuota_piscina(vasca: WaterTank, dove: Vector3, acqua: Vector3, fuori: Vec
 	return [pieni, fotogrammi / 60.0]
 
 
-## Il cartello dei comandi (a disegni, build 3: era la riga "WASD muoviti · ...") è sullo schermo.
+## La riga dei comandi («WASD muoviti · ...») è sullo schermo.
 func _riga_comandi() -> bool:
 	var hud := p.get_node_or_null(^"HUD") as Hud
-	var c := hud.cartello() if hud else null
-	return c != null and c.modulate.a > 0.01 and c.get_node_or_null(^"Fila/cammina") != null
+	return hud != null and hud.riga_comandi() == Hud.testo_comandi()

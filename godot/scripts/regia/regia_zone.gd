@@ -124,7 +124,8 @@ func _rapide() -> void:
 		var b := Vista.ingombro(n)
 		n.scale *= 0.17 / maxf(b.size.x, maxf(b.size.z, 0.001))
 		var su := u.normal as Vector3
-		n.global_basis = Basis.looking_at((dir - su * dir.dot(su)).normalized(), su).rotated(su, PI + sin(k * 2.7) * 0.08) * Basis.from_scale(n.scale)
+		# (il modello è lungo in X, con la punta verso -X: un giro di tre quarti la porta verso l'acqua)
+		n.global_basis = Basis.looking_at((dir - su * dir.dot(su)).normalized(), su).rotated(su, PI * 1.5 + sin(k * 2.7) * 0.08) * Basis.from_scale(n.scale)
 		n.global_position = Vector3.ZERO
 		b = Vista.ingombro(n)
 		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y + 0.002, b.get_center().z)
@@ -193,13 +194,6 @@ func _fiume() -> void:
 
 func _infermeria() -> void:
 	_area(&"infermeria", AABB(Vector3(-3.4, -0.5, -3.4), Vector3(6.8, 3.6, 6.8)))
-	if _nuovo(&"foglio") and _n("scrivania_B"):
-		# accanto alla scatola dei cerotti, sul piano della scrivania, fra le cartelle e il vassoio
-		_fatti[&"foglio"] = true
-		var f := FoglioCerotti.new()
-		add_child(f)
-		f.position = Vector3(0.36, Vista.ingombro(_n("scrivania_B")).end.y - casa.global_position.y + 0.0008, -2.88)
-		f.rotation.y = 0.22
 	var seduti: Array[Node3D] = []
 	for x in ["Posto1/Coniglio", "Posto2/Papera", "Posto3/Polpo", "Posto4/Elefante", "Posto6/Foca"]:
 		var n := _n("SalaAttesa/" + x)
@@ -290,10 +284,17 @@ func _cerotto_in_fronte(orso: Node3D) -> MeshInstance3D:
 	var c := MeshInstance3D.new()
 	c.name = "CerottoOrsetto"
 	c.mesh = q
-	var mat := Cerotti.materiale().duplicate() as StandardMaterial3D
-	mat.uv1_scale = Vector3(Cerotti.PEZZO.x / 1024.0, Cerotti.PEZZO.y / 1020.0, 1.0)
-	mat.uv1_offset = Vector3(0.0, 3.0 * Cerotti.PEZZO.y / 1020.0, 0.0)      # (il cuore)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = load("res://assets/regia/cerotti.png")
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	mat.alpha_scissor_threshold = 0.5
+	mat.roughness = 0.62
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.uv1_scale = Vector3(512.0 / 1024.0, 204.0 / 1020.0, 1.0)
+	mat.uv1_offset = Vector3(0.0, 3.0 * 204.0 / 1020.0, 0.0)      # (il cuore, sul foglio dei cerotti)
 	c.material_override = mat
+	# (la stanza è già passata da UnificaMateriali: il cerotto, che arriva dopo, si portava uno shader tutto suo da compilare a gioco avviato)
+	UnificaMateriali.unifica(c)
 	c.visible = false
 	add_child(c)
 	# (steso sulla fronte, che è inclinata all'indietro, sopra il pelo)
@@ -423,12 +424,16 @@ func _tunnel() -> void:
 			await get_tree().create_timer(0.55, false).timeout)
 
 
+## (ColpoBussa e StazioneTunnel non si nominano: si portavano dietro tutto il tunnel, 16.000 righe compilate prima di aprire la sala)
+const COLPO_BUSSA := "res://scripts/regia/colpo_bussa.gd"
+
+
 ## Colpo 10, nella stazione: il tunnel si costruisce a pezzi, si aspetta che ci sia.
 func _bussa() -> void:
 	for i in 60:
 		var st = casa.get(&"stazione")
-		if st is StazioneTunnel:
-			var c := ColpoBussa.new()
+		if st is Node3D and st.has_signal(&"chiusa_dentro"):
+			var c: Node = (load(COLPO_BUSSA) as GDScript).new()
 			c.name = "Colpo10Bussa"
 			c.stazione = st
 			add_child(c)

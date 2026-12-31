@@ -43,15 +43,14 @@ func _run() -> void:
 		check(mod.scale.is_equal_approx(Vector3.ONE), "la statua ha la sua grandezza vera (4,5 m, nessuna scala)")
 		var mani := mod.find_child("Medusa_Mani", true, false) as MeshInstance3D
 		var mm := mani.get_surface_override_material(0) if mani else null
-		check(mm != null and mm.resource_name.begins_with("M_mani"), "le mani nuove hanno il vinile della medusa")
+		check(mm != null and mm.resource_name == "M_mani", "le mani nuove hanno il vinile della medusa")
 		var occhio := mod.find_child("Medusa_Occhio", true, false) as MeshInstance3D
 		var om := occhio.get_surface_override_material(0) as ShaderMaterial if occhio else null
 		check(om != null and om.shader.resource_path.ends_with("medusa_occhio.gdshader"), "l'occhio usa lo shader con la venatura")
 		var strappo := mod.find_child("Medusa_Strappo", true, false) as MeshInstance3D
-		var sm := strappo.get_surface_override_material(0) as ShaderMaterial if strappo else null
-		check(medusa.vivo != null, "nel titolo ha il corpo vivo")
-		check(strappo != null and not strappo.visible and sm != null and sm.shader.resource_path.ends_with("medusa_bocca.gdshader"),
-				"lo strappo della fauce è nascosto e ha la tinta della pelle")
+		var sm := strappo.get_surface_override_material(0) as BaseMaterial3D if strappo else null
+		check(strappo != null and not strappo.visible and sm != null and sm.vertex_color_use_as_albedo
+				and sm.albedo_color.is_equal_approx(Color(0.74, 0.8, 1.0)), "lo strappo della fauce è nascosto e ha la tinta della pelle")
 	var piedistallo := menu.get_node_or_null("Statua/Piedistallo")
 	check(piedistallo != null and piedistallo.find_child("amb_piedistallo", true, false) is MeshInstance3D,
 		"c'è il piedistallo della sala")
@@ -224,7 +223,8 @@ func _run() -> void:
 	voci[0].pressed.emit()
 	# prima del caricamento lo spot VHS della crociera (scripts/spot/lettore_spot.gd): si salta, come tenendo premuto
 	var spot: Node = null
-	for i in 200:
+	var ts := Time.get_ticks_msec()      # (lo spot parte quando i thread l'hanno letto: secondi veri, non fotogrammi)
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		spot = get_tree().root.get_children().filter(func(n): return n is LettoreSpot).front() if get_tree().root.get_children().any(func(n): return n is LettoreSpot) else null
 		if spot:
@@ -233,7 +233,8 @@ func _run() -> void:
 	if spot:
 		spot.call(&"_fine")
 	var car: Node = null
-	for i in 400:
+	ts = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		if s and s.scene_file_path == CARICAMENTO:
@@ -245,9 +246,9 @@ func _run() -> void:
 		_fine()
 		return
 	check(car.find_child("Barra", true, false) is ProgressBar, "c'è la barra di avanzamento")
-	check(car.find_child("Consiglio", true, false) == null and car.find_child("Elenco", true, false) == null
-			and not (car.find_child("Barra", true, false) as Control).visible, "niente consigli, niente tasti, niente percentuale: solo lei")
-	check(car.find_child("VideoJilly", true, false) != null, "Jilly che ti guarda c'è")
+	var consiglio := car.find_child("Consiglio", true, false) as Label
+	check(consiglio != null and consiglio.text != "" and not consiglio.text.contains("{"), "c'è un consiglio: %s" % (consiglio.text if consiglio else "-"))
+	check(car.find_child("Elenco", true, false) is GridContainer, "ci sono i comandi")
 	check(not _scrive_il_nome(car), "il nome provvisorio non è scritto nel caricamento")
 	await _premi(&"pause")
 	check(not get_tree().paused, "Esc durante il caricamento non apre la pausa")
@@ -290,14 +291,16 @@ func _run() -> void:
 	if b_comandi:
 		b_comandi.pressed.emit()
 		await _frames(3)
-		check(not Game.find_children("*", "SchermataComandi", true, false).is_empty() and not overlay.visible, "Comandi apre la schermata sopra la pausa")
+		check(Game.find_child("Comandi", true, false) is SchermataComandi and not overlay.visible, "Comandi apre la schermata sopra la pausa")
 		await _premi(&"ui_cancel")
 		await _frames(3)
-		check(Game.find_children("*", "SchermataComandi", true, false).is_empty(), "Esc chiude i comandi")
+		check(Game.find_child("Comandi", true, false) == null, "Esc chiude i comandi")
 		check(overlay.visible and get_tree().paused, "e si torna al menu di pausa")
 	if b_titolo:
 		b_titolo.pressed.emit()
-		for i in 300:
+		# (secondi veri, non fotogrammi: chi se ne va appena entrato aspetta lo script che si sta compilando)
+		var tt := Time.get_ticks_msec()
+		while Time.get_ticks_msec() - tt < 15000:
 			await get_tree().process_frame
 			var s := get_tree().current_scene
 			if s and s.scene_file_path == TITOLO:
@@ -322,7 +325,7 @@ func _test_riserva_caricamento() -> void:
 	car.set(&"tempo_minimo", 999.0)   # resta nella schermata: qui non si entra nella scena
 	get_tree().root.add_child(car)
 	var t0 := Time.get_ticks_msec()
-	while ResourceLoader.load_threaded_get_status(LEGGERA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS \
+	while Game.stato_thread(LEGGERA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS \
 			and Time.get_ticks_msec() - t0 < 60000:
 		await get_tree().process_frame
 	ResourceLoader.load_threaded_get(LEGGERA)
@@ -362,7 +365,7 @@ func _focus() -> Control:
 
 func _pulsante(radice: Node, testo: String) -> Button:
 	for b in radice.find_children("*", "Button", true, false):
-		if (b as Button).text.to_lower() == testo.to_lower():
+		if (b as Button).text == testo:
 			return b
 	return null
 

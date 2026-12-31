@@ -23,8 +23,10 @@ const NODO := 3.0
 const BIANCO_CHIAMA := 0.30
 const BIANCO_BUIO := 0.03
 const BIANCO_FARO := 0.75
-const SPILLO := 9.0
+const SPILLO := 16.0
 const RIMBALZO := 13.0
+## Il faro quando sei a tre metri dal telo (di suo è 9): la stoffa riempie tutto quello che vedi, e intera accesa abbagliava.
+const FARO_SUL_PALCO := 5.5
 
 @export var bagnato_trasparente := true
 @export var sorriso := true
@@ -172,7 +174,7 @@ func _fai_boa() -> void:
 	_tendi()
 	# prima dello spettacolo, un filo di luce solo su di lei: dalla porta della platea è l'unica cosa che chiama
 	var gs := Node3D.new()
-	gs.name = "jilly_luci"
+	gs.name = "LuceSpillo"
 	add_child(gs)
 	_spillo = SpotLight3D.new()
 	_spillo.name = "SpilloSullaBoa"
@@ -188,9 +190,10 @@ func _fai_boa() -> void:
 	gs.add_child(_spillo)
 	_spillo.look_at_from_position(_spillo.position, BOA, Vector3.UP) if not is_inside_tree() else _spillo.look_at(to_global(BOA), Vector3.UP)
 	teatro.telo.rimanda(&"spillo", _spillo.light_color, RIMBALZO)
-	teatro.telo.rimbalzo.omni_range = 20.0
-	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.14)
+	teatro.telo.rimbalzo.omni_range = 12.0
+	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.15)
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "BersaglioBoa"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()
@@ -220,8 +223,7 @@ func chiama(si: bool) -> void:
 	tw.parallel().tween_property(_bianco, "emission_energy_multiplier", BIANCO_CHIAMA if si else BIANCO_BUIO, 1.2)
 	# (la stoffa accesa rimanda un filo di luce in platea: si vede dove si cammina, e niente di più)
 	teatro.telo.rimanda(&"spillo", _spillo.light_color, RIMBALZO if si else 0.0)
-	teatro.telo.rimbalzo.omni_range = 20.0 if si else 11.0
-	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.14 if si else 0.0)
+	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.15 if si else 0.0)
 	if not si:
 		tw.tween_callback(func(): _spillo.visible = false)
 
@@ -233,6 +235,7 @@ func comincia() -> void:
 	fase = Fase.OMBRA
 	_t = 0.0
 	_bianco.emission_energy_multiplier = BIANCO_FARO
+	regola.faro.energia = FARO_SUL_PALCO
 	Regista.copione(&"sipario_bagnato", true)
 	if regola.faro.acceso == false:
 		_buio_e_luce()
@@ -386,7 +389,7 @@ func _scopri(p: Player, delta: float) -> void:
 	boa.rotation = Vector3(-0.35 * su, 0.0, 0.75 * su + 0.05 * sin(t * 19.0) * su)
 	_rosa.light_energy = 2.4 * smoothstep(0.15, 1.1, t)
 	# il faro cala appena: più buio di qua, più luce di là
-	regola.faro.energia = lerpf(9.0, 0.75, smoothstep(0.0, 1.1, t))
+	regola.faro.energia = lerpf(FARO_SUL_PALCO, 0.75, smoothstep(0.0, 1.1, t))
 	# la pupilla: prima l'ombra (la stoffa davanti a lei), poi te
 	if _guarda and is_instance_valid(_guarda):
 		var ombra := c + Vector3(-0.10, -0.42, 0.10)
