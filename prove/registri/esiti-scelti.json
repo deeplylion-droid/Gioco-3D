@@ -1,0 +1,56 @@
+[
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 1 di 3",
+  "id": "d3a2bc178d",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 456.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 2 di 3",
+  "id": "3fc223d724",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 400.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 3 di 3",
+  "id": "cd85082c76",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 388.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del prototipo dell'infermeria",
+  "id": "ee3cd2faae",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 3.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'infermeria del gioco",
+  "id": "352381fa0e",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 8.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Le ciambelle tolte dal fiume stanno sulla riva, nel gioco vero",
+  "id": "1e722df5ad",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 7.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

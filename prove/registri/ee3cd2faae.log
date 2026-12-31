@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   ci sono negatoscopio, cassaforte e interruttore
+1. All'inizio
+  ok   il negatoscopio sfarfalla (senza corrente)
+  ok   la cassaforte è chiusa e la keycard non si prende
+2. Il getto sull'interruttore
+  ok   colpito l'interruttore, il negatoscopio si accende
+  ok   senza radiografia non si vedono puntini
+3. Lo schedario
+  ok   un solo cassetto ha l'adesivo rosa (su 8)
+  ok   a cassetto chiuso la radiografia non si prende
+  ok   un altro cassetto si apre, vuoto
+  ok   senza radiografia sul negatoscopio non si appoggia niente
+  ok   il cassetto con l'adesivo si apre: dentro la radiografia
+  ok   presa la radiografia
+4. La radiografia sul negatoscopio
+  ok   il negatoscopio chiede di appoggiarla
+  ok   appoggiata
+  ok   si vedono i puntini: testa, corpo, coda = [4, 1, 7]
+5. La cassaforte
+  ok   4-1-6 non la apre
+  ok   4-1-7 la apre
+  ok   dentro ci sono la keycard e la Polaroid
+  ok   aperta, le rotelle non girano più
+  ok   prese la keycard e la Polaroid
+6. Checkpoint
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+  ok   il negatoscopio è acceso con la radiografia
+  ok   la cassaforte è aperta
+  ok   la keycard è nell'inventario e non più nella cassaforte
+
+RISULTATO: 22 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 639 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

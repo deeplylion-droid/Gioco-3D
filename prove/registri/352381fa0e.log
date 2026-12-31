@@ -1,0 +1,103 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   ci sono negatoscopio, cassaforte e interruttore
+1. All'inizio
+  ok   il negatoscopio sfarfalla (senza corrente)
+  ok   la cassaforte è chiusa e la keycard non si prende
+  ok   la porta nord è chiusa (anta a 0.0 gradi)
+  ok   e non si passa (il giocatore si ferma a z -2.77)
+  ok   nell'infermeria non c'è più il cartello delle pozze, né il suo faretto
+2. Il getto sull'interruttore
+  ok   colpito l'interruttore, il negatoscopio si accende
+  ok   e la porta nord comincia ad aprirsi da sola (anta a 4 gradi)
+  ok   col suono della porta del ponte
+  ok   e si ferma di un palmo, sulla catenella (anta a 14.0 gradi)
+  ok   la catenella si vede
+  ok   e non si passa ancora (il giocatore si ferma a z -2.65)
+  ok   senza radiografia non si vedono puntini
+  ok   checkpoint dopo la luce
+3. Lo schedario
+  ok   un solo cassetto ha l'adesivo rosa (su 10)
+  ok   a cassetto chiuso la radiografia non si prende
+  ok   guardando un altro cassetto si apre con E
+  ok   è vuoto
+  ok   senza radiografia sul negatoscopio non si appoggia niente
+  ok   guardando il cassetto con l'adesivo si apre con E
+  ok   dentro la radiografia
+  ok   guardandola la si prende con E
+  ok   presa la radiografia
+  ok   checkpoint dopo la radiografia
+4. La radiografia sul negatoscopio
+  ok   il negatoscopio chiede di appoggiarla
+  ok   guardando il negatoscopio la si appoggia con E
+  ok   appoggiata
+  ok   checkpoint dopo il negatoscopio
+  ok   si vedono i puntini: testa, corpo, coda = [4, 1, 7]
+5. La cassaforte
+  ok   davanti a chi guarda c'è la cifra della rotella, dritta e non specchiata (tutte le cifre, tre rotelle)
+  ok   i tappi delle rotelle sono di metallo liscio, senza cifre
+  ok   con le rotelle su 4-1-7 nelle finestrelle si legge 4-1-7 ([4, 1, 7])
+  ok   guardando una rotella la si gira con E
+  ok   4-1-6 non la apre
+  ok   un clic a ogni cifra, col suono della sua rotella ([4, 0, 6])
+  ok   col codice sbagliato nessun altro suono
+  ok   4-1-7 la apre
+  ok   col codice giusto il "fatto giusto" degli enigmi
+  ok   lo sportello non scatta aperto: si apre col suono
+  ok   dentro ci sono la keycard e la Polaroid
+  ok   aperta, le rotelle non girano più
+  ok   poi il chiavistello e il cigolio dello sportello
+  ok   lo sportello arriva aperto con la fine del cigolio (-1.90 rad)
+  ok   guardando la keycard la si prende con E
+  ok   presa la keycard la porta nord si spalanca (anta a 180.0 gradi)
+  ok   col suo suono
+  ok   e l'ultimo posto sullo schermo non è più vuoto
+  ok   è la Polaroid vera della pecora (P11)
+  ok   appoggiata sul fondo della cassaforte (0.1 cm)
+  ok   prese la keycard e la Polaroid, che va nella collezione
+6. Checkpoint
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+  ok   il negatoscopio è acceso con la radiografia
+  ok   la cassaforte è aperta
+  ok   la porta nord è già aperta, senza riaprirsi (anta a 180.0 gradi)
+  ok   e senza suono
+  ok   e si passa (il giocatore arriva a z -3.67)
+  ok   la keycard è nell'inventario e non più nella cassaforte
+7. Il giocatore fermo dove gira l'anta della porta nord quando colpisce il pulsantone (collaudo di ambienti-1)
+  ok   (-2.20, -2.75): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 0 gradi)
+  ok   (-2.20, -2.75): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.76, -2.55): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 45 gradi)
+  ok   (-1.76, -2.55): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.30, -2.75): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 99 gradi)
+  ok   (-1.30, -2.75): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.20, -2.85): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 113 gradi)
+  ok   (-1.20, -2.85): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-2.45, -2.60): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 9 gradi)
+  ok   (-2.45, -2.60): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.76, -2.85): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 0 gradi)
+  ok   (-1.76, -2.85): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+8. La porta nord che si apre senza il colpo, col giocatore fermo davanti o dietro l'anta
+  dentro, appoggiato all'anta chiusa: il giocatore a (-2.2, 0.0, -2.772177)
+  ok   dentro, appoggiato all'anta chiusa: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 0 gradi)
+  ok   dentro, appoggiato all'anta chiusa: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dentro, fermo contro l'anta come nel test della risalita: il giocatore a (-2.117, 0.0, -2.773)
+  ok   dentro, fermo contro l'anta come nel test della risalita: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 0 gradi)
+  ok   dentro, fermo contro l'anta come nel test della risalita: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dentro, nell'arco vicino al cardine: il giocatore a (-1.76, 0.0, -2.55)
+  ok   dentro, nell'arco vicino al cardine: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 45 gradi)
+  ok   dentro, nell'arco vicino al cardine: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dentro, nell'arco in fondo all'anta: il giocatore a (-2.45, 0.0, -2.6)
+  ok   dentro, nell'arco in fondo all'anta: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 9 gradi)
+  ok   dentro, nell'arco in fondo all'anta: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dietro, appoggiato all'anta chiusa: il giocatore a (-2.2, 0.0, -3.522944)
+  ok   dietro, appoggiato all'anta chiusa: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 0 gradi)
+  ok   dietro, appoggiato all'anta chiusa: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dietro, a mezzo metro: il giocatore a (-2.2, 0.0, -4.0)
+  ok   dietro, a mezzo metro: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 180 gradi)
+  ok   dietro, a mezzo metro: poi l'anta finisce aperta contro il muro (180.0 gradi)
+
+RISULTATO: 80 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 624 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
