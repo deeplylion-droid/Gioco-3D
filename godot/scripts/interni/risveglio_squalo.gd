@@ -150,6 +150,7 @@ func avvia(p: Player) -> void:
 	_t = 0.0
 	_passi_fatti = 0
 	_attivo = true
+	add_to_group(&"polvere_ferma")      # (la scena resta quella dei filmati: i granelli arrivano con la luce del corridoio)
 	_attesa = 0.0
 	_in_attesa = not schermo_pronto(get_tree())
 	_sguardo = _punto_bocca()
@@ -661,6 +662,7 @@ func _luci_del_buio() -> void:
 		# ti rialzi, e lui se n'è andato: dal rosso di allora alla luce del corridoio nuovo
 		if _t >= float(tempi.get("porta", 10.0)) + 1.9:
 			luci.passa()
+			remove_from_group(&"polvere_ferma")
 	for v in _vetri:
 		(v[1] as BaseMaterial3D).emission_energy_multiplier = float(v[2]) * _luce
 
@@ -821,6 +823,7 @@ func _termina() -> void:
 	_rimetti_tetti(true)
 	_rimetti_luci()
 	_attivo = false
+	remove_from_group(&"polvere_ferma")
 	set_process(false)
 	RegiaCamera.lascia(&"risveglio", 0.0)
 	_p.camera.position = Vector3.ZERO

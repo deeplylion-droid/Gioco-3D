@@ -1,10 +1,11 @@
 extends Node3D
-## La polvere nella luce (scelta dall'autore il 30 dicembre fra gli effetti da vedere): granelli lenti dentro la luce delle due
-## lampade che contano di più nella vista. Non accende niente e non fa ombra; costa due chiamate di disegno e un giro delle
-## lampade ogni 0,3 s. La crea AriaVicina.
+## La polvere nella luce (l'autore l'ha vista e la vuole, 31 dicembre): granelli lenti dentro la luce delle due lampade che contano di
+## più nella vista. Non accende niente e non fa ombra; costa due chiamate di disegno e un giro delle lampade ogni 0,3 s. La crea AriaVicina.
+## C'è solo mentre si gioca: non nel menu, che è quello di prima, e non nella scena dello squalo, che resta quella dei filmati (finché un
+## nodo sta nel gruppo «polvere_ferma» i granelli non si vedono).
 
-## L'interruttore: falso finché l'autore non l'ha vista.
-static var accesa := false
+## L'interruttore, per le prove.
+static var accesa := true
 
 const SHADER := preload("res://addons/grafica/nave/polvere_luce.gdshader")
 const GRANELLI := 260
@@ -17,6 +18,8 @@ const SFUMA := 1.5
 const FASCI := 2.5
 ## Fuori, sotto la pioggia, la polvere non c'è.
 const FUORI := [&"torre"]
+## Chi vuole l'aria pulita per la sua scena entra in questo gruppo, e ne esce quando ha finito.
+const FERMA := &"polvere_ferma"
 
 class Posto:
 	var mi: MultiMeshInstance3D
@@ -80,16 +83,18 @@ func _scegli(cam: Camera3D) -> void:
 	for p in _posti:
 		if is_instance_valid(p.luce):
 			p.luce.remove_meta(&"polvere_vista")
-	if not accesa or int(Grafica.valore("particelle")) == 0 or (Nave.zona and Nave.zona.id in FUORI):
+	if not accesa or int(Grafica.valore("particelle")) == 0 or (Nave.zona and Nave.zona.id in FUORI) \
+			or not is_instance_valid(GameState.player) or get_tree().has_group(FERMA):
 		return
 	var da := cam.global_position
 	var avanti := -cam.global_basis.z
+	var mondo := cam.get_world_3d()
 	var voti: Array = []
 	for l in LuciBianche.luci():
-		if not is_instance_valid(l) or l is DirectionalLight3D or not l.is_visible_in_tree() or l.light_energy < 0.2 or l.light_volumetric_fog_energy <= 0.0:
+		if not is_instance_valid(l) or l.light_energy < 0.2 or l.light_volumetric_fog_energy <= 0.0 or not l.is_inside_tree():
 			continue
 		var d := l.global_position.distance_to(da)
-		if d > LONTANO:
+		if d > LONTANO or l is DirectionalLight3D or not l.is_visible_in_tree() or l.get_world_3d() != mondo:
 			continue
 		var centro := l.global_position - l.global_basis.z * (1.5 if l is SpotLight3D else 0.0)
 		var verso := (centro - da).normalized().dot(avanti)
