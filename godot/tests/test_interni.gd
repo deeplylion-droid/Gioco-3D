@@ -307,6 +307,8 @@ func _scena_squalo(start: Marker3D) -> void:
 	var salto_cam := 0.0
 	var salto_cam_quando := ""
 	var cam_prima := Vector3.ZERO
+	var rosse_piene := -1.0      # fin dove arrivano le rosse nei lampi, e dopo
+	var rosse_raccolte := -1.0
 	# (ricontrollo di grafica-2 su 8e481b9c: la mano destra entrava nel cartello del pavimento bagnato) polso, mano e
 	# artigli mai dentro le collisioni del corridoio (cartello compreso), con 3 cm di margine; il pavimento no (le mani
 	# possono poggiare a terra)
@@ -324,6 +326,10 @@ func _scena_squalo(start: Marker3D) -> void:
 			cam_prima = cam.global_position
 		if t > luce_t + 1.0:
 			rollio = maxf(rollio, absf(cam.rotation.z))
+		if rosse_piene < 0.0 and t > 0.7:
+			rosse_piene = _portata_minima(rosse)
+		if rosse_raccolte < 0.0 and t > luce_t + 0.3:
+			rosse_raccolte = _portata_minima(rosse)
 		# il buio: fino alla luce il corridoio è spento, tranne i lampi; a ogni lampo lui è più vicino e si vede
 		var lu := float(s.get(&"_luce"))
 		if t < luce_t - 0.02:
@@ -516,6 +522,8 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(lampi_dist.size() == 3 and lampi_dist[0] > lampi_dist[1] + 0.4 and lampi_dist[1] > lampi_dist[2] + 0.4,
 		"a ogni lampo lui è più vicino (la testa a %s m)" % str(lampi_dist.map(func(x): return snappedf(x, 0.01))))
 	check(lampi_angolo < 30.0, "e nei lampi la camera lo guarda (al più %.0f° di lato)" % lampi_angolo)
+	check(is_equal_approx(rosse_piene, 4.2) and rosse_raccolte > 0.0 and rosse_raccolte < 3.0,
+		"nei lampi le rosse riempiono il corridoio, dopo stanno attorno alle lampade (la portata va da %.1f a %.1f m)" % [rosse_piene, rosse_raccolte])
 	check(lampo_luce > 5.0, "e una luce lo illumina davanti (forza %.1f, nel primo lampo)" % lampo_luce)
 	check(annusa_chiusa < chiusa_rif + 0.03, "annusando la bocca è chiusa (labbro-mento al più %.3f m)" % annusa_chiusa)
 	check(annusa_lato.size() == 2 and annusa_lato[0] < -0.1 and annusa_lato[1] > 0.1,
@@ -603,6 +611,14 @@ func _scena_squalo(start: Marker3D) -> void:
 			pelle30 = minf(pelle30, q30.distance_to(c30))
 	check(not s.in_corso() and salto30 < SALTO_CAMERA_30 and pelle30 >= RisveglioSqualo.DISTANZA_PELLE,
 		"a 30 fps la camera non salta (al più %.3f m in un fotogramma, %s) e non entra nello squalo (al più vicino %.3f m)" % [salto30, salto30_quando, pelle30])
+
+
+func _portata_minima(lampade: Array) -> float:
+	var minima := INF
+	for n: Node in lampade:
+		for o in n.find_children("*", "OmniLight3D", false, false):
+			minima = minf(minima, (o as OmniLight3D).omni_range)
+	return minima
 
 
 func check(cond: bool, what: String) -> void:

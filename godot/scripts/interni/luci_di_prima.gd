@@ -10,12 +10,16 @@ const ROSSA := preload("res://addons/grafica/luce_emergenza.gd")
 const COLORE := Color(1.0, 0.05, 0.03)
 const ENERGIA := 2.8
 const PORTATA := 4.2
-## [dove sta la luce, fa ombra, pulsa piano], nell'ordine della 0.6.1 (01-08). Dove allora c'era il muro nudo adesso passano un tubo o la
-## canala dei cavi: lì la luce sta venti centimetri più in basso, davanti alla lampada, se no ci finiva dentro.
+## [dove sta la luce, fa ombra, pulsa piano, e dopo i lampi: quanto resta della sua energia, fin dove arriva], nell'ordine della 0.6.1
+## (01-08). Dove allora c'era il muro nudo adesso passano un tubo o la canala dei cavi: lì la luce sta venti centimetri più in basso, davanti
+## alla lampada, se no ci finiva dentro.
+## Nei tre lampi sono piene, come allora. Quando la luce resta accesa si raccolgono attorno alle lampade: la carta da parati e il ferro rosso
+## prendono molta più luce della lamiera di allora, e lui deve restare una sagoma contro il viola.
 const LAMPADE := [
-	[Vector3(3.0, 2.05, -0.30), true, false], [Vector3(10.8, 2.11, -2.32), false, false], [Vector3(19.2, 2.11, -2.32), true, false],
-	[Vector3(17.5, 2.45, -0.35), false, true], [Vector3(21.779, 2.60, -1.30), true, false], [Vector3(0.35, 2.45, -1.30), false, false],
-	[Vector3(7.5, 2.05, -0.30), true, false], [Vector3(17.5, 2.11, -2.32), false, true],
+	[Vector3(3.0, 2.05, -0.30), true, false, 0.4, 3.0], [Vector3(10.8, 2.11, -2.32), false, false, 0.25, 2.4],
+	[Vector3(19.2, 2.11, -2.32), true, false, 0.35, 2.2], [Vector3(17.5, 2.45, -0.35), false, true, 0.22, 2.0],
+	[Vector3(21.779, 2.60, -1.30), true, false, 0.6, 3.0], [Vector3(0.35, 2.45, -1.30), false, false, 0.6, 3.0],
+	[Vector3(7.5, 2.05, -0.30), true, false, 0.25, 2.4], [Vector3(17.5, 2.11, -2.32), false, true, 0.22, 2.0],
 ]
 ## I due corpi lampada che si vedono dalla faccia di chi è a terra (03 e 08), sul muro di carta, sotto il tubo: la x, e quale lampada è.
 const CORPI := {17.5: 7, 19.2: 2}
@@ -35,6 +39,7 @@ var _aria: Node3D
 var _fumo: ShaderMaterial    # la nebbia a terra, e quanto è densa di suo
 var _denso := 0.0
 var _livello := 1.0
+var _raccolte := false
 var _t := -1.0               # da quanto è cominciato il passaggio; -1: non è cominciato
 
 
@@ -95,6 +100,9 @@ func accendi() -> void:
 		if n is Neon:
 			_neon.append([n, (n.get(&"_energie") as Array).duplicate(), (n.get(&"_emissioni") as Array).duplicate(), int(n.get(&"modalita"))])
 			n.set(&"modalita", Neon.Modalita.SPENTO)
+			# (se stava sfarfallando finirebbe prima la raffica, coi lampi già cominciati)
+			n.set(&"_raffica", 0.0)
+			n.call(&"_applica", 0.0)
 		else:
 			_spente.append([n, (n as Node3D).visible])
 			n.set(&"fattore", 0.0)
@@ -125,9 +133,17 @@ func _del_corridoio(n: Node3D) -> bool:
 	return q.z > -2.7 and q.z < 0.5 and q.x > -0.3 and q.x < 22.5
 
 
-## Quanto è accesa adesso la luce della scena (0-1: il buio e i lampi, RisveglioSqualo.luce_al).
-func imposta(livello: float) -> void:
+## Quanto è accesa adesso la luce della scena (0-1: il buio e i lampi, RisveglioSqualo.luce_al), e se i lampi sono finiti.
+func imposta(livello: float, raccolte := false) -> void:
 	_livello = livello
+	if raccolte != _raccolte:
+		_raccolte = raccolte
+		for i in _rosse.size():
+			var l: Array = LAMPADE[i]
+			_rosse[i].set(&"energia", ENERGIA * (float(l[3]) if raccolte else 1.0))
+			for o in _rosse[i].find_children("*", "OmniLight3D", false, false):
+				(o as OmniLight3D).omni_range = float(l[4]) if raccolte else PORTATA
+				(o as OmniLight3D).omni_attenuation = 2.0 if raccolte else 1.8
 	_aggiorna()
 
 
@@ -199,6 +215,7 @@ func basta() -> void:
 	set_process(false)
 	_t = -1.0
 	_livello = 1.0
+	_raccolte = false
 	for r in _rosse:
 		if is_instance_valid(r):
 			r.queue_free()
