@@ -1061,6 +1061,12 @@ L'autore ha provato la 0.8.x e il 26 dicembre l'ha bocciata: «hai fatto un casi
 - **Rapide col sole**: un tramonto che muore, che accende quello che ha davanti e lascia il resto in sagoma. Una lampada rossa o a gabbia ogni 12-15 metri, sul punto dove si va.
 - **Rapide, caduto il sole**: nero, il vulcano batte, un filo di freddo dal boccaporto. Dalla terrazza il faro caduto prova a ripartire circa ogni mezzo minuto: un secondo di rosso e si vede tutto. Mai più di tre colpi di luce al secondo; con «riduci i lampi» la luce sale e scende piano.
 - **Stazione**: una pozza di luce sola sotto la lanterna, una lampada morta, pavimento bagnato e ruggine. Il freddo viene dal mare.
+- **Camerini**: lampadine quasi tutte morte (nel corridoio ne restano due), carta a strisce umida e scollata, moquette fradicia, un neon freddo in fondo che chiama. Lo specchio ha quattro lampadine vive, una rossa bassa sta sotto il tavolo, il lampadario è solo una sagoma. Dei costumi si vedono due file, in controluce davanti a una rossa.
+- **Teatro d'ombre**: sul telo una luce e un colore per scena; quando c'è Jilly il faro prende il suo rosa. Il telo manda un filo di luce in sala, due rosse d'emergenza restano accese in platea, sulle seggioline c'è il nylon. Nel nero resta acceso il posto dove andare: le lampadine del segno dopo, o quelle in punta alla passerella. Sul palco il faro è più basso.
+- **Spettacolo nella vasca**: la luce sta sul palco. Due lavaparete, tre rosse come quelle della sala, lucernario blu, nebbia viola, sipario di velluto strappato. La tribuna è al buio: delle sagome si vede il profilo.
+- **Deposito dei premi**: una lampada storta, una rossa in fondo al canyon, un neon blu che sfarfalla a nord, metà ghirlanda morta. Dei peluche si vedono le prime file. Il rosa sale dal boccaporto ogni 31 secondi, solo quando passa Jilly.
+- **Retro della giostra**: una lampada col cappello per ogni cielo dipinto, teli macchiati e strappati agli angoli, sopra il capannone è nero. In fondo alla colonna giusta una rossa dice dove girare.
+- **Muri di teatro, vasca e deposito**: le texture delle stanze vecchie con l'acqua che cola, uno shader solo.
 - **La lancia**: aspetto, gesto e getto della 0.6.1; della 0.8 resta la mira, che va dove si guarda.
 - **Il finale** è quello del 15 novembre: il nuovo usava le mani e la foto dell'inizio, che non ci sono più. Resta in git.
 - **Lei** ha di nuovo l'aspetto approvato a ottobre (capelli, occhio, campana, nastri), sulle ossa e coi gesti nuovi. Nelle zone nuove il petto è sempre coperto.

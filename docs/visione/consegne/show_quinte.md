@@ -25,8 +25,8 @@ sola (`rete_fili.gdshader`), i nastri hanno ognuno le sue pieghe, sulla parete d
 - **L'ombra rubata** (`ruba_ombra.gd`, segno B, una volta per partita, 13 s, non ti prende). Silenzio; una mano da un metro e mezzo gonfia il telo;
   si accende il rosa e la mano, enorme, afferra la tua ombra e la porta via. La luce la segue e resta sul telo vuoto; lei si alza dalla fossa lì davanti. Nel suo palmo più alto si vede ancora la tua ombra che si dibatte
   (`ombra_palmo.gdshader`). Poi l'ombra ricade al suo posto. Si toglie con `OmbraEsca.ruba = false`.
-- **Il riflesso che disobbedisce** (`gemella_giacca.gd`). Prima nello specchio non ci sei; ti volti e ci sei; resti fermo e il riflesso alza una mano, si gira e
-  passa dai costumi: le grucce suonano dietro di te, ed è lì la porta. Se ci torni, è già lì, di spalle. Si toglie con `SpecchioGemello.disobbedisce = false`.
+- **Qualcuno passa fra i costumi** (`specchio_gemello.gd`). Resti fermo davanti allo specchio: di là i costumi si aprono da soli, e le grucce suonano dietro di te, dove c'è la porta. Si toglie con
+  `SpecchioGemello.qualcuno_passa = false`.
 
 **Il resto:** sul tavolo della tana il cartamodello con gli spilli, ritagliato dalla sagoma arancione del corridoio del risveglio (il foglio dei ritagli è passato al muro); F9 «Camerini» e «Passerella»; corpo-ombra vero di mani
 (`CorpoOmbra`; `corpo.tscn` non esiste); texture in VRAM; orme rosa sulla scala; il lumino (nono) nella tana; un invito a guardare la teglia dietro il telo (nessuno per treccia e fiocco: lo chiede racconto); il pavimento pulito e le due corde a 2,7 m, come la barca del finale; legno più chiaro dove si cammina.

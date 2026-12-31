@@ -44,6 +44,10 @@ fps = 0
 vulkan = true
 
 [[test]]
+nome = "La sala tiene il suo ambiente (cielo, nebbia, tonalità) anche entrando dal caricamento"
+file = "test_ambiente_del_mondo.gd"
+
+[[test]]
 nome = "Dal caricamento alla sala mai uno schermo nero e fermo: la schermata resta davanti, la sala entra col 3D spento"
 file = "test_soglia_caricamento.gd"
 fps = 0

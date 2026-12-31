@@ -121,6 +121,16 @@ func _run() -> void:
 	prova("la quota della galleria (%.2f)" % p.global_position.y, absf(p.global_position.y + 3.2) < 0.1)
 	prova("il pianerottolo e la scala", await cammina([Vector3(-37.0, 0, 4.8), Vector3(-35.95, 0, 5.0), Vector3(-35.95, 0, UscitaShow.SZ1 + 0.3)], 10.0))
 	prova("in cima si è a quota 0 (%.2f)" % p.global_position.y, absf(p.global_position.y) < 0.1)
+	# (sopra il pianerottolo, fra l'architrave e il fianco ovest, restava una fessura: di là si vedeva la vasca)
+	var aperti: Array[Vector3] = []
+	for lato: float in [-1.0, 1.0]:
+		for i in 40:
+			for y: float in [-0.6, 0.2, 1.0, 1.8, 2.5]:
+				var da := Vector3(-35.95, y, UscitaShow.SZ0 + 0.02 + i * 0.03)
+				var h := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(da, da + Vector3(lato * 1.2, 0, 0), Layers.WORLD))
+				if h.is_empty() or absf((h["position"] as Vector3).x - da.x) > 0.78:
+					aperti.append(da)
+	prova("i fianchi della scala sono chiusi %s" % (str(aperti.slice(0, 3)) if aperti else ""), aperti.is_empty())
 	prova("il corridoio verso sud", await cammina([Vector3(-35.95, 0, 20.0)], 10.0))
 	prova("checkpoint d'uscita, saracinesca giù, vasca tolta", GameState.snapshot.get("checkpoint", "") == "show_uscita" and z.uscita.chiusa and z.vasca == null)
 	prova("fino al vano di C3", await cammina([Vector3(-35.95, 0, 29.8), Vector3(-21.8, 0, 29.8), Vector3(-21.7, 0, 30.96), Vector3(-16.6, 0, 30.96), Vector3(-15.0, 0, 30.96)], 14.0))
