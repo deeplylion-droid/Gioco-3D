@@ -328,7 +328,7 @@ func _riflessi_lavapiedi() -> void:
 	s.box_projection = true
 	s.interior = true
 	s.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
-	s.intensity = 0.5
+	s.intensity = 0.9
 	s.max_distance = 12.0
 	s.blend_distance = 0.4
 	add_child(s)

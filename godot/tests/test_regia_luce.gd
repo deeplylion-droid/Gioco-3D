@@ -39,7 +39,6 @@ func _run() -> void:
 	cam.position = Vector3(0, 1, 50)
 	await _aspetta(0.2)
 	var prima := _ambiente(env)
-	mondo.add_child(ZonaLuce.nuova(&"interni", AABB(Vector3(-5, 0, -5), Vector3(10, 4, 10))))
 	cam.position = Vector3(0, 1, 0)
 	await _aspetta(1.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)

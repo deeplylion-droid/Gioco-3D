@@ -57,7 +57,8 @@ const VETRO := preload("res://assets/shaders/sala/campana_vetro.gdshader")
 @export var luna_aperta := 3.5
 @export var luna_cammina := 5.2
 @export_group("Rosa")
-@export var rosa_forza := 0.75
+## (a 0,75, al colmo, il pavimento era due volte più chiaro che nella 0.6.1)
+@export var rosa_forza := 0.45
 ## La luna che resta dopo il blackout fra un respiro e l'altro.
 @export var luna_al_buio := 0.12
 ## Da quando sei nella sala al buio al primo respiro (s).
@@ -439,7 +440,7 @@ func _muovi_occhio(delta: float) -> void:
 	accesa = quanto
 	_scrivi_occhio(1.0 if fase_occhio != Occhio.OMBRA else 0.0)
 	_luna.light_color = LuceDiLei.colore
-	_luna.light_energy = luna_al_buio + rosa_forza * 2.2 * quanto
+	_luna.light_energy = luna_al_buio + 1.65 * quanto
 	_luna.light_volumetric_fog_energy = 0.12 * quanto   # (la pupilla deve restare nera)
 	_luna.global_basis = Basis.looking_at((mira_portone - CENTRO).normalized(), Vector3.UP)
 

@@ -29,14 +29,24 @@ extends Node3D
 @export_group("Luci")
 @export var energia_emergenza := 2.8
 @export var portata_emergenza := 4.2
-## Con la regia della luce il rosso resta attorno alla lampada, e il freddo del neon si prende il resto del muro.
-@export var portata_emergenza_regia := 3.4
+## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
+## come allora (30 dicembre).
+@export var energia_rossa_corridoio := 12.0
+@export var portata_rossa_corridoio := 8.5
+## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
+@export var nebbia_rossa_corridoio := 0.6
+## Il neon del corridoio, fra pareti chiare: la lampada tonda è bassa ma muore piano (i muri accanto restano a metà, quelli lontani
+## si leggono ancora), e sotto fa il suo cerchio a terra.
+@export var energia_neon_corridoio := 1.1
+@export var energia_cerchio_neon := 1.7
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
-## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2}
+## Lo stanzino è più buio che nella 0.6.1, dov'era a 4,8 (l'autore, 30 dicembre): lo zaino ha la sua lampada calda, e nel buio chiama di più.
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 2.7}
+## E il tubo che si vede, in proporzione.
+@export var tubo_neon_per_nome := {&"neon_stanzino_neon": 0.56}
 @export var portata_neon := 7.5
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
@@ -54,6 +64,9 @@ var _aria := PassaggioAria.new()
 var _cam_env_prima: Environment
 var _cam_attr_prima: CameraAttributes
 
+## La nebbia bassa e il vapore del corridoio del risveglio.
+const ARIA_CORRIDOIO := preload("res://addons/grafica/interni/aria_corridoio.gd")
+
 
 func _ready() -> void:
 	_ambienti = get_parent().get_node_or_null(percorso_ambienti) as Node3D
@@ -68,9 +81,9 @@ func _prepara() -> void:
 		push_warning("LookInterni: non trovo %s" % percorso_ambienti)
 		return
 	_regola_luci()
-	RegiaLuce.attiva_cambiata.connect(_portata_rosse)
-	_portata_rosse(RegiaLuce.attiva)
+	_regola_rosse_corridoio()
 	_libera_luci_dalle_plafoniere()
+	_cerchio_del_neon()
 	_luce_dalla_porta()
 	_pozze_nello_shader()
 	for stanza in _ambienti.get_children():
@@ -82,24 +95,55 @@ func _prepara() -> void:
 			if crea_gi:
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
+	if _ambienti.get_node_or_null(^"Corridoio"):
+		var aria := ARIA_CORRIDOIO.new()
+		aria.name = "AriaCorridoio"
+		get_parent().add_child(aria)
 
 
 ## Il freddo della sala pompe passa dal vetro della porta a metà corridoio e cade sul pavimento, proprio dove si cammina:
-## senza, il primo tratto della strada era nero.
+## appena l'ombra delle sbarre (a 5 il pavimento era la cosa più chiara del corridoio).
 func _luce_dalla_porta() -> void:
 	var porta := _ambienti.find_child("porta_sala_pompe", true, false) as MeshInstance3D
 	if porta == null:
 		return
 	var box := porta.global_transform * porta.get_aabb()
 	var da := Vector3(box.get_center().x, box.position.y + 1.72, box.position.z - 0.12)
-	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 5.0,
-			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 0.5})
+	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 0.65,
+			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 1.5})
 	_dalla_porta.name = "LuceDallaPorta"
 	KitInterni.ombra_da_vicino(_dalla_porta)
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
-	_dalla_porta.visible = RegiaLuce.attiva
 	if int(Grafica.valori["ombre"]) <= 0:
 		_dalla_porta.light_energy *= 0.75     # (al basso va senza sbarre: passa più luce)
+
+
+## Sotto il neon del corridoio resta acceso il cerchio a terra: con la sola lampada tonda i muri chiari, a un metro, erano la cosa più
+## chiara di tutto l'inizio. Il cerchio non fa ombra: è largo quanto il corridoio, e l'ombra la fa già la tonda.
+func _cerchio_del_neon() -> void:
+	for n in _ambienti.find_children("neon_corridoio_*", "Neon", true, false):
+		var luci: Array[Light3D] = []
+		var energie: Array[float] = []
+		luci.assign(n.get(&"_luci"))
+		energie.assign(n.get(&"_energie"))
+		if luci.is_empty():
+			continue
+		var giu := SpotLight3D.new()
+		giu.name = "CerchioATerra"
+		giu.light_color = colore_neon
+		giu.light_energy = energia_cerchio_neon
+		giu.spot_range = 4.0
+		giu.spot_angle = 31.0
+		giu.spot_attenuation = 0.8
+		giu.spot_angle_attenuation = 1.2
+		giu.light_volumetric_fog_energy = 0.8
+		RegiaLuce.ruolo(giu, &"chiave")
+		luci[0].get_parent().add_child(giu)
+		giu.global_transform = Transform3D(Basis.looking_at(Vector3.DOWN, Vector3.FORWARD), luci[0].global_position)
+		luci.append(giu)
+		energie.append(energia_cerchio_neon)
+		n.set(&"_luci", luci)
+		n.set(&"_energie", energie)
 
 
 func _nel_corridoio(n: Node) -> bool:
@@ -112,12 +156,13 @@ func aggiungi_stanza(stanza: Node3D) -> void:
 	_zona = _zona.merge(_aabb(stanza).grow(0.3))
 
 
-func _portata_rosse(regia: bool) -> void:
+## Le tre rosse del corridoio nuovo: più forti e più larghe delle altre.
+func _regola_rosse_corridoio() -> void:
 	for o in _rosse:
-		if is_instance_valid(o):
-			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
-	if _dalla_porta:
-		_dalla_porta.visible = regia
+		o.omni_range = portata_rossa_corridoio
+		o.light_volumetric_fog_energy = nebbia_rossa_corridoio
+		if not o.get_parent().has_meta(&"kit_energia"):
+			o.get_parent().set(&"energia", energia_rossa_corridoio)
 
 
 func _regola_luci() -> void:
@@ -149,7 +194,7 @@ func _regola_luci() -> void:
 			for l in n.find_children("*", "Light3D", true, false):
 				var luce := l as Light3D
 				luce.light_color = colore_neon
-				luce.light_energy = energia_neon_per_nome.get(n.name, energia_neon)
+				luce.light_energy = energia_neon_corridoio if nome.begins_with("neon_corridoio") else float(energia_neon_per_nome.get(n.name, energia_neon))
 				luce.light_volumetric_fog_energy = 0.25
 				# la luce del neon è la chiave della stanza, piena come nel corridoio approvato il 15 ottobre; il tubo che
 				# si vede resta al 40% (il suo materiale, VarianteLuci)
@@ -159,12 +204,17 @@ func _regola_luci() -> void:
 				luce.shadow_blur = 1.5
 				if luce is OmniLight3D:
 					(luce as OmniLight3D).omni_range = portata_neon
-					(luce as OmniLight3D).omni_attenuation = 1.4
+					(luce as OmniLight3D).omni_attenuation = 0.9 if nome.begins_with("neon_corridoio") else 1.4
 			# Neon salva le energie iniziali in _ready: le aggiorniamo.
 			var energie: Array[float] = []
 			for l in n.find_children("*", "Light3D", true, false):
 				energie.append((l as Light3D).light_energy)
 			n.set(&"_energie", energie)
+			if tubo_neon_per_nome.has(n.name):
+				var tubi: Array[float] = []
+				for e: float in n.get(&"_emissioni"):
+					tubi.append(e * float(tubo_neon_per_nome[n.name]))
+				n.set(&"_emissioni", tubi)
 		elif nome == "LuceZaino" and n is SpotLight3D:
 			# L'unica luce calda: lo zaino si fa notare.
 			var s := n as SpotLight3D
