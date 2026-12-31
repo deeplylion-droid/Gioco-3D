@@ -1569,6 +1569,7 @@ func _luci() -> void:
 	bava.ricerca_su = 0.1
 	bava.ricerca_giu = 0.03
 	bava.appoggia = true
+	bava.spezzata = true
 	radice.add_child(bava)
 
 
@@ -1811,6 +1812,8 @@ func _arredo(radice: Node3D, a: Dictionary) -> void:
 			corpi += 1
 		if corpi == 0 and copia.find_children("*", "CollisionObject3D", true, false).is_empty() and not copia is CollisionObject3D:
 			_scatola_di(copia)
+		if nome == "det_interruttore_stagno" and copia is MeshInstance3D:
+			_curva_nel_muro(copia as MeshInstance3D, 0.9, 0.03, 0.012)
 		for m in [copia] + copia.find_children("*", "MeshInstance3D", true, false):
 			if m is MeshInstance3D:
 				var ab: AABB = copia.transform * ((m as MeshInstance3D).get_aabb()) if m == copia \
@@ -1832,6 +1835,26 @@ func _arredo(radice: Node3D, a: Dictionary) -> void:
 				var nrm := Vector3(a["nrm"][0], 0.0, -float(a["nrm"][1])).normalized()
 				t += nrm * (absf(nrm.x) * sg.size.x + absf(nrm.z) * sg.size.z) * 0.5
 			gruppo.transform = Transform3D(giro, t)
+
+
+## Il tubo che sale da [param pezzo] finiva a metà muro: in cima (all'altezza [param su], a [param fuori] m dal muro) gira ed entra nel muro, col rosone.
+static func _curva_nel_muro(pezzo: MeshInstance3D, su: float, fuori: float, raggio: float) -> void:
+	var asse := PackedVector3Array()
+	for i in 9:
+		var th := PI / 2.0 * i / 8.0
+		asse.append(Vector3(fuori * sin(th), 0.0, fuori * cos(th)))
+	asse.append(Vector3(fuori, 0.0, -0.004))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	DettagliSala._tubo(st, asse, raggio, false)
+	DettagliSala._tubo(st, PackedVector3Array([Vector3(fuori, 0.0, 0.008), Vector3(fuori, 0.0, -0.002)]), raggio + 0.012, false, true)
+	st.generate_normals()
+	st.set_material(pezzo.get_active_material(0))
+	var g := MeshInstance3D.new()
+	g.name = "CurvaNelMuro"
+	g.mesh = st.commit()
+	g.transform = Transform3D(Basis(Vector3.BACK, PI / 2.0), Vector3(0.0, su, 0.0))   # (l'asse x del gomito va in su)
+	pezzo.add_child(g)
 
 
 ## Una scatola di collisione sull'ingombro delle mesh di [param copia] (gli arredi senza la loro nel glTF).

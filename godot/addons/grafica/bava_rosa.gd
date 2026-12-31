@@ -10,6 +10,8 @@ extends Node3D
 ## Il percorso, in coordinate globali (in ordine). Con [member chiusa] l'ultimo si unisce al primo.
 @export var punti := PackedVector3Array()
 @export var chiusa := false
+## Vero: il percorso è la spezzata, com'è scritta. Per i bordi stretti: negli spigoli la curva esce di 10-20 cm, e il nastro pendeva nel vuoto.
+@export var spezzata := false
 ## Larghezza media del nastro (m) e quanto varia lungo il percorso.
 @export var larghezza := 0.32
 @export var variazione := 0.45
@@ -47,7 +49,7 @@ func _ready() -> void:
 func costruisci() -> void:
 	for c in get_children():
 		c.queue_free()
-	var percorso := _liscio(punti, chiusa)
+	var percorso := _a_passi(punti, chiusa) if spezzata else _liscio(punti, chiusa)
 	if percorso.size() < 2:
 		return
 	var st := SurfaceTool.new()
@@ -125,6 +127,19 @@ func _quad(st: SurfaceTool, a_s: Vector3, a_d: Vector3, b_s: Vector3, b_d: Vecto
 	for v in [[a_s, ua, 0.0], [b_s, ub, 0.0], [b_d, ub, 1.0], [a_s, ua, 0.0], [b_d, ub, 1.0], [a_d, ua, 1.0]]:
 		st.set_uv(Vector2(v[1], v[2]))
 		st.add_vertex(v[0])
+
+
+## La spezzata, a segmenti di circa [constant PASSO] metri.
+static func _a_passi(p: PackedVector3Array, chiuso: bool) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for i in (p.size() if chiuso else p.size() - 1):
+		var a := p[i]
+		var z := p[(i + 1) % p.size()]
+		var n := maxi(1, ceili(a.distance_to(z) / PASSO))
+		for k in n:
+			out.append(a.lerp(z, float(k) / n))
+	out.append(p[0] if chiuso else p[p.size() - 1])
+	return out
 
 
 ## Catmull-Rom con segmenti di circa [constant PASSO] metri.
