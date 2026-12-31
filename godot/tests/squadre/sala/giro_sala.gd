@@ -3,7 +3,8 @@ extends Node
 ## [constant PASSO] metri per uno scatto. Accanto a ogni file stampa a che punto è SalaDiPrima e chi dorme ancora. Gira anche sulla 0.6.1
 ## (lì SalaDiPrima non c'è): stesse camere, per metterle accanto.
 ## Uso, su GitHub (tools/ci/scatti.txt): giro || squadre/sala/giro_sala.gd | {} luce,buio
-## Opzioni: preset=alto_smaa · passo=2.5 · da=0 a=99 (quali scatti) · disegni=14 (fotogrammi disegnati per scatto)
+## Opzioni: preset=alto_smaa · passo=2.5 · da=0 a=99 (quali scatti) · disegni=14 (fotogrammi disegnati per scatto) · scala=1 (quella del 3D)
+## Una macchina di GitHub fa una decina di scatti nella sua ora: la passeggiata si divide in più righe con da= e a=.
 
 ## [dove (piedi), che cosa guarda]: la strada di chi entra, gira attorno alla vasca, costeggia la piscina, scende, va dai bimbi.
 const LUCE := [
@@ -52,6 +53,7 @@ func _run() -> void:
 	if _opz("preset", "alto_smaa").ends_with("_smaa"):
 		Grafica.imposta("antialiasing", 2)
 	Engine.set_meta(&"precarica_torre_spento", true)
+	get_viewport().scaling_3d_scale = float(_opz("scala", "1"))
 	RenderingServer.render_loop_enabled = false
 	livello = (load("res://scenes/sala_principale.tscn") as PackedScene).instantiate()
 	for via: NodePath in [^"Interni", ^"Risalita"]:
@@ -132,8 +134,14 @@ func _scatta(nome: String) -> void:
 	RenderingServer.render_loop_enabled = false
 	var chi := livello.get_node_or_null(^"SalaDiPrima")
 	print("%s a %s, %s%s" % [file, p.global_position.snapped(Vector3.ONE * 0.1),
-			chi.call(&"racconta") if chi else "0.6.1",
+			String(chi.call(&"racconta")) + _tubi() if chi else "0.6.1",
 			" · memoria video %d MB" % (int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20)])
+
+
+## Quante lampade di troppo devono ancora morire.
+func _tubi() -> String:
+	var r := livello.find_child("RegiaDellaSala", true, false)
+	return " · %d lampade da spegnere" % (r.get(&"_da_spegnere") as Array).size() if r and r.get(&"_da_spegnere") is Array else ""
 
 
 func _passano(n: int) -> void:

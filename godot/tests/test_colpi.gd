@@ -18,29 +18,27 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Nave.attiva = true
-	Regista.colpi_in_prova = true
 	get_tree().change_scene_to_file("res://scenes/sala_principale.tscn")
 	while GameState.player == null or not GameState.player.is_inside_tree():
 		await get_tree().process_frame
 	await _passi(30)
 	g = GameState.player
 	sala = get_tree().current_scene
+	SalaDiPrima.vai_subito(SalaDiPrima.Tempo.PISCINA)      # (gli eventi della piscina: chi entra non li ha ancora)
 	regia = sala.get_node_or_null(^"Regia") as RegiaAttoUno
 	check(regia != null, "la regia entra da sola nella sala")
 	if regia == null:
 		get_tree().quit(1)
 		return
 	Regista.attivo = true
-	# (con un nome dopo il test se ne prova uno solo: eventi, girata, passo, piedi, lente, sonno, ricordo)
+	# (con un nome dopo il test se ne prova uno solo: eventi, girata, passo, cam3, piedi, lente, ricordo)
 	var solo := OS.get_cmdline_user_args().slice(1)
 	for i in 3000:
 		# (si comincia in piedi: il risveglio all'inizio della partita tiene la camera per terra)
 		if g.input_enabled and not RegiaCamera.occupata():
 			break
 		await get_tree().physics_frame
-	# (nel test nessuno tocca niente per minuti: il colpo del sonno partirebbe da solo in mezzo agli altri)
-	(regia.get_node(^"ColpoSonno") as ColpoSonno).acceso = false
-	for q in ["eventi", "girata", "passo", "cam3", "piedi", "lente", "sonno", "ricordo"]:
+	for q in ["eventi", "girata", "passo", "cam3", "piedi", "lente", "ricordo"]:
 		if solo.is_empty() or q in solo:
 			await call(StringName("_" + q))
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
@@ -52,9 +50,11 @@ func _eventi() -> void:
 	var ci := {}
 	for n in get_tree().get_nodes_in_group(&"punto_regista"):
 		ci[(n as PuntoRegista).evento] = int(ci.get((n as PuntoRegista).evento, 0)) + 1
-	var attesi := [&"stanzino_fischietto", &"stanzino_radio", &"spogliatoi_annusa", &"spogliatoi_doccia", &"spogliatoi_armadietto", &"spogliatoi_grata",
-			&"lavapiedi_neon", &"sala_pallone", &"sala_orsacchiotto", &"sala_sigla", &"sala_secchio", &"sala_onda_cupola", &"sala_vasca_respira",
-			&"piscina_mano", &"onde_pala", &"onde_corre_nel_tubo", &"sala_pompe_bolle"]
+	# (dallo stanzino, dal lava-piedi e dagli spogliatoi, che sono tornati com'erano, non parte niente; e la sala appena entri è quella di sempre)
+	var attesi := [&"spogliatoi_annusa", &"sala_orsacchiotto", &"sala_secchio", &"sala_vasca_respira", &"onde_pala", &"onde_corre_nel_tubo", &"sala_pompe_bolle"]
+	var troppi := ci.keys().filter(func(e: StringName) -> bool:
+		return (String(e).begins_with("stanzino_") or String(e).begins_with("lavapiedi_") or String(e).begins_with("spogliatoi_")) and not e in attesi)
+	check(troppi.is_empty(), "le stanze di prima tacciono %s" % [troppi if not troppi.is_empty() else ""])
 	var mancano := attesi.filter(func(e): return not ci.has(e))
 	check(mancano.is_empty(), "%d eventi al loro posto %s" % [ci.size(), mancano if not mancano.is_empty() else ""])
 	var fuori := ci.keys().filter(func(e): return not Regista.catalogo.has(e))
@@ -65,28 +65,8 @@ func _eventi() -> void:
 			await _passi(6)
 			# (la posa dell'orso vuole che non lo si guardi: prova() dà le spalle)
 			check(ok, "%s parte" % e)
-	await _passi(420)
+	await _passi(120)
 	Regista.azzera()
-	# un pallone vero: rotola e si ferma a due passi, appoggiato
-	var palla: Node3D = null
-	for n in sala.find_children("ogg_pallone_spiaggia_*", "MeshInstance3D", true, false):
-		for k in 12:
-			var x := (n as Node3D).global_position + Vector3(4.6, 0.05, 0.0).rotated(Vector3.UP, TAU * k / 12.0)
-			g.teleport(x, 0.0)
-			await _passi(2)
-			if absf(g.global_position.y - x.y) < 0.1 and (n as Node3D).global_position.y > -0.05 and regia._strada_del_pallone(n as Node3D) != Vector3.INF:
-				palla = n as Node3D
-				break
-		if palla:
-			break
-	check(palla != null, "c'è un pallone che può rotolare")
-	regia._rotola(palla)
-	await _passi(290)
-	var d := Vector2(palla.global_position.x - g.global_position.x, palla.global_position.z - g.global_position.z).length()
-	# (il riquadro di una palla girata è più grande della palla: si guardano il centro e il raggio della mesh)
-	var box := (palla as MeshInstance3D).get_aabb()
-	var sotto := (palla.global_transform * box.get_center()).y - box.size.y * 0.5 * palla.global_basis.y.length()
-	check(d > 1.5 and d < 2.4 and absf(sotto) < 0.05, "il pallone si ferma a %.1f m, a terra (%.3f)" % [d, sotto])
 
 
 func _girata() -> void:
@@ -176,6 +156,20 @@ func _piedi() -> void:
 	check(c.serranda.is_open and not c.in_corso, "e la serranda si apre come sempre")
 
 
+func _passi(k: int) -> void:
+	for i in k:
+		await get_tree().physics_frame
+
+
+func check(cond: bool, what: String) -> void:
+	if cond:
+		_ok += 1
+		print("  ok    ", what)
+	else:
+		_no += 1
+		printerr("  FALLITO ", what)
+
+
 func _lente() -> void:
 	print("Colpo 9: l'occhio nella lente")
 	Regista.azzera()
@@ -245,73 +239,6 @@ func _lente() -> void:
 	g.water_pack.set_process(true)
 	g.water_pack.set_physics_process(true)
 	g.set_physics_process(true)
-
-
-func _sonno() -> void:
-	print("Ti sei addormentato")
-	Regista.azzera()
-	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
-	var c := regia.get_node(^"ColpoSonno") as ColpoSonno
-	c.acceso = true
-	var prima := Cerotti.quanti()
-	g.teleport(Vector3(-2.7, 0.05, 31.5), 0.0)
-	g.velocity = Vector3.ZERO
-	await _passi(30)
-	Regista.tempo = 100.0
-	check(not c.pronta(), "nei primi minuti no")
-	Regista.tempo = 600.0
-	check(c.pronta(), "negli spogliatoi, fermo, c'è posto")
-	g.teleport(Vector3(0.1, 0.05, 25.5), 0.0)
-	await _passi(20)
-	check(not c._piano(g, 0.0), "davanti al tornello no")
-	g.teleport(Vector3(-2.7, 0.05, 31.5), 0.0)
-	await _passi(20)
-	Regista.tempo = 600.0
-	Regista.mente.tempo = 600.0
-	c._t = ColpoSonno.QUIETO
-	c._cerca = 0.0
-	await _passi(60)
-	check(c.fase == ColpoSonno.Fase.SI_ADDORMENTA, "dopo un minuto fermo gli occhi si chiudono")
-	c._tocco = true
-	await _passi(5)
-	check(c.fase == ColpoSonno.Fase.SVEGLIO and not c.fatto() and g.input_enabled, "un tocco mentre si chiudono: non è successo niente")
-	c._t = ColpoSonno.QUIETO
-	c._cerca = 0.0
-	await _passi(60 * 9)
-	check(c.fase == ColpoSonno.Fase.DORME and Cerotti.quanti() == prima + 1 and Regista.visto(&"sonno"), "dorme: un cerotto in più")
-	check(is_instance_valid(c._cose) and c._cose.get_child_count() == 32, "sei giocattoli e il giro di impronte (%d)" % c._cose.get_child_count())
-	var male := []
-	for n in c._cose.get_children():
-		if not n is Decal:
-			var b := Vista.ingombro(n as Node3D)
-			if absf(b.position.y - g.global_position.y) > 0.03 or b.size.length() > 0.8 or b.get_center().distance_to(g.global_position) < 0.45:
-				male.append([n.name, b])
-	check(male.is_empty(), "tutti a terra, nessuno addosso %s" % [male if not male.is_empty() else ""])
-	await _passi(300)
-	c._tocco = true
-	await _passi(120)
-	check(g.input_enabled and c.fase == ColpoSonno.Fase.SVEGLIO and g.camera.position.length() < 0.01, "al tocco si sveglia, e in due secondi ha i comandi")
-	c._t = ColpoSonno.QUIETO + 10.0
-	await _passi(150)
-	check(c.fase == ColpoSonno.Fase.SVEGLIO, "una volta sola")
-	var salvato: Dictionary = JSON.parse_string(JSON.stringify(Regista.save_state()))
-	Regista.azzera()
-	Regista.load_state(salvato)
-	check(Cerotti.quanti() == prima + 1, "Continua lo ritrova")
-
-
-func _passi(k: int) -> void:
-	for i in k:
-		await get_tree().physics_frame
-
-
-func check(cond: bool, what: String) -> void:
-	if cond:
-		_ok += 1
-		print("  ok    ", what)
-	else:
-		_no += 1
-		printerr("  FALLITO ", what)
 
 
 func _ricordo() -> void:
