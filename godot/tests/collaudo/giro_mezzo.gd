@@ -101,6 +101,23 @@ func _giro() -> void:
 	_chiudi()
 
 
+## Come nella strada, ma col tempo che ci vuole al renderer software per caricare la sala.
+func _aspetta_sala() -> bool:
+	var t0 := Time.get_ticks_msec()
+	await get_tree().process_frame
+	while Time.get_ticks_msec() - t0 < 1200000:
+		await get_tree().process_frame
+		var c := get_tree().current_scene
+		if c and c.scene_file_path == LEVEL and p and p.is_inside_tree() and not GameState.is_restoring() and p.input_enabled:
+			break
+	level = get_tree().current_scene
+	tec = level.get_node_or_null(^"Tecnici") as Node3D if level else null
+	ris = level.get_node_or_null(^"Risalita") as Node3D if level else null
+	check(p != null and p.input_enabled, "si gioca, in %s (%.0f s di attesa)" % [p.global_position.snapped(Vector3.ONE * 0.01) if p else "?", (Time.get_ticks_msec() - t0) / 1000.0])
+	check(await s.finche(func() -> bool: return Dissolvenza.schermo_libero(get_tree()), 20.0), "e si vede: il velo nero si è tolto")
+	return not _fermo
+
+
 ## Dalla porta di servizio di C2 giu' per la scala e lungo il corridoio, fino al capannone (partendo dal fiume di F9).
 func _corridoio() -> bool:
 	p.teleport(_mr("PortaC2") + Vector3(0, 0.05, 0.3), PI, 0.0)
@@ -298,6 +315,9 @@ func _process(delta: float) -> void:
 		# (chi aspetta un fotogramma disegnato va avanti lo stesso)
 		RenderingServer.frame_pre_draw.emit()
 		RenderingServer.frame_post_draw.emit()
+	if not _occupato:
+		# (non piu' di quattro volte il tempo vero: se no chi aspetta un caricamento nei thread finisce la pazienza prima)
+		OS.delay_usec(int(float(o.get("freno", "3")) * 1000.0))
 	if not acceso or _occupato or _finito:
 		return
 	_tempo += delta
