@@ -7,6 +7,7 @@ resource_name = "campione"
 render_priority = 0
 shader = ExtResource("1_3595b")
 shader_parameter/avanti = null
+shader_parameter/spalancata = null
 shader_parameter/da_dietro = null
 shader_parameter/colore = null
 shader_parameter/normali = null

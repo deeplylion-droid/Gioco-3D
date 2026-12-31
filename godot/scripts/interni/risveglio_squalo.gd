@@ -631,27 +631,31 @@ func luce_scena() -> float:
 	return _luce if _attivo else 1.0
 
 
-## Quanto è forte la luce su di lui in ogni lampo (dall'alto, dalla parte del giocatore): più lontano, più forte.
-const LAMPO_SU_DI_LUI := [7.0, 3.0, 1.6]
+## La luce su di lui in ogni lampo: quanto è forte (più lontano, più forte) e dov'è, dalla sua testa (a destra di chi guarda, in alto da terra,
+## verso chi guarda). Nel terzo lui è sopra: dall'alto si vedeva solo il mento, da più in basso si accendono i denti e l'occhio (31 dicembre).
+const LAMPO_SU_DI_LUI := [[7.0, Vector3(0.0, 2.3, 1.3)], [3.0, Vector3(0.0, 2.3, 1.3)], [1.8, Vector3(0.8, 1.1, 1.1)]]
 
 
 func _luci_del_buio() -> void:
 	_luce = luce_al(_t)
 	if _luce_lampo and is_instance_valid(_luce_lampo):
 		var e := 0.0
+		var dove := Vector3.ZERO
 		var lampi: Array = tempi.get("lampi", [])
 		if _t < float(tempi.get("luce", 0.0)) and _luce > 0.5:
 			for k in lampi.size():
 				if _t >= float(lampi[k][0]) and _t < float(lampi[k][0]) + float(lampi[k][1]):
-					e = float(LAMPO_SU_DI_LUI[mini(k, LAMPO_SU_DI_LUI.size() - 1)])
+					var l: Array = LAMPO_SU_DI_LUI[mini(k, LAMPO_SU_DI_LUI.size() - 1)]
+					e = float(l[0])
+					dove = l[1]
 		_luce_lampo.light_energy = e
 		if e > 0.0 and _p:
-			# dalla parte della camera, in alto (come la lampada sopra il giocatore): lo illumina davanti, la testa e il
-			# corpo; dalla lampada più vicina a lui gli illuminava la schiena
+			# dalla parte della camera (come la lampada sopra il giocatore): lo illumina davanti, la testa e il corpo; dalla
+			# lampada più vicina a lui gli illuminava la schiena
 			var testa := _bone_mondo("testa")
 			var verso := (_p.camera.global_position - testa) * Vector3(1, 0, 1)
 			verso = verso.normalized() if verso.length() > 0.01 else Vector3.ZERO
-			_luce_lampo.global_position = Vector3(testa.x, 0.0, testa.z) + verso * 1.3 + Vector3.UP * 2.3
+			_luce_lampo.global_position = Vector3(testa.x, 0.0, testa.z) + verso * dove.z + Vector3.UP * dove.y - verso.cross(Vector3.UP) * dove.x
 	if luci:
 		luci.imposta(_luce, _t >= float(tempi.get("luce", 0.0)))
 		# ti rialzi, e lui se n'è andato: dal rosso di allora alla luce del corridoio nuovo

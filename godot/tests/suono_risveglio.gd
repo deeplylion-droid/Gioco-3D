@@ -1,13 +1,22 @@
 extends Node
-## (di lavoro) La traccia del suono della scena dello squalo, per il video (tests/video_risveglio.gd): il livello vero gira senza schermo a velocità vera, e
-## un registratore sul bus generale prende tutto quello che si sente. Accanto al suono scrive a che punto della registrazione è ogni secondo della scena.
+## (di lavoro) La traccia del suono della scena dello squalo, per il video (tests/video_risveglio.gd): il livello vero gira senza schermo, e dal bus generale si
+## prende tutto quello che si sente. Il mescolatore senza uscita vera resta indietro di qualche centesimo ogni secondo, quindi è la scena ad andare al suo passo
+## (Engine.time_scale): nella traccia ogni suono sta dove sta nella scena, e nessuno cambia tono.
+## Scrive scena.f32 (campioni in virgola mobile, sinistra e destra) e scena.json (la frequenza, a che campione è la scena in ogni fotogramma, che suoni partono).
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/suono_risveglio.gd <cartella>      (senza --fixed-fps)
 
 const LEVEL := "res://scenes/interni/interni.tscn"
 
+var _presa := AudioEffectCapture.new()
+
 
 func _ready() -> void:
 	_run.call_deferred()
+
+
+## A che punto è il mescolatore, in secondi: i blocchi già mescolati e il tempo passato dall'ultimo.
+func _orologio() -> float:
+	return _presa.get_pushed_frames() / AudioServer.get_mix_rate() + AudioServer.get_time_since_last_mix()
 
 
 func _run() -> void:
@@ -24,38 +33,46 @@ func _run() -> void:
 	for i in 60:
 		await get_tree().process_frame
 	Engine.max_fps = 60
-	var registra := AudioEffectRecord.new()
-	registra.format = AudioStreamWAV.FORMAT_16_BITS
-	AudioServer.add_bus_effect(0, registra)
-	var level := get_tree().current_scene
-	var s := level.get_node("Gioco/RisveglioSqualo") as RisveglioSqualo
-	var suoni: Array = []
+	_presa.buffer_length = 40.0
+	AudioServer.add_bus_effect(0, _presa)
+	for i in 30:
+		await get_tree().process_frame
+	var s := get_tree().current_scene.get_node("Gioco/RisveglioSqualo") as RisveglioSqualo
 	var a := get_node(^"/root/Audio")
-	var punti: Array = []
-	var t0 := Time.get_ticks_usec()
 	var contati: Dictionary = (a.get(&"conteggio") as Dictionary).duplicate()
-	registra.set_recording_active(true)
-	t0 = Time.get_ticks_usec()
-	level.call(&"fai_risveglio", GameState.player, true)
+	var suoni: Array = []
+	var punti: Array = []
 	var fatto := [false]
 	s.finito.connect(func() -> void: fatto[0] = true)
+	_presa.clear_buffer()
+	var primo := _presa.get_pushed_frames()
+	get_tree().current_scene.call(&"fai_risveglio", GameState.player, true)
+	while bool(s.call(&"in_attesa")):
+		await get_tree().process_frame
+	var inizio := _orologio() - float(s.get(&"_t"))
+	var orologio := inizio
 	while not fatto[0]:
 		await get_tree().process_frame
-		var ora := (Time.get_ticks_usec() - t0) / 1e6
-		punti.append([float(s.get(&"_t")), ora])
+		var t := float(s.get(&"_t"))
+		# (l'orologio del mescolatore va a scatti: si segue piano)
+		orologio += get_process_delta_time() / maxf(Engine.time_scale, 0.01)
+		orologio += (_orologio() - orologio) * 0.1
+		Engine.time_scale = clampf(1.0 + 4.0 * (orologio - inizio - t), 0.7, 1.3)
+		punti.append([t, (orologio * AudioServer.get_mix_rate()) - primo])
 		var conta: Dictionary = a.get(&"conteggio")
 		for nome in conta:
 			if int(conta[nome]) > int(contati.get(nome, 0)):
-				suoni.append([String(nome), float(s.get(&"_t")), ora])
+				suoni.append([String(nome), t])
 				contati[nome] = conta[nome]
+	Engine.time_scale = 1.0
 	for i in 60:
 		await get_tree().process_frame
-	var durata := (Time.get_ticks_usec() - t0) / 1e6
-	registra.set_recording_active(false)
-	var w := registra.get_recording()
-	w.save_to_wav(cartella.path_join("scena.wav"))
-	var f := FileAccess.open(cartella.path_join("scena.json"), FileAccess.WRITE)
-	f.store_string(JSON.stringify({"durata": durata, "registrati": w.get_length(), "frequenza": w.mix_rate, "punti": punti, "suoni": suoni}))
+	var presi := _presa.get_frames_available()
+	var f := FileAccess.open(cartella.path_join("scena.f32"), FileAccess.WRITE)
+	f.store_buffer(_presa.get_buffer(presi).to_byte_array())
 	f.close()
-	print("RISULTATO suono: %.2f s veri, %.2f s registrati, %d suoni" % [durata, w.get_length(), suoni.size()])
+	f = FileAccess.open(cartella.path_join("scena.json"), FileAccess.WRITE)
+	f.store_string(JSON.stringify({"frequenza": AudioServer.get_mix_rate(), "campioni": presi, "persi": _presa.get_discarded_frames(), "punti": punti, "suoni": suoni}))
+	f.close()
+	print("RISULTATO suono: %d campioni (%.2f s), %d persi, %d suoni" % [presi, presi / AudioServer.get_mix_rate(), _presa.get_discarded_frames(), suoni.size()])
 	Game.esci()

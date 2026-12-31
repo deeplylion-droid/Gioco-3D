@@ -14,7 +14,7 @@ const APERTURA := ["testa", "mascella"]
 var _scheletro: Skeleton3D
 var _con_la_bocca: Array[ShaderMaterial] = []
 var _occhio: ShaderMaterial
-var _ossa: Array = []       # [osso, dove guarda il muso nello spazio di quell'osso]
+var _ossa: Array = []       # [osso, dove guarda il muso nello spazio di quell'osso, dov'è la sua sinistra]
 
 
 func veste(squalo: Node3D) -> void:
@@ -28,7 +28,8 @@ func veste(squalo: Node3D) -> void:
 		for nome: String in APERTURA:
 			var i := _scheletro.find_bone(nome)
 			if i >= 0:
-				_ossa.append([i, _scheletro.get_bone_global_rest(i).basis.inverse() * Vector3(0, 0, 1)])
+				var a_riposo := _scheletro.get_bone_global_rest(i).basis.inverse()
+				_ossa.append([i, a_riposo * Vector3(0, 0, 1), a_riposo * Vector3(1, 0, 0)])
 	for n in squalo.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
 		for i in mi.mesh.get_surface_count():
@@ -64,9 +65,18 @@ func aggiorna(luce := 1.0) -> void:
 	if _scheletro == null or not is_instance_valid(_scheletro):
 		return
 	var verso := Vector3.ZERO
+	var versi: Array[Vector3] = []
+	var sinistra := Vector3.RIGHT
 	for o in _ossa:
-		verso += (_scheletro.global_basis * _scheletro.get_bone_global_pose(o[0]).basis * (o[1] as Vector3)).normalized()
+		var b := _scheletro.global_basis * _scheletro.get_bone_global_pose(o[0]).basis
+		if versi.is_empty():
+			sinistra = (b * (o[2] as Vector3)).normalized()
+		versi.append((b * (o[1] as Vector3)).normalized())
+		verso += versi[-1]
+	# (quanti gradi è aperta rispetto a com'è scolpita: chiusa -24, spalancata 62)
+	var gradi := rad_to_deg(versi[0].signed_angle_to(versi[1], sinistra)) if versi.size() == 2 else 0.0
 	for m in _con_la_bocca:
 		m.set_shader_parameter(&"avanti", verso.normalized())
+		m.set_shader_parameter(&"spalancata", smoothstep(-4.0, 16.0, gradi))
 	if _occhio:
 		_occhio.set_shader_parameter(&"luccica", luce)
