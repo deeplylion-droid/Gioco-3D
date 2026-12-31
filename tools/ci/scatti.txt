@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52894036059
+coda || regole_atto1.gd | {} modo=foto veri=1 disegni=4 vivi=4 ogni=2 da=134.5 a=168 coda=31 luci=1
+giu || regole_atto1.gd | {} modo=foto veri=1 disegni=4 ogni=4 da=92 a=126
+acque || regole_atto1.gd | {} modo=foto veri=1 disegni=4 vivi=52 quando=27.7,70.3,131.5
+monitor || regole_atto1.gd | {} modo=foto veri=1 disegni=4 vivi=14 ogni=1.4 da=124.5 a=132.5 monitor=1
+suoni-4 || script | run.gd res://tests/regole_strada_guardata.gd {} tratto=4 modo=suoni lingua=en joypad=1
+suoni-5 || script | run.gd res://tests/regole_strada_guardata.gd {} tratto=5 modo=suoni lingua=en joypad=1
