@@ -95,18 +95,23 @@ func _run() -> void:
 ## il risveglio, gli spogliatoi e la piscina da svuotare.
 func _corsa() -> String:
 	var tec := get_tree().current_scene.get_node(^"Tecnici") as Node3D
-	var male: Array[String] = []
-	var s: RefCounted = (load("res://tests/strada_passi.gd") as GDScript).new(self, func(si: bool, che: String) -> void:
-		if not si:
-			male.append(che))
+	var p := GameState.player
 	var t := Time.get_ticks_msec()
 	_peggiore = 0
-	GameState.player.teleport(tec.to_global(Vector3(4.0, 0.1, 0.3)), -PI * 0.5, 0.0)
+	p.teleport(tec.to_global(Vector3(4.0, 0.1, 0.3)), -PI * 0.5, 0.0)
+	# (non coi passi di strada_passi.gd: nomina mezzo gioco, e a caricarlo qui si fermerebbe tutto per colpa della prova)
 	Input.action_press(&"sprint")
-	await s.vai("fino alla sala pompe", [Vector3(16.0, 0, 0.3), Vector3(23.0, 0, 0.0), Vector3(27.0, 0, 0.0), Vector3(31.0, 0, 0.0)].map(func(q: Vector3) -> Vector3: return tec.to_global(q)))
+	Input.action_press(&"move_forward")
+	for q: Vector3 in [Vector3(16.0, 0, 0.3), Vector3(23.0, 0, 0.0), Vector3(27.0, 0, 0.0), Vector3(31.0, 0, 0.0)]:
+		var meta := tec.to_global(q)
+		while Vector2(meta.x - p.global_position.x, meta.z - p.global_position.z).length() > 0.5 and Time.get_ticks_msec() - t < 30000:
+			p.set_look(atan2(p.global_position.x - meta.x, p.global_position.z - meta.z), 0.0)
+			await get_tree().physics_frame
+		if Vector2(meta.x - p.global_position.x, meta.z - p.global_position.z).length() > 0.5:
+			printerr("  FALLITO nella corsa ci si ferma in %s, andando verso %s" % [tec.to_local(p.global_position), q])
+			break
+	Input.action_release(&"move_forward")
 	Input.action_release(&"sprint")
-	for che in male:
-		printerr("  FALLITO ", che)
 	var testo := "; di corsa nella sala pompe in %d ms, fotogramma più lungo %d ms, in sottofondo %s" % [Time.get_ticks_msec() - t, _peggiore,
 			"si carica ancora" if Game.caricamenti_in_corso() else "niente"]
 	return testo

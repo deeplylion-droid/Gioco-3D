@@ -83,7 +83,7 @@ func _run() -> void:
 			await _frames(30)
 		elif v == "lui":
 			# (lui com'è dopo che ti sei voltato: gli occhi spenti fra gli altri accesi)
-			var w := d.stanza.premi.parete
+			var w: ParetePeluche = d.stanza.premi.parete
 			w._spegni()
 			w._da_quanto = -1000.0
 			var io := w.bambino.global_position

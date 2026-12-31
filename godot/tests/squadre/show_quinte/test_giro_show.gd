@@ -95,7 +95,7 @@ func _run() -> void:
 	while not AttesaZone.e_pronta(&"show_quinte") and Time.get_ticks_msec() - t0 < 120000:
 		await get_tree().process_frame
 	check(AttesaZone.e_pronta(&"show_quinte"), "la porta degli artisti è pronta")
-	var q := ris.quinte.quinte
+	var q: QuinteShow = ris.quinte.quinte
 	_f0 = Engine.get_physics_frames()
 	_prima = _f0
 	await fisica(60)
@@ -167,7 +167,7 @@ func _run() -> void:
 	t0 = Time.get_ticks_msec()
 	while ris.vasca_show.vasca == null and Time.get_ticks_msec() - t0 < 180000:
 		await get_tree().process_frame
-	var v := ris.vasca_show.vasca
+	var v: VascaShow = ris.vasca_show.vasca
 	check(v != null, "la vasca dello show c'è")
 	if v:
 		print("  (lo spettacolo delle quattro si salta: ha le sue prove)")
