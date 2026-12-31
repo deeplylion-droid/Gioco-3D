@@ -1,2 +1,3 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+sipario || squadre/scena/scatti_scena.gd | {} zona=teatro disegni=3 elenco=1 viste=10_palco,15_sipario_lei
+ombra || squadre/scena/scatti_scena.gd | {} zona=teatro disegni=3 viste=07_segno_a,08_segno_c
+vicini-vasca || squadre/scena/scatti_scena.gd | {} zona=vasca vicino=1 disegni=3
