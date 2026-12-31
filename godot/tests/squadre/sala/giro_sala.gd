@@ -5,7 +5,8 @@ extends Node
 ## Uso, su GitHub (tools/ci/scatti.txt): giro || squadre/sala/giro_sala.gd | {} luce,buio
 ## Opzioni: preset=alto_smaa · passo=2.5 · da=0 a=99 (quali scatti) · disegni=14 (fotogrammi disegnati per scatto) · scala=1 (quella del 3D)
 ## · respiro=no (al buio la cupola resta fra un respiro e l'altro: per misurare quanto è buia la stanza)
-## · ambiente=1 (quante volte la luce ambiente, al buio)
+## · ambiente=1 (quante volte la luce ambiente, al buio) · salta=1 (da una camera all'altra senza camminare: per misurare la luce. Su GitHub un
+## fotogramma di gioco, al buio, dura mezzo secondo, e la strada intera più di mezz'ora)
 ## Una macchina di GitHub fa una decina di scatti nella sua ora: la passeggiata si divide in più righe con da= e a=.
 
 ## [dove (piedi), che cosa guarda]: la strada di chi entra, gira attorno alla vasca, costeggia la piscina, scende, va dai bimbi.
@@ -113,6 +114,13 @@ func _metti(dove: Vector3, mira: Vector3) -> void:
 
 
 func _cammina(nome: String, strada: Array, a_ogni := Callable()) -> void:
+	if _opz("salta", "0") == "1":
+		for c: Array in strada:
+			if _n + 1 >= int(_opz("da", "0")) and _n + 1 <= int(_opz("a", "999")):
+				_metti(c[0], c[1])
+				await _passano(20)
+			await _scatta(nome)
+		return
 	var passo := float(_opz("passo", str(PASSO)))
 	_metti(strada[0][0], strada[0][1])
 	await _passano(60)
