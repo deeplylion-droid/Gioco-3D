@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 141 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:389)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:61)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:696)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] fai (res://scripts/game/coda_sala.gd:50)
+         [5] _prepara (res://addons/grafica/look_sala.gd:113)
+  ok    si gioca, in (-18.6, 0.02, 40.4) (601 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+GIRO: 1569 pezzi della sala non si disegnano, 648 s
+  · 0.0 s: == magazzino
+ERROR: Index p_surface = 0 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _vesti (res://scripts/game/campana.gd:484)
+       [1] _process (res://scripts/game/campana.gd:188)
+ERROR: Index p_surface = 0 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _vesti (res://scripts/game/campana.gd:491)
+       [1] _process (res://scripts/game/campana.gd:188)
+SCATTO 0.7	001_magazzino	(-15.0, 0.0, 30.0)	yaw 0 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	Raccolto: Keycard (2) / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1240 s, memoria 0.8 GB
+  · 0.9 s: == serranda
+Il magazzino, il deposito dei premi, la serranda
+  ok    il deposito si costruisce mentre si gioca
+SCATTO 1.4	002_il_deposito_si_costruisce_mentre_si_gi	(-15.02, 0.0, 28.65)	yaw 1 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	Raccolto: Keycard (2) / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1460 s, memoria 0.8 GB
+SCATTO 2.1	003_il_deposito_si_costruisce_mentre_si_gi	(-15.06, 0.0, 26.27)	yaw 1 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	Raccolto: Keycard (2) / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1642 s, memoria 0.8 GB
+SCATTO 2.8	004_il_deposito_si_costruisce_mentre_si_gi	(-15.09, 0.0, 23.89)	yaw 1 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1737 s, memoria 0.8 GB
+  ok    fino al lettore
+  ok    l'agnellino ruba la tessera davanti al lettore
+SCATTO 3.5	005_fino_al_lettore	(-15.71, 0.0, 21.75)	yaw 28 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1888 s, memoria 0.8 GB
+SCATTO 4.2	006_l_agnellino_ruba_la_tessera_davanti_al	(-15.78, 0.0, 21.6)	yaw 28 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1960 s, memoria 0.8 GB
+  ok    sparisce nella bocca dello scivolo, che resta aperta
+SCATTO 5.0	007_sparisce_nella_bocca_dello_scivolo_ch	(-15.78, 0.0, 21.61)	yaw -164 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2060 s, memoria 0.8 GB
+SCATTO 5.7	008_sparisce_nella_bocca_dello_scivolo_ch	(-15.21, 0.0, 23.61)	yaw -164 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2236 s, memoria 0.8 GB
+SCATTO 6.4	009_sparisce_nella_bocca_dello_scivolo_ch	(-15.09, 0.0, 25.97)	yaw 180 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2418 s, memoria 0.8 GB
+SCATTO 7.1	010_sparisce_nella_bocca_dello_scivolo_ch	(-15.22, 0.0, 28.26)	yaw 106 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2574 s, memoria 0.8 GB
+  ok    fino alla bocca dello scivolo
+SCATTO 7.8	011_fino_alla_bocca_dello_scivolo	(-17.29, 0.0, 28.83)	yaw 89 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2725 s, memoria 0.8 GB
+SCATTO 8.6	012_fino_alla_bocca_dello_scivolo	(-18.85, -0.09, 28.8)	yaw 90 pitch -17	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2840 s, memoria 0.8 GB
+SCATTO 9.3	013_fino_alla_bocca_dello_scivolo	(-19.99, -1.52, 28.8)	yaw 90 pitch -39	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2912 s, memoria 0.8 GB
+SCATTO 10.0	014_fino_alla_bocca_dello_scivolo	(-21.47, -3.5, 28.8)	yaw 90 pitch -36	comandi	vivo	lancia si vede	acqua 4	viola 0.00	  2966 s, memoria 0.8 GB
+  · 10.7 s: basta: scatto 15, 3025 s
+GIRO: finito, 19 scatti in 3025 s, 0 morti
+Killed

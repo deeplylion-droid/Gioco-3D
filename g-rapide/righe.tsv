@@ -1,0 +1,24 @@
+0.0	NOTA	== alle_rapide
+0.7	001_col_maniglione_la_porta_si_apre	(-1.4, -9.05, 47.66)	yaw 180 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+0.8	NOTA	checkpoint CheckpointT7Inizio
+1.4	002_checkpoint_checkpointt7inizio	(-1.4, -9.05, 50.21)	yaw 180 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+2.2	003_checkpoint_checkpointt7inizio	(-1.39, -9.05, 52.75)	yaw -108 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+3.2	004_checkpoint_checkpointt7inizio	(0.85, -7.88, 53.03)	yaw -89 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+4.1	005_checkpoint_checkpointt7inizio	(2.9, -6.4, 53.01)	yaw -89 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+5.0	006_checkpoint_checkpointt7inizio	(5.1, -5.15, 52.97)	yaw -89 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+5.7	007_su_per_le_due_rampe_del_raccordo	(7.59, -5.3, 52.96)	yaw -90 pitch -23	comandi	vivo	lancia si vede	acqua 15	viola 0.00	[E]  Apri / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+9.2	NOTA	== rapide
+9.2	008_rapide	(8.22, -5.42, 52.96)	yaw -93 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+9.8	NOTA	checkpoint Ripartenza81
+10.0	009_checkpoint_ripartenza81	(10.77, -5.42, 53.1)	yaw -93 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+11.0	010_checkpoint_ripartenza81	(12.0, -5.42, 55.35)	yaw -180 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+11.9	011_checkpoint_ripartenza81	(14.47, -5.35, 56.04)	yaw -93 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+12.4	NOTA	checkpoint Ripartenza82
+12.7	012_checkpoint_ripartenza82	(16.92, -4.82, 55.96)	yaw -54 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+13.5	013_checkpoint_ripartenza82	(18.98, -4.82, 54.48)	yaw -53 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+14.2	014_dalla_porta_alla_pedana	(20.11, -4.82, 53.63)	yaw -53 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+18.2	015_dalla_porta_alla_pedana	(20.11, -4.82, 53.63)	yaw -53 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+22.2	016_dalla_porta_alla_pedana	(20.11, -4.82, 53.63)	yaw -53 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+26.2	017_dalla_porta_alla_pedana	(20.11, -4.82, 53.63)	yaw -53 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+30.2	018_dalla_porta_alla_pedana	(20.11, -4.82, 53.63)	yaw -53 pitch -0	comandi	vivo	lancia si vede	acqua 15	viola 0.00	
+34.2	NOTA	basta: scatto 19, 3145 s

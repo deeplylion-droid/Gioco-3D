@@ -1,0 +1,17 @@
+0.0	NOTA	== magazzino
+0.7	001_magazzino	(-15.0, 0.0, 30.0)	yaw 0 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	Raccolto: Keycard (2) / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+0.9	NOTA	== serranda
+1.4	002_il_deposito_si_costruisce_mentre_si_gi	(-15.02, 0.0, 28.65)	yaw 1 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	Raccolto: Keycard (2) / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+2.1	003_il_deposito_si_costruisce_mentre_si_gi	(-15.06, 0.0, 26.27)	yaw 1 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	Raccolto: Keycard (2) / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+2.8	004_il_deposito_si_costruisce_mentre_si_gi	(-15.09, 0.0, 23.89)	yaw 1 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+3.5	005_fino_al_lettore	(-15.71, 0.0, 21.75)	yaw 28 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+4.2	006_l_agnellino_ruba_la_tessera_davanti_al	(-15.78, 0.0, 21.6)	yaw 28 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+5.0	007_sparisce_nella_bocca_dello_scivolo_ch	(-15.78, 0.0, 21.61)	yaw -164 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+5.7	008_sparisce_nella_bocca_dello_scivolo_ch	(-15.21, 0.0, 23.61)	yaw -164 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+6.4	009_sparisce_nella_bocca_dello_scivolo_ch	(-15.09, 0.0, 25.97)	yaw 180 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+7.1	010_sparisce_nella_bocca_dello_scivolo_ch	(-15.22, 0.0, 28.26)	yaw 106 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+7.8	011_fino_alla_bocca_dello_scivolo	(-17.29, 0.0, 28.83)	yaw 89 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+8.6	012_fino_alla_bocca_dello_scivolo	(-18.85, -0.09, 28.8)	yaw 90 pitch -17	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+9.3	013_fino_alla_bocca_dello_scivolo	(-19.99, -1.52, 28.8)	yaw 90 pitch -39	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa
+10.0	014_fino_alla_bocca_dello_scivolo	(-21.47, -3.5, 28.8)	yaw 90 pitch -36	comandi	vivo	lancia si vede	acqua 4	viola 0.00	
+10.7	NOTA	basta: scatto 15, 3025 s

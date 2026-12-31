@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 95 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:389)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:61)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:696)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] fai (res://scripts/game/coda_sala.gd:50)
+         [5] _prepara (res://addons/grafica/look_sala.gd:113)
+  ok    si gioca, in (-38.8, -5.4, 40.9) (544 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+GIRO: 1560 pezzi della sala non si disegnano, 587 s
+  · 0.0 s: == pozze
+La stanza delle pozze
+ERROR: Index p_surface = 0 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _vesti (res://scripts/game/campana.gd:484)
+       [1] _process (res://scripts/game/campana.gd:188)
+ERROR: Index p_surface = 0 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _vesti (res://scripts/game/campana.gd:491)
+       [1] _process (res://scripts/game/campana.gd:188)
+  ok    alla porta nord
+SCATTO 0.7	001_alla_porta_nord	(-38.8, -5.4, 42.0)	yaw 0 pitch -0	comandi	vivo	lancia si vede	acqua 20	viola 0.16	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1338 s, memoria 0.8 GB
+  ok    nella stanza delle pozze
+SCATTO 1.4	002_nella_stanza_delle_pozze	(-39.93, -5.4, 40.81)	yaw 92 pitch -0	comandi	vivo	lancia si vede	acqua 20	viola 0.13	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1448 s, memoria 0.8 GB
+  ok    davanti a una pozza turchese
+SCATTO 2.1	003_davanti_a_una_pozza_turchese	(-40.99, -5.4, 40.84)	yaw 2 pitch -56	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  1528 s, memoria 0.8 GB
+  ok    le pozze turchese si svuotano
+SCATTO 5.1	004_le_pozze_turchese_si_svuotano	(-40.99, -5.4, 40.84)	yaw -90 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2442 s, memoria 0.8 GB
+SCATTO 5.8	005_le_pozze_turchese_si_svuotano	(-38.91, -5.4, 40.85)	yaw -90 pitch -0	comandi	vivo	lancia si vede	acqua 4	viola 0.00	WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa  2931 s, memoria 0.8 GB
+  ok    davanti a una pozza viola
+  · 6.5 s: basta: scatto 6, 3279 s
+GIRO: finito, 6 scatti in 3279 s, 0 morti
+Killed

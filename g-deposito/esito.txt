@@ -1,0 +1,1 @@
+g-deposito: esce 137 in 3066 s, 15.4 GB, 19 immagini, 0 errori di script
