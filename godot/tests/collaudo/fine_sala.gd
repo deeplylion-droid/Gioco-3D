@@ -28,6 +28,9 @@ func _sala_leggera(_al_buio: bool) -> void:
 	get_tree().root.add_child(livello)
 	get_tree().current_scene = livello
 	await _fotogrammi(20)
+	# (senza la torre dietro, arrivando al portone aperto partirebbe la fine della demo di una volta)
+	if livello.has_node(^"Gioco/FineDemo"):
+		livello.get_node(^"Gioco/FineDemo").free()
 	get_tree().paused = false
 	p = GameState.player
 	for i in 400:

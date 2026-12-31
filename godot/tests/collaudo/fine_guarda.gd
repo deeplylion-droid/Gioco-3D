@@ -116,6 +116,11 @@ func _process(delta: float) -> void:
 func _svelto() -> void:
 	if svelto:
 		super._svelto()
+		# (il fiato e la polvere vicino alla camera sono quadrati larghi un metro che lo shader rimpicciolisce: col materiale svelto
+		# coprono tutta la vista)
+		for n in get_tree().root.find_children("AriaVicina", "", true, false):
+			for g: GeometryInstance3D in n.find_children("*", "GeometryInstance3D", true, false):
+				RenderingServer.instance_set_visible(g.get_instance(), false)
 		return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
