@@ -44,7 +44,10 @@ extends Node3D
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
 ## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2}
+## Lo stanzino è più buio che nella 0.6.1, dov'era a 4,8 (l'autore, 30 dicembre): lo zaino ha la sua lampada calda, e nel buio chiama di più.
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 2.7, &"neon_corridoio_2_neon": 4.2}
+## E il tubo che si vede, in proporzione.
+@export var tubo_neon_per_nome := {&"neon_stanzino_neon": 0.56}
 @export var portata_neon := 7.5
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
@@ -208,6 +211,11 @@ func _regola_luci() -> void:
 			for l in n.find_children("*", "Light3D", true, false):
 				energie.append((l as Light3D).light_energy)
 			n.set(&"_energie", energie)
+			if tubo_neon_per_nome.has(n.name):
+				var tubi: Array[float] = []
+				for e: float in n.get(&"_emissioni"):
+					tubi.append(e * float(tubo_neon_per_nome[n.name]))
+				n.set(&"_emissioni", tubi)
 		elif nome == "LuceZaino" and n is SpotLight3D:
 			# L'unica luce calda: lo zaino si fa notare.
 			var s := n as SpotLight3D

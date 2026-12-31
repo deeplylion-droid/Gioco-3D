@@ -46,6 +46,8 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	Engine.set_meta(&"precarica_torre_spento", true)
 	Engine.set_meta(&"risalita_subito", true)
+	# (le cabine nascono quando si gira il volantino della porta stagna: qui si vuole il mondo com'è quando ci si cammina)
+	Engine.set_meta(&"cabine_subito", true)
 	var solo := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("solo="):

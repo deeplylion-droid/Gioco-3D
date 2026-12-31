@@ -514,6 +514,7 @@ func _crea_luci() -> void:
 	if interni and is_inside_tree() and luci == null:
 		luci = LuciDiPrima.new()
 		luci.name = "LuciDiPrima"
+		luci.atmosfera = get_node_or_null(^"Atmosfera") as AtmosferaSqualo
 		interni.add_child(luci)
 		luci.prepara(interni)
 
@@ -563,7 +564,7 @@ func _luci_del_buio() -> void:
 			verso = verso.normalized() if verso.length() > 0.01 else Vector3.ZERO
 			_luce_lampo.global_position = Vector3(testa.x, 0.0, testa.z) + verso * 1.3 + Vector3.UP * 2.3
 	if luci:
-		luci.imposta(_luce)
+		luci.imposta(_luce, _t >= float(tempi.get("luce", 0.0)))
 		# ti rialzi, e lui se n'è andato: dal rosso di allora alla luce del corridoio nuovo
 		if _t >= float(tempi.get("porta", 10.0)) + 1.9:
 			luci.passa()
