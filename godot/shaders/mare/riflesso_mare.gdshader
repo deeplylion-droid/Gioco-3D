@@ -1,5 +1,5 @@
 shader_type spatial;
-// Il mare che entra dal vetro: si specchia nel canale e nelle pozze delle banchine, e nel lampo le ombre delle costole
+// Il mare che entra dal vetro: si specchia nel canale (sulle banchine no: dopo la 0.9.1 l'autore non vuole riflessi dove non c'è acqua), e nel lampo le ombre delle costole
 // corrono sul pavimento. Un velo che si somma, un dito sopra il pavimento: nessuna luce in piu', il muro non si alza.
 // UV: x di lato dall'asse (m), y la strada (m). COLOR.rgb: la direzione della strada (0..1). UV2.x: 0 acqua, 1 banchina.
 render_mode unshaded, blend_add, depth_draw_never, fog_disabled, shadows_disabled;
@@ -29,30 +29,23 @@ void fragment() {
 	float t = nave_moto.w;
 	vec2 p = wp.xz;
 	bool acqua = UV2.x < 0.5;
-	vec2 g;
-	float bagnato = 1.0;
+	vec2 g = vec2(0.0);
 	if (acqua) {
 		g = vec2(cos(p.x * 1.3 + t * 0.9 + sin(p.y * 0.7)), cos(p.y * 1.6 - t * 1.1)) * 0.020
 				+ vec2(cos((p.x + p.y) * 4.3 + t * 1.9), sin((p.x - p.y) * 3.7 - t * 1.6)) * 0.014
 				+ vec2(nave_rumore(p * 7.0 + t * 0.8) - 0.5, nave_rumore(p * 7.0 - t * 0.7 + 9.0) - 0.5) * 0.05;
-	} else {
-		float pozza = nave_fbm3(p * 0.8);
-		bagnato = 0.10 + 0.90 * smoothstep(0.46, 0.60, pozza);
-		vec2 f = abs(fract(p / 0.6) - 0.5);
-		bagnato *= 1.0 - 0.6 * smoothstep(0.482, 0.492, max(f.x, f.y));
-		g = (vec2(nave_rumore(p * 13.0), nave_rumore(p * 13.0 + 7.0)) - 0.5) * mix(0.16, 0.012, bagnato);
 	}
 	vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
 	vec3 r = reflect(-v, n);
 	r.y = abs(r.y);
 	float fr = 0.025 + 0.975 * pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 5.0);
 	float c = costole(r, d, de, UV.x, UV.y, 0.05);
-	vec3 col = mare_dentro(wp, r, 60.0, passi, FRAGCOORD.xy) * fr * bagnato * c * (acqua ? 1.0 : 0.8);
+	vec3 col = acqua ? mare_dentro(wp, r, 60.0, passi, FRAGCOORD.xy) * fr * c : vec3(0.0);
 	// lei, li' fuori, si specchia
 	vec3 vl = lei_mare.xyz - wp;
 	float dl = length(vl);
 	vl /= max(dl, 0.01);
-	col += vec3(1.0, 0.24, 0.46) * lei_mare.w * exp(-dl * 0.07) * (0.35 * fr * bagnato * pow(max(dot(r, vl), 0.0), acqua ? 34.0 : 90.0) + 0.012 * max(vl.y + 0.35, 0.0) / (1.0 + 0.03 * dl * dl)) * c;
+	col += vec3(1.0, 0.24, 0.46) * lei_mare.w * exp(-dl * 0.07) * ((acqua ? 0.35 * fr * pow(max(dot(r, vl), 0.0), 34.0) : 0.0) + 0.012 * max(vl.y + 0.35, 0.0) / (1.0 + 0.03 * dl * dl)) * c;
 	// un filo d'azzurro coi fasci, e il lampo con le ombre delle costole
 	vec3 l = normalize(MARE_VERSO);
 	float om = costole(l, d, de, UV.x, UV.y, 0.12);

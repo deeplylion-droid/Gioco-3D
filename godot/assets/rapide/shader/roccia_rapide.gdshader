@@ -111,11 +111,9 @@ void fragment() {
 		float fr = 0.03 + 0.97 * pow(1.0 - clamp(dot(-v, nn), 0.0, 1.0), 4.0);
 		em += rap_specchio(v_r, rf) * fr * specchia * smoothstep(-0.02, 0.10, rf.y) * smoothstep(0.25, 0.75, occ) * mix(0.35, 1.0, ristagno);
 	}
-	// la rete di luce che lei fa ballare sulla roccia attorno alla sua pozza
+	// la sua luce sulla roccia attorno alla sua pozza: piena, senza la rete delle onde (tolta dopo la 0.9.1: l'autore non vuole riflessi d'acqua finti)
 	if (lei_luce > 0.0) {
-		float dl = length(v_r - lei); vec2 cq = v_r.xz * 1.9 + v_r.y * 1.1;
-		float ca = pow(clamp(1.0 - abs(vn(cq + TIME * 0.45) - vn(cq * 1.27 - TIME * 0.36 + 5.0)) * 1.7, 0.0, 1.0), 7.0);
-		em += vec3(1.0, 0.24, 0.60) * lei_luce * ca * exp(-dl * 0.55) * 0.55 * a * 6.0;
+		em += vec3(1.0, 0.24, 0.60) * lei_luce * exp(-length(v_r - lei) * 0.55) * 0.75 * a;
 	}
 	if (lava > 0.0) {
 		float r = length(v_r.xz - RAP_C); float ang = atan(v_r.z - RAP_C.y, v_r.x - RAP_C.x);

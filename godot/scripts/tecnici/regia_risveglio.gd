@@ -25,7 +25,7 @@ const ROSA_LATTE := Color(0.34, 0.07, 0.19, 1.0)
 ## Strato di quello che fa ombra alla luce di lei: la mano, i muri attorno alla porta, il giocatore (non i tubi, non la
 ## ringhiera: ne farebbero una macchia).
 const OMBRA := 1 << 7   # (il 16 è dello squalo)
-const E_SU := 21.0
+const E_SU := 8.6
 const E_RIMBALZO := 0.5
 const E_ACQUA := 1.7
 const SIGLA_DA := 28.0
@@ -94,7 +94,8 @@ func prepara(tec: Node3D, ris: Node) -> void:
 	_su.light_indirect_energy = 0.2
 	# (il preset tiene solo le ombre delle luci più importanti: questa sempre)
 	_su.set_meta(&"grafica_priorita_ombra", 0)
-	_su.light_projector = load(CuorePompe.DOVE + "rete_onde.png")
+	# (piena, dal bordo morbido: fino alla 0.9.1 disegnava sul soffitto la rete delle onde, tolta con gli altri riflessi finti)
+	_su.light_projector = SagomeLuce.dai(&"tondo")
 	_rimbalzo = OmniLight3D.new()
 	_rimbalzo.name = "LeiRimbalzo"
 	_rimbalzo.omni_range = 12.0
@@ -580,7 +581,7 @@ func _luce_di_lei(delta: float) -> void:
 	if t < 15.9 and _forza <= 0.0:
 		return
 	var s := Time.get_ticks_msec() / 1000.0
-	# respira appena, e la rete delle onde gira piano sul soffitto
+	# respira appena
 	var vivo := 0.93 + 0.05 * sin(s * 2.1) + 0.03 * sin(s * 5.3 + 1.0)
 	var k := _forza * vivo * (1.0 - _coperta)
 	if in_corso and t < 26.0 and _sagoma == null and dove_sta() == &"corridoio":

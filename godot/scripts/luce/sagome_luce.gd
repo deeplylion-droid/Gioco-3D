@@ -4,7 +4,7 @@ extends RefCounted
 ##   spot.light_projector = SagomeLuce.dai(&"croce_oblo")
 ## Una sagoma per zona, sempre con un motivo che si vede (la finestra, la grata, la tenda).
 
-const NOMI: Array[StringName] = [&"sbarre", &"croce_oblo", &"costoloni", &"foglie", &"catene", &"tenda", &"dita", &"gocce"]
+const NOMI: Array[StringName] = [&"sbarre", &"croce_oblo", &"costoloni", &"foglie", &"catene", &"tenda", &"dita", &"gocce", &"tondo"]
 const LATO := 256
 
 static var _fatte := {}
@@ -19,13 +19,14 @@ static func dai(nome: StringName) -> Texture2D:
 	var rumore := FastNoiseLite.new()
 	rumore.seed = hash(nome) % 1000
 	rumore.frequency = 0.02
+	var lato := 64 if nome == &"tondo" else LATO
 	var dati := PackedByteArray()
-	dati.resize(LATO * LATO)
-	for y in LATO:
-		for x in LATO:
-			var p := Vector2(x + 0.5, y + 0.5) / LATO * 2.0 - Vector2.ONE
-			dati[y * LATO + x] = int(clampf(_forma(nome, p, rumore) * _bordo(p), 0.0, 1.0) * 255.0)
-	var img := Image.create_from_data(LATO, LATO, false, Image.FORMAT_L8, dati)
+	dati.resize(lato * lato)
+	for y in lato:
+		for x in lato:
+			var p := Vector2(x + 0.5, y + 0.5) / lato * 2.0 - Vector2.ONE
+			dati[y * lato + x] = int(clampf(_forma(nome, p, rumore) * _bordo(p), 0.0, 1.0) * 255.0)
+	var img := Image.create_from_data(lato, lato, false, Image.FORMAT_L8, dati)
 	img.convert(Image.FORMAT_RGB8)
 	img.generate_mipmaps()
 	_fatte[nome] = ImageTexture.create_from_image(img)
@@ -44,6 +45,8 @@ static func _striscia(d: float, mezza: float, morbido := 0.02) -> float:
 
 static func _forma(nome: StringName, p: Vector2, r: FastNoiseLite) -> float:
 	match nome:
+		&"tondo":      # (una macchia piena dal bordo morbido, senza disegno)
+			return smoothstep(0.98, 0.6, p.length())
 		&"sbarre":
 			var d := fposmod(p.x * 4.0 + 0.5, 1.0) - 0.5
 			return _striscia(d, 0.13, 0.05) * _striscia(p.y, 0.05)
