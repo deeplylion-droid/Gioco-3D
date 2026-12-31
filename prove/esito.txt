@@ -1,0 +1,8 @@
+prove: esce 1 in 921 s
+   ::group::ROSSO   600 s  Lei: la conta montata nel deposito dei premi
+   ::group::ROSSO    12 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   TEST: 17 verdi, 2 rossi, 15.4 minuti
+   ROSSO Lei: la conta montata nel deposito dei premi
+   ROSSO Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona

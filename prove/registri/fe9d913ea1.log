@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  la tessera è ancora sulla cassa: lei non conta
+I ripari
+  ok  accovacciato dietro il riparo 0 non ti vede (-34.6, -4.6, 21.7)
+  ok         e sa che è quello
+  ok  accovacciato dietro il riparo 1 non ti vede (-32.0, -4.6, 21.7)
+  ok         e sa che è quello
+  ok  fra uno e l'altro sei allo scoperto
+La conta
+  ok  ripresa la tessera affiora e conta: dieci note (10)
+  ok  sta nel boccaporto, sotto il soffitto (occhio (-32.7, -4.0, 23.7))
+  ok  il riparo portato via non copre più
+L'argano
+SCRIPT ERROR: Invalid access to property or key '_anello' on a base object of type 'Area3D (ArganoMontacarichi)'.
+          at: _run (res://tests/test_conta_deposito.gd:109)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/test_conta_deposito.gd:109)
+              [1] _fisica (res://tests/test_conta_deposito.gd:26)

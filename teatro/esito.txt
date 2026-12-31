@@ -1,0 +1,1 @@
+teatro: esce 0 in 878 s, 8.2 GB, 7 immagini, 0 errori di script

@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  OK  costruita in 351 ms
+  triangoli 938417, superfici 320, luci 31
+  OK  la zona «camerini» è nella curva
+  OK  la zona «camerini» è nella curva
+  OK  la zona «teatro» è nella curva
+  OK  6 punti del Regista
+  OK  parte «camerini_gruccia»
+  OK  parte «camerini_tosse»
+  OK  parte «camerini_esita»
+  OK  parte «camerini_nota»
+  OK  parte «teatro_lamiera»
+  OK  parte «teatro_fossa»
+  OK  l'orma sx c'è
+  OK  l'orma dx c'è
+  OK  la lampadina dei costumi torna com'era
+  OK  a piedi fino a (-19.2, 0.0, 42.1) (0.5 s, sei a (-19.1, 0.0, 41.8))
+  OK  a piedi fino a (-26.0, 0.0, 42.1) (2.0 s, sei a (-25.7, 0.0, 42.1))
+  OK  a piedi fino a (-32.4, 0.0, 42.1) (1.9 s, sei a (-32.1, 0.0, 42.1))
+  OK  a piedi fino a (-34.0, 0.0, 42.6) (0.5 s, sei a (-33.8, 0.0, 42.5))
+  OK  a piedi fino a (-34.0, 0.0, 44.75) (0.7 s, sei a (-34.0, 0.0, 44.5))
+  OK  a piedi fino a (-34.0, 0.0, 46.3) (0.5 s, sei a (-34.0, 0.0, 46.0))
+  OK  a piedi fino a (-40.3, 0.0, 46.4) (1.9 s, sei a (-40.1, 0.0, 46.4))
+  OK  a piedi fino a (-40.8, 0.0, 47.0) (0.3 s, sei a (-40.6, 0.0, 46.9))
+  OK  a piedi fino a (-42.6, 0.0, 47.0) (0.6 s, sei a (-42.3, 0.0, 47.0))
+  OK  a piedi fino a (-44.6, 0.0, 46.62) (0.7 s, sei a (-44.3, 0.0, 46.5))
+  OK  a piedi fino a (-46.9, 0.0, 46.5) (0.7 s, sei a (-46.6, 0.0, 46.5))
+  OK  a piedi fino a (-46.9, -0.36, 44.8) (0.5 s, sei a (-46.9, -0.4, 45.1))
+  OK  a piedi fino a (-45.8, -0.36, 39.0) (1.8 s, sei a (-45.8, -0.4, 39.3))
+  OK  a piedi fino a (-45.8, 0.0, 31.2) (2.4 s, sei a (-45.8, 0.0, 31.5))
+  OK  a piedi fino a (-48.3, 0.0, 30.75) (0.8 s, sei a (-48.0, 0.0, 30.8))
+RISULTATO: 0 no
+PROVA FINITA: verde
+WARNING: 1007 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

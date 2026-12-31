@@ -1,0 +1,157 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  il corpetto è un pezzo del modello
+  ok  davanti, sotto la stoffa, non c'è pelle da scoprire (0 triangoli)
+  ok  la pelle degli orli sotto la stoffa: 148 vertici
+WARNING: AnimationMixer (at: medusa.glb): 'l1/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/applaude', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/commiato', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/culla', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/saluta_loro', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/applaude', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/commiato', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/culla', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/saluta_loro', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:134)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/applaude', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/commiato', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/culla', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/saluta_loro', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+WARNING: AnimationMixer (at: medusa.glb): 'l1/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/squadre/jilly_corpo/test_petto_coperto.gd:133)
+  pose: 791 di 113 animazioni
+  ok  ha aperto tutte le pose
+  ok  la pelle degli orli resta sotto la stoffa (al massimo esce di 2.1 mm: l1/offre_attesa a 2.00 s, riposo (0.033943, 3.373788, 0.129138))
+  ok  la stoffa non si strappa: nessun lato si allunga più di 26.6 mm (l1/ripassa_orma a 3.75 s, riposo (-0.223796, 3.134002, 0.026478))
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
