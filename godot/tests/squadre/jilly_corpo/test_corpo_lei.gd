@@ -156,6 +156,14 @@ func _run() -> void:
 				- campana.get_blend_shape_value(campana.find_blend_shape_by_name(&"campana_schiaccia"))))
 	_check(fuori < 0.01, "ogni gesto comincia coi tentacoli dove stanno: nessun salto (%.3f m)" % fuori)
 	_check(staccata < 0.01, "la fodera della campana si schiaccia con lei (%.3f)" % staccata)
+	# chi si copre o scivola sotto finisce a occhio chiuso: con un'altra clip lo riapre
+	ap.play(&"gesti/scivola_sotto")
+	ap.seek(1.0, true)
+	await _frames(3)
+	var chiusa := vivo.palpebra_clip
+	ap.play(&"inseguimento/incombe")
+	await _frames(40)
+	_check(chiusa > 0.95 and is_zero_approx(vivo.palpebra_clip) and not lei.occhio_chiuso(), "finito un gesto a occhio chiuso, lo riapre (%.2f -> %.2f)" % [chiusa, vivo.palpebra_clip])
 	ap.play(&"affacciata")
 
 	# l'ombra: da lontano si spegne, da vicino torna; chi fa solo ombra non si tocca

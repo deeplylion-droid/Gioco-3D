@@ -105,15 +105,18 @@ static func materiali() -> Array[Material]:
 ## I file che servono a [method _fonti], nell'ordine in cui conviene leggerli. Si chiedono ai thread e si aspettano a fotogrammi, prima: un
 ## load() dal principale di un file che un thread sta leggendo (o che ne usa uno) aspetta senza rispondere a nessuno, e se quel thread ha
 ## bisogno del principale si resta fermi tutti e due per sempre (31 dicembre: «Nuova partita» premuta subito e spot saltato).
-static func file_dei_campioni() -> Array[String]:
+## Con [param col_titolo_davanti] ci sono anche gli shader dei due file più grandi, prima di loro: il motore traduce uno shader sul principale, e
+## trenta insieme fermavano il titolo 150 ms. Chi li chiede così ne chiede uno per volta; chi chiede tutto insieme li lascia fuori, se no il
+## thread che legge il file aspetta un fotogramma del principale per ognuno.
+static func file_dei_campioni(col_titolo_davanti := false) -> Array[String]:
 	var out: Array[String] = [TORRE]
 	out.append_array(ALTRI)
-	# (i due file grandi si portano dietro una trentina di shader ciascuno: prima quelli, che il motore traduce sul principale uno per volta)
 	for f: String in [RISALITA, CampioniTunnel.FILE]:
-		for d in ResourceLoader.get_dependencies(f):
-			var via := d.get_slice("::", 2) if d.contains("::") else d
-			if via.ends_with(".gdshader") and not via in out:
-				out.append(via)
+		if col_titolo_davanti:
+			for d in ResourceLoader.get_dependencies(f):
+				var via := d.get_slice("::", 2) if d.contains("::") else d
+				if via.ends_with(".gdshader") and not via in out:
+					out.append(via)
 		out.append(f)
 	for estensione: String in [".tres", ".tscn"]:
 		for f in campioni(estensione):

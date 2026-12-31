@@ -2,7 +2,8 @@ extends Node
 ## Il muro fra il corridoio nuovo e le stanze di prima, per le luci. Quando chi guarda è di là, negli spogliatoi, nel lava-piedi o nello
 ## stanzino:
 ## - gli oblò e la conchiglia tengono l'ombra anche da lontano ([method KitInterni.ombra_da_vicino] la toglie): senza, i loro fasci passano
-##   il muro e fanno due macchie blu sul pavimento degli spogliatoi;
+##   il muro e fanno due macchie blu sul pavimento degli spogliatoi. E non rimbalzano più: il VoxelGI di una stanza non sa dei muri di
+##   un'altra, e lo zoccolo degli spogliatoi si tingeva di blu;
 ## - torna la rossa 02 della 0.6.1. Stava sul muro del corridoio, non faceva ombra e filtrava sul soffitto e sul pavimento degli spogliatoi:
 ##   nel corridoio nuovo quella lampada non c'è, e la stanza era un po' meno rossa di allora.
 
@@ -15,7 +16,7 @@ const LONTANO := 40.0
 
 var _interni: Node3D
 var _rossa: OmniLight3D
-var _lampade: Array = []     # [lampada, fin dove fa ombra quando chi guarda è nel corridoio]
+var _lampade: Array = []     # [lampada, fin dove fa ombra quando chi guarda è nel corridoio, quanto rimbalza]
 var _di_la := false
 
 
@@ -34,7 +35,7 @@ func prepara(interni: Node3D) -> void:
 	_rossa.position = ROSSA
 	for n in interni.find_children("*", "Light3D", true, false):
 		if n is LuceConchiglia or n.get_parent() is ObloMare:
-			_lampade.append([n, (n as Light3D).distance_fade_shadow])
+			_lampade.append([n, (n as Light3D).distance_fade_shadow, (n as Light3D).light_indirect_energy])
 
 
 func _process(_delta: float) -> void:
@@ -50,6 +51,9 @@ func guarda_da(z: float) -> void:
 	if not is_equal_approx(_rossa.light_energy, ENERGIA * k):
 		_rossa.light_energy = ENERGIA * k
 		_rossa.visible = k > 0.0
+		for l: Array in _lampade:
+			if is_instance_valid(l[0]):
+				(l[0] as Light3D).light_indirect_energy = float(l[2]) * (1.0 - k)
 	if (z > DI_LA) == _di_la:
 		return
 	_di_la = z > DI_LA

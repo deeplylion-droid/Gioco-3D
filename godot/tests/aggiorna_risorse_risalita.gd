@@ -36,6 +36,13 @@ func _run() -> void:
 		if ris.get(&"fiume") != null:
 			break
 		await get_tree().process_frame
+	# (si guarda due volte, appena ci sono e dopo averci camminato: certe cose, come il cerotto dell'orsetto, ci sono solo all'inizio)
+	var campioni := {}
+	var prendi := func() -> void:
+		for k: Array in shader_nuovi(ris, sala):
+			if not campioni.has(str(k[0])):
+				campioni[str(k[0])] = campione(k[1])
+	prendi.call()
 	await get_tree().process_frame
 	# come test_risalita_tardi: il risveglio e il giocatore dentro, così ci sono anche i file che le stanze prendono
 	# appena vive (i suoni in ciclo delle pozze e di lei, il cartello), che un fotogramma dopo non c'erano ancora
@@ -58,11 +65,9 @@ func _run() -> void:
 	f.store_string(JSON.stringify(Array(l), "\t") + "\n")
 	f.close()
 	print("%s: %d file" % [ELENCO, l.size()])
-	var campioni: Array[Material] = []
-	for k in shader_nuovi(ris, sala):
-		campioni.append(campione(k[1]))
+	prendi.call()
 	var r := Resource.new()
-	r.set_meta(&"materiali", campioni)
+	r.set_meta(&"materiali", Array(campioni.values(), TYPE_OBJECT, &"Material", null))
 	ResourceSaver.save(r, CAMPIONI)
 	print("%s: %d materiali" % [CAMPIONI, campioni.size()])
 	Game.esci(0)

@@ -31,21 +31,20 @@ extends Node3D
 @export var portata_emergenza := 4.2
 ## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
 ## come allora (30 dicembre).
-@export var energia_rossa_corridoio := 11.0
+@export var energia_rossa_corridoio := 12.0
 @export var portata_rossa_corridoio := 8.5
 ## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
 @export var nebbia_rossa_corridoio := 0.6
 ## Il neon del corridoio, fra pareti chiare: la lampada tonda è bassa ma muore piano (i muri accanto restano a metà, quelli lontani
 ## si leggono ancora), e sotto fa il suo cerchio a terra.
-@export var energia_neon_corridoio := 0.9
-@export var energia_cerchio_neon := 1.0
+@export var energia_neon_corridoio := 1.1
+@export var energia_cerchio_neon := 1.7
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
-## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
 ## Lo stanzino è più buio che nella 0.6.1, dov'era a 4,8 (l'autore, 30 dicembre): lo zaino ha la sua lampada calda, e nel buio chiama di più.
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 2.7, &"neon_corridoio_2_neon": 4.2}
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 2.7}
 ## E il tubo che si vede, in proporzione.
 @export var tubo_neon_per_nome := {&"neon_stanzino_neon": 0.56}
 @export var portata_neon := 7.5
