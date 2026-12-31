@@ -3,8 +3,11 @@ extends Node
 ## e con l'ambiente della sala, il giocatore vero, le bianche al 40%. Gira uguale sulla 0.6.1 e adesso: serve a metterli accanto.
 ## Uso: ... --fixed-fps 60 --resolution 1280x720 --script res://tests/run.gd -- res://tests/scatti_inizio.gd <cartella> [t=0.62,2.7,...] [dopo=0] [disegni=10] [preset=alto]
 ## t: i secondi della scena (di serie, quelli che contano). dopo=0: senza i tre scatti a scena finita. disegni: fotogrammi disegnati per scatto.
+## ambiente=<un .tres>: la camera vede quello. Serve sulla 0.6.1: lì giocando gli interni avevano l'aria dei locali tecnici, che con gli
+## interni da soli non c'è (adesso è di serie, ambiente_interni.tres).
 ## Dopo la scena: «fine» (torna il controllo), «giu» (ti guardi i piedi), «strada» (ti giri verso gli spogliatoi).
-## I file: <decimi di secondo>_<nome>.jpg. Fra uno scatto e l'altro non si disegna.
+## I file: <decimi di secondo>_<nome>.jpg. Fra uno scatto e l'altro la scena avanza a mano, a passi di un sessantesimo, senza fotogrammi: sul
+## renderer software ognuno costa un secondo e mezzo anche se non si disegna. veri=1: coi fotogrammi veri.
 
 const TEMPI := {0.3: "buio", 0.66: "lampo1", 1.42: "lampo2", 2.14: "lampo3", 2.7: "luce", 3.3: "annusa", 4.3: "annusa", 5.3: "apre", 5.89: "morso", 7.0: "pausa",
 	7.7: "morso_chiuso", 8.7: "richiamo", 10.4: "arretra", 12.0: "si_gira", 13.3: "corre", 14.3: "porta", 16.4: "ti_alzi"}
@@ -12,6 +15,8 @@ const POSTO := Vector3(-9.7, 0.0, 40.9)
 
 var o := {}
 var p: Player
+var _ambiente: Environment
+var _resta := 0
 
 
 func _ready() -> void:
@@ -53,6 +58,8 @@ func _run() -> void:
 	for i in 40:
 		await get_tree().physics_frame
 	Grafica.applica_tutto()
+	if o.has("ambiente"):
+		_ambiente = (load(o["ambiente"]) as Environment).duplicate()
 	n.call(&"fai_risveglio", p, true)
 	var s := n.get_node(^"Gioco/RisveglioSqualo")
 	var t := TEMPI
@@ -61,6 +68,7 @@ func _run() -> void:
 		for x in String(o["t"]).split_floats(","):
 			t[x] = TEMPI.get(x, "scena")
 	for quando: float in t:
+		await _avanza(s, func() -> bool: return bool(s.call(&"in_corso")) and float(s.get(&"_t")) < quando - 3.5 / 60.0)
 		while bool(s.call(&"in_corso")) and float(s.get(&"_t")) < quando:
 			await get_tree().process_frame
 		await _scatta(cartella, "%03d_%s" % [roundi(quando * 10.0), t[quando]], s)
@@ -68,12 +76,11 @@ func _run() -> void:
 		print("SCATTI INIZIO: finito")
 		get_tree().quit()
 		return
-	while bool(s.call(&"in_corso")):
-		await get_tree().process_frame
-	await get_tree().process_frame
+	await _avanza(s, func() -> bool: return bool(s.call(&"in_corso")))
+	await _aspetta(3)
 	await _scatta(cartella, "900_fine", s)
-	for i in 300:      # (la nebbia della scena si dirada)
-		await get_tree().process_frame
+	_resta = 300      # (la nebbia della scena si dirada)
+	await _avanza(s, func() -> bool: return _resta > 0)
 	p.set_look(p.yaw, deg_to_rad(-55.0))
 	await _aspetta(20)
 	await _scatta(cartella, "910_giu", s)
@@ -84,6 +91,18 @@ func _run() -> void:
 	get_tree().quit()
 
 
+## La scena e quello che c'è sotto (l'atmosfera, la bava, la luce, il contorno) vanno avanti finché serve.
+func _avanza(s: Node, finche: Callable) -> void:
+	while finche.call():
+		_resta -= 1
+		if o.get("veri", "0") == "1":
+			await get_tree().process_frame
+			continue
+		for n in [s] + s.find_children("*", "", true, false) + [s.get(&"luci")]:
+			if is_instance_valid(n) and n.get_script() and n.is_processing() and n.has_method(&"_process"):
+				n.call(&"_process", 1.0 / 60.0)
+
+
 func _aspetta(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
@@ -91,6 +110,8 @@ func _aspetta(n: int) -> void:
 
 ## Si disegna fermi: il tempo della scena non passa, la nebbia e l'antialiasing si assestano.
 func _scatta(cartella: String, nome: String, s: Node) -> void:
+	if _ambiente:
+		p.camera.environment = _ambiente
 	Grafica.aggiorna_environment()
 	get_tree().paused = true
 	RenderingServer.render_loop_enabled = true
