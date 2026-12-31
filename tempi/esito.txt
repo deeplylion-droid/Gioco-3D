@@ -1,0 +1,4 @@
+tempi: esce 1 in 3052 s
+   ::group::ROSSO  3000 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa)
+   TEST: 3 verdi, 1 rossi, 50.9 minuti
+   ROSSO Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa)

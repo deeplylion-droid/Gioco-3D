@@ -1,0 +1,40 @@
+[
+ {
+  "nome": "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa)",
+  "id": "8f4795d5b9",
+  "da": "tools/ci/elenco/tempi_avvio.toml",
+  "secondi": 3000.1,
+  "ok": false,
+  "motivi": [
+   "fermato dopo 50 minuti"
+  ],
+  "righe": []
+ },
+ {
+  "nome": "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), prima volta",
+  "id": "c55aade8bd",
+  "da": "tools/ci/elenco/tempi_avvio.toml",
+  "secondi": 19.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), seconda volta",
+  "id": "88d4635895",
+  "da": "tools/ci/elenco/tempi_avvio.toml",
+  "secondi": 16.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), terza volta",
+  "id": "8d1b3b3a02",
+  "da": "tools/ci/elenco/tempi_avvio.toml",
+  "secondi": 16.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

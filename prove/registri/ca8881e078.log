@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+— tenere: lo sguardo dietro, le gambe avanti
+  ok  in un quarto di secondo guardi dietro (180 gradi)
+  ok  e corri ancora avanti a 5.2 m/s
+  ok  e si spara all'indietro: 2.5 litri addosso a chi insegue
+  ok  la mira gira al più di 60 gradi per parte (60)
+  ok  lasci: guardi di nuovo avanti (0.0)
+  ok  e non hai mai rallentato
+— un tocco: mezzo giro
+  ok  un tocco gira di 180 gradi
+  ok  e le gambe ti seguono
+— la levetta
+  ok  in fondo gira di 180 gradi in 0.82 s (erano 1,2)
+  ok  a metà resta fine per mirare (21 gradi in un secondo)
+— le mani
+  ok  un oggetto a 9 cm dal mirino si prende lo stesso
+  ok  a 35 cm no
+  ok  e attraverso un muro mai
+— un pulsante parla la lingua comune
+  ok  dal primo litro risponde (0.45) prima di scattare
+14 ok, 0 KO
+WARNING: 1019 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

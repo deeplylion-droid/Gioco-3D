@@ -1,0 +1,125 @@
+::group::ROSSO  3000 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa)
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+MISURA il motore e i globali sono pronti    51140 ms
+MISURA il titolo c'è                       152424 ms (da qui   91695) fotogramma più lungo  91691, nero di fila  91691
+MISURA il titolo, primo fotogramma         154048 ms
+MISURA il titolo si vede tutto             191021 ms (da qui   36973) fotogramma più lungo   8076, nero di fila  96308
+MEMORIA al titolo            del titolo in memoria: 3 su 3 ["medusa_titolo.glb", "medusa_titolo_capelli.tres", "medusa_titolo_ruvidezza.jpg"]; texture 348 MB, vertici 50 MB
+MISURA nuova partita: lo spot parte          4641 ms (da qui    4638) fotogramma più lungo   1152, nero di fila    993
+MISURA la schermata di caricamento          28388 ms (da qui   23746) fotogramma più lungo  23732, nero di fila  24740
+MEMORIA al caricamento       del titolo in memoria: 0 su 3 []; texture 470 MB, vertici 32 MB
+MISURA   la sala è stata chiesta             4647 ms
+MISURA   gli shader sono pronti            191581 ms
+MISURA   la sala è letta                   242647 ms
+MISURA   i suoi pezzi sono pronti          247915 ms
+MISURA la sala è entrata                   645980 ms (da qui  617592) fotogramma più lungo  96188, nero di fila 334823
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:370)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:58)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:697)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] svuota (res://scripts/game/coda_sala.gd:190)
+         [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+MISURA il gioco si comincia a vedere      2153307 ms (da qui 1507287) fotogramma più lungo 140723, nero di fila 1842150  NON ARRIVATO
+MISURA il gioco si vede tutto             2364611 ms (da qui  211302) fotogramma più lungo  37516, nero di fila 1994124
+MEMORIA nel gioco            del titolo in memoria: 0 su 3 []; texture 2734 MB, vertici 370 MB
+MISURA: finito
+
+MEMORIA della macchina: al minimo 1461 MB liberi, swap fino a 29227 MB
+::endgroup::
+::error::Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa): fermato dopo 50 minuti (tools/ci/elenco/tempi_avvio.toml)
+::group::verde    20 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), prima volta
+godot --headless --path godot --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     4171 ms
+MISURA il titolo c'è                         4807 ms (da qui     348) fotogramma più lungo    348, nero di fila    348
+MISURA il titolo si vede tutto               7168 ms (da qui    2360) fotogramma più lungo      8, nero di fila    570
+MEMORIA al titolo            del titolo in memoria: 3 su 3 ["medusa_titolo.glb", "medusa_titolo_capelli.tres", "medusa_titolo_ruvidezza.jpg"]; texture 0 MB, vertici 0 MB
+MISURA nuova partita: lo spot parte           907 ms (da qui     893) fotogramma più lungo     17, nero di fila     27
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+MISURA la schermata di caricamento            980 ms (da qui      72) fotogramma più lungo     69, nero di fila    100
+MEMORIA al caricamento       del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA   la sala è stata chiesta              124 ms
+MISURA   gli shader sono pronti              1539 ms
+MISURA   la sala è letta                     4598 ms
+MISURA   i suoi pezzi sono pronti            6994 ms
+MISURA la sala è entrata                     7449 ms (da qui    6469) fotogramma più lungo    102, nero di fila      0
+MISURA il gioco si comincia a vedere         9450 ms (da qui    2001) fotogramma più lungo     87, nero di fila    145
+MISURA il gioco si vede tutto               10878 ms (da qui    1428) fotogramma più lungo      9, nero di fila      0
+MEMORIA nel gioco            del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA: finito
+WARNING: 65 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    16 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), seconda volta
+godot --headless --path godot --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     3186 ms
+MISURA il titolo c'è                         3639 ms (da qui     237) fotogramma più lungo    237, nero di fila    237
+MISURA il titolo si vede tutto               5999 ms (da qui    2359) fotogramma più lungo      7, nero di fila    458
+MEMORIA al titolo            del titolo in memoria: 3 su 3 ["medusa_titolo.glb", "medusa_titolo_capelli.tres", "medusa_titolo_ruvidezza.jpg"]; texture 0 MB, vertici 0 MB
+MISURA nuova partita: lo spot parte           912 ms (da qui     910) fotogramma più lungo     19, nero di fila     36
+MISURA la schermata di caricamento           1035 ms (da qui     121) fotogramma più lungo    117, nero di fila    159
+MEMORIA al caricamento       del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA   la sala è stata chiesta               99 ms
+MISURA   gli shader sono pronti              1419 ms
+MISURA   la sala è letta                     3123 ms
+MISURA   i suoi pezzi sono pronti            4975 ms
+MISURA la sala è entrata                     5402 ms (da qui    4367) fotogramma più lungo     71, nero di fila      0
+MISURA il gioco si comincia a vedere         7357 ms (da qui    1955) fotogramma più lungo     80, nero di fila    146
+MISURA il gioco si vede tutto                8786 ms (da qui    1428) fotogramma più lungo      9, nero di fila      0
+MEMORIA nel gioco            del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA: finito
+WARNING: 59 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    16 s  Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), terza volta
+godot --headless --path godot --script res://tests/run.gd -- res://tests/misura_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     3131 ms
+MISURA il titolo c'è                         3589 ms (da qui     238) fotogramma più lungo    238, nero di fila    238
+MISURA il titolo si vede tutto               5949 ms (da qui    2360) fotogramma più lungo      7, nero di fila    459
+MEMORIA al titolo            del titolo in memoria: 3 su 3 ["medusa_titolo.glb", "medusa_titolo_capelli.tres", "medusa_titolo_ruvidezza.jpg"]; texture 0 MB, vertici 0 MB
+MISURA nuova partita: lo spot parte           913 ms (da qui     912) fotogramma più lungo     19, nero di fila     37
+MISURA la schermata di caricamento           1058 ms (da qui     144) fotogramma più lungo    140, nero di fila    182
+MEMORIA al caricamento       del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA   la sala è stata chiesta              106 ms
+MISURA   gli shader sono pronti              1431 ms
+MISURA   la sala è letta                     3181 ms
+MISURA   i suoi pezzi sono pronti            5076 ms
+MISURA la sala è entrata                     5496 ms (da qui    4438) fotogramma più lungo     71, nero di fila      0
+MISURA il gioco si comincia a vedere         7454 ms (da qui    1957) fotogramma più lungo     70, nero di fila    146
+MISURA il gioco si vede tutto                8884 ms (da qui    1430) fotogramma più lungo      9, nero di fila      0
+MEMORIA nel gioco            del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA: finito
+WARNING: 59 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 3 verdi, 1 rossi, 50.9 minuti
+  ROSSO Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa)

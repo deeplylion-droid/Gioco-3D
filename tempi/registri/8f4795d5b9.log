@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+MISURA il motore e i globali sono pronti    51140 ms
+MISURA il titolo c'è                       152424 ms (da qui   91695) fotogramma più lungo  91691, nero di fila  91691
+MISURA il titolo, primo fotogramma         154048 ms
+MISURA il titolo si vede tutto             191021 ms (da qui   36973) fotogramma più lungo   8076, nero di fila  96308
+MEMORIA al titolo            del titolo in memoria: 3 su 3 ["medusa_titolo.glb", "medusa_titolo_capelli.tres", "medusa_titolo_ruvidezza.jpg"]; texture 348 MB, vertici 50 MB
+MISURA nuova partita: lo spot parte          4641 ms (da qui    4638) fotogramma più lungo   1152, nero di fila    993
+MISURA la schermata di caricamento          28388 ms (da qui   23746) fotogramma più lungo  23732, nero di fila  24740
+MEMORIA al caricamento       del titolo in memoria: 0 su 3 []; texture 470 MB, vertici 32 MB
+MISURA   la sala è stata chiesta             4647 ms
+MISURA   gli shader sono pronti            191581 ms
+MISURA   la sala è letta                   242647 ms
+MISURA   i suoi pezzi sono pronti          247915 ms
+MISURA la sala è entrata                   645980 ms (da qui  617592) fotogramma più lungo  96188, nero di fila 334823
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:370)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:58)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:697)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] svuota (res://scripts/game/coda_sala.gd:190)
+         [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+MISURA il gioco si comincia a vedere      2153307 ms (da qui 1507287) fotogramma più lungo 140723, nero di fila 1842150  NON ARRIVATO
+MISURA il gioco si vede tutto             2364611 ms (da qui  211302) fotogramma più lungo  37516, nero di fila 1994124
+MEMORIA nel gioco            del titolo in memoria: 0 su 3 []; texture 2734 MB, vertici 370 MB
+MISURA: finito

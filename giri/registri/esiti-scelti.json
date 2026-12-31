@@ -1,0 +1,48 @@
+[
+ {
+  "nome": "Test della demo (sala principale)",
+  "id": "73cd5ff8fd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 49.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)",
+  "id": "2dd148343c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 1800.0,
+  "ok": false,
+  "motivi": [
+   "fermato dopo 30 minuti"
+  ],
+  "righe": [
+   "SCRIPT ERROR: Invalid access to property or key 'text' on a base object of type 'Nil'."
+  ]
+ },
+ {
+  "nome": "Test del menu di prova nascosto (partenze da F9 nel titolo)",
+  "id": "7e8ec52253",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 147.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 174.4,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "KO  con un salvataggio rotto Continua non c'è",
+   "KO  con un salvataggio di un'altra versione Continua non c'è",
+   "KO  con il salvataggio e il file temporaneo rotti Continua non c'è"
+  ]
+ }
+]

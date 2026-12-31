@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Le zone del capitolo
+  ok  rapide: la sua tempesta e i suoi muri
+  ok  vasca_show: la sua tempesta e i suoi muri
+  ok  deposito: la sua tempesta e i suoi muri
+  ok  torre: la sua tempesta e i suoi muri
+  ok  condotte: la sua tempesta e i suoi muri
+  ok  i muri si asciugano piano, non di colpo
+  ok  tolte le zone, nessuna resta
+Le pulci di mare
+  ok  ci sono
+  ok  quando lei viene corrono verso di lei (1.44 m)
+  ok  mai fuori dalla loro zona
+Il viso sul vetro
+  ok  da lontano niente
+  ok  da vicino, guardandolo, il dito comincia
+  ok  e in cinque secondi finisce
+  ok  il palmo pulisce solo dove c'è un vetro
+Il cono di luce
+  ok  acceso con la lampada
+  ok  spento con lei
+Una fila di lucine
+  ok  gira attorno ai suoi attacchi, senza scorrere
+Il velo sui muri e i teli del palco
+  ok  zona bagnata: il muro piange
+  ok  preset basso: niente velo
+  ok  zona asciutta: niente velo
+  ok  la quinta sta attaccata alla sua asta
+  ok  e in basso va di lato, tre-tredici centimetri (0.118)
+  ok  l'orlo non entra nel palco (0.019 sotto)
+RISULTATO: 23 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

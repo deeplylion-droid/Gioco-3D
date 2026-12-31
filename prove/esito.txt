@@ -1,0 +1,4 @@
+prove: esce 1 in 916 s
+   ::group::ROSSO   600 s  Lei: la conta montata nel deposito dei premi
+   TEST: 23 verdi, 1 rossi, 15.3 minuti
+   ROSSO Lei: la conta montata nel deposito dei premi

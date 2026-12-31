@@ -1,0 +1,222 @@
+[
+ {
+  "nome": "Test del menu (titolo, caricamento, pausa)",
+  "id": "696dfae73b",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 12.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle opzioni dalla pausa nel gioco (sala principale e torre; tutte le schede, appena arrivati e dopo una morte) — test_menu_pausa_zone --partenza=inizio",
+  "id": "2bc342ecbe",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 64.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle opzioni dalla pausa nel gioco (sala principale e torre; tutte le schede, appena arrivati e dopo una morte) — test_menu_pausa_zone --partenza=torre",
+  "id": "c112036dfd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 23.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'infermeria del gioco",
+  "id": "352381fa0e",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 13.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_tubicino: Il pelo che s'inclina verso di lei (build di stupore, interfaccia 3): con la sua acqua nella tanica il liquido",
+  "id": "94f5030f42",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_camera_stagna: Il passaggio in cui l'acqua che cala è la barra di caricamento, con un disco da 1, 8 e 30 s",
+  "id": "357718ffc1",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 7.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Inviti e comandi a parole, coi tasti del dispositivo in uso, e nessun disegno a schermo",
+  "id": "bea276b900",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 4.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Inviti a parole nelle zone vere (ogni oggetto da usare scrive cosa fa, e c'è anche in inglese)",
+  "id": "f09e5202a4",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 19.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Chi arriva dalla 0.7 o dalla 0.8: schermo e comandi restano, resa e volumi tornano di serie",
+  "id": "11d4d831f8",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 4.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I salvataggi veri della 0.6.1 e della 0.8 si riaprono da «Continua»",
+  "id": "c1ee58c8e0",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 53.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lei: la conta montata nel deposito dei premi",
+  "id": "fe9d913ea1",
+  "da": "tools/ci/elenco/jilly_mente.toml",
+  "secondi": 600.0,
+  "ok": false,
+  "motivi": [
+   "fermato dopo 10 minuti"
+  ],
+  "righe": [
+   "SCRIPT ERROR: Invalid access to property or key '_anello' on a base object of type 'Area3D (ArganoMontacarichi)'."
+  ]
+ },
+ {
+  "nome": "Il corpo seduto",
+  "id": "55c895649f",
+  "da": "tools/ci/elenco/mani.toml",
+  "secondi": 12.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_guarda_dietro: Correre guardando indietro, la levetta che accelera, le mani più tolleranti e i bersagli che rispondono.",
+  "id": "ca8881e078",
+  "da": "tools/ci/elenco/mani.toml",
+  "secondi": 3.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_guarda_dietro: correre guardando dietro, levetta, mani, mirino",
+  "id": "c00a530773",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 3.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Fai finta di dormire, nella Galleria della nanna",
+  "id": "3affdeceba",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 18.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Atmosfera: zone della nave, pulci di mare, viso sul vetro, cono di luce, muri che si bagnano piano",
+  "id": "8da6ce8a7e",
+  "da": "godot/tests/squadre/atmosfera/test_atmosfera.gd",
+  "secondi": 3.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Atmosfera nella sala vera: l'ombra sulla cupola e la grande onda partono quando devono, una volta sola",
+  "id": "916fefe33f",
+  "da": "godot/tests/squadre/atmosfera/test_meraviglie_sala.gd",
+  "secondi": 16.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/audio/test_zone_nuove.gd",
+  "id": "d94aaede22",
+  "da": "godot/tests/squadre/audio/test_zone_nuove.gd",
+  "secondi": 3.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/infermeria/test_mosca_cieca.gd",
+  "id": "70bbae6461",
+  "da": "godot/tests/squadre/infermeria/test_mosca_cieca.gd",
+  "secondi": 19.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/infermeria/test_ricovero.gd",
+  "id": "0026238cb5",
+  "da": "godot/tests/squadre/infermeria/test_ricovero.gd",
+  "secondi": 7.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/infermeria/test_sala_attesa.gd",
+  "id": "63f13c53fa",
+  "da": "godot/tests/squadre/infermeria/test_sala_attesa.gd",
+  "secondi": 4.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/infermeria/test_turno.gd",
+  "id": "9315da3efd",
+  "da": "godot/tests/squadre/infermeria/test_turno.gd",
+  "secondi": 5.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/infermeria/test_visita.gd",
+  "id": "a6440e516a",
+  "da": "godot/tests/squadre/infermeria/test_visita.gd",
+  "secondi": 4.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/mani/test_gesti_interni.gd",
+  "id": "ddf4995bc0",
+  "da": "godot/tests/squadre/mani/test_gesti_interni.gd",
+  "secondi": 5.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

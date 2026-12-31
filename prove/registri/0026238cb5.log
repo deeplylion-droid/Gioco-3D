@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Quando
+  ok  solo per la presa delle pozze
+  ok  la prima presa: il letto ti aspetta
+2. La prima volta
+  ok  ti svegli sul letto, coi comandi fermi
+  ok  gli occhi sono sul cuscino
+  ok  la stanza è allagata
+  ok  e si sente che si svuota
+  ok  la porta delle pozze è chiusa
+  ok  la tenda, che di solito ha un varco di 56 cm, è chiusa
+  ok  l'ombra piega la testa
+  ok  e trotta via
+  ok  in tutto sei secondi
+  ok  sulla sedia dell'agnello c'è l'orsetto
+  ok  sei in piedi, la camera è tua ((1.45, 1.600743, 1.75), occhi (1.45, 1.600742, 1.75))
+  ok  l'acqua se n'è andata con la sua luce
+  ok  la porta si riapre
+  ok  e torni alle pozze (0.3 m)
+3. La seconda: le seggioline intorno al letto
+  ok  seconda volta
+  ok  corta (2.6 s)
+  ok  sei seggioline intorno (6)
+  ok  si passa ancora verso le pozze (0.3 m)
+  ok  e verso la porta sud, per rivedere il cartello (0.3 m)
+4. La terza: la garza
+  ok  mezzo schermo di garza
+  ok  resta anche in piedi
+  ok  la strappi
+5. Dalla quarta basta
+  ok  si riparte dalle pozze
+6. Il fonendoscopio
+  ok  senza, non si ascolta
+  ok  preso dal collo della bambola
+  ok  nove posti (9)
+  ok  agnello: «orecchio_cuore_loop»
+  ok  il mondo si allontana
+  ok  il cuore è lento
+  ok  dopo tre secondi accelera: ha capito che lo sai (1.65)
+  ok  e resta lì
+  ok  se insisti, scappa
+  ok  e torna
+  ok  coniglio: «»
+  ok  il mondo si allontana
+  ok  e torna
+  ok  orsetto: «orecchio_stoffa_loop»
+  ok  il mondo si allontana
+  ok  e torna
+  ok  muro: «orecchio_nenia»
+  ok  il mondo si allontana
+  ok  e torna
+RISULTATO: 44 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 972 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

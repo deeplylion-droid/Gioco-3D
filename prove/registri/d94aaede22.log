@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La sigla in tre voci
+  ok  tre lettori, uno per cassa
+  ok  lunghe uguali (20.00 s)
+  ok  suona solo la cassa accesa
+  ok  a 17,5 s il posto vuoto
+Gli scarichi
+  ok  60 metri, 25 giunti
+  ok  piano: tonfi
+  ok  svelto: colpi secchi
+  ok  e il vento cresce
+  ok  nessuno lo chiama: muore
+  ok  nel vetro i giunti tacciono
+  ok  nel vetro resta solo la pioggia
+  ok  che il quadro non abbassa
+  ok  fuori dal tubo torna tutto da solo
+Il nastro degli uccelli
+  ok  al tramonto gira a 0,62
+  ok  il sole cade: si pianta
+  ok  nel nero riparte, coi tamburi
+La conta
+  ok  10 note in 12.0 s
+  ok  l'ultima è quella giusta
+  ok  6 note in 5.0 s
+  ok  l'ultima è quella giusta
+  ok  fermata a metà non finisce
+Le stanze si riconoscono dal percorso
+  ok  ZonaQuinte/QuinteShow/Teatro/P: teatro
+  ok  ZonaQuinte/QuinteShow/Camerini/P: camerini
+  ok  SalaSottomarino/Stazione/P: stazione
+  ok  SalaSottomarino/Tunnel_001/P: tunnel
+  ok  Rapide/Guscio/P: rapide
+  ok  Deposito/P: deposito
+RISULTATO: 27 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1042 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Lo specchio
+  ok  sta nella pozza di fronte (2.2, -2.2)
+  ok  fai un passo, lo fa anche lei (1.1)
+2. La pianola
+  ok  suona la ninna nanna nell'ordine, col tonfo al posto del viola ([&"turchese", &"tonfo", &"arancione", &"bianco_latte", &"rosa", &"turchese", &"tonfo", &"arancione", &"bianco_latte", &"rosa", &"turchese", &"tonfo", &"arancione"])
+  ok  il re non si sente più
+3. I sandaletti
+  ok  la prima uscita trova i sandaletti (sandali)
+  ok  le dita sono sui sandaletti (8 cm)
+  ok  li lascia e torna giù
+  ok  e non sono più com'erano
+4. Mosca cieca
+  ok  sul soffitto le dita della sua ombra sono sopra di te (a 0.1 m)
+  ok  ed è enorme (2.4 m dal polso alla punta)
+  ok  torna giù, e la mano ti lascia
+  ok  la mano spazza 80 cm da una parte all'altra
+  ok  fermo a 85 cm: tasta 10 volte su 10 e non ti trova (0 prese)
+  ok  un passo, e ti ha trovato
+  ok  un rumore sul muro ovest, e va là (Pozza_0_2)
+5. L'applauso e la mano tesa
+  ok  l'acqua è tornata: arriva in mezzo
+  ok  e applaude
+  ok  poi torna sotto, senza prendere nessuno
+  ok  risolto
+  ok  dalla pozza accanto alla porta tende la mano
+  ok  e aspetta
+  ok  le passi vicino: si chiude sul niente
+6. La cassaforte risponde
+  ok  undici scatti, undici risposte (11)
+  ok  ne manca uno, ti fermi: batte lei per prima
+  ok  una volta sola
+RISULTATO: 25 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 948 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

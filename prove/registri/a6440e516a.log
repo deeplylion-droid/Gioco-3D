@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  il set c'è, nascosto
+1. La prima morte
+  ok  la presa fa partire «La visita»
+  ok  una traccia sola di suono
+  ok  a 1 s sei ancora sul grigliato (0.34 m)
+  ok  poi sotto, nel mare
+  ok  a 4,4 s il suo occhio è a 1.05 m
+  ok  vicino al centro dello schermo (7.7 gradi)
+  ok  la fauce è chiusa
+  ok  a 6,2 s è spalancata (1.00)
+  ok  e ti è addosso (0.56 m)
+  ok  poi nero
+  ok  tolta la scena, la camera è com'era
+RISULTATO: 12 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1032 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

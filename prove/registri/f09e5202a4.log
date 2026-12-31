@@ -1,0 +1,273 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+interni (res://scenes/interni/interni.tscn)
+  ok    interni: Polaroid/Polaroid01 «[E]  Raccogli Polaroid»
+  ok    interni: in inglese «[E]  Pick up Polaroid»
+  ok    interni: Polaroid/Polaroid02 «[E]  Raccogli Polaroid»
+  ok    interni: in inglese «[E]  Pick up Polaroid»
+  ok    interni: Polaroid/Polaroid03 «[E]  Raccogli Polaroid»
+  ok    interni: in inglese «[E]  Pick up Polaroid»
+  ok    interni: PortaStagnaOvest «[E]  Gira il volantino»
+  ok    interni: in inglese «[E]  Turn the wheel»
+  ok    interni: DocceNote/PrendiPaperella «[E]  Prendi la paperella»
+  ok    interni: in inglese «[E]  Take the rubber duck»
+  ok    interni: Specchio «[E]  Passa la mano»
+  ok    interni: in inglese «[E]  Wipe with your hand»
+  ok    interni: Regalo «[E]  Tira il fiocco»
+  ok    interni: in inglese «[E]  Pull the bow»
+  ok    interni: Tocca/Carta «[E]  Tira la carta»
+  ok    interni: in inglese «[E]  Pull the paper»
+  ok    interni: Tocca/Maniglia «[E]  Prova la maniglia»
+  ok    interni: in inglese «[E]  Try the handle»
+  ok    interni: Tocca/Fischietto «[E]  Suona il fischietto»
+  ok    interni: in inglese «[E]  Blow the whistle»
+  ok    interni: 30_apertura_scarpe «[E]  Infilati le scarpe»
+  ok    interni: in inglese «[E]  Put the shoes on»
+  ok    interni: oggetti da usare trovati: 11
+tecnici (res://scenes/tecnici/tecnici.tscn)
+  ok    tecnici: oggetti da usare trovati: 0
+infermeria (res://scenes/risalita/infermeria.tscn)
+  ok    infermeria: sedia_B/PrendiFonendoscopio «[E]  Raccogli Fonendoscopio»
+  ok    infermeria: in inglese «[E]  Pick up Stethoscope»
+  ok    infermeria: Negatoscopio «[E]  Appoggia la radiografia»
+  ok    infermeria: in inglese «[E]  Place the X-ray»
+  ok    infermeria: Cassetto11 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto12 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto13 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto14 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto14/Frontale/Radiografia «[E]  Raccogli Radiografia»
+  ok    infermeria: in inglese «[E]  Pick up X-ray»
+  ok    infermeria: Cassetto15 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto21 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto22 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto23 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto24 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Cassetto25 «[E]  Apri»
+  ok    infermeria: in inglese «[E]  Open»
+  ok    infermeria: Keycard «[E]  Raccogli Keycard»
+  ok    infermeria: in inglese «[E]  Pick up Keycard»
+  ok    infermeria: PolaroidPecora «[E]  Raccogli Polaroid»
+  ok    infermeria: in inglese «[E]  Pick up Polaroid»
+  ok    infermeria: Cassaforte/Sportello/Rotella1 «[E]  Gira la rotella (testa)»
+  ok    infermeria: in inglese «[E]  Turn the dial (head)»
+  ok    infermeria: Cassaforte/Sportello/Rotella2 «[E]  Gira la rotella (corpo)»
+  ok    infermeria: in inglese «[E]  Turn the dial (body)»
+  ok    infermeria: Cassaforte/Sportello/Rotella3 «[E]  Gira la rotella (coda)»
+  ok    infermeria: in inglese «[E]  Turn the dial (tail)»
+  ok    infermeria: orsetto_N/AscoltaOrsetto «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: SalaAttesa/Posto1/Coniglio/AscoltaConiglio «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: SalaAttesa/Posto2/Papera/AscoltaPapera «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: SalaAttesa/Posto3/Polpo/AscoltaPolpo «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: SalaAttesa/Posto4/Elefante/AscoltaElefante «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: SalaAttesa/Posto5/AscoltaAgnello «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: SalaAttesa/Posto5/SiedersiQui «[E]  Siediti»
+  ok    infermeria: in inglese «[E]  Sit down»
+  ok    infermeria: SalaAttesa/Posto6/Foca/AscoltaFoca «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: Orecchio/AscoltaMuro «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: Orecchio/AscoltaGrata «[E]  Ascolta (tieni premuto)»
+  ok    infermeria: in inglese «[E]  Listen (hold)»
+  ok    infermeria: oggetti da usare trovati: 28
+  ok    infermeria: c'è «Ascolta (tieni premuto)»
+  ok    infermeria: c'è «Siediti»
+risalita (res://scenes/risalita/risalita.tscn)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 39 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    risalita: Fiume/FiumeLento/Ciambella/Sali «[E]  Sali»
+  ok    risalita: in inglese «[E]  Get on»
+  ok    risalita: Fiume/Polaroid16 «[E]  Raccogli Polaroid»
+  ok    risalita: in inglese «[E]  Pick up Polaroid»
+  ok    risalita: Infermeria/sedia_B/PrendiFonendoscopio «[E]  Raccogli Fonendoscopio»
+  ok    risalita: in inglese «[E]  Pick up Stethoscope»
+  ok    risalita: Infermeria/Cassetto11 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto12 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto13 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto14 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto15 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto21 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto22 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto23 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto24 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassetto25 «[E]  Apri»
+  ok    risalita: in inglese «[E]  Open»
+  ok    risalita: Infermeria/Cassaforte/Sportello/Rotella1 «[E]  Gira la rotella (testa)»
+  ok    risalita: in inglese «[E]  Turn the dial (head)»
+  ok    risalita: Infermeria/Cassaforte/Sportello/Rotella2 «[E]  Gira la rotella (corpo)»
+  ok    risalita: in inglese «[E]  Turn the dial (body)»
+  ok    risalita: Infermeria/Cassaforte/Sportello/Rotella3 «[E]  Gira la rotella (coda)»
+  ok    risalita: in inglese «[E]  Turn the dial (tail)»
+  ok    risalita: Infermeria/orsetto_N/AscoltaOrsetto «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/SalaAttesa/Posto1/Coniglio/AscoltaConiglio «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/SalaAttesa/Posto2/Papera/AscoltaPapera «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/SalaAttesa/Posto3/Polpo/AscoltaPolpo «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/SalaAttesa/Posto4/Elefante/AscoltaElefante «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/SalaAttesa/Posto5/AscoltaAgnello «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/SalaAttesa/Posto6/Foca/AscoltaFoca «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/Orecchio/AscoltaMuro «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Infermeria/Orecchio/AscoltaGrata «[E]  Ascolta (tieni premuto)»
+  ok    risalita: in inglese «[E]  Listen (hold)»
+  ok    risalita: Polaroid15 «[E]  Raccogli Polaroid»
+  ok    risalita: in inglese «[E]  Pick up Polaroid»
+  ok    risalita: Polaroid13 «[E]  Raccogli Polaroid»
+  ok    risalita: in inglese «[E]  Pick up Polaroid»
+  ok    risalita: oggetti da usare trovati: 27
+pozze (res://scenes/risalita/stanza_pozze.tscn)
+  ok    pozze: oggetti da usare trovati: 0
+fiume (res://scenes/risalita/fiume.tscn)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 40 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume: FiumeLento/Ciambella/Sali «[E]  Sali»
+  ok    fiume: in inglese «[E]  Get on»
+  ok    fiume: Polaroid16 «[E]  Raccogli Polaroid»
+  ok    fiume: in inglese «[E]  Pick up Polaroid»
+  ok    fiume: oggetti da usare trovati: 2
+  ok    fiume: c'è «Sali»
+torre (res://scenes/sala/torre/sala_torre.tscn)
+  ok    torre: Polaroid10 «[E]  Raccogli Polaroid»
+  ok    torre: in inglese «[E]  Pick up Polaroid»
+  ok    torre: Polaroid12 «[E]  Raccogli Polaroid»
+  ok    torre: in inglese «[E]  Pick up Polaroid»
+  ok    torre: oggetti da usare trovati: 2
+tunnel (res://scenes/sala/inseguimento/sala_inseguimento.tscn)
+  ok    tunnel: oggetti da usare trovati: 0
+sottomarino (res://scenes/sala/sottomarino/sala_sottomarino.tscn)
+  ok    sottomarino: Approdo/PortelloPerno/ChiudiPortelloBattente «[E]  Chiudi»
+  ok    sottomarino: in inglese «[E]  Close»
+  ok    sottomarino: Approdo/ChiudiPortello «[E]  Chiudi»
+  ok    sottomarino: in inglese «[E]  Close»
+  ok    sottomarino: Stazione/QuadroAppello/InterruttoreAppello «[E]  Gira»
+  ok    sottomarino: in inglese «[E]  Turn»
+  ok    sottomarino: PartituraFinale/FinaleCulla/Letto «[E]  Sdraiati»
+  ok    sottomarino: in inglese «[E]  Lie down»
+  ok    sottomarino: oggetti da usare trovati: 4
+  ok    sottomarino: c'è «Gira»
+sala (res://scenes/sala_principale.tscn)
+  ok    sala: Risalita/Polaroid15 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Risalita/Polaroid13 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Interni/Polaroid/Polaroid01 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Interni/Polaroid/Polaroid02 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Interni/Polaroid/Polaroid03 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Interni/PortaStagnaOvest «[E]  Gira il volantino»
+  ok    sala: in inglese «[E]  Turn the wheel»
+  ok    sala: Interni/DocceNote/PrendiPaperella «[E]  Prendi la paperella»
+  ok    sala: in inglese «[E]  Take the rubber duck»
+  ok    sala: Interni/Specchio «[E]  Passa la mano»
+  ok    sala: in inglese «[E]  Wipe with your hand»
+  ok    sala: Interni/Regalo «[E]  Tira il fiocco»
+  ok    sala: in inglese «[E]  Pull the bow»
+  ok    sala: Interni/Tocca/Carta «[E]  Tira la carta»
+  ok    sala: in inglese «[E]  Pull the paper»
+  ok    sala: Interni/Tocca/Maniglia «[E]  Prova la maniglia»
+  ok    sala: in inglese «[E]  Try the handle»
+  ok    sala: Interni/Tocca/Fischietto «[E]  Suona il fischietto»
+  ok    sala: in inglese «[E]  Blow the whistle»
+  ok    sala: Interni/30_apertura_scarpe «[E]  Infilati le scarpe»
+  ok    sala: in inglese «[E]  Put the shoes on»
+  ok    sala: Tecnici/Logica/SalaPompe/Maniglione «[E]  Apri»
+  ok    sala: in inglese «[E]  Open»
+  ok    sala: Tecnici/Logica/LettoreTessera «[E]  Serve una keycard»
+  ok    sala: in inglese «[E]  You need a keycard»
+  ok    sala: Polaroid/Polaroid04 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Polaroid/Polaroid05 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Polaroid/Polaroid06 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Polaroid/Polaroid07 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Polaroid/Polaroid08 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Polaroid/Polaroid09 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: Gioco/PortaSalaPompeInterni «[E]  Apri»
+  ok    sala: in inglese «[E]  Open»
+  ok    sala: Gioco/EnigmaAcquari/Polaroid14 «[E]  Raccogli Polaroid»
+  ok    sala: in inglese «[E]  Pick up Polaroid»
+  ok    sala: 60_rapide_innesto/PortaRapide/Porta «[E]  Apri»
+  ok    sala: in inglese «[E]  Open»
+  ok    sala: 60_rapide_innesto/PortaUscita/Porta «[E]  Apri»
+  ok    sala: in inglese «[E]  Open»
+  ok    sala: oggetti da usare trovati: 25
+rapide (res://scenes/rapide/rapide.tscn)
+  ok    rapide: Giro/GommoneGiallo/Slaccia «[E]  Slaccia»
+  ok    rapide: in inglese «[E]  Unfasten»
+  ok    rapide: oggetti da usare trovati: 1
+  ok    rapide: c'è «Slaccia»
+camerini (res://scenes/show_quinte/quinte_show.tscn)
+WARNING: Posa: nessun muro dietro Lumino09 ((-43.4, 0.34, 46.05), verso (0.0, 0.0, 1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _physics_process (res://scripts/show_quinte/quinte_show.gd:230)
+  ok    camerini: Siediti «[E]  Siediti»
+  ok    camerini: in inglese «[E]  Sit down»
+  ok    camerini: oggetti da usare trovati: 1
+  ok    camerini: c'è «Siediti»
+spettacolo (res://scenes/show/vasca_show.tscn)
+  ok    spettacolo: Argano/Uso «[E]  Gira l'argano»
+  ok    spettacolo: in inglese «[E]  Turn the winch»
+  ok    spettacolo: PostoLibero «[E]  Siediti»
+  ok    spettacolo: in inglese «[E]  Sit down»
+  ok    spettacolo: oggetti da usare trovati: 2
+  ok    spettacolo: c'è «Gira l'argano»
+  ok    spettacolo: c'è «Siediti»
+deposito (res://scripts/risalita/deposito/deposito_a_richiesta.gd)
+  ok    deposito: Zona/Stanza/Covo/Cassetta/TesseraRitrovata «[E]  Raccogli Keycard»
+  ok    deposito: in inglese «[E]  Pick up Keycard»
+  ok    deposito: Zona/Argano «[E]  Gira l'argano (tieni premuto)»
+  ok    deposito: in inglese «[E]  Turn the winch (hold)»
+  ok    deposito: oggetti da usare trovati: 2
+  ok    deposito: c'è «Gira l'argano (tieni premuto)»
+RISULTATO: 233 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1023 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

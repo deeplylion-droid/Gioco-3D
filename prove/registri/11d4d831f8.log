@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Dalla 0.8
+  ok    schermo e comandi restano i suoi
+  ok    la resa torna di serie (alto, scala 1.00)
+  ok    la sfocatura lontana torna sì o no, accesa
+  ok    grana spenta, vignetta accesa, colori di serie
+  ok    la prova della qualità si rifà
+1b. Dalla 0.8, con la qualità scelta a mano
+  ok    il preset resta il suo, coi valori di adesso (medio, scala 0.85)
+  ok    e la prova non si rifà
+  ok    colori e sfocatura di serie anche qui
+  ok    una qualità fatta voce per voce resta com'è
+  ok    chi la prova non l'aveva ancora fatta la fa
+2. Dalla 0.6 o da questa: niente si tocca
+  ok    versione 3: la grafica è quella salvata
+  ok    versione 6: la grafica è quella salvata
+  ok    versione 3: i volumi sono quelli salvati
+3. Il salvataggio della 0.8
+  ok    c'è «Continua», dalle rapide
+RISULTATO: 14 controlli ok, 0 falliti
+Uscita: aspettati 829 caricamenti nel thread (1.4 s)
+PROVA FINITA: verde

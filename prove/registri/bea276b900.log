@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Sotto il mirino
+  ok    con la tastiera: «[E]  Raccogli»
+  ok    preso in mano il joypad: «[X]  Raccogli»
+  ok    se non c'è niente da fare non c'è scritto niente
+  ok    via dal bersaglio: niente
+  ok    senza tessera lo dice a parole: «[E]  Serve una keycard»
+2. Le righe dei comandi
+  ok    tastiera: «WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa»
+  ok    joypad: «Levetta sinistra muoviti · L3 corri · B abbassati · A salta · X usa · Start pausa»
+  ok    zaino, joypad: «LT: aspira l'acqua · RT: spruzza»
+  ok    zaino, tastiera: «Tasto destro: aspira l'acqua · Tasto sinistro: spruzza»
+3. Un comando che serve adesso, in una zona
+  ok    tastiera: «Ctrl: sdraiati»
+  ok    joypad, in inglese: «B: lie down»
+4. Niente disegni, da nessuna parte
+  ok    nell'interfaccia non c'è nessuna immagine (0)
+  ok    res://assets/ui/icone non c'è più
+  ok    res://assets/ui/cartelli non c'è più
+  ok    nessuno chiede cartelli o disegnini ()
+RISULTATO: 15 controlli ok, 0 falliti
+Uscita: aspettati 554 caricamenti nel thread (1.3 s)
+PROVA FINITA: verde
