@@ -1,0 +1,710 @@
+{
+	"v00_viva": {
+		"visibile": {
+			"oggetti": 355,
+			"primitive": 1119700,
+			"disegni": 304
+		},
+		"ombre": {
+			"oggetti": 448,
+			"primitive": 1436676,
+			"disegni": 441
+		},
+		"ombre_massimo": 1440759,
+		"sottoviste": {},
+		"ms": 11219.214,
+		"cpu_ms": 2,
+		"gpu_ms": 10992,
+		"processo_ms": 11255.018,
+		"fisica_ms": 0.842,
+		"da_inizio_s": 1050.183,
+		"memoria": {
+			"texture": 1128,
+			"buffer": 147,
+			"video": 1427,
+			"processo": 14982
+		},
+		"pipeline": {
+			"canvas": 5,
+			"mesh": 185,
+			"superficie": 592,
+			"disegno": 76,
+			"specializzate": 349
+		},
+		"luci": {
+			"viste": 25,
+			"con_ombra": 20,
+			"spente_con_ombra": [
+				"SalaAPezzi/Interni/Gioco/RisveglioSqualo/Atmosfera/LuceViola"
+			],
+			"rifatte": {
+				"SalaAPezzi/Interni/Ambienti/Corridoio/neon_corridoio_2_neon/@OmniLight3D@54": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi"
+				],
+				"SalaAPezzi/Interni/Ambienti/Corridoio/luce_emergenza_04_rossa/@OmniLight3D@59": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta"
+				],
+				"SalaAPezzi/Interni/Ambienti/Corridoio/luce_emergenza_06_rossa/@OmniLight3D@71": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/Gioco/RisveglioSqualo/Atmosfera/LuceViola": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta"
+				],
+				"SalaAPezzi/Interni/LuciInterni/LuceDallaPorta": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta"
+				],
+				"SalaAPezzi/Interni/LuciInterni/OltreIlTornello": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi"
+				],
+				"SalaAPezzi/Interni/ObloMare/FaroOblo1": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi"
+				],
+				"SalaAPezzi/Interni/ObloMare/FaroOblo2": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva"
+				],
+				"SalaAPezzi/Interni/ObloMare/FaroOblo3": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta"
+				],
+				"SalaAPezzi/Interni/LuceConchiglia": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva"
+				],
+				"SalaAPezzi/Interni/LampadaCantiere": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceCabineA": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceCabineB": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceCabinaGrandi": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceComodino": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceLatte": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/Lanterna/LuceLanterna": [
+					"si muove la luce",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 351,
+			"con_shader": 122,
+			"materiali": 163,
+			"shader": 14,
+			"quali": {
+				"res://addons/grafica/interni/pelle_stoffa.gdshader": 8,
+				"res://addons/grafica/interni/pelle_ferro.gdshader": 49,
+				"res://addons/superfici/superficie_mattonelle.gdshader": 5,
+				"res://addons/superfici/superficie.gdshader": 31,
+				"res://addons/grafica/interni/pelle_legno.gdshader": 13,
+				"res://addons/grafica/interni/pelle_carta.gdshader": 5,
+				"res://addons/grafica/interni/oblo_mare.gdshader": 1,
+				"res://addons/grafica/interni/specchio_appannato.gdshader": 1,
+				"res://addons/grafica/interni/vetrocemento.gdshader": 1,
+				"res://addons/grafica/interni/pelle_moquette.gdshader": 4,
+				"res://addons/acqua/shaders/invisible.gdshader": 1,
+				"res://addons/acqua/shaders/water_surface.gdshader": 1,
+				"res://addons/grafica/interni/velo_acqua.gdshader": 1,
+				"res://shaders/apertura/vetro_televisore.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 8,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				32,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"scatti_luce.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				4,
+				0
+			],
+			"luce_emergenza.gd": [
+				4,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"ricarica_vasca.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				4
+			],
+			"turbine.gd": [
+				0,
+				1
+			],
+			"saracinesca.gd": [
+				0,
+				1
+			],
+			"atmosfera_squalo.gd": [
+				1,
+				0
+			],
+			"look_interni.gd": [
+				1,
+				0
+			],
+			"oblo_mare.gd": [
+				1,
+				0
+			],
+			"luce_conchiglia.gd": [
+				4,
+				0
+			],
+			"water_inlet.gd": [
+				5,
+				0
+			],
+			"stoffa_interni.gd": [
+				0,
+				1
+			],
+			"porta_stagna_interni.gd": [
+				0,
+				1
+			],
+			"porte_mare.gd": [
+				0,
+				1
+			],
+			"docce_note.gd": [
+				0,
+				1
+			],
+			"specchio_appannato.gd": [
+				1,
+				0
+			],
+			"lanterna_pesci.gd": [
+				1,
+				0
+			],
+			"vaschetta_luce.gd": [
+				0,
+				1
+			],
+			"corridoio_vivo.gd": [
+				1,
+				0
+			],
+			"semi_racconto.gd": [
+				0,
+				1
+			],
+			"sei_sulla_panca.gd": [
+				0,
+				1
+			],
+			"scarpe.gd": [
+				0,
+				1
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"ombre_ferme.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 907
+	},
+	"v01_viva": {
+		"visibile": {
+			"oggetti": 238,
+			"primitive": 792464,
+			"disegni": 210
+		},
+		"ombre": {
+			"oggetti": 351,
+			"primitive": 910944,
+			"disegni": 345
+		},
+		"ombre_massimo": 924381,
+		"sottoviste": {},
+		"ms": 7079.097,
+		"cpu_ms": 2,
+		"gpu_ms": 6877,
+		"processo_ms": 7080.352,
+		"fisica_ms": 0.443,
+		"da_inizio_s": 1283.571,
+		"memoria": {
+			"texture": 1128,
+			"buffer": 147,
+			"video": 1427,
+			"processo": 14982
+		},
+		"pipeline": {
+			"canvas": 5,
+			"mesh": 185,
+			"superficie": 600,
+			"disegno": 79,
+			"specializzate": 352
+		},
+		"luci": {
+			"viste": 18,
+			"con_ombra": 15,
+			"spente_con_ombra": [],
+			"rifatte": {
+				"SalaAPezzi/Interni/Ambienti/Corridoio/neon_corridoio_2_neon/@OmniLight3D@54": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi"
+				],
+				"SalaAPezzi/Interni/LuciInterni/OltreIlTornello": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi"
+				],
+				"SalaAPezzi/Interni/ObloMare/FaroOblo1": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi"
+				],
+				"SalaAPezzi/Interni/ObloMare/FaroOblo2": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva"
+				],
+				"SalaAPezzi/Interni/LuceConchiglia": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva"
+				],
+				"SalaAPezzi/Interni/LampadaCantiere": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceCabineA": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceCabineB": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceCabinaGrandi": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceComodino": [
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/LuceLatte": [
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabina_grandi",
+					"materiale SalaAPezzi/Interni/Ambienti/Cabine/cabine_corridoio"
+				],
+				"SalaAPezzi/Interni/Lanterna/LuceLanterna": [
+					"si muove la luce",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/scafo_carta",
+					"materiale SalaAPezzi/Interni/Ambienti/Corridoio/striscia_viva"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 234,
+			"con_shader": 86,
+			"materiali": 122,
+			"shader": 12,
+			"quali": {
+				"res://addons/superfici/superficie_mattonelle.gdshader": 5,
+				"res://addons/superfici/superficie.gdshader": 31,
+				"res://addons/grafica/interni/pelle_ferro.gdshader": 27,
+				"res://shaders/interni/vetro_sporco.gdshader": 2,
+				"res://addons/grafica/interni/pelle_legno.gdshader": 5,
+				"res://addons/grafica/interni/vetrocemento.gdshader": 1,
+				"res://addons/grafica/interni/pelle_moquette.gdshader": 4,
+				"res://addons/grafica/interni/pelle_stoffa.gdshader": 5,
+				"res://addons/grafica/interni/pelle_carta.gdshader": 3,
+				"res://addons/acqua/shaders/invisible.gdshader": 1,
+				"res://addons/acqua/shaders/water_surface.gdshader": 1,
+				"res://addons/superfici/cera.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 6,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 8,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				32,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"scatti_luce.gd": [
+				1,
+				0
+			],
+			"neon.gd": [
+				4,
+				0
+			],
+			"luce_emergenza.gd": [
+				4,
+				0
+			],
+			"water_tank.gd": [
+				0,
+				1
+			],
+			"ricarica_vasca.gd": [
+				0,
+				1
+			],
+			"water_tank_link.gd": [
+				1,
+				0
+			],
+			"water_button.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				4
+			],
+			"turbine.gd": [
+				0,
+				1
+			],
+			"saracinesca.gd": [
+				0,
+				1
+			],
+			"atmosfera_squalo.gd": [
+				1,
+				0
+			],
+			"look_interni.gd": [
+				1,
+				0
+			],
+			"oblo_mare.gd": [
+				1,
+				0
+			],
+			"luce_conchiglia.gd": [
+				4,
+				0
+			],
+			"water_inlet.gd": [
+				5,
+				0
+			],
+			"stoffa_interni.gd": [
+				0,
+				1
+			],
+			"porta_stagna_interni.gd": [
+				0,
+				1
+			],
+			"porte_mare.gd": [
+				0,
+				1
+			],
+			"docce_note.gd": [
+				0,
+				1
+			],
+			"specchio_appannato.gd": [
+				1,
+				0
+			],
+			"lanterna_pesci.gd": [
+				1,
+				0
+			],
+			"vaschetta_luce.gd": [
+				0,
+				1
+			],
+			"corridoio_vivo.gd": [
+				1,
+				0
+			],
+			"semi_racconto.gd": [
+				0,
+				1
+			],
+			"sei_sulla_panca.gd": [
+				0,
+				1
+			],
+			"scarpe.gd": [
+				0,
+				1
+			],
+			"vibrazione.gd": [
+				1,
+				0
+			],
+			"ombre_ferme.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 907
+	}
+}

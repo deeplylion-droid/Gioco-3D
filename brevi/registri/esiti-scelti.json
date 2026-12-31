@@ -1,0 +1,119 @@
+[
+ {
+  "nome": "La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)",
+  "id": "fb266444c4",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della qualità automatica (al primo avvio sceglie il preset più alto che resta fluido; una scelta a mano resta del giocatore)",
+  "id": "f26505bffc",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del primo ingresso nella sala col profilo nuovo (dalla schermata di caricamento vera la qualità automatica parte e lo schermo si schiarisce)",
+  "id": "77e487efa6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 11.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei passi dei bambini (piedi a terra, niente scivolate) e dei bambini visti di sfuggita — test_bambini_sfuggita",
+  "id": "10d1009290",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 19.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli oblò con lei dietro il vetro (compare fuori vista, ti segue con l'occhio, se ne va se guardi via o ti avvicini, una volta sola, resta nella vasca)",
+  "id": "01431ad14b",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 8.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'oblò con lei nella torre (nel foro del muro, compare una volta, va via entrando nella bocca)",
+  "id": "d85fc33f4a",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 8.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo",
+  "id": "fcab70ff37",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (1): la sala che entra a pezzi ripartendo e' la stessa di quella intera",
+  "id": "eb3247d023",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 134.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (2): camerini, show, deposito, sala al buio, torre, tunnel",
+  "id": "d4ca25eafb",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 165.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)",
+  "id": "5087073776",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 3.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)",
+  "id": "54d2a2433d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 16.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Le ombre ferme non si rifanno (Vulkan software)",
+  "id": "0187e9a3bf",
+  "da": "godot/tests/squadre/tecnica/test_ombre_a_riposo.gd",
+  "secondi": 68.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tecnica/test_punti_qualita.gd",
+  "id": "5fd86199e7",
+  "da": "godot/tests/squadre/tecnica/test_punti_qualita.gd",
+  "secondi": 12.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

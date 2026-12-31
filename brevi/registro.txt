@@ -1,0 +1,1810 @@
+::group::verde     4 s  La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_nave.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nei test parte spenta e a piombo
+La formula
+  ok  due ore: mai oltre 1 (massimo 1.000)
+  ok  stesso tempo, stesso angolo
+  ok  a tempesta piena 3.41 gradi
+  ok  e dall'altra parte
+Le cose appese
+  ok  pende con la nave, anche in un genitore girato
+  ok  la distanza dal perno non cambia
+  ok  mai oltre il limite in 25 secondi
+  ok  sfasata «ferma»: a piombo con la stanza (0.000)
+  ok  staccata: com'era
+  ok  il nodo morto si dimentica
+I fine corsa
+  ok  in un minuto 11 fine corsa, dal lato giusto
+Le zone
+  ok  il giocatore c'è già: vale subito
+  ok  di due vale la più piccola
+  ok  tolta, torna l'altra
+  ok  e poi nessuna
+Il fulmine
+  ok  quello che si svela prima è nascosto
+  ok  nel primo impulso si vede
+  ok  il radente viene basso da ovest
+  ok  si accende (0.78)
+  ok  al più tre impulsi in un secondo (3)
+  ok  dopo, niente
+  ok  il tuono non è ancora arrivato
+  ok  arriva dopo 2,9 s per km (km 1.0, lampo 0.007)
+La grande onda
+  ok  sulla scala no
+  ok  adesso sì
+  ok  due insieme no
+  ok  le fasi, in ordine
+  ok  da una parte e poi dall'altra (5.5, -7.4)
+  ok  sopra la cupola passa e se ne va, circa un secondo (69 fotogrammi su 60)
+  ok  senza scatti (0.36 gradi in un fotogramma)
+  ok  poi torna in fase
+  ok  non due in sei minuti
+Il mare trattiene il fiato
+  ok  tutto fermo, anche l'acqua
+  ok  e poi riparte da dov'era
+  ok  la scena parte
+  ok  e non due volte
+  ok  tutto fermo, il rosa viene da lei
+  ok  si libera da sé
+  ok  una volta sola per partita
+La culla e la quiete
+  ok  un battito ogni 10,7 s (6, scarto 0.35 s)
+  ok  in quattro decimi tutto a piombo
+  ok  anche le cose appese, ferme
+  ok  niente fulmini, e ci resta
+  ok  il colpo si sente (1.5 gradi)
+  ok  e finisce
+RISULTATO: 46 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1077 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+::endgroup::
+::group::verde     6 s  Test della qualità automatica (al primo avvio sceglie il preset più alto che resta fluido; una scelta a mano resta del giocatore)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_qualita_automatica.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   chi ha già le impostazioni (senza la chiave) non rifà la prova
+Qualità automatica: ultra ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, true]])
+  ok   fluidi { "alto": true, "ultra": true }: scelto ultra (ultra)
+  ok   provati in ordine ["alto", "ultra"] (["alto", "ultra"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": true, "ultra": false }: scelto alto (alto)
+  ok   provati in ordine ["alto", "ultra"] (["alto", "ultra"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": false, "medio": true }: scelto medio (medio)
+  ok   provati in ordine ["alto"] (["alto"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": false, "medio": false }: scelto medio (medio)
+  ok   provati in ordine ["alto"] (["alto"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'alto e ci sta: resta, a risoluzione piena (alto a 1.00)
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'alto e non ci sta: scende al medio, non a un alto ridotto (medio a 0.85)
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'ultra e ci sta solo con l'alto: alto (alto a 1.00)
+Qualità automatica: ultra ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, true]])
+  ok   l'ultra che ci sta resta (ultra a 1.00)
+  ok   scheda 11 e processore 3: avanza qualcosa
+  ok   60 al secondo, ma con la scheda a 14: al limite, e il primo mostro che entra lo passa
+  ok   e nemmeno se è il processore a essere quasi al limite
+  ok   il driver non dà il tempo della scheda: contano i fotogrammi
+  ok   e a 30 al secondo no
+  ok   dove non ci sono i punti pesanti ci vuole più margine
+  ok   e senza il tempo della scheda l'ultra non si prova
+  ok   finita la prova i cambi tornano del giocatore
+  ok   nelle opzioni: scelto in automatico: Medio
+  ok   cambiato a mano: la scritta sparisce
+  ok   cambiato a mano: la scelta è del giocatore
+  ok   in inglese: chosen automatically: High
+  ok   un'opzione della qualità cambiata a mano prima della prova: la prova non si fa
+  ok   un preset scelto a mano prima della prova: resta quello
+Qualità automatica: alto ([["alto", 0.0, 0.0, 6.9, true]])
+  ok   misura vera: alto in 1.3 s [["alto", 0.0, 0.0, 6.9, true]]
+  ok   nei test automatici la prova non parte da sola
+RISULTATO: 37 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    11 s  Test del primo ingresso nella sala col profilo nuovo (dalla schermata di caricamento vera la qualità automatica parte e lo schermo si schiarisce)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_primo_ingresso.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  profilo nuovo: la prova della qualità è da fare
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok  entrando nella sala la prova della qualità parte
+  ok  la prova finisce: qualità segnata come provata
+  ok  il preset scelto dalla prova è applicato (alto)
+  ok  siamo nella sala (SalaPrincipale)
+  ok  alla fine lo schermo si schiarisce (velo 0.00)
+  ok  finita la prova, il suo nodo se ne va
+RISULTATO: 7 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 56 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    19 s  Test dei passi dei bambini (piedi a terra, niente scivolate) e dei bambini visti di sfuggita — test_bambini_sfuggita
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambini_sfuggita.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La risalita (nella scena di prova, coi suoi stanzoni caricati)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    nella risalita ci sono bambini visti di sfuggita (1)
+- BambinoCorridoioFiume
+  ok    poggia a terra (pavimento a +0.000 m dai piedi)
+  ok    al suo posto non entra in niente
+  ok    fuga, punto 0: c'è il pavimento
+  ok    fuga, tratto 0: la strada è libera
+  ok    fuga, punto 1: c'è il pavimento
+  ok    fuga, tratto 1: la strada è libera
+  ok    fuga, punto 2: c'è il pavimento
+  ok    fuga, tratto 2: la strada è libera
+  ok    fuga, punto 3: c'è il pavimento
+  ok    fuga, tratto 3: la strada è libera
+  ok    fuga, punto 4: c'è il pavimento
+  ok    fuga, tratto 4: la strada è libera
+  ok    Polaroid13: la fuga ci passa lontano (4.48 m)
+  ok    Polaroid13: il bambino fermo non la copre a chi guarda dalla zona (8.35 m dalla linea)
+    (Polaroid entro 25 m: 1)
+  ok    dove sparisce, dalla zona non si vede (0 punti su 21)
+  ok    con lei all'oblò ancora da vedere (PRONTA) non compare
+  ok    col giocatore nella zona girato dall'altra parte, compare
+  ok    guardato, scappa (dopo 3.2 s)
+  ok    sparisce alla fine della fuga (4.4 s)
+  ok    quando sparisce nessun osso è in vista
+  ok    è sparito dopo essere scappato (5.1 m), quando non si vedeva più
+  ok    finito, non ricompare
+  ok    lo stato si salva (finito)
+  ok    inseguito fino alla soglia: sparisce 95 fotogrammi dopo l'ultima volta che se ne vede un pezzo (almeno 10; il giocatore a 4.1 m)
+  ok    inseguito fino a 1 m dentro: sparisce 45 fotogrammi dopo l'ultima volta che se ne vede un pezzo (almeno 10; il giocatore a 4.0 m)
+  ok    inseguito fino a 2 m dentro: sparisce 37 fotogrammi dopo l'ultima volta che se ne vede un pezzo (almeno 10; il giocatore a 4.2 m)
+  ok    inseguito di corsa senza fermarsi: sparisce 20 fotogrammi dopo l'ultima volta che se ne vede un pezzo (almeno 10; il giocatore a 4.7 m)
+Il tunnel sottomarino (costruito da solo)
+  ok    nel tunnel c'è il bambino visto di sfuggita
+- BambinoGalleria
+  ok    poggia a terra (pavimento a +0.000 m dai piedi)
+  ok    al suo posto non entra in niente
+  ok    fuga, punto 0: c'è il pavimento
+  ok    fuga, tratto 0: la strada è libera
+  ok    fuga, punto 1: c'è il pavimento
+  ok    fuga, tratto 1: la strada è libera
+  ok    fuga, punto 2: c'è il pavimento
+  ok    fuga, tratto 2: la strada è libera
+  ok    fuga, punto 3: c'è il pavimento
+  ok    fuga, tratto 3: la strada è libera
+  ok    fuga, punto 4: c'è il pavimento
+  ok    fuga, tratto 4: la strada è libera
+    (Polaroid entro 25 m: 0)
+  ok    dove sparisce, dalla zona non si vede (0 punti su 45)
+  ok    col giocatore nella zona girato dall'altra parte, compare
+  ok    guardato, scappa (dopo 6.0 s)
+  ok    sparisce alla fine della fuga (2.2 s)
+  ok    quando sparisce nessun osso è in vista
+  ok    è sparito dopo essere scappato (2.5 m), quando non si vedeva più
+  ok    finito, non ricompare
+  ok    lo stato si salva (finito)
+    (corpi dalle mesh: 104)
+- BambinoGalleria, col giocatore che gli corre dietro fin fuori dalla galleria
+    sparito a 5.62 s, a s=204.1 (bocca d'uscita fino a 218.4), il giocatore a 1.5 m
+  ok    correndogli dietro lo si vede e scappa
+  ok    correndo i piedi a terra scivolano in media di 0.07 m/s (al più 0.68; 30 fotogrammi a terra)
+  ok    correndo le punte non entrano nel pavimento (la più bassa a +0.000 m)
+  ok    correndo nessun osso entra nei muri o negli oggetti 
+  ok    quando sparisce, dalla camera di chi gli corre dietro nessun osso si vede
+  ok    sparisce solo dietro il muro del quadro, nella stazione (a 0.1 m dall'angolo)
+- BambinoGalleria, col giocatore che gli corre dietro fermo alla bocca a guardare dentro
+    sparito a 5.62 s, a s=204.1 (bocca d'uscita fino a 218.4), il giocatore a 1.5 m
+  ok    correndogli dietro lo si vede e scappa
+  ok    correndo i piedi a terra scivolano in media di 0.07 m/s (al più 0.68; 30 fotogrammi a terra)
+  ok    correndo le punte non entrano nel pavimento (la più bassa a +0.000 m)
+  ok    correndo nessun osso entra nei muri o negli oggetti 
+  ok    quando sparisce, dalla camera di chi gli corre dietro nessun osso si vede
+  ok    sparisce solo dietro il muro del quadro, nella stazione (a 0.1 m dall'angolo)
+
+RISULTATO: 61 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     8 s  Test degli oblò con lei dietro il vetro (compare fuori vista, ti segue con l'occhio, se ne va se guardi via o ti avvicini, una volta sola, resta nella vasca)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_oblo_lei.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Compare, ti guarda, se ne va quando guardi via, una volta sola
+  ok      prima del blackout lei non c'è
+  ok      col vetro in vista non compare (mai sotto gli occhi)
+  ok      girato dall'altra parte, lei compare dietro il vetro
+  ok      guardandola resta (non va via appena la vedi)
+  ok      dopo averla guardata 1,2 s l'hai vista
+  ok      l'occhio guarda il giocatore (5 gradi)
+  ok      spostandosi, l'occhio segue (16 gradi) e lei resta
+  ok      guardando via si stacca, ancora lì per sparire piano
+  ok      poi è sparita
+  ok      una volta sola: girandosi di nuovo non c'è più
+  ok      lo stato finito si salva coi checkpoint
+  ok      lei è sempre rimasta dentro la vasca, dietro il vetro (peggio -0.05 m: medio_3.L in (0.393, 0.174, -0.251), stato 3)
+  ok      schiacciata: anche la pelle sempre dentro la vasca e dietro il vetro (23 misure, peggio -0.001 m: Medusa_Ciocche, vertice 8528 in (0.015, 0.143, -0.201), stato 2, inseguimento/oblo_schiacciata a 2.65 s; per stato { 1: -0.00826244354248, 2: -0.00091307163239, 3: -0.01060103178024 })
+Se ti avvicini si stacca
+  ok      compare girati dall'altra parte
+  ok      avvicinandosi sotto 0.9 m si stacca subito
+  ok      e sparisce
+  ok      anche qui sempre dentro la vasca (peggio -0.00 m: tentacolo_01_01 in (0.974, -1.800, -0.785), stato 1)
+  ok      sbircia: anche la pelle sempre dentro la vasca e dietro il vetro (9 misure, peggio 0.000 m: Medusa_Mani, vertice 4112 in (1.189, -1.800, -0.818), stato 3, inseguimento/oblo_sbircia_stacca a 0.40 s; per stato { 1: -0.00000488758087, 3: 0.0 })
+Se te ne vai senza vederla, la volta dopo ricompare
+  ok      compare
+  ok      uscito dalla zona senza vederla: va via
+  ok      rientrando ricompare
+  ok      via() la manda via piano (per la torre)
+  ok      a testa in giù sempre dentro la vasca (peggio -0.06 m: medio_3.L in (-0.394, -0.388, -0.261), stato 1)
+  ok      capovolta: anche la pelle sempre dentro la vasca e dietro il vetro (16 misure, peggio -0.004 m: Medusa_Ciocche, vertice 8204 in (0.037, -0.174, -0.204), stato 2, inseguimento/oblo_capovolta a 2.35 s; per stato { 1: -0.0075834274292, 2: -0.00429462194443, 3: -0.01387910842896 })
+RISULTATO: 24 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1029 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  Test dell'oblò con lei nella torre (nel foro del muro, compare una volta, va via entrando nella bocca)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_oblo_torre.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Il posto
+  ok    l'oblò sta nel foro del muro est, col vetro verso la sala
+  ok    la piastra non copre la bocca del tubo (1.27 m di muro fra i due)
+  ok    dal pavimento, a 4 m, il vetro si vede (niente davanti)
+2. Lei compare
+  ok    prima del buio lei non c'è
+  ok    al buio, al fondo, guardando altrove: lei compare dietro il vetro
+  ok    guardandola, il giocatore la vede (lei resta)
+3. L'inseguimento
+  ok    entrando nella bocca del tubo lei se ne va (distacco lento)
+  ok    dopo il distacco l'oblò resta vuoto
+  ok    posa occhio: la pelle di lei sempre dentro la cisterna e dietro il vetro, dalla comparsa al distacco (54 misure, peggio 0.008 m: Medusa_Ciocche, vertice 8204 in (-0.044, 0.155, -0.392), stato 3, inseguimento/oblo_occhio_stacca a 0.02 s; per stato { 1: -0.14127502441406, 2: 0.00447692871094, 3: 0.00844802856445 })
+  ok    tornando al fondo lei non ricompare
+  ok    lo stato si salva coi checkpoint (finito)
+RISULTATO: 11 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1022 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     4 s  Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_riscaldamento_gruppi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  60 materiali su 60, una volta sola
+  ok  alla fine non resta niente
+  ok  a sala pronta 24 per volta (24)
+  ok  60 materiali in 9 fotogrammi (al più 30; fino alla 0.8.2 almeno 48, disegnandoli)
+  ok  60 materiali su 60, una volta sola
+  ok  alla fine non resta niente
+  ok  finché si legge la sala 1 per volta: non le passa davanti nei thread
+RISULTATO: 7 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde   135 s  test_ripartenza_identica (1): la sala che entra a pezzi ripartendo e' la stessa di quella intera
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ripartenza_identica.gd sala_pompe,risalita,rapide,fiume,pozze
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    sala_pompe, con Continua: 5819 voci uguali
+  ok    sala_pompe, dopo una morte: 5819 voci uguali
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 48 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    risalita, con Continua: 8744 voci uguali
+  ok    risalita, dopo una morte: 8749 voci uguali
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    rapide, con Continua: 8752 voci uguali
+  ok    rapide, dopo una morte: 8757 voci uguali
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 46 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume, con Continua: 8206 voci uguali
+  ok    fiume, dopo una morte: 8211 voci uguali
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 43 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 43 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    pozze, con Continua: 9177 voci uguali
+  ok    pozze, dopo una morte: 9182 voci uguali
+RISULTATO: 10 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1038 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   166 s  test_ripartenza_identica (2): camerini, show, deposito, sala al buio, torre, tunnel
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ripartenza_identica.gd camerini,vasca_show,deposito,sala_buio,torre,tunnel
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 41 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 36 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 40 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 36 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 41 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 41 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    camerini, con Continua: 9178 voci uguali
+  ok    camerini, dopo una morte: 9183 voci uguali
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@30054" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@43775" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    vasca_show, con Continua: 11195 voci uguali
+  ok    vasca_show, dopo una morte: 11200 voci uguali
+  ok    deposito, con Continua: 6253 voci uguali
+  ok    deposito, dopo una morte: 6258 voci uguali
+  ok    sala_buio, con Continua: 6902 voci uguali
+  ok    sala_buio, dopo una morte: 6907 voci uguali
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre, con Continua: 6387 voci uguali
+  ok    torre, dopo una morte: 6392 voci uguali
+  ok    tunnel, con Continua: 5359 voci uguali
+  ok    tunnel, dopo una morte: 5364 voci uguali
+RISULTATO: 12 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1135 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 2 RID allocations of type 'P10JoltArea3D' were leaked at exit.
+
+::endgroup::
+::group::verde     4 s  La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_risoluzione_dinamica.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Scende
+  ok  dall'alto: 0,85 e 0,77, e basta (2 gradini)
+  ok  sopra i 19 ms da meno di 4 s: resta
+  ok  poi scende a 0,85 (a [[1, 5.0]] s)
+  ok  con FSR 1
+  ok  mai due cambi in 15 s
+  ok  se non basta mai si ferma a 0,77: nebbia, riflessi e luce rimbalzata restano
+  ok  fra un cambio e l'altro almeno 15 s ([[1, 5.0], [2, 20.0]])
+  ok  le scelte del giocatore restano le sue
+Risale
+  ok  un fotogramma da 10 ms al gradino sopra ne costerebbe 12.2
+  ok  ci starebbe da meno di 12 s: resta
+  ok  poi risale di un gradino
+  ok  e torna a quello che aveva scelto il giocatore
+Non balla
+  ok  a 17 ms non succede niente
+  ok  ci sta solo a 0,85: scende una volta e resta lì (1 cambi in dieci minuti)
+  ok  dove il conto sbaglia, in dieci minuti 7 cambi (al più 8)
+  ok  qualche fotogramma lungo ogni tanto non conta
+Il momento
+  ok  senza un buon momento aspetta
+  ok  ma al più 6 s
+Quando non si misura
+  ok  se il driver non dà il tempo non fa niente
+  ok  un caricamento in mezzo non conta, e dopo si ricomincia da zero
+  ok  poi, se è lenta davvero, scende
+  ok  cambiare il mouse non c'entra
+  ok  il giocatore cambia la qualità: si riparte dalla sua scelta
+  ok  nel basso non c'è più niente da abbassare
+  ok  nel medio, che è già a 0,85, resta solo lo 0,77
+  ok  spenta dalle opzioni, torna subito com'era
+RISULTATO: 26 controlli ok, 0 falliti
+Uscita: aspettati 89 caricamenti nel thread (1.1 s)
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    16 s  Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_spot_si_vede.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    «Nuova partita» fa partire lo spot
+  ok    entro un secondo e mezzo il velo nero si toglie
+  ok    e sopra lo spot non resta niente di pieno []
+  ok    il video gira
+  ok    saltato lo spot, la schermata di caricamento
+  ok    anche lei si vede: il velo si toglie
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 56 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    68 s  Le ombre ferme non si rifanno (Vulkan software)
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_ombre_a_riposo.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+GPU PROFILE (total 3075.924ms): 
+	-Frame Begin: 0.01250000018626ms
+	-Prepare Render Frame: 0.10999999940395ms
+	-Setup 3D Scene: 0.11100000143051ms
+	-Render Depth Pre-Pass: 76.598503112793ms
+	-Process Pre Opaque Compositor Effects: 0.33550000190735ms
+	-Setup Shadows: 0.01549999974668ms
+	-Pre Opaque Render: 0.01549999974668ms
+	-Update Volumetric Fog: 0.02099999971688ms
+	-Render Opaque Pass: 1242.20849609375ms
+	-Process Post Opaque Compositor Effects: 0.01600000075996ms
+	-Process Post Sky Compositor Effects: 0.01449999958277ms
+	-Sub-Surface Scattering: 20.0345001220703ms
+	-Merge Specular: 13.9785003662109ms
+	-Copy Depth Texture: 0.01750000007451ms
+	-Process Pre Transparent Compositor Effects: 0.01700000092387ms
+	-Render 3D Transparent Pass: 0.04250000044703ms
+	-Resolve: 0.01300000026822ms
+	-Process Post Transparent Compositor Effects: 0.01049999985844ms
+	-Tonemap: 183.082504272461ms
+	-Cull 2D Lights: 0.0285000000149ms
+	-Cull CanvasItem Tree: 0.06300000101328ms
+	-Render CanvasItems: 0.12249999493361ms
+GPU PROFILE (total 60.778ms): 
+	-Frame Begin: 0.05109090696682ms
+	-Prepare Render Frame: 0.06281818043102ms
+	-Update Occlusion Buffer: 0.03336364030838ms
+	-Update Visibility Dependencies: 0.03509090705351ms
+	-Cull 3D Scene: 0.03863636201078ms
+	-Render 3D Scene: 0.03963636268269ms
+	-Prepare 3D Scene: 0.0438181839206ms
+	-Setup 3D Scene: 0.06736363064159ms
+	-Render Depth Pre-Pass: 16.2621806751598ms
+	-Process Pre Opaque Compositor Effects: 0.09972726215016ms
+	-Setup Shadows: 0.03945454413241ms
+	-Pre Opaque Render: 0.43318180604415ms
+	-Update Volumetric Fog: 0.04245454343882ms
+	-Render Opaque Pass: 229.455078125ms
+	-Process Post Opaque Compositor Effects: 0.0598181811246ms
+	-Process Post Sky Compositor Effects: 0.05154545740648ms
+	-Sub-Surface Scattering: 3.64263638583097ms
+	-Merge Specular: 2.54154552112926ms
+	-Copy Depth Texture: 0.05290908705104ms
+	-Process Pre Transparent Compositor Effects: 0.044909092513ms
+	-Render 3D Transparent Pass: 0.06163636662743ms
+	-Resolve: 0.04554545337504ms
+	-Process Post Transparent Compositor Effects: 0.04109090837565ms
+	-Tonemap: 33.7005421031605ms
+	-Cull 2D Lights: 0.04136363755573ms
+	-Cull CanvasItem Tree: 0.27272720770402ms
+	-Render CanvasItems: 1.24963647669012ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.76863653009588ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.77863623879173ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.77499996532093ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.77400016784668ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.78109108317982ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.77472721446644ms
+	-Render OmniLight Shadows: 42.5608187588778ms
+	-Render 3D Cluster Elements: 2.01627280495384ms
+	-Pack 3D Cluster Elements: 0.08990909294649ms
+	-Depth of Field: 3.66400007768111ms
+	-SMAA: 1.52454549616033ms
+GPU PROFILE (total 61.192ms): 
+	-Frame Begin: 0.05542857306344ms
+	-Prepare Render Frame: 0.06028571724892ms
+	-Update Occlusion Buffer: 0.04264285734722ms
+	-Update Visibility Dependencies: 0.04007142782211ms
+	-Cull 3D Scene: 0.03864285775593ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.90964296885899ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.88407182693481ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.8737143107823ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.86314269474575ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.86507156917027ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.85785702296666ms
+	-Render 3D Scene: 0.03900000027248ms
+	-Prepare 3D Scene: 0.04692857180323ms
+	-Setup 3D Scene: 0.04907143115997ms
+	-Render Depth Pre-Pass: 1.82064301627023ms
+	-Process Pre Opaque Compositor Effects: 0.05400000299726ms
+	-Setup Shadows: 0.0508571437427ms
+	-Render OmniLight Shadows: 42.6427176339286ms
+	-Pre Opaque Render: 0.48821432249887ms
+	-Render 3D Cluster Elements: 2.2419285093035ms
+	-Pack 3D Cluster Elements: 0.09735715389252ms
+	-Update Volumetric Fog: 0.04849999717304ms
+	-Render Opaque Pass: 3.91621398925781ms
+	-Process Post Opaque Compositor Effects: 0.05400000299726ms
+	-Process Post Sky Compositor Effects: 0.03985714486667ms
+	-Copy Depth Texture: 0.04821428656578ms
+	-Process Pre Transparent Compositor Effects: 0.05000000340598ms
+	-Render 3D Transparent Pass: 0.06221428087779ms
+	-Resolve: 0.04399999550411ms
+	-Process Post Transparent Compositor Effects: 0.04521429112979ms
+	-Tonemap: 0.45885716165815ms
+	-Depth of Field: 4.22150012425014ms
+	-SMAA: 1.66614259992327ms
+	-Cull 2D Lights: 0.04750000153269ms
+	-Cull CanvasItem Tree: 0.28514289855957ms
+	-Render CanvasItems: 0.98185709544591ms
+    senza la cura: [346, 346, 346, 346, 346, 346] disegni di ombre a fotogramma, con tutto fermo
+  ok    senza la cura il difetto c'è ancora (se no il motore l'ha corretto: si può togliere ombre_a_riposo.gd)
+GPU PROFILE (total 61.732ms): 
+	-Frame Begin: 0.06753334204356ms
+	-Prepare Render Frame: 0.05493333737055ms
+	-Update Occlusion Buffer: 0.04000000158946ms
+	-Update Visibility Dependencies: 0.03780000607173ms
+	-Cull 3D Scene: 0.04406666755676ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.84973322550456ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.85026652018229ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.83853346506755ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.83233299255371ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.82833321889242ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.85253346761068ms
+	-Render 3D Scene: 0.05346666971842ms
+	-Prepare 3D Scene: 0.05126666227976ms
+	-Setup 3D Scene: 0.05353333155314ms
+	-Render Depth Pre-Pass: 0.4390666325887ms
+	-Process Pre Opaque Compositor Effects: 0.04840000073115ms
+	-Setup Shadows: 0.04653333028158ms
+	-Render OmniLight Shadows: 40.2404052734375ms
+	-Pre Opaque Render: 0.48293333053589ms
+	-Render 3D Cluster Elements: 2.22973327636719ms
+	-Pack 3D Cluster Elements: 0.09706667264303ms
+	-Update Volumetric Fog: 0.04299999872843ms
+	-Render Opaque Pass: 3.87486623128255ms
+	-Process Post Opaque Compositor Effects: 0.05499999523163ms
+	-Process Post Sky Compositor Effects: 0.04293333689372ms
+	-Copy Depth Texture: 0.04666666984558ms
+	-Process Pre Transparent Compositor Effects: 0.04713333447774ms
+	-Render 3D Transparent Pass: 0.0657333334287ms
+	-Resolve: 0.04899999698003ms
+	-Process Post Transparent Compositor Effects: 0.05173333485921ms
+	-Tonemap: 0.44413340886434ms
+	-Depth of Field: 4.125ms
+	-SMAA: 1.6777333577474ms
+	-Cull 2D Lights: 0.04653333425522ms
+	-Cull CanvasItem Tree: 0.28366667429606ms
+	-Render CanvasItems: 0.9814666112264ms
+  ok    con la cura le ombre ferme non si rifanno più ([0, 0, 0, 0, 0, 0])
+  ok    l'immagine è la stessa (differenza media 0.0000 su 255)
+GPU PROFILE (total 15.77ms): 
+	-Frame Begin: 0.05797297245747ms
+	-Prepare Render Frame: 0.05424324241844ms
+	-Update Occlusion Buffer: 0.03856756236102ms
+	-Update Visibility Dependencies: 0.04151350743062ms
+	-Cull 3D Scene: 0.04081081055306ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.07437837446058ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.08027028393101ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.0797026995066ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.07932433566532ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.07691891773327ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.07440539952871ms
+	-Render 3D Scene: 0.04037837724428ms
+	-Prepare 3D Scene: 0.04018919532363ms
+	-Setup 3D Scene: 0.05008108551438ms
+	-Render Depth Pre-Pass: 0.42172973220413ms
+	-Process Pre Opaque Compositor Effects: 0.04894594244055ms
+	-Setup Shadows: 0.05435134269096ms
+	-Render OmniLight Shadows: 3.68354055043813ms
+	-Pre Opaque Render: 0.09856756957802ms
+	-Render 3D Cluster Elements: 2.17600002804318ms
+	-Pack 3D Cluster Elements: 0.09248648463069ms
+	-Update Volumetric Fog: 0.04821620760737ms
+	-Render Opaque Pass: 4.64843255120355ms
+	-Process Post Opaque Compositor Effects: 0.05318918743649ms
+	-Process Post Sky Compositor Effects: 0.05121621892259ms
+	-Copy Depth Texture: 0.04813512918111ms
+	-Process Pre Transparent Compositor Effects: 0.04735134743355ms
+	-Render 3D Transparent Pass: 0.05729730709179ms
+	-Resolve: 0.05118919385446ms
+	-Process Post Transparent Compositor Effects: 0.04867566920616ms
+	-Tonemap: 0.4444323359309ms
+	-Depth of Field: 4.11624351707665ms
+	-SMAA: 1.65302699321025ms
+	-Cull 2D Lights: 0.04943243232933ms
+	-Cull CanvasItem Tree: 0.2670810544813ms
+	-Render CanvasItems: 0.97110810150971ms
+GPU PROFILE (total 61.812ms): 
+	-Frame Begin: 0.05800000258854ms
+	-Prepare Render Frame: 0.05785714728492ms
+	-Update Occlusion Buffer: 0.05307143500873ms
+	-Update Visibility Dependencies: 0.04478571244649ms
+	-Cull 3D Scene: 0.03885714071138ms
+	-Render 3D Scene: 0.04864285673414ms
+	-Prepare 3D Scene: 0.04028571503503ms
+	-Setup 3D Scene: 0.05185714364052ms
+	-Render Depth Pre-Pass: 0.44657141821725ms
+	-Process Pre Opaque Compositor Effects: 0.04607142720904ms
+	-Setup Shadows: 0.04649999311992ms
+	-Pre Opaque Render: 0.44235716547285ms
+	-Render 3D Cluster Elements: 2.24271447317941ms
+	-Pack 3D Cluster Elements: 0.09528571367264ms
+	-Update Volumetric Fog: 0.04814285891397ms
+	-Render Opaque Pass: 3.91257149832589ms
+	-Process Post Opaque Compositor Effects: 0.06121428097997ms
+	-Process Post Sky Compositor Effects: 0.0460000038147ms
+	-Copy Depth Texture: 0.05099999904633ms
+	-Process Pre Transparent Compositor Effects: 0.04807142700468ms
+	-Render 3D Transparent Pass: 0.06742857183729ms
+	-Resolve: 0.05535714541163ms
+	-Process Post Transparent Compositor Effects: 0.04321429133415ms
+	-Tonemap: 0.4675714629037ms
+	-Depth of Field: 4.10778536115374ms
+	-SMAA: 1.69792856488909ms
+	-Cull 2D Lights: 0.05200000320162ms
+	-Cull CanvasItem Tree: 0.293071440288ms
+	-Render CanvasItems: 1.00207138061523ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.79121405737741ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.81278582981655ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.80392817088536ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.802643094744ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.82414245605469ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.81307125091553ms
+	-Render OmniLight Shadows: 42.2732107979911ms
+GPU PROFILE (total 96.109ms): 
+	-Frame Begin: 0.0734999999404ms
+	-Prepare Render Frame: 0.05300000309944ms
+	-Update Occlusion Buffer: 0.04237499833107ms
+	-Update Visibility Dependencies: 0.04237500205636ms
+	-Cull 3D Scene: 0.04112500324845ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.16987499594688ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.16975001990795ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.18237501382828ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.16724999248981ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.16499999165535ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.15962499380112ms
+	-Render 3D Scene: 0.04125000163913ms
+	-Prepare 3D Scene: 0.04500000178814ms
+	-Setup 3D Scene: 0.05075000226498ms
+	-Render Depth Pre-Pass: 0.44537499547005ms
+	-Process Pre Opaque Compositor Effects: 0.04350000247359ms
+	-Setup Shadows: 0.05287500098348ms
+	-Render OmniLight Shadows: 11.4370002746582ms
+	-Pre Opaque Render: 0.14762499928474ms
+	-Render 3D Cluster Elements: 2.19249987602234ms
+	-Pack 3D Cluster Elements: 0.09049999713898ms
+	-Update Volumetric Fog: 0.04375000298023ms
+	-Render Opaque Pass: 3.8136248588562ms
+	-Process Post Opaque Compositor Effects: 0.05662500113249ms
+	-Process Post Sky Compositor Effects: 0.04587499797344ms
+	-Copy Depth Texture: 0.04750000312924ms
+	-Process Pre Transparent Compositor Effects: 0.04362499713898ms
+	-Render 3D Transparent Pass: 0.06162500008941ms
+	-Resolve: 0.05612499639392ms
+	-Process Post Transparent Compositor Effects: 0.05012499913573ms
+	-Tonemap: 0.44787496328354ms
+	-Depth of Field: 4.15362501144409ms
+	-SMAA: 1.66299998760223ms
+	-Cull 2D Lights: 0.04625000059605ms
+	-Cull CanvasItem Tree: 0.28987500071526ms
+	-Render CanvasItems: 0.98425000905991ms
+GPU PROFILE (total 62.174ms): 
+	-Frame Begin: 0.05546666781108ms
+	-Prepare Render Frame: 0.05760000149409ms
+	-Update Occlusion Buffer: 0.04453333616257ms
+	-Update Visibility Dependencies: 0.04293333292007ms
+	-Cull 3D Scene: 0.04493333498637ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.84273306528727ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.87713330586751ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.86639982859294ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.86393330891927ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.85620009104411ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.87040004730225ms
+	-Render 3D Scene: 0.04739999771118ms
+	-Prepare 3D Scene: 0.04533333381017ms
+	-Setup 3D Scene: 0.04993333419164ms
+	-Render Depth Pre-Pass: 0.44880002339681ms
+	-Process Pre Opaque Compositor Effects: 0.04919999837875ms
+	-Setup Shadows: 0.04553333123525ms
+	-Render OmniLight Shadows: 42.325732421875ms
+	-Pre Opaque Render: 0.48966665267944ms
+	-Render 3D Cluster Elements: 2.23299992879232ms
+	-Pack 3D Cluster Elements: 0.09853332837423ms
+	-Update Volumetric Fog: 0.04546666940053ms
+	-Render Opaque Pass: 3.93133366902669ms
+	-Process Post Opaque Compositor Effects: 0.05200000206629ms
+	-Process Post Sky Compositor Effects: 0.04300000667572ms
+	-Copy Depth Texture: 0.0472000002861ms
+	-Process Pre Transparent Compositor Effects: 0.04673333565394ms
+	-Render 3D Transparent Pass: 0.06193333466848ms
+	-Resolve: 0.04699999491374ms
+	-Process Post Transparent Compositor Effects: 0.03759999672572ms
+	-Tonemap: 0.45033330917358ms
+	-Depth of Field: 4.06400019327799ms
+	-SMAA: 1.65500017801921ms
+	-Cull 2D Lights: 0.04713333447774ms
+	-Cull CanvasItem Tree: 0.27373332977295ms
+	-Render CanvasItems: 1.0298667271932ms
+GPU PROFILE (total 97.807ms): 
+	-Frame Begin: 0.05579999685287ms
+	-Prepare Render Frame: 0.05180000066757ms
+	-Update Occlusion Buffer: 0.04099999964237ms
+	-Update Visibility Dependencies: 0.04259999990463ms
+	-Cull 3D Scene: 0.033599999547ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.89299983978271ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.9056001663208ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.88339977264404ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.88719987869263ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.9048002243042ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.88259983062744ms
+	-Render 3D Scene: 0.04359999895096ms
+	-Prepare 3D Scene: 0.04260000288486ms
+	-Setup 3D Scene: 0.05320000052452ms
+	-Render Depth Pre-Pass: 0.47599997520447ms
+	-Process Pre Opaque Compositor Effects: 0.03400000035763ms
+	-Setup Shadows: 0.03939999639988ms
+	-Render OmniLight Shadows: 44.7376007080078ms
+	-Pre Opaque Render: 0.4808000087738ms
+	-Render 3D Cluster Elements: 2.192799949646ms
+	-Pack 3D Cluster Elements: 0.09519999623299ms
+	-Update Volumetric Fog: 0.0477999985218ms
+	-Render Opaque Pass: 3.92719993591309ms
+	-Process Post Opaque Compositor Effects: 0.05699999928474ms
+	-Process Post Sky Compositor Effects: 0.05820000171661ms
+	-Copy Depth Texture: 0.0386000007391ms
+	-Process Pre Transparent Compositor Effects: 0.04780000150204ms
+	-Render 3D Transparent Pass: 0.06340000033379ms
+	-Resolve: 0.05160000324249ms
+	-Process Post Transparent Compositor Effects: 0.0419999986887ms
+	-Tonemap: 0.46079998016357ms
+	-Depth of Field: 4.21520004272461ms
+	-SMAA: 1.60419998168945ms
+	-Cull 2D Lights: 0.04300000071526ms
+	-Cull CanvasItem Tree: 0.26640002727509ms
+	-Render CanvasItems: 0.97119998931885ms
+GPU PROFILE (total 61.488ms): 
+	-Frame Begin: 0.05706666707993ms
+	-Prepare Render Frame: 0.05319999456406ms
+	-Update Occlusion Buffer: 0.03659999767939ms
+	-Update Visibility Dependencies: 0.04353333711624ms
+	-Cull 3D Scene: 0.04153333504995ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.85486628214518ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.85966625213623ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.82933317820231ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.84633318583171ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.83546657562256ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.83293298085531ms
+	-Render 3D Scene: 0.04586666425069ms
+	-Prepare 3D Scene: 0.04553333123525ms
+	-Setup 3D Scene: 0.04780000050863ms
+	-Render Depth Pre-Pass: 2.28966674804688ms
+	-Process Pre Opaque Compositor Effects: 0.04620000123978ms
+	-Setup Shadows: 0.044733329614ms
+	-Render OmniLight Shadows: 40.0530029296875ms
+	-Pre Opaque Render: 0.47633333206177ms
+	-Render 3D Cluster Elements: 2.24253336588542ms
+	-Pack 3D Cluster Elements: 0.1031333287557ms
+	-Update Volumetric Fog: 0.04959999720256ms
+	-Render Opaque Pass: 3.93953348795573ms
+	-Process Post Opaque Compositor Effects: 0.05520000060399ms
+	-Process Post Sky Compositor Effects: 0.03893333276113ms
+	-Copy Depth Texture: 0.04206666549047ms
+	-Process Pre Transparent Compositor Effects: 0.05239999691645ms
+	-Render 3D Transparent Pass: 0.06326666673024ms
+	-Resolve: 0.05506666898727ms
+	-Process Post Transparent Compositor Effects: 0.04713333447774ms
+	-Tonemap: 0.45773331324259ms
+	-Depth of Field: 3.97626698811849ms
+	-SMAA: 1.68599993387858ms
+	-Cull 2D Lights: 0.04160000085831ms
+	-Cull CanvasItem Tree: 0.28086665471395ms
+	-Render CanvasItems: 0.98879998524984ms
+GPU PROFILE (total 96.897ms): 
+	-Frame Begin: 0.05259999632835ms
+	-Prepare Render Frame: 0.05ms
+	-Update Occlusion Buffer: 0.04339999854565ms
+	-Update Visibility Dependencies: 0.03620000183582ms
+	-Cull 3D Scene: 0.03540000021458ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.78619990348816ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.7764000415802ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.78519988059998ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.77399988174438ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.77340002059937ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.77759981155396ms
+	-Render 3D Scene: 0.05300000309944ms
+	-Prepare 3D Scene: 0.03880000114441ms
+	-Setup 3D Scene: 0.05480000376701ms
+	-Render Depth Pre-Pass: 0.48340001106262ms
+	-Process Pre Opaque Compositor Effects: 0.04820000231266ms
+	-Setup Shadows: 0.03839999735355ms
+	-Render OmniLight Shadows: 41.3630004882813ms
+	-Pre Opaque Render: 0.46080002784729ms
+	-Render 3D Cluster Elements: 2.25ms
+	-Pack 3D Cluster Elements: 0.0938000023365ms
+	-Update Volumetric Fog: 0.04019999802113ms
+	-Render Opaque Pass: 3.93760032653809ms
+	-Process Post Opaque Compositor Effects: 0.06159999966621ms
+	-Process Post Sky Compositor Effects: 0.05580000281334ms
+	-Copy Depth Texture: 0.05020000338554ms
+	-Process Pre Transparent Compositor Effects: 0.05480000376701ms
+	-Render 3D Transparent Pass: 0.06039999723434ms
+	-Resolve: 0.05600000023842ms
+	-Process Post Transparent Compositor Effects: 0.04160000085831ms
+	-Tonemap: 0.44900002479553ms
+	-Depth of Field: 4.16720008850098ms
+	-SMAA: 1.65060005187988ms
+	-Cull 2D Lights: 0.04599999785423ms
+	-Cull CanvasItem Tree: 0.28860001564026ms
+	-Render CanvasItems: 1.0039999961853ms
+GPU PROFILE (total 61.276ms): 
+	-Frame Begin: 0.05973333120346ms
+	-Prepare Render Frame: 0.05353333155314ms
+	-Update Occlusion Buffer: 0.04173333644867ms
+	-Update Visibility Dependencies: 0.04613333543142ms
+	-Cull 3D Scene: 0.03886666695277ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.91059989929199ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.82353324890137ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.84680010477702ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.86799983978271ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.87233308156331ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.83860003153483ms
+	-Render 3D Scene: 0.04433333476384ms
+	-Prepare 3D Scene: 0.04453333616257ms
+	-Setup 3D Scene: 0.05086667140325ms
+	-Render Depth Pre-Pass: 0.44759995142619ms
+	-Process Pre Opaque Compositor Effects: 0.04893333911896ms
+	-Setup Shadows: 0.03846666812897ms
+	-Render OmniLight Shadows: 39.9949951171875ms
+	-Pre Opaque Render: 0.48393335342407ms
+	-Render 3D Cluster Elements: 2.22339986165365ms
+	-Pack 3D Cluster Elements: 0.10353332360586ms
+	-Update Volumetric Fog: 0.04359999895096ms
+	-Render Opaque Pass: 4.00193328857422ms
+	-Process Post Opaque Compositor Effects: 0.05086666345596ms
+	-Process Post Sky Compositor Effects: 0.04500000476837ms
+	-Copy Depth Texture: 0.05360000530879ms
+	-Process Pre Transparent Compositor Effects: 0.0386666615804ms
+	-Render 3D Transparent Pass: 0.0668666601181ms
+	-Resolve: 0.04886666536331ms
+	-Process Post Transparent Compositor Effects: 0.04399999777476ms
+	-Tonemap: 0.45266666412354ms
+	-Depth of Field: 4.31786702473958ms
+	-SMAA: 1.68033320109049ms
+	-Cull 2D Lights: 0.0440000017484ms
+	-Cull CanvasItem Tree: 0.27260004679362ms
+	-Render CanvasItems: 1.00446669260661ms
+GPU PROFILE (total 61.498ms): 
+	-Frame Begin: 0.05886667172114ms
+	-Prepare Render Frame: 0.05119999647141ms
+	-Update Occlusion Buffer: 0.03826666673024ms
+	-Update Visibility Dependencies: 0.03933333158493ms
+	-Cull 3D Scene: 0.04213333527247ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.83473281860352ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.83806667327881ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.82833340962728ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.84846706390381ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.81459999084473ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.83906682332357ms
+	-Render 3D Scene: 0.04866666793823ms
+	-Prepare 3D Scene: 0.04893333514531ms
+	-Setup 3D Scene: 0.049933330218ms
+	-Render Depth Pre-Pass: 0.44353329340617ms
+	-Process Pre Opaque Compositor Effects: 0.04813333352407ms
+	-Setup Shadows: 0.04406667153041ms
+	-Render OmniLight Shadows: 40.2570678710938ms
+	-Pre Opaque Render: 0.47840000788371ms
+	-Render 3D Cluster Elements: 2.21120020548503ms
+	-Pack 3D Cluster Elements: 0.09979999860128ms
+	-Update Volumetric Fog: 0.04433333476384ms
+	-Render Opaque Pass: 3.93166656494141ms
+	-Process Post Opaque Compositor Effects: 0.05253333250682ms
+	-Process Post Sky Compositor Effects: 0.04166666269302ms
+	-Copy Depth Texture: 0.04693332910538ms
+	-Process Pre Transparent Compositor Effects: 0.04786667029063ms
+	-Render 3D Transparent Pass: 0.06086666584015ms
+	-Resolve: 0.04773332675298ms
+	-Process Post Transparent Compositor Effects: 0.04873332977295ms
+	-Tonemap: 0.46260000864665ms
+	-Depth of Field: 4.08306655883789ms
+	-SMAA: 1.66013336181641ms
+	-Cull 2D Lights: 0.04993333419164ms
+	-Cull CanvasItem Tree: 0.27793337504069ms
+	-Render CanvasItems: 0.97460021972656ms
+GPU PROFILE (total 61.822ms): 
+	-Frame Begin: 0.05800000031789ms
+	-Prepare Render Frame: 0.06173333326976ms
+	-Update Occlusion Buffer: 0.042733335495ms
+	-Update Visibility Dependencies: 0.04293332894643ms
+	-Cull 3D Scene: 0.04139999548594ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.8418664932251ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.84913317362467ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.94186668395996ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.84926630655924ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.84726657867432ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.85019989013672ms
+	-Render 3D Scene: 0.04813332955043ms
+	-Prepare 3D Scene: 0.04699999491374ms
+	-Setup 3D Scene: 0.05273334185282ms
+	-Render Depth Pre-Pass: 0.44413334528605ms
+	-Process Pre Opaque Compositor Effects: 0.04899999698003ms
+	-Setup Shadows: 0.04126666386922ms
+	-Render OmniLight Shadows: 40.3564656575521ms
+	-Pre Opaque Render: 0.48780002593994ms
+	-Render 3D Cluster Elements: 2.23606669108073ms
+	-Pack 3D Cluster Elements: 0.10080000559489ms
+	-Update Volumetric Fog: 0.03999999761581ms
+	-Render Opaque Pass: 3.98213348388672ms
+	-Process Post Opaque Compositor Effects: 0.0600666642189ms
+	-Process Post Sky Compositor Effects: 0.04646666844686ms
+	-Copy Depth Texture: 0.0495333313942ms
+	-Process Pre Transparent Compositor Effects: 0.03806666533152ms
+	-Render 3D Transparent Pass: 0.06540000041326ms
+	-Resolve: 0.04900000095367ms
+	-Process Post Transparent Compositor Effects: 0.04879999955495ms
+	-Tonemap: 0.45800002415975ms
+	-Depth of Field: 4.13160018920898ms
+	-SMAA: 1.65693333943685ms
+	-Cull 2D Lights: 0.05253333648046ms
+	-Cull CanvasItem Tree: 0.27406667073568ms
+	-Render CanvasItems: 0.992999903361ms
+GPU PROFILE (total 61.389ms): 
+	-Frame Begin: 0.05660000244776ms
+	-Prepare Render Frame: 0.05086666345596ms
+	-Update Occlusion Buffer: 0.04866665999095ms
+	-Update Visibility Dependencies: 0.0405999938647ms
+	-Cull 3D Scene: 0.03899999856949ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.8610668182373ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.85573323567708ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.86033363342285ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.83999977111816ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.82433312733968ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.83053277333577ms
+	-Render 3D Scene: 0.04833333889643ms
+	-Prepare 3D Scene: 0.04760000308355ms
+	-Setup 3D Scene: 0.05339999596278ms
+	-Render Depth Pre-Pass: 0.43913332621257ms
+	-Process Pre Opaque Compositor Effects: 0.04286666711171ms
+	-Setup Shadows: 0.05006666580836ms
+	-Render OmniLight Shadows: 37.8847330729167ms
+	-Pre Opaque Render: 0.48640000025431ms
+	-Render 3D Cluster Elements: 2.26320012410482ms
+	-Pack 3D Cluster Elements: 0.10186665852865ms
+	-Update Volumetric Fog: 0.04546666145325ms
+	-Render Opaque Pass: 5.99879964192708ms
+	-Process Post Opaque Compositor Effects: 0.04893333911896ms
+	-Process Post Sky Compositor Effects: 0.04466666777929ms
+	-Copy Depth Texture: 0.0504666686058ms
+	-Process Pre Transparent Compositor Effects: 0.04486667315165ms
+	-Render 3D Transparent Pass: 0.05960000356038ms
+	-Resolve: 0.04846666653951ms
+	-Process Post Transparent Compositor Effects: 0.04373333454132ms
+	-Tonemap: 0.44079999923706ms
+	-Depth of Field: 4.24793319702148ms
+	-SMAA: 1.67786674499512ms
+	-Cull 2D Lights: 0.04880000352859ms
+	-Cull CanvasItem Tree: 0.28019990921021ms
+	-Render CanvasItems: 0.99326655069987ms
+  ok    anche dopo altre scosse ([0, 0, 0, 0, 0, 0]; servita 3 volte, inutile 1)
+GPU PROFILE (total 15.728ms): 
+	-Frame Begin: 0.05399999277932ms
+	-Prepare Render Frame: 0.0544000012534ms
+	-Update Occlusion Buffer: 0.04231428078243ms
+	-Update Visibility Dependencies: 0.04122856685093ms
+	-Cull 3D Scene: 0.04225714206696ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.19957141876221ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.20614290237427ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.20094291142055ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.19242854799543ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.20205718449184ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.19402858189174ms
+	-Render 3D Scene: 0.04282857349941ms
+	-Prepare 3D Scene: 0.03997142655509ms
+	-Setup 3D Scene: 0.04694286414555ms
+	-Render Depth Pre-Pass: 0.42599996839251ms
+	-Process Pre Opaque Compositor Effects: 0.05199999809265ms
+	-Setup Shadows: 0.05331428391593ms
+	-Render OmniLight Shadows: 9.25731462751116ms
+	-Pre Opaque Render: 0.16080002103533ms
+	-Render 3D Cluster Elements: 2.18345729282924ms
+	-Pack 3D Cluster Elements: 0.09479999542236ms
+	-Update Volumetric Fog: 0.04708571774619ms
+	-Render Opaque Pass: 4.72045636858259ms
+	-Process Post Opaque Compositor Effects: 0.05148571559361ms
+	-Process Post Sky Compositor Effects: 0.04928572177887ms
+	-Copy Depth Texture: 0.04865714481899ms
+	-Process Pre Transparent Compositor Effects: 0.04859999588558ms
+	-Render 3D Transparent Pass: 0.06125713757106ms
+	-Resolve: 0.05168571472168ms
+	-Process Post Transparent Compositor Effects: 0.04900000776563ms
+	-Tonemap: 0.44608573913574ms
+	-Depth of Field: 4.17719988141741ms
+	-SMAA: 1.6832284109933ms
+	-Cull 2D Lights: 0.04422857420785ms
+	-Cull CanvasItem Tree: 0.28571439470564ms
+	-Render CanvasItems: 0.95748552594866ms
+GPU PROFILE (total 40.855ms): 
+	-Frame Begin: 0.06080000400543ms
+	-Prepare Render Frame: 0.05619999965032ms
+	-Update Occlusion Buffer: 0.03940000136693ms
+	-Update Visibility Dependencies: 0.03960000276566ms
+	-Cull 3D Scene: 0.04106666644414ms
+	-Render 3D Scene: 0.04873333772024ms
+	-Prepare 3D Scene: 0.04540000359217ms
+	-Setup 3D Scene: 0.04873332977295ms
+	-Render Depth Pre-Pass: 0.45133339564006ms
+	-Process Pre Opaque Compositor Effects: 0.0507999976476ms
+	-Setup Shadows: 0.04986667235692ms
+	-Pre Opaque Render: 0.44299996693929ms
+	-Render 3D Cluster Elements: 2.22866668701172ms
+	-Pack 3D Cluster Elements: 0.09613332748413ms
+	-Update Volumetric Fog: 0.0382666627566ms
+	-Render Opaque Pass: 3.92460021972656ms
+	-Process Post Opaque Compositor Effects: 0.04826666911443ms
+	-Process Post Sky Compositor Effects: 0.049933330218ms
+	-Copy Depth Texture: 0.04173333247503ms
+	-Process Pre Transparent Compositor Effects: 0.05019999345144ms
+	-Render 3D Transparent Pass: 0.06199999650319ms
+	-Resolve: 0.04500000476837ms
+	-Process Post Transparent Compositor Effects: 0.04713333447774ms
+	-Tonemap: 0.4529333114624ms
+	-Depth of Field: 4.17479985555013ms
+	-SMAA: 1.7076000213623ms
+	-Cull 2D Lights: 0.04680000543594ms
+	-Cull CanvasItem Tree: 0.27513338724772ms
+	-Render CanvasItems: 1.01259969075521ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.76486701965332ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.77826677958171ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.77973276774089ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.76739991505941ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.77019996643066ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.76786715189616ms
+	-Render OmniLight Shadows: 40.8336629231771ms
+GPU PROFILE (total 15.585ms): 
+	-Frame Begin: 0.06158181537281ms
+	-Prepare Render Frame: 0.05550909475847ms
+	-Update Occlusion Buffer: 0.04352727369829ms
+	-Update Visibility Dependencies: 0.04305454600941ms
+	-Cull 3D Scene: 0.03972728035667ms
+	-Render 3D Scene: 0.04349090402777ms
+	-Prepare 3D Scene: 0.04445453990589ms
+	-Setup 3D Scene: 0.05261817845431ms
+	-Render Depth Pre-Pass: 1.01927268288352ms
+	-Process Pre Opaque Compositor Effects: 0.05263636762446ms
+	-Setup Shadows: 0.05794545953924ms
+	-Pre Opaque Render: 0.06596363674511ms
+	-Render 3D Cluster Elements: 2.26599981134588ms
+	-Pack 3D Cluster Elements: 0.09683635885065ms
+	-Update Volumetric Fog: 0.04987273216248ms
+	-Render Opaque Pass: 3.96734535910866ms
+	-Process Post Opaque Compositor Effects: 0.05389090884816ms
+	-Process Post Sky Compositor Effects: 0.04689091335643ms
+	-Copy Depth Texture: 0.04763635288585ms
+	-Process Pre Transparent Compositor Effects: 0.05223636627197ms
+	-Render 3D Transparent Pass: 0.06400000398809ms
+	-Resolve: 0.05454546321522ms
+	-Process Post Transparent Compositor Effects: 0.05214545510032ms
+	-Tonemap: 0.46818174882369ms
+	-Depth of Field: 4.31483625932173ms
+	-SMAA: 1.79656372070313ms
+	-Cull 2D Lights: 0.04672728018327ms
+	-Cull CanvasItem Tree: 0.28665445501154ms
+	-Render CanvasItems: 1.01183645075018ms
+  ok    le scatole alzate di 60 cm si vedono, e le ombre con loro
+GPU PROFILE (total 62.138ms): 
+	-Frame Begin: 0.05640000502268ms
+	-Prepare Render Frame: 0.05236667394638ms
+	-Update Occlusion Buffer: 0.04270000060399ms
+	-Update Visibility Dependencies: 0.04243333737055ms
+	-Cull 3D Scene: 0.04116666316986ms
+	-Render 3D Scene: 0.04423333803813ms
+	-Prepare 3D Scene: 0.07940000693003ms
+	-Setup 3D Scene: 0.0478999932607ms
+	-Render Depth Pre-Pass: 0.4324000676473ms
+	-Process Pre Opaque Compositor Effects: 0.04693333307902ms
+	-Setup Shadows: 0.05066667000453ms
+	-Pre Opaque Render: 0.16949998537699ms
+	-Render 3D Cluster Elements: 2.19573364257813ms
+	-Pack 3D Cluster Elements: 0.09883333047231ms
+	-Update Volumetric Fog: 0.04293332894643ms
+	-Render Opaque Pass: 3.9752326965332ms
+	-Process Post Opaque Compositor Effects: 0.05816666682561ms
+	-Process Post Sky Compositor Effects: 0.05406667391459ms
+	-Copy Depth Texture: 0.04676667054494ms
+	-Process Pre Transparent Compositor Effects: 0.04636667172114ms
+	-Render 3D Transparent Pass: 0.06026665767034ms
+	-Resolve: 0.04863333304723ms
+	-Process Post Transparent Compositor Effects: 0.04603333473206ms
+	-Tonemap: 0.44746659596761ms
+	-Depth of Field: 4.22520014444987ms
+	-SMAA: 1.71333312988281ms
+	-Cull 2D Lights: 0.03913333813349ms
+	-Cull CanvasItem Tree: 0.28126672108968ms
+	-Render CanvasItems: 0.98143342336019ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.23766662279765ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.2304666519165ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.23769996960958ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.24446671803792ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.24749995867411ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.23630000750224ms
+	-Render OmniLight Shadows: 12.2479665120443ms
+  ok    e sono quelle che farebbe il motore da solo (differenza media 0.0010 su 255)
+GPU PROFILE (total 62.43ms): 
+	-Frame Begin: 0.05186667044957ms
+	-Prepare Render Frame: 0.05273333390554ms
+	-Update Occlusion Buffer: 0.04253333012263ms
+	-Update Visibility Dependencies: 0.04579999844233ms
+	-Cull 3D Scene: 0.04133333762487ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.84819978078206ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.84493319193522ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.82919966379801ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.82053318023682ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.83006642659505ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.84500020345052ms
+	-Render 3D Scene: 0.04833333094915ms
+	-Prepare 3D Scene: 0.04366666873296ms
+	-Setup 3D Scene: 0.05526666243871ms
+	-Render Depth Pre-Pass: 0.45473337173462ms
+	-Process Pre Opaque Compositor Effects: 0.04426666895549ms
+	-Setup Shadows: 0.04300000270208ms
+	-Render OmniLight Shadows: 40.0889973958333ms
+	-Pre Opaque Render: 0.4838667233785ms
+	-Render 3D Cluster Elements: 2.24573338826497ms
+	-Pack 3D Cluster Elements: 0.10013333161672ms
+	-Update Volumetric Fog: 0.04806666771571ms
+	-Render Opaque Pass: 4.03686650594075ms
+	-Process Post Opaque Compositor Effects: 0.0532666683197ms
+	-Process Post Sky Compositor Effects: 0.04659999608994ms
+	-Copy Depth Texture: 0.0545333425204ms
+	-Process Pre Transparent Compositor Effects: 0.04539999961853ms
+	-Render 3D Transparent Pass: 0.06726667086283ms
+	-Resolve: 0.05306666294734ms
+	-Process Post Transparent Compositor Effects: 0.04519999424616ms
+	-Tonemap: 0.44179995854696ms
+	-Depth of Field: 4.20946680704753ms
+	-SMAA: 1.71453323364258ms
+	-Cull 2D Lights: 0.04620000123978ms
+	-Cull CanvasItem Tree: 0.28540007273356ms
+	-Render CanvasItems: 0.99339993794759ms
+GPU PROFILE (total 27.185ms): 
+	-Frame Begin: 0.05923529933481ms
+	-Prepare Render Frame: 0.05223529829698ms
+	-Update Occlusion Buffer: 0.04082352974836ms
+	-Update Visibility Dependencies: 0.0420294158599ms
+	-Cull 3D Scene: 0.04552941111957ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.27267649594475ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.26944109972786ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.25141177457922ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.25864702112534ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25867650088142ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25252939673031ms
+	-Render 3D Scene: 0.03817647344926ms
+	-Prepare 3D Scene: 0.039470595472ms
+	-Setup 3D Scene: 0.0471764627625ms
+	-Render Depth Pre-Pass: 0.41882352267995ms
+	-Process Pre Opaque Compositor Effects: 0.05102940517313ms
+	-Setup Shadows: 0.04394117173027ms
+	-Render OmniLight Shadows: 10.0259991814108ms
+	-Pre Opaque Render: 0.4679999071009ms
+	-Render 3D Cluster Elements: 2.19394077974207ms
+	-Pack 3D Cluster Elements: 0.10188234553618ms
+	-Update Volumetric Fog: 0.04308823276969ms
+	-Render Opaque Pass: 3.93429430793313ms
+	-Process Post Opaque Compositor Effects: 0.05750000476837ms
+	-Process Post Sky Compositor Effects: 0.05032352840199ms
+	-Copy Depth Texture: 0.049176475581ms
+	-Process Pre Transparent Compositor Effects: 0.04455882661483ms
+	-Render 3D Transparent Pass: 0.06341176874497ms
+	-Resolve: 0.04755881954642ms
+	-Process Post Transparent Compositor Effects: 0.04564706016989ms
+	-Tonemap: 0.43976478015675ms
+	-Depth of Field: 4.16914726706112ms
+	-SMAA: 1.71920596852022ms
+	-Cull 2D Lights: 0.0495588183403ms
+	-Cull CanvasItem Tree: 0.28779405706069ms
+	-Render CanvasItems: 0.9878235985251ms
+GPU PROFILE (total 27.917ms): 
+	-Frame Begin: 0.05196969798117ms
+	-Prepare Render Frame: 0.05139394239946ms
+	-Update Occlusion Buffer: 0.04218181696805ms
+	-Update Visibility Dependencies: 0.04260606115515ms
+	-Cull 3D Scene: 0.04336363980264ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.2742423433246ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.27048483761874ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.25981825048273ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.27093933567856ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.26348481033788ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25996974020293ms
+	-Render 3D Scene: 0.04012120492531ms
+	-Prepare 3D Scene: 0.03833333289985ms
+	-Setup 3D Scene: 0.05248485911976ms
+	-Render Depth Pre-Pass: 0.42939394170588ms
+	-Process Pre Opaque Compositor Effects: 0.05081817959294ms
+	-Setup Shadows: 0.04578787630255ms
+	-Render OmniLight Shadows: 9.23169685132576ms
+	-Pre Opaque Render: 0.47506063634699ms
+	-Render 3D Cluster Elements: 2.17503033262311ms
+	-Pack 3D Cluster Elements: 0.10103030638261ms
+	-Update Volumetric Fog: 0.04124242247957ms
+	-Render Opaque Pass: 3.94051522919626ms
+	-Process Post Opaque Compositor Effects: 0.0509393973784ms
+	-Process Post Sky Compositor Effects: 0.04766666889191ms
+	-Copy Depth Texture: 0.04630303021633ms
+	-Process Pre Transparent Compositor Effects: 0.04409091400378ms
+	-Render 3D Transparent Pass: 0.0579696893692ms
+	-Resolve: 0.04581818436131ms
+	-Process Post Transparent Compositor Effects: 0.04993939038479ms
+	-Tonemap: 0.45303029725046ms
+	-Depth of Field: 4.23084837017637ms
+	-SMAA: 1.72757570671313ms
+	-Cull 2D Lights: 0.05021212317727ms
+	-Cull CanvasItem Tree: 0.29006047682329ms
+	-Render CanvasItems: 0.99063618977865ms
+GPU PROFILE (total 27.085ms): 
+	-Frame Begin: 0.05867646722233ms
+	-Prepare Render Frame: 0.05094117627424ms
+	-Update Occlusion Buffer: 0.04123529616524ms
+	-Update Visibility Dependencies: 0.04491176675348ms
+	-Cull 3D Scene: 0.04320587831385ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.25620586731855ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.2524411538068ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.2551765722387ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.24485293556662ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25094113630407ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.24335297416238ms
+	-Render 3D Scene: 0.04291176094728ms
+	-Prepare 3D Scene: 0.04250000154271ms
+	-Setup 3D Scene: 0.04832352610195ms
+	-Render Depth Pre-Pass: 1.29750004936667ms
+	-Process Pre Opaque Compositor Effects: 0.05082352371777ms
+	-Setup Shadows: 0.04291176094728ms
+	-Render OmniLight Shadows: 8.39985207950368ms
+	-Pre Opaque Render: 0.47758820477654ms
+	-Render 3D Cluster Elements: 2.20667670754825ms
+	-Pack 3D Cluster Elements: 0.09688234329224ms
+	-Update Volumetric Fog: 0.04229411307503ms
+	-Render Opaque Pass: 3.95876536649816ms
+	-Process Post Opaque Compositor Effects: 0.05408823490143ms
+	-Process Post Sky Compositor Effects: 0.04829411646899ms
+	-Copy Depth Texture: 0.05370588512982ms
+	-Process Pre Transparent Compositor Effects: 0.04814704726724ms
+	-Render 3D Transparent Pass: 0.06670587904313ms
+	-Resolve: 0.04605882658678ms
+	-Process Post Transparent Compositor Effects: 0.04600000030854ms
+	-Tonemap: 0.43273533091826ms
+	-Depth of Field: 4.12511758243336ms
+	-SMAA: 1.7398235096651ms
+	-Cull 2D Lights: 0.050764707958ms
+	-Cull CanvasItem Tree: 0.29482353434843ms
+	-Render CanvasItems: 0.9845885108499ms
+GPU PROFILE (total 27.934ms): 
+	-Frame Begin: 0.05918182026256ms
+	-Prepare Render Frame: 0.05418181419373ms
+	-Update Occlusion Buffer: 0.0434848467509ms
+	-Update Visibility Dependencies: 0.04545454545455ms
+	-Cull 3D Scene: 0.05121211210887ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.28333340269147ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.27372718579841ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.27509076667554ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.26360601367372ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.27072727318966ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.26030306382613ms
+	-Render 3D Scene: 0.04084848273884ms
+	-Prepare 3D Scene: 0.03724242701675ms
+	-Setup 3D Scene: 0.0463333382751ms
+	-Render Depth Pre-Pass: 0.42648480155251ms
+	-Process Pre Opaque Compositor Effects: 0.04830302614154ms
+	-Setup Shadows: 0.04669696995706ms
+	-Render OmniLight Shadows: 9.26866751006155ms
+	-Pre Opaque Render: 0.4744545618693ms
+	-Render 3D Cluster Elements: 2.2130302660393ms
+	-Pack 3D Cluster Elements: 0.09766666816943ms
+	-Update Volumetric Fog: 0.04521212433324ms
+	-Render Opaque Pass: 4.7446367668383ms
+	-Process Post Opaque Compositor Effects: 0.0516060590744ms
+	-Process Post Sky Compositor Effects: 0.04660605661797ms
+	-Copy Depth Texture: 0.05054545402527ms
+	-Process Pre Transparent Compositor Effects: 0.04942424369581ms
+	-Render 3D Transparent Pass: 0.06363636797125ms
+	-Resolve: 0.0491818189621ms
+	-Process Post Transparent Compositor Effects: 0.04530303405993ms
+	-Tonemap: 0.42890912836248ms
+	-Depth of Field: 4.10860604950876ms
+	-SMAA: 1.70463631369851ms
+	-Cull 2D Lights: 0.04569696657585ms
+	-Cull CanvasItem Tree: 0.28533340222908ms
+	-Render CanvasItems: 0.98357553193063ms
+GPU PROFILE (total 27.495ms): 
+	-Frame Begin: 0.05599999778411ms
+	-Prepare Render Frame: 0.05167647319682ms
+	-Update Occlusion Buffer: 0.04523529725916ms
+	-Update Visibility Dependencies: 0.04141176798764ms
+	-Cull 3D Scene: 0.03961764363682ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.26955887850593ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.24732365327723ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.24070582670324ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.24735296473784ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.2560881726882ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.24349995220409ms
+	-Render 3D Scene: 0.04150000389884ms
+	-Prepare 3D Scene: 0.04064706143211ms
+	-Setup 3D Scene: 0.0440882339197ms
+	-Render Depth Pre-Pass: 0.42873531229356ms
+	-Process Pre Opaque Compositor Effects: 0.0458235319923ms
+	-Setup Shadows: 0.04552941813188ms
+	-Render OmniLight Shadows: 8.34708898207721ms
+	-Pre Opaque Render: 0.48591181811164ms
+	-Render 3D Cluster Elements: 2.19579427382525ms
+	-Pack 3D Cluster Elements: 0.09888233857996ms
+	-Update Volumetric Fog: 0.0452058876262ms
+	-Render Opaque Pass: 3.86800025491153ms
+	-Process Post Opaque Compositor Effects: 0.05323528542238ms
+	-Process Post Sky Compositor Effects: 0.04738234421786ms
+	-Copy Depth Texture: 0.04761764582466ms
+	-Process Pre Transparent Compositor Effects: 0.0454117585631ms
+	-Render 3D Transparent Pass: 0.06191176526687ms
+	-Resolve: 0.04476471508251ms
+	-Process Post Transparent Compositor Effects: 0.04044116945828ms
+	-Tonemap: 0.43329398772296ms
+	-Depth of Field: 4.22194177964154ms
+	-SMAA: 1.71700017592486ms
+	-Cull 2D Lights: 0.04529411301893ms
+	-Cull CanvasItem Tree: 0.29173525641946ms
+	-Render CanvasItems: 0.99491209142348ms
+GPU PROFILE (total 27.069ms): 
+	-Frame Begin: 0.05818182049376ms
+	-Prepare Render Frame: 0.0569697004376ms
+	-Update Occlusion Buffer: 0.04430303067872ms
+	-Update Visibility Dependencies: 0.04460605708036ms
+	-Cull 3D Scene: 0.04660606384277ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.26618185910312ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.25636357972116ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.24263633381237ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.2560605135831ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25375750570586ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.24830303770123ms
+	-Render 3D Scene: 0.04263636198911ms
+	-Prepare 3D Scene: 0.04324242562959ms
+	-Setup 3D Scene: 0.04869696949468ms
+	-Render Depth Pre-Pass: 0.42424242424242ms
+	-Process Pre Opaque Compositor Effects: 0.0463333382751ms
+	-Setup Shadows: 0.0455757560152ms
+	-Render OmniLight Shadows: 9.37393928296638ms
+	-Pre Opaque Render: 0.47906054872455ms
+	-Render 3D Cluster Elements: 2.19957594438033ms
+	-Pack 3D Cluster Elements: 0.09912121657169ms
+	-Update Volumetric Fog: 0.04572727824702ms
+	-Render Opaque Pass: 3.98818183667732ms
+	-Process Post Opaque Compositor Effects: 0.05630302790439ms
+	-Process Post Sky Compositor Effects: 0.04403030511105ms
+	-Copy Depth Texture: 0.04500000765829ms
+	-Process Pre Transparent Compositor Effects: 0.04524241432999ms
+	-Render 3D Transparent Pass: 0.06418181188179ms
+	-Resolve: 0.05478788867141ms
+	-Process Post Transparent Compositor Effects: 0.04172727194699ms
+	-Tonemap: 0.43963634606564ms
+	-Depth of Field: 4.18163692589962ms
+	-SMAA: 1.72209086562648ms
+	-Cull 2D Lights: 0.04639393994302ms
+	-Cull CanvasItem Tree: 0.27857569492224ms
+	-Render CanvasItems: 0.99733364220821ms
+  ok    con una scatola che si muove davvero ci prova 3 volte in quattro secondi
+  ok    le particelle non fanno ombra
+RISULTATO: 8 controlli ok, 0 falliti
+GPU PROFILE (total 28.029ms): 
+	-Frame Begin: 0.05527585950391ms
+	-Prepare Render Frame: 0.05082758541765ms
+	-Update Occlusion Buffer: 0.04268965638917ms
+	-Update Visibility Dependencies: 0.04379310690123ms
+	-Cull 3D Scene: 0.04548275470734ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.25937930468855ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.25820686077249ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.25675865699505ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.23524134734581ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25489657500695ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25241379902281ms
+	-Render 3D Scene: 0.04303448364652ms
+	-Prepare 3D Scene: 0.0408620669924ms
+	-Setup 3D Scene: 0.04293103464719ms
+	-Render Depth Pre-Pass: 0.4314138149393ms
+	-Process Pre Opaque Compositor Effects: 0.04672413447808ms
+	-Setup Shadows: 0.04599999559337ms
+	-Render OmniLight Shadows: 8.36665607320851ms
+	-Pre Opaque Render: 0.48151719981226ms
+	-Render 3D Cluster Elements: 2.23593087031924ms
+	-Pack 3D Cluster Elements: 0.10103447683926ms
+	-Update Volumetric Fog: 0.04996551727426ms
+	-Render Opaque Pass: 5.0518614670326ms
+	-Process Post Opaque Compositor Effects: 0.04900000424221ms
+	-Process Post Sky Compositor Effects: 0.04875861776286ms
+	-Copy Depth Texture: 0.04389655590057ms
+	-Process Pre Transparent Compositor Effects: 0.04686206784742ms
+	-Render 3D Transparent Pass: 0.06396552612042ms
+	-Resolve: 0.04362068505123ms
+	-Process Post Transparent Compositor Effects: 0.0466206895894ms
+	-Tonemap: 0.43620691628292ms
+	-Depth of Field: 4.11917245799098ms
+	-SMAA: 1.70096522364123ms
+	-Cull 2D Lights: 0.04648275622006ms
+	-Cull CanvasItem Tree: 0.27693100633292ms
+	-Render CanvasItems: 0.99541414195094ms
+	-Update GPUParticles: 4.52389631600215ms
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+MEMORIA della macchina: al minimo 12644 MB liberi, swap fino a 0 MB
+::endgroup::
+::group::verde    13 s  squadre/tecnica/test_punti_qualita.gd
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_punti_qualita.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+GPU PROFILE (total 22.779ms): 
+	-Frame Begin: 0.02649999968708ms
+	-Prepare Render Frame: 0.2255000025034ms
+	-Cull 3D Scene: 0.01549999974668ms
+	-Setup 3D Scene: 0.07199999690056ms
+	-Render Depth Pre-Pass: 2.82399988174438ms
+	-Process Pre Opaque Compositor Effects: 0.01449999958277ms
+	-Setup Shadows: 0.01250000018626ms
+	-Pre Opaque Render: 0.0109999999404ms
+	-Update Volumetric Fog: 0.01250000018626ms
+	-Render Opaque Pass: 4.10949993133545ms
+	-Process Post Sky Compositor Effects: 0.01350000035018ms
+	-Sub-Surface Scattering: 0.82950001955032ms
+	-Merge Specular: 1.90750002861023ms
+	-Copy Depth Texture: 0.01200000010431ms
+	-Process Pre Transparent Compositor Effects: 0.01750000007451ms
+	-Render 3D Transparent Pass: 0.03150000050664ms
+	-Resolve: 0.01150000002235ms
+	-Process Post Transparent Compositor Effects: 0.01400000043213ms
+	-Tonemap: 0.61349999904633ms
+	-Cull 2D Lights: 0.02600000053644ms
+	-Cull CanvasItem Tree: 0.05400000140071ms
+	-Render CanvasItems: 0.10499999672174ms
+  ok   prima si vede dagli occhi del giocatore
+GPU PROFILE (total 13.357ms): 
+	-Frame Begin: 0.01944738312771ms
+	-Prepare Render Frame: 0.10264478231731ms
+	-Cull 3D Scene: 0.0171842057454ms
+	-Setup 3D Scene: 0.19432884768436ms
+	-Render Depth Pre-Pass: 1.36115857174522ms
+	-Process Pre Opaque Compositor Effects: 0.03097367914099ms
+	-Setup Shadows: 0.02203946207699ms
+	-Pre Opaque Render: 0.01706578543312ms
+	-Update Volumetric Fog: 0.0269736616235ms
+	-Render Opaque Pass: 1.4640662544652ms
+	-Process Post Opaque Compositor Effects: 0.0278552676502ms
+	-Process Post Sky Compositor Effects: 0.0171315764126ms
+	-Sub-Surface Scattering: 0.0218289478829ms
+	-Merge Specular: 0.05019736917395ms
+	-Copy Depth Texture: 0.02992103288048ms
+	-Process Pre Transparent Compositor Effects: 0.02513156282274ms
+	-Render 3D Transparent Pass: 0.10346058795327ms
+	-Resolve: 0.02201314662632ms
+	-Process Post Transparent Compositor Effects: 0.02701313558378ms
+	-Tonemap: 0.45824979480944ms
+	-Cull 2D Lights: 0.01647368073463ms
+	-Cull CanvasItem Tree: 0.14253970196373ms
+	-Render CanvasItems: 2.54684408087479ms
+	-Depth of Field: 4.78421060662521ms
+	-SMAA: 1.42894714757016ms
+GPU PROFILE (total 13.357ms): 
+	-Frame Begin: 0.01900002043298ms
+	-Prepare Render Frame: 0.09799997857276ms
+	-Cull 3D Scene: 0.01699998911391ms
+	-Setup 3D Scene: 0.1949998774427ms
+	-Render Depth Pre-Pass: 1.30400069216464ms
+	-Process Pre Opaque Compositor Effects: 0.03099997753793ms
+	-Setup Shadows: 0.02199998561372ms
+	-Pre Opaque Render: 0.01699998911391ms
+	-Update Volumetric Fog: 0.02699997323625ms
+	-Render Opaque Pass: 1.37400038698886ms
+	-Process Post Opaque Compositor Effects: 0.02800002757539ms
+	-Process Post Sky Compositor Effects: 0.01699998911391ms
+	-Copy Depth Texture: 0.02999997646251ms
+	-Process Pre Transparent Compositor Effects: 0.02499999898545ms
+	-Render 3D Transparent Pass: 0.10400006111632ms
+	-Resolve: 0.02199998561372ms
+	-Process Post Transparent Compositor Effects: 0.02699997323625ms
+	-Tonemap: 0.44799950782289ms
+	-Depth of Field: 4.8479984364611ms
+	-SMAA: 1.44799950782289ms
+	-Cull 2D Lights: 0.01600000198851ms
+	-Cull CanvasItem Tree: 0.14300028821255ms
+	-Render CanvasItems: 2.57800228037733ms
+Qualità automatica: alto ([["alto", 0.0, 0.0, 10.5, true], ["alto", 0.0, 0.0, 10.4, true]])
+  ok   durante la prova si guardano i punti pesanti ["blu", "rosso"]
+  ok   e per gli script la camera è sempre quella del giocatore
+  ok   finita la prova si torna ai suoi occhi
+RISULTATO: tutto bene
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+MEMORIA della macchina: al minimo 12819 MB liberi, swap fino a 0 MB
+::endgroup::
+TEST: 13 verdi, 0 rossi, 7.7 minuti

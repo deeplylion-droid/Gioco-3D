@@ -1,0 +1,2 @@
+brevi: esce 0 in 462 s
+   TEST: 13 verdi, 0 rossi, 7.7 minuti
