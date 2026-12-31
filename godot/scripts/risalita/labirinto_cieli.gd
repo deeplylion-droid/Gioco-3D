@@ -548,9 +548,14 @@ func _luci() -> void:
 
 
 ## In fondo alla colonna D una rossa d'emergenza avvitata al telaio: da J3 è il punto da raggiungere, e lì davanti si gira per J4.
+## Dalle scale non si vede: fa luce solo col giocatore sul palco (il fiume ha già tutte le luci che può avere).
+var _luce_rossa: OmniLight3D
+
+
 func _rossa() -> void:
 	# (di fianco alla luna dipinta, dalla parte dove si gira: la luna diventa rossa e resta intera)
-	PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(-0.44, 2.36, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK)
+	_luce_rossa = PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(-0.44, 2.36, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK)
+	_luce_rossa.visible = false
 
 
 ## Lo sciacquio sotto la griglia, e ogni tanto una quinta che respira, vicino ma mai davanti a te.
@@ -584,6 +589,8 @@ func _process(delta: float) -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p):
 		return
+	if _luce_rossa:
+		_luce_rossa.visible = sul_palco(p)
 	_ascolta(p, delta)
 	if lei == null:
 		for a in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):
