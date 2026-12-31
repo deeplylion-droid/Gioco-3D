@@ -10,7 +10,9 @@ const GUARDA := preload("res://tests/collaudo/fine_guarda.gd")
 const STRADA := preload("res://tests/collaudo/fine_strada.gd")
 ## Quali checkpoint sono di ogni partenza (inizio della chiave).
 const DI := {"sala_buio": ["Gioco/"], "torre": ["SalaTorre/Checkpoint"], "inseguimento": ["SalaTorre/SalaInseguimento/"],
-	"tunnel": ["SalaSottomarino/"], "stazione": ["SalaSottomarino/"], "abisso": ["SalaSottomarino/"], "portello": ["SalaSottomarino/"]}
+	"tunnel": ["SalaSottomarino/"], "stazione": ["SalaSottomarino/"], "abisso": ["SalaSottomarino/"], "portello": ["SalaSottomarino/"],
+	"risalita": ["Tecnici/Logica/Checkpoint/CheckpointT7"], "rapide": ["60_rapide_innesto/"], "fiume": ["Risalita/Fiume/", "Risalita/Infermeria/"],
+	"pozze": ["Risalita/StanzaPozze/"], "camerini": ["Risalita/ZonaQuinte/"], "vasca_show": ["Risalita/ZonaVasca/"], "deposito": ["Risalita/Deposito/"]}
 
 var o: Node
 var a := {}
