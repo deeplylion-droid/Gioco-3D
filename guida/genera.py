@@ -6,13 +6,13 @@ E = html.escape
 
 # id, nome, partenze di F9, immagine, testo dell'immagine, passi, consiglio, se lei arriva, polaroid
 ZONE = [
- ("corridoi", "I corridoi", "Inizio", "interni", "Lo zaino legato col nastro, in fondo allo stanzino.",
+ ("corridoi", "I corridoi", "Inizio", "interni", "Lo zaino, appeso alla rastrelliera gialla in fondo allo stanzino.",
   ["Ti svegli nel corridoio. Seguilo fino agli spogliatoi.",
-   "Nello stanzino con la luce accesa: <b>E</b> sul nastro, poi <b>E</b> sullo zaino.",
+   "Nello stanzino con la luce accesa: <b>E</b> sullo zaino.",
    "Al lavapiedi tieni premuto il <b>clic destro</b>: la tanica si riempie.",
    "Il tornello è chiuso. Getto attraverso il vetro rotto, sul pulsante.",
-   "Dall’altra parte, getto sulla turbina finché la serranda sale. Se resti a secco torna al lavapiedi.",
-   "La serranda si inceppa a metà: accovacciati e passa sotto."],
+   "Dall’altra parte, getto sulla turbina finché la serranda è tutta su. Se resti a secco torna al lavapiedi.",
+   "Passa sotto la serranda: sei nella sala grande."],
   "", "", ["Per terra, dove ti svegli", "Attaccata all’anta dell’armadietto rosso, negli spogliatoi", "Sulla bacheca dello stanzino"]),
  ("sala", "La sala grande", "", "piscina", "Sul fondo della piscina a onde ci sono i cerchi dei giocattoli. Questo è quello blu.",
   ["Vai alla piscina a onde. Dal bordo aspira, girati e spruzza fuori: in quattro taniche è vuota.",
@@ -28,15 +28,15 @@ ZONE = [
    "Fai il pieno e abbassa col getto la leva grande dietro la grata.",
    "Guarda che cosa succede. Poi apri la porta con <b>E</b>."],
   "", "", ["Accanto al monitor"]),
- ("rapide", "Le rapide", "Risalita, Rapide", "rapide", "La roccia chiara e asciutta è tua. Quella scura e bagnata no.",
-  ["Sali le due rampe. Sul pianerottolo c’è una porta tiepida, con una riga di luce sotto: <b>E</b>.",
-   "Cammina solo sulla <b>roccia chiara e asciutta</b>.",
+ ("rapide", "Le rapide", "Risalita, Rapide", "rapide", "La roccia asciutta è tua. Quella che luccica no.",
+  ["Sali le due rampe. Sul pianerottolo c’è una porta tiepida, con una riga rossa di luce sotto: <b>E</b>.",
+   "Cammina solo sulla <b>roccia asciutta</b>. Quella che luccica è bagnata, e lì arriva lei.",
    "Vai di scoglio in scoglio fino all’ultimo e aspetta: arriva un gommone. Sali.",
-   "Al bivio prendi la sporgenza buia col <b>quadrato turchese</b>, non la spiaggia illuminata.",
+   "Al bivio sali sugli <b>scogli alti a destra</b>, non sulla spiaggia con la torcia.",
    "Nella gola aspira le quattro pozze, una dopo l’altra. Una te la riaprono: richiudila.",
    "Vai avanti finché cade il sole. La discesa la fai seduto.",
-   "In cima slaccia la cintura con <b>E</b>, due volte, ed esci dalla porta della terrazza."],
-  "", "Sta nell’acqua, e arriva solo dove la roccia è bagnata. Torna sull’asciutto o su un quadrato turchese.", []),
+   "In cima guarda giù: la fibbia della cintura è in grembo. <b>E</b> due volte, poi esci dalla porta della terrazza."],
+  "", "Sta nell’acqua. Sulla roccia bagnata prima o poi arriva: torna sull’asciutto. Lì viene solo se ti sente: non correre e non spruzzare vicino alle pozze.", []),
  ("fiume", "Il fiume lento", "Fiume lento", "fiume", "Il primo disco a strisce è dritto davanti a te.",
   ["Dal corridoio scendi la scala fino all’imbarco. Siediti sulla ciambella: <b>E</b>.",
    "Primo bivio: getto sul <b>disco a strisce</b>, dritto davanti.",
@@ -50,7 +50,7 @@ ZONE = [
  ("labirinto", "Il labirinto dipinto", "", "labirinto", "A ogni incrocio ci sono dei disegni. Uno mente.",
   ["Quattro incroci: <b>dritto, destra, dritto, destra</b>.",
    "Poi a sinistra e sempre avanti, fino alla porta di servizio."],
-  "Se hai un dubbio bagna i disegni: quello falso scappa. Però il getto lei lo sente. La strada sbagliata ti riporta indietro.", "",
+  "Se hai un dubbio bagna i disegni: quello falso scappa. Dal terzo incrocio vai verso la <b>lampada rossa</b>, e lì gira a destra. La strada sbagliata ti riporta indietro.", "",
   ["All’uscita del labirinto, accanto alla porta di servizio"]),
  ("infermeria", "L’infermeria", "", "infermeria", "Il pannello delle lastre, acceso.",
   ["Getto sull’interruttore: si accende il pannello delle lastre.",
@@ -82,7 +82,7 @@ ZONE = [
    "Salta sugli altri due gommoni e sul palco.",
    "Vai dietro le campane e fai il pieno. Lei canta due note per volta: ripetile col getto.",
    "Per ultima la campana grande in mezzo. Si apre la botola: giù."],
-  "", "", []),
+  "", "Nella vasca non si nuota: se cadi vai a fondo. Con lei in vasca hai tre secondi per arrivare a una scala a pioli: una è sul bordo da cui parti, a sinistra, una sul fianco destro dell’isola.", []),
  ("deposito", "Il deposito dei premi", "Deposito dei premi", "deposito", "Uno ha gli occhi scuri. È lui.",
   ["Al lettore ti rubano la tessera. Giù per lo scivolo dei pacchi.",
    "Sulla parete dei premi il ladro è quello con gli <b>occhi scuri</b>. Guardalo da vicino, distogli lo sguardo e torna a guardarlo.",
@@ -96,7 +96,7 @@ ZONE = [
    "Alla fossa avvicinati piano. Se ti ha già visto, getto in faccia.",
    "Agli acquari, accanto al portone della torre: dalla pedana versa nell’acquario basso un pieno di <b>giallo</b>, uno di <b>blu</b> e un altro di <b>giallo</b>.",
    "L’acqua diventa verde e il portone si apre."],
-  "Se l’acqua viene torbida, getto sulla valvola rossa e ricominci.", "", ["Per terra, davanti all’acquario giallo"]),
+  "Se l’acqua viene torbida, getto sulla valvola rossa e ricominci.", "Quando gira sott’acqua ti sente: cammina. Quando affiora e accende l’occhio ti vede: resta nell’ombra di un giocattolo. La prima volta ride e basta.", ["Per terra, davanti all’acquario giallo"]),
  ("torre", "La torre degli scivoli", "Torre degli scivoli", "torre", "Il secchio gigante: qui si fa il pieno prima del quinto scivolo.",
   ["Fai il pieno prima di entrare.",
    "Sono sei scivoli. Quello giusto ha la <b>luce verde</b>.",
@@ -119,22 +119,23 @@ ZONE = [
    "In fondo al tunnel attraversa l’acqua verso sinistra e sali le scale."],
   "Il pieno si fa dal canale. Se cadi in acqua si passa lo stesso, ma piano.",
   "Finché canta è lontana. Quando smette sta per scattare: girati, getto in faccia. Dopo la stazione non canta più. Una volta te la trovi davanti: getto.", []),
- ("finale", "Il finale", "Il portello, Finale passo per passo", "", "",
-  ["Al portello tieni premuto <b>E</b>.",
-   "Nella scialuppa: <b>E</b>."],
+ ("finale", "Il finale", "Il portello", "", "",
+  ["Passa il portello, girati e premi <b>E</b>. Una volta basta."],
   "Da qui non puoi più sbagliare. Guarda.", "", []),
 ]
 
 COMANDI = [("Cammini", "W A S D", "levetta sinistra"), ("Guardi", "mouse", "levetta destra"), ("Getto", "clic sinistro", "RT"), ("Aspiri", "clic destro", "LT"),
  ("Usi, raccogli", "E", "X"), ("Corri", "Shift", "levetta sinistra premuta"), ("Ti accovacci", "Ctrl", "B"), ("Salti", "Spazio", "A"),
- ("Copri la luce", "F", "LB"), ("Guardi dietro", "Q", "levetta destra premuta"), ("Pausa", "Esc", "Start")]
+ ("Pausa", "Esc", "Start")]
 
-GUAI = [("Nello spot si sente e non si vede niente", "Era un difetto fino alla 0.8.1. Nella 0.8.2 si vede. Per saltarlo tieni premuto un tasto qualunque per un secondo."),
+GUAI = [("Nello spot si sente e non si vede niente", "Era un difetto fino alla 0.8.1, adesso si vede. Per saltarlo tieni premuto un tasto qualunque per un secondo."),
  ("Il primo caricamento è lungo", "La prima volta il gioco prepara i materiali per la tua scheda video. Le volte dopo è più corto."),
  ("Il gioco si è chiuso di colpo", "Riaprilo: nel titolo ti propone l’avvio sicuro, con la qualità bassa."),
- ("Va a scatti", "In Opzioni, scheda Immagine, scendi di un gradino con la Qualità: per esempio da Alto a Medio. Con F3 vedi i fotogrammi al secondo."),
- ("Non sai dove andare", "Fermati un attimo. Dopo poco più di un minuto la nave comincia ad aiutarti da sola."),
- ("Vuoi ripartire da una zona", "Nel titolo premi F9 e scegli. Il nome da cercare è scritto sotto ogni zona di questa guida.")]
+ ("Va a scatti", "In Opzioni, in alto, scendi di un gradino col Preset: per esempio da Alto a Medio. Con F3 vedi i fotogrammi al secondo."),
+ ("Non sai dove andare", "Guarda in questa guida a che passo sei, oppure nel titolo premi F9 e riparti dalla zona."),
+ ("Vuoi ripartire da una zona", "Nel titolo premi F9 e scegli. Il nome da cercare è scritto sotto ogni zona di questa guida."),
+ ("Ti ha preso", "Riparti dall’ultimo posto salvato, quasi sempre nella stanza dove eri. La scena la salti tenendo premuto Spazio, e dalla seconda volta di fila dura un secondo."),
+ ("Hai una partita della 0.8", "Vale ancora: nel titolo scegli Continua.")]
 
 
 def freccia(g):
@@ -208,13 +209,13 @@ assert n_foto == 16, n_foto
 
 SEGNI = '''<ul class="segni">
 <li><svg viewBox="0 0 80 80" aria-hidden="true"><defs><clipPath id="t"><circle cx="40" cy="40" r="32"/></clipPath></defs><circle cx="40" cy="40" r="32" fill="#f4ead2"/><g clip-path="url(#t)" fill="#e4452e"><path d="M40 40 40 0 80 0z"/><path d="M40 40 80 40 80 80z"/><path d="M40 40 40 80 0 80z"/><path d="M40 40 0 40 0 0z"/></g><circle cx="40" cy="40" r="9" fill="#f4ead2"/><circle cx="40" cy="40" r="32" fill="none" stroke="#7a1f14" stroke-width="3"/></svg><p><b>Bianco e rosso a strisce</b>Ci va il getto: un disco, una boa, una paletta.</p></li>
-<li><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="8" width="64" height="64" rx="7" fill="#38c6b9"/><path d="M8 58h64v7a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7z" fill="#1f8f87"/><circle cx="29" cy="34" r="4.5" fill="#0c2326"/><circle cx="51" cy="34" r="4.5" fill="#0c2326"/><path d="M27 46q13 11 26 0" fill="none" stroke="#0c2326" stroke-width="4" stroke-linecap="round"/></svg><p><b>Turchese</b>Un quadrato con la faccina, o una croce per terra: lì sei al sicuro.</p></li>
+<li><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="8" width="64" height="64" rx="7" fill="#38c6b9"/><path d="M8 58h64v7a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7z" fill="#1f8f87"/><circle cx="29" cy="34" r="4.5" fill="#0c2326"/><circle cx="51" cy="34" r="4.5" fill="#0c2326"/><path d="M27 46q13 11 26 0" fill="none" stroke="#0c2326" stroke-width="4" stroke-linecap="round"/></svg><p><b>Turchese</b>Una croce per terra, nel teatro: lì sei al sicuro. Il quadratino con la faccina è la firma di chi ti aiuta coi disegni.</p></li>
 <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M26 60h28l-3 12H29z" fill="#5b6b62"/><circle cx="40" cy="36" r="26" fill="#2f9d4d"/><circle cx="40" cy="36" r="17" fill="#7df08f"/><circle cx="33" cy="29" r="5" fill="#e6ffe9"/></svg><p><b>Luce verde</b>La strada è quella: cartelli, scivoli, paratie.</p></li>
 <li><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 40Q40 12 68 40 40 68 12 40z" fill="#f4ead2"/><circle cx="40" cy="40" r="14" fill="#ff6fae"/><circle cx="40" cy="40" r="6" fill="#3a0f24"/><circle cx="45" cy="35" r="3" fill="#fff"/></svg><p><b>Lei</b>Quando smette di cantare sta arrivando: via dall’acqua. Se ti è addosso, getto in faccia.</p></li>
 </ul>'''
 
-SENTE = [("Accovacciato", 5), ("Tanica coperta con F", 8), ("Cammini sull’asciutto", 15), ("Cammini sul bagnato", 30), ("Aspiri", 35), ("Corri sull’asciutto", 45), ("Getto", 50),
- ("Salti", 60), ("Corri sul bagnato", 70), ("Tanica piena, al buio", 85), ("Getto sul metallo", 90)]
+SENTE = [("Accovacciato", 5), ("Cammini sull’asciutto", 15), ("Cammini sul bagnato", 30), ("Aspiri", 35), ("Corri sull’asciutto", 45), ("Getto", 50),
+ ("Salti", 60), ("Corri sul bagnato", 70), ("Getto sul metallo", 90)]
 BARRE = '<ul class="barre">' + "".join(f'<li><span>{a}</span><div class="{"viene" if v >= 50 else "gira" if v >= 20 else "niente"}{" dentro-n" if v >= 50 else ""}"><i style="width:{v}%"></i><b>{v}</b></div></li>' for a, v in SENTE) + '</ul>'
 
 CSS = '''
@@ -309,15 +310,15 @@ pagina = f'''<!DOCTYPE html>
 <style>{CSS}</style></head><body>
 <header class="testa"><img src="copertina.jpg" alt="La sala grande vista dalla soglia: la cupola rotta, la statua di Jilly al centro." width="1280" height="720"><div>
 <h1>Guida al capitolo 1</h1>
-<p>Tutti i passi, zona per zona, per la 0.8.1 e la 0.8.2. Tocca un passo quando l’hai fatto: la pagina si ricorda dove sei.</p>
+<p>Tutti i passi, zona per zona, per la 0.9.0. Tocca un passo quando l’hai fatto: la pagina si ricorda dove sei.</p>
 <p>Gli spaventi non te li racconto. Dove serve sapere come difenderti, lo trovi chiuso sotto «Se lei arriva».</p></div></header>
 <nav aria-label="Zone"><select id="vai" aria-label="Vai alla zona">{"".join(scelte)}</select><button id="riprendi" type="button">Dov’ero rimasto</button></nav>
 <div class="fascia chiara"><div class="dentro due"><div><h2>I comandi</h2><table><thead><tr><th>Cosa fai</th><th>Tastiera e mouse</th><th>Joypad</th></tr></thead><tbody>{righe}</tbody></table></div>
 <div><h2>I segni</h2>{SEGNI}</div></div></div>
 <div class="fascia"><div class="dentro"><h2>Che cosa sente lei</h2>
-<p class="sotto">Ogni cosa che fai si sente. <b class="a1">Fino a 20 non ti nota</b>, <b class="a2">da 20 si gira</b>, <b class="a3">da 50 viene</b>. Entro quattro metri ti sente in pieno, oltre i sedici per niente.</p>
+<p class="sotto">Ti sente solo in tre posti: <b>nelle rapide, nella sala al buio e al deposito, mentre conta</b>. Lì ogni cosa che fai si sente. <b class="a1">Fino a 20 non ti nota</b>, <b class="a2">da 20 si gira</b>, <b class="a3">da 50 viene</b>. Entro quattro metri ti sente in pieno, oltre i sedici per niente.</p>
 {BARRE}
-<p class="sotto">Dopo la sala pompe l’acqua che porti è la tua luce: più ne hai, più vedi, e più ti vede lei. Tieni premuto <b>F</b> per coprirla.</p></div></div>
+<p class="sotto">Nelle altre zone conta dove stai: lontano dal bordo dell’acqua non ti prende.</p></div></div>
 <main>{"".join(corpo)}</main>
 <div class="fascia chiara"><div class="dentro"><h2>Le Polaroid</h2><p id="conto" style="margin-top:12px">Sono sedici. Tocca un numero per andare alla sua zona.</p><div class="album">{"".join(griglia)}</div></div></div>
 <div class="fascia"><div class="dentro"><h2>Se qualcosa non va</h2><dl>{guai}</dl></div></div>

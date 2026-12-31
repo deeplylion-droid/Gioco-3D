@@ -1379,3 +1379,15 @@ Alla ripartenza, nell'ordine:
 - **Trappola**: le copie locali non avevano le luci cotte nuove degli interni e gli scatti uscivano 0,3 stop più scuri: ora stanno in `corse/misto/su` per tutti.
 - Mancano: sala in due età, stanze (seconda consegna), luce (corridoio, cabine, infermeria, polvere), Jilly, titolo e caricamenti, materiali leggeri, scena (secondo commit). Poi CI intera, candidata con Vulkan, collaudo con `note/COLLAUDO.md`, Release 0.9.0.
 
+### 31 dicembre, 04:30 UTC — quasi tutto dentro, collaudo in corso
+
+- `lavoro/misto` = 8ec0abd20f. Entrate dopo le 02:25: sala in due età, stanze (due consegne), luce secondo giro (corridoio rosso con nebbia e vapore, cabine, infermeria, pozze), Jilly della 0.6.1 sulle ossa nuove (65 MB di memoria video contro 126), regole (via braccio e spalla in «CAM 3», via «[scena di morte provvisoria]»), titolo e caricamenti (1827af3996).
+- **Due blocchi per sempre trovati e corretti nei caricamenti**: chi premeva «Nuova partita» subito e saltava lo spot (il principale e un thread si aspettavano a vicenda); due thread del pool che leggono insieme una scena e uno script che la precarica (solo con 7 thread o più: la CI ne ha 4 e non lo vede). Adesso gli script li compila un thread solo. Robustezza: 96 partite su 96 con 12 e 16 thread (`tools/ci/robustezza.sh`).
+- **Tempi, stessa macchina alternata con la 0.6.1**: titolo 3,1 s contro 1,9; «Nuova partita» nel caso peggiore 13,4 contro 9,75. Tutto negli script (270 contro 95 per aprire la sala). Il taglio è su `lavoro/z-prestazioni8-script`, entra se è verde entro le 05:45.
+- **Memoria video** (prova Vulkan, preset basso): fiume 2.299 MB contro 4.137 della 0.6.1, torre 1.979 contro 3.184, tunnel 1.866 contro 2.923.
+- Secondo giro intero (52885571223) e terzo (52894025651 su f10f94427): il terzo ha due soli rossi, test_menu (corretto) e un campione della risalita (da rigenerare per ultimo).
+- **Prova Vulkan**: fiume e primo avvio finivano la memoria dei runner (llvmpipe compila le pipeline in RAM): swap da 60 GB e MALLOC_ARENA_MAX=1.
+- **Collaudo** (due squadre nuove, `note/COLLAUDO.md`): corretti paperella e vetri della torre, ciabattine delle rapide, pila di ciambelle, scarico del lavandino, teglia del teatro, sedili della tribuna, parapetto della vasca, lampade rosse che giravano prima del fiume (tornano ferme).
+- **Guida**: testi pronti per la 0.9.0 in `scratchpad/guida90` (elenco in `note/GUIDA_090.md`), mancano le immagini. **Pagina «Le ultime scelte»**: `scratchpad/pagina_sc`, mancano i filmati dello squalo.
+- **Lo squalo nuovo non entra nella 0.9.0**: prima l'autore vede i filmati.
+
