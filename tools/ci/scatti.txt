@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52840081145
+sala | | scatti_sala.gd | {} v061 m_medusa_occhio,occhio_vicino,b_vasca_3m alto_smaa
+bimbi | | scatti_tappa8.gd | {} v061 t8_scivola
+oblo | | scatti_oblo_lei.gd | {} ObloPersonale
+condotte | | scatti_inseguimento.gd | {} 2_lei_ti_raggiunge,4b_grata_vicino,8b_lei_vasca_2
+memoria | | script | _tanti.gd "run.gd res://tests/_memoria_lei.gd res://tests/_lei_sola.tscn" "run.gd res://tests/_memoria_lei.gd res://scenes/ui/menu_principale.tscn"
+inviti | | scatti_schermate.gd | {} inviti:res://scenes/interni/interni.tscn
