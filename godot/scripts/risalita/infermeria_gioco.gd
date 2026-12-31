@@ -546,6 +546,26 @@ func _arredi() -> void:
 	var ba := _box_di(arm)
 	_forma(Vector3(ba.size.x, ba.end.y, ba.size.z), Vector3(ba.get_center().x, ba.end.y * 0.5, ba.get_center().z))   # fino a terra
 	_forma_di(_metti("lavandino", Vector3(-0.6, 0.32, L), 180.0))
+	_scarico_lavandino(Vector3(-0.6, 0.415, L - 0.255))
+
+
+## Dal sifone del lavandino ([param da], il suo asse) al muro, con la rosetta: prima lo scarico finiva per aria, a 32 cm da terra.
+func _scarico_lavandino(da: Vector3) -> void:
+	var m := _colore(Color(0.46, 0.47, 0.46), 0.85, 0.38)
+	for t: Array in [["ScaricoLavandino", 0.019, L - da.z, (da.z + L) * 0.5], ["RosettaScarico", 0.042, 0.012, L - 0.006]]:
+		var c := CylinderMesh.new()
+		c.top_radius = t[1]
+		c.bottom_radius = t[1]
+		c.height = t[2]
+		c.radial_segments = 14
+		c.rings = 1
+		c.material = m
+		var mi := MeshInstance3D.new()
+		mi.name = t[0]
+		mi.mesh = c
+		mi.rotation.x = PI * 0.5
+		mi.position = Vector3(da.x, da.y, t[3])
+		add_child(mi)
 
 
 ## Il negatoscopio sul muro nord sopra la scrivania (modello Meshy, pannello e lastra della logica) e

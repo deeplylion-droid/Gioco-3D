@@ -124,7 +124,8 @@ func _rapide() -> void:
 		var b := Vista.ingombro(n)
 		n.scale *= 0.17 / maxf(b.size.x, maxf(b.size.z, 0.001))
 		var su := u.normal as Vector3
-		n.global_basis = Basis.looking_at((dir - su * dir.dot(su)).normalized(), su).rotated(su, PI + sin(k * 2.7) * 0.08) * Basis.from_scale(n.scale)
+		# (il modello è lungo in X, con la punta verso -X: un giro di tre quarti la porta verso l'acqua)
+		n.global_basis = Basis.looking_at((dir - su * dir.dot(su)).normalized(), su).rotated(su, PI * 1.5 + sin(k * 2.7) * 0.08) * Basis.from_scale(n.scale)
 		n.global_position = Vector3.ZERO
 		b = Vista.ingombro(n)
 		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y + 0.002, b.get_center().z)
