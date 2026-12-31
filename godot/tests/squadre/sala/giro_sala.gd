@@ -5,6 +5,7 @@ extends Node
 ## Uso, su GitHub (tools/ci/scatti.txt): giro || squadre/sala/giro_sala.gd | {} luce,buio
 ## Opzioni: preset=alto_smaa · passo=2.5 · da=0 a=99 (quali scatti) · disegni=14 (fotogrammi disegnati per scatto) · scala=1 (quella del 3D)
 ## · respiro=no (al buio la cupola resta fra un respiro e l'altro: per misurare quanto è buia la stanza)
+## · ambiente=1 (quante volte la luce ambiente, al buio)
 ## Una macchina di GitHub fa una decina di scatti nella sua ora: la passeggiata si divide in più righe con da= e a=.
 
 ## [dove (piedi), che cosa guarda]: la strada di chi entra, gira attorno alla vasca, costeggia la piscina, scende, va dai bimbi.
@@ -19,7 +20,7 @@ const LUCE := [
 const BUIO := [
 	[Vector3(-15.0, 0, 19.0), Vector3(-18.0, 0.8, 9.0)], [Vector3(-17.0, 0, 13.0), Vector3(-6.0, 2.4, 2.0)], [Vector3(-17.2, 0, 7.0), Vector3(-14.0, 1.2, -10.0)],
 	[Vector3(-17.0, 0, 0.0), Vector3(-13.6, 0.6, -9.0)], [Vector3(-16.2, 0, -5.6), Vector3(-13.6, -0.6, -8.0)], [Vector3(-8.4, 0, -12.6), Vector3(4.0, 3.0, 2.0)],
-	[Vector3(1.0, -0.1, -12.6), Vector3(6.0, 1.6, -22.0)], [Vector3(12.0, 0, -12.0), Vector3(19.8, 2.4, -15.0)], [Vector3(0.0, 0, 18.4), Vector3(0.0, 2.4, 4.0)],
+	[Vector3(1.0, -0.1, -12.6), Vector3(6.0, 1.6, -22.0)], [Vector3(12.0, 0, -12.0), Vector3(19.8, 2.4, -15.0)], [Vector3(0.0, 0, 17.0), Vector3(0.0, 2.2, 4.0)],
 ]
 const PASSO := 2.5
 
@@ -99,6 +100,8 @@ func _run() -> void:
 		var campana := livello.get_node_or_null(^"Gioco/Campana")
 		if campana and _opz("respiro", "si") == "no":
 			campana.call(&"comanda", &"fuori")
+		if _opz("ambiente", "1") != "1":
+			p.get_world_3d().environment.ambient_light_energy *= float(_opz("ambiente", "1"))
 		await _cammina("buio", BUIO)
 	print("GIRO: %d scatti in %s" % [_n, _dove])
 	get_tree().quit()
