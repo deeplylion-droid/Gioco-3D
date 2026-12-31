@@ -212,7 +212,7 @@ static func _sul_sedile(s: Dictionary) -> float:
 		var q := b * Vector3(x, _conca(x), 0.0)
 		if absf(q.x) <= ArredoShow.GUSCIO_LARGO:
 			su = maxf(su, ArredoShow.quota_sedile(q.x, q.z + AVANTI) - q.y)
-	return su - 0.001
+	return su + 0.0005
 
 
 static func _basi(s: Dictionary) -> Basis:
