@@ -74,25 +74,28 @@
     "vicina": 1.0
    }
   },
-  "spenta": {
-   "Campana": {
-    "chiama:comanda": "fuori"
-   }
-  },
   "b6": {
    "RossaBassa*": {
     "light_energy": "x0.6"
-   },
-   "Campana": {
-    "rosa_forza": 0.45
    }
   },
   "b4": {
    "RossaBassa*": {
     "light_energy": "x0.4"
-   },
+   }
+  },
+  "piena": {
    "Campana": {
-    "rosa_forza": 0.3
+    "chiama:comanda": "sotto"
+   }
+  },
+  "piena6": {
+   "Campana": {
+    "chiama:comanda": "sotto",
+    "rosa_forza": 0.4
+   },
+   "RossaBassa*": {
+    "light_energy": "x0.6"
    }
   }
  },
