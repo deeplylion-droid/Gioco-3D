@@ -23,14 +23,11 @@ static func crea(con_cielo_in_tempesta := true) -> Environment:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.05, 0.06, 0.08)
 	env.ambient_light_energy = 0.6
-	# I riflessi vengono dalle ReflectionProbe e da SSR, non dal cielo.
+	# I riflessi vengono dalle ReflectionProbe, non dal cielo. Niente riflessi a schermo (SSR): le lampade rosse facevano macchie rosse per terra, sui bordi
+	# delle vasche e sui paletti, come se fossero bagnati (l'autore, 31 dicembre: «quei riflessi, levali e basta»). L'acqua i suoi se li fa da sola.
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.tonemap_exposure = 1.4
-	env.ssr_enabled = true
-	env.ssr_fade_in = 0.1
-	env.ssr_fade_out = 2.0
-	env.ssr_depth_tolerance = 0.3
 	env.ssao_enabled = true
 	env.ssao_radius = 1.2
 	env.ssao_intensity = 2.2

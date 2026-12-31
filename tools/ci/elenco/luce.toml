@@ -1,3 +1,7 @@
 [[test]]
 nome = "La tempesta sola e il lumino da notte"
 file = "test_tempesta.gd"
+
+[[test]]
+nome = "Niente riflessi d'acqua finti dove l'acqua non c'è (richiesta dell'autore, 31 dicembre)"
+file = "squadre/luce/test_niente_riflessi_finti.gd"

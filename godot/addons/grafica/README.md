@@ -46,7 +46,7 @@ torcia.batteria_attiva = false # batteria pronta ma spenta: scelta di design ape
 ### 5. Environment della zona
 
 ```gdscript
-$WorldEnvironment.environment = AmbienteHorror.crea()   # AgX, nebbia volumetrica, SSR/SSAO/SSIL
+$WorldEnvironment.environment = AmbienteHorror.crea()   # AgX, nebbia volumetrica, SSAO/SSIL (niente SSR: vedi ambiente_horror.gd)
 ```
 L'autoload accende e spegne gli effetti secondo le opzioni, ma non cambia i valori artistici. Consigliati per ogni zona: un `VoxelGI` (bake nell'editor, è la GI scelta per Alto/Ultra) e una `ReflectionProbe` in modalità interno.
 
