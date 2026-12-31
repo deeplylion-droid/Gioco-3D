@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] _scrivi (res://addons/acqua/scripts/lingua_acqua.gd:287)
+       [1] _process (res://addons/acqua/scripts/lingua_acqua.gd:106)
+PARTITA corsa -: premuto dopo 0 ms, si gioca dopo 6203 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; di corsa nella sala pompe in 6226 ms, fotogramma più lungo 48 ms, in sottofondo niente (partito a sottofondo finito)
+SI CHIUDE
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

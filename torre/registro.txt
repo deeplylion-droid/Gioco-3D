@@ -1,0 +1,100 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+PROVA: preset basso
+PROVA: parto da torre -> true
+PROVA t=70 scena=Caricamento caricamenti=true pos=- fotogrammi=103 dall_arrivo=0 picco_video=595 MB video=595 MB texture=377 MB buffer=26 MB oggetti=4929 fps=22 pipeline=3/92/40/0/15
+PROVA t=75 scena=Caricamento caricamenti=true pos=- fotogrammi=220 dall_arrivo=0 picco_video=607 MB video=607 MB texture=388 MB buffer=27 MB oggetti=4933 fps=24 pipeline=3/99/40/0/15
+PROVA t=80 scena=Caricamento caricamenti=true pos=- fotogrammi=340 dall_arrivo=0 picco_video=607 MB video=607 MB texture=388 MB buffer=27 MB oggetti=4935 fps=25 pipeline=3/99/40/0/15
+PROVA t=85 scena=Caricamento caricamenti=true pos=- fotogrammi=464 dall_arrivo=0 picco_video=607 MB video=607 MB texture=388 MB buffer=27 MB oggetti=4933 fps=25 pipeline=3/99/40/0/15
+PROVA t=90 scena=Caricamento caricamenti=true pos=- fotogrammi=585 dall_arrivo=0 picco_video=607 MB video=607 MB texture=388 MB buffer=27 MB oggetti=4935 fps=25 pipeline=3/99/40/0/15
+PROVA t=95 scena=Caricamento caricamenti=true pos=- fotogrammi=706 dall_arrivo=0 picco_video=607 MB video=607 MB texture=388 MB buffer=27 MB oggetti=4933 fps=26 pipeline=3/99/40/0/15
+PROVA t=100 scena=Caricamento caricamenti=true pos=- fotogrammi=821 dall_arrivo=0 picco_video=608 MB video=608 MB texture=388 MB buffer=28 MB oggetti=4989 fps=25 pipeline=3/106/40/0/15
+PROVA t=105 scena=Caricamento caricamenti=true pos=- fotogrammi=943 dall_arrivo=0 picco_video=608 MB video=608 MB texture=388 MB buffer=28 MB oggetti=4988 fps=25 pipeline=3/106/40/0/15
+PROVA t=110 scena=Caricamento caricamenti=true pos=- fotogrammi=1068 dall_arrivo=0 picco_video=608 MB video=608 MB texture=388 MB buffer=28 MB oggetti=4988 fps=25 pipeline=3/106/40/0/15
+PROVA t=115 scena=Caricamento caricamenti=true pos=- fotogrammi=1181 dall_arrivo=0 picco_video=608 MB video=608 MB texture=388 MB buffer=28 MB oggetti=5018 fps=24 pipeline=3/106/40/0/15
+PROVA t=120 scena=Caricamento caricamenti=true pos=- fotogrammi=1303 dall_arrivo=0 picco_video=608 MB video=608 MB texture=388 MB buffer=28 MB oggetti=5018 fps=25 pipeline=3/106/40/0/15
+PROVA t=125 scena=Caricamento caricamenti=true pos=- fotogrammi=1424 dall_arrivo=0 picco_video=608 MB video=608 MB texture=388 MB buffer=28 MB oggetti=5019 fps=24 pipeline=3/106/40/0/15
+PROVA t=131 scena=Caricamento caricamenti=true pos=- fotogrammi=1549 dall_arrivo=0 picco_video=643 MB video=643 MB texture=418 MB buffer=33 MB oggetti=5236 fps=22 pipeline=3/127/40/0/15
+PROVA t=136 scena=Caricamento caricamenti=true pos=- fotogrammi=1656 dall_arrivo=0 picco_video=694 MB video=694 MB texture=450 MB buffer=52 MB oggetti=5467 fps=22 pipeline=3/156/40/0/15
+PROVA t=143 scena=Caricamento caricamenti=true pos=- fotogrammi=1767 dall_arrivo=0 picco_video=796 MB video=796 MB texture=545 MB buffer=58 MB oggetti=5956 fps=17 pipeline=3/180/40/0/15
+PROVA t=149 scena=Caricamento caricamenti=true pos=- fotogrammi=1887 dall_arrivo=0 picco_video=857 MB video=857 MB texture=577 MB buffer=88 MB oggetti=6342 fps=26 pipeline=3/205/40/0/15
+PROVA t=156 scena=Caricamento caricamenti=true pos=- fotogrammi=2011 dall_arrivo=0 picco_video=1002 MB video=1002 MB texture=708 MB buffer=102 MB oggetti=6981 fps=25 pipeline=3/247/40/0/15
+PROVA t=164 scena=Caricamento caricamenti=true pos=- fotogrammi=2132 dall_arrivo=0 picco_video=1069 MB video=1069 MB texture=764 MB buffer=113 MB oggetti=7230 fps=25 pipeline=3/279/40/0/15
+PROVA t=169 scena=Caricamento caricamenti=true pos=- fotogrammi=2271 dall_arrivo=0 picco_video=1329 MB video=1329 MB texture=969 MB buffer=168 MB oggetti=8100 fps=28 pipeline=3/314/40/0/15
+PROVA t=178 scena=Caricamento caricamenti=true pos=- fotogrammi=2392 dall_arrivo=0 picco_video=1365 MB video=1365 MB texture=996 MB buffer=176 MB oggetti=8186 fps=20 pipeline=3/335/40/0/15
+PROVA t=187 scena=Caricamento caricamenti=false pos=- fotogrammi=2556 dall_arrivo=0 picco_video=1434 MB video=1434 MB texture=1059 MB buffer=183 MB oggetti=8406 fps=42 pipeline=3/356/40/0/15
+PROVA: ARRIVATO a 338 s, giocatore a (4.8, 0.0, 39.6)
+PROVA t=338 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=2574 dall_arrivo=0 picco_video=1641 MB video=1641 MB texture=1210 MB buffer=239 MB oggetti=15667 fps=1 pipeline=4/388/430/0/15
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:386)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:59)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:701)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] svuota (res://scripts/game/coda_sala.gd:190)
+         [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+PROVA t=1017 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2585 dall_arrivo=11 picco_video=1907 MB video=1852 MB texture=1362 MB buffer=279 MB oggetti=18659 fps=1 pipeline=6/388/676/0/715 carica=[assets/ambiente/sottomarino/materiali_campione.tres, assets/storia_disegni/disegno_dz.jpg, in fila: assets/fiume_lento/corallo.glb, in fila: assets/fiume_lento/corallo_forme.res, in fila: assets/fiume_lento/forziere.glb, in fila: assets/fiume_lento/forziere_forme.res, in fila: assets/fiume_lento/pesce_vetroresina.glb, in fila: assets/fiume_lento/pesce_vetroresina_forme.res, in fila: assets/fiume_lento/salvagente.glb, in fila: assets/fiume_lento/salvagente_forme.res, in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA t=1058 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2623 dall_arrivo=49 picco_video=1907 MB video=1847 MB texture=1358 MB buffer=279 MB oggetti=18455 fps=1 pipeline=6/388/676/0/836 carica=[assets/ambiente/sottomarino/materiali_campione.tres, assets/storia_disegni/disegno_dz.jpg, in fila: assets/fiume_lento/corallo.glb, in fila: assets/fiume_lento/corallo_forme.res, in fila: assets/fiume_lento/forziere.glb, in fila: assets/fiume_lento/forziere_forme.res, in fila: assets/fiume_lento/pesce_vetroresina.glb, in fila: assets/fiume_lento/pesce_vetroresina_forme.res, in fila: assets/fiume_lento/salvagente.glb, in fila: assets/fiume_lento/salvagente_forme.res, in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA: MEMORIA dopo morti=0 video=1809 MB texture=1319 MB buffer=278 MB
+PROVA: MUORE dopo 86 fotogrammi di gioco (picco video dall'arrivo 1907 MB; giocatore true, muore true, in pausa false)
+PROVA t=1076 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2660 dall_arrivo=86 picco_video=1907 MB video=1809 MB texture=1319 MB buffer=278 MB oggetti=18252 fps=2 pipeline=6/388/676/0/839 carica=[assets/ambiente/sottomarino/materiali_campione.tres, assets/storia_disegni/disegno_dz.jpg, in fila: assets/fiume_lento/corallo.glb, in fila: assets/fiume_lento/corallo_forme.res, in fila: assets/fiume_lento/forziere.glb, in fila: assets/fiume_lento/forziere_forme.res, in fila: assets/fiume_lento/pesce_vetroresina.glb, in fila: assets/fiume_lento/pesce_vetroresina_forme.res, in fila: assets/fiume_lento/salvagente.glb, in fila: assets/fiume_lento/salvagente_forme.res, in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA t=1102 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2698 dall_arrivo=86 picco_video=1907 MB video=1703 MB texture=1213 MB buffer=278 MB oggetti=18359 fps=1 pipeline=6/388/676/0/840 carica=[assets/fiume_lento/corallo.glb, in fila: assets/fiume_lento/corallo_forme.res, in fila: assets/fiume_lento/forziere.glb, in fila: assets/fiume_lento/forziere_forme.res, in fila: assets/fiume_lento/pesce_vetroresina.glb, in fila: assets/fiume_lento/pesce_vetroresina_forme.res, in fila: assets/fiume_lento/salvagente.glb, in fila: assets/fiume_lento/salvagente_forme.res, in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA t=1174 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2735 dall_arrivo=86 picco_video=1907 MB video=1704 MB texture=1213 MB buffer=280 MB oggetti=18559 fps=1 pipeline=6/388/700/0/840 carica=[assets/fiume_lento/corallo.glb, in fila: assets/fiume_lento/corallo_forme.res, in fila: assets/fiume_lento/forziere.glb, in fila: assets/fiume_lento/forziere_forme.res, in fila: assets/fiume_lento/pesce_vetroresina.glb, in fila: assets/fiume_lento/pesce_vetroresina_forme.res, in fila: assets/fiume_lento/salvagente.glb, in fila: assets/fiume_lento/salvagente_forme.res, in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA t=1236 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2773 dall_arrivo=86 picco_video=1907 MB video=1706 MB texture=1213 MB buffer=282 MB oggetti=18755 fps=1 pipeline=6/388/700/0/840 carica=[assets/fiume_lento/corallo.glb, in fila: assets/fiume_lento/corallo_forme.res, in fila: assets/fiume_lento/forziere.glb, in fila: assets/fiume_lento/forziere_forme.res, in fila: assets/fiume_lento/pesce_vetroresina.glb, in fila: assets/fiume_lento/pesce_vetroresina_forme.res, in fila: assets/fiume_lento/salvagente.glb, in fila: assets/fiume_lento/salvagente_forme.res, in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA t=1268 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2810 dall_arrivo=86 picco_video=1907 MB video=1708 MB texture=1213 MB buffer=283 MB oggetti=18913 fps=1 pipeline=6/388/700/0/840 carica=[assets/fiume_lento/corallo.glb, in fila: assets/fiume_lento/corallo_forme.res, in fila: assets/fiume_lento/forziere.glb, in fila: assets/fiume_lento/forziere_forme.res, in fila: assets/fiume_lento/pesce_vetroresina.glb, in fila: assets/fiume_lento/pesce_vetroresina_forme.res, in fila: assets/fiume_lento/salvagente.glb, in fila: assets/fiume_lento/salvagente_forme.res, in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA t=1296 scena=SalaPrincipale caricamenti=true pos=(21.4, -0.009443, -15.0) fotogrammi=2848 dall_arrivo=86 picco_video=1907 MB video=1716 MB texture=1217 MB buffer=287 MB oggetti=19168 fps=3 pipeline=6/388/700/0/840 carica=[in fila: assets/fiume_lento/tartaruga.glb, in fila: assets/fiume_lento/tartaruga_forme.res, in fila: assets/fiume_lento/ancora.glb, in fila: assets/fiume_lento/ancora_forme.res, in fila: assets/fiume_lento/palombaro.glb, in fila: assets/fiume_lento/palombaro_forme.res, in fila: assets/fiume_lento/mat_mosaico_blu.tres, in fila: assets/fiume_lento/mat_graniglia.tres, in fila: assets/fiume_lento/acqua_fiume.tres]
+PROVA t=1329 scena=SalaPrincipale caricamenti=false pos=(21.4, -0.009443, -15.0) fotogrammi=2885 dall_arrivo=86 picco_video=1907 MB video=1729 MB texture=1225 MB buffer=293 MB oggetti=19576 fps=3 pipeline=6/388/745/0/844
+PROVA t=1342 scena=SalaPrincipale caricamenti=false pos=(21.4, -0.009443, -15.0) fotogrammi=2923 dall_arrivo=86 picco_video=1907 MB video=1730 MB texture=1225 MB buffer=294 MB oggetti=19746 fps=4 pipeline=6/388/745/0/844
+PROVA t=1353 scena=SalaPrincipale caricamenti=false pos=(21.4, -0.009443, -15.0) fotogrammi=2960 dall_arrivo=86 picco_video=1907 MB video=1732 MB texture=1225 MB buffer=295 MB oggetti=19946 fps=2 pipeline=6/388/745/0/844
+PROVA t=1366 scena=SalaPrincipale caricamenti=false pos=(21.4, -0.009443, -15.0) fotogrammi=2998 dall_arrivo=86 picco_video=1907 MB video=1732 MB texture=1225 MB buffer=296 MB oggetti=20224 fps=2 pipeline=6/388/745/0/844
+Ripartenza: aspettati i caricamenti nel thread per 265.6 s
+PROVA t=1473 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=3007 dall_arrivo=86 picco_video=1907 MB video=1702 MB texture=1220 MB buffer=270 MB oggetti=17110 fps=1 pipeline=6/395/805/0/871
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:386)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:59)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:701)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] svuota (res://scripts/game/coda_sala.gd:190)
+         [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Piscina/EnigmaGiocattoli/PreparaMateriali/@Camera3D@5266" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+PROVA: ARRIVATO DOPO LA MORTE a 1904 s, giocatore a (21.4, -0.009443, -15.0)
+PROVA t=1904 scena=SalaPrincipale caricamenti=false pos=(21.4, -0.009443, -15.0) fotogrammi=3034 dall_arrivo=0 picco_video=1907 MB video=1738 MB texture=1229 MB buffer=290 MB oggetti=18568 fps=3 pipeline=6/395/833/0/978
+PROVA t=1916 scena=SalaPrincipale caricamenti=false pos=(21.4, -0.009443, -15.0) fotogrammi=3071 dall_arrivo=37 picco_video=1907 MB video=1740 MB texture=1229 MB buffer=292 MB oggetti=18746 fps=3 pipeline=6/395/833/0/978
+PROVA: MEMORIA dopo morti=1 video=1741 MB texture=1229 MB buffer=293 MB
+PROVA: RESTATO 25 s e 75 fotogrammi di gioco dopo l'arrivo, esco; picco video in tutto 1907 MB, dall'arrivo 1741 MB
+PROVA t=1929 scena=SalaPrincipale caricamenti=false pos=(21.4, -0.009443, -15.0) fotogrammi=3109 dall_arrivo=75 picco_video=1907 MB video=1741 MB texture=1229 MB buffer=293 MB oggetti=18930 fps=4 pipeline=6/395/833/0/978
+WARNING: 14 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 657 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

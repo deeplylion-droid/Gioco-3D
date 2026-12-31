@@ -1,0 +1,14 @@
+  ok  1: nuova -: premuto dopo 0 ms, si gioca dopo 5299 ms; in sottofondo ancora 537 ms, fotogramma più lungo 10 ms
+  ok  2: nuova -: premuto dopo 0 ms, si gioca dopo 5328 ms; in sottofondo ancora 725 ms, fotogramma più lungo 10 ms
+  ok  3: nuova -: premuto dopo 3244 ms, si gioca dopo 5692 ms; in sottofondo ancora 580 ms, fotogramma più lungo 10 ms
+  ok  4: nuova -: premuto dopo 0 ms, si gioca dopo 5298 ms; in sottofondo ancora 711 ms, fotogramma più lungo 10 ms
+  ok  5: nuova -: premuto dopo 0 ms, si gioca dopo 5408 ms; in sottofondo ancora 697 ms, fotogramma più lungo 10 ms
+  ok  6: nuova -: premuto dopo 3806 ms, si gioca dopo 5708 ms; in sottofondo ancora 587 ms, fotogramma più lungo 12 ms
+  ok  7: nuova -: premuto dopo 0 ms, si gioca dopo 5226 ms; in sottofondo ancora 614 ms, fotogramma più lungo 9 ms
+  ok  8: nuova -: premuto dopo 0 ms, si gioca dopo 5248 ms; in sottofondo ancora 585 ms, fotogramma più lungo 9 ms
+  ok  9: nuova -: premuto dopo 714 ms, si gioca dopo 4971 ms; in sottofondo ancora 574 ms, fotogramma più lungo 13 ms
+  ok  10: nuova -: premuto dopo 0 ms, si gioca dopo 5342 ms; in sottofondo ancora 607 ms, fotogramma più lungo 10 ms
+  ok  11: nuova -: premuto dopo 0 ms, si gioca dopo 5307 ms; in sottofondo ancora 613 ms, fotogramma più lungo 9 ms
+  ok  12: nuova -: premuto dopo 221 ms, si gioca dopo 5006 ms; in sottofondo ancora 614 ms, fotogramma più lungo 9 ms
+TEST: si gioca dopo 5307 ms (mediana), 5708 ms il peggiore; fotogramma più lungo 13 ms
+TEST: 12 partite «nuova» su 12 arrivate con 4 thread, 0 falliti

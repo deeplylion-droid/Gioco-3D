@@ -1,0 +1,14 @@
+  ok  1: corsa -: premuto dopo 0 ms, si gioca dopo 6117 ms; in sottofondo ancora 0 ms, fotogramma più lungo 49 ms; di corsa nella sala pompe in 8843 ms, fotogramma più lungo 54 ms, in sottofondo niente
+  ok  2: corsa -: premuto dopo 0 ms, si gioca dopo 6143 ms; in sottofondo ancora 0 ms, fotogramma più lungo 48 ms; di corsa nella sala pompe in 6229 ms, fotogramma più lungo 49 ms, in sottofondo niente (partito a sottofondo finito)
+  ok  3: corsa -: premuto dopo 3244 ms, si gioca dopo 6173 ms; in sottofondo ancora 0 ms, fotogramma più lungo 47 ms; di corsa nella sala pompe in 8832 ms, fotogramma più lungo 47 ms, in sottofondo niente
+  ok  4: corsa -: premuto dopo 0 ms, si gioca dopo 6203 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; di corsa nella sala pompe in 6226 ms, fotogramma più lungo 48 ms, in sottofondo niente (partito a sottofondo finito)
+  ok  5: corsa -: premuto dopo 0 ms, si gioca dopo 6224 ms; in sottofondo ancora 0 ms, fotogramma più lungo 46 ms; di corsa nella sala pompe in 8806 ms, fotogramma più lungo 47 ms, in sottofondo niente
+  ok  6: corsa -: premuto dopo 3806 ms, si gioca dopo 6105 ms; in sottofondo ancora 0 ms, fotogramma più lungo 53 ms; di corsa nella sala pompe in 6228 ms, fotogramma più lungo 41 ms, in sottofondo niente (partito a sottofondo finito)
+  ok  7: corsa -: premuto dopo 0 ms, si gioca dopo 6088 ms; in sottofondo ancora 0 ms, fotogramma più lungo 49 ms; di corsa nella sala pompe in 8842 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  8: corsa -: premuto dopo 0 ms, si gioca dopo 6248 ms; in sottofondo ancora 0 ms, fotogramma più lungo 51 ms; di corsa nella sala pompe in 6231 ms, fotogramma più lungo 49 ms, in sottofondo niente (partito a sottofondo finito)
+  ok  9: corsa -: premuto dopo 714 ms, si gioca dopo 5543 ms; in sottofondo ancora 0 ms, fotogramma più lungo 48 ms; di corsa nella sala pompe in 8813 ms, fotogramma più lungo 51 ms, in sottofondo niente
+  ok  10: corsa -: premuto dopo 0 ms, si gioca dopo 6164 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; di corsa nella sala pompe in 6232 ms, fotogramma più lungo 44 ms, in sottofondo niente (partito a sottofondo finito)
+  ok  11: corsa -: premuto dopo 0 ms, si gioca dopo 6245 ms; in sottofondo ancora 0 ms, fotogramma più lungo 49 ms; di corsa nella sala pompe in 8836 ms, fotogramma più lungo 48 ms, in sottofondo niente
+  ok  12: corsa -: premuto dopo 221 ms, si gioca dopo 5564 ms; in sottofondo ancora 0 ms, fotogramma più lungo 48 ms; di corsa nella sala pompe in 6234 ms, fotogramma più lungo 45 ms, in sottofondo niente (partito a sottofondo finito)
+TEST: si gioca dopo 6164 ms (mediana), 6248 ms il peggiore; fotogramma più lungo 54 ms
+TEST: 12 partite «corsa» su 12 arrivate con 12 thread, 0 falliti

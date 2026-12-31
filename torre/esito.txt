@@ -1,0 +1,9 @@
+esce 0 in 2166 s, 1 tracce
+   11:08:40 PROVA: preset basso
+   11:08:41 PROVA: parto da torre -> true
+   11:13:24 PROVA: ARRIVATO a 338 s, giocatore a (4.8, 0.0, 39.6)
+   11:25:41 PROVA: MEMORIA dopo morti=0 video=1809 MB texture=1319 MB buffer=278 MB
+   11:25:41 PROVA: MUORE dopo 86 fotogrammi di gioco (picco video dall'arrivo 1907 MB; giocatore true, muore true, in pausa false)
+   11:39:29 PROVA: ARRIVATO DOPO LA MORTE a 1904 s, giocatore a (21.4, -0.009443, -15.0)
+   11:39:54 PROVA: MEMORIA dopo morti=1 video=1741 MB texture=1229 MB buffer=293 MB
+   11:39:54 PROVA: RESTATO 25 s e 75 fotogrammi di gioco dopo l'arrivo, esco; picco video in tutto 1907 MB, dall'arrivo 1741 MB

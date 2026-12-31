@@ -1,0 +1,62 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] _metti_testi (res://scripts/ui/menu/caricamento.gd:384)
+       [1] _costruisci (res://scripts/ui/menu/caricamento.gd:296)
+       [2] _ready (res://scripts/ui/menu/caricamento.gd:89)
+ERROR: Attempting to initialize the wrong RID
+   at: get_or_null (./core/templates/rid_owner.h:240)
+ERROR: Parameter "mem" is null.
+   at: initialize_rid (./core/templates/rid_owner.h:284)
+ERROR: Parameter "m" is null.
+   at: mesh_set_blend_shape_count (servers/rendering/dummy/storage/mesh_storage.h:74)
+ERROR: Parameter "m" is null.
+   at: mesh_add_surface (servers/rendering/dummy/storage/mesh_storage.h:81)
+ERROR: Parameter "m" is null.
+   at: mesh_add_surface (servers/rendering/dummy/storage/mesh_storage.h:81)
+ERROR: Parameter "m" is null.
+   at: mesh_set_blend_shape_mode (servers/rendering/dummy/storage/mesh_storage.h:110)
+ERROR: Parameter "m" is null.
+   at: mesh_set_blend_shape_mode (servers/rendering/dummy/storage/mesh_storage.h:110)
+ERROR: unimplemented base type encountered in renderer scene cull
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:705)
+   GDScript backtrace (most recent call first):
+       [0] _prepara (res://scripts/game/stendardi_inseguimento.gd:101)
+       [1] <anonymous lambda> (res://scripts/game/stendardi_inseguimento.gd:83)
+       [2] costruisci_a_pezzi (res://scripts/game/sala_inseguimento.gd:153)
+ERROR: Index p_surface = 0 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _per_superficie (res://scripts/game/stendardi_inseguimento.gd:147)
+       [1] _stendardo (res://scripts/game/stendardi_inseguimento.gd:135)
+       [2] <anonymous lambda> (res://scripts/game/stendardi_inseguimento.gd:88)
+       [3] costruisci_a_pezzi (res://scripts/game/sala_inseguimento.gd:153)
+ERROR: Index p_surface = 1 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _per_superficie (res://scripts/game/stendardi_inseguimento.gd:147)
+       [1] _stendardo (res://scripts/game/stendardi_inseguimento.gd:135)
+       [2] <anonymous lambda> (res://scripts/game/stendardi_inseguimento.gd:88)
+       [3] costruisci_a_pezzi (res://scripts/game/sala_inseguimento.gd:153)
+ERROR: Index p_surface = 0 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _per_superficie (res://scripts/game/stendardi_inseguimento.gd:147)
+       [1] _stendardo (res://scripts/game/stendardi_inseguimento.gd:135)
+       [2] <anonymous lambda> (res://scripts/game/stendardi_inseguimento.gd:88)
+       [3] costruisci_a_pezzi (res://scripts/game/sala_inseguimento.gd:153)
+ERROR: Index p_surface = 1 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] _per_superficie (res://scripts/game/stendardi_inseguimento.gd:147)
+       [1] _stendardo (res://scripts/game/stendardi_inseguimento.gd:135)
+       [2] <anonymous lambda> (res://scripts/game/stendardi_inseguimento.gd:88)
+       [3] costruisci_a_pezzi (res://scripts/game/sala_inseguimento.gd:153)
+PARTITA continua sala_buio: premuto dopo 0 ms, si gioca dopo 6231 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 1458 ms, in sottofondo ancora 0 ms, fotogramma più lungo 41 ms
+SI CHIUDE
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

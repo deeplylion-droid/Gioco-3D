@@ -1,0 +1,4 @@
+rob16f: esce 0 in 215 s
+   TEST: si gioca dopo 8127 ms (mediana), 9645 ms il peggiore; fotogramma più lungo 105 ms
+   TEST: morti, si rigioca dopo 3040 ms (mediana), 3761 ms il peggiore
+   TEST: 12 partite «f9» su 12 arrivate con 16 thread, 0 falliti

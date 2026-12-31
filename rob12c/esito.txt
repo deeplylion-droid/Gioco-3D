@@ -1,0 +1,3 @@
+rob12c: esce 0 in 256 s
+   TEST: si gioca dopo 6164 ms (mediana), 6248 ms il peggiore; fotogramma più lungo 54 ms
+   TEST: 12 partite «corsa» su 12 arrivate con 12 thread, 0 falliti
