@@ -65,11 +65,10 @@ func prepara(sala: Node3D, tempesta: Tempesta) -> void:
 	_tempesta = tempesta
 	_costruisci()
 	_prepara_vetri()
-	RegiaLuce.attiva_cambiata.connect(func(_si: bool) -> void: _applica())
 	GameState.luci_cambiate.connect(func(_f) -> void: _applica())
 	_applica()
 	_metti_fila()
-	if RegiaLuce.attiva and is_instance_valid(SalaDiPrima.attuale):      # (nello spot no: lì la sala è quella di vent'anni prima)
+	if is_instance_valid(SalaDiPrima.attuale):      # (nello spot no: lì la sala è quella di vent'anni prima)
 		SalaDiPrima.aspetta(self, SalaDiPrima.Tempo.PISCINA, _comincia_a_spegnere.bind(SalaDiPrima.adesso() >= SalaDiPrima.Tempo.PISCINA))
 
 
@@ -100,7 +99,7 @@ func _costruisci() -> void:
 
 
 func _applica() -> void:
-	var si: bool = RegiaLuce.attiva and GameState.luci == GameState.Luci.BLACKOUT
+	var si := GameState.luci == GameState.Luci.BLACKOUT
 	for l in _basse:
 		l.visible = si
 	for l in _fila:
