@@ -1,0 +1,1 @@
+lava-foto: esce 0 in 560 s, 10.4 GB, 6 immagini, 0 errori di script
