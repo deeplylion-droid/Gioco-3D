@@ -12,6 +12,8 @@ extends Node
 ##         «nome/luci» sono le lampade dentro quel nodo;
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
+##         «riflessi»: {"schermo": false} spegne quelli nello spazio dello schermo, {"sonde": false} le ReflectionProbe, {"bagnato": false} asciuga le superfici
+##         (umidità e pozzanghere dei materiali, e le mesh delle pozzanghere). Le prove «r_…» ci sono in tutte le zone (chiave «*» del file).
 ##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
 ##   film=96: dopo lo scatto di ogni prova (di «com» se è da sola), altrettanti fotogrammi a 24 al secondo, con la testa che gira appena.
 ##   peso=1: per ogni camera misura che cosa pesa, togliendo una cosa per volta (ombre, lampade, materiali, rimbalzo, nebbia…).
@@ -206,7 +208,7 @@ func _variante(v: String) -> void:
 	var nome := v.get_slice(":", 0)
 	if nome != "com":
 		var prove: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/luce/prove.json"))
-		var prova: Dictionary = prove.get(o.get("zona", ""), {}).get(nome, {})
+		var prova: Dictionary = prove.get(o.get("zona", ""), {}).get(nome, prove.get("*", {}).get(nome, {}))
 		if prova.is_empty():
 			push_error("bilancio: non trovo la prova «%s»" % nome)
 		for chi: String in prova:
@@ -237,6 +239,9 @@ func _rimetti() -> void:
 func _metti(chi: String, che: Dictionary) -> void:
 	if chi == "lei":
 		_lei = che["vicina"]
+		return
+	if chi == "riflessi":
+		_riflessi(che)
 		return
 	if chi == "ambiente":
 		var e := AmbienteHorror.crea(false)      # (come LookTecnici._crea_ambiente)
@@ -296,6 +301,43 @@ func _metti(chi: String, che: Dictionary) -> void:
 			else:
 				o_.set(via, v)
 	print("  ", chi, " ", che, ": ", trovati.size(), " nodi")
+
+
+## I riflessi, un sistema per volta: a schermo (SSR), le sonde, il bagnato dei materiali.
+func _riflessi(che: Dictionary) -> void:
+	var radice := get_tree().root
+	if che.has("schermo"):
+		var c := get_viewport().get_camera_3d()
+		var amb: Array[Environment] = [get_viewport().find_world_3d().environment, c.environment if c else null]
+		for n: WorldEnvironment in radice.find_children("*", "WorldEnvironment", true, false):
+			amb.append(n.environment)
+		for e in amb:
+			if e and e.ssr_enabled != bool(che["schermo"]):
+				_prima.append([e, &"ssr_enabled", e.ssr_enabled, false])
+				e.ssr_enabled = che["schermo"]
+	if che.has("sonde"):
+		for n: ReflectionProbe in radice.find_children("*", "ReflectionProbe", true, false):
+			_prima.append([n, &"visible", n.visible, false])
+			n.visible = che["sonde"]
+	if not che.get("bagnato", true):
+		for n: Node3D in radice.find_children("*pozz*", "MeshInstance3D", true, false):
+			_prima.append([n, &"visible", n.visible, false])
+			n.visible = false
+		var visti := {}
+		for n: GeometryInstance3D in radice.find_children("*", "GeometryInstance3D", true, false):
+			var mm: Array = [n.material_override]
+			if n is MeshInstance3D and (n as MeshInstance3D).mesh:
+				for i in (n as MeshInstance3D).mesh.get_surface_count():
+					mm.append((n as MeshInstance3D).get_active_material(i))
+			for m: Variant in mm:
+				if not m is ShaderMaterial or visti.has(m):
+					continue
+				visti[m] = true
+				for q: Dictionary in (m as ShaderMaterial).shader.get_shader_uniform_list():
+					if q["name"] in ["umidita", "pozzanghere", "base_wetness", "puddle_amount", "forza_acqua"]:
+						_prima.append([m, StringName(q["name"]), (m as ShaderMaterial).get_shader_parameter(q["name"]), true])
+						(m as ShaderMaterial).set_shader_parameter(q["name"], 0.0)
+	print("  riflessi ", che, ": ", _prima.size(), " cose cambiate")
 
 
 ## Le lampade accese entro [param entro] metri dal punto (dalla più vicina).

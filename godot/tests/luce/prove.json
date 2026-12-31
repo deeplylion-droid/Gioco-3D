@@ -1,4 +1,29 @@
 {
+ "*": {
+  "r_schermo": {
+   "riflessi": {
+    "schermo": false
+   }
+  },
+  "r_sonde": {
+   "riflessi": {
+    "sonde": false
+   }
+  },
+  "r_niente": {
+   "riflessi": {
+    "schermo": false,
+    "sonde": false
+   }
+  },
+  "r_asciutto": {
+   "riflessi": {
+    "schermo": false,
+    "sonde": false,
+    "bagnato": false
+   }
+  }
+ },
  "interni": {
   "senza_polvere": {
    "res://addons/grafica/nave/polvere_luce.gd": {
