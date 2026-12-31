@@ -17,6 +17,11 @@ func _ready() -> void:
 		l.name = "Labirinto"
 		add_child(l)
 		l.costruisci()
+		# (il controllo cammina dai checkpoint: qui la partenza è dove si sale dalla scala)
+		var via := Checkpoint.new()
+		via.name = "Partenza"
+		via.position = LabirintoCieli.centro("C1")
+		add_child(via)
 		# (nel gioco sta nel capannone del fiume, tutto dentro la sua ala nord: qui il pavimento e il soffitto a cui si appoggia)
 		for y: float in [-0.05, LabirintoCieli.SOFFITTO + 0.05]:
 			var m := MeshInstance3D.new()
