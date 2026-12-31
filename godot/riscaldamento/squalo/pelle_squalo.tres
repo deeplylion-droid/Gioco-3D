@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/pelle_squalo.gdshader" id="1_3595b"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_3595b")
+shader_parameter/avanti = null
+shader_parameter/spalancata = null
+shader_parameter/da_dietro = null
+shader_parameter/colore = null
+shader_parameter/normali = null
+shader_parameter/rugosita = null
+shader_parameter/quanto_rugosa = null

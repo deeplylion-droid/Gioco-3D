@@ -1,0 +1,158 @@
+{
+"angolo.L": {
+"testa": 0.524,
+"mascella": 0.427,
+"collo2": 0.05
+},
+"guancia.L": {
+"mascella": 0.709,
+"testa": 0.198,
+"collo2": 0.063,
+"collo": 0.03
+},
+"angolo.R": {
+"mascella": 0.509,
+"testa": 0.39,
+"collo2": 0.1
+},
+"guancia.R": {
+"mascella": 0.712,
+"collo2": 0.139,
+"testa": 0.107,
+"collo": 0.041
+},
+"gola": {
+"collo": 0.452,
+"collo2": 0.415,
+"mascella": 0.133
+},
+"branchia1.L": {
+"mascella": 0.576,
+"collo2": 0.181,
+"collo": 0.123,
+"testa": 0.12
+},
+"branchia2.L": {
+"mascella": 0.427,
+"collo2": 0.234,
+"collo": 0.204,
+"testa": 0.089,
+"petto": 0.046
+},
+"branchia3.L": {
+"mascella": 0.328,
+"collo": 0.296,
+"collo2": 0.25,
+"petto": 0.069,
+"testa": 0.056
+},
+"branchia4.L": {
+"collo": 0.356,
+"collo2": 0.251,
+"mascella": 0.207,
+"petto": 0.094,
+"testa": 0.059,
+"dorsale": 0.033
+},
+"branchia5.L": {
+"collo": 0.412,
+"collo2": 0.227,
+"mascella": 0.157,
+"petto": 0.123,
+"dorsale": 0.041,
+"testa": 0.04
+},
+"branchia1.R": {
+"collo2": 0.346,
+"mascella": 0.344,
+"collo": 0.271,
+"petto": 0.039
+},
+"branchia2.R": {
+"collo": 0.398,
+"collo2": 0.308,
+"mascella": 0.228,
+"petto": 0.066
+},
+"branchia3.R": {
+"collo": 0.48,
+"collo2": 0.251,
+"mascella": 0.169,
+"petto": 0.1
+},
+"branchia4.R": {
+"collo": 0.519,
+"collo2": 0.176,
+"petto": 0.161,
+"mascella": 0.111,
+"dorsale": 0.033
+},
+"branchia5.R": {
+"collo": 0.52,
+"petto": 0.241,
+"collo2": 0.128,
+"mascella": 0.071,
+"dorsale": 0.04
+},
+"scapola.L": {
+"dorsale": 0.887,
+"petto": 0.074,
+"deltoide.L": 0.039
+},
+"fianco.L": {
+"lombare2": 0.299,
+"spina": 0.286,
+"dorsale": 0.184,
+"lombare1": 0.133,
+"bacino": 0.098
+},
+"coscia_molle.L": {
+"coscia_torce.L": 0.419,
+"coscia.L": 0.375,
+"gluteo.L": 0.206
+},
+"scapola.R": {
+"dorsale": 0.898,
+"deltoide.R": 0.068,
+"petto": 0.034
+},
+"fianco.R": {
+"lombare2": 0.348,
+"spina": 0.248,
+"lombare1": 0.174,
+"bacino": 0.128,
+"dorsale": 0.101
+},
+"coscia_molle.R": {
+"coscia.R": 0.479,
+"coscia_torce.R": 0.441,
+"gluteo.R": 0.08
+},
+"pancia": {
+"bacino": 0.252,
+"dorsale": 0.217,
+"lombare2": 0.209,
+"lombare1": 0.18,
+"spina": 0.143
+},
+"pancia_giu": {
+"bacino": 0.884,
+"dorsale": 0.074,
+"lombare1": 0.041
+},
+"petto_molle": {
+"dorsale": 0.545,
+"lombare2": 0.115,
+"petto": 0.109,
+"spina": 0.109,
+"collo": 0.067,
+"lombare1": 0.054
+},
+"gorgia": {
+"mascella": 0.384,
+"collo2": 0.223,
+"collo": 0.172,
+"dorsale": 0.113,
+"petto": 0.108
+}
+}

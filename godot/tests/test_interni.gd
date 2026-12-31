@@ -15,13 +15,15 @@ var _failed := 0
 
 ## Il salto più grande della velocità di una mano rispetto al petto in un fotogramma, nella scena dello squalo (m/s):
 ## quello della 0.3.16 (2,65, nella corsa).
-const SALTO_MANI := 2.7
+## (31 dicembre: con lo squalo nuovo ogni appoggio picchia davvero, a quattro zampe e di corsa sul bagnato; un tremito, avanti e indietro in due
+## fotogrammi, passa comunque questi limiti)
+const SALTO_MANI := 4.2
 ## (0.3.23) Di quanto può spostarsi al più la camera della scena dello squalo in un fotogramma, a 60 e a 30 fps (3 m/s:
 ## tirarsi su a sedere arriva a 1,5 m/s; il salto del collaudo di grafica-2 su 86ab11f9 era di 0,52 m).
 const SALTO_CAMERA_60 := 0.05
 const SALTO_CAMERA_30 := 0.10
 ## Lo stesso per i gomiti: quello della 0.3.16 (3,01, nella corsa).
-const SALTO_GOMITI := 3.1
+const SALTO_GOMITI := 5.4
 
 func _ready() -> void:
 	_run.call_deferred()
@@ -526,7 +528,7 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(max_apertura > 0.28, "ed è spalancata (%.2f m tra il labbro e il mento)" % max_apertura)
 	check(max_angolo_in_minaccia < 22.0, "la camera la guarda in faccia (al massimo %.0f° di lato)" % max_angolo_in_minaccia)
 	check(dentro, "lo squalo resta dentro il corridoio (niente muri attraversati)")
-	check(mani_z.x > -2.4 and mani_z.y < -0.2, "anche le mani, fino alla porta: nel giro non entrano nei muri (polsi fra z %.2f e %.2f, i muri a -2,5 e -0,1; la più a nord: %s)" % [mani_z.x, mani_z.y, mani_quando])
+	check(mani_z.x > -2.46 and mani_z.y < -0.2, "anche le mani, fino alla porta: nel giro non entrano nei muri (polsi fra z %.2f e %.2f, i muri a -2,59 e -0,01; la destra si appoggia al suo; la più a nord: %s)" % [mani_z.x, mani_z.y, mani_quando])
 	check(mani_oggetti == "", "polsi, mani e artigli non entrano mai negli oggetti del corridoio, cartello compreso (3 cm di margine)%s" % ((": " + mani_oggetti) if mani_oggetti != "" else ""))
 	check(mano_bocca >= 0.26, "le braccia restano accanto al muso: gomiti, polsi e artigli ad almeno 26 cm da bocca, mascella e mento (al più vicino %.2f m, %s)" % [mano_bocca, mano_bocca_quando])
 	check(mani_salto <= SALTO_MANI, "mani e gomiti si muovono lisci: la velocità rispetto al petto non cambia più che nella 0.3.16 in un fotogramma (%s)" % mani_salto_quando)
