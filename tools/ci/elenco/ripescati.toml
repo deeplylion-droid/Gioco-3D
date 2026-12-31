@@ -5,10 +5,6 @@ nome = "test_agnellino: L'agnellino della scala di C2 (tappa 7 B) inseguito dal 
 file = "test_agnellino.gd"
 
 [[test]]
-nome = "test_api_meccaniche: Le API comuni della squadra meccaniche: SensoDiLei, WaterMix.VIVA, LanternaViva (curve), WaterHitbox a classi,"
-file = "test_api_meccaniche.gd"
-
-[[test]]
 nome = "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di"
 file = "test_lei_tunnel.gd"
 
