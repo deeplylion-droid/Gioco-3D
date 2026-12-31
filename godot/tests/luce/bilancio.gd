@@ -411,9 +411,9 @@ func _fermi() -> void:
 			n.set(&"livello_fermo", -0.9)
 		elif &"ferma" in n and n is OmniLight3D:
 			n.set(&"ferma", 1.0)
-		elif n.has_method(&"metti") and n.has_method(&"giro"):      # (la rossa che gira: a un punto del giro, 0,25 in faccia e 0,75 nel muro)
+		elif n.has_method(&"metti") and n.has_method(&"giro"):      # (la rossa che gira, ferma: giro=0.25 è in faccia per chi parte da 0)
 			n.set_process(false)
-			n.call(&"metti", float(o.get("giro", "0.25")))
+			n.call(&"metti", fposmod(float(o.get("giro", "0.25")) + float(n.get(&"fase")), 1.0))
 
 
 # --- le stanze ----------------------------------------------------------------------------------

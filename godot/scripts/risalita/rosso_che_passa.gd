@@ -8,7 +8,8 @@ extends Node3D
 @export var periodo := 3.0
 ## Sfasamento (giri): lungo un corridoio le lampade si passano la luce, una dopo l'altra.
 @export var fase := 0.0
-@export var energia := 12.0
+## (a 12, dove il fascio passa in faccia, il corridoio era cinque volte più chiaro che nella 0.6.1: così la media del giro è quella)
+@export var energia := 7.0
 @export var portata := 11.0
 @export var ferma := false
 
@@ -69,4 +70,4 @@ func metti(g: float) -> void:
 	_fascio.light_energy = energia * forza
 	_fascio.basis = Basis(Vector3.UP, a) * Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -0.16)
 	_resto.omni_range = 6.0
-	_resto.light_energy = 0.22 + 0.5 * forza
+	_resto.light_energy = 0.3 + 0.4 * forza
