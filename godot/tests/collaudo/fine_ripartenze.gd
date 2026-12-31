@@ -41,6 +41,7 @@ func _ready() -> void:
 	o.vicino = float(a.get("vicino", "30"))
 	o.scala = float(a.get("scala", "0.6"))
 	o.svelto = a.get("svelto", "0") == "1"
+	o.aria = a.get("aria", "0") == "1"
 	o.da_subito = true
 	STRADA._grafica(o.modo, a.get("preset", "alto"), o.scala)
 	get_tree().root.add_child.call_deferred(o)

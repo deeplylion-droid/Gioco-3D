@@ -11,6 +11,8 @@ var scala := 0.6
 var spia := true
 ## Vero: tutto disegnato svelto, come regole_guarda.gd (la partita intera coi materiali veri non sta nella memoria di quelle macchine).
 var svelto := false
+## Vero (con svelto): i materiali restano semplici, ma l'aria è quella del gioco (nebbia, riflessi, occlusione, alone).
+var aria := false
 ## Dove si scatta più fitto: [da, a, ogni] in secondi.
 var fitto: Array = []
 ## Si comincia a contare subito (le ripartenze guardano anche la fine del caricamento).
@@ -121,6 +123,16 @@ func _svelto() -> void:
 		for n in get_tree().root.find_children("AriaVicina", "", true, false):
 			for g: GeometryInstance3D in n.find_children("*", "GeometryInstance3D", true, false):
 				RenderingServer.instance_set_visible(g.get_instance(), false)
+		if aria:
+			Grafica.aggiorna_environment()
+			for v: FogVolume in get_tree().root.find_children("*", "FogVolume", true, false):
+				RenderingServer.instance_set_visible(v.get_instance(), v.is_visible_in_tree())
+			var c := get_viewport().get_camera_3d()
+			var e := PassaggioAria._che_si_vede(c) if c else null
+			if e:
+				e.volumetric_fog_temporal_reprojection_enabled = false
+			print("aria: ", "nessuna" if e == null else "nebbia %s %.3f, riflessi %s, occlusione %s, alone %s, tonalità %d, esposizione %.2f, sfondo %d" % [
+				e.volumetric_fog_enabled, e.volumetric_fog_density, e.ssr_enabled, e.ssao_enabled, e.glow_enabled, e.tonemap_mode, e.tonemap_exposure, e.background_mode])
 		return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
