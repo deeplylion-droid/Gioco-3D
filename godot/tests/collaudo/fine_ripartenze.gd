@@ -1,7 +1,7 @@
 extends Node
 ## «Continua» e una morte per ogni checkpoint di una partenza di prova (MenuProva), guardate da fine_guarda.gd: che cosa si vede nei primi
 ## secondi, chi compare davanti agli occhi, quanto dura il nero, dove ci si ritrova.
-## Uso: fine_ripartenze.gd <cartella> partenza=torre[,tunnel] [salvataggio=res://…json] [modo=righe|foto] [ogni=0.3] [dopo=5: secondi
+## Uso: fine_ripartenze.gd <cartella> partenza=torre[,tunnel] [salvataggio=res://…json] [vecchi=res://…json,…: solo «Continua» da ognuno] [modo=righe|foto] [ogni=0.3] [dopo=5: secondi
 ##      guardati dopo ogni ripartenza] [salta=0 quanti=99: quali checkpoint dopo il primo] [causa=medusa] [solo_continua=1]
 ##      [aspetta_lei=60: fermi dove si riparte, finché lei prende] [vicino=30] [scala=0.6] [disegni=3] --senza-riscaldamento
 ## I file: <partenza>_<giro>_NNN.jpg; righe.tsv ha tutto.
@@ -55,8 +55,16 @@ func check(c: bool, cosa: String) -> void:
 
 func _run() -> void:
 	await get_tree().process_frame
-	for id: String in String(a.get("partenza", "torre")).split(",", false):
+	for id: String in String(a.get("partenza", "torre" if not a.has("vecchi") else "")).split(",", false):
 		await _partenza(id)
+	# (i salvataggi delle versioni di prima: «Continua», e i primi secondi)
+	for f: String in String(a.get("vecchi", "")).split(",", false):
+		var nome := "%s_%s" % [f.get_base_dir().get_file(), f.get_file().get_basename()]
+		print("== ", nome)
+		o.vai(nome)
+		DirAccess.copy_absolute(ProjectSettings.globalize_path(f), GameState.SAVE_PATH)
+		check(GameState.continue_from_disk(), "%s: «Continua» parte" % nome)
+		await _arriva(nome)
 	o.finisci()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)
