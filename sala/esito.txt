@@ -1,0 +1,1 @@
+sala: esce 137 in 1063 s, 15.1 GB, 10 immagini, 0 errori di script

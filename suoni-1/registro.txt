@@ -1,0 +1,83 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  [2.7 s] risveglio
+  ok    si gioca
+  [19.9 s] corridoio
+  ok    dal corridoio del risveglio agli spogliatoi
+  [23.0 s] spogliatoi
+  ok    dentro lo stanzino
+  [25.9 s] stanzino
+  ok    lo zaino-pompa in spalla
+  [27.5 s] lavapiedi
+  ok    al lavapiedi
+  ok    la tanica si riempie dal lavapiedi (20.0 l)
+  ok    davanti al tornello
+  [33.3 s] tornello
+  ok    il getto preme il pulsante del tornello
+  ok    oltre il tornello
+  [34.5 s] saracinesca
+  ok    la turbina alza la saracinesca
+  ok    accovacciati sotto la saracinesca
+  [43.7 s] sala ingresso
+  ok    nella sala, fino alla statua
+  ok    al bordo della piscina
+  [71.4 s] piscina
+  ok    la piscina si svuota (4 pieni)
+  [94.2 s] piscina vuota
+  ok    giù nella piscina vuota
+  ok    il pulsante della botola si accende
+  ok    davanti al pulsante
+  ok    il getto preme il pulsante
+  ok    e il portello si apre
+  ok    intorno al buco, dal lato della scala
+  [103.5 s] scala del pozzo
+  ok    giù per la scala del pozzo
+  [107.0 s] camera delle onde e tunnel
+  ok    la camera delle onde e il tunnel fino alla sala pompe
+  [116.9 s] sala pompe
+  ok    alla vasca di raccolta, 1
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 1
+  ok    la turbina 1 avvia la sua pompa
+  ok    alla vasca di raccolta, 2
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 2
+  ok    la turbina 2 avvia la sua pompa
+  ok    alla vasca di raccolta, 3
+  ok    la tanica si riempie (18.0 l)
+  ok    alla turbina 3
+  ok    la turbina 3 avvia la sua pompa
+  ok    alla vasca di raccolta, 4
+  ok    la tanica si riempie (18.1 l)
+  ok    davanti alla leva dietro la grata
+  ok    il getto tira giù la leva grande
+  [139.2 s] il lampo e il blackout
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] prendi (res://addons/grafica/fosfene.gd:67)
+  ok    il risveglio: il lampo, il buio, la porta si sblocca
+  [172.7 s] fine
+
+tappa                          dura  mediana      95%  massimo   picco
+risveglio                     16.0s    -34.5    -30.7    -28.8   -20.5   Mondo -14.3 Musica -122.6 Ambiente -22.1 Effetti -15.0 Interfaccia -120.7
+corridoio                      2.9s    -37.3    -35.8    -35.6   -25.5   Mondo -17.1 Musica -122.6 Ambiente -18.0 Effetti -24.9 Interfaccia -120.7
+spogliatoi                     2.7s    -37.9    -36.2    -36.1   -26.7   Mondo -17.8 Musica -122.6 Ambiente -18.5 Effetti -24.8 Interfaccia -120.7
+stanzino                       1.4s    -37.3    -34.1    -33.7   -20.9   Mondo -17.2 Musica -122.6 Ambiente -20.1 Effetti -20.3 Interfaccia -120.7
+lavapiedi                      5.4s    -35.4    -31.7    -31.4   -21.3   Mondo -15.3 Musica -122.6 Ambiente -21.2 Effetti -16.3 Interfaccia -120.7
+tornello                       1.1s    -33.7    -31.2    -30.9   -20.5   Mondo -13.0 Musica -122.6 Ambiente -21.3 Effetti -13.5 Interfaccia -120.7
+saracinesca                    8.6s    -36.3    -30.1    -29.8   -20.5   Mondo -15.7 Musica -122.6 Ambiente -21.3 Effetti -17.2 Interfaccia -120.7
+sala ingresso                 25.7s    -40.8    -38.6    -38.0   -28.0   Mondo -20.3 Musica -122.6 Ambiente -21.7 Effetti -26.3 Interfaccia -120.7
+piscina                       21.1s    -31.3    -30.0    -29.6   -20.5   Mondo -10.8 Musica -122.6 Ambiente -21.0 Effetti -11.2 Interfaccia -120.7
+piscina vuota                  8.6s    -35.9    -32.3    -30.8   -20.5   Mondo -15.3 Musica -122.6 Ambiente -21.8 Effetti -15.9 Interfaccia -120.7
+scala del pozzo                3.3s    -41.7    -39.1    -37.9   -28.5   Mondo -21.6 Musica -122.6 Ambiente -21.7 Effetti -29.8 Interfaccia -120.7
+camera delle onde e tunnel     9.0s    -42.4    -33.5    -33.3   -22.3   Mondo -22.3 Musica -122.6 Ambiente -21.7 Effetti -23.5 Interfaccia -120.7
+sala pompe                    20.4s    -37.4    -31.7    -30.5   -20.5   Mondo -16.7 Musica -122.6 Ambiente -21.7 Effetti -18.4 Interfaccia -120.7
+il lampo e il blackout        31.1s    -40.1    -30.7    -29.5   -20.5   Mondo -19.5 Musica -122.6 Ambiente -21.7 Effetti -24.3 Interfaccia -120.7
+fine                           1.0s    -40.4    -39.7    -39.7   -30.2   Mondo -20.5 Musica -122.6 Ambiente -21.3 Effetti -41.6 Interfaccia -120.7
+
+RISULTATO: 39 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 541 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

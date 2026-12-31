@@ -1,0 +1,34 @@
+0.0	risveglio	INIZIA
+1.5	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+2.1	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+2.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+3.6	VICINI	risveglio	
+4.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+5.7	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+6.7	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+7.2	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+8.3	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+9.8	VICINI	risveglio	
+17.3	corridoio	INIZIA
+20.2	VICINI	corridoio	Interni/CucituraSpogliatoi
+20.4	spogliatoi	INIZIA
+20.7	VICINI	spogliatoi	
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+27.4	VICINI	lavapiedi	AcquaLavapiedi/Surface
+28.4	VICINI	lavapiedi	
+28.6	lavapiedi	(0.0, 0.0, 29.3)	comandi		in mano		Tasto destro: aspira l'acqua · Tasto sinistro: spruzza	001_lavapiedi
+28.9	VICINI	lavapiedi	AcquaLavapiedi/Surface
+30.0	VICINI	lavapiedi	
+31.1	tornello	INIZIA
+31.5	VICINI	tornello	Spogliatoi/finestra_gabbiotto, Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+32.0	VICINI	tornello	Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+32.4	saracinesca	INIZIA
+32.5	VICINI	saracinesca	
+40.3	VICINI	saracinesca	Architettura/sala_porta_stagna, NebbiaViola/Nebbia
+41.5	sala ingresso	INIZIA
+41.8	VICINI	sala ingresso	NebbiaViola/Nebbia
+54.2	VICINI	sala ingresso	NebbiaViola/Nebbia, Piscina/sala_scaletta_e
+55.3	VICINI	sala ingresso	NebbiaViola/Nebbia
+69.3	piscina	INIZIA
+71.2	piscina	(7.3, 0.0, 2.0)	comandi		in mano			002_piscina

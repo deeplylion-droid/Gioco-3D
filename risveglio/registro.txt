@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:386)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:59)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:696)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] fai (res://scripts/game/coda_sala.gd:50)
+         [5] _prepara (res://addons/grafica/look_sala.gd:113)
+  [0.0 s] risveglio
+SCATTO 001_risveglio in 581 s
+SCATTO 002_risveglio in 779 s
+SCATTO 003_risveglio in 814 s
+SCATTO 004_risveglio in 846 s
+SCATTO 005_risveglio in 865 s
+SCATTO 006_risveglio in 893 s
+SCATTO 007_risveglio in 924 s
+SCATTO 008_risveglio in 956 s
+SCATTO 009_risveglio in 987 s
+SCATTO 010_risveglio in 1018 s
+  ok    si gioca
+  [17.8 s] corridoio
+RISULTATO: 10 scatti, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+FERMO MENTRE SI CHIUDE, processo 2562:
+   godot R folio_wait_bit_common
+   godot S futex_do_wait
+   WorkerThread 0 S futex_do_wait
+   WorkerThread 1 S futex_do_wait
+   WorkerThread 2 S futex_do_wait
+   WorkerThread 3 S futex_do_wait
+   godot S futex_do_wait
+   async-io S ep_poll
+   godot S futex_do_wait
+   llvmpipe-0 S futex_do_wait
+   llvmpipe-1 S futex_do_wait
+   llvmpipe-2 S futex_do_wait
+   llvmpipe-3 S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot:disk$0 S futex_do_wait
+   godot S hrtimer_nanosleep
+   godot S hrtimer_nanosleep
+   WSI swapchain q S futex_do_wait
+   WSI swapchain e S futex_do_wait
+   godot:disk$1 S futex_do_wait
+Killed
