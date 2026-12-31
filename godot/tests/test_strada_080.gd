@@ -640,6 +640,8 @@ func _dall_isola_al_palco(v: VascaShow) -> bool:
 	check(await _spara_alto(v, ReteShow.DISCO, func() -> bool: return r.grata_aperta), "il disco alza la grata")
 	check(await _spara_alto(v, Vector3(-12.2, 1.88, -6.0), func() -> bool: return r.cassa == "B"), "la cassa B")
 	check(await s.finche(func() -> bool: return r.fase == ReteShow.Fase.ASCOLTA and r.pos.x < -11.0, 16.0), "lei va nel bacino")
+	if _acqua() < 4.0:
+		await _bevi_dalla_vasca(v)
 	check(await _spara_alto(v, ReteShow.DISCO, func() -> bool: return not r.grata_aperta), "il disco ce la chiude dentro")
 	await s.cammina(v.to_global(Vector3(-0.2, 0, 0.9)), 6.0, 0.2)
 	if _fermo:
@@ -727,7 +729,8 @@ func _spara_alto(v: VascaShow, q: Vector3, f: Callable, max_s := 9.0) -> bool:
 			break
 		var d := q - (_qui(v) + Vector3.UP * p.stand_eye_height)
 		var piano := Vector2(d.x, d.z).length()
-		p.set_look(atan2(-d.x, -d.z), atan2(d.y, piano) + lerpf(0.0, 0.42, fmod(i / 90.0, 1.0)) * piano / 14.0)
+		# (l'acqua va dove si guarda: prima dritto sul bersaglio, e solo se non basta si cerca più in su)
+		p.set_look(atan2(-d.x, -d.z), atan2(d.y, piano) + (0.0 if i < 100 else lerpf(0.0, 0.42, fmod((i - 100) / 90.0, 1.0)) * piano / 14.0))
 		await s.passi(1)
 		if f.call():
 			fatto = true
