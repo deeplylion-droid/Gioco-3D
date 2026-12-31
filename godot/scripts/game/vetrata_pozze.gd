@@ -31,9 +31,10 @@ const LUCE := {
 	WaterMix.BIANCO_LATTE: Vector3(0.50, 0.46, 0.36),
 }
 
-@export var forza := 1.0
+## (30 dicembre: la stanza è chiara come nella 0.6.1 e non di più; a 1 e 0,6 le pozze la passavano)
+@export var forza := 0.85
 ## Quanto fanno luce le pozze stesse (il scatter_ambient dell'acqua, 0,32 prima).
-@export var luce_acqua := 0.6
+@export var luce_acqua := 0.45
 @export var energia_neon := 0.36
 ## Il pelo che si gonfia dove passa lei (m).
 @export var gonfio := 0.03
