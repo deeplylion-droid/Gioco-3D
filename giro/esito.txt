@@ -1,0 +1,1 @@
+giro: esce 137 in 664 s, 7.9 GB, 3 immagini, 0 errori di script

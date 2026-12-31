@@ -1,0 +1,143 @@
+0.0	si gioca in -186 002 404 302 s di attes	INIZIA
+0.35	si gioca in -186 002 404 302 s di attes	NERO	velo	durato 0.2 s
+0.5	VICINI	si gioca in -186 002 404 302 s di attes	PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12, PortaDegliArtisti/Anta_ottone, PortaDegliArtisti/Anta_porta_artisti
+1.6	e si vede il velo nero si è tolto	INIZIA
+2.1	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@11
+3.1	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@12
+4.1	VICINI	e si vede il velo nero si è tolto	
+4.6	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@12
+5.2	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12
+5.22	e si vede il velo nero si è tolto	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 1.6 m	larga 1.41 m	in (-31.3, 2.3, 42.1)	occhi (-29.3, 1.6, 42.1)
+5.23	e si vede il velo nero si è tolto	COMPARE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 1.5 m	larga 1.41 m	in (-31.3, 2.3, 42.1)	occhi (-29.4, 1.6, 42.1)
+5.7	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@11
+5.98	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Specchio/Gemella/Camerino_cornice	a 4.2 m	larga 4.16 m	in (-36.7, 1.6, 38.9)	occhi (-31.9, 1.6, 42.1)
+6.7	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi0/Nastri	a 1.9 m	larga 5.61 m	in (-37.2, 1.7, 45.5)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Sbarra_ottone	a 4.0 m	larga 5.45 m	in (-36.8, 2.2, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Sbarra_ferro_grezzo	a 4.0 m	larga 5.31 m	in (-36.8, 2.5, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Nastri	a 3.5 m	larga 6.50 m	in (-36.8, 1.7, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu7/tutu	a 3.6 m	larga 1.34 m	in (-35.0, 1.7, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu8/tutu	a 3.6 m	larga 1.42 m	in (-34.4, 1.7, 47.1)	occhi (-34.1, 1.6, 43.2)
+7.2	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@12
+7.7	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@12, Tutu7/tutu, Tutu8/tutu
+8.3	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@12, Tutu4/tutu, Tutu5/tutu, Tutu6/tutu, Tutu7/tutu, UnNastroNonEUnNastro/NastroVero
+8.8	VICINI	e si vede il velo nero si è tolto	Camerini/Guardaroba_nero, Camerini/Guardaroba_ottone, Tutu2/tutu, Tutu3/tutu, Tutu4/tutu
+9.3	VICINI	e si vede il velo nero si è tolto	Camerini/Guardaroba_nero, Camerini/Guardaroba_ottone, PolvereLuce/@MultiMeshInstance3D@11, Tutu0/tutu, Tutu1/tutu
+9.8	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@11
+10.3	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@12
+11.4	VICINI	e si vede il velo nero si è tolto	PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12
+12.03	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo	a 16.8 m	larga 2.11 m	in (-53.5, 0.9, 30.1)	occhi (-47.0, 1.6, 46.0)
+12.03	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia/LanciaOmbra_ferro_grezzo	a 17.2 m	larga 1.08 m	in (-53.5, -0.1, 29.6)	occhi (-47.0, 1.6, 46.0)
+12.3	i camerini i costumi la tana fino alla platea	INIZIA
+12.4	VICINI	i camerini i costumi la tana fino alla platea	PolvereLuce/@MultiMeshInstance3D@11
+12.9	VICINI	i camerini i costumi la tana fino alla platea	
+14.4	alla sedia da grandi	INIZIA
+14.5	ci si siede e lo spettacolo dombre comincia	INIZIA
+15.0	VICINI	ci si siede e lo spettacolo dombre comincia	SediaDaGrandi/Mesh_0
+16.35	ci si siede e lo spettacolo dombre comincia	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 10.6 m	larga 1.41 m	in (-53.5, 6.9, 32.6)	occhi (-53.6, 0.6, 41.4)
+129.7	lo spettacolo finisce	INIZIA
+130.0	in piedi e avanti dalla sedia	INIZIA
+130.2	VICINI	in piedi e avanti dalla sedia	
+132.5	alla corsia	INIZIA
+133.3	VICINI	alla corsia	PolvereLuce/@MultiMeshInstance3D@12
+134.3	VICINI	alla corsia	
+135.7	su per la corsia fino alla passerella	INIZIA
+135.7	sul primo segno nella luce	INIZIA
+146.0	la luce si spegne	INIZIA
+146.47	la luce si spegne	COMPARE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 4.6 m	larga 1.41 m	in (-45.5, 1.9, 35.9)	occhi (-48.3, 1.6, 31.9)
+146.70	la luce si spegne	COMPARE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 1.5 m	larga 4.78 m	in (-51.0, -0.4, 33.0)	occhi (-48.3, 1.6, 32.7)
+149.2	al segno 2 prima di lei	INIZIA
+149.97	al segno 2 prima di lei	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 11.5 m	larga 1.41 m	in (-46.9, 2.4, 46.3)	occhi (-48.8, 1.6, 34.9)
+150.27	al segno 2 prima di lei	COMPARE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 11.5 m	larga 1.41 m	in (-46.9, 2.4, 46.3)	occhi (-48.8, 1.6, 34.9)
+173.2	la luce si spegne	INIZIA
+173.40	la luce si spegne	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 10.4 m	larga 1.41 m	in (-52.6, 0.9, 45.2)	occhi (-49.1, 1.6, 35.2)
+173.70	la luce si spegne	COMPARE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 9.5 m	larga 1.41 m	in (-52.6, 0.9, 45.2)	occhi (-49.6, 1.6, 36.0)
+173.87	la luce si spegne	COMPARE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 0.9 m	larga 5.76 m	in (-51.9, -0.4, 34.5)	occhi (-50.0, 1.6, 36.4)
+176.4	al segno 3 prima di lei	INIZIA
+176.50	al segno 3 prima di lei	SPARISCE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 1.3 m	larga 5.76 m	in (-51.9, -0.4, 34.5)	occhi (-51.2, 1.6, 37.3)
+179.9	la sfilata	INIZIA
+188.2	poi il faro tradisce	INIZIA
+188.87	poi il faro tradisce	COMPARE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 1.2 m	larga 5.42 m	in (-55.1, -0.4, 34.5)	occhi (-56.2, 1.6, 37.0)
+189.23	poi il faro tradisce	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 8.4 m	larga 1.41 m	in (-60.2, 2.0, 28.3)	occhi (-57.1, 1.6, 36.3)
+191.2	sul palco vivo	INIZIA
+191.33	sul palco vivo	SPARISCE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 3.5 m	larga 5.42 m	in (-55.1, -0.4, 34.5)	occhi (-58.4, 1.6, 29.7)
+191.7	VICINI	sul palco vivo	PolvereLuce/@MultiMeshInstance3D@12
+192.2	VICINI	sul palco vivo	
+192.7	al centro del palco	INIZIA
+203.2	i cartoni scendono e resta la boa	INIZIA
+204.6	VICINI	i cartoni scendono e resta la boa	PolvereLuce/@MultiMeshInstance3D@12
+206.5	il getto sulla boa dietro la stoffa cè lei e	INIZIA
+206.5	il sipario si apre	INIZIA
+206.7	VICINI	il sipario si apre	@Node3D@4611/@GPUParticles3D@4612, @Node3D@4611/@GPUParticles3D@4613, @Node3D@4611/@GPUParticles3D@4614, PolvereLuce/@MultiMeshInstance3D@12
+207.2	VICINI	il sipario si apre	@Node3D@4611/@GPUParticles3D@4612, @Node3D@4611/@GPUParticles3D@4613, @Node3D@4611/@GPUParticles3D@4614
+208.7	VICINI	il sipario si apre	
+210.8	VICINI	il sipario si apre	PolvereLuce/@MultiMeshInstance3D@11
+212.9	VICINI	il sipario si apre	PolvereLuce/@MultiMeshInstance3D@12
+213.4	VICINI	il sipario si apre	PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12
+213.7	dietro il telo e su per la scala delle orme	INIZIA
+213.7	la vasca dello show è pronta dietro la porta	INIZIA
+213.9	VICINI	la vasca dello show è pronta dietro la porta	Anta/Quinta_assi, Anta/Quinta_assi_calpestate, Anta/Quinta_assi_nere, PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12
+214.10	la vasca dello show è pronta dietro la porta	SPARISCE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo	a 0.0 m	larga 2.13 m	in (-48.0, 3.5, 21.3)	occhi (-48.0, 4.2, 21.3)
+214.10	la vasca dello show è pronta dietro la porta	SPARISCE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia/LanciaOmbra_ferro_grezzo	a 0.5 m	larga 1.08 m	in (-47.8, 3.7, 20.5)	occhi (-48.0, 4.2, 21.3)
+214.3	nella tribuna	INIZIA
+214.4	VICINI	nella tribuna	Anta/Quinta_assi, Anta/Quinta_assi_nere, NebbiaViola/Nebbia, PolvereLuce/@MultiMeshInstance3D@11
+214.9	VICINI	nella tribuna	NebbiaViola/Nebbia, PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12
+215.5	VICINI	nella tribuna	NebbiaViola/Nebbia, PolvereLuce/@MultiMeshInstance3D@12
+216.0	VICINI	nella tribuna	NebbiaViola/Nebbia
+216.3	al posto vuoto fra i cartoni	INIZIA
+216.4	ci si siede e lo spettacolo delle quattro cominc	INIZIA
+221.38	ci si siede e lo spettacolo delle quattro cominc	COMPARE	SalaPrincipale/Risalita/ZonaVasca/VascaShow/LuciDiScena/Nebbia_fascio	a 0.0 m	larga 22.67 m	in (-46.8, 3.4, 10.7)	occhi (-46.8, 1.4, 12.5)
+242.12	ci si siede e lo spettacolo delle quattro cominc	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 15.5 m	larga 1.41 m	in (-51.2, -1.0, -2.5)	occhi (-46.8, 1.4, 12.5)
+252.27	ci si siede e lo spettacolo delle quattro cominc	SPARISCE	SalaPrincipale/Risalita/ZonaVasca/VascaShow/Gommone1/Matassa	a 6.0 m	larga 0.36 m	in (-50.6, -0.1, 7.9)	occhi (-46.8, 1.4, 12.5)
+255.40	ci si siede e lo spettacolo delle quattro cominc	COMPARE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 15.5 m	larga 1.41 m	in (-51.2, -1.0, -2.5)	occhi (-46.8, 1.4, 12.5)
+277.4	lo spettacolo finisce	INIZIA
+278.53	lo spettacolo finisce	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 17.5 m	larga 1.41 m	in (-44.1, -1.0, -4.8)	occhi (-46.8, 2.0, 12.5)
+280.5	giù al bordo della vasca	INIZIA
+283.1	si beve dal ciglio della vasca 192 l	INIZIA
+284.5	sul grigliato di fronte alla cassa	INIZIA
+285.15	sul grigliato di fronte alla cassa	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 9.7 m	larga 1.41 m	in (-63.3, 2.7, 7.4)	occhi (-53.4, 1.6, 9.6)
+285.17	sul grigliato di fronte alla cassa	COMPARE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@11	a 9.7 m	larga 1.41 m	in (-63.3, 2.7, 7.4)	occhi (-53.4, 1.6, 9.6)
+285.7	il getto accende la cassa A	INIZIA
+289.0	la musica la porta via e i due gommoni tornano a	INIZIA
+290.85	la musica la porta via e i due gommoni tornano a	SPARISCE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 12.0 m	larga 1.41 m	in (-38.3, 2.9, 3.6)	occhi (-49.0, 1.6, 10.0)
+290.87	la musica la porta via e i due gommoni tornano a	COMPARE	Nave/AriaVicina/PolvereLuce/@MultiMeshInstance3D@12	a 12.0 m	larga 1.41 m	in (-38.3, 2.9, 3.6)	occhi (-49.0, 1.6, 10.0)
+292.9	salto sul gommone 1	INIZIA
+294.3	sul gommone 2	INIZIA
+295.7	sullisola	INIZIA
+297.0	sullisola	(-47.9, 0.3, -3.9)	comandi		in mano		[E]  Gira l'argano	001_sullisola
+297.5	sullisola	(-47.9, 0.3, -3.9)	comandi		in mano		[E]  Gira l'argano	002_sullisola
+298.1	sullisola	(-47.9, 0.3, -3.9)	comandi		in mano		[E]  Gira l'argano	003_sullisola
+298.6	sullisola	(-47.9, 0.3, -3.9)	comandi		in mano		[E]  Gira l'argano	004_sullisola
+298.8	largano apre il sipario	INIZIA
+299.1	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		in mano			005_largano_apre_il_sipario
+299.6	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			006_largano_apre_il_sipario
+300.1	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			007_largano_apre_il_sipario
+300.6	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			008_largano_apre_il_sipario
+301.2	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			009_largano_apre_il_sipario
+301.7	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			010_largano_apre_il_sipario
+302.2	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			011_largano_apre_il_sipario
+302.7	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			012_largano_apre_il_sipario
+303.2	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			013_largano_apre_il_sipario
+303.7	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			014_largano_apre_il_sipario
+304.3	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			015_largano_apre_il_sipario
+304.8	largano apre il sipario	(-47.9, 0.3, -3.9)	comandi		via			016_largano_apre_il_sipario
+305.9	VICINI	largano apre il sipario	NebbiaViola/Nebbia, PolvereLuce/@MultiMeshInstance3D@11
+306.4	VICINI	largano apre il sipario	NebbiaViola/Nebbia, PolvereLuce/@MultiMeshInstance3D@11, PolvereLuce/@MultiMeshInstance3D@12
+308.5	VICINI	largano apre il sipario	NebbiaViola/Nebbia
+312.1	VICINI	largano apre il sipario	@Node3D@4627/@GPUParticles3D@4628, @Node3D@4627/@GPUParticles3D@4629, @Node3D@4627/@GPUParticles3D@4630, NebbiaViola/Nebbia, PolvereLuce/@MultiMeshInstance3D@11
+312.6	VICINI	largano apre il sipario	@Node3D@4627/@GPUParticles3D@4628, @Node3D@4627/@GPUParticles3D@4629, @Node3D@4627/@GPUParticles3D@4630, NebbiaViola/Nebbia
+CONTO	9	SPARISCE Nave/AriaVicina/PolvereLuce
+CONTO	7	COMPARE Nave/AriaVicina/PolvereLuce
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Specchio/Gemella
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi0
+CONTO	3	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu7
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu8
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia
+CONTO	3	COMPARE WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D
+CONTO	2	SPARISCE WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D
+CONTO	1	SPARISCE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D
+CONTO	1	SPARISCE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaVasca/VascaShow/LuciDiScena
+CONTO	1	SPARISCE SalaPrincipale/Risalita/ZonaVasca/VascaShow/Gommone1

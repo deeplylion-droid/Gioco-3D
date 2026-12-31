@@ -1,0 +1,1 @@
+corda: esce 0 in 802 s, 14.9 GB, 16 immagini, 7 errori di script
