@@ -341,9 +341,9 @@ func _colli() -> void:
 	_luce_collo = OmniLight3D.new()
 	_luce_collo.name = "LuceCollo"
 	_luce_collo.light_color = Color(1.0, 0.80, 0.55)
-	_luce_collo.light_energy = 1.2
-	_luce_collo.omni_range = 3.5
-	_luce_collo.set_meta(&"risveglio_ignora", true)
+	# (la si vede solo da fuori, inseguiti: accende la bocca e i gradini dove si sale. Dentro è già morta)
+	_luce_collo.light_energy = 2.2
+	_luce_collo.omni_range = 5.0
 	_luce_collo.shadow_enabled = false
 	_luce_collo.light_volumetric_fog_energy = 0.25
 	add_child(_luce_collo)
