@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52894036059
+# Le rosse ferme (scala e corridoi) contro la 0.6.1, l'oblò del personale dalla stessa camera, l'infermeria col velo nuovo, prove e conti.
+oblo || scatti_oblo_lei.gd | {} ObloPersonale
+scale || luce/bilancio.gd | {} zona=scale varianti=com scala=0.6 elenco=1
+infermeria || luce/bilancio.gd | {} zona=infermeria varianti=com
+prova || ci | test_risalita test_conti
+controllo || script | check_scripts.gd
