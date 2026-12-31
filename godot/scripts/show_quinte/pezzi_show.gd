@@ -329,3 +329,23 @@ static func rossa(padre: Node3D, nome: String, muro: Vector3, verso: Vector3, en
 	l.set_meta(&"risveglio_ignora", true)
 	padre.add_child(l)
 	return l
+
+
+## Una stella d'ottone a cinque punte, col centro in rilievo; [param verso]: da che parte guarda (1 o -1 lungo z).
+func stella(c: Vector3, r: float, verso: float) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cima := Vector3(0, 0, 0.022 * verso)
+	for k in 10:
+		var a0 := PI * 0.5 + TAU * k / 10.0
+		var a1 := PI * 0.5 + TAU * (k + 1) / 10.0
+		var q0 := Vector3(cos(a0), sin(a0), 0) * (r if k % 2 == 0 else r * 0.42)
+		var q1 := Vector3(cos(a1), sin(a1), 0) * (r if k % 2 == 1 else r * 0.42)
+		var tri := [cima, q1, q0] if verso > 0.0 else [cima, q0, q1]
+		var n: Vector3 = (tri[2] - tri[0]).cross(tri[1] - tri[0]).normalized()
+		for t: Vector3 in tri:
+			st.set_normal(n)
+			st.add_vertex(t)
+	# (con gli indici, come il resto dell'ottone: senza, nella mesh unita le stelle sparivano)
+	st.index()
+	mesh(st.commit(), Transform3D(Basis.IDENTITY, c), ottone())

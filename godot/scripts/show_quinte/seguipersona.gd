@@ -57,7 +57,6 @@ func _ready() -> void:
 	luce.spot_angle = angolo
 	luce.spot_attenuation = 0.6
 	luce.spot_angle_attenuation = 0.22
-	luce.light_size = 0.03
 	luce.shadow_enabled = true
 	luce.shadow_bias = 0.04
 	luce.light_volumetric_fog_energy = 1.2

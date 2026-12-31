@@ -16,12 +16,12 @@ const PASSO := 1.1
 const PROFONDITA := 0.75
 const N := 5
 ## Metà del lato interno della stanza (passerella di 1,2 m intorno alle pozze) e altezza.
-const MEZZA := 4.0
+const MEZZA := MisureStanze.POZZE_MEZZA
 const ALTA := 3.6
 ## Spessore dei muri; il muro nord è doppio (40 cm): dall'altra parte c'è il pianerottolo della scala, col suo muro.
-const MURO := 0.2
+const MURO := MisureStanze.POZZE_MURO
 ## La porta stagna nel muro nord (x del centro del vano).
-const PORTA_X := -1.7
+const PORTA_X := MisureStanze.POZZE_PORTA_X
 ## Dove comincia, verso ovest, il muro dell'infermeria (che fa da muro sud fra x INFERMERIA_X e MEZZA): la porta nord
 ## dell'infermeria è a x 0.
 const INFERMERIA_X := -1.1

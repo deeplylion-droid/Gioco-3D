@@ -91,7 +91,8 @@ func _run() -> void:
 	GameState.snapshot = {"scene": "res://finta.tscn"}
 	await _premi(JOY_BUTTON_A)
 	var spot: Node = null
-	for i in 200:
+	var ts := Time.get_ticks_msec()      # (lo spot parte quando i thread l'hanno letto: secondi veri, non fotogrammi)
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		for n in get_tree().root.get_children():
 			if n is LettoreSpot:
@@ -231,7 +232,8 @@ func _run() -> void:
 	var t_morte := Time.get_ticks_msec()
 	await _tieni(JOY_BUTTON_A, 3.0, func(): return not GameState.is_dying)
 	var ripartito := false
-	for i in 1200:
+	# (secondi veri, non fotogrammi: chi muore appena entrato aspetta lo script che si sta compilando)
+	while Time.get_ticks_msec() - t_morte < 20000:
 		await get_tree().process_frame
 		if not GameState.is_dying and GameState.player and is_instance_valid(GameState.player) and GameState.player != p:
 			ripartito = true
@@ -261,7 +263,8 @@ func _run() -> void:
 	await _premi(JOY_BUTTON_A)
 	var chiuso := not is_instance_valid(rc) or bool(rc.get(&"_fatto"))
 	var al_titolo := false
-	for i in 2400:
+	var t_titolo := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t_titolo < 20000:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		if s and s.scene_file_path == TITOLO:

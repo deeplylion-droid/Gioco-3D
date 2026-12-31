@@ -49,25 +49,20 @@ const LONTANO := 14.0
 ## I checkpoint della strada nuova: dalla sala pompe (60) al magazzino escluso (la serranda, 160).
 const ORDINE_DA := 60
 const ORDINE_A := 160
-## Il rosso che passa (risalita_fiume.md, 12): nella scala di servizio e nel corridoio verso il fiume le lampade d'emergenza
-## girano. Falso: ferme, com'erano (scelta «luce di adesso» del 30 ottobre).
-const ROSSO_CHE_PASSA := true
 ## Lo show di Jilly (0.8.0): camerini, teatro d'ombre, vasca. Vero: C3 è chiusa dalla grata verde e si passa dalla porta degli
 ## artisti, fino al vano oltre la grata. Falso: la porta degli artisti resta chiusa e C3 è aperta, com'era.
 static var show_attivo := true
-const F := preload("res://scripts/risalita/fiume_gioco.gd")
-const I := preload("res://scripts/risalita/infermeria_gioco.gd")
-const P := preload("res://scripts/risalita/stanza_pozze.gd")
+const M := preload("res://scripts/risalita/misure_stanze.gd")
 
 ## La quota dei pavimenti nuovi (la sala grande è a 0).
 const Y := -5.4
 ## Il capannone: girato di -90 gradi (il suo ovest, con l'approdo, guarda a nord), centro dell'anello.
 const CENTRO_FIUME := Vector3(-35.0, Y, 92.0)
 ## L'infermeria: la porta sud allineata con la porta dell'approdo, 3 m più a nord.
-const CENTRO_INFERMERIA := Vector3(-35.0 - I.PORTA_SUD, Y, 51.0 - 3.0 - I.L)
+const CENTRO_INFERMERIA := Vector3(-35.0 - M.INFERMERIA_PORTA_SUD, Y, 51.0 - 3.0 - M.INFERMERIA_L)
 ## La stanza delle pozze: il centro della griglia delle pozze sul pavimento, davanti alla porta nord dell'infermeria;
 ## l'interno va fino al muro dell'infermeria (vedi stanza_pozze.gd).
-const CENTRO_POZZE := Vector3(CENTRO_INFERMERIA.x + I.PORTA_NORD, Y, CENTRO_INFERMERIA.z - I.L - 0.1 - P.MEZZA)
+const CENTRO_POZZE := Vector3(CENTRO_INFERMERIA.x + M.INFERMERIA_PORTA_NORD, Y, CENTRO_INFERMERIA.z - M.INFERMERIA_L - 0.1 - M.POZZE_MEZZA)
 ## La porta nel muro ovest del corridoio C3 (z da 37,95 a 38,95, tra i gonfiabili e gli oggetti appesi).
 const PORTA_C3 := Vector3(-16.15, 0.0, 38.45)
 ## La porta di servizio nel muro est del tratto basso di C2 (x da 4,6 a 5,6, pavimento a -1,8; la fa
@@ -352,16 +347,9 @@ func _corridoio(lo: Vector3, hi: Vector3, alto := 2.6, muri := "", buchi := {}) 
 
 ## [param pos]: 5 cm davanti al muro, all'altezza della lampada; la lampada si appoggia al muro con la staffa.
 ## [param esclusi]: gli strati che la sua luce non prende (il cartello delle pozze accanto: i suoi colori restano veri).
-## [param fase]: con ROSSO_CHE_PASSA la lampada gira (RossoChePassa), sfasata di tanto (giri); negativa: luce ferma.
-func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0, fase := -1.0) -> Node3D:
+func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0) -> OmniLight3D:
 	var n := Vector3(verso.x, 0.0, verso.z).normalized()
 	var l := LampadaMuro.monta(self, pos - n * 0.05, verso)
-	if ROSSO_CHE_PASSA and fase >= 0.0:
-		var g := RossoChePassa.new()
-		g.fase = fase
-		g.transform = Transform3D(Basis(Vector3.UP.cross(n).normalized(), Vector3.UP, n), l.position + n * 0.22)
-		add_child(g)
-		return g
 	var o := OmniLight3D.new()
 	o.position = l.position + verso.normalized() * 0.3
 	o.light_color = Color(1.0, 0.18, 0.12)
@@ -381,12 +369,12 @@ func _zona_personale() -> void:
 	var x := -35.0
 	# dalla faccia di fuori del muro sud dell'infermeria (z 48,1) a quella del muro ovest del capannone (z 50,7,
 	# spesso 30 cm): prima il corridoio andava da 48 a 51 ed entrava di 10 e 30 cm nei due muri
-	_corridoio(Vector3(x - 1.0, Y, CENTRO_INFERMERIA.z + I.L + 0.1), Vector3(x + 1.0, Y, CENTRO_FIUME.z + F.X0 - 0.3), 2.6, "",
+	_corridoio(Vector3(x - 1.0, Y, CENTRO_INFERMERIA.z + M.INFERMERIA_L + 0.1), Vector3(x + 1.0, Y, CENTRO_FIUME.z + M.FIUME_X0 - 0.3), 2.6, "",
 			{"o": [OBLO_PERSONALE, ObloLei.PIASTRA * 0.5, FORO_OBLO]})
 	# la soglia della porta del capannone: il pavimento anche nello spessore del suo muro (30 cm). Prima lì c'era una
 	# fessura, e da dentro si vedeva sotto il pavimento, fino nella vasca dell'oblò (D7 del collaudo degli oblò); dalla
 	# parte dell'infermeria il pavimento c'è già
-	var soglia := CENTRO_FIUME.z + F.X0 - 0.3
+	var soglia := CENTRO_FIUME.z + M.FIUME_X0 - 0.3
 	_box(Vector3(2.0, 0.2, 0.3), Vector3(x, Y - 0.1, soglia + 0.15), _mat_pav)
 	# l'oblò nel muro ovest, fra infermeria e capannone: la vasca è stretta (2,56 m, spostata verso il capannone) e
 	# sotto il pavimento dell'infermeria (1,8 m sotto il centro del vetro, 5 cm sotto la soletta, che arriva a y -5,65)
@@ -402,7 +390,7 @@ func _zona_personale() -> void:
 	_lampada_rossa(Vector3(x + 0.95, Y + 2.25, 49.5), Vector3(-1, -0.5, 0), CartelloPozze.STRATO)
 	# la Polaroid 15 (i bambini che si fanno le maschere, proposta del 25 ottobre notte): per terra nell'angolo nord-est,
 	# accanto alla porta del capannone (alle spalle di chi entra), nella zona del personale dove stavano gli attrezzi
-	PolaroidPhoto.metti(self, 15, Vector3(x + 0.84, Y + 0.03, CENTRO_FIUME.z + F.X0 - 0.48), 65.0)
+	PolaroidPhoto.metti(self, 15, Vector3(x + 0.84, Y + 0.03, CENTRO_FIUME.z + M.FIUME_X0 - 0.48), 65.0)
 	_cartello_pozze(x + 1.0, soglia)
 
 
@@ -429,8 +417,8 @@ func _cartello_pozze(muro_est: float, angolo: float) -> void:
 ## verso sud e il corridoio dritto, quello di prima con l'oblò, fino alla porta nel muro ovest di C3. Prima della stanza
 ## delle pozze (31 ottobre) la scala partiva dalla porta nord dell'infermeria e correva 6 m più a sud, lungo il corridoio.
 func _scala_di_servizio() -> void:
-	var xs := CENTRO_POZZE.x + P.PORTA_X                    # la porta stagna
-	var zs := CENTRO_POZZE.z - P.MEZZA - P.MURO             # la faccia di fuori del muro nord della stanza
+	var xs := CENTRO_POZZE.x + M.POZZE_PORTA_X                    # la porta stagna
+	var zs := CENTRO_POZZE.z - M.POZZE_MEZZA - M.POZZE_MURO             # la faccia di fuori del muro nord della stanza
 	# la fascia della scala: 2 m, a nord del muro della stanza (il muro sud delle rampe gli sta addosso)
 	var z0 := zs - 0.2 - SCALA_LARGA
 	var z1 := zs - 0.2
@@ -491,9 +479,9 @@ func _scala_di_servizio() -> void:
 	# pianerottolo in basso
 	# (5 cm più in alto, col fondo a 2,03 m: scelta A dell'utente del 4 novembre, "lampade"; anche quella del
 	# pianerottolo, che era rimasta a 2,2: collaudo finale di enigmi)
-	_lampada_rossa(Vector3(x + 1.0, 2.25, z0 + 0.05), Vector3(0, -0.5, 1), 0, 0.66)
-	_lampada_rossa(Vector3(x + 1.0, 2.25, c1 - 0.05), Vector3(0, -0.5, -1), 0, 0.33)
-	_lampada_rossa(Vector3(xs + 0.6, Y + 2.25, z0 + 0.05), Vector3(0, -0.5, 1), 0, 0.0)
+	_lampada_rossa(Vector3(x + 1.0, 2.25, z0 + 0.05), Vector3(0, -0.5, 1))
+	_lampada_rossa(Vector3(x + 1.0, 2.25, c1 - 0.05), Vector3(0, -0.5, -1))
+	_lampada_rossa(Vector3(xs + 0.6, Y + 2.25, z0 + 0.05), Vector3(0, -0.5, 1))
 	_strisce_cima_scala(x, xe, z0, z1, c0, c1)
 	var m := Node3D.new()
 	m.name = "Marker"
@@ -530,7 +518,7 @@ func _scala_fiume() -> void:
 	# compare mentre scendi la scala
 	var oblo := _oblo("ObloFiume", OBLO_FIUME, Vector3.LEFT, "schiacciata", AABB(Vector3(xc - 0.2, Y - 0.2, z0), Vector3(x_fondo - xc + 0.2, 3.0, fine - z0)),
 			{"vasca_larga": 6.6, "vasca_fonda": 5.6, "vasca_sotto": 8.0})
-	var rossa_in_fondo := _lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0), 0, 0.0)
+	var rossa_in_fondo := _lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0))
 	_bambino_corridoio_fiume(xc, x_fondo, z0, z1, porta0, porta1, fine, oblo, rossa_in_fondo)
 	_disegno_df(xc, porta0, porta1, fine)
 	_muro(Vector3(x_fondo - xc - 2.0, 2.6, 0.2), Vector3((xc + 2.0 + x_fondo) * 0.5, Y + 1.3, z1 + 0.1), Y)
@@ -545,8 +533,8 @@ func _scala_fiume() -> void:
 	# tra il nostro muro e quello del capannone (x -6,1): il pavimento sotto la porta
 	_box(Vector3(0.5, 0.2, porta1 - porta0), Vector3(xc - 0.25, Y - 0.1, (porta0 + porta1) * 0.5), _mat_pav)
 	_fondo_vano(xc, porta0, porta1)
-	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0), 0, 0.5)
-	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0), 0, 0.68)
+	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0))
+	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0))
 	var m := get_node("Marker") as Node3D
 	for d in [["PortaC2", Vector3(PORTA_C2.x, y0, PORTA_C2.z - 0.8)], ["CimaScalaFiume", Vector3(x_cima + 1.0, y0, (z0 + z1) * 0.5)],
 			["FondoScalaFiume", Vector3(xc + 1.0, Y, (z0 + z1) * 0.5)], ["PortaFiume", Vector3(xc + 1.0, Y, (porta0 + porta1) * 0.5)]]:
@@ -1076,24 +1064,26 @@ func _riscalda_squalo_del_fiume(n: Variant) -> void:
 
 
 ## Lo squalo del fiume (SqualoFiume di FiumeLento) nella stanza [param n], o null.
-static func _squalo_del_fiume(n: Node) -> SqualoFiume:
-	var fl := n.find_child("FiumeLento", true, false) as FiumeLento if n else null
-	return fl.squalo as SqualoFiume if fl and fl.squalo else null
+## (senza i tipi delle stanze, qui e sotto: nominarli li farebbe compilare con la sala)
+static func _squalo_del_fiume(n: Node) -> Node3D:
+	var fl := n.find_child("FiumeLento", true, false) if n else null
+	return fl.get(&"squalo") as Node3D if fl and is_instance_valid(fl.get(&"squalo")) else null
 
 
 ## Dove si mette lo squalo per il riscaldamento: a metà del primo tratto dopo il primo bivio, sul pelo.
 static func _punto_squalo(n: Node) -> Vector3:
-	var fl := n.find_child("FiumeLento", true, false) as FiumeLento if n else null
-	var t := fl.get_node_or_null(^"Giusto1") as TrattoFiume if fl else null
+	var fl := n.find_child("FiumeLento", true, false) if n else null
+	var t := fl.get_node_or_null(^"Giusto1") if fl else null
 	if t == null:
 		return n.global_position if n is Node3D else Vector3.ZERO
-	return t.punto(t.lunghezza() * 0.5) + Vector3(0.0, fl.pelo_sopra_la_ciambella, 0.0)
+	return (t.call(&"punto", float(t.call(&"lunghezza")) * 0.5) as Vector3) + Vector3(0.0, float(fl.get(&"pelo_sopra_la_ciambella")), 0.0)
 
 
 ## Il motore di lei sotto le pozze (AcquaDiLei di LeiPozze) nella stanza [param n], o null.
 static func _lei_delle_pozze(n: Node) -> AcquaDiLei:
-	var en := n.find_child("EnigmaPozze", true, false) as EnigmaPozze if n else null
-	return en.lei.acqua if en and en.lei else null
+	var en := n.find_child("EnigmaPozze", true, false) if n else null
+	var lei: Node = en.get(&"lei") if en else null
+	return lei.get(&"acqua") as AcquaDiLei if lei else null
 
 
 ## La scena della stanza delle pozze: quella arrivata dal thread (tenuta), o caricata adesso.

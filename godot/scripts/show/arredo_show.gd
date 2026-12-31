@@ -3,6 +3,11 @@ extends Node3D
 ## Quello che riempie la vasca dello show: i sedili ribaltabili, il fondale di lenzuola cucite, le quinte di velluto, il
 ## grigliato sul canale, il castello del seguipersona, le ringhiere, i vetri della galleria, il nido di altoparlanti.
 
+## Il guscio di un sedile, di profilo: (z, y) dal davanti della seduta alla cima dello schienale; mezza larghezza; di quanto salgono i fianchi.
+const GUSCIO: Array[Vector2] = [Vector2(-0.24, 0.02), Vector2(-0.10, -0.012), Vector2(0.08, -0.018), Vector2(0.18, 0.02), Vector2(0.225, 0.12), Vector2(0.25, 0.30), Vector2(0.285, 0.42)]
+const GUSCIO_LARGO := 0.24
+const GUSCIO_CONCA := 0.035
+
 var zona: Node3D
 ## Il nido di altoparlanti e la sua luce (LuciShow li mostra solo a chi sta sotto).
 var nido: Array[Node3D] = []
@@ -34,6 +39,15 @@ func costruisci() -> void:
 			"Fissaggio_scaletta", "Piolo", "AstaFondale", "TiranteFondale", "AstaQuinta", "TiranteQuinta", "Cinghia"])
 
 
+## La pelle di sopra della seduta nel punto (x, z) di un sedile, rispetto al suo posto: chi ci siede sopra ci si appoggia (PubblicoCartone).
+static func quota_sedile(x: float, z: float) -> float:
+	var y := GUSCIO[0].y
+	for i in 3:
+		if z >= GUSCIO[i].x:
+			y = lerpf(GUSCIO[i].y, GUSCIO[i + 1].y, minf((z - GUSCIO[i].x) / (GUSCIO[i + 1].x - GUSCIO[i].x), 1.0))
+	return y + GUSCIO_CONCA * pow(minf(absf(x) / GUSCIO_LARGO, 1.0), 2.0)
+
+
 func _sedili() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -43,12 +57,11 @@ func _sedili() -> void:
 	plastica.roughness = 0.30
 	# un sedile a guscio anni '90: seduta, schienale curvo, piantana
 	var fette := 8
-	var prof: Array[Vector2] = [Vector2(-0.24, 0.02), Vector2(-0.10, -0.012), Vector2(0.08, -0.018), Vector2(0.18, 0.02), Vector2(0.225, 0.12), Vector2(0.25, 0.30), Vector2(0.285, 0.42)]
+	var prof := GUSCIO
 	var punto := func(i: int, k: int, sotto: float) -> Vector3:
-		var x := lerpf(-0.24, 0.24, float(k) / fette)
-		var c := 1.0 - pow(absf(x) / 0.24, 2.0)
+		var x := lerpf(-GUSCIO_LARGO, GUSCIO_LARGO, float(k) / fette)
 		var q: Vector2 = prof[i]
-		var bordo := 0.035 * (1.0 - c)
+		var bordo := GUSCIO_CONCA * pow(x / GUSCIO_LARGO, 2.0)
 		return Vector3(x * (1.0 - 0.10 * maxf(q.y - 0.1, 0.0) * 3.0), q.y + (bordo if i < 4 else 0.0) - sotto * (1.0 if i < 4 else 0.0), q.x - (bordo if i >= 4 else 0.0) + sotto * (1.0 if i >= 4 else 0.0))
 	for faccia in 2:
 		for i in prof.size() - 1:
@@ -58,14 +71,32 @@ func _sedili() -> void:
 				var b: Vector3 = punto.call(i, k + 1, g)
 				var c: Vector3 = punto.call(i + 1, k + 1, g)
 				var d: Vector3 = punto.call(i + 1, k, g)
-				for v: Vector3 in ([a, c, b, a, d, c] if faccia == 0 else [a, b, c, a, c, d]):
+				# (la pelle di sopra si vede da sopra, quella di sotto da sotto: erano girate, e il sedile sembrava due centimetri più basso)
+				for v: Vector3 in ([a, b, c, a, c, d] if faccia == 0 else [a, c, b, a, d, c]):
 					st.add_vertex(v)
+	# il bordo del guscio, tutto attorno (se no sopra e sotto sono due pelli con l'aria in mezzo)
+	var giro: Array[Vector2i] = []
+	for k in fette + 1:
+		giro.append(Vector2i(0, k))
+	for i in range(1, prof.size()):
+		giro.append(Vector2i(i, fette))
+	for k in range(fette - 1, -1, -1):
+		giro.append(Vector2i(prof.size() - 1, k))
+	for i in range(prof.size() - 2, -1, -1):
+		giro.append(Vector2i(i, 0))
+	for j in giro.size() - 1:
+		var a: Vector3 = punto.call(giro[j].x, giro[j].y, 0.0)
+		var b: Vector3 = punto.call(giro[j + 1].x, giro[j + 1].y, 0.0)
+		var c: Vector3 = punto.call(giro[j + 1].x, giro[j + 1].y, 0.018)
+		var d: Vector3 = punto.call(giro[j].x, giro[j].y, 0.018)
+		for v: Vector3 in [a, c, b, a, d, c]:
+			st.add_vertex(v)
 	st.generate_normals()
 	st.set_material(plastica)
 	var mesh := st.commit()
 	var gambe := SurfaceTool.new()
 	gambe.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.055, 0.02)]]:
+	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.039, 0.05), Vector3(0, -0.0505, 0.02)]]:      # (la traversa tocca il guscio)
 		var bm := BoxMesh.new()
 		bm.size = b[0]
 		gambe.append_from(bm, 0, Transform3D(Basis(), b[1]))
@@ -399,13 +430,14 @@ func _castello() -> void:
 
 
 func _ringhiere() -> void:
-	# il parapetto fra il grigliato e il bacino di A, e quello del bordo verso ovest
-	for r: Array in [[Vector3(-15.1, 0, 13.0), Vector3(-9.65, 0, 13.0)]]:
+	# il parapetto fra il grigliato e il bacino di A: i montanti stanno sulla prima traversa del grigliato (dieci centimetri più in là finivano
+	# sopra l'acqua, senza niente sotto)
+	for r: Array in [[Vector3(-15.1, 0, 13.12), Vector3(-9.65, 0, 13.12)]]:
 		var a: Vector3 = r[0]
 		var b: Vector3 = r[1]
 		var n := int(a.distance_to(b) / 1.3) + 1
 		for i in n + 1:
-			PezziVasca.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
+			PezziVasca.cylinder(self, 0.022, 1.08, a.lerp(b, float(i) / n) + Vector3.UP * 0.51, _ferro, "Montante")
 		for y: float in [0.5, 1.05]:
 			var t := PezziVasca.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
 			t.rotation_degrees.z = 90

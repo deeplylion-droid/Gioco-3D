@@ -36,7 +36,7 @@ const BANCA := 1.4
 const VASCA := 3.6
 const CONCA := 3.0
 ## Il capannone: da X0 a X1, da Z0 a Z1, alto TETTO.
-const X0 := -41.0
+const X0 := MisureStanze.FIUME_X0
 const X1 := 28.6
 const Z0 := -28.6
 const Z1 := 28.6
@@ -58,6 +58,7 @@ const MURO_APPRODO := -30.5
 const MURO_PIAZZA := 3.6
 const Z_PIAZZA_NORD := -22.2
 ## Dove finisce la fila delle transenne, davanti alla cabina dell'imbarco.
+const PILA_CIAMBELLE := Vector3(-VASCA - 1.64, 0, -VASCA - 5.6)
 const FINE_FILA := Vector3(-VASCA - 3.2, 0, -VASCA - 3.4)
 ## Le lampade calde del corridoio delle pile, dall'ingresso all'imbarco: le tre appese alle pile e le due del muro nord.
 ## Al 20% di com'erano nella 0.3.16, luce e globo, come le lampade tonde del tunnel (riscontro dell'utente sulla 0.3.19:
@@ -3182,11 +3183,12 @@ func _imbarco() -> void:
 	var sotto := 0.0
 	for i in 3:
 		await _pausa()
-		# (un metro più in là dalla riva: lì ora c'è la roccia, vedi _rocce_imbarco)
-		var ci := _metti("ciambella", Vector3(-VASCA - 2.0, 0.0, -VASCA - 5.6), i * 37.0)
+		# (un metro più in là dalla riva: lì ora c'è la roccia, vedi _rocce_imbarco; e 36 cm più in là dalla fila, dove il piede della
+		# transenna caduta entrava di 13 cm nella prima)
+		var ci := _metti("ciambella", PILA_CIAMBELLE, i * 37.0)
 		_a_terra(ci, sotto)
 		sotto = _cima(ci)
-	_ostacolo(Vector3(-VASCA - 2.0, 0, -VASCA - 5.6), 0.6, sotto)
+	_ostacolo(PILA_CIAMBELLE, 0.6, sotto)
 	# (quella della conca del bivio 1 un po' più in là: toccava la guida della chiusa; quella fra il bivio 2 e il 3 mezzo
 	# metro verso il centro del canale: entrava nella parete, controllo del 23 ottobre)
 	# (quelle lungo la strada giusta, nella conca del bivio 1, fra il bivio 2 e il 3 e all'uscita, stanno sulla riva:
@@ -3330,11 +3332,12 @@ func _approdo_galleria() -> void:
 	sc.name = "Scaletta"
 	# (i corrimano stanno sull'orlo: non ci si passa attraverso)
 	_muro_box(Vector3(0.8, 0.75, 0.5), Vector3(APPRODO.x + 1.1, 0.375, 2.37), null)
-	# (col labirinto davanti alla porta scende la sua scala: la ciambella e il salvagente stanno dall'altra parte)
+	# (col labirinto davanti alla porta scende la sua scala: la ciambella sta dall'altra parte, il salvagente contro la quinta in fondo, fra la
+	# grata e la scala)
 	_a_terra(_metti("ciambella", Vector3(-31.6, 0, -2.2) if LabirintoCieli.attivo else Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
-	var xs := -36.9 if LabirintoCieli.attivo else -35.9
-	_metti("salvagente", Vector3(xs, 0, PORTA_Z - 2.7), 0.0)
-	_ostacolo(Vector3(xs, 0, PORTA_Z - 2.7), 0.5, 1.4)
+	var salva := Vector3(-37.0, 0, LabirintoCieli.Z0 + LabirintoCieli.SPESSO + 0.09) if LabirintoCieli.attivo else Vector3(-35.9, 0, PORTA_Z - 2.7)
+	_metti("salvagente", salva, 0.0)
+	_ostacolo(salva, 0.5, 1.4)
 	_metti("ciabatta", Vector3(-38.9, 0, -1.7), 200.0)
 	PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, 2.0), 140.0)
 

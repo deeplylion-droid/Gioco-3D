@@ -31,7 +31,8 @@ var stato := Stato.DA_RUBARE
 var _attesa := 0.0
 var lettore: LettoreTessera
 var scivolo: ScivoloPacchi
-var stanza: DepositoPremi
+## (DepositoPremi, che qui non si nomina: vedi DepositoARichiesta)
+var stanza: Node3D
 ## La zona è pronta (il deposito costruito): prima non si ruba niente.
 var pronto := false
 var _alone: OmniLight3D
@@ -129,7 +130,7 @@ func gia_ripresa() -> void:
 
 
 ## La stanza c'è: la tessera è sulla sua cassa in fondo al covo, se è stata rubata e non ancora ripresa.
-func entra(s: DepositoPremi) -> void:
+func entra(s: Node3D) -> void:
 	stanza = s
 	pronto = true
 	_metti_tessera()
@@ -318,7 +319,7 @@ func _guida(p: Player, delta: float) -> void:
 	if meta > _s + 0.8 or (_ferma < 0.1 and meta > _s):
 		_s = minf(meta, _s + 5.0 * delta)
 	_ferma = 0.0 if _s > prima else _ferma + delta
-	var dove := _via(_s) + Vector3(0, DepositoPremi.PIANO + 0.45 + absf(sin(_t * 9.0)) * 0.10 * float(_s > prima), 0)
+	var dove := _via(_s) + Vector3(0, DepositoARichiesta.PIANO + 0.45 + absf(sin(_t * 9.0)) * 0.10 * float(_s > prima), 0)
 	var arrivato: bool = _s >= _lunga[-1] - 0.01
 	stanza.lume("a", dove, 1.5, CALDO, 0.0 if arrivato else 2.6 * (0.85 + 0.15 * sin(_t * 13.0)))
 	_alone.visible = not arrivato

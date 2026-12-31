@@ -277,20 +277,14 @@ const MURO_CONDOTTE_X := 40.0
 func prepara_materiali(principale: Viewport, fotogrammi := 4) -> void:
 	if principale == null or not is_inside_tree():
 		return
-	# lei dietro l'oblò, visibile e ferma nella sua posa, si disegna con la torre (oblò leggeri di mascotte): a metà nella
-	# posa del distacco, e alla fine il giro intorno all'oblò nella sua luce (con la lancia sotto una luce come la sua),
-	# ancora sullo strato fuori vista
+	# lei dietro l'oblò, visibile e ferma nella sua posa, si disegna con la torre (oblò leggeri di mascotte): a metà nella posa del distacco
 	var con_oblo := oblo != null and is_instance_valid(oblo)
 	if con_oblo:
 		oblo.mostra_per_preparare()
 	var a_meta := func() -> void:
 		if oblo and is_instance_valid(oblo):
 			oblo.stacco_per_preparare()
-	var alla_fine := func() -> void:
-		if oblo and is_instance_valid(oblo) and is_inside_tree():
-			await oblo.giro_nella_sua_luce(principale)
-	await RiscaldamentoShader.disegna_fuori_vista(self, principale, fotogrammi, a_meta if con_oblo else Callable(),
-			alla_fine if con_oblo else Callable())
+	await RiscaldamentoShader.disegna_fuori_vista(self, principale, fotogrammi, a_meta if con_oblo else Callable())
 	if con_oblo and is_instance_valid(oblo):
 		oblo.fine_preparazione()
 
@@ -1434,12 +1428,7 @@ func _sfarfalla(l: OmniLight3D, seme: int) -> void:
 
 
 static func _emissivo(colore: Color, energia: float) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = colore
-	m.emission_enabled = true
-	m.emission = colore
-	m.emission_energy_multiplier = energia
-	return m
+	return CampioniTorre.emissivo(colore, energia)
 
 
 ## Il davanti di una lampada d'emergenza: il vetro rosso bombato e la gabbia di tondino, tutto davanti alla cassetta (che resta il
@@ -1706,85 +1695,28 @@ func _faro(radice: Node3D, p: Vector3, mira: Vector3, attacco = null) -> void:
 
 
 static func _materiale_gabbia() -> StandardMaterial3D:
-	var mg := _metallo_scuro()
-	mg.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	mg.albedo_texture = _griglia()
-	mg.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return mg
+	return CampioniTorre.gabbia()
 
 
 static func _materiale_gocce() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.7, 0.8, 0.85, 0.6)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.roughness = 0.05
-	return m
+	return CampioniTorre.gocce()
 
 
 static func _materiale_fondo_pozzo() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = ROSA
-	m.emission_enabled = true
-	m.emission = ROSA
-	m.emission_energy_multiplier = 3.0
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	return m
+	return CampioniTorre.fondo_pozzo()
 
 
 ## L'acqua torbida delle vasche (la stessa della sala principale).
 const ACQUA := "res://assets/materials/sala/acqua_torbida.tres"
 
 
-## Un materiale per ogni tipo che la torre crea da codice (lampade, gabbie, gocce, fondo del pozzo, l'oblò, i cartelloni
-## rovinati), più l'acqua torbida. Godot fa uno shader per tipo di materiale e lo condivide, ma la prima volta lo crea sul
-## thread principale: con il gruppo di shader avanzato acceso (nel gioco lo è sempre, vedi
-## Grafica._attiva_shader_avanzati) costa 100-150 ms sulla CPU della CI, troppo per un passo della
-## costruzione a pezzi. La sala principale li crea entrando (a schermo nero) e li tiene finché c'è: i passi
-## ritrovano gli shader pronti. Chi li chiama deve tenere l'array (gli shader vivono finché c'è un materiale).
+## I materiali che la torre crea da codice, uno per tipo: stanno in [CampioniTorre], che la sala può nominare senza compilare la torre.
 static func materiali_campione(crea := true) -> Array[Material]:
-	var out: Array[Material] = [_emissivo(Color.WHITE, 1.0), _metallo_scuro(), _materiale_gabbia(),
-			_materiale_gocce(), _materiale_fondo_pozzo(), load(ACQUA) as Material]
-	# (l'oblò con lei sul muro est: piastra, vasca, ottone, vetro e veli d'acqua)
-	for m in ObloLei.materiali():
-		out.append(m as Material)
-	# (e lei dietro l'oblò, che nasce in tre passi della costruzione: i suoi materiali bagnati, la campana, l'occhio)
-	for m in LeiOblo.materiali_campione():
-		out.append(m)
-	# (i cartelloni rovinati, CARTELLONI_ROVINATI)
-	out.append(PosterRovinati.campione_torre())
-	# (gli stendardi dei bambini nella sala delle condotte: stoffa a ritaglio, dai due lati)
-	out.append(StendardiInseguimento.campione())
-	# (il disegno D4 nelle condotte: carta, pastelli, cera)
-	out.append_array(DisegnoBambino.materiali_campione())
-	# (il Serpentone, l'anello sul mare, la lanterna e la pioggia della torre)
-	out.append_array(Serpentone.materiali_campione())
-	if crea:
-		for m in out:
-			m.get_rid()   # lo shader si crea adesso, non al primo uso
-	return out
+	return CampioniTorre.materiali(crea)
 
 
 static func _metallo_scuro() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.32, 0.31, 0.29)
-	m.metallic = 0.7
-	m.roughness = 0.45
-	return m
-
-
-static var _tex_griglia: ImageTexture
-
-
-static func _griglia() -> ImageTexture:
-	if _tex_griglia == null:
-		var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-		img.fill(Color(0, 0, 0, 0))
-		for i in 32:
-			for j in 32:
-				if i % 8 < 2 or j % 16 < 2:
-					img.set_pixel(i, j, Color(1, 1, 1, 1))
-		_tex_griglia = ImageTexture.create_from_image(img)
-	return _tex_griglia
+	return CampioniTorre.metallo_scuro()
 
 
 ## Un'asta tonda da a a b (in coordinate del padre se globale = false).

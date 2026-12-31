@@ -95,6 +95,8 @@ var _volte := {}
 var _dati := {}
 ## Un file che resta in caricamento più di così non tiene più il suo posto: gli altri vanno avanti.
 const POSTO_MS := 20000
+## Gli script delle scene si compilano prima, in un thread solo: vedi CompilaScript.
+var _compila := CompilaScript.new()
 
 
 static func _thread_del_pool() -> int:
@@ -114,21 +116,48 @@ func _quanti_dati() -> int:
 	return _dati.size()
 
 
-## Dà al thread le richieste in fila, finché ce ne stanno.
+## Dà al thread le richieste in fila che hanno già gli script compilati, finché ce ne stanno.
 func _manda_avanti() -> void:
-	while not _in_fila.is_empty() and _quanti_dati() < insieme:
-		var e: Array = _in_fila.pop_front()
+	var posti := insieme - _quanti_dati()
+	var k := 0
+	while k < _in_fila.size():
+		# (si chiede per tutti, anche a posti finiti: intanto gli script si compilano)
+		if not _compila.pronto(_in_fila[k][0]) or posti <= 0:
+			k += 1
+			continue
+		posti -= 1
+		var e: Array = _in_fila.pop_at(k)
 		for i in int(_volte[e[0]]):
 			ResourceLoader.load_threaded_request(e[0], e[1])
 		_volte.erase(e[0])
 		_dati[e[0]] = Time.get_ticks_msec()
 
 
+## Compila adesso, nel thread degli script, quello che serve a [param percorsi]: chi li chiederà uno per volta non aspetta ogni volta.
+func prepara_gli_script(percorsi: Array) -> void:
+	for p: String in percorsi:
+		_compila.pronto(p)
+
+
+## Vero quando gli script di [param percorsi] sono compilati. Se no li mette in lista nel loro thread: si richiede al fotogramma dopo. Chi usa
+## una zona senza nominarla la guarda prima di un load() del suo script, che se no la compilerebbe qui, a gioco fermo.
+func script_pronti(percorsi: Array) -> bool:
+	var si := true
+	for p: String in percorsi:
+		si = _compila.pronto(p) and si
+	return si
+
+
+## Gli script di [param percorsi] non ancora compilati non servono più: chi se ne va non li aspetta.
+func lascia_gli_script(percorsi: Array) -> void:
+	_compila.lascia(percorsi)
+
+
 func _chiedi_al_thread(percorso: String, tipo: String) -> Error:
 	if _volte.has(percorso):
 		_volte[percorso] += 1
 		return OK
-	if not _con_shader(percorso, tipo) or ResourceLoader.has_cached(percorso) \
+	if not (_con_shader(percorso, tipo) or percorso.get_extension() == "gd") or ResourceLoader.has_cached(percorso) \
 			or ResourceLoader.load_threaded_get_status(percorso) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		return ResourceLoader.load_threaded_request(percorso, tipo)
 	_volte[percorso] = 1
@@ -198,15 +227,20 @@ func ms_nel_fotogramma() -> float:
 func _process(_delta: float) -> void:
 	if not _in_fila.is_empty():
 		_manda_avanti()
+	_compila.avanti()
 	# l'ultimo caricamento nel thread è appena finito: da qui aspetta_caricamenti() conta 1 s e 30 fotogrammi
-	if _caricamenti_vivi and not caricamenti_in_corso():
+	if _caricamenti_vivi and not _si_carica():
 		_caricamenti_vivi = false
 		_fine_caricamenti_ms = Time.get_ticks_msec()
 		_fine_caricamenti_f = Engine.get_process_frames()
 
 
-## Vero se uno dei caricamenti chiesti con carica_in_thread() è ancora in corso nel thread.
+## Vero se uno dei caricamenti chiesti con carica_in_thread() è ancora in corso nel thread, o se si compila uno script.
 func caricamenti_in_corso() -> bool:
+	return _compila.occupato() or _si_carica()
+
+
+func _si_carica() -> bool:
 	if not _in_fila.is_empty():
 		return true
 	for percorso in _caricamenti:
@@ -238,8 +272,11 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 	var libero_f := 0
 	while Time.get_ticks_msec() - t0 < massimo * 1000.0:
 		var lavori := is_instance_valid(sala) and sala.has_method(&"lavori_in_corso") and bool(sala.call(&"lavori_in_corso"))
-		if lavori or caricamenti_in_corso():
+		if lavori or _si_carica():
 			occupato = true
+			libero_ms = -1
+		elif _compila.occupato():
+			# (chi compila uno script non tocca il livello: si aspetta che finisca, senza il secondo in più)
 			libero_ms = -1
 		else:
 			if libero_ms < 0:
@@ -273,7 +310,7 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 	var a_pezzi := CodaSala.anche_ripartenze and pacchetto.resource_path == GameState.SCENA_SALA
 	var tenuti: Array[Resource] = []
 	if a_pezzi:
-		for f in AnticipoElenco.FILE:
+		for f: String in (load("res://scripts/game/anticipo_elenco.gd") as GDScript).get_script_constant_map()[&"FILE"]:
 			if ResourceLoader.has_cached(f):
 				tenuti.append(load(f))
 	var vuota := Node.new()
@@ -367,9 +404,11 @@ func esci(codice := 0) -> void:
 	# (quelli in fila non cominciano più)
 	_in_fila.clear()
 	_volte.clear()
+	_compila.smetti()
 	AvvioSicuro.all_uscita()
 	GameState.salva_contatori()
-	if not _caricamenti.is_empty():
+	# (di netto non serve: il processo finisce lì, coi caricamenti dov'erano. Dal titolo, che carica la sala, si esce subito)
+	if not _caricamenti.is_empty() and not _esce_di_netto(codice):
 		# Fotogramma per fotogramma, senza bloccare il thread principale con load_threaded_get() (in prova
 		# bloccare non bastava: Godot si fermava lo stesso all'uscita). Si riguardano tutti i caricamenti a ogni
 		# giro, finché nessuno è in corso da almeno 30 fotogrammi e 1 s: anche quelli partiti durante l'attesa
@@ -380,7 +419,9 @@ func esci(codice := 0) -> void:
 		var t1 := t0
 		var f := 0
 		while Time.get_ticks_msec() - t0 < ATTESA_MASSIMA * 1000.0:
-			var in_corso := false
+			var in_corso := _compila.occupato()
+			if in_corso:
+				aspettati["gli script"] = true
 			for percorso in _caricamenti:
 				var stato := ResourceLoader.load_threaded_get_status(percorso)
 				if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -504,6 +545,7 @@ func return_to_title() -> void:
 	for n in GameState.get_children():
 		if n is DeathSequence:
 			n.queue_free()
+	ZoneLontane.lascia()
 	await aspetta_caricamenti(get_tree().current_scene)
 	if uscendo:
 		tornando_al_titolo = false
@@ -580,6 +622,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _exit_tree() -> void:
 	# (anche le uscite che non passano da esci(), per esempio get_tree().quit() nelle prove)
 	AvvioSicuro.all_uscita()
+	_compila.chiudi()
 
 
 func _notification(what: int) -> void:

@@ -146,7 +146,7 @@ func aggiorna(delta: float) -> void:
 	# (il lume sta dentro la campana e non lucida il busto)
 	serp.alone.global_position = st.posto * Vector3(0.0, 1.55, 0.0)
 	serp.alone.light_specular = 0.0
-	serp.alone.light_energy = 4.0
+	serp.alone.light_energy = 1.0
 	serp.hitbox.global_position = st.posto * Vector3(0.0, 3.9, 0.35)
 	if quota <= 0.01 and p and is_instance_valid(p) and not GameState.is_dying:
 		if not _giu:

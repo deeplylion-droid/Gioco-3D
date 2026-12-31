@@ -19,10 +19,12 @@ static func accendi(radice: Node, modo := Node.PROCESS_MODE_INHERIT, ms := 6.0) 
 	var t0 := Time.get_ticks_usec()
 	while not pila.is_empty():
 		var voce: Array = pila.back()
-		var n: Node = voce[0]
-		if not is_instance_valid(n):
+		# (un nodo può venire liberato mentre la sua zona si accende: con il tipo scritto qui era un errore prima ancora del controllo)
+		var preso: Variant = voce[0]
+		if not is_instance_valid(preso):
 			pila.pop_back()
 			continue
+		var n: Node = preso
 		var originale: Node.ProcessMode = voce[1]
 		if voce[2] == null:
 			voce[2] = n.get_children() if originale != Node.PROCESS_MODE_DISABLED else []
@@ -30,8 +32,9 @@ static func accendi(radice: Node, modo := Node.PROCESS_MODE_INHERIT, ms := 6.0) 
 		var i: int = voce[3]
 		var fermati: Array = voce[4]
 		while i < figli.size() and (Time.get_ticks_usec() - t0) / 1000.0 < ms:
-			var c: Node = figli[i]
-			if is_instance_valid(c):
+			var figlio: Variant = figli[i]
+			if is_instance_valid(figlio):
+				var c: Node = figlio
 				fermati.append([c, c.process_mode, null, 0, []])
 				c.process_mode = Node.PROCESS_MODE_DISABLED
 			i += 1
