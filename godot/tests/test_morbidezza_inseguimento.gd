@@ -66,6 +66,10 @@ func _run() -> void:
 	sala.tempo_presa = 1e6
 	# (alla grata ora c'è il saluto, con la lei del serpentone: qui si misurano i tre colpi, che restano per chi lo spegne)
 	sala.finale_abbraccio = false
+	# il giocatore sta fermo nella prima vasca, dove lo portava lo scivolo della 0.6.1: nei tubi di adesso ci entrerebbe da solo, e lei, che lo
+	# vede scappare, riscenderebbe subito (si misurava la discesa, non lei che incombe)
+	GameState.player.global_position = Vector3(51.34, -22.58, -15.12)
+	GameState.player.set_physics_process(false)
 	for i in 5:
 		await get_tree().process_frame
 	# la pelle si confronta anche con le mesh vere, non solo con le collisioni (le pompe non hanno collisione)
