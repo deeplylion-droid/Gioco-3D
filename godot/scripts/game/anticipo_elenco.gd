@@ -49,10 +49,6 @@ const FILE: Array[String] = [
 	"res://addons/superfici/strati/colature.res",
 	"res://addons/superfici/strati/rumore.res",
 	"res://addons/superfici/strati/fili.res",
-	"res://assets/models/medusa/medusa_corpetto_bagnata.tres",
-	"res://assets/models/medusa/medusa_corpetto.gdshader",
-	"res://assets/models/medusa/medusa_radici_bagnata.tres",
-	"res://assets/models/medusa/medusa_radici.gdshader",
 	"res://assets/models/medusa/medusa_gesti.res",
 	"res://assets/ambienti_tecnici/texture/Concrete042C_Color.jpg",
 	"res://assets/ambienti_tecnici/texture/Concrete042C_NormalGL.jpg",
@@ -303,4 +299,8 @@ const FILE: Array[String] = [
 	"res://assets/forme_sala/statua_polpo_A.res",
 	"res://assets/forme_sala/statua_polpo_B.res",
 	"res://assets/forme_sala/statua_squalo_A.res",
+	# gli script che si caricano al bisogno (li nominava chi si compila all'accensione)
+	"res://scripts/regia/regia_zone.gd",
+	"res://scripts/game/medusine.gd",
+	"res://addons/grafica/nave/sala_nave.gd",
 ]

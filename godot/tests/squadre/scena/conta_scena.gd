@@ -46,7 +46,7 @@ func _run() -> void:
 			await get_tree().process_frame
 		await _conta("deposito", d)
 	print("CONTA: finito")
-	get_tree().quit()
+	Game.esci()
 
 
 func _zona(nome: String, n: Node3D) -> void:

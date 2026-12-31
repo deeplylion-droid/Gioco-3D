@@ -28,6 +28,9 @@ func _ready() -> void:
 	_polvere.multimesh.visible_instance_count = GRANELLI
 	# (senza la luce del lampo: granelli minuscoli e molto luminosi mandano in crisi il TAA, come il Pulviscolo)
 	Strati.metti(_polvere, 1 << 19)
+	var luce := preload("res://addons/grafica/nave/polvere_luce.gd").new()
+	luce.name = "PolvereLuce"
+	add_child(luce)
 	_mat = _polvere.material_override
 	_mat.set_shader_parameter("scatola", SCATOLA)
 	for i in 2:

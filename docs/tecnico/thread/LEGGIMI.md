@@ -129,3 +129,17 @@ L'ha trovato il collaudo il 25 dicembre 2026 («Continua» sulla 0.8.1; tracce i
 - senza schermo non succede mai: lì gli shader non si compilano.
 
 Quindi `Game.carica_in_thread` dà al thread al più `Game.insieme` file per volta (i thread del pool meno due, almeno uno) e tiene in fila gli altri nell'ordine in cui sono stati chiesti. Finché un file è in fila, `Game.stato_thread` dice «in corso» e il `ResourceLoader` non ne sa niente. Immagini, suoni e dati della GI non passano dalla fila: non hanno shader. Lo prova `tests/test_caricamenti_insieme.gd`.
+
+## Sesta regola: mentre i thread caricano, il thread principale non legge file con `load()`
+
+**Quello che serve a chi gira sul principale si chiede prima con `Game.carica_in_thread` e si aspetta a fotogrammi. `load()` va bene solo per un file già letto e tenuto da qualcuno, che esce dalla memoria e non dal disco.**
+
+`load()` dal principale, se un thread sta leggendo quel file (o uno dei file che usa), resta fermo in un ciclo del motore che non fa altro: non svuota la coda dei messaggi e non risponde al `RenderingServer`. Se quel thread intanto ha bisogno del principale, si aspettano a vicenda e il gioco si ferma per sempre, senza errori. Un thread ha bisogno del principale più spesso di quanto sembra: per esempio quando legge un file che usa uno shader con un `#include`, se quello shader l'aveva chiesto qualcun altro e nessuno l'ha ancora ritirato (`ResourceLoader::_load_complete_inner` manda al principale i collegamenti fra le risorse, e aspetta che li abbia fatti).
+
+L'ha trovato `test_menu` il 31 dicembre 2026: «Nuova partita» premuta appena si vede il titolo e lo spot saltato. La precarica aveva chiesto gli shader del tunnel e poi il file dei campioni che li usa; il riscaldamento apriva lo stesso file con `load()`. Si fermava due volte su tre. Il ciclo di `load_threaded_get` è diverso (lì il principale risponde), ma non se la chiamata parte da un `call_deferred`: a fotogrammi è l'unico modo sempre sicuro.
+
+Quindi:
+- i file dei campioni stanno tutti in `RiscaldamentoShader.file_dei_campioni()`: chi li usa li chiede ai thread e li aspetta, e solo dopo chiama le funzioni che li leggono;
+- lo spot, la schermata di caricamento, le opzioni e i comandi si aprono dal titolo dopo `PrecaricaSala.aspetta_le_prime()`, o guardando prima `Game.stato_thread`.
+
+Lo prova `tests/squadre/tecnica/test_carica_senza_fermarsi.gd`: fa la strada dal titolo alla sala con una spia fra i lettori del motore, e cade se il principale legge un file da solo mentre i thread sono al lavoro. Per vedere chi li legge e da che riga c'è lo strumento `tests/chi_carica.gd`.

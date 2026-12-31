@@ -15,6 +15,7 @@ extends Node
 ##   nome | MISURA=scatti_sala.gd | misura_costo.gd | {} sala a_ingresso alto_smaa 30
 ## Gli argomenti sono quelli del test degli scatti. MISURA_ACQUA=2: l'acqua alla qualità del preset alto, come nel gioco.
 ## MISURA_NAVE=1: la nave dondola, come nel gioco (le immagini allora cambiano da una corsa all'altra).
+## MISURA_OMBRE_FERME=1: coi pezzi della sala montati da soli (parti_sala.gd) c'è anche OmbreFerme, che nel gioco sta nella sala.
 
 const FOTOGRAMMI := 6
 const TIPI := {"visibile": RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, "ombre": RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW}
@@ -116,6 +117,11 @@ func _conti(v: RID) -> Dictionary:
 
 ## Un'immagine nuova nella cartella: il fotogramma misurato è l'ultimo disegnato.
 func _process(_delta: float) -> void:
+	if OS.has_environment("MISURA_OMBRE_FERME") and get_viewport().get_camera_3d() != null:
+		OS.unset_environment("MISURA_OMBRE_FERME")
+		var sala := get_tree().root.get_node_or_null(^"SalaAPezzi")
+		if sala:
+			sala.add_child((load("res://scripts/game/ombre_ferme.gd") as GDScript).new())
 	for f in DirAccess.get_files_at(cartella):
 		if _noti.has(f) or not (f.ends_with(".jpg") or f.ends_with(".png")):
 			continue

@@ -59,12 +59,16 @@ func _ready() -> void:
 	palla_pelle.material_override = pelle
 	palla_pelle.visible = false
 	add_child(palla_pelle)
-	# (le due ombre dei punti di luce: a cubo quasi dappertutto, a doppio paraboloide la tanica, LanternaViva)
-	var tanica := OmniLight3D.new()
-	tanica.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
+	# (le ombre dei punti di luce sono a cubo dappertutto; a doppio paraboloide solo la tanica di LanternaViva, finché c'è: da sola costa due
+	# pipeline in più per ogni superficie del gioco)
 	var cubo := OmniLight3D.new()
 	cubo.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
-	for l: Light3D in [tanica, cubo, SpotLight3D.new(), DirectionalLight3D.new()]:
+	var luci: Array[Light3D] = [cubo, SpotLight3D.new(), DirectionalLight3D.new()]
+	if ResourceLoader.exists("res://scripts/player/lanterna_viva.gd"):
+		var tanica := OmniLight3D.new()
+		tanica.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
+		luci.append(tanica)
+	for l in luci:
 		l.shadow_enabled = true
 		l.position = Vector3(0, 0, -1)
 		add_child(l)

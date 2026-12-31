@@ -175,7 +175,7 @@ static func accendi(interni: Node3D) -> void:
 		if String(r.name).begins_with("luce_emergenza_06"):
 			r.position += Vector3(0.40, -0.10, 0)
 			# sopra il volantino il rosso non deve mangiarsi l'ottone e la carta: più raccolto
-			r.set_meta(&"kit_energia", 1.25)
+			r.set_meta(&"kit_energia", 2.6)
 			r.set_meta(&"kit_portata", 3.0)
 		elif String(r.name).begins_with("luce_emergenza_04"):
 			r.position += Vector3(0, -0.05, -0.30)
@@ -209,8 +209,9 @@ static func ombra_da_vicino(l: Light3D, metri := 7.5) -> void:
 ## Le luci delle cabine (le chiama [CabineARichiesta], che le tiene sotto [param casa]): ambra che muore nel corridoio, la
 ## lampada sul comodino dei grandi.
 static func accendi_cabine(casa: Node3D) -> void:
-	for l in [["LuceCabineA", Vector3(-1.40, 1.98, -4.2), 6.0, 6.0], ["LuceCabineB", Vector3(-0.50, 1.98, -11.05), 4.0, 5.0],
-			["LuceCabinaGrandi", Vector3(0.24, 1.96, -8.75), 2.6, 4.5]]:
+	# (30 dicembre: al buio del corridoio, un terzo di prima; fra pareti chiare e strette sono la sola luce, e lo stesso bastano)
+	for l in [["LuceCabineA", Vector3(-1.40, 1.98, -4.2), 1.35, 6.0], ["LuceCabineB", Vector3(-0.50, 1.98, -11.05), 0.9, 5.0],
+			["LuceCabinaGrandi", Vector3(0.24, 1.96, -8.75), 0.75, 4.5]]:
 		var c := LuceConchiglia.new()
 		c.name = l[0]
 		c.piena = l[2]
@@ -220,7 +221,7 @@ static func accendi_cabine(casa: Node3D) -> void:
 	var comodino := OmniLight3D.new()
 	comodino.name = "LuceComodino"
 	comodino.light_color = Color(1.0, 0.62, 0.30)
-	comodino.light_energy = 4.5
+	comodino.light_energy = 1.2
 	comodino.omni_range = 5.0
 	comodino.omni_attenuation = 1.2
 	comodino.light_size = 0.09

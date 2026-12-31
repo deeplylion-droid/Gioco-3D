@@ -75,6 +75,8 @@ func _ready() -> void:
 	# l'ultima volta il gioco si è chiuso di colpo: prima di tutto la domanda dell'avvio sicuro (AvvioSicuro)
 	if AvvioSicuro.da_chiedere():
 		_chiedi_avvio_sicuro.call_deferred()
+	# (la sala si carica mentre si guarda il titolo)
+	PrecaricaSala.comincia(get_tree(), PrecaricaSala.TITOLO)
 
 
 ## Per le prove (il controllo "Prova su Vulkan" della CI, .github/workflows/prova_vulkan.yml, e il collaudo), dopo il --
@@ -331,10 +333,12 @@ func _avvia_nuova_partita() -> void:
 	for v in _voci:
 		v.disabled = true
 	GameState.reset_progress()
-	# (la sala comincia a caricarsi adesso, nel thread, e non quando finisce lo spot)
-	PrecaricaSala.comincia(get_tree())
+	# (la sala, se non ha già cominciato mentre si guardava il titolo, comincia a caricarsi adesso, nel thread, e non quando finisce lo spot)
+	var sala := PrecaricaSala.comincia(get_tree())
 	_audio(&"ferma_musica", [0.9])
 	await Dissolvenza.di(get_tree()).scurisci(0.9)
+	if is_instance_valid(sala):
+		await sala.a_schermo_nero()
 	# lo spot VHS della crociera (GDD, "Lo spot della crociera Jubilee"), poi il risveglio: si salta tenendo premuto un
 	# tasto, alla fine il lettore passa da solo al caricamento. Il titolo sotto si ferma e non si disegna più.
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -349,8 +353,11 @@ func continua() -> void:
 	_avviato = true
 	for v in _voci:
 		v.disabled = true
+	var sala := PrecaricaSala.comincia(get_tree()) if String(GameState.salvataggio().get("scene", "")) == PrecaricaSala.SCENA_SALA else null
 	_audio(&"ferma_musica", [0.9])
 	await Dissolvenza.di(get_tree()).scurisci(0.6)
+	if is_instance_valid(sala):
+		await sala.aspetta_le_prime()
 	if not GameState.continue_from_disk():
 		# (il salvataggio si è guastato nel frattempo: si resta nel titolo)
 		_avviato = false
@@ -416,6 +423,9 @@ func _audio(metodo: StringName, argomenti := []) -> void:
 
 
 func _apri(scena: String, controllo: NodePath, voce: Button) -> void:
+	# (se la sta leggendo un thread si aspetta a fotogrammi: con load() ci si può fermare per sempre)
+	while Game.stato_thread(scena) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
 	if _avviato or is_instance_valid(_sottomenu):
 		return
 	_sottomenu = load(scena).instantiate()
