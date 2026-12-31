@@ -2,7 +2,7 @@ extends "res://tests/misura_attesa.gd"
 ## Strumento: chi legge dei file sul thread principale (load) dal titolo alla sala, mentre i thread caricano. Ognuno di questi si può fermare
 ## per sempre: se il file, o uno di quelli che usa, lo sta leggendo un thread che a sua volta aspetta il principale, nessuno dei due va avanti
 ## (docs/tecnico/thread/LEGGIMI.md, sesta regola). Stampa la riga di codice che chiama e i file.
-## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/chi_carica.gd
+## Uso: godot [--headless] --path godot --script res://tests/run.gd -- res://tests/chi_carica.gd [cartella] [preset] [--misura=320x180]
 
 
 class Spia extends ResourceFormatLoader:
@@ -46,6 +46,10 @@ var _spia := Spia.new()
 
 
 func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--misura="):
+			var m := a.trim_prefix("--misura=").split("x")
+			get_window().size = Vector2i(int(m[0]), int(m[1]))
 	ResourceLoader.add_resource_format_loader(_spia, true)
 	tree_exiting.connect(func() -> void: ResourceLoader.remove_resource_format_loader(_spia))
 	super()
