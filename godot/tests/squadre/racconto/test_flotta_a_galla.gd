@@ -51,7 +51,7 @@ func _run() -> void:
 	piscina.vasca.fill = 0.0
 	await _passi(20)
 	print("acqua: vuota %s, livello %.2f, fondo %.2f, rettangolo %s" % [acqua.is_empty(), acqua.level, acqua.bottom, acqua.get_rect()])
-	_ok(fl.barchette.visible and fl.stato == fl.Stato.A_TERRA, "prima del blackout sono a terra")
+	_ok(fl.barchette.visible and not fl.arancione.visible and fl.stato == fl.Stato.A_TERRA, "prima del blackout quelle della piscina sono a terra")
 	GameState.luci = GameState.Luci.BLACKOUT
 	await _passi(20)
 	_ok(not fl.barchette.visible and not fl.arancione.visible, "al buio, a piscina vuota, non si vedono")
@@ -106,6 +106,6 @@ func _run() -> void:
 	_ok(vicina > 0.24, "senza passare dentro le altre")
 	GameState.luci = GameState.Luci.values()[0]
 	await _passi(10)
-	_ok(fl.stato == fl.Stato.A_TERRA and fl.barchette.multimesh.visible_instance_count == -1, "ripartendo da prima tornano a terra")
+	_ok(fl.stato == fl.Stato.A_TERRA and fl.barchette.multimesh.visible_instance_count == fl._al_posto.size(), "ripartendo da prima tornano a terra")
 	print("test_flotta_a_galla: ", "OK" if _male == 0 else "%d NO" % _male)
 	get_tree().quit(1 if _male else 0)

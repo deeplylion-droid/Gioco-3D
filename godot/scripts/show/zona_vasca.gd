@@ -5,10 +5,14 @@ extends Node3D
 ## nel corridoio d'uscita con la saracinesca chiusa alle spalle. Finché non è pronta il vano sopra la tribuna resta buio.
 
 const SCENA := "res://scenes/show/vasca_show.tscn"
+const SALA := "res://assets/ambiente/sala/sala_architettura_"
+const MATTONI := "res://addons/acqua/textures/superfici/piastrelle_pavimento"
 const RISORSE := ["res://assets/show/medusa_show.res", "res://assets/show/cartone.jpg", "res://assets/show/fondale.jpg",
 	"res://assets/show/assi_col.jpg", "res://assets/show/assi_nrm.jpg", "res://assets/show/assi_orm.jpg", "res://assets/fiume_lento/ciabatta.glb",
 	"res://assets/fiume_lento/altoparlante.glb", "res://assets/fiume_lento/salvagente.glb", "res://assets/show/velluto_col.jpg", "res://assets/show/velluto_nrm.jpg",
-	"res://assets/models/medusa/medusa_spot.res", "res://assets/models/medusa/medusa_tentacoli_bagnata.tres"]
+	"res://assets/models/medusa/medusa_spot.res", "res://assets/models/medusa/medusa_tentacoli_bagnata.tres",
+	SALA + "cemento_col.jpg", SALA + "cemento_nrm.jpg", SALA + "cemento_orm.jpg", SALA + "metallo_col.jpg", SALA + "metallo_verniciato_nrm.jpg",
+	SALA + "metallo_verniciato_orm.jpg", MATTONI + "_albedo.jpg", MATTONI + "_normal.jpg", MATTONI + "_orh.jpg"]
 const ZONA := &"vasca_show"
 ## Dal secondo segno del teatro d'ombre in poi.
 const ORDINE_DA := 154

@@ -1,13 +1,14 @@
 class_name OrdineSala
 extends Node3D
-## Ha riordinato (docs/visione/reparti/sala.md, interventi 6 e 8). Prima del blackout la sala è una festa finita male, con metà
-## delle cartacce di un tempo; la flotta di carta la mette racconto. Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
+## Ha riordinato (docs/visione/reparti/sala.md, interventi 6 e 8). Chi entra trova la sala di sempre, una festa finita male, con tutte le
+## sue cartacce; superata la vasca, nella piscina e dai bimbi ne resta una sì e una no: le altre se ne vanno mentre nessuno le guarda
+## (SalaDiPrima; dei fogli si occupa la flotta). Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
 ## pareggiata, con sopra una paperella perché non volino), la palma caduta in piedi, gli sdrai accatastati contro la porta
 ## da cui eri entrato e legati col cordone di velluto, con un fiocco. Niente si muove mai con te davanti: succede tutto nel buio del blackout, dalla sala pompe.
 ## Indietro: [member attivo] e [member piena] falsi.
 
 const PIENA := preload("res://assets/shaders/sala/piscina_piena.gdshader")
-## Quello che è per terra: metà via da subito, tutto via dopo.
+## Quello che è per terra: via tutto.
 const CARTACCE := ["det_foglio_", "det_carta_accartocciata_", "det_piastrella_rotta_"]
 ## E dopo, anche questi.
 const VETRI := ["det_vetri_rotti_", "det_mucchio_piastrelle_", "det_pannello_controsoffitto"]
@@ -68,6 +69,7 @@ func _ready() -> void:
 		return
 	_dimezza()
 	GameState.luci_cambiate.connect(_su_luci)
+	GameState.player_respawned.connect(_fuori_di_li)
 	CodaSala.dopo(self, _su_luci.bind(GameState.luci))
 
 
@@ -88,24 +90,16 @@ func _dettagli(inizi: Array) -> Array[GeometryInstance3D]:
 	return out
 
 
-## Metà delle cartacce via già dal primo atto: ne resta una sì e una no.
 func _dimezza() -> void:
 	for g in _dettagli(CARTACCE):
 		var mm := g as MultiMeshInstance3D
-		if mm == null or not mm.has_meta(&"trasformazioni"):
+		if mm == null or String(mm.name).begins_with("det_foglio_"):
 			continue
-		var tutte: Array = mm.get_meta(&"trasformazioni")
-		var restano: Array[Transform3D] = []
-		for i in range(0, tutte.size(), 2):
-			restano.append(tutte[i])
-		var nuovo := MultiMesh.new()
-		nuovo.transform_format = MultiMesh.TRANSFORM_3D
-		nuovo.mesh = mm.multimesh.mesh
-		nuovo.instance_count = restano.size()
-		for i in restano.size():
-			nuovo.set_instance_transform(i, restano[i])
-		mm.multimesh = nuovo
-		mm.set_meta(&"trasformazioni", restano)
+		var tutte: Array = mm.get_meta(&"trasformazioni", []).duplicate()
+		for i in range(1, tutte.size(), 2):
+			var o: Vector3 = tutte[i].origin
+			if SalaDiPrima.oltre(o):
+				SalaDiPrima.scambia(AABB(o - Vector3.ONE * 0.15, Vector3.ONE * 0.3), SalaDiPrima.Tempo.PISCINA, SalaDiPrima.togli_copia.bind(mm, i, tutte[i]))
 
 
 # --- La flotta ---------------------------------------------------------------------------------
@@ -180,6 +174,14 @@ func riordina() -> void:
 	if piena:
 		_riempi()
 	_papere()
+	_fuori_di_li()
+
+
+## Gli sdraio sono vuoti dentro: chi stesse proprio lì mentre arrivano ci resterebbe chiuso (giocando non può: è di sotto). Un passo verso la sala.
+func _fuori_di_li() -> void:
+	var p := GameState.player as Player if GameState.player and is_instance_valid(GameState.player) else null
+	if p and fatto and absf(p.global_position.y) < 2.0 and Rect2(CATASTA.x - 1.4, CATASTA.z - 1.4, 2.8, 2.8).has_point(Vector2(p.global_position.x, p.global_position.z)):
+		p.teleport(Vector3(CATASTA.x, 0.0, CATASTA.z - 2.0), p.yaw, p.pitch)
 
 
 func _sposta(n: Node3D, dove: Transform3D) -> void:

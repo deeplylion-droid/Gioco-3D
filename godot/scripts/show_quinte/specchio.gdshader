@@ -24,7 +24,8 @@ void fragment() {
 	}
 	float f = fiato * smoothstep(0.24, 0.05, length((m - fiato_p) * vec2(1.0, 1.25)) + 0.05 * fbm(m * 14.0));
 	float alone = clamp(polvere + dita + f * 0.62, 0.0, 0.9);
-	ALBEDO = mix(vec3(0.62, 0.60, 0.56), vec3(0.018, 0.015, 0.014), nero);
+	// (dove l'argento comincia ad andarsene il nero vince subito sulla polvere: se no attorno al vetro correva una riga chiara)
+	ALBEDO = mix(vec3(0.62, 0.60, 0.56), vec3(0.018, 0.015, 0.014), nero / max(nero + alone, 0.001));
 	ALPHA = max(alone, nero * 0.96);
 	ROUGHNESS = mix(0.12, 0.8, clamp(f + dita, 0.0, 1.0));
 	SPECULAR = 0.6;

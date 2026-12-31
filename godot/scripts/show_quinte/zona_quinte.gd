@@ -8,7 +8,11 @@ extends Node3D
 const SCENA := "res://scenes/show_quinte/quinte_show.tscn"
 const RISORSE := ["res://assets/show_quinte/tutu.glb", "res://assets/show_quinte/scarpine.glb", "res://assets/show_quinte/macchina_del_sole.glb",
 	"res://assets/show_quinte/lavagna_luminosa.glb", "res://assets/show_quinte/pupazzo_polpo.glb", "res://assets/show_quinte/grancassa.glb",
-	"res://assets/show_quinte/lei_ombra.res", "res://assets/show_quinte/texture/moquette_col.jpg", "res://assets/show_quinte/texture/velluto_col.jpg"]
+	"res://assets/show_quinte/lei_ombra.res", "res://assets/show_quinte/texture/moquette_col.jpg", "res://assets/show_quinte/texture/velluto_col.jpg",
+	"res://assets/show_quinte/texture/moquette_nrm.jpg", "res://assets/show_quinte/texture/velluto_nrm.jpg",
+	PezziShow.TI + "lamiera_petrolio_col.jpg", PezziShow.TI + "lamiera_petrolio_nrm.jpg", PezziShow.TI + "lamiera_petrolio_met-lamiera_petrolio_rgh.jpg",
+	PezziShow.TI + "cemento_col.jpg", PezziShow.TI + "cemento_nrm.jpg", PezziShow.TI + "cemento_met-cemento_rgh.jpg",
+	PezziShow.TI + "legno_panca_col.jpg", PezziShow.TI + "legno_panca_nrm.jpg", PezziShow.TI + "legno_panca_met-legno_panca_rgh.jpg"]
 const ZONA := &"show_quinte"
 const PORTA := Vector3(-18.6, 0.0, 39.55)
 ## Dove serve, dalle pozze (145) in poi, entro tanto dalla porta o dal teatro.
@@ -70,7 +74,7 @@ func _fai_porta() -> void:
 	c.free()
 	st.chiudi(_porta, "Stella", false)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "SottoLaPorta"
 	add_child(g)
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.62, 0.28)

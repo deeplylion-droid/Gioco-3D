@@ -73,14 +73,19 @@ void fragment() {
 	vec2 atl = a.y > 0.5 ? vec2(2.0, s > 0.5 ? 1.0 : 0.0) : vec2(s > 0.5 ? 1.0 : 0.0, fract(s * 7.3) > 0.5 ? 1.0 : 0.0);
 	vec2 uv = (atl + 0.05 + 0.90 * vec2(f.x, 1.0 - f.y)) / vec2(3.0, 2.0);
 	vec3 c = textureGrad(cartone, uv, dFdx(p / m) / vec2(3.0, 2.0), dFdy(p / m) / vec2(3.0, 2.0)).rgb;
+	// (tre su quattro cartone stinto, quasi senza colore; una su quattro colorata, come i giocattoli)
 	float t = fract(s * 13.7);
-	vec3 tinta = t < 0.62 ? vec3(0.86, 0.78, 0.68) : (t < 0.72 ? vec3(0.80, 0.42, 0.34) : (t < 0.82 ? vec3(0.42, 0.62, 0.66) : (t < 0.92 ? vec3(0.86, 0.68, 0.32) : vec3(0.62, 0.50, 0.66))));
-	c *= tinta * mix(0.72, 1.0, fract(s * 29.1));
+	c = mix(c, vec3(dot(c, vec3(0.3, 0.5, 0.2))), 0.55);
+	vec3 tinta = t < 0.75 ? vec3(0.50, 0.48, 0.44) : (t < 0.84 ? vec3(0.66, 0.16, 0.11) : (t < 0.92 ? vec3(0.15, 0.34, 0.40) : vec3(0.68, 0.46, 0.12)));
+	c *= tinta * mix(0.60, 1.0, fract(s * 29.1));
 	c *= mix(0.62, 1.0, smoothstep(0.0, 0.05, bordo));
 	c = mix(c, vec3(0.012, 0.010, 0.009), fessura);
-	// l'umido che è salito dal basso
-	float umido = 1.0 - smoothstep(0.1, 0.9, loc.y + 0.25 * rumore(p * 3.0 + seme * 9.0) + step(-4.3, mondo.y));
-	c *= mix(1.0, 0.55, umido);
+	// l'acqua che è salita dal basso (sta sul piano a -4,6): i primi due scatoloni sono fradici, neri di muffa, e luccicano
+	float alt = mondo.y + 4.6;
+	float umido = 1.0 - smoothstep(0.35, 1.25, alt + 0.55 * (rumore(p * vec2(2.2, 1.1) + seme * 9.0) - 0.5));
+	float muffa = umido * smoothstep(0.52, 0.80, rumore(p * 9.0 + seme * 31.0) * 0.6 + rumore(p * 23.0) * 0.4);
+	c *= mix(1.0, 0.30, umido);
+	c = mix(c, vec3(0.006, 0.009, 0.007), muffa * 0.8);
 
 	float g = grinze(p, seme);
 	float dx = grinze(p + vec2(0.006, 0.0), seme) - g;
@@ -90,8 +95,8 @@ void fragment() {
 	vec3 B = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(a.y > 0.5 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0), 0.0)).xyz);
 	NORMAL = normalize(NORMAL - (T * dx + B * dy) * 1.9 * mix(0.25, 1.0, lontano));
 	float piega = smoothstep(0.62, 0.86, g);
-	ALBEDO = mix(c, vec3(0.62, 0.66, 0.68), (0.05 + 0.10 * piega) * (1.0 - 0.8 * fessura));
-	ROUGHNESS = mix(0.16, 0.34, g);
+	ALBEDO = mix(c, vec3(0.30, 0.34, 0.36), (0.03 + 0.10 * piega) * (1.0 - 0.8 * fessura));
+	ROUGHNESS = mix(mix(0.13, 0.30, g), 0.07, umido * 0.7);
 	SPECULAR = 0.62;
 	METALLIC = 0.0;
 
