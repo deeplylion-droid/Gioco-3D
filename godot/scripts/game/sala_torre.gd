@@ -41,7 +41,7 @@ const CARTELLONI_ROVINATI := {
 }
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := ColoriLuce.LEI
+const ROSA := Color(1.0, 0.32, 0.62)
 ## La quota del fondo della sala (Blender, torre_proposte.FONDO).
 const FONDO_Z := -20.0
 ## I quattro del coro (visione «bambini e squalo», 5): gli stessi del girotondo del finale, per mano.
@@ -260,7 +260,7 @@ func _aspetta_precarica() -> void:
 ## camera del giocatore e quelle dei riflessi dell'acqua non lo disegnano, e le luci messe lì non le illuminano. Era
 ## 1 << 19, lo stesso dell'acqua (WaterBody.WATER_LAYER) e di quello che il lampo della tempesta esclude, che la camera
 ## del giocatore disegna (collaudo del 25 ottobre).
-const STRATO_PREPARA := 1 << 15
+const STRATO_PREPARA := Strati.PREPARA
 ## La struttura della torre (torre_A) che non fa ombra con le lampade d'emergenza del muro est (vedi [method _emergenza]):
 ## sta solo su questo strato, che quelle lampade tolgono da chi fa ombra (shadow_caster_mask); le altre luci, le camere
 ## e i riflessi la prendono come prima (hanno tutti gli strati).
