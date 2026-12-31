@@ -24,9 +24,12 @@ varying vec3 v_n;
 void vertex() {
 	v_p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_n = normalize(mat3(MODEL_MATRIX) * NORMAL);
-	// la proiezione dall'alto (e di fianco, per i bordi) vuole le sue tangenti
-	TANGENT = normalize((inverse(MODEL_MATRIX) * vec4(1.0, 0.0, 0.0, 0.0)).xyz);
-	BINORMAL = normalize((inverse(MODEL_MATRIX) * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
+	// la proiezione dall'alto e quella di fianco vogliono le loro tangenti (la seconda va contro la v della texture, come nelle mesh)
+	vec3 a = abs(v_n);
+	vec3 t = a.y > 0.6 || a.x <= a.z ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0);
+	vec3 b = a.y > 0.6 ? vec3(0.0, 0.0, -1.0) : vec3(0.0, -1.0, 0.0);
+	TANGENT = normalize((inverse(MODEL_MATRIX) * vec4(t, 0.0)).xyz);
+	BINORMAL = normalize((inverse(MODEL_MATRIX) * vec4(b, 0.0)).xyz);
 }
 
 void fragment() {
