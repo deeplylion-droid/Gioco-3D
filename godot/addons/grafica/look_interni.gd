@@ -34,13 +34,15 @@ const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 @export var portata_emergenza_regia := 7.5
 ## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
 @export var nebbia_emergenza_regia := 1.8
+## Il neon del corridoio, fra pareti chiare: più basso ancora, che resti il rosso.
+@export var energia_neon_corridoio := 2.8
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
-## Nel corridoio dello scafo il neon è uno solo, fra pareti chiare: più basso, che resti il rosso (30 dicembre).
+## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
 ## La lampada dei tornelli a 6 bruciava le mattonelle bianche: a 1,6 si vedono il rosso e il blu dietro il tornello (25 dicembre).
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 2.8, &"LampadaTornelli": 1.6}
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2, &"LampadaTornelli": 1.6}
 @export var portata_neon := 7.5
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
@@ -169,7 +171,7 @@ func _regola_luci() -> void:
 			for l in n.find_children("*", "Light3D", true, false):
 				var luce := l as Light3D
 				luce.light_color = colore_neon
-				luce.light_energy = energia_neon_per_nome.get(n.name, energia_neon)
+				luce.light_energy = energia_neon_corridoio if nome.begins_with("neon_corridoio") else float(energia_neon_per_nome.get(n.name, energia_neon))
 				luce.light_volumetric_fog_energy = 0.25
 				# la luce del neon è la chiave della stanza, piena come nel corridoio approvato il 15 ottobre; il tubo che
 				# si vede resta al 40% (il suo materiale, VarianteLuci)
