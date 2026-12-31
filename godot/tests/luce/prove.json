@@ -5,11 +5,6 @@
     "accesa": true
    }
   },
-  "ombre": {
-   "res://addons/grafica/ombre_vere.gd": {
-    "accesa": true
-   }
-  },
   "lei_vicina": {
    "lei": {
     "vicina": 1.0
@@ -54,11 +49,6 @@
    "LuceDiTaglio": {
     "light_energy": "x0.5"
    }
-  },
-  "ombre": {
-   "res://addons/grafica/ombre_vere.gd": {
-    "accesa": true
-   }
   }
  },
  "tecnici_buio": {},
@@ -66,11 +56,6 @@
   "stelle": {
    "Galleria": {
     "chiama:accendi": 1.0
-   }
-  },
-  "ombre": {
-   "res://addons/grafica/ombre_vere.gd": {
-    "accesa": true
    }
   }
  },
@@ -89,11 +74,6 @@
  "torre": {
   "polvere": {
    "res://addons/grafica/nave/polvere_luce.gd": {
-    "accesa": true
-   }
-  },
-  "ombre": {
-   "res://addons/grafica/ombre_vere.gd": {
     "accesa": true
    }
   },
