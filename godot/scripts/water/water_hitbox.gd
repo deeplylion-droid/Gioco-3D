@@ -8,7 +8,7 @@ extends Area3D
 ##   var b := WaterHitbox.new()
 ##   b.classe = WaterHitbox.Classe.TENUTA     # tocco 0,5 l, tenuta 3 l, sforzo 8 l
 ##   b.progresso.connect(func(k): ...)        # 0-1: cresce colpendo, cala da solo di [member perdita] l/s
-##   b.riuscito.connect(apri)                 # una volta; poi resta a 1 finché non chiami riarma()
+##   b.riuscito.connect(apri)                 # una volta; poi resta a 1
 ## Con LIBERO (di serie) non cambia niente rispetto a prima: arriva solo water_hit.
 ## Se sta dentro o a fior di pelle di una cosa solida (un peluche, una leva), il getto si ferma sulla cosa: il bersaglio va messo nel gruppo
 ## [constant SOTTO_LA_PELLE], e WaterPack lo cerca lì sotto. Solo quelli del gruppo: gli enigmi di prima restano com'erano.
@@ -22,7 +22,6 @@ signal progresso(k: float)
 ## Colpito abbastanza: è fatta.
 signal riuscito
 
-const GRUPPO := &"bersagli_acqua"
 const SOTTO_LA_PELLE := &"sotto_la_pelle"
 
 enum Classe { LIBERO, TOCCO, TENUTA, SFORZO }
@@ -82,10 +81,6 @@ static func sotto_la_pelle(spazio: PhysicsDirectSpaceState3D, punto: Vector3, ra
 static var _sonda: PhysicsShapeQueryParameters3D
 
 
-func _enter_tree() -> void:
-	add_to_group(GRUPPO)
-
-
 func _ready() -> void:
 	# (il motore accende da sé il passo di fisica a chi ce l'ha, dopo _init: senza questa riga lo farebbe a vuoto ogni bersaglio del gioco)
 	set_physics_process(classe != Classe.LIBERO)
@@ -114,29 +109,7 @@ func soglia() -> float:
 
 ## Da 0 a 1.
 func avanzamento() -> float:
-	return clampf(litri / soglia(), 0.0, 1.0) if classe != Classe.LIBERO else _dichiarato
-
-
-var _dichiarato := 0.0
-
-
-## Per chi tiene già il suo conto (una paratia che si apre a tempo, un pulsante che si rilascia): dice a che punto è, e
-## il mirino e RispostaBersaglio lo mostrano come per tutti gli altri. Con [member classe] LIBERO.
-func dichiara(k: float) -> void:
-	var prima := _dichiarato
-	_dichiarato = clampf(k, 0.0, 1.0)
-	fatto = _dichiarato >= 1.0
-	if _dichiarato != prima:
-		progresso.emit(_dichiarato)
-		if fatto:
-			riuscito.emit()
-
-
-## Pronto a ricominciare (un pulsante che si può premere di nuovo).
-func riarma() -> void:
-	fatto = false
-	litri = 0.0
-	_di()
+	return clampf(litri / soglia(), 0.0, 1.0) if classe != Classe.LIBERO else 0.0
 
 
 func _physics_process(delta: float) -> void:

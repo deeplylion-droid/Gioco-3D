@@ -451,16 +451,12 @@ func viaggia(nome: StringName, percorso: PackedVector3Array, velocita: float, vo
 
 
 ## Il silenzio: per [param secondi] pioggia, vento e nave scendono di [param db] (in 0,15 s) e i rumori a caso non partono; poi tornano da soli in
-## un secondo e mezzo. Passi, oggetti e lei restano. Due insieme: vale il più profondo, e finito quello resta l'altro. [method rompi_silenzio]
-## li finisce adesso; se ne vanno anche con la loro scena (una morte, il titolo). Fermo in pausa. (Il terzo argomento della 0.8.2, i bus da
+## un secondo e mezzo. Passi, oggetti e lei restano. Due insieme: vale il più profondo, e finito quello resta l'altro. Se ne
+## vanno anche con la loro scena (una morte, il titolo). Fermo in pausa. (Il terzo argomento della 0.8.2, i bus da
 ## salvare, qui non serve.)
 func silenzio(secondi := 0.5, db := -60.0, _salvo: Array = []) -> void:
 	var s := get_tree().current_scene
 	_silenzi.append([secondi, minf(db, 0.0), s.get_instance_id() if s else 0])
-
-
-func rompi_silenzio() -> void:
-	_silenzi.clear()
 
 
 func in_silenzio() -> bool:
