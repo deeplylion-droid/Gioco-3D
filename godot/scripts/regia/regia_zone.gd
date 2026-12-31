@@ -293,6 +293,8 @@ func _cerotto_in_fronte(orso: Node3D) -> MeshInstance3D:
 	mat.uv1_scale = Vector3(512.0 / 1024.0, 204.0 / 1020.0, 1.0)
 	mat.uv1_offset = Vector3(0.0, 3.0 * 204.0 / 1020.0, 0.0)      # (il cuore, sul foglio dei cerotti)
 	c.material_override = mat
+	# (la stanza è già passata da UnificaMateriali: il cerotto, che arriva dopo, si portava uno shader tutto suo da compilare a gioco avviato)
+	UnificaMateriali.unifica(c)
 	c.visible = false
 	add_child(c)
 	# (steso sulla fronte, che è inclinata all'indietro, sopra il pelo)
