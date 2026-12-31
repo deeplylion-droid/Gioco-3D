@@ -3,7 +3,8 @@ extends Node
 ## secondi, chi compare davanti agli occhi, quanto dura il nero, dove ci si ritrova.
 ## Uso: fine_ripartenze.gd <cartella> partenza=torre[,tunnel] [salvataggio=res://…json] [vecchi=res://…json,…: solo «Continua» da ognuno] [modo=righe|foto] [ogni=0.3] [dopo=5: secondi
 ##      guardati dopo ogni ripartenza] [salta=0 quanti=99: quali checkpoint dopo il primo] [causa=medusa] [solo_continua=1]
-##      [aspetta_lei=60: fermi dove si riparte, finché lei prende] [vicino=30] [scala=0.6] [disegni=3] --senza-riscaldamento
+##      [aspetta_lei=60: fermi dove si riparte, finché lei prende] [joypad=1: come se si giocasse col joypad] [vicino=30] [scala=0.6]
+##      [disegni=3] --senza-riscaldamento. In inglese con la variabile d'ambiente LINGUA=en.
 ## I file: <partenza>_<giro>_NNN.jpg; righe.tsv ha tutto.
 
 const GUARDA := preload("res://tests/collaudo/fine_guarda.gd")
@@ -55,6 +56,11 @@ func check(c: bool, cosa: String) -> void:
 
 func _run() -> void:
 	await get_tree().process_frame
+	if a.get("joypad", "0") == "1":
+		var e := InputEventJoypadButton.new()
+		e.button_index = JOY_BUTTON_A
+		e.pressed = true
+		Tasti.nota(e)
 	for id: String in String(a.get("partenza", "torre" if not a.has("vecchi") else "")).split(",", false):
 		await _partenza(id)
 	# (i salvataggi delle versioni di prima: «Continua», e i primi secondi)

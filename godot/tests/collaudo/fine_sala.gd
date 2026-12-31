@@ -4,9 +4,11 @@ extends "res://tests/luce/bilancio.gd"
 ## quella del giocatore vero, coi suoi effetti.
 ## Uso: fine_sala.gd <cartella> zona=buia da_sola=1 [le opzioni di bilancio.gd] [fase=prima|lei|dopo|torbido|risolto] [raggio=26]
 ##   fase: prima (lei non è ancora venuta alla fossa), lei (affacciata), dopo (se n'è andata, acquari attivi), torbido, risolto (verde e
-##   portone aperto, senza la torre dietro). fasi diverse in una corsa sola: varianti=com,com:1 e fase2=… (la seconda metà delle varianti).
+##   portone aperto, senza la torre dietro), occhio (risolto, con la cupola che ti guarda, ferma). poi=9:risolto;26:occhio dalla vista
+##   numero 9 (si conta da 0), e poi dalla 26, la fase cambia.
 
 var _raggio := 26.0
+var _volte := 0
 
 
 func _sala_leggera(_al_buio: bool) -> void:
@@ -85,16 +87,26 @@ func _fase(f: String) -> void:
 			m.fill = m.max_fill
 			m.set_mix(WaterMix.pura(WaterMix.TORBIDA))
 			acq.call(&"load_state", {"stato": 1})
-		"risolto":
+		"risolto", "occhio":
 			var m := acq.get_node(^"AcquarioMisto") as WaterTank
 			m.fill = m.max_fill
 			m.set_mix(WaterMix.pura(WaterMix.VERDE))
 			acq.call(&"load_state", {"stato": 3})
 			port.call(&"load_state", {"aperto": true})
+			if f == "occhio":
+				var c := livello.get_node(^"Gioco/Campana") as Campana
+				c.posa_occhio(Campana.Occhio.TROVA, 1.0)
+				c.set_process(false)
+				c.set_physics_process(false)
 	print("fase ", f, ": acquari comparsi ", acq.get(&"comparsi"), " attivi ", acq.get(&"attivi"), ", lei ", lei.get(&"fase"))
 
 
 func _vai(v: Array) -> void:
+	# (ogni vista passa di qui due volte: prima e dopo l'attesa)
+	_volte += 1
+	for poi in String(o.get("poi", "")).split(";", false):
+		if _volte == int(poi.get_slice(":", 0)) * 2 + 1:
+			_fase(poi.get_slice(":", 1))
 	super._vai(v)
 	# (la testa subito dove guarda, e la camera dritta nella testa: se no la rotazione si conta due volte)
 	p.call(&"_update_head", 1.0, true)
