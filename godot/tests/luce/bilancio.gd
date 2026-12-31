@@ -14,7 +14,8 @@ extends Node
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
 ##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
-##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh). scala=0.5: disegna a metà risoluzione, per tarare in fretta.
+##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh); la sala senza le altre zone. scala=0.5: disegna a metà
+##         risoluzione, per tarare in fretta.
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -48,6 +49,7 @@ var regia: Node          # RegiaLuce, se c'è
 var bianche: Node        # LuciBianche
 var livello: Node
 var _sala: Node
+var _parti: RefCounted   # la sala leggera
 
 
 func _ready() -> void:
@@ -72,7 +74,7 @@ func _run() -> void:
 		Grafica.imposta("risoluzione_dinamica", false)
 	if o.has("scala"):
 		Grafica.imposta("scala_rendering", float(o["scala"]))
-	RenderingServer.render_loop_enabled = false      # finché si carica non si disegna
+	_disegna(false)      # finché si carica
 	var zona: String = o.get("zona", "")
 	await _carica(zona)
 	for i in 40:
@@ -92,7 +94,7 @@ func _run() -> void:
 			if DisplayServer.get_name() == "headless":      # (senza schermo: solo l'elenco delle lampade)
 				print("%s: un fotogramma di logica %.0f ms" % [nome, fermi])
 				continue
-			RenderingServer.render_loop_enabled = true
+			_disegna(true)
 			var quanti := int(o.get("disegni", "10"))
 			var da := 0
 			for i in quanti:
@@ -101,15 +103,22 @@ func _run() -> void:
 					da = Time.get_ticks_usec()
 			var ms := (Time.get_ticks_usec() - da) / 1000.0 / maxf(quanti - quanti / 2, 1.0)
 			var img := get_viewport().get_texture().get_image()
-			RenderingServer.render_loop_enabled = false
+			_disegna(false)
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
 			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms, senza disegnarlo %.0f" % [ms, fermi])
 	get_tree().quit()
 
 
-## Passano [param quanti] fotogrammi del gioco, ma svelti: al massimo sei, col tempo che corre (negli interni anche quelli che non si
-## disegnano costano come gli altri). Restituisce quanti millisecondi è durato ognuno.
+## Mentre si carica e si aspetta non si disegna: sul renderer software un fotogramma dura secondi. (Fermare solo il giro del disegno non
+## basta: negli interni qualcosa la vista la chiede lo stesso.)
+func _disegna(si: bool) -> void:
+	RenderingServer.render_loop_enabled = si
+	RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), si)
+
+
+## Passano [param quanti] fotogrammi del gioco, ma svelti: al massimo sei, col tempo che corre. Restituisce quanti millisecondi è
+## durato ognuno.
 func _passano(quanti: int) -> float:
 	var veri := mini(quanti, 6)
 	var da := Time.get_ticks_usec()
@@ -290,7 +299,7 @@ func _per_nome(zona: String, nomi: Array) -> Dictionary:
 			var t: Dictionary = CAMERE[zona.trim_suffix("_buio")]
 			for k in t:
 				if nomi.is_empty() or k in nomi:      # (con la camera libera i piedi diventano occhi)
-					tutte[k] = [t[k][0] + Vector3(0, 1.6, 0), t[k][1]] if cam else t[k]
+					tutte[k] = [t[k][0] + Vector3(0, 1.7 if _parti else 1.6, 0), t[k][1]] if cam else t[k]
 	return tutte
 
 
@@ -300,6 +309,8 @@ func _vai(v: Array) -> void:
 		cam.look_at_from_position(v[0], v[1])
 		if p:
 			p.global_position = v[0] - Vector3(0, 1.6, 0)
+		if _parti:
+			_parti.call(&"accendi", v[0], v[1])
 	else:
 		p.teleport(v[0], 0.0, 0.0)
 		p.look_at_point(v[1])
@@ -329,6 +340,8 @@ func _fermi() -> void:
 
 func _carica(zona: String) -> void:
 	match zona:
+		"sala", "buia" when o.has("da_sola"):
+			await _sala_leggera(zona == "buia")
 		"sala", "buia":
 			livello = (load(SALA) as PackedScene).instantiate()
 			var n := livello.get_node_or_null(^"Interni")      # (dalle camere della sala non si vedono, e la memoria non basta)
@@ -390,6 +403,27 @@ func _carica(zona: String) -> void:
 			livello = _sala
 			_camera()
 			await _fotogrammi(60)
+
+
+## La sala senza la logica che prepara le altre zone (intera non sta nei 16 GB del renderer software): vasche, lampade, cupola, vetrate,
+## al loro posto, e accese solo le mesh entro 22 m dalla vista. Mancano la scia di bava, la pioggia e chi sta nelle altre stanze.
+func _sala_leggera(al_buio: bool) -> void:
+	GameState.luci = GameState.Luci.BLACKOUT if al_buio else GameState.Luci.PRIMA_DEL_RISVEGLIO
+	_parti = PARTI.new()
+	livello = await _parti.call(&"carica", get_tree(), ["Sala", "LuciSala", "Vasca", "Piscina", "Vasche", "Gioco/Campana", "Gioco/Vetrate", "Gioco/Ordine"], SALA)
+	p = _parti.get(&"giocatore")
+	p.process_mode = Node.PROCESS_MODE_DISABLED
+	_senza_mano()
+	const DUE_ETA := "res://scripts/game/sala_di_prima.gd"
+	if ResourceLoader.exists(DUE_ETA):      # (i muri nuovi del buio)
+		(load(DUE_ETA) as GDScript).call(&"entra", livello)
+	var lei := livello.get_node_or_null(^"Vasca/Medusa") as Node3D
+	if lei and al_buio:
+		lei.process_mode = Node.PROCESS_MODE_DISABLED
+		(_parti.get(&"sempre") as Array).append(lei)
+		lei.visible = false
+	_camera()
+	await _fotogrammi(150)
 
 
 ## La stanza da sola, con l'ambiente della sala e il giocatore vero, fermo (come scatti_veri.gd).
