@@ -39,7 +39,7 @@ var gommoni: Array = [null]
 var casse := {}
 var grata: GrataShow
 var campane: CampaneShow
-## Le due scalette (Nuoto): quella del bordo si spegne quando gira l'argano.
+## La scala a pioli del bordo: si spegne quando gira l'argano.
 var _scaletta_bordo: Ladder
 var luci: LuciShow
 var regia: RegiaShow
@@ -281,14 +281,14 @@ static func stile(quale: String) -> WaterStyle:
 ## Nella vasca non si nuota (regole della 0.6.1): chi cade va a fondo. Con lei in vasca lo prende; se lei è via, o lo spettacolo è finito,
 ## ci sono le due scale a pioli della piscina ([Ladder]), dal fondo al bordo e all'isola.
 func _scalette() -> void:
-	for q: Array in [["ScalettaIsola", Vector3(ReteShow.SCALETTA_ISOLA.x, 0.0, -2.0), -0.13], ["ScalettaBordo", Vector3(ReteShow.SCALETTA_BORDO.x, 0.0, 13.0), 0.0]]:
+	for q: Array in [["ScalettaIsola", ReteShow.SCALETTA_ISOLA, -0.13, PI * 0.5], ["ScalettaBordo", ReteShow.SCALETTA_BORDO, 0.0, PI]]:
 		var s := Ladder.new()
 		s.name = q[0]
 		s.show_model = false
 		s.height = float(q[2]) - StrutturaShow.FONDO
 		var base: Vector3 = q[1]
 		s.position = Vector3(base.x, StrutturaShow.FONDO, base.z)
-		s.rotation.y = PI      # (il giocatore sta dalla parte dell'acqua, verso -Z)
+		s.rotation.y = q[3]      # (il giocatore sta dalla parte dell'acqua)
 		add_child(s)
 		_scaletta_bordo = s
 

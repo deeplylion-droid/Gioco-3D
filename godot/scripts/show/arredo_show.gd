@@ -399,21 +399,20 @@ func _ringhiere() -> void:
 			t.rotation_degrees.z = 90
 
 
-## Le due scalette d'acciaio per risalire, dal fondo: dietro l'isola (dal lato del palco) e sul bordo.
+## Le due scalette d'acciaio per risalire, dal fondo: sul fianco est dell'isola e sul bordo.
 func _scalette() -> void:
 	var inox := StandardMaterial3D.new()
 	inox.albedo_color = Color(0.72, 0.74, 0.76)
 	inox.metallic = 0.9
 	inox.roughness = 0.25
-	var i := ReteShow.SCALETTA_ISOLA
-	var b := ReteShow.SCALETTA_BORDO
 	# [base (a filo della parete), verso l'acqua, quota in cima]
-	for q: Array in [[Vector3(i.x, 0, -2.0), Vector3(0, 0, -1), -0.13, Vector3(i.x, 0, -1.60)], [Vector3(b.x, 0, 13.0), Vector3(0, 0, -1), 0.0, Vector3(b.x, 0, 13.35)]]:
+	for q: Array in [[ReteShow.SCALETTA_ISOLA, Vector3.RIGHT, -0.13], [ReteShow.SCALETTA_BORDO, Vector3.FORWARD, 0.0]]:
 		var base: Vector3 = q[0]
 		var fuori: Vector3 = q[1]
 		var cima: float = q[2]
-		for s: float in [-0.24, 0.24]:
-			var x := Vector3(s, 0, 0)
+		var lato := fuori.cross(Vector3.UP) * 0.24
+		for s: float in [-1.0, 1.0]:
+			var x := lato * s
 			var giu := base + fuori * 0.10 + x + Vector3.UP * (StrutturaShow.FONDO + 0.05)
 			# (il montante finisce sopra l'acqua, col pomo: niente maniglioni piegati sul bordo, dove si cammina)
 			var su := base + fuori * 0.10 + x + Vector3.UP * (cima + 0.62)
@@ -423,7 +422,7 @@ func _scalette() -> void:
 			PezziVasca.tra(self, giu, giu - fuori * 0.13, 0.016, inox, "Fissaggio_scaletta")
 		for k in int((cima - StrutturaShow.FONDO - 0.2) / 0.32):
 			var y := cima - 0.18 - 0.32 * k
-			PezziVasca.tra(self, base + fuori * 0.10 + Vector3(-0.24, y, 0), base + fuori * 0.10 + Vector3(0.24, y, 0), 0.016, inox, "Piolo")
+			PezziVasca.tra(self, base + fuori * 0.10 - lato + Vector3.UP * y, base + fuori * 0.10 + lato + Vector3.UP * y, 0.016, inox, "Piolo")
 
 
 func _vetri() -> void:

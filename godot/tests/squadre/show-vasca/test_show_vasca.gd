@@ -260,21 +260,21 @@ func _salti() -> void:
 
 
 func _acqua() -> void:
-	# lei è chiusa nel bacino: c'è tempo, si risale dalla scaletta dietro l'isola
+	# lei è chiusa nel bacino: c'è tempo, si risale dalla scaletta sul fianco dell'isola
 	await _nuova(&"isola")
 	v.rete.pos = ReteShow.NODI["B"]
 	v.rete._cambia(ReteShow.Fase.CHIUSA)
-	p.teleport(v.to_global(Vector3(0.0, 0.4, -2.75)), PI)
+	p.teleport(v.to_global(Vector3(3.1, 0.4, 0.0)), PI * 0.5)
 	prova("cade in acqua", await finche(func(): return p.is_in_water(0.9), 2.0))
 	# (non si nuota: si va a fondo, e dal fondo si risale con la scala a pioli, come nelle piscine della 0.6.1)
-	p.set_look(PI, 0.0)
+	p.set_look(PI * 0.5, 0.0)
 	Input.action_press(&"move_forward")
 	var su := await finche(func(): return not p.is_in_water(0.2) and p.is_on_floor(), 9.0)
 	Input.action_release(&"move_forward")
-	prova("risale dalla scaletta dietro l'isola (%s)" % qui(), su and Vector2(qui().x, qui().z).length() < 2.1)
+	prova("risale dalla scaletta sul fianco dell'isola (%s)" % qui(), su and Vector2(qui().x, qui().z).length() < 2.1)
 	# con lei in vasca: tre secondi
 	await _nuova(&"isola")
-	p.teleport(v.to_global(Vector3(2.9, 0.4, 0.0)), PI)
+	p.teleport(v.to_global(Vector3(-2.9, 0.4, 0.0)), PI)
 	await finche(func(): return p.is_in_water(0.9), 2.0)
 	var t := 0.0
 	while t < 6.0 and not GameState.is_dying:
