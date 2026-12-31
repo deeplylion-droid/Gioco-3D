@@ -111,3 +111,14 @@ func _metti_stato(s: String) -> void:
 		"accendi_specchio":
 			await _accendi_specchio(null)
 	await _passi(60)
+
+
+## L'uscita della vasca dello show: la galleria sott'acqua, la scala e il corridoio di servizio fino al muro di C3 (zona=uscita).
+func _carica_uscita() -> void:
+	await _vasca(&"palco")
+	_tappa_ora = &"palco"
+	var u := UscitaShow.new()
+	u.name = "UscitaShow"
+	radice.add_child(u)
+	u.costruisci()
+	await _passi(10)
