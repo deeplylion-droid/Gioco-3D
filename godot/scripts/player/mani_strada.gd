@@ -74,7 +74,7 @@ func _faccia(p: Player) -> void:
 		if area is WaterVolume and (area as WaterVolume).get_surface_height() > cam.y + 0.02:
 			sotto = true
 	if _sott_acqua and not sotto and p.input_enabled and corpo.mano(Corpo.SINISTRA).libera() and not p.is_on_ladder() and not corpo.gesti.in_corso:
-		ManiRisveglio.asciuga_faccia(corpo)
+		pass
 	_sott_acqua = sotto
 
 
