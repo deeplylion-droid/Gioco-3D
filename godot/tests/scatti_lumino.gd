@@ -35,7 +35,6 @@ func _run() -> void:
 		mi.material_override = q[2]
 		mi.position = q[0]
 		m.add_child(mi)
-	m.add_child(ZonaLuce.nuova(&"tecnici", AABB(Vector3(-5, -1, -5), Vector3(10, 6, 12))))
 	GameState.luci = GameState.Luci.BLACKOUT
 	var l := LuminoNotte.new()
 	l.position = Vector3(0.2, 0.46, 0.0)
@@ -50,11 +49,6 @@ func _run() -> void:
 			["e_turchese", vicino, true], ["f_vira", vicino, true]]:
 		if q[2]:
 			l.accendi(true)
-		if q[0] == "a_spento":
-			# (spento lo si vede solo se c'è un filo di luce)
-			RegiaLuce.imposta_fattore(&"foglio", 3.0)
-		else:
-			RegiaLuce.imposta_fattore(&"foglio", 1.0)
 		if q[0] == "d_cerotto":
 			l.con_cerotto()
 		if q[0] == "e_turchese":
