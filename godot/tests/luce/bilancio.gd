@@ -156,11 +156,17 @@ func _metti(chi: String, che: Dictionary) -> void:
 		_lei = che["vicina"]
 		return
 	if chi == "ambiente":
-		var e := AmbienteHorror.crea(false)
+		var e := AmbienteHorror.crea(false)      # (come LookTecnici._crea_ambiente)
+		e.background_mode = Environment.BG_COLOR
+		e.background_color = Color.BLACK
+		e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		e.ambient_light_color = Color(0.35, 0.55, 0.65)
 		e.ambient_light_energy = 0.1
 		_prima.append([cam, &"environment", cam.environment, false])
 		cam.environment = e
+		for n in get_tree().root.find_children("*", "LookInterni", true, false):      # (appena la camera entra le danno il loro: si cambia anche lì)
+			_prima.append([n, &"ambiente", n.get(&"ambiente"), false])
+			n.set(&"ambiente", e)
 		Grafica.aggiorna_environment()
 		print("  ambiente dei tecnici: esposizione ", e.tonemap_exposure, " nebbia ", e.volumetric_fog_density)
 		return
@@ -294,7 +300,10 @@ func _fermi() -> void:
 	for n in get_tree().root.find_children("*", "Neon", true, false):
 		if (n as Neon).modalita == Neon.Modalita.SFARFALLA:
 			(n as Neon).modalita = Neon.Modalita.STABILE
-			(n as Neon).livello = 1.0
+		if (n as Neon).modalita in [Neon.Modalita.STABILE, Neon.Modalita.GUASTO]:      # (accesi, anche se erano a metà di uno sfarfallio)
+			n.set(&"_raffica", 0.0)
+			n.set(&"_attesa", 1000.0)
+			n.call(&"_applica", 1.0)
 	for n in get_tree().root.find_children("*", "LuceEmergenza", true, false):      # (quelle che pulsano, piene)
 		if (n as LuceEmergenza).modalita == LuceEmergenza.Modalita.PULSANTE:
 			(n as LuceEmergenza).modalita = LuceEmergenza.Modalita.FISSA
@@ -384,6 +393,7 @@ func _col_giocatore(stanza: Node3D, luci: int) -> void:
 	livello.add_child(p)
 	p.process_mode = Node.PROCESS_MODE_DISABLED
 	p.stand_eye_height = 1.6
+	p.water_pack.set_equipped(false, false)      # (senza lancia, come gli scatti della 0.6.1 di queste stanze)
 	_senza_mano()
 	livello.add_child(stanza)
 	await _fotogrammi(200)
