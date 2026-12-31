@@ -106,8 +106,8 @@ static func _lampadina() -> Mesh:
 
 ## Un filo: [param ancore] sono i punti dove è attaccato, [posizione (nel sistema del nodo), metri lungo il tratto], in
 ## ordine; fra uno e l'altro il cavo fa pancia di [param pancia] m ogni 5 m di campata. Un terzo valore, se c'è, dice quanto è
-## grosso il sostegno (m dal centro): lì dentro niente lampadine.
-func aggiungi_filo(nome: StringName, ancore: Array, pancia := 0.2) -> void:
+## grosso il sostegno (m dal centro): lì dentro niente lampadine. [param morte]: quante sono bruciate (0-1): restano appese, spente.
+func aggiungi_filo(nome: StringName, ancore: Array, pancia := 0.2, morte := 0.0) -> void:
 	if ancore.size() < 2:
 		return
 	if _mesh_lampadina == null:
@@ -142,7 +142,8 @@ func aggiungi_filo(nome: StringName, ancore: Array, pancia := 0.2) -> void:
 		var storta := Basis(Vector3(sin(i * 12.9), 0.0, cos(i * 7.3)).normalized(), 0.12 * sin(i * 3.7))
 		xf.append(Transform3D(storta, f.pos[i]))
 		mm.set_instance_transform(i, xf[i])
-		mm.set_instance_custom_data(i, Color(f.s[i], 0.0, 0.0, 0.0))
+		var bruciata := fposmod(sin((i + 1) * 12.9898 + f.s[i] * 4.1) * 43758.5453, 1.0) < morte
+		mm.set_instance_custom_data(i, Color(f.s[i], 1.0 if bruciata else 0.0, 0.0, 0.0))
 	f.mm = MultiMeshInstance3D.new()
 	f.mm.name = "Lampadine" + String(nome)
 	f.mm.multimesh = mm

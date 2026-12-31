@@ -142,7 +142,7 @@ func _costruisci() -> void:
 	_scalette()
 	await _pausa()
 	luci = LuciShow.new()
-	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
+	luci.name = "LuciDiScena"
 	luci.zona = self
 	add_child(luci)
 	await _pausa()
@@ -180,7 +180,7 @@ func _costruisci() -> void:
 	await _pausa()
 	_sipario_porta = arredo.sipario_porta()
 	_fai_posto()
-	_zona_luce()
+	_nebbia_viola()
 	regia = RegiaShow.new()
 	regia.name = "Regia"
 	regia.zona = self
@@ -204,22 +204,17 @@ func _costruisci() -> void:
 
 # --- Costruzione ------------------------------------------------------------------------------------------------------
 
-## La scheda di luce della zona (RegiaLuce): buia ma leggibile, il riempimento freddo della notte, la foschia dei fari.
-func _zona_luce() -> void:
-	var s := SchedaLuce.new()
-	s.classe = SchedaLuce.Classe.B
-	s.alto = Color(0.15, 0.21, 0.36)
-	s.basso = Color(0.06, 0.04, 0.09)
-	s.energia = 0.8
-	s.esposizione = 1.3
-	s.contrasto = 1.15
-	s.senza_nebbia = 3.2
-	s.nebbia = 0.010
-	s.grado = &"show"
-	s.fuoco = 30.0
-	s.fuoco_sfuma = 20.0
-	var z := ZonaLuce.nuova(&"show_vasca", AABB(Vector3(-16.5, -7.0, -22.0), Vector3(29.0, 19.0, 49.0)), 1)
-	z.schede = {&"viva": s} as Dictionary[StringName, SchedaLuce]
+## La nebbia viola della sala grande: anche questa è acqua sua.
+func _nebbia_viola() -> void:
+	var z := ZonaNebbiaViola.new()
+	z.name = "NebbiaViola"
+	z.quota = to_global(Vector3.ZERO).y
+	var cs := CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(26.8, 12.0, 47.8)
+	cs.shape = b
+	cs.position = Vector3(-2.7, 5.6, 2.2)
+	z.add_child(cs)
 	add_child(z)
 
 
@@ -513,6 +508,7 @@ func _fai_posto() -> void:
 	_luce_posto.spot_angle = 5.5
 	_luce_posto.light_energy = 9.0
 	_luce_posto.shadow_enabled = false
+	_luce_posto.set_meta(&"risveglio_ignora", true)
 	add_child(_luce_posto)
 	_luce_posto.look_at_from_position(to_global(LuciShow.CABINA + Vector3(-0.3, -0.5, -0.3)), to_global(pubblico.vuoto + Vector3(0, 0.15, 0)), Vector3.UP)
 	posto_libero(false)

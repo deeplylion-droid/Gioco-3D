@@ -3,12 +3,24 @@ extends Node3D
 ## Lo specchio del camerino non riflette: dietro il vetro c'è la stanza gemella, le stesse mesh con la z rovesciata intorno
 ## al muro. Le differenze sono la verità: tu non ci sei, un occhio non si chiude, e dietro i costumi c'è una porta aperta
 ## con la luce calda. La gemella esiste solo mentre sei nel camerino.
+## Tu nello specchio non ci sei mai (niente viso e niente corpo del giocatore, regola dell'autore). Ma qualcuno sì: ti volti, torni a
+## guardare, resti fermo, e di là i costumi si aprono da soli, come per far passare uno che non si vede. Le grucce suonano due volte:
+## nello specchio, e dietro di te. È anche l'aiuto più grande: ti ha fatto vedere dov'è la porta.
 ## Interruttore: [member gemello] falso, vetro nero.
 
+## Qualcuno è passato fra i costumi.
+signal passato
+
 @export var gemello := true
-## Il momento in cui il riflesso fa una cosa che tu non hai fatto ([GemellaGiacca]). Falso: nello specchio non ci sei mai.
-@export var disobbedisce := true
+## Il momento in cui i costumi si aprono da soli. Falso: si aprono solo con la nave che pende.
+@export var qualcuno_passa := true
 const LAMPADINE := 22
+## Quelle che si accendono ancora: metà sono bruciate, e una (ZOPPA) non sta ferma.
+const VIVE := [0, 2, 3, 5, 6, 9, 12, 14, 17, 19, 20]
+const ZOPPA := 14
+## E quelle che non si sono mai spente: entrando, nel buio, dicono che lì c'è uno specchio. Una trema.
+const SEMPRE := [2, 9, 12, 19]
+const TREMA := 9
 
 var acceso := false
 var _camerini: CameriniShow
@@ -23,8 +35,12 @@ var _dentro := 0.0
 var _fiato := 0.0
 var _bussate := 0
 var _pulsante: MeshInstance3D
-var _giacca: GemellaGiacca
 var _dritte: Array[OmniLight3D] = []
+## Chi passa: 0 deve ancora guardare, 1 ha guardato (e aspetta che si volti), 2 si è voltato, 3 sta passando, 4 passato.
+var _passo := 0
+var _t_passo := 0.0
+var _fermo := 0.0
+var _voltato := 0.0
 
 
 func prepara(c: CameriniShow, stanza: Node3D, costumi: CostumiAppesi) -> void:
@@ -58,24 +74,27 @@ func prepara(c: CameriniShow, stanza: Node3D, costumi: CostumiAppesi) -> void:
 	# dritte nel mondo, solo la posizione è specchiata
 	for n in _gemella.find_children("*", "OmniLight3D", true, false):
 		_dritte.append(n as OmniLight3D)
-	if gemello and disobbedisce:
-		_giacca = GemellaGiacca.new()
-		_giacca.name = "Giacca"
-		add_child(_giacca)
-		_giacca.passata.connect(_e_passata)
 	_gemella.visible = false
 	_gemella.process_mode = Node.PROCESS_MODE_DISABLED
+	for i: int in SEMPRE:
+		_lampadina(i, 0.8)
+	for o in _luci:
+		o.visible = true
+		o.light_energy = LUCE * A_RIPOSO
+
+
+## L'energia delle due lampade che fanno la luce dello specchio, e quanta ce n'è prima che si prema il bottone.
+const LUCE := 2.3
+const A_RIPOSO := 0.45
 
 
 func _copia(stanza: Node3D) -> void:
 	for n in stanza.get_children():
 		if n is CampanaRicambio:
 			var k := CampanaRicambio.new()
-			k.name = "jilly_campana"
+			k.name = "CampanaDiRicambio"
 			k.position = (n as Node3D).position
 			_gemella.add_child(k)
-			# (l'ombra della campana si vede già di qua: di là costerebbe un'altra stanza disegnata sei volte)
-			k._luce.shadow_enabled = false
 		elif n is OcchiRicambio:
 			var k := OcchiRicambio.new()
 			k.non_si_chiude = 1
@@ -142,7 +161,7 @@ func _fai_lampadine(padre: Node3D, s: Rect2) -> void:
 	padre.add_child(mi)
 	_bulbi.append(mi)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "LuciSpecchio"
 	padre.add_child(g)
 	for k: float in [-1.0, 1.0]:
 		var o := OmniLight3D.new()
@@ -150,7 +169,6 @@ func _fai_lampadine(padre: Node3D, s: Rect2) -> void:
 		o.light_energy = 0.0
 		o.omni_range = 5.0
 		o.omni_attenuation = 1.2
-		o.visible = false
 		o.position = Vector3(s.position.x + s.size.x * (0.5 + 0.30 * k), s.end.y - 0.1, CameriniShow.SPECCHIO_Z + 0.35)
 		o.set_meta(&"risveglio_ignora", true)
 		g.add_child(o)
@@ -228,11 +246,7 @@ func _process(delta: float) -> void:
 	if _gemella.visible != vede:
 		_gemella.visible = vede
 		_gemella.process_mode = Node.PROCESS_MODE_INHERIT if vede else Node.PROCESS_MODE_DISABLED
-	if _giacca:
-		_giacca.visible = vede
 	if not qui:
-		if _giacca:
-			_giacca.uscito()
 		return
 	for o in _dritte:
 		o.global_basis = Basis.IDENTITY
@@ -240,16 +254,19 @@ func _process(delta: float) -> void:
 	if acceso and _t_acceso < 4.0:
 		_t_acceso += delta
 		var tot := 0.0
-		for i in LAMPADINE:
+		for i: int in VIVE:
 			var k := smoothstep(i * 0.09, i * 0.09 + 0.25, _t_acceso)
-			if i == 13:
-				k *= 0.0                    # una è morta
 			tot += k
-			for b in _bulbi:
-				b.multimesh.set_instance_custom_data(i, Color(k * 0.8, 0, 0, 0))
+			_lampadina(i, maxf(k, 0.8 if i in SEMPRE else 0.0))
 		for o in _luci:
-			o.visible = true
-			o.light_energy = 0.75 * tot / LAMPADINE
+			o.light_energy = LUCE * maxf(tot / VIVE.size(), A_RIPOSO)
+	elif acceso:
+		# (la zoppa: ogni tanto cede, e torna)
+		var z := sin(_t * 2.3) + sin(_t * 5.9 + 1.0) + 0.6 * sin(_t * 31.0)
+		_lampadina(ZOPPA, 0.12 if z > 1.35 else 1.0)
+	else:
+		var z := sin(_t * 3.1) + sin(_t * 7.3 + 0.4) + 0.7 * sin(_t * 23.0)
+		_lampadina(TREMA, 0.10 if z > 1.1 else 0.8)
 	# il fiato: ogni quattro secondi, sotto gli ottanta centimetri
 	var s := CameriniShow.SPECCHIO
 	var occhi := to_local(p.get_eye_position())
@@ -269,9 +286,9 @@ func _process(delta: float) -> void:
 		aria = 0.28 * maxf(0.0, sin(_t * 1.3))
 	var vicino := l.distance_to(Vector3(CameriniShow.VANO_X, l.y, CameriniShow.DOVE_COSTUMI_Z)) < 1.0
 	var spinta := 0.0
-	if _giacca and acceso and _t_acceso > 2.6:
-		_giacca.passo(p, _guarda_il_vetro(p, occhi), delta)
-		spinta = 0.9 * _giacca.scosta()
+	if qualcuno_passa and gemello and acceso and _t_acceso > 2.6:
+		_qualcuno(p, _guarda_il_vetro(p, occhi), delta)
+		spinta = 0.9 * _scosta()
 	var voluto := maxf(spinta, maxf(maxf(pende if acceso else 0.0, aria), 0.55 if vicino else 0.0))
 	var prima := _costumi.scosta
 	_costumi.varco = Vector3(CameriniShow.VANO_X, _costumi.da.y, _costumi.da.z)
@@ -292,7 +309,49 @@ func _guarda_il_vetro(p: Player, occhi: Vector3) -> bool:
 	return (-p.camera.global_basis.z).dot(verso.normalized()) > 0.45
 
 
-## È passata attraverso i costumi: suona di qua, dietro di te.
-func _e_passata() -> void:
-	SuoniShow.suona(self, "attaccapanni", to_global(_costumi.varco), 3.0, 0.92)
-	Regista.progresso(&"specchio_disobbedisce")
+## (l'emissione dello shader non passa dal 40% delle lampade: qui è già scesa)
+func _lampadina(i: int, k: float) -> void:
+	for b in _bulbi:
+		b.multimesh.set_instance_custom_data(i, Color(k * 0.34, 0, 0, 0))
+
+
+const GUARDA := 3.0
+const SI_VOLTA := 0.35
+const FERMO := 1.6
+const PASSA := 1.9
+
+
+## Quello che non si vede. Prima ti lascia guardare: non ci sei. Poi ti volti; e quando torni a guardare e resti fermo, passa.
+func _qualcuno(p: Player, occhi_su: bool, delta: float) -> void:
+	_t_passo += delta
+	match _passo:
+		0:
+			if occhi_su and _t_passo > GUARDA:
+				_passo = 1
+		1:
+			_voltato = 0.0 if occhi_su else _voltato + delta
+			if _voltato > SI_VOLTA:
+				_passo = 2
+		2:
+			var piano := Vector2(p.velocity.x, p.velocity.z).length() < 0.25
+			_fermo = _fermo + delta if piano and occhi_su else 0.0
+			if _fermo > FERMO:
+				_passo = 3
+				_t_passo = 0.0
+				Audio.silenzio(PASSA + 0.6, -40.0)
+				SuoniShow.suona(self, "attaccapanni", to_global(Vector3(_costumi.varco.x, _costumi.varco.y, CameriniShow.SPECCHIO_Z - 3.0)), -4.0, 1.06)
+		3:
+			if _t_passo > PASSA:
+				_passo = 4
+				_t_passo = 0.0
+				# di qua, dietro di te
+				SuoniShow.suona(self, "attaccapanni", to_global(_costumi.varco), 3.0, 0.92)
+				Regista.progresso(&"specchio_disobbedisce")
+				passato.emit()
+
+
+## Quanto si aprono i costumi mentre passa (0-1), di là e di qua.
+func _scosta() -> float:
+	if _passo == 3:
+		return smoothstep(0.2, 1.1, _t_passo)
+	return 1.0 - smoothstep(0.5, 1.7, _t_passo) if _passo == 4 else 0.0

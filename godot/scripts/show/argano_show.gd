@@ -41,6 +41,8 @@ func _ready() -> void:
 		var b := PezziVasca.cylinder(_ruota, 0.018, 0.30, Vector3(cos(a), 0, sin(a)) * 0.17, ferro, "Razza")
 		b.basis = Basis(Vector3.UP, -a) * Basis(Vector3.BACK, PI * 0.5)
 		PezziVasca.cylinder(_ruota, 0.024, 0.16, Vector3(cos(a), 0, sin(a)) * 0.31 + Vector3.UP * 0.05, scuro, "Pomolo")
+	PezziVasca.unisci(_ruota)
+	PezziVasca.unisci(self, ["Base", "Colonna", "Tamburo"])
 	_uso = Interactable.new()
 	_uso.name = "Uso"
 	_uso.add_to_group(Interactor.LARGHE)
