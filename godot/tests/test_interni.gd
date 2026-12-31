@@ -199,6 +199,21 @@ func _ombre_nel_corridoio() -> void:
 				peggio = n
 				dove = "a x %.1f, verso %s" % [x, "ovest" if yaw > 0.0 else "est"]
 	check(peggio > 0 and peggio <= 13, "sono al più tredici (%d, %s)" % [peggio, dove])
+	# di là dal muro: i fasci degli oblò non lo passano (l'ombra resta), e torna la rossa della 0.6.1 che filtrava
+	var faro := level.get_node(^"ObloMare/FaroOblo2") as Light3D
+	var rossa := level.find_child("RossaCheFiltra", true, false) as Light3D
+	check(faro.distance_fade_shadow < 10.0 and not rossa.visible, "nel corridoio la rossa che filtrava negli spogliatoi non c'è")
+	peggio = 0
+	for q: Vector3 in [Vector3(6.8, 0, -3.6), Vector3(6.8, 0, -6.2), Vector3(10.5, 0, -5.0), Vector3(5.6, 0, -10.6), Vector3(9.7, 0, -11.6), Vector3(12.5, 0, -8.4)]:
+		for giro in 4:
+			p.teleport(q, giro * PI / 2.0, 0.0)
+			await _frames(3)
+			var n := _ombre_in_vista(p.camera)
+			if n > peggio:
+				peggio = n
+				dove = "a %s, girato di %d gradi" % [q, giro * 90]
+	check(faro.distance_fade_shadow >= 40.0 and rossa.visible and is_equal_approx(rossa.light_energy, 2.8), "negli spogliatoi gli oblò tengono l'ombra, e la rossa filtra come allora")
+	check(peggio <= 15, "e di lampade con l'ombra se ne vedono al più quindici (%d, %s)" % [peggio, dove])
 
 
 func _ombre_in_vista(cam: Camera3D) -> int:
