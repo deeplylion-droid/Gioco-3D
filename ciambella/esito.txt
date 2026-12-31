@@ -1,0 +1,1 @@
+ciambella: esce 0 in 192 s, 7.1 GB, 9 immagini, 0 errori di script
