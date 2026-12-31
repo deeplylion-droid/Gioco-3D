@@ -3,6 +3,11 @@ extends Node3D
 ## Quello che riempie la vasca dello show: i sedili ribaltabili, il fondale di lenzuola cucite, le quinte di velluto, il
 ## grigliato sul canale, il castello del seguipersona, le ringhiere, i vetri della galleria, il nido di altoparlanti.
 
+## Il guscio di un sedile, di profilo: (z, y) dal davanti della seduta alla cima dello schienale; mezza larghezza; di quanto salgono i fianchi.
+const GUSCIO: Array[Vector2] = [Vector2(-0.24, 0.02), Vector2(-0.10, -0.012), Vector2(0.08, -0.018), Vector2(0.18, 0.02), Vector2(0.225, 0.12), Vector2(0.25, 0.30), Vector2(0.285, 0.42)]
+const GUSCIO_LARGO := 0.24
+const GUSCIO_CONCA := 0.035
+
 var zona: Node3D
 ## Il nido di altoparlanti e la sua luce (LuciShow li mostra solo a chi sta sotto).
 var nido: Array[Node3D] = []
@@ -34,6 +39,15 @@ func costruisci() -> void:
 			"Fissaggio_scaletta", "Piolo", "AstaFondale", "TiranteFondale", "AstaQuinta", "TiranteQuinta", "Cinghia"])
 
 
+## La pelle di sopra della seduta nel punto (x, z) di un sedile, rispetto al suo posto: chi ci siede sopra ci si appoggia (PubblicoCartone).
+static func quota_sedile(x: float, z: float) -> float:
+	var y := GUSCIO[0].y
+	for i in 3:
+		if z >= GUSCIO[i].x:
+			y = lerpf(GUSCIO[i].y, GUSCIO[i + 1].y, minf((z - GUSCIO[i].x) / (GUSCIO[i + 1].x - GUSCIO[i].x), 1.0))
+	return y + GUSCIO_CONCA * pow(minf(absf(x) / GUSCIO_LARGO, 1.0), 2.0)
+
+
 func _sedili() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -43,12 +57,11 @@ func _sedili() -> void:
 	plastica.roughness = 0.30
 	# un sedile a guscio anni '90: seduta, schienale curvo, piantana
 	var fette := 8
-	var prof: Array[Vector2] = [Vector2(-0.24, 0.02), Vector2(-0.10, -0.012), Vector2(0.08, -0.018), Vector2(0.18, 0.02), Vector2(0.225, 0.12), Vector2(0.25, 0.30), Vector2(0.285, 0.42)]
+	var prof := GUSCIO
 	var punto := func(i: int, k: int, sotto: float) -> Vector3:
-		var x := lerpf(-0.24, 0.24, float(k) / fette)
-		var c := 1.0 - pow(absf(x) / 0.24, 2.0)
+		var x := lerpf(-GUSCIO_LARGO, GUSCIO_LARGO, float(k) / fette)
 		var q: Vector2 = prof[i]
-		var bordo := 0.035 * (1.0 - c)
+		var bordo := GUSCIO_CONCA * pow(x / GUSCIO_LARGO, 2.0)
 		return Vector3(x * (1.0 - 0.10 * maxf(q.y - 0.1, 0.0) * 3.0), q.y + (bordo if i < 4 else 0.0) - sotto * (1.0 if i < 4 else 0.0), q.x - (bordo if i >= 4 else 0.0) + sotto * (1.0 if i >= 4 else 0.0))
 	for faccia in 2:
 		for i in prof.size() - 1:
