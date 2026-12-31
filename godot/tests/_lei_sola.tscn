@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/medusa_affacciata.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/medusa/medusa.glb" id="2"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_campana.tres" id="3"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_capelli_bagnata.tres" id="4"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_ciocche_bagnata.tres" id="5"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_mani_bagnata.tres" id="6"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_occhio.tres" id="7"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_orbita_bagnata.tres" id="8"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_pelle_bagnata.tres" id="9"]
+[ext_resource type="Material" path="res://assets/models/medusa/medusa_tentacoli_bagnata.tres" id="10"]
+
+[node name="LeiSola" type="Node3D"]
+
+[node name="Medusa" type="Node3D" parent="."]
+script = ExtResource("1")
+model = ExtResource("2")
+bell_material = ExtResource("3")
+material_map = {
+"M_capelli": ExtResource("4"),
+"M_ciocche": ExtResource("5"),
+"M_mani": ExtResource("6"),
+"M_occhio_bulbo": ExtResource("7"),
+"M_orbita": ExtResource("8"),
+"M_pelle": ExtResource("9"),
+"M_tentacoli": ExtResource("10")
+}

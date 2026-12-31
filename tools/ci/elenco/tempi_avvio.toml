@@ -1,0 +1,21 @@
+[[test]]
+nome = "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, col renderer vero (misura_attesa)"
+file = "misura_attesa.gd"
+fps = 0
+vulkan = true
+limite_minuti = 50
+
+[[test]]
+nome = "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), prima volta"
+file = "misura_attesa.gd"
+fps = 0
+
+[[test]]
+nome = "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), seconda volta"
+file = "misura_attesa.gd"
+fps = 0
+
+[[test]]
+nome = "Tempi: dall'avvio al titolo e da «Nuova partita» al gioco, senza schermo (misura_attesa), terza volta"
+file = "misura_attesa.gd"
+fps = 0
