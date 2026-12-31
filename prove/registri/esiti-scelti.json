@@ -1,0 +1,56 @@
+[
+ {
+  "nome": "squadre/show-vasca/test_show_montato.gd",
+  "id": "54b95820a3",
+  "da": "godot/tests/squadre/show-vasca/test_show_montato.gd",
+  "secondi": 23.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_vasca.gd",
+  "id": "9ee6d3031f",
+  "da": "godot/tests/squadre/show-vasca/test_show_vasca.gd",
+  "secondi": 50.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lo show a piedi, dalla porta degli artisti al magazzino",
+  "id": "3bb9ca967d",
+  "da": "godot/tests/squadre/show_quinte/test_giro_show.gd",
+  "secondi": 65.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_fossa.gd",
+  "id": "41ae36e467",
+  "da": "godot/tests/squadre/show_quinte/test_show_fossa.gd",
+  "secondi": 13.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_paure.gd",
+  "id": "f3c5538cba",
+  "da": "godot/tests/squadre/show_quinte/test_show_paure.gd",
+  "secondi": 5.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_traversate.gd",
+  "id": "9c37482c23",
+  "da": "godot/tests/squadre/show_quinte/test_show_traversate.gd",
+  "secondi": 15.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

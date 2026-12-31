@@ -1,0 +1,577 @@
+::group::verde    24 s  squadre/show-vasca/test_show_montato.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show-vasca/test_show_montato.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   c'è chi carica la vasca, e la vasca non c'è ancora
+== C3 chiusa
+AttesaZone: show_quinte non ancora pronta, si aspetta senza bloccare
+  ok   il raccordo arriva e C3 è preparata
+  ok   la grata verde c'è (5308 triangoli, [P: (-16.0, 0.0, 36.78514), S: (2.000001, 2.799999, 0.161854)])
+AttesaZone: show_quinte pronta dopo 879 ms di attesa
+       fermo in (-15.2136, 0.00097, 37.27863) andando a (-15.0, 0.0, 35.0)
+  ok   la grata non fa passare
+== dalle quinte alla tribuna
+AttesaZone: vasca_show non ancora pronta, si aspetta senza bloccare
+AttesaZone: vasca_show pronta dopo 643 ms di attesa
+  ok   la vasca si costruisce a pezzi in 0.7 s, il pezzo più lungo 42 ms
+  ok   ci sono anche le quinte
+  ok   lo show aspetta il giocatore
+  ok   dal teatro si entra a piedi nella tribuna
+  ok   in piedi sulla tribuna (2.60)
+  ok   checkpoint della tribuna
+== ripartire dalla tribuna
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+  ok   la vasca c'è già alla ripartenza
+  ok   in piedi in cima alla tribuna ((-48.0, 2.6, 20.2))
+== show finito: galleria, corridoio, C3
+  ok   prima di uscire il corridoio è aperto
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 9 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok   botola, scala e galleria
+  ok   la quota della galleria (-3.20)
+  ok   il pianerottolo e la scala
+  ok   in cima si è a quota 0 (0.00)
+  ok   i fianchi della scala sono chiusi 
+  ok   il corridoio verso sud
+  ok   checkpoint d'uscita, saracinesca giù, vasca tolta
+  ok   fino al vano di C3
+  ok   e nel magazzino
+  ok   i salvataggi di dopo passano (serranda 160 > 159)
+== ripartire dall'uscita
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] finche (res://tests/squadre/show-vasca/test_show_montato.gd:30)
+  ok   nel corridoio ((-35.95, 0.001, 14.44)), la saracinesca è giù, la vasca non torna
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok   e non torna nemmeno dopo
+RISULTATO: 25 ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 580 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    50 s  squadre/show-vasca/test_show_vasca.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show-vasca/test_show_vasca.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== salti
+  ok   il giocatore sta sul bordo ((-1.5, 0.001, 15.4))
+  ok   i due gommoni sono in culla ((-5.2, -0.4, 0.4), (5.2, -0.4, 0.4))
+  ok   dal grigliato il getto suona A
+  ok   li posa ai loro anelli
+  ok   salto 1: bordo, gommone 1
+  ok   salto 2: gommone 1, gommone 2
+  ok   salto 3: gommone 2, isola
+  ok   sull'isola è salvo
+  ok   la musica è finita e lei si riprende i gommoni
+== acqua
+  ok   cade in acqua
+  ok   risale dalla scaletta sul fianco dell'isola ((1.741665, -0.061329, 0.0))
+  ok   in acqua con lei in vasca: preso in 3.0 s
+== acrobata
+  ok   acrobata 1: vola 8.2 m, poi va a fondo, e non arriva sull'isola ((-0.000033, -5.999851, 2.349505))
+  ok   acrobata 2: vola 7.1 m, poi va a fondo, e non arriva sull'isola ((-2.427011, -5.99911, -9.528917))
+  ok   acrobata 3: vola 6.8 m, poi va a fondo, e non arriva sull'isola ((2.425239, -5.99911, -9.713637))
+== soluzione
+  ok   il disco dall'isola alza la grata
+  ok   B dall'isola
+  ok   lei entra nel bacino
+  ok   il disco la chiude dentro
+  ok   salto 4: isola, gommone 3
+  ok   salto 5: gommone 3, gommone 4
+  ok   la spina si stacca
+  ok   salto 6: gommone 4, palco
+  ok   è sul palco, checkpoint
+       lei in vista: { &"isola": 1.93333333333333 }
+== note
+ERROR: Resumed function '_ultima_nota()' after await, but class instance is gone. At script: res://scripts/show/regia_show.gd:473
+   at: resume (modules/gdscript/gdscript_function.cpp:323)
+  ok   lei affiora dal pozzo
+  ok   coppia 1: lei sale (2)
+  ok   coppia 2: lei sale (3)
+  ok   coppia 3: lei sale (4)
+  ok   da qui lei la canta giusta
+  ok   il do: la botola si apre
+  ok   la scala porta in galleria ((10.73885, -3.199357, -18.62717))
+  ok   si percorre la galleria
+  ok   la foto dal palco si scatta una volta (1)
+  ok   e all'uscita non si ripete
+       lei in vista: {  }
+  ok   chi salta il numero ha la foto lo stesso, una volta
+== spettacolo
+  ok   prima c'è il buio, e il posto è libero
+  ok   finché non ti siedi non comincia niente
+  ok   ti siedi e lo spettacolo comincia
+  ok   seduto al posto vuoto ((1.15, 0.434042, 17.54))
+  ok   il giocatore ha i comandi
+  ok   la lancia sta giù mentre guarda
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaShow/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@4141" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok   la luce non salta mai (0) e resta in acqua (0 fuori)
+       lei in vista: { &"tribuna": 32.8833333333328 }
+  ok   dura fra 45 e 80 s (60)
+  ok   poi lei torna a cullare
+  ok   si scende al bordo dal corridoio
+  ok   checkpoint del bordo
+  ok   sulla banchina delle quinte non si entra dal bordo
+  ok   la porta alle spalle si è chiusa: di là non c'è più niente
+== argano
+  ok   tre secondi e l'argano ha girato
+  ok   checkpoint dell'isola
+  ok   la luce non salta mai (0) e resta in acqua (0 fuori)
+  ok   la scena dura fra 20 e 45 s (34)
+  ok   la luce non salta mai (0) e resta in acqua (0 fuori)
+  ok   i gommoni 1 e 2 non ci sono più, il 3 e il 4 sono in culla
+  ok   il sipario è aperto
+  ok   sull'isola non ti tocca
+       lei in vista: { &"bordo": 2.71666666666666, &"isola": 16.0833333333337 }
+== attacco
+  ok   lei lo punta
+  ok   lo prende dopo l'avviso intero (6.7 s)
+  ok   la presa è quella di sempre
+  ok   la camera va davanti al suo viso (0.86)
+== tappe
+  ok   ripartenza da tribuna: in piedi ((0.0, 2.6, 25.2)), nessun attacco
+  ok   ripartenza da bordo: in piedi ((-1.5, 0.001, 15.4)), nessun attacco
+  ok   ripartenza da isola: in piedi ((0.2, 0.330651, 0.3)), nessun attacco
+  ok   ripartenza da palco: in piedi ((0.8, 0.300651, -14.2)), nessun attacco
+== pubblico
+  ok   voltati verso l'isola
+  ok   ancora seduti
+  ok   guardati, stanno fermi
+  ok   la prima fila è sul bordo
+  ok   quanti in piedi: 7, nessuno davanti alla scaletta
+== banchina
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaShow/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@7565" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok   dritto, a piedi saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   dritto: torna indietro, non è incastrato
+  ok   dritto, di corsa saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   dritto: torna indietro, non è incastrato
+  ok   contro il muro, a piedi saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   contro il muro: torna indietro, non è incastrato
+  ok   contro il muro, di corsa saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   contro il muro: torna indietro, non è incastrato
+  ok   dallo spigolo, a piedi saltando: resta fuori ((8.65, -6.0, 11.84))
+  ok   dallo spigolo: caduto in acqua, cammina via ((4.01, -6.0, 9.0))
+  ok   dallo spigolo, di corsa saltando: resta fuori ((8.65, -5.06, 11.8))
+  ok   dallo spigolo: caduto in acqua, cammina via ((4.01, -5.06, 9.01))
+  ok   rasente al bordo, a piedi saltando: resta fuori ((9.309999, 0.0, 13.65))
+  ok   rasente al bordo: torna indietro, non è incastrato
+  ok   rasente al bordo, di corsa saltando: resta fuori ((9.309999, 0.0, 13.65))
+  ok   rasente al bordo: torna indietro, non è incastrato
+  ok   sul filo del muretto est non si cammina (in piedi fino a z 12.7)
+  ok   sul filo del muretto ovest non si cammina (in piedi fino a z inf)
+  ok   dal fondo sotto le quinte: non sale dietro ((8.65, -5.06, 10.5))
+  ok   dal fondo sotto le quinte: si stacca ((3.5, -5.06, 7.35))
+  ok   dal fondo nell'angolo: non sale dietro ((8.65, -5.06, 12.65))
+  ok   dal fondo nell'angolo: si stacca ((3.53, -5.06, 8.88))
+  ok   dal fondo sotto le corde: non sale dietro ((8.65, -5.06, 1.2))
+  ok   dal fondo sotto le corde: si stacca ((3.5, -5.06, 0.84))
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaShow/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@13105" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok   dal fondo verso il palco: non sale dietro ((8.65, -5.06, -12.6))
+  ok   dal fondo verso il palco: si stacca ((3.5, -5.06, -8.82))
+  ok   dal palco, lungo il labbro: resta fuori
+  ok   dal palco: non è incastrato ((8.65, 0.3, -12.9))
+  ok   lei in vista 54 s fra spettacolo, argano, attraversata e ultima nota (al massimo 100)
+RISULTATO: 98 ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 573 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    65 s  Lo show a piedi, dalla porta degli artisti al magazzino
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show_quinte/test_giro_show.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AttesaZone: show_quinte non ancora pronta, si aspetta senza bloccare
+AttesaZone: show_quinte pronta dopo 564 ms di attesa
+  OK  la porta degli artisti è pronta
+  OK  la porta e il corridoio
+  [0:06] corridoio delle porte basse  (+6 s)
+  OK  nel camerino
+  OK  ti volti, torni a guardare, e qualcuno passa fra i costumi
+  [0:18] specchio  (+13 s)
+  OK  attraverso i costumi, nella tana
+  [0:31] costumi e tana  (+13 s)
+  OK  nella platea
+  OK  comincia lo spettacolo d'ombre
+  OK  davanti al telo la lancia non sta in mezzo
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@2163" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:402)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:402)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@2163" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+  OK  e finisce
+  OK  e poi torna in mano
+  [2:32] spettacolo  (+121 s)
+  OK  la corsia fino al segno A
+  OK  la luce si spegne sul segno A
+  OK  la luce si spegne sul segno B
+  OK  lei ti ha rubato l'ombra
+  [3:15] segni A e B, l'ombra rubata  (+42 s)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@2748" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  OK  comincia la sfilata
+  OK  sul palco, vivo
+  [3:33] sfilata e tradimento  (+18 s)
+  OK  i cartoni scendono, la boa aspetta (PRONTO)
+  OK  il sipario si apre
+  [3:46] sipario bagnato  (+13 s)
+       fermo in (-53.49717, 0.000905, 27.60092) andando a (-53.5, 0.0, 26.0)
+  OK  andando dritti non si cade nel canale ((0.0, 0.0, -2.4))
+  OK  dietro il telo, su per la scala
+  OK  sul pianerottolo
+  OK  senza la vasca la quinta resta giù, e non si cade
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@2748" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  OK  dallo sbocco alla tribuna, a piedi
+  OK  in piedi sulla tribuna (2.60)
+  [4:01] scala e tribuna  (+15 s)
+  OK  mai preso
+  OK  la vasca dello show c'è
+  (lo spettacolo delle quattro si salta: ha le sue prove)
+  OK  botola, galleria, scala, corridoio
+  OK  oltre la grata di C3, nel magazzino
+  [4:29] galleria, corridoio, magazzino  (+27 s)
+RISULTATO: 28 ok, 0 no
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 561 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    14 s  squadre/show_quinte/test_show_fossa.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show_quinte/test_show_fossa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La geometria
+  OK  l'ombra al segno 0 cade sul telo (x 6.20)
+  OK  l'ombra al segno 1 cade sul telo (x 7.43)
+  OK  l'ombra al segno 2 cade sul telo (x 4.32)
+  OK  il palco è fuori portata (4.5 m)
+  OK  la corsia è fuori portata (5.5 m)
+  OK  la platea è fuori portata (4.8 m)
+2. Chi va da un segno all'altro non è mai preso
+  OK  sul segno A lei arriva (SEGNO)
+  OK  la luce dura 10.4 s, poi si spegne
+  OK  segno 1: arrivi in 1.3 s, la luce torna dopo altri 1.9
+  OK  al buio 3.2 s in tutto
+  OK  la luce dura 10.5 s, poi si spegne
+  OK  segno 2: arrivi in 1.0 s, la luce torna dopo altri 2.2
+  OK  al buio 3.2 s in tutto
+  OK  al segno C comincia la sfilata
+  OK  poi il tradimento
+  OK  sul palco in 3.0 s a passo, vivo
+  OK  margine sul tradimento 4.4 s (almeno 1,5)
+3. Chi si ferma a metà
+  OK  primo tratto: esce, sbatte sulla rete e non prende (1 uscite)
+  OK  secondo tratto: ti prende a 6.9 s
+  OK  la presa è la sua, quella di sempre
+3b. Ripartire
+  OK  dall'ordine 153 si riparte dal segno 0
+  OK  dall'ordine 154 si riparte dal segno 2
+  OK  dall'ordine 155 si riparte dal segno 3
+4. Se te ne vai dalla luce, il telo resta vuoto e viene
+  OK  telo vuoto a faro acceso: lei parte (SPEGNE)
+  OK  torni nella luce e la mano ricompare
+5. Il sipario bagnato
+  OK  i cartoni sono scesi, la boa aspetta (PRONTO)
+  OK  il telo chiude ancora la strada
+  OK  a un secondo dal primo colpo l'occhio è a 4.9 gradi dal mirino
+  OK  il nodo cede e si passa
+  OK  dietro non c'è nessuno
+RISULTATO: 30 ok, 0 no
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 604 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     5 s  squadre/show_quinte/test_show_paure.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show_quinte/test_show_paure.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+0. La sedia da grandi
+  OK  non si attraversa (0.66 m)
+  OK  seduto, e la sedia non spinge
+  OK  ci si alza andando dritti (2.0 m)
+  OK  e la sedia torna solida
+  OK  e si va alla corsia (x 8.1)
+1. L'ombra rubata
+  OK  la prima volta sul segno B comincia la scena (RUBATA)
+  OK  quando esce dall'acqua non è più anche dietro il telo
+  OK  e la tua ombra non c'è
+  OK  la mano enorme è comparsa
+  OK  lei si è alzata dalla fossa (a 8.5 s)
+  OK  la scena dura 13.4 s (fra 9 e 16,5)
+  OK  non ti ha preso, e ti muovi
+  OK  si torna al segno B
+  OK  l'ombra e lei al loro posto
+  OK  poi la luce dura quanto deve
+  OK  la seconda volta non succede
+2. Il riflesso
+  OK  i costumi coprono la porta nascosta
+  OK  guardi: non ci sei, e non succede niente (1)
+  OK  nello specchio non c'è nessun corpo
+  OK  ti volti
+  OK  torni a guardare e resti fermo: qualcuno passa, in 3.5 s
+  OK  e i costumi veri, dietro di te, si scostano (0.89)
+  OK  poi tornano chiusi
+  OK  metà delle lampadine sono bruciate (11 vive)
+RISULTATO: 24 ok, 0 no
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 617 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    15 s  squadre/show_quinte/test_show_traversate.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show_quinte/test_show_traversate.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/@Node3D@41/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@274" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  OK  30 traversate su 30 arrivano nella luce, la più lenta in 4.7 s
+RISULTATO: 1 ok, 0 no
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 603 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 6 verdi, 0 rossi, 2.9 minuti
