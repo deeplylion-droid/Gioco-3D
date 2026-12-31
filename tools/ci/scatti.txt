@@ -1,0 +1,1 @@
+s082-acque || regole_atto1.gd | {} modo=foto veri=1 disegni=4 vivi=24 acque=1,2 da=9999 a=72
