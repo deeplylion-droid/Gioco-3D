@@ -15,6 +15,8 @@ signal paused_changed(is_paused: bool)
 
 ## Secondi massimi che esci() aspetta un caricamento nel thread (se il pool di thread si blocca).
 const ATTESA_MASSIMA := 30.0
+## Quanto si aspetta in tutto, anche se la coda dei thread si muove ancora ([method aspetta_caricamenti]).
+const ATTESA_ULTIMA := 900.0
 ## Dopo quanti secondi di attesa dei caricamenti, prima di un cambio di scena, si mostra la spia del caricamento.
 const ATTESA_SPIA := 1.5
 ## Il nome della scena vuota fra un livello e l'altro (cambia_scena_in_due_tempi).
@@ -109,16 +111,22 @@ static func _con_shader(percorso: String, tipo: String) -> bool:
 	return tipo != "VoxelGIData" and percorso.get_extension().to_lower() in ["tscn", "scn", "glb", "gltf", "res", "tres", "obj", "mesh", "material"]
 
 
-func _quanti_dati() -> int:
+## Quanti file si possono dare adesso al thread. Chi è in caricamento da più di [constant POSTO_MS] non tiene più il suo posto, ma un thread del
+## pool resta libero comunque: con la coda piena di pipeline (4 thread, la torre appena vista) i posti scadevano uno dopo l'altro e si arrivava a
+## 19 caricamenti insieme.
+func _posti() -> int:
+	var attivi := 0
 	for p: String in _dati.keys():
-		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_IN_PROGRESS or Time.get_ticks_msec() - int(_dati[p]) > POSTO_MS:
+		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			_dati.erase(p)
-	return _dati.size()
+		elif Time.get_ticks_msec() - int(_dati[p]) <= POSTO_MS:
+			attivi += 1
+	return mini(insieme - attivi, maxi(1, _thread_del_pool() - 1) - _dati.size())
 
 
 ## Dà al thread le richieste in fila che hanno già gli script compilati, finché ce ne stanno.
 func _manda_avanti() -> void:
-	var posti := insieme - _quanti_dati()
+	var posti := _posti()
 	var k := 0
 	while k < _in_fila.size():
 		# (si chiede per tutti, anche a posti finiti: intanto gli script si compilano)
@@ -228,6 +236,8 @@ func _process(_delta: float) -> void:
 	if not _in_fila.is_empty():
 		_manda_avanti()
 	_compila.avanti()
+	if not _segni.is_empty():
+		_raccogli_segni()
 	# l'ultimo caricamento nel thread è appena finito: da qui aspetta_caricamenti() conta 1 s e 30 fotogrammi
 	if _caricamenti_vivi and not _si_carica():
 		_caricamenti_vivi = false
@@ -253,6 +263,31 @@ func chi_si_carica() -> String:
 	return ", ".join(out)
 
 
+## Quanto manca ai caricamenti nel thread: i file, meno la parte già letta. Finché cambia qualcuno ci lavora.
+func _manca() -> float:
+	var out := float(_in_fila.size())
+	var letto := []
+	for percorso in _caricamenti:
+		if ResourceLoader.load_threaded_get_status(percorso, letto) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			out += 1.0 - (float(letto[0]) if not letto.is_empty() else 0.0)
+	return out
+
+
+static func _niente() -> void:
+	pass
+
+
+## I compiti vuoti messi in fondo alla coda dei thread ([method aspetta_caricamenti]) si ritirano quando sono passati.
+var _segni: Array[int] = []
+
+
+func _raccogli_segni() -> void:
+	for id: int in _segni.duplicate():
+		if WorkerThreadPool.is_task_completed(id):
+			WorkerThreadPool.wait_for_task_completion(id)
+			_segni.erase(id)
+
+
 func _si_carica() -> bool:
 	if not _in_fila.is_empty():
 		return true
@@ -265,9 +300,14 @@ func _si_carica() -> bool:
 ## Prima di liberare il livello (ogni cambio di scena o ricarica: GameState.respawn, return_to_title): il livello
 ## [param sala] si ferma (non comincia altro) e si aspetta, fotogramma per fotogramma, che i caricamenti nel thread siano
 ## finiti e che il livello non abbia lavori a metà ([param sala].lavori_in_corso(): la torre che si prepara nascosta), al
-## massimo [param massimo] s; poi ancora [param disegnati] fotogrammi disegnati. I risultati restano a chi li ha chiesti: la
-## sala ricaricata li richiede e li trova pronti. Dopo [constant ATTESA_SPIA] s si vede che il gioco sta caricando (nero e la
+## massimo [param massimo] s da quando niente si muove più; poi ancora [param disegnati] fotogrammi disegnati. I risultati restano a chi li ha
+## chiesti: la sala ricaricata li richiede e li trova pronti. Dopo [constant ATTESA_SPIA] s si vede che il gioco sta caricando (nero e la
 ## spia della schermata di caricamento) finché la scena non cambia. Restituisce i secondi di attesa.
+## Con un caricamento ancora in corso il livello non si cambia mai, per quanto lento sia: quello nuovo chiede gli stessi file sul thread
+## principale, e se il thread che li legge ha bisogno del principale si fermano tutti e due per sempre. Succedeva nella 0.9.0 su un PC con 4 thread,
+## morendo appena arrivati nella torre: davanti ai file del tunnel c'erano in coda più di 800 pipeline da compilare, e dopo 60 s si ripartiva lo
+## stesso (docs/tecnico/thread/LEGGIMI.md, nona regola). Un file è davvero fermo quando non avanza e la coda dei thread è già andata oltre di lui: lo
+## dice un compito vuoto messo in fondo. Dopo [constant ATTESA_ULTIMA] s si va avanti comunque.
 ## Crash della v0.3.14 dopo il primo spavento (25 ottobre): quando lei ti prende alla fossa la torre si sta ancora caricando
 ## nel thread (da quando si apre la serranda), e la sala veniva liberata e ricaricata, di seguito sul thread principale,
 ## mentre il thread caricava le risorse della torre.
@@ -283,9 +323,20 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 	var occupato := Time.get_ticks_msec() - _fine_caricamenti_ms < 1000 or Engine.get_process_frames() - _fine_caricamenti_f < 30
 	var libero_ms := -1
 	var libero_f := 0
-	while Time.get_ticks_msec() - t0 < massimo * 1000.0:
+	var segno := -1
+	var mancava := -1.0
+	var vivo := t0
+	while Time.get_ticks_msec() - vivo < massimo * 1000.0 and Time.get_ticks_msec() - t0 < maxf(massimo, ATTESA_ULTIMA) * 1000.0:
 		var lavori := is_instance_valid(sala) and sala.has_method(&"lavori_in_corso") and bool(sala.call(&"lavori_in_corso"))
-		if lavori or _si_carica():
+		var carica := _si_carica()
+		if carica:
+			if segno < 0:
+				segno = WorkerThreadPool.add_task(_niente, false, "Game: in fondo alla coda")
+			var manca := _manca()
+			if manca != mancava or not WorkerThreadPool.is_task_completed(segno):
+				mancava = manca
+				vivo = Time.get_ticks_msec()
+		if lavori or carica:
 			occupato = true
 			libero_ms = -1
 		elif _compila.occupato():
@@ -300,6 +351,10 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0:
 			spia = _mostra_attesa()
 		await get_tree().process_frame
+	if _si_carica():
+		push_warning("Si cambia livello con un caricamento fermo da %.0f s: %s" % [(Time.get_ticks_msec() - vivo) / 1000.0, chi_si_carica()])
+	if segno >= 0:
+		_segni.append(segno)
 	var attesa := (Time.get_ticks_msec() - t0) / 1000.0
 	if spia:
 		_togli_attesa(spia, get_tree().current_scene)

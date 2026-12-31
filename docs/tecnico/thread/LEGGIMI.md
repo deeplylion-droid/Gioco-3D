@@ -175,3 +175,20 @@ Quindi:
 - chi carica con `load()` uno script lontano durante il gioco guarda prima `Game.script_pronti([...])`, e se non è pronto riprova al fotogramma dopo.
 
 Lo prova `test_carica_senza_fermarsi.gd`: entrati in sala, nessuna zona lontana è in memoria, e poi arrivano tutte da sole senza che il principale legga niente. Se cade dice chi è tornato.
+
+## Nona regola: il livello non si cambia mai con un caricamento ancora in corso, per quanto lento sia
+
+**Prima di liberare un livello si passa sempre da `Game.aspetta_caricamenti`, che aspetta finché la coda dei thread si muove. Un limite in secondi da quando si è cominciato ad aspettare non va bene: su un PC lento scade.**
+
+Nel pool i caricamenti stanno nella stessa coda, a bassa priorità, delle pipeline che Godot compila in sottofondo, e con 4 thread quella coda ha un posto solo. La prima volta che si vede la torre ne arrivano più di 800 insieme: i file del tunnel, chiesti subito dopo, restano in fondo alla coda anche per minuti. Il gioco intanto gira e non si nota niente.
+
+Nella 0.9.0 una morte in quel momento aspettava 60 secondi e poi ripartiva lo stesso. La sala nuova chiedeva gli stessi file con `load()` sul principale, e per la sesta regola si fermava tutto per sempre. Con 8 thread non succede (due posti, e la coda finisce prima); nella prova del collaudo non si era visto perché lì, senza le prime pipeline da compilare, la coda è vuota.
+
+Adesso `aspetta_caricamenti`:
+- aspetta finché qualche file avanza, o finché la coda non è arrivata a un compito vuoto messo in fondo (`segno`): prima di allora davanti ai file c'è ancora lavoro;
+- conta il limite di chi la chiama (30 o 60 secondi) da quando non si muove più niente, e solo allora si arrende, scrivendo quale file è fermo;
+- in tutto non passa mai `ATTESA_ULTIMA` (15 minuti). Dopo un secondo e mezzo a schermo c'è la spia «Caricamento…».
+
+E un file che carica da più di 20 secondi (`POSTO_MS`) cede sì il suo posto, ma un thread del pool resta libero comunque (`_posti`): prima, con la coda lenta, i posti scadevano uno dopo l'altro e si arrivava a 19 caricamenti insieme, cioè al rischio della quinta regola.
+
+Lo prova `tests/squadre/tecnica/test_ripartenza_coda_lenta.gd`, che tiene ferma la coda con un tappo. Per vederlo col gioco vero: la «Prova su Vulkan» della CI, o un giro di scatti con la riga `torre | | gioco | --partenza=torre --preset=basso --riscaldamento-base --senza-riscaldamento --muori-dopo=5 --fotogrammi=60 --resta=20` (`tools/ci/scatti.py`): le righe PROVA dicono quali file si stanno caricando, e se il gioco resta fermo tornano le tracce di tutti i thread.
