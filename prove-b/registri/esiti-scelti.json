@@ -1,0 +1,47 @@
+[
+ {
+  "nome": "Pipeline del riscaldamento (Vulkan software)",
+  "id": "557f00b1e6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 1001.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Effetti al primo uso (Vulkan software)",
+  "id": "c08ff1417c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 128.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo",
+  "id": "fcab70ff37",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 3.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I campioni delle squadre compilano, una cartella per volta (Vulkan software)",
+  "id": "508558c1c2",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 278.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il riscaldamento prepara nei thread e non ferma la schermata; il motore prepara per l'antialiasing che si usa davvero (Vulkan software)",
+  "id": "80c8a8039d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 41.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

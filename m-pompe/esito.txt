@@ -1,0 +1,1 @@
+m-pompe: esce 0 in 962 s, 12.5 GB, 30 immagini, 0 errori di script

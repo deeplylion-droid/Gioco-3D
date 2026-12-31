@@ -1,0 +1,146 @@
+[
+ {
+  "nome": "Test degli interni (corridoio, spogliatoi, stanzino)",
+  "id": "f24ec92cab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 17.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei tentacoli morbidi di lei (affacciata e tuffo; collisioni bloccanti, costo solo stampato)",
+  "id": "78faf68ee9",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 18.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei tentacoli morbidi di lei a 60 fps (affacciata e tuffo, come gioca chi ha 60 fps; collisioni e scatti bloccanti, costo solo stampato)",
+  "id": "18a4dd532f",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 21.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei tentacoli morbidi di lei che sbuca (collisioni bloccanti, costo solo stampato)",
+  "id": "6d711ca83f",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 14.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei tentacoli morbidi di lei che sbuca a 60 fps (come gioca chi ha 60 fps; collisioni e scatti bloccanti, costo solo stampato)",
+  "id": "3be8206996",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 18.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei tentacoli morbidi nell'inseguimento (collisioni bloccanti, costo solo stampato)",
+  "id": "f0ce115abe",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 33.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei tentacoli morbidi nell'inseguimento a 60 fps, alla grata, a scolo_2, quando lei se ne va da SB1 e nelle salite nuove delle vasche 2 e 3 (come gioca chi ha 60 fps; collisioni e scatti bloccanti, costo solo stampato)",
+  "id": "63498e2078",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 36.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei tentacoli morbidi nel tunnel sottomarino (presa, strada intera, curve; pelle vera bloccante, costo solo stampato)",
+  "id": "beaa1cfdd3",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 634.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle forme che si muovono della morbidezza (galleggianti e portello del tunnel)",
+  "id": "c67b692664",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 1.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della statua di lei con la morbidezza a 0 (ferma, costo zero)",
+  "id": "b0c332dc34",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 2.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/interni/test_cabine.gd",
+  "id": "e852bda79a",
+  "da": "godot/tests/squadre/interni/test_cabine.gd",
+  "secondi": 6.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/interni/test_squalo_corridoio.gd",
+  "id": "92b488dfda",
+  "da": "godot/tests/squadre/interni/test_squalo_corridoio.gd",
+  "secondi": 8.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Superfici: strati interi e neutri, ricette, zone, piani, spigoli",
+  "id": "118f10fff0",
+  "da": "godot/tests/squadre/materiali/test_superfici.gd",
+  "secondi": 2.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Una texture sola per tutti i modelli che usano la stessa immagine",
+  "id": "4cbf12f153",
+  "da": "godot/tests/squadre/materiali/test_texture_comuni.gd",
+  "secondi": 2.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/sala/test_shader_senza_salti.gd",
+  "id": "0bd010c5eb",
+  "da": "godot/tests/squadre/sala/test_shader_senza_salti.gd",
+  "secondi": 1.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 17.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

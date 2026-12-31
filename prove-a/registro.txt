@@ -1,0 +1,869 @@
+::group::verde    17 s  Test degli interni (corridoio, spogliatoi, stanzino)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_interni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La scena e il risveglio
+  ok    la scena degli interni è caricata
+  ok    il giocatore è stato creato
+  ok    il giocatore parte dal marker del risveglio
+  ok    e guarda verso est, verso la porta tagliafuoco (inizio con il mostro-squalo)
+  ok    il pavimento del corridoio ha la collisione
+  ok    il muro sud del corridoio ha la collisione
+  ok    il passaggio verso gli spogliatoi è libero
+  ok    i neon che sfarfallano sono nodi Neon
+  ok    le luci rosse sono LuceEmergenza (11)
+Si cammina
+L'inizio con il mostro-squalo
+  ok    c'è la scena dello squalo, con i tempi dell'animazione
+  ok    il giocatore non ha la torcia, e niente tasto F
+  ok    il giocatore non si muove: la camera è guidata
+  ok    la porta tagliafuoco è aperta (120 gradi)
+  ok    nella scena il corridoio ha le otto rosse della 0.6.1 (8) e nessuna delle luci nuove
+  ok    la bocca arriva addosso alla camera (0.46 m)
+  ok    ed è spalancata (0.43 m tra il labbro e il mento)
+  ok    la camera la guarda in faccia (al massimo 13° di lato)
+  ok    lo squalo resta dentro il corridoio (niente muri attraversati)
+  ok    anche le mani, fino alla porta: nel giro non entrano nei muri (polsi fra z -2.33 e -0.31, i muri a -2,5 e -0,1; la più a nord: mano.L a 11.98 s)
+  ok    polsi, mani e artigli non entrano mai negli oggetti del corridoio, cartello compreso (3 cm di margine)
+  ok    le braccia restano accanto al muso: gomiti, polsi e artigli ad almeno 26 cm da bocca, mascella e mento (al più vicino 0.27 m, artigli.L da mento_punta a 11.57 s)
+  ok    mani e gomiti si muovono lisci: la velocità rispetto al petto non cambia più che nella 0.3.16 in un fotogramma (polso.L a 12.83 s, 1.49 m/s su 2.70)
+  ok    con la porta chiusa la coda è tutta oltre il battente (il punto più indietro a x 22.12, il battente fino a 22,00; a 14.47 s, (22.12, 1.33, -1.85), porta a 0.0 gradi)
+  ok    la pelle non entra nei muri, neanche oltre la porta (al più 0.000 m)
+  ok    la camera non entra mai nello squalo (al più vicino 0.284 m dalla sua pelle)
+  ok    e non salta mai: al più 0.039 m in un fotogramma a 60 fps (a 2.15 s)
+  ok    la camera non trema: niente rollio dopo che la testa si è raddrizzata (0.0000 rad), niente scosse ai passi
+  ok    lo sguardo gira senza scatti (la sua velocità cambia al più di 32 °/s in un fotogramma, a 6.23 s)
+  ok    la camera, un filo più indietro (0.10 m), non entra nei muri: 12 cm liberi tutto intorno
+  ok    all'inizio il corridoio è al buio (luce al più 0.03) e la luce sfarfalla tre volte (3 lampi)
+  ok    a ogni lampo lui è più vicino (la testa a [2.77, 1.72, 1.11] m)
+  ok    e nei lampi la camera lo guarda (al più 5° di lato)
+  ok    nei lampi le rosse riempiono il corridoio, dopo stanno attorno alle lampade (la portata va da 4.2 a 2.0 m)
+  ok    e una luce lo illumina davanti (forza 7.0, nel primo lampo)
+  ok    annusando la bocca è chiusa (labbro-mento al più 0.090 m)
+  ok    il muso (e il fiuto) passa dalla sinistra alla destra della camera ([-0.13, 0.35] m)
+  ok    niente sullo schermo: né gocce né fiato (l'autore, 26 dicembre)
+  ok    nella pausa la testa resta ferma (al più 0.023 m/s)
+  ok    l'ultimo morso resta chiuso (24 fotogrammi a 60 fps)
+  ok    quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più 0.7% in un fotogramma)
+  ok    nella nebbia della scena il fascio dell'oblò non fa una nuvola (al più 0.10, di solito 0,10), poi torna com'è
+  ok    e le rosse di allora non ci sono più
+  ok    finito il passaggio le lampade del corridoio sono accese come prima (11)
+  ok    nei morsi la bocca si chiude del tutto, più del sorriso scolpito che lascia una fessura (labbro-mento al minimo 0.077 m, nella posa del modello 0.104)
+  ok    corre fino oltre la porta tagliafuoco (x 23.46)
+  ok    alla porta si abbassa per passare (schiena a 1.12 m)
+  ok    la scena finisce (17.3 s)
+  ok    si sentono il fiato, il richiamo di Jilly, lo sbuffo e la porta che sbatte
+  ok    e i passi pesanti (15)
+  ok    i denti ai tre morsi e il ringhio quando si gira
+  ok    il giocatore riprende il controllo, la camera torna normale
+  ok    ed è ancora dove si è svegliato
+  ok    lo squalo non c'è più
+  ok    la porta tagliafuoco è chiusa
+  ok    e da lì non si passa
+  ok    a 30 fps la camera non salta (al più 0.077 m in un fotogramma, a 2.17 s) e non entra nello squalo (al più vicino 0.282 m)
+  ok    il giocatore cammina lungo il corridoio
+Le lampade con l'ombra che si vedono dal corridoio
+  ok    sono al più tredici (13, a x 18.5, verso ovest)
+  ok    nel corridoio la rossa che filtrava negli spogliatoi non c'è
+  ok    negli spogliatoi gli oblò tengono l'ombra e non accendono la nebbia, e la rossa filtra come allora
+  ok    tornando nel corridoio i fasci ci sono di nuovo
+  ok    e di lampade con l'ombra se ne vedono al più quindici (12, a (9.7, 0.0, -11.6), girato di 180 gradi)
+Lo zaino sulla rastrelliera dello stanzino
+  ok    si parte senza zaino
+  ok    il raggio trova lo zaino
+  ok    preso lo zaino: la pistola è in mano
+  ok    lo zaino sparisce dalla rastrelliera
+La vasca lava-piedi riempie il serbatoio
+  ok    il serbatoio si riempie dalla vasca (15.0 l)
+  ok    il livello della vasca lava-piedi scende
+  ok    la vasca lava-piedi si riempie di nuovo fino al livello di partenza (22.5 l)
+  ok    appena smetti di aspirare l'acqua non risale subito
+  ok    poi risale piano (da 7.5 a 10.2 l in 4 s)
+  ok    e torna com'era (22.5 l)
+Il pulsante del tornello dietro il vetro rotto
+  ok    il tornello chiuso blocca il passaggio
+  ok    il getto passa dal vetro rotto e preme il pulsante
+  ok    il tornello si sblocca
+  ok    si passa dal tornello
+La turbina alza la saracinesca
+  ok    la saracinesca è chiusa
+  ok    la saracinesca è su (turbina 1.00)
+  ok    l'uscita verso la sala principale è libera
+La Polaroid sullo sportello dell'armadietto rosso
+  ok    la P2 poggia sulle alette fuori dallo sportello e guarda il corridoio (x 3.4737)
+  ok    sulle feritoie, dritta ((3.473667, 1.65, -7.08))
+  ok    con due pezzetti di scotch
+  ok    il raggio trova la Polaroid P2 sullo sportello
+
+RISULTATO: 83 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 610 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    19 s  Test dei tentacoli morbidi di lei (affacciata e tuffo; collisioni bloccanti, costo solo stampato)
+godot --headless --path godot --fixed-fps 30 --script res://tests/run.gd -- res://tests/test_morbidezza.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+catene 25
+== primo tuffo
+  ok  primo tuffo: affacciata, la morbidezza c'è già
+  primo tuffo, affacciata, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  primo tuffo: affacciata, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  affacciata, problemi per fotogramma: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  costi dei primi fotogrammi (ms): [3.91, 3.51, 1.86]
+  (CI: solo stampato) ok  primo tuffo: quando compare nessun fotogramma sopra i 10 ms (3.91)
+  COSTO primo tuffo, affacciata (dal fotogramma in cui compare): medio 2.17 ms, mediano 2.09 ms, 95% sotto 2.72 ms, massimo 3.91 ms; parti (totali) { "bersagli": 8218, "passi": 283229, "ossa": 10523, "giri": 207838, "conta_passi": 793, "conta_giri": 1730, "zona": 3332, "sezioni": 13780 }
+  (CI: solo stampato) ok  primo tuffo, affacciata (dal fotogramma in cui compare): costo sotto 4.0 ms in media e 8 nel 95% dei fotogrammi (2.17 e 2.72 ms)
+  affacciata: 60 fotogrammi, punti dentro il mondo 0, tratti che lo attraversano 0
+  ok  primo tuffo: affacciata, i tentacoli poggiano sul bordo senza entrarci (0 punti dentro, 0 tratti)
+  ok  primo tuffo: la morbidezza c'è
+  ok  primo tuffo: la morbidezza è l'ultima, dopo Tuffo
+  primo tuffo, tuffo, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  primo tuffo: tuffo, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  entra f13 k14 i3 (-12.65083, -0.148248, -7.948598) -> (-12.77344, 0.580844, -8.264587): fossa_parete_n in (-12.67078, -0.029647, -8.0) normale (0.0, 0.0, 1.0)
+  entra f25 k4 i7 (-14.70174, 4.449542, -6.892623) -> (-14.68878, 4.256273, -6.81432): @StaticBody3D@1281 in (-14.70171, 4.449111, -6.892449) normale (0.048288, 0.849068, -0.526071)
+  entra f26 k4 i8 (-14.66003, 4.660474, -6.731469) -> (-14.74373, 4.436349, -6.676537): @StaticBody3D@1281 in (-14.70161, 4.549146, -6.704183) normale (0.21418, 0.891597, -0.398976)
+  entra f27 k4 i9 (-14.60622, 4.747129, -6.562356) -> (-14.62605, 4.317933, -6.551569): @StaticBody3D@1281 in (-14.61443, 4.569429, -6.55789) normale (0.405459, 0.887984, -0.216999)
+  entra f28 k4 i10 (-14.56924, 4.663398, -6.474374) -> (-14.76565, 3.90788, -6.555899): @StaticBody3D@1281 in (-14.59265, 4.573347, -6.484091) normale (0.476908, 0.868264, -0.136662)
+  dissolvenza finita al fotogramma 0; tentacoli-fotogramma con la radice della posa dentro il mondo (non contati): 201
+  fotogrammi 65, scarto massimo 2.015 m, primo 1.2596 m, velocità massima oltre la posa 17.5 m/s
+  salto peggiore f14 k23 i1 posa (-13.68894, 0.96217, -7.791348) esce (-13.78372, 1.335586, -7.269257); dt 0.0333, il punto simulato si è mosso di 1.159, la posa di 0.574, l'uscita di 1.159
+  attraversamenti: posa del tuffo 227, dopo la morbidezza 0; punti sotto il pavimento in più 0; punti che passano una superficie 5 (nella posa 7)
+  COSTO primo tuffo, tuffo: medio 2.65 ms, mediano 2.19 ms, 95% sotto 4.62 ms, massimo 5.42 ms; parti (totali) { "bersagli": 65607, "passi": 366943, "ossa": 9696, "giri": 224592, "conta_passi": 2285, "conta_giri": 2595, "zona": 12083, "sezioni": 28786 }
+  (CI: solo stampato) ok  primo tuffo, tuffo: costo sotto 6.0 ms in media e 16 nel 95% dei fotogrammi (2.65 e 4.62 ms)
+  tratti dei tentacoli: da 0.91 a 1.11 volte la posa (0 tratti-fotogramma fuori da 0,7-1,3 su 9750)
+  ok  primo tuffo: i tentacoli non si allungano né accorciano troppo (0.91-1.11, fuori da 0,7-1,3 in 0 tratti-fotogramma: meno dell'1%)
+  ok  primo tuffo: registrati 65 fotogrammi
+  ok  primo tuffo: niente scatti (va al più 17.5 m/s più veloce della posa)
+  ok  primo tuffo: nessun punto dei tentacoli dentro pavimento, pareti, fondo, bordo o griglia (0)
+  ok  primo tuffo: nessun tratto dei tentacoli attraversa il mondo (0; la posa da sola: 227)
+  punti che fra due fotogrammi passano una superficie (non si vede): 5; la posa da sola: 7
+  ok  primo tuffo: nessun punto sotto il pavimento fuori dalla fossa (0)
+  ok  primo tuffo: quando sparisce è tutta sotto, anche le punte morbide (0 punti fuori)
+== secondo tuffo (dopo il checkpoint)
+  ok  secondo tuffo (dopo il checkpoint): affacciata, la morbidezza c'è già
+  secondo tuffo (dopo il checkpoint), affacciata, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  secondo tuffo (dopo il checkpoint): affacciata, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  affacciata, problemi per fotogramma: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  costi dei primi fotogrammi (ms): [4.14, 3.5, 1.88]
+  (CI: solo stampato) ok  secondo tuffo (dopo il checkpoint): quando compare nessun fotogramma sopra i 10 ms (4.14)
+  COSTO secondo tuffo (dopo il checkpoint), affacciata (dal fotogramma in cui compare): medio 2.18 ms, mediano 2.06 ms, 95% sotto 2.61 ms, massimo 4.14 ms; parti (totali) { "bersagli": 8425, "passi": 290177, "ossa": 10730, "giri": 212558, "conta_passi": 805, "conta_giri": 1758, "zona": 3837, "sezioni": 14009 }
+  (CI: solo stampato) ok  secondo tuffo (dopo il checkpoint), affacciata (dal fotogramma in cui compare): costo sotto 4.0 ms in media e 8 nel 95% dei fotogrammi (2.18 e 2.61 ms)
+  affacciata: 61 fotogrammi, punti dentro il mondo 0, tratti che lo attraversano 0
+  ok  secondo tuffo (dopo il checkpoint): affacciata, i tentacoli poggiano sul bordo senza entrarci (0 punti dentro, 0 tratti)
+  ok  secondo tuffo (dopo il checkpoint): la morbidezza c'è
+  ok  secondo tuffo (dopo il checkpoint): la morbidezza è l'ultima, dopo Tuffo
+  secondo tuffo (dopo il checkpoint), tuffo, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  secondo tuffo (dopo il checkpoint): tuffo, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  entra f13 k14 i3 (-12.6488, -0.14012, -7.950359) -> (-12.76405, 0.577531, -8.2674): fossa_parete_n in (-12.66684, -0.027754, -8.0) normale (0.0, 0.0, 1.0)
+  entra f24 k4 i7 (-14.85025, 4.640623, -7.050999) -> (-14.69725, 4.447776, -6.877358): @StaticBody3D@1281 in (-14.70271, 4.454652, -6.883549) normale (0.055478, 0.851696, -0.521091)
+  entra f26 k4 i8 (-14.6592, 4.657996, -6.719209) -> (-14.74411, 4.434856, -6.672258): @StaticBody3D@1281 in (-14.69958, 4.551887, -6.696883) normale (0.222151, 0.892651, -0.392203)
+  entra f27 k4 i9 (-14.6063, 4.74437, -6.555038) -> (-14.63039, 4.323899, -6.533558): @StaticBody3D@1281 in (-14.61612, 4.572995, -6.546283) normale (0.412847, 0.886484, -0.209054)
+  entra f28 k4 i10 (-14.57448, 4.671258, -6.464653) -> (-14.774, 3.918601, -6.547441): @StaticBody3D@1281 in (-14.59911, 4.578344, -6.474873) normale (0.478582, 0.867653, -0.134679)
+  dissolvenza finita al fotogramma 0; tentacoli-fotogramma con la radice della posa dentro il mondo (non contati): 201
+  fotogrammi 65, scarto massimo 1.991 m, primo 1.2939 m, velocità massima oltre la posa 17.8 m/s
+  salto peggiore f14 k23 i1 posa (-13.68966, 0.961449, -7.792439) esce (-13.77371, 1.34595, -7.29657); dt 0.0333, il punto simulato si è mosso di 1.170, la posa di 0.575, l'uscita di 1.170
+  attraversamenti: posa del tuffo 228, dopo la morbidezza 0; punti sotto il pavimento in più 0; punti che passano una superficie 5 (nella posa 7)
+  COSTO secondo tuffo (dopo il checkpoint), tuffo: medio 2.69 ms, mediano 2.19 ms, 95% sotto 4.82 ms, massimo 6.22 ms; parti (totali) { "bersagli": 65313, "passi": 373569, "ossa": 9748, "giri": 230470, "conta_passi": 2289, "conta_giri": 2631, "zona": 12541, "sezioni": 28499 }
+  (CI: solo stampato) ok  secondo tuffo (dopo il checkpoint), tuffo: costo sotto 6.0 ms in media e 16 nel 95% dei fotogrammi (2.69 e 4.82 ms)
+  tratti dei tentacoli: da 0.91 a 1.11 volte la posa (0 tratti-fotogramma fuori da 0,7-1,3 su 9750)
+  ok  secondo tuffo (dopo il checkpoint): i tentacoli non si allungano né accorciano troppo (0.91-1.11, fuori da 0,7-1,3 in 0 tratti-fotogramma: meno dell'1%)
+  ok  secondo tuffo (dopo il checkpoint): registrati 65 fotogrammi
+  ok  secondo tuffo (dopo il checkpoint): niente scatti (va al più 17.8 m/s più veloce della posa)
+  ok  secondo tuffo (dopo il checkpoint): nessun punto dei tentacoli dentro pavimento, pareti, fondo, bordo o griglia (0)
+  ok  secondo tuffo (dopo il checkpoint): nessun tratto dei tentacoli attraversa il mondo (0; la posa da sola: 228)
+  punti che fra due fotogrammi passano una superficie (non si vede): 5; la posa da sola: 7
+  ok  secondo tuffo (dopo il checkpoint): nessun punto sotto il pavimento fuori dalla fossa (0)
+  ok  secondo tuffo (dopo il checkpoint): quando sparisce è tutta sotto, anche le punte morbide (0 punti fuori)
+== quanto 0
+  ok  quanto 0: affacciata, la morbidezza c'è già
+  quanto 0, affacciata, pelle vera: 651 vertici dentro il mondo di più di 1 cm (al più 5.7 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+    pelle dentro di 5.7 cm: f22 tentacolo 11 osso 5 (-14.8107, -0.042925, -6.455003) in bava
+    pelle dentro di 5.7 cm: f36 tentacolo 11 osso 5 (-14.8107, -0.042925, -6.455003) in bava
+    pelle dentro di 5.7 cm: f56 tentacolo 11 osso 5 (-14.8107, -0.042925, -6.455003) in bava
+  affacciata dentro f0 k4 i9 t0.00 (-15.44775, -0.130533, -7.279517) di 0.131; posa del punto (-14.10239, -0.922757, -6.976053)
+  affacciata dentro f0 k4 i9 t0.25 (-15.37964, -0.099611, -7.230148) di 0.100; posa del punto (-14.10239, -0.922757, -6.976053)
+  affacciata dentro f0 k4 i9 t0.50 (-15.31152, -0.068689, -7.180779) di 0.069; posa del punto (-14.10239, -0.922757, -6.976053)
+  affacciata attraversa f0 k5 i9 (-15.21479, 0.020641, -6.862152) -> (-15.4233, -0.202248, -6.832449): sala_pavimento in (-15.2341, -0.0, -6.859401) normale (0.0, 1.0, 0.0)
+  affacciata attraversa f0 k11 i6 (-14.80631, 0.083352, -6.474519) -> (-14.91807, -0.239785, -6.362756): sala_pavimento in (-14.83514, 0.0, -6.44569) normale (0.0, 1.0, 0.0)
+  affacciata attraversa f0 k12 i6 (-14.28616, 0.168767, -5.904622) -> (-14.30913, -0.169985, -5.881651): sala_pavimento in (-14.2976, 0.0, -5.893178) normale (0.0, 1.0, 0.0)
+  affacciata, problemi per fotogramma: [35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
+  affacciata: 61 fotogrammi, punti dentro il mondo 1952, tratti che lo attraversano 183
+  ok  quanto 0: la morbidezza c'è
+  ok  quanto 0: la morbidezza è l'ultima, dopo Tuffo
+  quanto 0, tuffo, pelle vera: 1143 vertici dentro il mondo di più di 1 cm (al più 12.1 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+    pelle dentro di 12.1 cm: f10 tentacolo 5 osso 7 (-15.0747, 0.340105, -7.594842) in sala_vasca_bimbi_1 (mesh)
+    pelle dentro di 12.0 cm: f10 tentacolo 5 osso 7 (-15.06002, 0.339701, -7.600719) in sala_vasca_bimbi_1 (mesh)
+    pelle dentro di 11.8 cm: f10 tentacolo 5 osso 7 (-15.0532, 0.334874, -7.562322) in sala_vasca_bimbi_1 (mesh)
+  dissolvenza finita al fotogramma 65; tentacoli-fotogramma con la radice della posa dentro il mondo (non contati): 0
+  fotogrammi 65, scarto massimo 0.000 m, primo 0.0000 m, velocità massima oltre la posa 0.0 m/s
+  salto peggiore 
+  attraversamenti: posa del tuffo 0, dopo la morbidezza 0; punti sotto il pavimento in più 0; punti che passano una superficie 0 (nella posa 0)
+  tratti dei tentacoli: da 10.00 a 0.00 volte la posa (0 tratti-fotogramma fuori da 0,7-1,3 su 9750)
+  ok  quanto 0: i tentacoli non si allungano né accorciano troppo (10.00-0.00, fuori da 0,7-1,3 in 0 tratti-fotogramma: meno dell'1%)
+  ok  quanto 0: registrati 65 fotogrammi
+  ok  quanto 0: al primo fotogramma è la posa del tuffo (0.0000 m)
+  ok  quanto 0: niente scatti (va al più 0.0 m/s più veloce della posa)
+  ok  quanto 0: nessun punto dei tentacoli dentro pavimento, pareti, fondo, bordo o griglia (0)
+  ok  quanto 0: nessun tratto dei tentacoli attraversa il mondo (0; la posa da sola: 0)
+  punti che fra due fotogrammi passano una superficie (non si vede): 0; la posa da sola: 0
+  ok  quanto 0: nessun punto sotto il pavimento fuori dalla fossa (0)
+  ok  quanto 0: la posa resta quella del tuffo (scarto massimo 0.000000 m)
+  ok  quanto 1: i tentacoli si muovono davvero (scarto massimo 2.015 m)
+RISULTATO: 38 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 618 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    21 s  Test dei tentacoli morbidi di lei a 60 fps (affacciata e tuffo, come gioca chi ha 60 fps; collisioni e scatti bloccanti, costo solo stampato)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_morbidezza.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+catene 25
+== primo tuffo
+  ok  primo tuffo: affacciata, la morbidezza c'è già
+  primo tuffo, affacciata, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  primo tuffo: affacciata, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  affacciata, problemi per fotogramma: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  costi dei primi fotogrammi (ms): [3.93, 3.35, 2.03]
+  (CI: solo stampato) ok  primo tuffo: quando compare nessun fotogramma sopra i 10 ms (3.93)
+  COSTO primo tuffo, affacciata (dal fotogramma in cui compare): medio 1.87 ms, mediano 1.84 ms, 95% sotto 2.03 ms, massimo 3.93 ms; parti (totali) { "bersagli": 8375, "passi": 222214, "ossa": 10353, "giri": 154374, "conta_passi": 758, "conta_giri": 1297, "zona": 3291, "sezioni": 13791 }
+  (CI: solo stampato) ok  primo tuffo, affacciata (dal fotogramma in cui compare): costo sotto 4.0 ms in media e 8 nel 95% dei fotogrammi (1.87 e 2.03 ms)
+  affacciata: 60 fotogrammi, punti dentro il mondo 0, tratti che lo attraversano 0
+  ok  primo tuffo: affacciata, i tentacoli poggiano sul bordo senza entrarci (0 punti dentro, 0 tratti)
+  ok  primo tuffo: la morbidezza c'è
+  ok  primo tuffo: la morbidezza è l'ultima, dopo Tuffo
+  primo tuffo, tuffo, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  primo tuffo: tuffo, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  entra f45 k18 i4 (-14.74621, 4.427186, -6.974319) -> (-14.54713, 4.342659, -6.816883): @StaticBody3D@1281 in (-14.71287, 4.41303, -6.947953) normale (-0.014675, 0.823105, -0.567699)
+  entra f48 k4 i7 (-14.61103, 4.462282, -6.887693) -> (-14.59254, 4.360154, -6.831408): @StaticBody3D@1281 in (-14.6081, 4.446111, -6.878781) normale (0.149829, 0.879675, -0.451356)
+  entra f51 k4 i8 (-14.57289, 4.536445, -6.652656) -> (-14.62734, 4.405688, -6.639043): @StaticBody3D@1281 in (-14.57644, 4.527913, -6.651767) normale (0.364579, 0.894256, -0.259592)
+  entra f53 k4 i9 (-14.5344, 4.548418, -6.511) -> (-14.59225, 4.359782, -6.515218): @StaticBody3D@1281 in (-14.5375, 4.538314, -6.511226) normale (0.499386, 0.859418, -0.10961)
+  entra f54 k4 i10 (-14.46217, 4.693218, -6.49443) -> (-14.48416, 4.450514, -6.468228): @StaticBody3D@1281 in (-14.47928, 4.50432, -6.474037) normale (0.567122, 0.823347, -0.021755)
+  dissolvenza finita al fotogramma 0; tentacoli-fotogramma con la radice della posa dentro il mondo (non contati): 363
+  fotogrammi 127, scarto massimo 2.786 m, primo 1.3067 m, velocità massima oltre la posa 14.8 m/s
+  salto peggiore f28 k4 i2 posa (-14.95769, 1.151627, -7.306209) esce (-14.56203, 1.155613, -7.314631); dt 0.0167, il punto simulato si è mosso di 0.499, la posa di 0.253, l'uscita di 0.499
+  attraversamenti: posa del tuffo 452, dopo la morbidezza 0; punti sotto il pavimento in più 0; punti che passano una superficie 5 (nella posa 8)
+  COSTO primo tuffo, tuffo: medio 2.21 ms, mediano 1.95 ms, 95% sotto 3.81 ms, massimo 4.02 ms; parti (totali) { "bersagli": 111653, "passi": 514752, "ossa": 19241, "giri": 301695, "conta_passi": 3566, "conta_giri": 3614, "zona": 18255, "sezioni": 57200 }
+  (CI: solo stampato) ok  primo tuffo, tuffo: costo sotto 6.0 ms in media e 16 nel 95% dei fotogrammi (2.21 e 3.81 ms)
+  tratti dei tentacoli: da 0.88 a 1.13 volte la posa (0 tratti-fotogramma fuori da 0,7-1,3 su 19050)
+  ok  primo tuffo: i tentacoli non si allungano né accorciano troppo (0.88-1.13, fuori da 0,7-1,3 in 0 tratti-fotogramma: meno dell'1%)
+  ok  primo tuffo: registrati 127 fotogrammi
+  ok  primo tuffo: niente scatti (va al più 14.8 m/s più veloce della posa)
+  ok  primo tuffo: nessun punto dei tentacoli dentro pavimento, pareti, fondo, bordo o griglia (0)
+  ok  primo tuffo: nessun tratto dei tentacoli attraversa il mondo (0; la posa da sola: 452)
+  punti che fra due fotogrammi passano una superficie (non si vede): 5; la posa da sola: 8
+  ok  primo tuffo: nessun punto sotto il pavimento fuori dalla fossa (0)
+  ok  primo tuffo: quando sparisce è tutta sotto, anche le punte morbide (0 punti fuori)
+== secondo tuffo (dopo il checkpoint)
+  ok  secondo tuffo (dopo il checkpoint): affacciata, la morbidezza c'è già
+  secondo tuffo (dopo il checkpoint), affacciata, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  secondo tuffo (dopo il checkpoint): affacciata, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  affacciata, problemi per fotogramma: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  costi dei primi fotogrammi (ms): [4.17, 3.41, 1.87]
+  (CI: solo stampato) ok  secondo tuffo (dopo il checkpoint): quando compare nessun fotogramma sopra i 10 ms (4.17)
+  COSTO secondo tuffo (dopo il checkpoint), affacciata (dal fotogramma in cui compare): medio 1.87 ms, mediano 1.82 ms, 95% sotto 2.04 ms, massimo 4.17 ms; parti (totali) { "bersagli": 8224, "passi": 223958, "ossa": 10670, "giri": 153764, "conta_passi": 770, "conta_giri": 1319, "zona": 3761, "sezioni": 13790 }
+  (CI: solo stampato) ok  secondo tuffo (dopo il checkpoint), affacciata (dal fotogramma in cui compare): costo sotto 4.0 ms in media e 8 nel 95% dei fotogrammi (1.87 e 2.04 ms)
+  affacciata: 61 fotogrammi, punti dentro il mondo 0, tratti che lo attraversano 0
+  ok  secondo tuffo (dopo il checkpoint): affacciata, i tentacoli poggiano sul bordo senza entrarci (0 punti dentro, 0 tratti)
+  ok  secondo tuffo (dopo il checkpoint): la morbidezza c'è
+  ok  secondo tuffo (dopo il checkpoint): la morbidezza è l'ultima, dopo Tuffo
+  secondo tuffo (dopo il checkpoint), tuffo, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  secondo tuffo (dopo il checkpoint): tuffo, la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  entra f45 k18 i4 (-14.73328, 4.429674, -6.969927) -> (-14.53319, 4.344552, -6.81466): @StaticBody3D@1281 in (-14.70025, 4.415621, -6.944294) normale (0.001507, 0.830283, -0.55734)
+  entra f48 k4 i7 (-14.62804, 4.463089, -6.896703) -> (-14.60399, 4.360445, -6.836182): @StaticBody3D@1281 in (-14.62376, 4.444847, -6.885947) normale (0.128905, 0.874527, -0.467532)
+  entra f51 k4 i8 (-14.5742, 4.539972, -6.653494) -> (-14.62191, 4.410558, -6.635322): @StaticBody3D@1281 in (-14.57837, 4.528656, -6.651905) normale (0.362881, 0.894445, -0.261313)
+  entra f53 k4 i9 (-14.52793, 4.558409, -6.50621) -> (-14.57884, 4.369024, -6.506615): @StaticBody3D@1281 in (-14.53376, 4.536735, -6.506257) normale (0.505678, 0.856687, -0.101866)
+  entra f54 k4 i10 (-14.46797, 4.709911, -6.50043) -> (-14.48582, 4.470903, -6.47534): @StaticBody3D@1281 in (-14.48314, 4.506799, -6.479108) normale (0.561039, 0.827243, -0.030086)
+  dissolvenza finita al fotogramma 0; tentacoli-fotogramma con la radice della posa dentro il mondo (non contati): 363
+  fotogrammi 127, scarto massimo 2.772 m, primo 1.3215 m, velocità massima oltre la posa 15.3 m/s
+  salto peggiore f2 k3 i5 posa (-12.96631, -0.411109, -7.858442) esce (-12.73233, -0.228641, -7.471238); dt 0.0167, il punto simulato si è mosso di 0.262, la posa di 0.007, l'uscita di 0.262
+  attraversamenti: posa del tuffo 451, dopo la morbidezza 0; punti sotto il pavimento in più 0; punti che passano una superficie 5 (nella posa 8)
+  COSTO secondo tuffo (dopo il checkpoint), tuffo: medio 2.22 ms, mediano 1.93 ms, 95% sotto 3.87 ms, massimo 4.16 ms; parti (totali) { "bersagli": 111503, "passi": 519105, "ossa": 19265, "giri": 304267, "conta_passi": 3579, "conta_giri": 3629, "zona": 18304, "sezioni": 55993 }
+  (CI: solo stampato) ok  secondo tuffo (dopo il checkpoint), tuffo: costo sotto 6.0 ms in media e 16 nel 95% dei fotogrammi (2.22 e 3.87 ms)
+  tratti dei tentacoli: da 0.87 a 1.14 volte la posa (0 tratti-fotogramma fuori da 0,7-1,3 su 19050)
+  ok  secondo tuffo (dopo il checkpoint): i tentacoli non si allungano né accorciano troppo (0.87-1.14, fuori da 0,7-1,3 in 0 tratti-fotogramma: meno dell'1%)
+  ok  secondo tuffo (dopo il checkpoint): registrati 127 fotogrammi
+  ok  secondo tuffo (dopo il checkpoint): niente scatti (va al più 15.3 m/s più veloce della posa)
+  ok  secondo tuffo (dopo il checkpoint): nessun punto dei tentacoli dentro pavimento, pareti, fondo, bordo o griglia (0)
+  ok  secondo tuffo (dopo il checkpoint): nessun tratto dei tentacoli attraversa il mondo (0; la posa da sola: 451)
+  punti che fra due fotogrammi passano una superficie (non si vede): 5; la posa da sola: 8
+  ok  secondo tuffo (dopo il checkpoint): nessun punto sotto il pavimento fuori dalla fossa (0)
+  ok  secondo tuffo (dopo il checkpoint): quando sparisce è tutta sotto, anche le punte morbide (0 punti fuori)
+== quanto 0
+  ok  quanto 0: affacciata, la morbidezza c'è già
+  quanto 0, affacciata, pelle vera: 651 vertici dentro il mondo di più di 1 cm (al più 5.7 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+    pelle dentro di 5.7 cm: f22 tentacolo 11 osso 5 (-14.8107, -0.042925, -6.455003) in bava
+    pelle dentro di 5.7 cm: f36 tentacolo 11 osso 5 (-14.8107, -0.042925, -6.455003) in bava
+    pelle dentro di 5.7 cm: f56 tentacolo 11 osso 5 (-14.8107, -0.042925, -6.455003) in bava
+  affacciata dentro f0 k4 i9 t0.00 (-15.44775, -0.130533, -7.279517) di 0.131; posa del punto (-14.12437, -0.863834, -7.07672)
+  affacciata dentro f0 k4 i9 t0.25 (-15.37964, -0.099611, -7.230148) di 0.100; posa del punto (-14.12437, -0.863834, -7.07672)
+  affacciata dentro f0 k4 i9 t0.50 (-15.31152, -0.068689, -7.180779) di 0.069; posa del punto (-14.12437, -0.863834, -7.07672)
+  affacciata attraversa f0 k5 i9 (-15.21479, 0.020641, -6.862152) -> (-15.4233, -0.202248, -6.832449): sala_pavimento in (-15.2341, -0.0, -6.859401) normale (0.0, 1.0, 0.0)
+  affacciata attraversa f0 k11 i6 (-14.80631, 0.083352, -6.474519) -> (-14.91807, -0.239785, -6.362756): sala_pavimento in (-14.83514, 0.0, -6.44569) normale (0.0, 1.0, 0.0)
+  affacciata attraversa f0 k12 i6 (-14.28616, 0.168767, -5.904622) -> (-14.30913, -0.169985, -5.881651): sala_pavimento in (-14.2976, 0.0, -5.893178) normale (0.0, 1.0, 0.0)
+  affacciata, problemi per fotogramma: [35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
+  affacciata: 61 fotogrammi, punti dentro il mondo 1952, tratti che lo attraversano 183
+  ok  quanto 0: la morbidezza c'è
+  ok  quanto 0: la morbidezza è l'ultima, dopo Tuffo
+  quanto 0, tuffo, pelle vera: 1967 vertici dentro il mondo di più di 1 cm (al più 9.8 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+    pelle dentro di 9.8 cm: f4 tentacolo 5 osso 4 (-14.89761, 0.369418, -7.487815) in sala_vasca_bimbi_1 (mesh)
+    pelle dentro di 9.5 cm: f20 tentacolo 0 osso 7 (-12.71707, 0.374148, -5.826863) in sala_fossa_bimbi (mesh)
+    pelle dentro di 9.5 cm: f8 tentacolo 3 osso 2 (-13.20897, -0.15265, -8.082971) in sala_fossa_bimbi (mesh)
+  dissolvenza finita al fotogramma 127; tentacoli-fotogramma con la radice della posa dentro il mondo (non contati): 0
+  fotogrammi 127, scarto massimo 0.000 m, primo 0.0000 m, velocità massima oltre la posa 0.0 m/s
+  salto peggiore 
+  attraversamenti: posa del tuffo 0, dopo la morbidezza 0; punti sotto il pavimento in più 0; punti che passano una superficie 0 (nella posa 0)
+  tratti dei tentacoli: da 10.00 a 0.00 volte la posa (0 tratti-fotogramma fuori da 0,7-1,3 su 19050)
+  ok  quanto 0: i tentacoli non si allungano né accorciano troppo (10.00-0.00, fuori da 0,7-1,3 in 0 tratti-fotogramma: meno dell'1%)
+  ok  quanto 0: registrati 127 fotogrammi
+  ok  quanto 0: al primo fotogramma è la posa del tuffo (0.0000 m)
+  ok  quanto 0: niente scatti (va al più 0.0 m/s più veloce della posa)
+  ok  quanto 0: nessun punto dei tentacoli dentro pavimento, pareti, fondo, bordo o griglia (0)
+  ok  quanto 0: nessun tratto dei tentacoli attraversa il mondo (0; la posa da sola: 0)
+  punti che fra due fotogrammi passano una superficie (non si vede): 0; la posa da sola: 0
+  ok  quanto 0: nessun punto sotto il pavimento fuori dalla fossa (0)
+  ok  quanto 0: la posa resta quella del tuffo (scarto massimo 0.000000 m)
+  ok  quanto 1: i tentacoli si muovono davvero (scarto massimo 2.786 m)
+RISULTATO: 38 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 619 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    15 s  Test dei tentacoli morbidi di lei che sbuca (collisioni bloccanti, costo solo stampato)
+godot --headless --path godot --fixed-fps 30 --script res://tests/run.gd -- res://tests/test_morbidezza_sbuca.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== sbuca
+  ok  sbuca: la morbidezza accesa, e lei su, affacciata
+  sbuca: 100 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 20.7 m/s; tratti 0.81-1.12; dalla posa al più 1.84 m; costo medio 2.88, 95% 5.39, massimo 6.69, primi fotogrammi 6.33 ms
+    tratto più corto f1 k11 i6 0.81 (nella posa 1.00) (-14.4326, -2.385944, -6.849572) -> (-14.44895, -2.677448, -6.845497)
+  sbuca, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  sbuca: la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  ok  sbuca: registrati 100 fotogrammi
+  ok  sbuca: tentacoli fuori dal mondo, anche mentre sale (0 punti dentro, 0 tratti)
+  ok  sbuca: niente scatti (20.7 m/s più della posa)
+  ok  sbuca: i tentacoli si muovono davvero (al più 1.84 m dalla posa)
+  ok  sbuca: tratti vicini alla lunghezza di riposo (0.81-1.12)
+  (CI: solo stampato) ok  sbuca: costo sotto 6 ms in media e 16 nel 95% (2.88 e 5.39)
+  (CI: solo stampato) ok  sbuca: quando compare nessun fotogramma sopra i 10 ms (6.33)
+== sbuca di nuovo (dopo il checkpoint)
+  ok  sbuca di nuovo (dopo il checkpoint): la morbidezza accesa, e lei su, affacciata
+  sbuca di nuovo (dopo il checkpoint): 100 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 20.7 m/s; tratti 0.81-1.12; dalla posa al più 1.84 m; costo medio 2.84, 95% 4.97, massimo 5.37, primi fotogrammi 4.89 ms
+    tratto più corto f1 k11 i6 0.81 (nella posa 1.00) (-14.4326, -2.385944, -6.849572) -> (-14.44895, -2.677448, -6.845497)
+  sbuca di nuovo (dopo il checkpoint), pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  sbuca di nuovo (dopo il checkpoint): la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  ok  sbuca di nuovo (dopo il checkpoint): registrati 100 fotogrammi
+  ok  sbuca di nuovo (dopo il checkpoint): tentacoli fuori dal mondo, anche mentre sale (0 punti dentro, 0 tratti)
+  ok  sbuca di nuovo (dopo il checkpoint): niente scatti (20.7 m/s più della posa)
+  ok  sbuca di nuovo (dopo il checkpoint): i tentacoli si muovono davvero (al più 1.84 m dalla posa)
+  ok  sbuca di nuovo (dopo il checkpoint): tratti vicini alla lunghezza di riposo (0.81-1.12)
+  (CI: solo stampato) ok  sbuca di nuovo (dopo il checkpoint): costo sotto 6 ms in media e 16 nel 95% (2.84 e 4.97)
+  (CI: solo stampato) ok  sbuca di nuovo (dopo il checkpoint): quando compare nessun fotogramma sopra i 10 ms (4.89)
+RISULTATO: 14 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 624 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    19 s  Test dei tentacoli morbidi di lei che sbuca a 60 fps (come gioca chi ha 60 fps; collisioni e scatti bloccanti, costo solo stampato)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_morbidezza_sbuca.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== sbuca
+  ok  sbuca: la morbidezza accesa, e lei su, affacciata
+  sbuca: 199 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 13.9 m/s; tratti 0.78-1.12; dalla posa al più 1.85 m; costo medio 2.29, 95% 3.28, massimo 6.38, primi fotogrammi 6.38 ms
+    tratto più corto f1 k11 i6 0.78 (nella posa 1.00) (-14.42969, -2.411279, -6.845555) -> (-14.45819, -2.689848, -6.85363)
+  sbuca, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  sbuca: la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  ok  sbuca: registrati 199 fotogrammi
+  ok  sbuca: tentacoli fuori dal mondo, anche mentre sale (0 punti dentro, 0 tratti)
+  ok  sbuca: niente scatti (13.9 m/s più della posa)
+  ok  sbuca: i tentacoli si muovono davvero (al più 1.85 m dalla posa)
+  ok  sbuca: tratti vicini alla lunghezza di riposo (0.78-1.12)
+  (CI: solo stampato) ok  sbuca: costo sotto 6 ms in media e 16 nel 95% (2.29 e 3.28)
+  (CI: solo stampato) ok  sbuca: quando compare nessun fotogramma sopra i 10 ms (6.38)
+== sbuca di nuovo (dopo il checkpoint)
+  ok  sbuca di nuovo (dopo il checkpoint): la morbidezza accesa, e lei su, affacciata
+  sbuca di nuovo (dopo il checkpoint): 199 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 13.9 m/s; tratti 0.78-1.12; dalla posa al più 1.85 m; costo medio 2.28, 95% 3.28, massimo 3.87, primi fotogrammi 3.87 ms
+    tratto più corto f1 k11 i6 0.78 (nella posa 1.00) (-14.42969, -2.411279, -6.845555) -> (-14.45819, -2.689848, -6.85363)
+  sbuca di nuovo (dopo il checkpoint), pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  sbuca di nuovo (dopo il checkpoint): la pelle vera dei tentacoli fuori dal mondo (0 vertici dentro, al più 0.0 cm)
+  ok  sbuca di nuovo (dopo il checkpoint): registrati 199 fotogrammi
+  ok  sbuca di nuovo (dopo il checkpoint): tentacoli fuori dal mondo, anche mentre sale (0 punti dentro, 0 tratti)
+  ok  sbuca di nuovo (dopo il checkpoint): niente scatti (13.9 m/s più della posa)
+  ok  sbuca di nuovo (dopo il checkpoint): i tentacoli si muovono davvero (al più 1.85 m dalla posa)
+  ok  sbuca di nuovo (dopo il checkpoint): tratti vicini alla lunghezza di riposo (0.78-1.12)
+  (CI: solo stampato) ok  sbuca di nuovo (dopo il checkpoint): costo sotto 6 ms in media e 16 nel 95% (2.28 e 3.28)
+  (CI: solo stampato) ok  sbuca di nuovo (dopo il checkpoint): quando compare nessun fotogramma sopra i 10 ms (3.87)
+RISULTATO: 14 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 624 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    33 s  Test dei tentacoli morbidi nell'inseguimento (collisioni bloccanti, costo solo stampato)
+godot --headless --path godot --fixed-fps 30 --script res://tests/run.gd -- res://tests/test_morbidezza_inseguimento.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+corpi dalle mesh: 235
+catene 25
+== vasca_0
+  vasca_0: 111 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 2.5 m/s; tratti 0.99-1.01; dalla posa al più 0.80 m; costo medio 1.11, 95% 1.34, massimo 2.80, primi fotogrammi 2.80 ms
+    tratto più corto f100 k16 i1 0.99 (nella posa 1.00) (47.19412, -22.18769, -18.31789) -> (47.15915, -22.54787, -18.36078)
+  ok  vasca_0: registrati 111 fotogrammi
+  vasca_0, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  vasca_0: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  vasca_0: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  vasca_0: i tentacoli si muovono davvero (al più 0.80 m dalla posa)
+  ok  vasca_0: niente scatti (2.5 m/s più della posa)
+  ok  vasca_0: tratti vicini alla lunghezza di riposo (0.99-1.01)
+  (CI: solo stampato) ok  vasca_0: costo sotto 4 ms in media e 8 nel 95% (1.11 e 1.34)
+  (CI: solo stampato) ok  vasca_0: quando compare nessun fotogramma sopra i 10 ms (2.80)
+== vasca_1
+  vasca_1: 112 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 12.7 m/s; tratti 0.98-1.02; dalla posa al più 1.52 m; costo medio 1.13, 95% 1.50, massimo 2.31, primi fotogrammi 2.31 ms
+    tratto più corto f110 k16 i1 0.98 (nella posa 1.00) (70.88874, -18.25813, -27.87427) -> (70.93734, -18.61672, -27.89877)
+  ok  vasca_1: registrati 112 fotogrammi
+  vasca_1, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  vasca_1: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  vasca_1: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  vasca_1: i tentacoli si muovono davvero (al più 1.52 m dalla posa)
+  ok  vasca_1: niente scatti (12.7 m/s più della posa)
+  ok  vasca_1: tratti vicini alla lunghezza di riposo (0.98-1.02)
+  (CI: solo stampato) ok  vasca_1: costo sotto 4 ms in media e 8 nel 95% (1.13 e 1.50)
+  (CI: solo stampato) ok  vasca_1: quando compare nessun fotogramma sopra i 10 ms (2.31)
+== vasca_2
+  vasca_2: 97 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 6.2 m/s; tratti 0.92-1.04; dalla posa al più 1.16 m; costo medio 1.38, 95% 1.95, massimo 3.92, primi fotogrammi 3.92 ms
+    tratto più corto f0 k1 i8 0.92 (nella posa 1.00) (67.94222, -33.07555, -0.876451) -> (67.90364, -33.38391, -0.81307)
+  ok  vasca_2: registrati 97 fotogrammi
+  vasca_2, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  vasca_2: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  vasca_2: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  vasca_2: i tentacoli si muovono davvero (al più 1.16 m dalla posa)
+  ok  vasca_2: niente scatti (6.2 m/s più della posa)
+  ok  vasca_2: tratti vicini alla lunghezza di riposo (0.92-1.04)
+  (CI: solo stampato) ok  vasca_2: costo sotto 4 ms in media e 8 nel 95% (1.38 e 1.95)
+  (CI: solo stampato) ok  vasca_2: quando compare nessun fotogramma sopra i 10 ms (3.92)
+== scolo_0
+  scolo_0: 94 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 6.1 m/s; tratti 0.99-1.02; dalla posa al più 1.13 m; costo medio 1.21, 95% 1.57, massimo 3.62, primi fotogrammi 3.62 ms
+    tratto più corto f82 k16 i1 0.99 (nella posa 1.00) (60.31298, -25.58769, -15.67762) -> (60.3597, -25.94894, -15.66788)
+  ok  scolo_0: registrati 94 fotogrammi
+  scolo_0, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  scolo_0: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  scolo_0: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  scolo_0: i tentacoli si muovono davvero (al più 1.13 m dalla posa)
+  ok  scolo_0: niente scatti (6.1 m/s più della posa)
+  ok  scolo_0: tratti vicini alla lunghezza di riposo (0.99-1.02)
+  (CI: solo stampato) ok  scolo_0: costo sotto 4 ms in media e 8 nel 95% (1.21 e 1.57)
+  (CI: solo stampato) ok  scolo_0: quando compare nessun fotogramma sopra i 10 ms (3.62)
+== scolo_1
+  scolo_1: 83 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.5 m/s; tratti 0.90-1.08; dalla posa al più 2.69 m; costo medio 2.94, 95% 4.87, massimo 6.39, primi fotogrammi 6.10 ms
+    tratto più corto f0 k1 i7 0.90 (nella posa 1.00) (58.64737, -32.90549, -22.12002) -> (58.74844, -33.22647, -22.10158)
+  ok  scolo_1: registrati 83 fotogrammi
+  scolo_1, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  scolo_1: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  scolo_1: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  scolo_1: i tentacoli si muovono davvero (al più 2.69 m dalla posa)
+  ok  scolo_1: niente scatti (11.5 m/s più della posa)
+  ok  scolo_1: tratti vicini alla lunghezza di riposo (0.90-1.08)
+  (CI: solo stampato) ok  scolo_1: costo sotto 4 ms in media e 8 nel 95% (2.94 e 4.87)
+  (CI: solo stampato) ok  scolo_1: quando compare nessun fotogramma sopra i 10 ms (6.10)
+== scolo_2
+  scolo_2: 94 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.3 m/s; tratti 0.76-1.05; dalla posa al più 2.14 m; costo medio 1.56, 95% 3.17, massimo 3.75, primi fotogrammi 2.93 ms
+    tratto più corto f0 k3 i1 0.76 (nella posa 1.00) (72.08533, -35.50599, -14.37822) -> (72.22572, -35.78518, -14.40405)
+  ok  scolo_2: registrati 94 fotogrammi
+  scolo_2, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 31 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  scolo_2: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  scolo_2: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  scolo_2: i tentacoli si muovono davvero (al più 2.14 m dalla posa)
+  ok  scolo_2: niente scatti (11.3 m/s più della posa)
+  ok  scolo_2: tratti vicini alla lunghezza di riposo (0.76-1.05)
+  (CI: solo stampato) ok  scolo_2: costo sotto 4 ms in media e 8 nel 95% (1.56 e 3.17)
+  (CI: solo stampato) ok  scolo_2: quando compare nessun fotogramma sopra i 10 ms (2.93)
+== grata
+  grata: 95 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 12.4 m/s; tratti 0.88-1.03; dalla posa al più 1.54 m; costo medio 3.68, 95% 7.79, massimo 8.42, primi fotogrammi 4.60 ms
+    tratto più corto f0 k4 i4 0.88 (nella posa 1.00) (50.98542, -38.41883, -9.266691) -> (50.87363, -38.57771, -9.405098)
+  ok  grata: registrati 95 fotogrammi
+  grata, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  grata: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  grata: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  grata: i tentacoli si muovono davvero (al più 1.54 m dalla posa)
+  ok  grata: niente scatti (12.4 m/s più della posa)
+  ok  grata: tratti vicini alla lunghezza di riposo (0.88-1.03)
+  (CI: solo stampato) ok  grata: costo sotto 4 ms in media e 8 nel 95% (3.68 e 7.79)
+  (CI: solo stampato) ok  grata: quando compare nessun fotogramma sopra i 10 ms (4.60)
+== sb1
+  sb1: 81 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 1.6 m/s; tratti 0.84-1.00; dalla posa al più 1.84 m; costo medio 1.61, 95% 1.99, massimo 4.81, primi fotogrammi 4.81 ms
+    tratto più corto f0 k3 i4 0.84 (nella posa 1.00) (43.68335, -36.53878, -8.634821) -> (43.79052, -36.76247, -8.590793)
+  ok  sb1: registrati 81 fotogrammi
+  sb1, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  sb1: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  sb1: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  sb1: i tentacoli si muovono davvero (al più 1.84 m dalla posa)
+  ok  sb1: niente scatti (1.6 m/s più della posa)
+  ok  sb1: tratti vicini alla lunghezza di riposo (0.84-1.00)
+  (CI: solo stampato) ok  sb1: costo sotto 4 ms in media e 8 nel 95% (1.61 e 1.99)
+  (CI: solo stampato) ok  sb1: quando compare nessun fotogramma sopra i 10 ms (4.81)
+== sb1_scende
+  sb1_scende: 24 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 1.2 m/s; tratti 0.99-1.00; dalla posa al più 1.97 m; costo medio 1.72, 95% 2.32, massimo 2.73, primi fotogrammi 1.44 ms
+    tratto più corto f16 k14 i2 0.99 (nella posa 1.00) (44.43198, -35.69103, -9.497325) -> (43.99654, -36.06452, -9.632519)
+  ok  sb1_scende: registrati 24 fotogrammi
+  sb1_scende, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  sb1_scende: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  sb1_scende: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  sb1_scende: i tentacoli si muovono davvero (al più 1.97 m dalla posa)
+  ok  sb1_scende: niente scatti (1.2 m/s più della posa)
+  ok  sb1_scende: tratti vicini alla lunghezza di riposo (0.99-1.00)
+  (CI: solo stampato) ok  sb1_scende: costo sotto 4 ms in media e 8 nel 95% (1.72 e 2.32)
+  (CI: solo stampato) ok  sb1_scende: quando compare nessun fotogramma sopra i 10 ms (1.44)
+RISULTATO: 54 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 634 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    36 s  Test dei tentacoli morbidi nell'inseguimento a 60 fps, alla grata, a scolo_2, quando lei se ne va da SB1 e nelle salite nuove delle vasche 2 e 3 (come gioca chi ha 60 fps; collisioni e scatti bloccanti, costo solo stampato)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_morbidezza_inseguimento.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+corpi dalle mesh: 235
+catene 25
+== vasca_1
+  vasca_1: 219 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.9 m/s; tratti 0.99-1.01; dalla posa al più 1.67 m; costo medio 1.11, 95% 1.20, massimo 3.51, primi fotogrammi 3.51 ms
+    tratto più corto f136 k16 i1 0.99 (nella posa 1.00) (70.87125, -18.23033, -27.74796) -> (70.93297, -18.58976, -27.75085)
+  ok  vasca_1: registrati 219 fotogrammi
+  vasca_1, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  vasca_1: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  vasca_1: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  vasca_1: i tentacoli si muovono davvero (al più 1.67 m dalla posa)
+  ok  vasca_1: niente scatti (11.9 m/s più della posa)
+  ok  vasca_1: tratti vicini alla lunghezza di riposo (0.99-1.01)
+  (CI: solo stampato) ok  vasca_1: costo sotto 4 ms in media e 8 nel 95% (1.11 e 1.20)
+  (CI: solo stampato) ok  vasca_1: quando compare nessun fotogramma sopra i 10 ms (3.51)
+== vasca_2
+  vasca_2: 190 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 9.5 m/s; tratti 0.92-1.03; dalla posa al più 1.18 m; costo medio 1.27, 95% 1.55, massimo 3.91, primi fotogrammi 3.91 ms
+    tratto più corto f0 k1 i8 0.92 (nella posa 1.00) (67.94222, -33.07555, -0.876451) -> (67.90364, -33.38391, -0.81307)
+  ok  vasca_2: registrati 190 fotogrammi
+  vasca_2, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  vasca_2: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  vasca_2: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  vasca_2: i tentacoli si muovono davvero (al più 1.18 m dalla posa)
+  ok  vasca_2: niente scatti (9.5 m/s più della posa)
+  ok  vasca_2: tratti vicini alla lunghezza di riposo (0.92-1.03)
+  (CI: solo stampato) ok  vasca_2: costo sotto 4 ms in media e 8 nel 95% (1.27 e 1.55)
+  (CI: solo stampato) ok  vasca_2: quando compare nessun fotogramma sopra i 10 ms (3.91)
+== scolo_2
+  scolo_2: 184 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.3 m/s; tratti 0.76-1.03; dalla posa al più 2.16 m; costo medio 1.38, 95% 2.23, massimo 3.58, primi fotogrammi 2.98 ms
+    tratto più corto f0 k3 i1 0.76 (nella posa 1.00) (72.08533, -35.50599, -14.37822) -> (72.22572, -35.78518, -14.40405)
+  ok  scolo_2: registrati 184 fotogrammi
+  scolo_2, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 27 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  scolo_2: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  scolo_2: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  scolo_2: i tentacoli si muovono davvero (al più 2.16 m dalla posa)
+  ok  scolo_2: niente scatti (11.3 m/s più della posa)
+  ok  scolo_2: tratti vicini alla lunghezza di riposo (0.76-1.03)
+  (CI: solo stampato) ok  scolo_2: costo sotto 4 ms in media e 8 nel 95% (1.38 e 2.23)
+  (CI: solo stampato) ok  scolo_2: quando compare nessun fotogramma sopra i 10 ms (2.98)
+== grata
+  grata: 185 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 16.3 m/s; tratti 0.88-1.04; dalla posa al più 1.59 m; costo medio 2.64, 95% 5.25, massimo 7.19, primi fotogrammi 4.73 ms
+    tratto più corto f0 k4 i4 0.88 (nella posa 1.00) (50.98542, -38.41884, -9.266694) -> (50.87363, -38.57771, -9.405103)
+  ok  grata: registrati 185 fotogrammi
+  grata, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  grata: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  grata: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  grata: i tentacoli si muovono davvero (al più 1.59 m dalla posa)
+  ok  grata: niente scatti (16.3 m/s più della posa)
+  ok  grata: tratti vicini alla lunghezza di riposo (0.88-1.04)
+  (CI: solo stampato) ok  grata: costo sotto 4 ms in media e 8 nel 95% (2.64 e 5.25)
+  (CI: solo stampato) ok  grata: quando compare nessun fotogramma sopra i 10 ms (4.73)
+== sb1_scende
+  sb1_scende: 48 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 5.0 m/s; tratti 0.99-1.02; dalla posa al più 1.93 m; costo medio 1.50, 95% 1.75, massimo 1.99, primi fotogrammi 1.53 ms
+    tratto più corto f46 k5 i1 0.99 (nella posa 1.00) (47.66405, -27.09328, -17.91973) -> (47.77684, -26.72893, -17.81728)
+  ok  sb1_scende: registrati 48 fotogrammi
+  sb1_scende, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  sb1_scende: la pelle vera dei tentacoli fuori dalla sala (0 vertici dentro, al più 0.0 cm)
+  ok  sb1_scende: nessun tratto dei tentacoli attraversa la sala (0)
+  ok  sb1_scende: i tentacoli si muovono davvero (al più 1.93 m dalla posa)
+  ok  sb1_scende: niente scatti (5.0 m/s più della posa)
+  ok  sb1_scende: tratti vicini alla lunghezza di riposo (0.99-1.02)
+  (CI: solo stampato) ok  sb1_scende: costo sotto 4 ms in media e 8 nel 95% (1.50 e 1.75)
+  (CI: solo stampato) ok  sb1_scende: quando compare nessun fotogramma sopra i 10 ms (1.53)
+RISULTATO: 30 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 638 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   635 s  Test dei tentacoli morbidi nel tunnel sottomarino (presa, strada intera, curve; pelle vera bloccante, costo solo stampato)
+godot --headless --path godot --fixed-fps 30 --script res://tests/run.gd -- res://tests/test_morbidezza_tunnel.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+forme del tunnel: 653 in 3443 ms, 323 fotogrammi
+forme date alla morbidezza: 670 in 4 ms
+== presa: lei riemerge dalla presa dopo SB1 e parte
+  presa: 153 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 7.6 m/s; tratti 1.00-1.00; dalla posa al più 1.10 m; costo medio 1.30, 95% 1.46, massimo 11.02, primi fotogrammi 11.02 ms
+    tratto più corto f32 k2 i4 1.00 (nella posa 1.00) (33.47711, -28.04595, -8.734107) -> (33.52113, -28.19281, -8.79926)
+  ok  presa: registrati 153 fotogrammi
+  presa, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  presa: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  presa: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  presa: i tentacoli si muovono davvero (al più 1.10 m dalla posa)
+  ok  presa: niente scatti (7.6 m/s più della posa)
+  ok  presa: tratti vicini alla lunghezza di riposo (1.00-1.00)
+  (CI: solo stampato) ok  presa: costo sotto 4 ms in media e 8 nel 95% (1.30 e 1.46)
+== strada: corri a 5.8 m/s fino all'approdo, un getto in faccia ogni 120 m
+  ok  strada: 5 getti in faccia (ritrae)
+  strada: 2639 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 10.6 m/s; tratti 0.98-1.03; dalla posa al più 1.33 m; costo medio 1.30, 95% 1.53, massimo 9.17, primi fotogrammi 1.71 ms
+    tratto più corto f1059 k3 i8 0.98 (nella posa 1.00) (8.130714, -29.10758, 61.65319) -> (8.040609, -29.4242, 61.89062)
+  ok  strada: registrati 2639 fotogrammi
+  strada, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  strada: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  strada: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  strada: i tentacoli si muovono davvero (al più 1.33 m dalla posa)
+  ok  strada: niente scatti (10.6 m/s più della posa)
+  ok  strada: tratti vicini alla lunghezza di riposo (0.98-1.03)
+  (CI: solo stampato) ok  strada: costo sotto 4 ms in media e 8 nel 95% (1.30 e 1.53)
+== curva a U a 140 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 140 m, a guado: ti prende
+  curva a U a 140 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.4 m/s; tratti 0.99-1.00; dalla posa al più 1.62 m; costo medio 1.38, 95% 2.08, massimo 2.67, primi fotogrammi 1.56 ms
+    tratto più corto f185 k3 i7 0.99 (nella posa 1.00) (25.76869, -28.87762, 119.5573) -> (25.83427, -29.22326, 119.3989)
+  ok  curva a U a 140 m, a guado: registrati 210 fotogrammi
+  curva a U a 140 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  curva a U a 140 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 140 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 140 m, a guado: i tentacoli si muovono davvero (al più 1.62 m dalla posa)
+  ok  curva a U a 140 m, a guado: niente scatti (11.4 m/s più della posa)
+  ok  curva a U a 140 m, a guado: tratti vicini alla lunghezza di riposo (0.99-1.00)
+  (CI: solo stampato) ok  curva a U a 140 m, a guado: costo sotto 4 ms in media e 8 nel 95% (1.38 e 2.08)
+== curva a U a 291 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 291 m, a guado: ti prende
+  curva a U a 291 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.1 m/s; tratti 0.96-1.06; dalla posa al più 1.82 m; costo medio 1.20, 95% 1.41, massimo 2.03, primi fotogrammi 2.03 ms
+    tratto più corto f0 k4 i7 0.96 (nella posa 1.00) (5.104484, -29.10195, 8.921066) -> (5.263515, -29.45224, 9.006658)
+  ok  curva a U a 291 m, a guado: registrati 210 fotogrammi
+  curva a U a 291 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  curva a U a 291 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 291 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 291 m, a guado: i tentacoli si muovono davvero (al più 1.82 m dalla posa)
+  ok  curva a U a 291 m, a guado: niente scatti (11.1 m/s più della posa)
+  ok  curva a U a 291 m, a guado: tratti vicini alla lunghezza di riposo (0.96-1.06)
+  (CI: solo stampato) ok  curva a U a 291 m, a guado: costo sotto 4 ms in media e 8 nel 95% (1.20 e 1.41)
+== curva a U a 442 m, a guado (2.0 m/s): ti raggiunge, morde e ti prende
+  ok  curva a U a 442 m, a guado: ti prende
+  curva a U a 442 m, a guado: 210 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 11.3 m/s; tratti 1.00-1.00; dalla posa al più 1.62 m; costo medio 1.15, 95% 1.33, massimo 1.50, primi fotogrammi 1.50 ms
+    tratto più corto f130 k4 i1 1.00 (nella posa 1.00) (-30.12731, -26.92433, 116.2214) -> (-30.22063, -27.32989, 116.1621)
+  ok  curva a U a 442 m, a guado: registrati 210 fotogrammi
+  curva a U a 442 m, a guado, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  curva a U a 442 m, a guado: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  curva a U a 442 m, a guado: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  curva a U a 442 m, a guado: i tentacoli si muovono davvero (al più 1.62 m dalla posa)
+  ok  curva a U a 442 m, a guado: niente scatti (11.3 m/s più della posa)
+  ok  curva a U a 442 m, a guado: tratti vicini alla lunghezza di riposo (1.00-1.00)
+  (CI: solo stampato) ok  curva a U a 442 m, a guado: costo sotto 4 ms in media e 8 nel 95% (1.15 e 1.33)
+== schianto: il portello si chiude e lei sbatte sull'oblò
+  schianto: 188 fotogrammi; dentro 0, attraversa 0 (radice nel mondo, non contati: 0); salto 14.0 m/s; tratti 0.97-1.01; dalla posa al più 1.59 m; costo medio 1.82, 95% 3.35, massimo 9.34, primi fotogrammi 1.46 ms
+    tratto più corto f103 k22 i1 0.97 (nella posa 1.00) (-57.14694, -27.30637, 22.75117) -> (-57.23684, -27.82018, 22.51246)
+  ok  schianto: registrati 188 fotogrammi
+  schianto, pelle vera: 0 vertici dentro il mondo di più di 1 cm (al più 0.0 cm), 0 del primo osso (radice) o nel foro dove passa lei a parte; 5963 vertici per fotogramma
+  ok  schianto: la pelle vera dei tentacoli fuori dal tunnel (0 vertici dentro, al più 0.0 cm)
+  ok  schianto: nessun tratto dei tentacoli attraversa il tunnel (0)
+  ok  schianto: i tentacoli si muovono davvero (al più 1.59 m dalla posa)
+  ok  schianto: niente scatti (14.0 m/s più della posa)
+  ok  schianto: tratti vicini alla lunghezza di riposo (0.97-1.01)
+  (CI: solo stampato) ok  schianto: costo sotto 4 ms in media e 8 nel 95% (1.82 e 3.35)
+RISULTATO: 40 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 643 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     2 s  Test delle forme che si muovono della morbidezza (galleggianti e portello del tunnel)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_morbidezza_mobili.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  la scatola che si muove è dove è il nodo
+  ok  spostato il nodo, al posto di prima non c'è più
+  ok  la scatola segue il nodo spostato e girato (dentro e fuori giusti, al cm)
+  ok  la ricerca per punto (griglia) trova la forma che si muove
+  ok  la faccia di sopra è quella del gommone anche inclinato
+  ok  tolta col nodo
+  ok  il nodo sparisce, la forma se ne va
+  ok  le forme ferme restano (40)
+RISULTATO: 8 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     2 s  Test della statua di lei con la morbidezza a 0 (ferma, costo zero)
+godot --headless --path godot --fixed-fps 30 --script res://tests/run.gd -- res://tests/test_morbidezza_statua.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nel menu c'è la statua (1)
+  ok  Medusa: la morbidezza c'è, a 0
+  ok  Medusa: le ossa con la morbidezza a 0 sono quelle senza (scarto 0.000000 m)
+  ok  Medusa: ferma in 30 fotogrammi (0.000000 m)
+  ok  Medusa: il calcolo non parte (costo zero)
+RISULTATO: 5 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 672 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     6 s  squadre/interni/test_cabine.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_cabine.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Prima di aprire
+  ok    le cabine non sono caricate
+  ok    né modello né porte
+  ok    né lampade (0)
+  ok    il modello non è in memoria
+La porta stagna
+  ok    c'è la porta stagna
+  ok    il raggio trova il volantino
+  ok    tre quarti di giro e il battente è aperto
+  ok    e dietro ci sono le cabine, con le loro lampade (4)
+  ok    alle spalle il mucchio è diventato un cigno, senza farsi vedere
+  ok    il mucchio non c'è più
+  ok    il giocatore ha fatto un passo indietro e ha i comandi (x 1.71)
+Le porte seguono il mare
+  ok    le sei porte ci sono
+  ok    in 200 respiri nessuna porta va contro il rollio (0 casi)
+  ok    si aprono di un palmo (25 gradi al più)
+  ok    la storta si apre dal secondo respiro (a 14 s)
+  ok    e le altre si fermano
+  ok    lei resta aperta di 40 gradi
+  ok    chi corre e la supera se la sente aprire alle spalle
+Fino in biancheria, e ritorno
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (1.7; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (3.0; 1.3)
+  ok    la porta stagna è rimasta aperta
+  ok    la biancheria è in fondo: niente varco verso le docce
+I grandi di asciugamano
+  ok    i grandi sono a letto
+  ok    dalla porta spalancata si entra nella cabina
+  ok    finché lo guardi non si muove
+  ok    quando te ne vai ha girato la testa
+  ok    verso la porta ((0.0, 0.438371, 0.898794))
+  ok    e si salva
+Una partita ripresa
+  ok    salvata { "aperta": true }: porta aperta e cabine al loro posto
+  ok    salvata { "aperta": false, "mare": true }: porta aperta e cabine al loro posto
+RISULTATO: 42 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     9 s  squadre/interni/test_squalo_corridoio.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_squalo_corridoio.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mesh del corridoio: 38
+141 momenti; lui sta fra (14.41, -0.12, -2.6) e (24.39, 2.18, 0.09)
+  sfiora corridoio_statico da chino: 11.3 cm a 3.3 s, in (16.94, 1.55, 0.07)
+  sfiora scafo_ferro da chino: 10.5 cm a 3.4 s, in (16.89, 1.56, 0.09)
+  sfiora scafo_carta: 2.7 cm a 3.4 s, in (15.78, 0.56, -2.6)
+  sfiora scafo_ferro: 0.3 cm a 3.4 s, in (15.78, 0.56, -2.6)
+RISULTATO: 38 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     2 s  Superfici: strati interi e neutri, ricette, zone, piani, spigoli
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/materiali/test_superfici.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+    marea sull'oggetto: (0.7, -1000.0, -1000.0, -1000.0)
+SUPERFICI: TUTTO BENE
+SI CHIUDE
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     2 s  Una texture sola per tutti i modelli che usano la stessa immagine
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/materiali/test_texture_comuni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Cannot open file 'res://.godot/imported/lancia_opzione1.gltf-e0ec1431a80bbae17bb2dabb1eabae95.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/lancia_opzione3.gltf-acc82b4efdadc06579f555731cf6f8c7.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/zaino_opzione1.gltf-f7b09d22b2cc2432e60f607a5f51559c.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/zaino_opzione3.gltf-6c90d179f78386e84e24ecfe58260fd9.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+texture_comuni: nessuna copia nuova (43 gruppi, tutti nell'elenco)
+TEXTURE COMUNI: 272 copie, 125 usi, TUTTO BENE
+SI CHIUDE
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     2 s  squadre/sala/test_shader_senza_salti.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/sala/test_shader_senza_salti.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nessun continue o while in 224 shader 
+RISULTATO: 1 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    17 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_mai_uno_scatto.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 49 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+shader già caldi: 254
+risorse nominate negli script: 274
+  ammesso  res://assets/materials/water_placeholder.tres: solo i segnaposto delle scene di prova (graybox.gd)
+  ammesso  res://scripts/game/enigma_giocattoli_cerchio.gdshader: il segnaposto dei cerchi: nel gioco ci sono i materiali veri
+RISULTATO: 274 risorse controllate, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 641 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 16 verdi, 0 rossi, 13.9 minuti
