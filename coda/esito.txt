@@ -1,0 +1,1 @@
+coda: esce 137 in 3403 s, 15.4 GB, 17 immagini, 0 errori di script

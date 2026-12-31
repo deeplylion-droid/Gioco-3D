@@ -1,0 +1,1 @@
+monitor: esce 137 in 1228 s, 15.3 GB, 6 immagini, 0 errori di script

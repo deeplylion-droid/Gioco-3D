@@ -1,0 +1,166 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 4: la sala morta, gli acquari, la torre
+  ok    si gioca, in (-15.0, 0.0, 19.3) (6 s di attesa)
+  [5.9 s] si gioca, in (-15.0, 0.0, 19.3) (6 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+  [9.9 s] e si vede: il velo nero si è tolto
+La sala morta: la scia, lei affacciata alla fossa
+  (nella tanica 0.0 l)
+  ok    a prendere acqua (VascaArrivo)
+  [13.5 s] a prendere acqua (VascaArrivo)
+  · checkpoint Gioco/CheckpointAreaBimbi, a 17:13
+  ok    lungo la spiaggia fin davanti alla fossa
+  [19.1 s] lungo la spiaggia fin davanti alla fossa
+  ok    lei è affacciata alla fossa
+  [23.8 s] lei è affacciata alla fossa
+  ok    un getto in faccia e se ne va
+  [24.3 s] un getto in faccia e se ne va
+  ok    sparisce sott'acqua
+  [30.9 s] sparisce sott'acqua
+Gli acquari e il portone della torre
+  · checkpoint Gioco/CheckpointSpiaggiaBuio, a 17:32
+  ok    davanti all'acquario AcquarioGiallo
+  [43.0 s] davanti all'acquario AcquarioGiallo
+  ok    la tanica è piena di giallo
+  [45.1 s] la tanica è piena di giallo
+  ok    ai piedi della pedana
+  [46.1 s] ai piedi della pedana
+  ok    su per i gradini
+  [47.0 s] su per i gradini
+  ok    giù dalla pedana
+  [52.2 s] giù dalla pedana
+  ok    davanti all'acquario AcquarioBlu
+  [55.4 s] davanti all'acquario AcquarioBlu
+  ok    la tanica è piena di blu
+  [57.5 s] la tanica è piena di blu
+  ok    ai piedi della pedana
+  [60.8 s] ai piedi della pedana
+  ok    su per i gradini
+  [61.7 s] su per i gradini
+  ok    giù dalla pedana
+  [66.9 s] giù dalla pedana
+  ok    davanti all'acquario AcquarioGiallo
+  [67.9 s] davanti all'acquario AcquarioGiallo
+  ok    la tanica è piena di giallo
+  [69.9 s] la tanica è piena di giallo
+  ok    ai piedi della pedana
+  [70.9 s] ai piedi della pedana
+  ok    su per i gradini
+  [71.8 s] su per i gradini
+  ok    giù dalla pedana
+  [77.0 s] giù dalla pedana
+  ok    due gialli e un blu: verde, e il portone della torre si apre
+  [81.7 s] due gialli e un blu: verde, e il portone della torre si apre
+La torre
+  ok    a prendere acqua (VascaBimbi2)
+  [88.9 s] a prendere acqua (VascaBimbi2)
+  · checkpoint Gioco/CheckpointTorre, a 18:32
+  ok    al portone
+  [98.7 s] al portone
+  · checkpoint SalaTorre/Checkpoint_portone, a 18:34
+  ok    dentro la torre
+  [99.8 s] dentro la torre
+  ok    si entra nella sala della torre
+  [99.8 s] si entra nella sala della torre
+  ok    all'imbocco 1
+  [103.3 s] all'imbocco 1
+  · checkpoint SalaTorre/Checkpoint_NEm3, a 18:40
+  ok    discesa 1: in piedi a -3.0 (doveva -3.0), tanica 18.2 l
+  [105.6 s] discesa 1: in piedi a -3.0 (doveva -3.0), tanica 18.2 l
+  ok    all'imbocco 2
+  [107.2 s] all'imbocco 2
+  · checkpoint SalaTorre/Checkpoint_SEm6, a 18:44
+  ok    discesa 2: in piedi a -5.8 (doveva -6.0), tanica 18.2 l
+  [109.7 s] discesa 2: in piedi a -5.8 (doveva -6.0), tanica 18.2 l
+  ok    all'imbocco 3
+  [111.2 s] all'imbocco 3
+  · checkpoint SalaTorre/Checkpoint_SOm9, a 18:48
+  ok    discesa 3: in piedi a -9.0 (doveva -9.0), tanica 18.2 l
+  [113.5 s] discesa 3: in piedi a -9.0 (doveva -9.0), tanica 18.2 l
+  ok    all'imbocco 4
+  [115.1 s] all'imbocco 4
+  · checkpoint SalaTorre/Checkpoint_NOm12, a 18:52
+  ok    discesa 4 col getto: in piedi a -12.0 (doveva -12.0), tanica 3.3 l
+  [117.4 s] discesa 4 col getto: in piedi a -12.0 (doveva -12.0), tanica
+  ok    al mastello
+  [118.7 s] al mastello
+  ok    al mastello si riempie la tanica (19.6 l)
+  [120.4 s] al mastello si riempie la tanica (19.6 l)
+  ok    all'imbocco 5
+  [121.3 s] all'imbocco 5
+  · checkpoint SalaTorre/Checkpoint_NEm15, a 18:58
+  ok    discesa 5 col getto: in piedi a -15.0 (doveva -15.0), tanica 6.4 l
+  [123.4 s] discesa 5 col getto: in piedi a -15.0 (doveva -15.0), tanica
+  ok    all'imbocco 6
+  [124.6 s] all'imbocco 6
+  · checkpoint SalaTorre/Checkpoint_fondo, a 19:01
+  ok    discesa 6: in piedi a -20.0 (doveva -20.0), tanica 6.4 l
+  [126.4 s] discesa 6: in piedi a -20.0 (doveva -20.0), tanica 6.4 l
+  (la conta: in corso true, colpi 6)
+  (al fondo in (38.7, -20.0, -14.6))
+  (verso (37.0, -19.9, -13.8): in (36.8, -20.0, -13.7))
+  (verso (37.0, -19.0, -17.4): in (37.0, -18.9, -17.4))
+WARNING: Audio: suono sconosciuto "passo_scivolo"
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] stream_di (res://addons/audio/audio.gd:747)
+         [1] suona (res://addons/audio/audio.gd:399)
+         [2] <anonymous lambda> (res://addons/audio/audio.gd:1390)
+         [3] _after_move (res://scripts/player/player.gd:734)
+         [4] _physics_process (res://scripts/player/player.gd:504)
+  (verso (45.0, -18.3, -17.4): in (38.6, -19.1, -17.4))
+  ok    nella bocca del serpente prima che finisca di contare
+  [128.9 s] nella bocca del serpente prima che finisca di contare
+  ok    sul disco c'è il salvataggio (SalaTorre/Checkpoint_fondo, ordine 260.0)
+  [128.9 s] sul disco c'è il salvataggio (SalaTorre/Checkpoint_fondo, or
+
+tappa                          dura  mediana      95%  massimo   picco
+caricamento                    5.7s   -140.7    -62.0    -59.2   -50.9   Mondo -120.7 Musica -122.6 Ambiente -120.7 Effetti -120.7 Interfaccia -120.7
+si gioca, in (-15.0, 0.0, 19.3) (6 s di attesa)   3.8s    -43.9    -41.9    -41.7   -30.7   Mondo -23.9 Musica -122.6 Ambiente -24.9 Effetti -30.2 Interfaccia -120.7
+e si vede: il velo nero si è tolto   3.2s    -39.8    -38.8    -38.6   -27.8   Mondo -19.9 Musica -122.6 Ambiente -21.9 Effetti -24.0 Interfaccia -120.7
+a prendere acqua (VascaArrivo)   5.4s    -38.4    -32.0    -31.7   -22.1   Mondo -18.4 Musica -122.6 Ambiente -21.3 Effetti -21.4 Interfaccia -120.7
+lungo la spiaggia fin davanti alla fossa   4.3s    -41.1    -37.8    -37.4   -24.8   Mondo -21.0 Musica -122.6 Ambiente -21.6 Effetti -26.8 Interfaccia -120.7
+un getto in faccia e se ne va   6.2s    -40.3    -32.0    -31.1   -20.5   Mondo -20.1 Musica -122.6 Ambiente -21.6 Effetti -28.0 Interfaccia -120.7
+sparisce sott'acqua           11.2s    -40.3    -39.3    -38.6   -27.3   Mondo -20.1 Musica -122.6 Ambiente -21.8 Effetti -24.8 Interfaccia -120.7
+davanti all'acquario AcquarioGiallo   2.0s    -33.9    -32.0    -32.0   -21.7   Mondo -13.8 Musica -122.6 Ambiente -22.1 Effetti -14.4 Interfaccia -120.7
+la tanica è piena di giallo    0.9s    -35.1    -34.0    -33.8   -24.0   Mondo -14.9 Musica -122.6 Ambiente -21.9 Effetti -15.8 Interfaccia -120.7
+ai piedi della pedana          0.8s    -40.5    -39.6    -39.4   -29.7   Mondo -20.4 Musica -122.6 Ambiente -21.9 Effetti -26.4 Interfaccia -120.7
+su per i gradini               4.8s    -31.4    -30.5    -30.3   -20.5   Mondo -11.0 Musica -122.6 Ambiente -22.1 Effetti -11.3 Interfaccia -120.7
+giù dalla pedana               2.9s    -40.7    -40.1    -40.0   -27.4   Mondo -20.5 Musica -122.6 Ambiente -22.0 Effetti -25.6 Interfaccia -120.7
+davanti all'acquario AcquarioBlu   2.0s    -34.5    -31.9    -31.8   -23.0   Mondo -14.3 Musica -122.6 Ambiente -21.9 Effetti -15.1 Interfaccia -120.7
+la tanica è piena di blu       3.0s    -39.2    -34.5    -34.2   -22.9   Mondo -19.1 Musica -122.6 Ambiente -20.9 Effetti -23.9 Interfaccia -120.7
+ai piedi della pedana (2)      0.9s    -37.6    -36.9    -36.9   -26.5   Mondo -17.5 Musica -122.6 Ambiente -18.5 Effetti -25.9 Interfaccia -120.7
+su per i gradini (2)           4.8s    -31.1    -29.8    -29.5   -20.5   Mondo -10.4 Musica -122.6 Ambiente -20.8 Effetti -10.9 Interfaccia -120.7
+giù dalla pedana (2)           4.4s    -39.1    -38.7    -37.5   -25.5   Mondo -18.7 Musica -122.6 Ambiente -21.7 Effetti -21.6 Interfaccia -120.7
+davanti all'acquario AcquarioGiallo (2)   1.9s    -34.0    -32.0    -31.9   -21.6   Mondo -13.9 Musica -122.6 Ambiente -21.5 Effetti -14.8 Interfaccia -120.7
+la tanica è piena di giallo (2)   0.9s    -34.5    -33.8    -33.8   -22.8   Mondo -14.5 Musica -122.6 Ambiente -20.5 Effetti -15.9 Interfaccia -120.7
+due gialli e un blu: verde, e il portone della torre si apre   6.5s    -40.4    -39.0    -38.5   -23.0   Mondo -19.9 Musica -122.6 Ambiente -21.8 Effetti -24.9 Interfaccia -120.7
+a prendere acqua (VascaBimbi2)   9.1s    -40.6    -33.0    -32.1   -22.7   Mondo -20.2 Musica -122.6 Ambiente -22.1 Effetti -24.8 Interfaccia -120.7
+al portone                     1.1s    -40.7    -39.5    -39.4   -23.3   Mondo -20.3 Musica -122.6 Ambiente -22.0 Effetti -24.8 Interfaccia -120.7
+si entra nella sala della torre   3.1s    -38.4    -36.1    -36.0   -25.3   Mondo -18.0 Musica -122.6 Ambiente -20.2 Effetti -21.5 Interfaccia -120.7
+all'imbocco 1                  2.2s    -36.0    -35.4    -35.4   -22.5   Mondo -15.6 Musica -122.6 Ambiente -18.4 Effetti -18.6 Interfaccia -120.7
+discesa 1: in piedi a -3.0 (doveva -3.0), tanica 18.2 l   1.6s    -39.1    -36.9    -36.5   -28.0   Mondo -18.6 Musica -122.6 Ambiente -21.7 Effetti -21.1 Interfaccia -120.7
+all'imbocco 2                  2.4s    -38.7    -36.4    -36.1   -25.5   Mondo -18.3 Musica -122.6 Ambiente -21.8 Effetti -20.6 Interfaccia -120.7
+discesa 2: in piedi a -5.8 (doveva -6.0), tanica 18.2 l   1.4s    -40.4    -39.6    -39.4   -28.2   Mondo -20.0 Musica -122.6 Ambiente -21.2 Effetti -26.4 Interfaccia -120.7
+all'imbocco 3                  2.2s    -36.0    -33.3    -33.0   -21.0   Mondo -15.6 Musica -122.6 Ambiente -18.2 Effetti -18.4 Interfaccia -120.7
+discesa 3: in piedi a -9.0 (doveva -9.0), tanica 18.2 l   1.5s    -31.9    -31.0    -30.9   -20.5   Mondo -11.5 Musica -122.6 Ambiente -12.0 Effetti -22.2 Interfaccia -120.7
+all'imbocco 4                  2.2s    -30.0    -29.3    -28.9   -20.5   Mondo -9.5 Musica -122.6 Ambiente -16.0 Effetti -10.3 Interfaccia -120.7
+discesa 4 col getto: in piedi a -12.0 (doveva -12.0), tanica   1.3s    -36.3    -30.7    -30.1   -20.5   Mondo -16.2 Musica -122.6 Ambiente -20.6 Effetti -17.4 Interfaccia -120.7
+al mastello                    1.6s    -33.1    -31.2    -30.8   -20.5   Mondo -12.9 Musica -122.6 Ambiente -21.6 Effetti -13.4 Interfaccia -120.7
+al mastello si riempie la tanica (19.6 l)   0.9s    -31.9    -31.5    -31.5   -20.7   Mondo -11.7 Musica -122.6 Ambiente -15.6 Effetti -14.3 Interfaccia -120.7
+all'imbocco 5                  2.0s    -29.8    -29.2    -29.2   -20.5   Mondo -8.9 Musica -122.6 Ambiente -14.2 Effetti -10.3 Interfaccia -120.7
+discesa 5 col getto: in piedi a -15.0 (doveva -15.0), tanica   1.2s    -32.6    -30.9    -30.2   -20.5   Mondo -12.1 Musica -122.6 Ambiente -14.3 Effetti -16.8 Interfaccia -120.7
+all'imbocco 6                  1.7s    -36.1    -35.2    -35.1   -23.3   Mondo -16.0 Musica -122.6 Ambiente -19.8 Effetti -19.8 Interfaccia -120.7
+discesa 6: in piedi a -20.0 (doveva -20.0), tanica 6.4 l   2.4s    -38.2    -35.6    -35.0   -22.7   Mondo -18.1 Musica -122.6 Ambiente -21.4 Effetti -20.8 Interfaccia -120.7
+sul disco c'è il salvataggio (SalaTorre/Checkpoint_fondo, or   0.0s     None     None     None   -23.4   Mondo -18.5 Musica -122.6 Ambiente -21.6 Effetti -19.8 Interfaccia -120.7
+
+
+Checkpoint: CheckpointAreaBimbi, CheckpointSpiaggiaBuio, CheckpointTorre, Checkpoint_portone, Checkpoint_NEm3, Checkpoint_SEm6, Checkpoint_SOm9, Checkpoint_NOm12, Checkpoint_NEm15, Checkpoint_fondo
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 19:04
+RISULTATO: 43 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

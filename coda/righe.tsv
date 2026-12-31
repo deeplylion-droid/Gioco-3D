@@ -1,0 +1,63 @@
+0.0	risveglio	INIZIA
+1.5	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+2.1	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+2.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+3.6	VICINI	risveglio	
+4.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+5.7	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+6.7	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+7.2	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+8.3	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+9.8	VICINI	risveglio	
+17.3	corridoio	INIZIA
+20.2	VICINI	corridoio	Interni/CucituraSpogliatoi
+20.4	spogliatoi	INIZIA
+20.7	VICINI	spogliatoi	
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+27.4	VICINI	lavapiedi	AcquaLavapiedi/Surface
+29.4	VICINI	lavapiedi	
+30.7	tornello	INIZIA
+31.0	VICINI	tornello	Spogliatoi/finestra_gabbiotto, Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+31.5	VICINI	tornello	Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+31.9	saracinesca	INIZIA
+32.0	VICINI	saracinesca	
+39.8	VICINI	saracinesca	Architettura/sala_porta_stagna, NebbiaViola/Nebbia
+41.1	sala ingresso	INIZIA
+41.8	VICINI	sala ingresso	NebbiaViola/Nebbia
+53.7	VICINI	sala ingresso	NebbiaViola/Nebbia, Piscina/sala_scaletta_e
+54.8	VICINI	sala ingresso	NebbiaViola/Nebbia
+68.8	piscina	INIZIA
+91.6	piscina vuota	INIZIA
+97.6	VICINI	piscina vuota	LucePortellone/Anello, NebbiaViola/Nebbia
+100.9	scala del pozzo	INIZIA
+101.8	VICINI	scala del pozzo	Interattivi/sala_portello_scarico, LucePortellone/Anello, NebbiaViola/Nebbia
+102.8	VICINI	scala del pozzo	LucePortellone/Anello, NebbiaViola/Nebbia
+103.3	VICINI	scala del pozzo	NebbiaViola/Nebbia
+104.4	camera delle onde e tunnel	INIZIA
+105.9	VICINI	camera delle onde e tunnel	
+114.3	sala pompe	INIZIA
+128.6	VICINI	sala pompe	SalaPompe/TURBINA_1
+129.2	VICINI	sala pompe	
+130.2	VICINI	sala pompe	SalaPompe/TURBINA_1, SalaPompe/TURBINA_2
+130.7	VICINI	sala pompe	
+135.2	sala pompe	(1.6, -9.0, 43.6)	comandi		in mano			001_sala_pompe
+135.4	VICINI	sala pompe	SalaPompe/TURBINA_3
+135.9	VICINI	sala pompe	
+136.7	il lampo e il blackout	INIZIA
+137.3	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			002_il_lampo_e_il_blackout
+139.3	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			003_il_lampo_e_il_blackout
+141.3	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			004_il_lampo_e_il_blackout
+143.3	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			005_il_lampo_e_il_blackout
+145.3	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			006_il_lampo_e_il_blackout
+147.3	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			007_il_lampo_e_il_blackout
+149.4	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			008_il_lampo_e_il_blackout
+151.4	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			009_il_lampo_e_il_blackout
+153.4	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			010_il_lampo_e_il_blackout
+155.4	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			011_il_lampo_e_il_blackout
+157.4	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			012_il_lampo_e_il_blackout
+159.4	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			013_il_lampo_e_il_blackout
+161.5	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			014_il_lampo_e_il_blackout
+163.5	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			015_il_lampo_e_il_blackout
+165.5	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			016_il_lampo_e_il_blackout
+167.5	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			017_il_lampo_e_il_blackout
