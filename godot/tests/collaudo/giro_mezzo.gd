@@ -233,9 +233,9 @@ func _spiaggia() -> bool:
 ## e <file>.json (nodo, da, quanti, visibile). da=passerella, con rapide=1 anche le rapide. Per isole_zone.py.
 func _geometria() -> bool:
 	acceso = false
-	GameState.snapshot["order"] = 155
+	GameState.snapshot["order"] = int(o.get("ordine", "155"))
 	var inn := level.get_node_or_null(^"60_rapide_innesto") as InnestoRapide
-	for i in 60 * 240:
+	for i in int(o.get("attesa", "6000")):
 		await get_tree().process_frame
 		var r := ris as RisalitaGioco
 		if i > 300 and r.fiume and r.quinte.quinte and r.vasca_show.vasca and r.deposito.stanza and not r.lavori_in_corso() and not r.deposito.lavori_in_corso() \
