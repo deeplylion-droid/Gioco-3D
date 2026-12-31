@@ -1,2 +1,2 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# La sala dopo il blackout, leggera e con le lampade spente davvero: le rosse basse a tre livelli, il respiro della cupola al colmo.
+buia || luce/bilancio.gd | {} zona=buia da_sola=1 scala=0.6 viste=a_ingresso,serranda,bordo,bimbi varianti=com,b6,b4,piena,piena6 disegni=6 attesa=90 elenco=1

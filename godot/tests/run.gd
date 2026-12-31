@@ -29,6 +29,7 @@ var _esito := Esito.new()
 func _initialize() -> void:
 	OS.add_logger(_esito)
 	root.tree_exiting.connect(func() -> void:
+		printerr("SI CHIUDE")
 		if _esito.verde and _esito.caduti == 0:
 			printerr("PROVA FINITA: verde"))
 	var args := OS.get_cmdline_user_args()
