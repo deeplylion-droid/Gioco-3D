@@ -4,16 +4,17 @@ extends "res://tests/test_strada_080.gd"
 ## ogni volta che succede qualcosa. Fra uno scatto e l'altro non si disegna; durante lo scatto il gioco e' in pausa.
 ## La sala grande e gli interni restano in memoria ma non si disegnano (sul renderer software non ci stanno): sono di un'altra squadra.
 ## Uso: giro_mezzo.gd <cartella> da=<partenza> fa=<pezzi> [passo=2.5] [ogni=4] [dietro=2] [disegni=8] [dal=0] [al=9999] [minuti=48]
-##      [preset=alto] [hud=1] [fermo=0] [in=x,y,z] [sala=1]
+##      [preset=alto] [largo=960] [hud=1] [lingua=en] [in=x,y,z] [sala=1]
 ##   da: un file di tests/strada_080 (dopo_1, dopo_2) o una partenza di F9 (rapide, fiume, pozze, camerini, passerella, vasca_show, deposito)
 ##   fa: alle_rapide rapide al_fiume corridoio fiume labirinto infermeria pozze artisti camerini teatro vasca ritorno magazzino serranda
 ##   dal, al: si disegnano solo gli scatti con questi numeri (per dividere un giro in piu' lavori); a «al» si chiude
+##   vicini: alla fine, le cose piccole da vicino, dai punti dove si e' passati (radici=nodi della sala, separati da virgole; largo2=640)
 ##   in: dopo il caricamento il giocatore si mette li'
 
 const PEZZI := {
 	"alle_rapide": &"_alle_rapide", "rapide": &"_rapide", "al_fiume": &"_al_fiume", "corridoio": &"_corridoio", "fiume": &"_fiume", "labirinto": &"_labirinto",
 	"infermeria": &"_infermeria", "pozze": &"_pozze", "artisti": &"_alla_porta_degli_artisti", "camerini": &"_camerini", "teatro": &"_teatro_ombre",
-	"vasca": &"_vasca_show", "ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda",
+	"approdo": &"_approdo", "vasca": &"_vasca_show", "ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda",
 }
 ## I rami della sala che non si disegnano.
 const NON_DISEGNA := ["Sala", "LuciSala", "Vasca", "Interni", "Piscina", "Vasche", "Polaroid", "Atmosfera", "Mascotte", "Gioco", "CieloSala", "BambiniBalconata", "Scarabocchi"]
@@ -34,6 +35,7 @@ var _righe := PackedStringArray()
 var _tolti := {}
 var _inizio := 0
 var _finito := false
+var _passati: Array[Vector3] = []
 
 
 func _ready() -> void:
@@ -60,6 +62,8 @@ func _giro() -> void:
 	Regista.attivo = true
 	Grafica.ripristina_predefiniti()
 	Grafica.applica_preset(o.get("preset", "alto"))
+	if o.has("largo"):
+		get_window().size = Vector2i(int(o["largo"]), int(o["largo"]) * 9 / 16)
 	if Grafica.risoluzione_dinamica:
 		Grafica.risoluzione_dinamica.process_mode = Node.PROCESS_MODE_DISABLED
 	if o.get("lingua", "") != "":
@@ -104,6 +108,14 @@ func _corridoio() -> bool:
 	return await s.vai("giù per la scala e il corridoio, fino al capannone", [_mr("CimaScalaFiume"), _mr("FondoScalaFiume"), _mr("PortaFiume")])
 
 
+## In piedi all'approdo del fiume, dove si scende dalla ciambella: da qui si va nel labirinto.
+func _approdo() -> bool:
+	var casa := ris.get_node(^"Fiume") as Node3D
+	p.teleport(casa.to_global(LabirintoCieli.a_piedi()[0] + Vector3(0.6, 0.05, 1.6)), 0.0, 0.0)
+	await s.passi(60)
+	return true
+
+
 ## In C3, oltre la grata, davanti al magazzino (il ritorno dalla vasca arriva qui).
 func _magazzino() -> bool:
 	p.add_item(&"keycard", 1, "Keycard")
@@ -111,6 +123,121 @@ func _magazzino() -> bool:
 	GameState.capture_snapshot("Tecnici/Logica/Checkpoint/CheckpointMagazzino", 160, Transform3D(Basis.IDENTITY, Vector3(-15.0, 0.03, 29.0)))
 	await s.passi(60)
 	return true
+
+
+# --- da vicino ---------------------------------------------------------------------------------------------------------
+
+## Le cose piccole appese o appoggiate sotto le [param radici], dai punti della strada da cui si vedono: la camera sta dove stavano gli
+## occhi e stringe il campo sull'oggetto, con una luce in mano. Di quelle tutte uguali se ne guardano tre.
+func _vicini() -> bool:
+	acceso = false
+	while _occupato:
+		await get_tree().process_frame
+	var cose := []
+	var quante := {}
+	for r in String(o.get("radici", "Risalita")).split(",", false):
+		var radice := level.get_node_or_null(NodePath(r)) as Node3D
+		if radice == null:
+			_nota("radice che non c'e': %s" % r)
+			continue
+		var scatole := {}
+		var gia := {}
+		for m: GeometryInstance3D in radice.find_children("*", "GeometryInstance3D", true, false):
+			if not (m is MeshInstance3D or m is MultiMeshInstance3D) or not m.is_visible_in_tree() or _tolti.has(m.get_instance_id()):
+				continue
+			var b := m.global_transform * m.get_aabb()
+			if b.size.length() > 1.9 or b.size.length() < 0.06:
+				continue
+			var n: Node3D = m
+			while n.get_parent() is Node3D and n.get_parent() != radice:
+				var su := n.get_parent() as Node3D
+				if not scatole.has(su):
+					scatole[su] = _scatola(su)
+				if (scatole[su] as AABB).size.length() > 1.9:
+					break
+				n = su
+				b = scatole[su]
+			if gia.has(n):
+				continue
+			gia[n] = true
+			var chiave := "%s %s" % [(m as MeshInstance3D).mesh.get_rid() if m is MeshInstance3D and (m as MeshInstance3D).mesh else m.name, b.size.snapped(Vector3.ONE * 0.1)]
+			quante[chiave] = int(quante.get(chiave, 0)) + 1
+			if int(quante[chiave]) > int(o.get("uguali", "3")):
+				continue
+			cose.append([n, b])
+	print("VICINI: %d cose, %d punti della strada" % [cose.size(), _passati.size()])
+	var cam := Camera3D.new()
+	cam.near = 0.03
+	cam.far = 60.0
+	add_child(cam)
+	var mano := OmniLight3D.new()
+	mano.light_color = Color(0.92, 0.96, 1.0)
+	mano.light_energy = 1.6
+	mano.omni_range = 9.0
+	mano.omni_attenuation = 0.9
+	mano.set_meta(&"luce_piena", true)
+	cam.add_child(mano)
+	mano.position = Vector3(0.15, 0.25, 0.0)
+	if DisplayServer.get_name() != "headless":
+		get_window().size = Vector2i(int(o.get("largo2", "640")), int(o.get("largo2", "640")) * 9 / 16)
+	get_tree().paused = true
+	var spazio := level.get_world_3d().direct_space_state
+	var k := 0
+	var visti := 0
+	for c: Array in cose:
+		k += 1
+		if k < int(o.get("dal2", "0")) or k >= int(o.get("al2", "99999")) or Time.get_ticks_msec() - _inizio > float(o.get("minuti", "48")) * 60000.0:
+			continue
+		var b: AABB = c[1]
+		var centro := b.get_center()
+		var meglio := Vector3.INF
+		var voto := INF
+		for q in _passati:
+			var d := q.distance_to(centro)
+			if d < 0.55 or d > 6.0 or absf(d - 1.5) >= voto:
+				continue
+			var verso := (centro - q).normalized()
+			var fin := centro - verso * minf(b.size.length() * 0.5 + 0.02, d * 0.6)
+			var h := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(q, fin, Layers.WORLD))
+			if h.is_empty():
+				meglio = q
+				voto = absf(d - 1.5)
+		var nome := String(level.get_path_to(c[0]))
+		if meglio == Vector3.INF:
+			_righe.append("VICINO\tnon si vede\t%s\t%s" % [nome, centro.snapped(Vector3.ONE * 0.01)])
+			continue
+		visti += 1
+		var d := meglio.distance_to(centro)
+		_righe.append("VICINO\t%03d\t%s\t%s\tgrande %s\tda %.1f m" % [k, nome, centro.snapped(Vector3.ONE * 0.01), b.size.snapped(Vector3.ONE * 0.01), d])
+		if DisplayServer.get_name() == "headless":
+			continue
+		cam.look_at_from_position(meglio, centro, Vector3.UP if absf((centro - meglio).normalized().y) < 0.97 else Vector3.FORWARD)
+		cam.fov = clampf(rad_to_deg(2.0 * atan(maxf(b.size.length(), 0.18) * 0.85 / d)), 7.0, 70.0)
+		cam.environment = p.camera.environment if p else null
+		cam.make_current()
+		RenderingServer.render_loop_enabled = true
+		for i in int(o.get("disegni2", "4")):
+			await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(cartella.path_join("v%03d_%s.jpg" % [k, _pulito(nome.right(46))]), 0.9)
+		RenderingServer.render_loop_enabled = false
+		_fatti += 1
+	get_tree().paused = false
+	print("VICINI: %d viste su %d, %.0f s" % [visti, cose.size(), (Time.get_ticks_msec() - _inizio) / 1000.0])
+	return true
+
+
+static func _scatola(n: Node3D) -> AABB:
+	var b := AABB()
+	var primo := true
+	for g: GeometryInstance3D in n.find_children("*", "GeometryInstance3D", true, false):
+		if g.is_visible_in_tree() and not g is GPUParticles3D and not g is CPUParticles3D:
+			var w := g.global_transform * g.get_aabb()
+			b = w if primo else b.merge(w)
+			primo = false
+	if n is GeometryInstance3D:
+		var w := n.global_transform * (n as GeometryInstance3D).get_aabb()
+		b = w if primo else b.merge(w)
+	return b
 
 
 func check(c: bool, cosa: String) -> void:
@@ -179,6 +306,8 @@ func _process(delta: float) -> void:
 		return
 	var qui := p.camera.global_position
 	var mosso := qui.distance_to(_ultimo) if _ultimo != Vector3.INF else INF
+	if _passati.is_empty() or _passati[-1].distance_to(qui) > 0.4:
+		_passati.append(qui)
 	var ogni := float(o.get("ogni", "4"))
 	var passo := float(o.get("passo", "2.5"))
 	if (mosso >= passo and _t >= 0.7) or _t >= ogni or (_evento != "" and _t >= 0.7):
