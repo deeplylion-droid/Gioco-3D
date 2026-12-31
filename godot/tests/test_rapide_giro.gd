@@ -45,6 +45,8 @@ func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	p.set_physics_process(true)
 	z.progresso = 6
+	p.add_item(&"zaino_pompa", 1, "Zaino-pompa")
+	p.water_pack.set_equipped(true, false)
 	p.teleport(z.to_global(da))
 	for i in 20:
 		await get_tree().physics_frame
@@ -146,6 +148,7 @@ func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 		check(occhio < -1.9, "il petto resta al pelo (quota %.2f, il pelo a -2,6)" % occhio)
 		check(presa_l < 0.08 and presa_r < 0.08, "al clic le punte delle dita sono sulle fibbie (%.2f e %.2f m)" % [presa_l, presa_r])
 		check(z.giro._slacci.enabled, "in cima si puo' slacciare")
+		check(LanciaRiposta.via(p), "seduti sul gommone la lancia non sta in mezzo")
 		z.giro.slaccia()
 		check(z.giro.seduto, "un clic non basta")
 		z.giro.slaccia()
@@ -153,6 +156,7 @@ func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 		for i in 30:
 			await get_tree().physics_frame
 		check(p.is_on_floor(), "in piedi sulla terrazza (%s)" % z.piedi().snapped(Vector3.ONE * 0.1))
+		check(p.water_pack.view_model.visible, "con la lancia in mano")
 		for q: Vector3 in [Vector3(4.0, 3.6, -7.2), Vector3(0.9, 3.6, -7.08)]:
 			var s := 0.0
 			while s < 6.0 and Vector2(z.piedi().x - q.x, z.piedi().z - q.z).length() > 0.4:
