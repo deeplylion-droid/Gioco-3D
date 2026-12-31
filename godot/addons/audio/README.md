@@ -237,7 +237,7 @@ Il missaggio è quello della 0.6.1: stessi bus, stessi volumi. I suoni nati dopo
 di quanto serve perché abbiano la stessa forza di quelli della 0.6.1 della stessa famiglia (misurata sui file: la mediana del mezzo secondo
 più forte). Vale dappertutto, da `suona()` e dai loop; un suono nuovo si aggiunge a una di quelle righe, o a nessuna se è già forte uguale.
 
-- `Audio.silenzio(secondi, db)`: silenzio vero, l'ambiente a -60 dB; `rompi_silenzio()`, `in_silenzio()`. Lo chiama il Regista prima che lei esca.
+- `Audio.silenzio(secondi, db)`: silenzio vero, l'ambiente a -60 dB; `in_silenzio()`. Lo chiama il Regista prima che lei esca.
 - `Audio.nave(parla)`: se falso la nave non scricchiola a caso (mentre lei arriva).
 - `Audio.quadro(nome, secondi, acceso)`: per un momento il mondo si allontana (`Audio.QUADRI`: la stazione, il fonendoscopio, l'anello di vetro…).
 - `Audio.viaggia(nome, percorso, metri al secondo)`: un suono che corre lungo una fila di punti.
