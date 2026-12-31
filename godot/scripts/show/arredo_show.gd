@@ -29,7 +29,8 @@ func costruisci() -> void:
 		f.call()
 		if a_pezzi and is_inside_tree():
 			await get_tree().process_frame
-	PezziVasca.unisci(self, ["TondoCastello", "PianoCastello", "Corrimano", "Montante", "Montante_scaletta", "Pomo_scaletta",
+	# (il piano del castello resta da solo: ci sta in piedi il bambino della manovella)
+	PezziVasca.unisci(self, ["TondoCastello", "Corrimano", "Montante", "Montante_scaletta", "Pomo_scaletta",
 			"Fissaggio_scaletta", "Piolo", "AstaFondale", "TiranteFondale", "AstaQuinta", "TiranteQuinta", "Cinghia"])
 
 

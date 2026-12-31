@@ -194,8 +194,8 @@ func _fari() -> void:
 ## Due sole luci che lavano i muri dal basso (una viola a ovest, una ambra a est) e il chiarore freddo del lucernario: del muro si vede
 ## un terzo, il resto è notte.
 func _muri_lavati() -> void:
-	for w in [[Vector3(-9.15, 0.4, 3.0), Vector3(-10.4, 4.2, 3.0), Color(0.45, 0.16, 1.0), 2.0],
-			[Vector3(9.3, 0.4, -5.8), Vector3(10.5, 4.2, -5.8), Color(1.0, 0.46, 0.14), 2.0]]:
+	for w in [[Vector3(-9.15, 0.4, 3.0), Vector3(-10.4, 4.2, 3.0), Color(0.45, 0.16, 1.0), 2.6],
+			[Vector3(9.3, 0.4, -5.8), Vector3(10.5, 4.2, -5.8), Color(1.0, 0.46, 0.14), 2.6]]:
 		var s := SpotLight3D.new()
 		s.position = w[0]
 		s.light_color = w[2]
@@ -214,7 +214,7 @@ func _muri_lavati() -> void:
 		o.name = "Lucernario"
 		o.position = q
 		o.light_color = Color(0.46, 0.60, 1.0)
-		o.light_energy = 2.3
+		o.light_energy = 3.2
 		o.omni_range = 14.0
 		o.omni_attenuation = 1.3
 		o.shadow_enabled = false
