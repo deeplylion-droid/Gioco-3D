@@ -92,7 +92,7 @@ const VICINI := {
 			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9]],
 	"teatro": [["NylonDavanti", Vector3(0.3, 0.6, -1.0), 2.3], ["NylonDietro", Vector3(-0.4, 0.5, 1.0), 2.0], ["NylonDietro", Vector3(1.0, 0.25, -0.35), 2.0],
 			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(1.0, -0.2, -0.5), 0.8]],
-	"deposito": [["NeonNord", Vector3(-0.5, -0.5, 1.0), 1.5], ["RossaCanyon", Vector3(0.5, -0.2, -1.0), 0.8], ["LampadaStorta", Vector3(0.7, -0.4, 0.7), 1.6],
+	"deposito": [["NeonNord", Vector3(-0.5, -0.5, 1.0), 1.5], ["RossaCanyon", Vector3(0.5, -0.2, -1.0), 0.8], ["LampadaStorta", Vector3(0.12, -0.35, 1.0), 1.9],
 			["Pacco", Vector3(0.7, 0.35, 1.0), 2.0], ["Coperta", Vector3(0.6, 0.6, -0.8), 1.9]],
 	"labirinto": [["RossaCieli", Vector3(0.6, -0.2, 1.0), 0.8], ["LampadaCielo1", Vector3(0.6, -0.5, 1.0), 1.6]],
 	"vasca": [["RossaOvest", Vector3(1.0, -0.2, 0.5), 0.8], ["RossaEst", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaNicchia", Vector3(1.0, -0.2, 0.5), 0.8],
