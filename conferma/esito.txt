@@ -1,0 +1,2 @@
+conferma: esce 0 in 709 s
+   TEST: 20 verdi, 0 rossi, 11.8 minuti

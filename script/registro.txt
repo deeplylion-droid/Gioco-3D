@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Identifier "attesa_ombre" not declared in the current scope.
+          at: GDScript::reload (res://tests/confronto_anisotropo.gd:8)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/confronto_anisotropo.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/confronto_anisotropo.gd
+CHECK: 1 errori
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

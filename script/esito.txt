@@ -1,0 +1,4 @@
+script: esce 1 in 16 s
+   SCRIPT ERROR: Parse Error: Identifier "attesa_ombre" not declared in the current scope.
+   CHECK: script non valido: res://tests/confronto_anisotropo.gd
+   CHECK: 1 errori
