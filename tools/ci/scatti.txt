@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+veloci | | script | _tanti.gd check_scripts.gd "run.gd res://tests/_memoria_lei.gd res://tests/_lei_sola.tscn" "run.gd res://tests/_memoria_lei.gd res://scenes/ui/menu_principale.tscn" "run.gd res://tests/aggiorna_campioni_tunnel.gd controlla"
+prove-a | | ci | test_primo_sguardo test_lei_animazioni test_lei_api test_oblo_lei test_oblo_torre test_morbidezza test_lei_tunnel test_presa_vera test_serpentone_gioco test_torre_nascita_lei test_scene_sole test_menu.gd test_risalita_tardi jilly_corpo test_lei_ test_continua
+prove-b | | ci | test_sala.gd test_tappa8 test_inseguimento.gd controllo_posizionamento mai_uno_scatto test_conti.gd campione test_pozze_lei test_regalo
+sala | | scatti_sala.gd | {} ora m_medusa_occhio,occhio_vicino,b_vasca_3m alto_smaa
+condotte | | scatti_inseguimento.gd | {} 2_lei_ti_raggiunge,4b_grata_vicino,8b_lei_vasca_2
+show | | show/scatti_show.gd | {} 2 cartolina1 viso bordo isola
