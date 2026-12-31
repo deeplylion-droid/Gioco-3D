@@ -1,6 +1,6 @@
 extends Node
-## L'audio delle zone della 0.8.0: la sigla dello show in tre voci in passo, che finisce al posto vuoto; la corsa negli scarichi (vento con
-## la velocità, un giunto ogni 2,4 m, secco sopra gli 8 m/s); ogni suono di lei e dei bambini ha la sua didascalia, che non svela niente.
+## L'audio delle zone nuove nel missaggio della 0.6.1: la corsa negli scarichi (vento con la velocità, un giunto ogni 2,4 m, secco sopra gli
+## 8 m/s), che fuori dal tubo dorme; il nastro degli uccelli; la conta; i quadri; quanto si alzano i suoni nuovi.
 var _ok := 0
 var _ko := 0
 
@@ -17,27 +17,11 @@ func check(c: bool, m: String) -> void:
 
 func _run() -> void:
 	Audio.salva_su_disco = false
-	print("La sigla in tre voci")
 	var casse := []
 	for i in 3:
 		var n := Node3D.new()
 		add_child(n)
 		casse.append(n)
-	var s = Audio.SiglaVoci.new()
-	add_child(s)
-	var fine := [0]
-	s.finita.connect(func(): fine[0] += 1)
-	s.comincia(casse)
-	check(s._p.size() == 3, "tre lettori, uno per cassa")
-	var l: float = s._p[0].stream.get_length()
-	check(s._p.all(func(p): return is_equal_approx(p.stream.get_length(), l)), "lunghe uguali (%.2f s)" % l)
-	s.cassa(1, true)
-	for i in 30:
-		await get_tree().process_frame
-	check(s._p[1].volume_db > -0.1 and s._p[0].volume_db < -50.0, "suona solo la cassa accesa")
-	for i in 60 * 17 + 4:
-		await get_tree().process_frame
-	check(fine[0] == 1 and absf(s.tempo - 17.5) < 0.1, "a 17,5 s il posto vuoto")
 
 	print("Gli scarichi")
 	var c: Node = Audio.corsa
@@ -64,10 +48,13 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(c.giunti > prima and int(Audio.conteggio.get(&"giunto_veloce", 0)) + int(Audio.conteggio.get(&"giunto_tubo", 0)) == suonati, "nel vetro i giunti tacciono")
 	check(c._vento.volume == 0.0 and c._pioggia.volume == 1.0, "nel vetro resta solo la pioggia")
-	check(Audio.bus_di(&"pioggia_vetro_loop", &"Effetti") == &"Testa", "che il quadro non abbassa")
+	check(c._pioggia.player.bus == &"Interfaccia", "che il quadro non abbassa")
 	for i in 30:
 		await get_tree().process_frame
 	check(c._modo == &"tubo" and c._pioggia.volume == 0.0, "fuori dal tubo torna tutto da solo")
+	for i in 150:
+		await get_tree().process_frame
+	check(not c.is_processing(), "e dorme")
 
 	print("Il nastro degli uccelli")
 	var nastro = Audio.NastroUccelli.new()
@@ -109,19 +96,30 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(chiusa[0] == 2, "fermata a metà non finisce")
 
-	print("Le stanze si riconoscono dal percorso")
-	var giuste := {"ZonaQuinte/QuinteShow/Teatro/P": "teatro", "ZonaQuinte/QuinteShow/Camerini/P": "camerini", "SalaSottomarino/Stazione/P": "stazione",
-			"SalaSottomarino/Tunnel_001/P": "tunnel", "Rapide/Guscio/P": "rapide", "Deposito/P": "deposito"}
-	for percorso: String in giuste:
-		var su: Node = self
-		for pezzo in percorso.split("/"):
-			var n := Node.new()
-			n.name = pezzo
-			su.add_child(n)
-			su = n
-		var trovata: Dictionary = Audio.stanze.riga_di(su)
-		check(trovata.get("nome", "") == giuste[percorso], "%s: %s" % [percorso, trovata.get("nome", "nessuna")])
+	print("I quadri")
+	var bus := func(b: StringName) -> float: return AudioServer.get_bus_volume_db(AudioServer.get_bus_index(b))
+	var amb: float = bus.call(&"Ambiente")
+	var eff: float = bus.call(&"Effetti")
+	Audio.quadro(&"fonendoscopio", 0.2)
+	for i in 90:
+		await get_tree().process_frame
+	check(bus.call(&"Ambiente") < amb - 17.0 and bus.call(&"Effetti") < eff - 17.0, "il mondo si allontana (%.1f, %.1f dB)" % [bus.call(&"Ambiente") - amb, bus.call(&"Effetti") - eff])
+	check(Audio._lpf_attuale < 600.0, "dietro la stoffa (%.0f Hz)" % Audio._lpf_attuale)
+	Audio.quadro(&"fonendoscopio", 0.2, false)
+	for i in 180:
+		await get_tree().process_frame
+	check(absf(bus.call(&"Ambiente") - amb) < 0.1 and absf(bus.call(&"Effetti") - eff) < 0.1 and Audio._quadri.is_empty(), "e torna")
 
+	print("I suoni nuovi")
+	var senza := []
+	for db: float in Audio.ALZA:
+		for nome: StringName in Audio.ALZA[db]:
+			if not Audio.Catalogo.SUONI.has(nome):
+				senza.append(nome)
+	check(senza.is_empty(), "tutti nel catalogo %s" % [senza])
+	var pl := Audio.suona(&"lei_conta_ultima", casse[0]) as AudioStreamPlayer3D
+	check(is_equal_approx(pl.volume_db, float(Audio.taratura(&"lei_conta_ultima")[1]) + 6.0), "lei è alzata di 6 dB (%.1f)" % pl.volume_db)
+	check(Audio.alza(&"lei_urlo") == 0.0 and Audio.alza(&"passo_piastrelle") == 0.0, "quelli della 0.6.1 no")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	Audio.ferma_tutto()
 	get_tree().quit(1 if _ko else 0)

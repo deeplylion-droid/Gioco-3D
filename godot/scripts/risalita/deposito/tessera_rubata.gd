@@ -146,6 +146,7 @@ func _metti_tessera() -> void:
 		return
 	_presa = Pickup.new()
 	_presa.name = "TesseraRitrovata"
+	_presa.add_to_group(Interactor.LARGHE)
 	_presa.item_id = TESSERA
 	_presa.item_name = "Keycard"
 	var f := CollisionShape3D.new()
@@ -244,8 +245,7 @@ func _ruba(p: Player) -> void:
 	_fuga = 0.0
 	_alone.visible = true
 	_alone.light_energy = 1.8
-	# l'urto alla gamba: l'occhio cede di lato e torna
-	RegiaCamera.colpo(Vector3(1, 0, 0.4), 5.0, 3.0)
+	# l'urto alla gamba
 	p.velocity += Vector3(0.9, 0, 0.5)
 	Audio.suona(&"gomma_cade", p.global_position + Vector3.UP * 0.5, 0.0)
 	Audio.suona(&"sonaglio", p.global_position + Vector3(-0.6, 0.6, 0.6), 2.0)
@@ -261,10 +261,6 @@ func _ruba(p: Player) -> void:
 	for q: Vector3 in FUGA.slice(1):
 		strada.append(q)
 	_corpo.corri(strada)
-	# (la sinistra sale con le dita chiuse su niente: squadra mani)
-	var mani := Corpo.di(GameState.player) if is_instance_valid(GameState.player) else null
-	if mani:
-		mani.tradisce.mano_vuota()
 	rubata.emit()
 
 

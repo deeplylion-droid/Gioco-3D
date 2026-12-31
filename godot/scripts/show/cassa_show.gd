@@ -78,6 +78,7 @@ func _ready() -> void:
 		s.mesh = sm
 		s.material_override = m
 		s.name = "Lampadina%d" % i
+		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# sulla cornice gialla del pulsante, in tondo
 		s.position = pulsante.position + Vector3(cos(a) * 0.385, sin(a) * 0.385, 0.08 + 0.034)
 		add_child(s)
@@ -88,12 +89,14 @@ func _ready() -> void:
 	_luce.light_energy = 0.0
 	_luce.position = Vector3(0, -0.2, 0.7)
 	_luce.shadow_enabled = false
+	_luce.set_meta(&"risveglio_ignora", true)
 	add_child(_luce)
 	_suono = AudioStreamPlayer3D.new()
 	_suono.name = "Sigla"
 	_suono.unit_size = 9.0
 	_suono.max_distance = 60.0
 	_suono.bus = &"Musica" if AudioServer.get_bus_index(&"Musica") >= 0 else &"Master"
+	_suono.volume_db = Audio.ALZA_COSE
 	add_child(_suono)
 
 

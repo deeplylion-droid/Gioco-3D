@@ -3,15 +3,16 @@ extends Node3D
 ## Le luci della sala pompe e della camera delle onde nella build di stupore (tecnici, intervento 1): poche, ognuna con
 ## un padrone e un motivo in vista. Le comanda LookTecnici ([method fase]); le coordinate sono quelle di Tecnici.
 ## - nave: un faro freddo dal cavedio sopra la vasca, la lampada della scrivania, tre luci a terra dietro le pompe, una
-##   luce dietro ogni pala;
+##   luce dietro ogni pala. È buia come nella 0.6.1, appena sotto (30 dicembre): blu petrolio e quasi nero; le pompe e il cuore
+##   sono sagome contro le piastrelle, nessuna lampada li prende di faccia;
 ## - festa: cinque secondi a piena luce, a banchi ([method banco]);
 ## - nero: niente;
 ## - lei: niente di suo (la luce la porta RegiaRisveglio, dal fondo della vasca);
 ## - muore: quattro rosse basse e la lampada calda sopra la porta.
 ## Le energie sono quelle che si vedono: VarianteLuci porta al 40% le luci bianche e bianco-calde, e qui si compensa.
 
-const FREDDO := Color(0.58, 0.78, 1.0)
-const GRIGIO_AZZURRO := Color(0.50, 0.66, 0.86)
+const FREDDO := Color(0.50, 0.80, 1.0)
+const GRIGIO_AZZURRO := Color(0.40, 0.69, 0.86)
 const CALDO := Color(1.0, 0.66, 0.34)
 const FESTA := Color(1.0, 0.72, 0.40)
 const ROSSO := Color(1.0, 0.09, 0.04)
@@ -19,31 +20,31 @@ const LAMPADA_TAVOLO := "res://assets/infermeria/lampada_tavolo_A.glb"
 
 ## nome, tipo (s spot, o omni), dove, verso, colore, portata, angolo, ombra, nebbia, energia per fase {nave, festa, muore}
 const LUCI := [
-	["faro_cavedio", "s", Vector3(35.8, 7.95, 0.9), Vector3(35.8, 0.0, 0.9), FREDDO, 13.0, 17.0, true, 3.0, {"nave": 26.0, "festa": 6.0}],
-	["rimbalzo_vasca", "o", Vector3(35.8, 1.0, 0.9), Vector3.ZERO, FREDDO, 8.0, 0.0, false, 0.0, {"nave": 0.45}],
-	["scrivania", "s", Vector3(42.44, 1.13, 3.30), Vector3(42.05, 0.6, 3.05), CALDO, 5.5, 62.0, true, 0.6, {"nave": 3.2, "festa": 2.0}],
-	["scrivania_alone", "o", Vector3(42.35, 1.25, 2.95), Vector3.ZERO, CALDO, 4.5, 0.0, false, 0.4, {"nave": 0.8}],
-	["terra_1", "o", Vector3(31.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
-	["terra_2", "o", Vector3(36.0, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
-	["terra_3", "o", Vector3(40.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, false, 1.6, {"nave": 4.2, "festa": 1.5}],
-	["pala_1", "s", Vector3(5.1, 3.45, -4.8), Vector3(6.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
-	["pala_2", "s", Vector3(9.1, 3.45, -4.8), Vector3(10.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
-	["pala_3", "s", Vector3(13.1, 3.45, -4.8), Vector3(14.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
-	["terra_pozzo", "o", Vector3(2.5, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 6.5, 0.0, true, 1.4, {"nave": 2.4}],
-	["terra_onde", "o", Vector3(20.0, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 7.0, 0.0, true, 1.4, {"nave": 2.4}],
-	["terra_tunnel", "o", Vector3(26.4, 0.62, -0.95), Vector3.ZERO, GRIGIO_AZZURRO, 6.0, 0.0, false, 1.2, {"nave": 1.6}],
-	["terra_ovest", "o", Vector3(28.75, 0.62, 2.4), Vector3.ZERO, GRIGIO_AZZURRO, 8.0, 0.0, true, 1.4, {"nave": 2.6}],
-	["schema", "s", Vector3(45.0, 3.3, -2.6), Vector3(46.27, 1.95, -2.6), CALDO, 4.0, 40.0, false, 0.2, {"nave": 2.4}],
+	["faro_cavedio", "s", Vector3(35.8, 7.95, 0.9), Vector3(35.8, 0.0, 0.9), FREDDO, 13.0, 17.0, true, 1.5, {"nave": 6.0, "festa": 6.0}],
+	["rimbalzo_vasca", "o", Vector3(35.8, 1.0, 0.9), Vector3.ZERO, FREDDO, 8.0, 0.0, false, 0.0, {"nave": 0.1}],
+	["scrivania", "s", Vector3(42.44, 1.13, 3.30), Vector3(42.05, 0.6, 3.05), CALDO, 5.5, 62.0, true, 0.6, {"nave": 1.0, "festa": 2.0}],
+	["scrivania_alone", "o", Vector3(42.35, 1.25, 2.95), Vector3.ZERO, CALDO, 4.5, 0.0, false, 0.4, {"nave": 0.2}],
+	["terra_1", "o", Vector3(31.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.2, {"nave": 1.3, "festa": 1.5}],
+	["terra_2", "o", Vector3(36.0, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.2, {"nave": 2.0, "festa": 1.5}],
+	["terra_3", "o", Vector3(40.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, false, 1.2, {"nave": 1.4, "festa": 1.5}],
+	["pala_1", "s", Vector3(5.1, 3.45, -4.8), Vector3(6.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 1.6, {"nave": 2.3}],
+	["pala_2", "s", Vector3(9.1, 3.45, -4.8), Vector3(10.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 1.6, {"nave": 2.3}],
+	["pala_3", "s", Vector3(13.1, 3.45, -4.8), Vector3(14.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 1.6, {"nave": 2.3}],
+	["terra_pozzo", "o", Vector3(2.5, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 6.5, 0.0, true, 1.0, {"nave": 0.8}],
+	["terra_onde", "o", Vector3(20.0, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 7.0, 0.0, true, 1.0, {"nave": 0.8}],
+	["terra_tunnel", "o", Vector3(26.4, 0.62, -0.95), Vector3.ZERO, GRIGIO_AZZURRO, 6.0, 0.0, false, 1.0, {"nave": 0.55}],
+	["terra_ovest", "o", Vector3(28.75, 0.62, 2.4), Vector3.ZERO, GRIGIO_AZZURRO, 8.0, 0.0, true, 1.0, {"nave": 0.38}],
+	["schema", "s", Vector3(45.0, 3.3, -2.6), Vector3(46.27, 1.95, -2.6), CALDO, 4.0, 40.0, false, 0.2, {"nave": 0.8}],
 	["festa_1", "o", Vector3(32.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
 	["festa_2", "o", Vector3(37.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
 	["festa_3", "o", Vector3(42.0, 4.5, -0.6), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
 	# il controluce degli stivaletti: basso, dietro la testa della fila, verso il posto da grande. Le ombre arrivano ai tuoi piedi
-	["stivali", "s", Vector3(38.45, 0.60, -3.02), Vector3(42.25, 0.0, -0.5), Color(0.98, 0.86, 0.70), 6.5, 21.0, true, 0.3, {"nave": 5.0, "muore": 5.0}],
+	["stivali", "s", Vector3(38.45, 0.60, -3.02), Vector3(42.25, 0.0, -0.5), Color(0.98, 0.86, 0.70), 6.5, 21.0, true, 0.3, {"nave": 1.3, "muore": 5.0}],
 	["bassa_1", "o", Vector3(40.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_2", "o", Vector3(31.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_3", "o", Vector3(33.6, 0.34, 3.45), Vector3.ZERO, ROSSO, 5.5, 0.0, false, 1.5, {"muore": 2.2}],
 	["bassa_4", "o", Vector3(45.95, 0.34, -1.2), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
-	["sopra_porta", "s", Vector3(45.75, 2.95, 1.4), Vector3(44.9, 0.0, 1.4), CALDO, 6.0, 52.0, true, 1.2, {"nave": 1.5, "muore": 4.0}],
+	["sopra_porta", "s", Vector3(45.75, 2.95, 1.4), Vector3(44.9, 0.0, 1.4), CALDO, 6.0, 52.0, true, 1.2, {"nave": 0.5, "muore": 4.0}],
 ]
 ## Le lampade a muro in basso (copie di quelle del modello): dove sono e verso dove guardano. Le «terra» sono dietro
 ## le pompe e dietro le pale, le altre sono le rosse basse.
@@ -184,8 +185,8 @@ func fase(nome: StringName, secondi := 0.0) -> void:
 	for k in luci:
 		var d: Array = _dati[k]
 		_porta(luci[k], finale(d[4], float((d[9] as Dictionary).get(String(nome), 0.0))), secondi)
-	var v := {"terra": 5.0 if nome in [&"nave", &"festa"] else 0.0, "bassa": 5.0 if nome == &"muore" else 0.0,
-			"porta": {&"muore": 7.0, &"nave": 3.0}.get(nome, 0.0)}
+	var v := {"terra": {&"nave": 2.0, &"festa": 5.0}.get(nome, 0.0), "bassa": 5.0 if nome == &"muore" else 0.0,
+			"porta": {&"muore": 7.0, &"nave": 1.5}.get(nome, 0.0)}
 	for k in _vetri:
 		_vetri[k].emission_energy_multiplier = v[k]
 

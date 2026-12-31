@@ -68,7 +68,7 @@ func _run() -> void:
 	check(famiglie == 0, "mai la stessa famiglia due volte di fila (%d)" % famiglie)
 	check(vicini == 0, "mai un evento entro 90 s da un colpo né nei 40 s prima, mai due a meno di 28 s (%d)" % vicini)
 	check(in_blocco == 0, "mai mentre comanda lei o una scena, mai nel riposo (%d)" % in_blocco)
-	check(min_colpi == 10 and dist_colpi >= 90.0, "i dieci colpi ci stanno tutti, a non meno di 90 s (%.0f)" % dist_colpi)
+	check(min_colpi == 9 and dist_colpi >= 90.0, "i nove colpi ci stanno tutti, a non meno di 90 s (%.0f)" % dist_colpi)
 	check(min_ev >= 14 and max_ev <= 34 and somma["eventi"] / n >= 16.0 and somma["eventi"] / n <= 31.0, "gli eventi restano pochi")
 	check(somma["vuoto"] / n < 330.0, "il vuoto libero più lungo resta sotto i 5 minuti e mezzo in media")
 	check(somma["tace"] / n >= 15.0 * 60.0, "la nave tace almeno 15 minuti")

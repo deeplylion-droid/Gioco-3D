@@ -1,7 +1,7 @@
 extends Node
 ## Seduti sulla ciambella (build di stupore, docs/visione/reparti/risalita_fiume.md, 1 e 2), nel fiume vero:
 ## 1. salendo gli occhi scendono in 1,8 s a 0,75 m dal pelo e ci restano per tutto il giro giusto; la camera non pende
-##    mai più di 10 gradi; le gambe si vedono solo a bordo;
+##    mai più di 10 gradi;
 ## 2. il getto dà il rinculo; con l'oscillazione della camera spenta il rollio è un quarto;
 ## 3. la lucina corre da sola, avanti, nel ramo dove porta la corrente, e all'indietro quando glielo si chiede;
 ## 4. una fermata di scena ferma la ciambella dove deve, poi si riparte;
@@ -62,13 +62,12 @@ func _run() -> void:
 	await _passi(10)
 
 	print("1. Ci si siede")
-	check(not fl.gambe.visible, "a terra le gambe non si vedono")
 	fl.sali(p)
 	await _passi(30)
 	check(_occhi_sul_pelo() > 0.9, "dopo mezzo secondo si sta ancora scendendo (%.2f)" % _occhi_sul_pelo())
 	await _passi(100)
 	check(absf(_occhi_sul_pelo() - 0.75) < 0.06, "gli occhi a %.2f m dal pelo" % _occhi_sul_pelo())
-	check(fl.gambe.visible and p.seduto, "seduto, le gambe si vedono")
+	check(p.seduto, "seduto")
 
 	print("2. Il rinculo e l'oscillazione")
 	await _passi(60)
@@ -149,6 +148,6 @@ func _run() -> void:
 	check(alto[0] > 0.66 and alto[1] < 0.84, "per tutto il giro gli occhi fra %.2f e %.2f m dal pelo" % [alto[0], alto[1]])
 	check(alto[2] < 10.0, "il rollio al massimo %.1f gradi" % alto[2])
 	await _passi(120)
-	check(not p.seduto and absf(p.get_eye_position().y - p.global_position.y - 1.6) < 0.03 and not fl.gambe.visible, "di nuovo in piedi")
+	check(not p.seduto and absf(p.get_eye_position().y - p.global_position.y - 1.6) < 0.03, "di nuovo in piedi")
 	print("\nRISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)

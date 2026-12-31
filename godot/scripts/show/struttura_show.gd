@@ -70,11 +70,19 @@ func materiale(nome: String) -> Material:
 
 
 func _materiali() -> void:
-	# la pelle della nave (addons/superfici): stesse mattonelle, stesso sale e stessa acqua dell'addon
+	# I muri, la tribuna e il palco hanno le texture della sala di prima e un'acqua sola che ci cola e ci ristagna (shaders/scena/bagnato): si
+	# vedono da metà schermo, e la pelle della nave costava troppo. Dentro la vasca restano le sue mattonelle, coi giochi di luce dell'acqua.
 	if Superfici.NUOVE:
-		for n: String in ["piastrelle", "pavimento", "cemento", "scuro", "metallo", "assi"]:
-			_mat[n] = Superfici.materiale("show_" + n, "show")
-		Superfici.marea("show", [global_position.y + 1.12, global_position.y + 0.86], 0.6)     # il sale di una piena vecchia
+		_mat["piastrelle"] = Superfici.materiale("show_piastrelle", "show")
+		var sala := "res://assets/ambiente/sala/sala_architettura_"
+		_mat["scuro"] = PezziShow.bagnato("show_scuro", sala + "cemento", Color(0.43, 0.46, 0.57), 3.6, 0.3, 0.85, 0.9)
+		_mat["cemento"] = PezziShow.bagnato("show_cemento", sala + "cemento", Color(0.64, 0.66, 0.76), 2.4, 0.66, 0.9, 0.7)
+		var ferro := PezziShow.bagnato("show_metallo", sala + "metallo", Color(0.55, 0.57, 0.62), 1.6, 0.4, 0.8, 0.4)
+		ferro.set_shader_parameter(&"rilievo", load(sala + "metallo_verniciato_nrm.jpg"))      # (il colore ha un nome suo)
+		ferro.set_shader_parameter(&"ruvido", load(sala + "metallo_verniciato_orm.jpg"))
+		_mat["metallo"] = ferro
+		_mat["assi"] = PezziShow.bagnato("show_assi", "res://assets/show/assi", Color(0.85, 0.76, 0.67), 2.2, 0.62, 0.9, 0.0)
+		_mat["pavimento"] = PezziShow.bagnato("show_pavimento", "res://addons/acqua/textures/superfici/piastrelle_pavimento", Color(0.66, 0.70, 0.76), 1.67, 0.68, 0.9, 0.3)
 		return
 	var sup := "res://addons/acqua/textures/superfici/"
 	var sala := "res://assets/ambiente/sala/sala_architettura_"

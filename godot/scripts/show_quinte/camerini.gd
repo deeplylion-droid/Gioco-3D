@@ -3,6 +3,9 @@ extends Node3D
 ## Dalla porta degli artisti alla platea: vestibolo e corridoio (la pioggia che applaude), camerino della stella con lo
 ## specchio che dice la verità, foresta dei costumi, tana col settimo letto e la macchina del sole. Coordinate del mondo
 ## (il nodo sta all'origine del mondo: QuinteShow lo mette a -ORIGINE).
+##
+## La luce è quella delle stanze di prima (docs/GDD.md, «Il ritorno e il gioco misto»): una rossa dove si entra, un neon freddo che
+## sfarfalla in fondo al corridoio, e verso di lui si cammina; delle lampadine a filo una su tre è viva, le altre restano appese, morte.
 
 const VEST := Rect2(-20.6, 39.65, 3.3, 3.55)          ## x, z, largo, fondo
 const CORR := Rect2(-32.6, 41.0, 12.0, 2.2)
@@ -24,7 +27,9 @@ const INTERRUTTORE := Vector3(-33.35, 1.25, 39.0)
 var specchio: SpecchioGemello
 var costumi: Array[CostumiAppesi] = []
 var occhi: OcchiRicambio
-var _lampade: Array = []        # [OmniLight3D, materiale, x]
+var _lampade: Array = []        # [OmniLight3D, materiale, energia, x]
+## Quali delle sette lampadine del corridoio sono ancora vive.
+const VIVE := [1, 4]
 var _parato: ShaderMaterial
 var _quante := 0
 var _pioggia: AudioStreamPlayer3D
@@ -32,7 +37,6 @@ var _applauso: AudioStreamPlayer3D
 var stanza: Node3D
 ## La lampadina della foresta dei costumi che può esitare: [luce, materiale del bulbo, energia].
 var lampada_costumi: Array = []
-var _mat_lampadina_spenta: StandardMaterial3D
 
 
 static func _box_vano(p: PezziShow, asse_x: bool, a: float, b: float, piano: float, sp: float, alto: float, m: Material, vani := []) -> void:
@@ -71,7 +75,8 @@ func costruisci() -> void:
 	_parato.set_shader_parameter(&"legno", load(PezziShow.TI + "legno_panca_col.jpg"))
 	_parato.set_shader_parameter(&"legno_n", load(PezziShow.TI + "legno_panca_nrm.jpg"))
 	_parato.set_shader_parameter(&"stoffa_n", load(PezziShow.TQ + "velluto_nrm.jpg"))
-	_mat_lampadina_spenta = PezziShow.colore("lampadina_morta", Color(0.24, 0.20, 0.15), 0.12)
+	_parato.set_shader_parameter(&"rumore", load(PezziShow.RUMORE))
+	_parato.set_shader_parameter(&"colature", load(PezziShow.COLATURE))
 	_corridoio()
 	_camerino()
 	_guardaroba()
@@ -79,11 +84,10 @@ func costruisci() -> void:
 
 
 func _lampadina(dove: Vector3, padre: Node3D, energia := 0.55, portata := 3.6, filo := 0.35, ombre := false) -> Array:
-	# una lampadina gialla a filo: filo, portalampada, bulbo, luce (sotto «jilly_luci»: non finisce al 40%)
+	# una lampadina a filo ancora viva: filo, portalampada, bulbo, luce (bianco-calda: si disegna al 40% come tutte le lampade)
 	var n := Node3D.new()
-	# (un nome suo: due «jilly_luci» vicini diventerebbero «@Node3D@12» e la luce finirebbe al 40%)
 	_quante += 1
-	n.name = "jilly_lampadina_%d" % _quante
+	n.name = "Lampadina_%d" % _quante
 	n.position = dove
 	padre.add_child(n)
 	var p := PezziShow.new()
@@ -147,13 +151,21 @@ func _corridoio() -> void:
 		p.box(Vector3(c.size.x, 0.09, 0.03), Vector3(c.get_center().x, ALTO_CORR - 0.045, z), legno, &"")
 	_porte_basse(p)
 	_tombino(p, Vector3(-19.7, 0, 42.4))
+	# le morte restano appese
+	for i in 7:
+		if not i in VIVE:
+			p.lampadina_morta(Vector3(c.end.x - 0.4 - i * 1.85, ALTO_CORR - 0.36, c.get_center().y))
+	p.lampadina_morta(Vector3(v.get_center().x, ALTO_CORR - 0.36, v.get_center().y))
 	p.chiudi(self, "Corridoio")
 	for i in 7:
 		var x := c.end.x - 0.4 - i * 1.85
-		var l := _lampadina(Vector3(x, ALTO_CORR - 0.36, c.get_center().y), self, 2.3, 4.2, 0.36, i == 1 or i == 4)
-		l.append(x)
-		_lampade.append(l)
-	_lampadina(Vector3(v.get_center().x, ALTO_CORR - 0.36, v.get_center().y), self, 1.9, 4.2, 0.36, true)
+		if i in VIVE:
+			var l := _lampadina(Vector3(x, ALTO_CORR - 0.36, c.get_center().y), self, 2.6, 3.8, 0.36, true)
+			l.append(x)
+			_lampade.append(l)
+	# si entra col rosso della scala di servizio, di fronte alla porta; in fondo, prima del camerino, il neon che chiama
+	PezziShow.rossa(self, "RossaVestibolo", Vector3(PORTA_ARTISTI_X - 0.55, 2.25, v.end.y), Vector3.FORWARD, 5.0, 5.8)
+	PezziShow.neon(self, "NeonCorridoio", Vector3(c.position.x + 1.25, ALTO_CORR, c.get_center().y), PI * 0.5)
 	_pioggia = SuoniShow.continuo(self, "pioggia_scafo_loop")
 	_applauso = SuoniShow.continuo(self, "applauso_loop")
 	for a: AudioStreamPlayer3D in [_pioggia, _applauso]:
@@ -172,7 +184,7 @@ func _porte_basse(p: PezziShow) -> void:
 		var x := -22.6 - (i / 2) * 3.55 - (0.0 if nord else 1.6)
 		var z := CORR.position.y if nord else CORR.end.y
 		var v := 1.0 if nord else -1.0
-		var porta := PezziShow.materiale("porta_bassa", PezziShow.TI + "legno_panca", Color(0.50, 0.33, 0.22), 1.1, 0.5)
+		var porta := PezziShow.materiale("porta_bassa", PezziShow.TI + "legno_panca", Color(0.62, 0.55, 0.48), 1.1, 0.5)
 		p.box(Vector3(0.70, 1.42, 0.045), Vector3(x, 0.71, z + v * 0.022), porta, &"legno")
 		for s: float in [-1.0, 1.0]:
 			p.box(Vector3(0.075, 1.52, 0.07), Vector3(x + s * 0.3875, 0.76, z + v * 0.035), PezziShow.assi(), &"")
@@ -261,9 +273,9 @@ func _camerino() -> void:
 			[[SPECCHIO.position.x + SPECCHIO.size.x * 0.5, SPECCHIO.size.x, SPECCHIO.position.y + SPECCHIO.size.y, SPECCHIO.position.y]])
 	q.forma_box(Vector3(SPECCHIO.size.x, SPECCHIO.size.y, 0.06), Vector3(SPECCHIO.position.x + SPECCHIO.size.x * 0.5, SPECCHIO.position.y + SPECCHIO.size.y * 0.5, SPECCHIO_Z), &"vetro")
 	q.chiudi(self, "MuroSpecchio")
-	# la campana di ricambio, accesa da dentro: il lampadario
+	# la campana di ricambio, appesa al soffitto come un lampadario: spenta. Il rosa è suo, e lei qui non c'è
 	var campana := CampanaRicambio.new()
-	campana.name = "jilly_campana"
+	campana.name = "CampanaDiRicambio"
 	campana.position = Vector3(cx + 0.2, ALTO_CAM, cz + 0.2)
 	stanza.add_child(campana)
 	occhi = OcchiRicambio.new()
@@ -271,8 +283,11 @@ func _camerino() -> void:
 	occhi.position = Vector3(-39.95, 0.915, 41.6)
 	occhi.rotation.y = PI * 0.5
 	stanza.add_child(occhi)
-	# una lampadina davanti ai costumi: fa luce dove si cammina (appesa alla trave)
-	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 2.4, 4.2, 0.837)
+	# una rossa bassa, di quelle a filo del pavimento, sotto il tavolo degli occhi: di taglio fa leggere le assi e i mobili, e la campana
+	# appesa resta una sagoma
+	PezziShow.rossa(stanza, "RossaCamerino", Vector3(r.position.x, 0.52, 41.6), Vector3.RIGHT, 3.4, 6.5)
+	# una lampadina davanti ai costumi, appesa alla trave: è lì che si passa
+	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 3.8, 4.2, 0.837)
 	# i costumi che nascondono il vano
 	var c := CostumiAppesi.new()
 	c.name = "CostumiCamerino"
@@ -291,7 +306,7 @@ func _camerino() -> void:
 	specchio.prepara(self, stanza, c)
 
 
-## La toletta: il piano lungo sotto lo specchio, la cornice con ventidue lampadine, barattoli.
+## La toletta: il piano lungo sotto lo specchio, la cornice con ventidue lampadine (metà bruciate), barattoli.
 func _toletta(p: PezziShow) -> void:
 	var s := SPECCHIO
 	var cx := s.position.x + s.size.x * 0.5
@@ -405,8 +420,8 @@ func _process(delta: float) -> void:
 		var u := clampf((CORR.end.x - g.x) / CORR.size.x, 0.0, 1.0)
 		var dentro := g.x < CORR.position.x - 0.2
 		# in fondo è una sala piena; aperta l'ultima porta, è pioggia
-		var a := 0.0 if dentro or not vicino else sin(u * PI * 0.5)
-		var pi := (0.35 if dentro else cos(u * PI * 0.5)) if vicino else 0.0
+		var a := 0.0 if dentro or not vicino else sin(u * PI * 0.5) * 1.58   # (+4 dB: Audio.ALZA_COSE)
+		var pi := (0.55 if dentro else cos(u * PI * 0.5) * 1.58) if vicino else 0.0
 		var ka := db_to_linear(_applauso.volume_db)
 		var kp := db_to_linear(_pioggia.volume_db)
 		_applauso.volume_db = linear_to_db(maxf(move_toward(ka, a, delta * 1.6), 0.0005))
@@ -427,6 +442,7 @@ func _guardaroba() -> void:
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.end.x + 0.1, 0.2, 2.95, _parato)
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.position.x - 0.1, 0.2, 2.95, _parato, [[47.0, 1.05, 2.1]])
 	_tombino(p, Vector3(-37.02, 0, 45.55))
+	p.lampadina_morta(Vector3(-39.2, 2.55, 46.6), 0.375)
 	# le due sbarre non si attraversano: si passa nella corsia, e i costumi si scostano
 	# (quella a nord finisce prima del vano da cui si arriva)
 	for q: Array in [[46.30 - 0.90, VANO_X - 0.75], [46.30 + 0.90, r.end.x - 1.1]]:
@@ -452,8 +468,10 @@ func _guardaroba() -> void:
 			c.libero = 0.2
 		add_child(c)
 		costumi.append(c)
-	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 2.3, 4.6, 0.375, true)
-	_lampadina(Vector3(-39.2, 2.55, 46.6), self, 2.4, 4.4, 0.375, false)
+	# una sola viva, dove si entra: se ne vedono due file, e dal camerino la luce passa fra i nastri. Le altre sono sagome contro la rossa in
+	# fondo, di fianco al vano della tana
+	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 4.2, 4.0, 0.375, true)
+	PezziShow.rossa(self, "RossaForesta", Vector3(r.position.x, 2.35, 46.05), Vector3.RIGHT, 3.4, 6.5, 1.6)
 
 
 func _tana() -> void:
@@ -517,6 +535,7 @@ func _tana() -> void:
 		p.box(Vector3(0.06, 0.5, 0.06), Vector3(tav.x + k.x, 0.25, tav.z + k.y), PezziShow.assi_nere(), &"")
 	p.box(Vector3(1.80, 0.05, 0.03), Vector3(tav.x, 0.30, tav.z + 0.44), PezziShow.assi_nere(), &"")
 	_cartamodello(p, tav + Vector3(0, 0.0215, 0))
+	p.lampadina_morta(Vector3(-51.5, 2.42, 47.5), 0.455)
 	# il foglio dei ritagli, inchiodato al muro sopra i lettini
 	for k: Vector2 in [Vector2(-0.40, -0.20), Vector2(0.40, -0.20), Vector2(-0.40, 0.20), Vector2(0.40, 0.20)]:
 		var q := Vector3(-43.1 + k.x, 1.42 + k.y, z1)
@@ -540,8 +559,11 @@ func _tana() -> void:
 	_oggetto("res://assets/show_quinte/pupazzo_polpo.glb", Vector3(-48.75, 0, 48.55), PI * 0.7, 1.0)
 	_oggetto("res://assets/infermeria/orsetto_N.glb", Vector3(-43.45, 0, 47.45), -0.5 + PI, 0.8)
 	_oggetto("res://assets/infermeria/trenino_N.glb", Vector3(-44.0, 0, 47.6), 0.7, 0.8)
-	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 5.2, 6.0, 0.455, true)
-	_lampadina(Vector3(-51.5, 2.42, 47.5), self, 4.2, 5.2, 0.455, false)
+	# la tana ha la sua lampadina, stretta sui lettini; dietro la rete una rossa, e la macchina del sole in sagoma. E una sopra il vano della
+	# platea: da lontano è un puntino, e dice dove si va
+	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 7.0, 5.4, 0.455, true)
+	PezziShow.rossa(self, "RossaCabina", Vector3(b.position.x, 2.15, 47.4), Vector3.RIGHT, 3.4, 4.6)
+	PezziShow.rossa(self, "RossaPlatea", Vector3(-46.9, 2.48, 45.8), Vector3.BACK, 3.8, 4.8)
 
 
 ## Gli spilli del cartamodello (m, dal centro del foglio; li stampa assets_src/show_quinte/cartamodello.py).

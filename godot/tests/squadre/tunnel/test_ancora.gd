@@ -153,7 +153,7 @@ func _run() -> void:
 		if (f[i + 1] - f[i]).cross(f[i + 2] - f[i]).y >= 0.0:
 			storti += 1
 	check(f.size() > 0 and storti == 0, "l'acqua che sale guarda in su (%d triangoli al contrario)" % storti)
-	check(e._passi.velocita_guado == 0.0 and not e._passi.suckable and not e._passi.senza_salto and not e._passi.nuotabile, "i suoi passi si sentono e basta: non frena, non si beve, si salta")
+	check(e._passi.velocita_guado == 0.0 and not e._passi.suckable and not e._passi.senza_salto, "i suoi passi si sentono e basta: non frena, non si beve, si salta")
 	# rompendosi: prima i gradini, poi le banchine
 	e.azzera(400.0)
 	e._rompi()

@@ -101,11 +101,6 @@ func prepara(t: TeatroOmbre) -> void:
 	acqua.add_child(da)
 	acqua.partenza_luce = da
 	add_child(acqua)
-	var pr := PresaInOmbra.new()
-	pr.name = "PresaInOmbra"
-	pr.regola = self
-	add_child(pr)
-	acqua.scena = pr
 	_fai_segni()
 
 
@@ -274,6 +269,7 @@ func _physics_process(delta: float) -> void:
 		Stato.RUBATA:
 			if _rubata.passo(self, p, _t, delta):
 				_arrivato(p)
+	faro.tinta = lei.presenza
 	if stato != Stato.RUBATA and (lei.presenza > 0.02 or lei.preme > 0.0):
 		teatro.telo.premi(lei.pressioni())
 

@@ -1,7 +1,9 @@
 extends Node3D
-## La flotta (racconto.md, 6): i fogli bianchi per terra nella sala non sono spazzatura, sono barchette di carta. Tutte con la prua
-## dalla stessa parte; una è arancione, e va dalla parte opposta. Innesto della sala: prende i posti dei fogli del kit di
-## dettagli (det_foglio_1..4) e li spegne. Indietro: ACCESA = false, o --senza-innesti=30_racconto_flotta.
+## La flotta (racconto.md, 6): barchette di carta, tutte con la prua dalla stessa parte; una è arancione, e va dalla parte opposta.
+## Innesto della sala: un foglio sì e uno no del kit di dettagli (det_foglio_1..4) diventa una barca. Chi entra trova i fogli, com'è
+## sempre stato; superata la vasca quelli della piscina e dei bimbi sono barche, cambiati uno alla volta mentre nessuno li guarda
+## (SalaDiPrima). Dopo il blackout qualcuno ha riordinato, e quando l'acqua torna nella piscina galleggiano tutte.
+## Indietro: ACCESA = false, o --senza-innesti=30_racconto_flotta.
 
 static var ACCESA := true
 ## Dove guardano tutte (la prua verso il mare, oltre il muro nord).
@@ -32,7 +34,8 @@ const FRA_BARCHE := 0.29
 const CELLA := 0.30
 const PER_PASSO := 60
 
-## A TERRA fino al blackout. Poi hanno riordinato: NASCOSTE finché la piscina è vuota. Quando l'acqua è tornata e nessuno la guarda, A GALLA.
+## A TERRA fino al blackout (solo quelle che hanno preso il posto di un foglio). Poi hanno riordinato: NASCOSTE finché la piscina è vuota.
+## Quando l'acqua è tornata e nessuno la guarda, A GALLA.
 enum Stato { A_TERRA, NASCOSTE, A_GALLA }
 
 var stato := Stato.A_TERRA
@@ -40,6 +43,7 @@ var stato := Stato.A_TERRA
 var acqua: WaterBody
 var _ordine: OrdineSala
 var _terra: Array[Transform3D] = []
+var _al_posto: Array[Transform3D] = []   # (quelle che un foglio è già diventato)
 var _terra_arancione := Transform3D.IDENTITY
 var _posti: Array[Transform3D] = []      # (dove galleggiano; la y la dà l'acqua)
 var _fondi := PackedFloat32Array()
@@ -105,12 +109,25 @@ func _nascondi() -> void:
 func _a_terra() -> void:
 	stato = Stato.A_TERRA
 	barchette.custom_aabb = AABB()
-	barchette.multimesh.visible_instance_count = -1
-	for i in _terra.size():
-		barchette.multimesh.set_instance_transform(i, _terra[i])
-	barchette.set_meta(&"trasformazioni", _terra.duplicate())
+	barchette.multimesh.visible_instance_count = _al_posto.size()
+	for i in _al_posto.size():
+		barchette.multimesh.set_instance_transform(i, _al_posto[i])
+	barchette.set_meta(&"trasformazioni", _al_posto.duplicate())
 	arancione.transform = _terra_arancione
-	_mostra(true)
+	arancione.visible = false
+	barchette.visible = not _al_posto.is_empty()
+
+
+## Il foglio [param i] di [param fogli] diventa la barca [param t].
+func _foglio_in_barca(fogli: MultiMeshInstance3D, i: int, foglio: Transform3D, t: Transform3D) -> void:
+	SalaDiPrima.togli_copia(fogli, i, foglio)
+	_al_posto.append(t)
+	if stato == Stato.A_TERRA:
+		var n := _al_posto.size()
+		barchette.multimesh.set_instance_transform(n - 1, t)
+		barchette.multimesh.visible_instance_count = n
+		(barchette.get_meta(&"trasformazioni") as Array).append(t)
+		barchette.visible = true
 
 
 ## L'acqua c'è: si cercano i posti dov'è fonda e libera, un po' per passo, e si mostrano tutte insieme quando nessuno guarda la piscina.
@@ -290,11 +307,16 @@ func _ready() -> void:
 	if not ACCESA:
 		return
 	var posti: Array[Transform3D] = []
+	var fogli := []                       # (di ogni posto: la MultiMesh dei fogli e quale copia)
 	for i in range(1, 5):
 		for n in get_parent().find_children("det_foglio_%d*" % i, "MultiMeshInstance3D", true, false):
-			for t: Transform3D in n.get_meta(&"trasformazioni", []):
-				posti.append(t)
-			(n as Node3D).visible = false
+			var tutti: Array = n.get_meta(&"trasformazioni", []).duplicate()
+			for k in tutti.size():
+				if k % 2 == 0:
+					posti.append(tutti[k])
+					fogli.append([n, k])
+				elif SalaDiPrima.oltre(tutti[k].origin):
+					SalaDiPrima.scambia(_ingombro(tutti[k]), SalaDiPrima.Tempo.PISCINA, SalaDiPrima.togli_copia.bind(n, k, tutti[k]))
 	if posti.is_empty():
 		return
 	var caso := RandomNumberGenerator.new()
@@ -310,6 +332,7 @@ func _ready() -> void:
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
 	var tr: Array[Transform3D] = []
+	var cambi := []
 	for i in posti.size():
 		var verso := PRUA.rotated(Vector3.UP, deg_to_rad(caso.randf_range(-STORTE, STORTE)))
 		if i == prima:
@@ -323,16 +346,20 @@ func _ready() -> void:
 			arancione.transform = t
 			_scala = t.basis.get_scale().x
 			add_child(arancione)
-		elif not NIENTE_QUI.any(func(q: Vector3) -> bool: return q.distance_to(t.origin) < 0.25):
+			continue
+		var ci_sta := not NIENTE_QUI.any(func(q: Vector3) -> bool: return q.distance_to(t.origin) < 0.25)
+		if ci_sta:
 			tr.append(t)
+		if SalaDiPrima.oltre(t.origin):
+			cambi.append([posti[i], _foglio_in_barca.bind(fogli[i][0], fogli[i][1], posti[i], t) if ci_sta
+					else SalaDiPrima.togli_copia.bind(fogli[i][0], fogli[i][1], posti[i])])
 	mm.instance_count = tr.size()
-	for i in tr.size():
-		mm.set_instance_transform(i, tr[i])
+	mm.visible_instance_count = 0
 	barchette = MultiMeshInstance3D.new()
 	barchette.name = "Flotta"
 	barchette.multimesh = mm
 	barchette.material_override = _carta(Color(0.74, 0.73, 0.68))
-	barchette.set_meta(&"trasformazioni", tr)
+	barchette.set_meta(&"trasformazioni", [] as Array[Transform3D])
 	barchette.visibility_range_end = 32.0
 	# (mai dinamica: larga quanto la sala, faceva ridisegnare al motore tutto il volume del rimbalzo da sei lati a ogni fotogramma,
 	# il 96% del fotogramma nel Vulkan software. Così il rimbalzo lo riceve e basta)
@@ -340,6 +367,13 @@ func _ready() -> void:
 	add_child(barchette)
 	_terra = tr
 	_terra_arancione = arancione.transform
+	_mostra(false)
+	for c: Array in cambi:
+		SalaDiPrima.scambia(_ingombro(c[0]), SalaDiPrima.Tempo.PISCINA, c[1])
+
+
+static func _ingombro(t: Transform3D) -> AABB:
+	return AABB(t.origin - Vector3(0.2, 0.05, 0.2), Vector3(0.4, 0.25, 0.4))
 
 
 static func _carta(tinta: Color) -> StandardMaterial3D:

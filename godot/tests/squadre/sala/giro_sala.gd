@@ -1,0 +1,181 @@
+extends Node
+## La sala dagli occhi di chi gioca, dal primo passo al blackout e al ritorno: si cammina davvero (senza disegnare) e ci si ferma ogni
+## [constant PASSO] metri per uno scatto. Accanto a ogni file stampa a che punto è SalaDiPrima e chi dorme ancora. Gira anche sulla 0.6.1
+## (lì SalaDiPrima non c'è): stesse camere, per metterle accanto.
+## Uso, su GitHub (tools/ci/scatti.txt): giro || squadre/sala/giro_sala.gd | {} luce,buio
+## Opzioni: preset=alto_smaa · passo=2.5 · da=0 a=99 (quali scatti) · disegni=14 (fotogrammi disegnati per scatto) · scala=1 (quella del 3D)
+## · respiro=no (al buio la cupola resta fra un respiro e l'altro: per misurare quanto è buia la stanza)
+## · ambiente=1 (quante volte la luce ambiente, al buio)
+## Una macchina di GitHub fa una decina di scatti nella sua ora: la passeggiata si divide in più righe con da= e a=.
+
+## [dove (piedi), che cosa guarda]: la strada di chi entra, gira attorno alla vasca, costeggia la piscina, scende, va dai bimbi.
+const LUCE := [
+	[Vector3(0.0, 0, 19.2), Vector3(0.0, 1.9, 10.0)], [Vector3(2.4, 0, 16.6), Vector3(0.0, 1.6, 11.0)], [Vector3(5.8, 0, 13.4), Vector3(1.0, 1.6, 6.0)],
+	[Vector3(6.6, 0, 9.0), Vector3(2.0, 1.4, -2.0)], [Vector3(8.0, 0, 4.4), Vector3(1.0, 0.5, -6.0)], [Vector3(8.2, 0, -2.0), Vector3(-4.0, 1.0, -8.0)],
+	[Vector3(8.2, 0, -8.6), Vector3(13.5, 3.2, -17.5)], [Vector3(3.0, -0.1, -12.6), Vector3(-1.0, -1.0, 1.5)], [Vector3(0.0, -0.9, -8.0), Vector3(0.0, -0.8, 4.0)],
+	[Vector3(1.0, -2.0, 0.0), Vector3(2.0, 3.0, -16.0)], [Vector3(-2.0, -0.4, -10.6), Vector3(0.0, 6.0, 4.0)], [Vector3(-8.4, 0, -12.6), Vector3(-14.0, 2.6, -18.0)],
+	[Vector3(-12.5, 0, -4.5), Vector3(-12.3, 3.4, -15.0)], [Vector3(-9.0, 0, 2.0), Vector3(0.0, 1.6, 11.0)], [Vector3(-8.6, 0, 9.0), Vector3(8.0, 2.4, 0.0)],
+]
+## Dalla serranda alla fossa, poi verso la spiaggia e il portone.
+const BUIO := [
+	[Vector3(-15.0, 0, 19.0), Vector3(-18.0, 0.8, 9.0)], [Vector3(-17.0, 0, 13.0), Vector3(-6.0, 2.4, 2.0)], [Vector3(-17.2, 0, 7.0), Vector3(-14.0, 1.2, -10.0)],
+	[Vector3(-17.0, 0, 0.0), Vector3(-13.6, 0.6, -9.0)], [Vector3(-16.2, 0, -5.6), Vector3(-13.6, -0.6, -8.0)], [Vector3(-8.4, 0, -12.6), Vector3(4.0, 3.0, 2.0)],
+	[Vector3(1.0, -0.1, -12.6), Vector3(6.0, 1.6, -22.0)], [Vector3(12.0, 0, -12.0), Vector3(19.8, 2.4, -15.0)], [Vector3(0.0, 0, 17.0), Vector3(0.0, 2.2, 4.0)],
+]
+const PASSO := 2.5
+
+var p: Player
+var livello: Node
+var _dove := ""
+var _n := 0
+var _o := {}
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _opz(nome: String, base: String) -> String:
+	return _o.get(nome, base)
+
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args().slice(1)
+	for a in args:
+		if "=" in a:
+			_o[a.get_slice("=", 0)] = a.get_slice("=", 1)
+	_dove = args[0] if args.size() > 0 else "user://giro_sala"
+	var quali := args[1].split(",") if args.size() > 1 and not "=" in args[1] else PackedStringArray(["luce", "buio"])
+	DirAccess.make_dir_recursive_absolute(_dove)
+	seed(1)
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	Grafica.applica_preset(_opz("preset", "alto_smaa").trim_suffix("_smaa"))
+	if _opz("preset", "alto_smaa").ends_with("_smaa"):
+		Grafica.imposta("antialiasing", 2)
+	Engine.set_meta(&"precarica_torre_spento", true)
+	get_viewport().scaling_3d_scale = float(_opz("scala", "1"))
+	RenderingServer.render_loop_enabled = false
+	livello = (load("res://scenes/sala_principale.tscn") as PackedScene).instantiate()
+	for via: NodePath in [^"Interni", ^"Risalita"]:
+		var n := livello.get_node_or_null(via)
+		if n:
+			n.get_parent().remove_child(n)
+			n.free()
+	get_tree().root.add_child(livello)
+	get_tree().current_scene = livello
+	await _passano(20)
+	get_tree().paused = false
+	if livello.get_node_or_null(^"SalaDiPrima") == null:
+		# (la 0.6.1 giocata: a nord della vasca la camera restava con l'aria degli interni, da cui si arriva; qui gli interni non ci sono)
+		var tecnici := livello.find_child("LuciTecnici", true, false)
+		if tecnici:
+			tecnici.set(&"_cam_env_prima", load("res://addons/grafica/interni/ambiente_interni.tres"))
+	p = GameState.player
+	for i in 400:
+		if p.input_enabled:
+			break
+		await get_tree().process_frame
+	var hud := p.get_node_or_null(^"HUD")
+	if hud:
+		hud.visible = false
+	for t in livello.find_children("*", "Tempesta", true, false):
+		(t as Tempesta).automatica = false
+	p.stand_eye_height = 1.7
+	p.set_physics_process(false)
+	var lamp := livello.get_node_or_null(^"Vasca/Sfarfallio")
+	if "luce" in quali:
+		await _cammina("luce", LUCE, func(i: int) -> void:
+			if i == 1 and lamp:
+				lamp.call(&"turn_on"))
+	if "buio" in quali:
+		# il blackout com'è nel gioco: chi gioca è di sotto, il lampo, poi il buio
+		_metti(Vector3(1.0, -9.0, 32.0), Vector3(1.0, -8.0, 40.0))
+		await _passano(30)
+		GameState.imposta_luci(GameState.Luci.FLASH)
+		await _passano(60)
+		GameState.imposta_luci(GameState.Luci.BLACKOUT)
+		await _passano(240)
+		var campana := livello.get_node_or_null(^"Gioco/Campana")
+		if campana and _opz("respiro", "si") == "no":
+			campana.call(&"comanda", &"fuori")
+		if _opz("ambiente", "1") != "1":
+			p.get_world_3d().environment.ambient_light_energy *= float(_opz("ambiente", "1"))
+		await _cammina("buio", BUIO)
+	print("GIRO: %d scatti in %s" % [_n, _dove])
+	get_tree().quit()
+
+
+func _metti(dove: Vector3, mira: Vector3) -> void:
+	var d := mira - (dove + Vector3.UP * p.stand_eye_height)
+	p.teleport(dove, atan2(-d.x, -d.z), atan2(d.y, Vector2(d.x, d.z).length()))
+
+
+func _cammina(nome: String, strada: Array, a_ogni := Callable()) -> void:
+	var passo := float(_opz("passo", str(PASSO)))
+	_metti(strada[0][0], strada[0][1])
+	await _passano(60)
+	await _scatta(nome)
+	for i in range(1, strada.size()):
+		if a_ogni.is_valid():
+			a_ogni.call(i)
+		var da: Vector3 = strada[i - 1][0]
+		var a: Vector3 = strada[i][0]
+		var tratti := maxi(1, roundi(da.distance_to(a) / passo))
+		for k in range(1, tratti + 1):
+			# (a passo d'uomo: 2,2 m al secondo, e lo sguardo gira intanto)
+			var quanti := maxi(1, roundi(da.distance_to(a) / tratti / 2.2 * 60.0))
+			for f in quanti:
+				var q := (k - 1 + (f + 1.0) / quanti) / tratti
+				_metti(da.lerp(a, q), (strada[i - 1][1] as Vector3).lerp(strada[i][1], smoothstep(0.0, 1.0, q)))
+				await get_tree().process_frame
+			await _scatta(nome)
+
+
+func _scatta(nome: String) -> void:
+	_n += 1
+	if _n < int(_opz("da", "0")) or _n > int(_opz("a", "999")):
+		return
+	RenderingServer.render_loop_enabled = true
+	for i in int(_opz("disegni", "14")):
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var file := "%s_%02d.jpg" % [nome, _n]
+	get_viewport().get_texture().get_image().save_jpg(_dove.path_join(file), 0.92)
+	RenderingServer.render_loop_enabled = false
+	var chi := livello.get_node_or_null(^"SalaDiPrima")
+	print("%s a %s, %.0f s, %s%s" % [file, p.global_position.snapped(Vector3.ONE * 0.1), Time.get_ticks_msec() / 1000.0,
+			String(chi.call(&"racconta")) + _tubi() if chi else "0.6.1",
+			_peso()])
+
+
+## Quanto costa questa vista: disegni e triangoli, quelli delle ombre rifatte in questo fotogramma, le lampade con l'ombra in vista, la memoria.
+func _peso() -> String:
+	var v := get_viewport().get_viewport_rid()
+	var n: Array = []
+	for tipo in [RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW]:
+		n.append(RenderingServer.viewport_get_render_info(v, tipo, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME))
+		n.append(RenderingServer.viewport_get_render_info(v, tipo, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1000)
+	var piani := get_viewport().get_camera_3d().get_frustum()
+	var lampade := [0, 0]
+	for l: Light3D in livello.find_children("*", "Light3D", true, false):
+		if not (l is OmniLight3D or l is SpotLight3D) or not l.is_visible_in_tree() or l.light_energy <= 0.0:
+			continue
+		var raggio := (l as OmniLight3D).omni_range if l is OmniLight3D else (l as SpotLight3D).spot_range
+		if piani.all(func(q: Plane) -> bool: return q.distance_to(l.global_position) < raggio):
+			lampade[0] += 1
+			lampade[1] += int(l.shadow_enabled)
+	return " · %d disegni, %d mila triangoli · ombre rifatte: %d disegni, %d mila · %d lampade in vista, %d con l'ombra · memoria video %d MB" \
+			% (n + lampade + [int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20])
+
+
+## Quante lampade di troppo devono ancora morire.
+func _tubi() -> String:
+	var r := livello.find_child("RegiaDellaSala", true, false)
+	return " · %d lampade da spegnere" % (r.get(&"_da_spegnere") as Array).size() if r and r.get(&"_da_spegnere") is Array else ""
+
+
+func _passano(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame

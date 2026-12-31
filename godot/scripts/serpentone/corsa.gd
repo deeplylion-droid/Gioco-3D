@@ -27,7 +27,6 @@ var _nero := 0.0
 var _nero_tieni := 0.0
 var _bianco := 0.0
 var _tempo := 0.0
-var _goccia := 0.0
 var _giocatore: Player
 var _calmo := false
 var _lampi := 1.0
@@ -76,7 +75,6 @@ func finisci() -> void:
 	if binario and binario.giunto.is_connected(_su_giunto):
 		binario.giunto.disconnect(_su_giunto)
 	binario = null
-	RegiaCamera.scia(0.0, 0.5)
 	stringi = 0.0
 	buio = 0.0
 
@@ -113,19 +111,12 @@ func _process(delta: float) -> void:
 	var k := smoothstep(V0, V1, v) if not _calmo else 0.0
 	_fov = lerpf(_fov, k, 1.0 - exp(-delta / (0.35 if k > _fov else 0.8) * 2.0))
 	_corsa = lerpf(_corsa, k, 1.0 - exp(-4.0 * delta))
-	if binario:
-		RegiaCamera.scia(_corsa, 0.0)
 	if _nero_tieni > 0.0:
 		_nero_tieni -= delta
 	else:
 		_nero = move_toward(_nero, 0.0, delta / 0.12)
 	_schiaffo *= exp(-2.6 * delta)
 	_bianco = move_toward(_bianco, 0.0, delta / 0.9)
-	if binario and v > 5.0:
-		_goccia += delta
-		if _goccia > 0.33:
-			_goccia = 0.0
-			GocceOcchi.bagna(1)
 	mat.set_shader_parameter(&"schiaffo", _schiaffo if _schiaffo > 0.01 else 0.0)
 	mat.set_shader_parameter(&"buio", buio)
 	mat.set_shader_parameter(&"nero", _nero)

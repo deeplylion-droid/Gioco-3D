@@ -208,6 +208,12 @@ func _disegna() -> void:
 		man.material_override = nera
 		man.transform = Transform3D(Basis(m, Vector3.UP, m.cross(Vector3.UP)) * Basis(Vector3.RIGHT, PI * 0.5), q + m * 0.075)
 		_pezzo(man)
+	# (sedili, fondo e maniglie: una mesh per gomma)
+	PezziVasca.unisci(corpo, ["Fondo", "Sedile", "Maniglia"], 60.0)
+	_parti.clear()
+	for c in corpo.get_children():
+		if c is MeshInstance3D:
+			_parti.append(c)
 	# la pelle sgonfia: un disco molle a pieghe, a pelo d'acqua
 	_pelle = MeshInstance3D.new()
 	_pelle.name = "PelleSgonfia"

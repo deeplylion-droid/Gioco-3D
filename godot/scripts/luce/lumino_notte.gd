@@ -87,6 +87,7 @@ func _ready() -> void:
 		RegiaLuce.ruolo(_luce, &"accento")
 		add_child(_luce)
 		var h := WaterHitbox.new()
+		h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 		var cs := CollisionShape3D.new()
 		var b := BoxShape3D.new()
 		b.size = Vector3(0.16, 0.16, 0.10)

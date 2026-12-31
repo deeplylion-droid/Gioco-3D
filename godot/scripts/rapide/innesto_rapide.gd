@@ -1,7 +1,7 @@
 class_name InnestoRapide
 extends Node3D
 ## Mette le rapide nella sala principale (innesti/sala/60_rapide_innesto.tscn, nell'origine della sala): la porta tiepida sul
-## pianerottolo L1 con la riga d'oro sotto, l'uscita sul pianerottolo T, la paratia che chiude la rampa F2, e la zona fra le due.
+## pianerottolo L1 con la riga rossa sotto, l'uscita sul pianerottolo T, la paratia che chiude la rampa F2, e la zona fra le due.
 ## - I file si caricano nel thread dal risveglio in poi (checkpoint 70), la zona si costruisce un pezzo per fotogramma, nascosta;
 ##   AttesaZone [constant ZONA] dice quando è pronta: la aspettano la porta della sala pompe e quella di L1.
 ## - Ripartendo da un checkpoint da 70 a 87 c'è subito, dietro lo schermo di caricamento.
@@ -45,6 +45,7 @@ static func risorse() -> PackedStringArray:
 		out.append("res://assets/fiume_lento/texture/%s.jpg" % k)
 	for m in MODELLI:
 		out.append(GIUNGLA % m)
+	out.append("res://assets/enigma_acquari/lampada_gabbia.glb")      # (la gabbia della sala: quasi sempre è già in memoria)
 	for f in ResourceLoader.list_directory("res://assets/rapide/shader/"):
 		if f.ends_with(".gdshader"):
 			out.append("res://assets/rapide/shader/" + f)
@@ -190,12 +191,12 @@ func _scatola(padre: Node, misura: Vector3, pos: Vector3, mat: Material, nome: S
 	return mi
 
 
-## La luce che esce da sotto la porta: una lama arancione sul pavimento del pianerottolo.
+## La luce che esce da sotto la porta: una riga rossa sul pavimento del pianerottolo. Di là c'è una brace accesa.
 func _riga_d_oro(accesa: bool) -> void:
 	if _riga.is_empty():
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.albedo_color = Color(1.9, 0.72, 0.12)
+		m.albedo_color = Color(0.95, 0.15, 0.02)
 		var q := MeshInstance3D.new()
 		var b := BoxMesh.new()
 		b.size = Vector3(0.012, 0.022, PORTA.x - 0.14)
@@ -207,8 +208,8 @@ func _riga_d_oro(accesa: bool) -> void:
 		add_child(q)
 		var o := OmniLight3D.new()
 		o.name = "LuceRigaDOro"
-		o.light_color = Color(1.0, 0.56, 0.18)
-		o.light_energy = 1.1
+		o.light_color = Color(1.0, 0.19, 0.04)
+		o.light_energy = 0.6
 		o.omni_range = 2.2
 		o.omni_attenuation = 1.6
 		o.position = L1 + Vector3(-0.22, 0.05, 0)

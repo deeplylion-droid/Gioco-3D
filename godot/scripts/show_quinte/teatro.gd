@@ -82,6 +82,16 @@ func costruisci() -> void:
 	telo.name = "Telo"
 	telo.position = Vector3(0, 0, TELO_Z)
 	add_child(telo)
+	_emergenza()
+
+
+## Le due rosse d'emergenza che in un teatro restano sempre accese: una sulla corsia, dalla parte dove si deve andare, una dietro le ultime
+## seggioline (i numeri sono quelli delle rosse della sala). Non toccano la stoffa: sul telo c'è un colore per volta, ed è quello della scena.
+func _emergenza() -> void:
+	for q: Array in [["RossaCorsia", Vector3(X, PLATEA + 2.35, 5.9), Vector3.LEFT], ["RossaUltimaFila", Vector3(-X, PLATEA + 2.35, 11.7), Vector3.RIGHT]]:
+		var l := PezziShow.rossa(self, q[0], q[1], q[2], 5.5, 7.0, 1.2)
+		l.light_color = Color(1.0, 0.035, 0.02)
+		Strati.maschera_luce(l, 0xFFFFF & ~TeloOmbre.STRATO_TELO)
 
 
 func _struttura() -> void:
@@ -229,7 +239,15 @@ func accendi_lampadine(da: float, a: float, quanto: float, resto := 0.0) -> void
 		_volute[i] = quanto if s >= da and s <= a else resto
 
 
+var _specchio: Node
+
+
 func _process(delta: float) -> void:
+	# (lo specchio della fossa: le ombre sul telo sì, una seconda nebbia no)
+	var s: Node = acqua.get(&"_planar") if acqua else null
+	if s and s != _specchio:
+		_specchio = s
+		s.camera.environment.volumetric_fog_enabled = false
 	if grancassa:
 		_gt += delta
 		_colpo -= delta
@@ -248,7 +266,8 @@ func _process(delta: float) -> void:
 
 func _palco_e_retro() -> void:
 	var p := PezziShow.new()
-	var legno := PezziShow.assi()
+	# (un velo d'acqua sulle assi del palco: il telo acceso si vede due volte)
+	var legno := PezziShow.bagnato("assi_palco", PezziShow.TI + "legno_panca", Color(1.0, 0.92, 0.82), 1.6, 0.74, 0.8)
 	# il palco: assi lungo x, da muro a muro, dal telo al bordo
 	var n := 9
 	for i in n:
@@ -374,11 +393,67 @@ func _platea() -> void:
 	for t in seggioline:
 		_seggiolina(q, t)
 	q.chiudi(self, "Seggioline")
+	# (la prima fila a destra e l'ultima a sinistra: sulle altre c'è chi ci sta seduto)
+	_nylon(5, 5, "NylonDavanti")
+	_nylon(20, 5, "NylonDietro")
+
+
+## Un telo di nylon buttato sulle seggioline da [param prima] in poi, com'erano quando hanno chiuso: poggia sulle spalliere e sull'orlo dei
+## sedili, fra una e l'altra cala, davanti e dietro pende a un palmo da terra.
+func _nylon(prima: int, quante: int, nome: String) -> void:
+	# il profilo su una seggiolina, dall'orlo davanti a quello dietro (z, y): poggia sull'orlo del sedile (0,311) e in cima ai due montanti
+	# (0,58), a un millimetro e mezzo dal legno
+	var prof: Array[Vector2] = [Vector2(-0.200, 0.07), Vector2(-0.166, 0.20), Vector2(-0.1515, 0.3125), Vector2(-0.03, 0.426), Vector2(0.07, 0.520), Vector2(0.135, 0.5815),
+			Vector2(0.170, 0.5815), Vector2(0.1735, 0.44), Vector2(0.192, 0.27), Vector2(0.225, 0.12)]
+	var colonne: Array[PackedVector3Array] = []
+	var caso := RandomNumberGenerator.new()
+	caso.seed = prima + 3
+	for k in quante:
+		var t := seggioline[prima + k]
+		for a: float in ([-0.26, -0.165, 0.0, 0.165] if k == 0 else [-0.165, 0.0, 0.165] if k < quante - 1 else [-0.165, 0.0, 0.165, 0.26]):
+			var c := PackedVector3Array()
+			var fuori := absf(a) > 0.2
+			for q: Vector2 in prof:
+				c.append(t * Vector3(a, maxf(q.y - (0.10 + q.y * 0.35 if fuori else 0.0), 0.03), q.x))
+			colonne.append(c)
+		if k == quante - 1:
+			break
+		# fra una seggiolina e l'altra il telo cala, con una piega che va dove vuole
+		var u := seggioline[prima + k + 1]
+		var giu := caso.randf_range(0.07, 0.15)
+		for f: float in [0.2, 0.5, 0.8]:
+			var c := PackedVector3Array()
+			for i in prof.size():
+				var q := prof[i]
+				var p := (t * Vector3(0.165, q.y, q.x)).lerp(u * Vector3(-0.165, q.y, q.x), f)
+				p.y = maxf(p.y - giu * sin(PI * f) * (q.y / 0.6), PLATEA + 0.03)
+				p.z += 0.025 * sin(f * 9.0 + i * 0.7 + prima)
+				c.append(p)
+			colonne.append(c)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for x in colonne.size():
+		for y in prof.size():
+			st.set_uv(Vector2(colonne[x][y].x, y * 0.12))
+			st.add_vertex(colonne[x][y])
+	for x in colonne.size() - 1:
+		for y in prof.size() - 1:
+			var i := x * prof.size() + y
+			for j: int in [i, i + prof.size(), i + 1, i + 1, i + prof.size(), i + prof.size() + 1]:
+				st.add_index(j)
+	st.generate_normals()
+	st.generate_tangents()
+	var mi := MeshInstance3D.new()
+	mi.name = nome
+	mi.mesh = st.commit()
+	mi.material_override = PezziShow.nylon()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
 
 
 ## Una seggiolina di legno da asilo: sedile a trenta centimetri, schienale tondo.
 func _seggiolina(p: PezziShow, t: Transform3D) -> void:
-	var rosso := PezziShow.materiale("seggiolina", PezziShow.TI + "legno_panca", Color(0.62, 0.13, 0.09), 0.9, 0.6)
+	var rosso := PezziShow.materiale("seggiolina", PezziShow.TI + "legno_panca", Color(1.0, 0.36, 0.28), 0.9, 0.5)
 	p.box(Vector3(0.32, 0.022, 0.30), t * Transform3D(Basis.IDENTITY, Vector3(0, 0.30, 0)), rosso, &"")
 	for a: float in [-1.0, 1.0]:
 		p.tubo(t * Vector3(a * 0.135, 0, -0.125), t * Vector3(a * 0.125, 0.30, -0.11), 0.013, rosso, 6)

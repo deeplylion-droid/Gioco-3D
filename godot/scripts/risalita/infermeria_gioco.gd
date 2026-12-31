@@ -80,7 +80,6 @@ var orsetto: Node3D
 var tenda: Node3D
 var lenzuolo: Node3D
 var orecchio: OrecchioInfermeria
-var ricovero: RicoveroInfermeria
 var turno: TurnoInfermeria
 
 var _collisioni: StaticBody3D
@@ -165,10 +164,6 @@ func _costruisci() -> void:
 			orecchio.name = "Orecchio"
 			add_child(orecchio)
 			orecchio.costruisci(self, sala_attesa)
-		ricovero = RicoveroInfermeria.new()
-		ricovero.name = "Ricovero"
-		add_child(ricovero)
-		ricovero.infermeria = self
 		if TurnoInfermeria.attivo:
 			turno = TurnoInfermeria.new()
 			turno.name = "Turno"

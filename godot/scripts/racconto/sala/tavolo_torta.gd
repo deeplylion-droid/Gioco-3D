@@ -2,6 +2,7 @@ extends Node3D
 ## La torta di sale nella sala (innesto): un tavolino basso da bambini, tondo, contro il muro sud, fuori dalla strada. Una tovaglia di carta,
 ## cinque piattini, uno solo sporco: quello con la balena. Senza sedie: niente posti in più.
 ## La prima volta che ci si avvicina una candelina si spegne da sola. Poi, ogni volta che si torna, ne manca un'altra; cinque in tutto.
+## Prima del blackout non c'è (SalaDiPrima).
 
 const DOVE := Vector3(-9.0, 0.0, 19.0)
 const RAGGIO := 0.46
@@ -49,6 +50,7 @@ func _ready() -> void:
 	torta = TortaDiSale.nuova()
 	torta.position.y = PIANO
 	add_child(torta)
+	SalaDiPrima.nascondi([self], SalaDiPrima.Tempo.BUIO)
 
 
 func _physics_process(delta: float) -> void:

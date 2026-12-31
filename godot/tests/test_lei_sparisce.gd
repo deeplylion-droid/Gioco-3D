@@ -100,18 +100,6 @@ func _run() -> void:
 	await _passi(60 * 4)
 	check(not is_instance_valid(s) or s.is_queued_for_deletion(), "si chiude da sola")
 
-	print("La presa")
-	_a.affiora(_u, _p.global_position)
-	await _passi(30)
-	var m := MorteLei.new()
-	add_child(m)
-	m.comincia(AcquaDiLei._lei, _p.camera.global_transform, &"fila")
-	m.passo(0.5)
-	_porta_via()
-	check(m.passo(1.0).origin.is_finite(), "la camera resta dov'è")
-	m.free()
-	await _passi(30)
-
 	print("La mente")
 	var b := _acqua(5.0)
 	var fuori := Marker3D.new()

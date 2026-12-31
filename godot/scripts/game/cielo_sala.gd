@@ -5,6 +5,7 @@ extends Node3D
 ## turchese scende sulla fossa. In alto (mai sotto 3,3 m dove si cammina), senza scale. Dopo il blackout ci scorre l'acqua
 ## di lei: [method luce_nel_rosso] e [method luce_nel_turchese] la fanno passare dentro la plastica.
 ## Una palma è caduta di traverso sul bordo della piscina; dopo il blackout è di nuovo in piedi (ordine.gd).
+## Chi entra non li vede: compaiono dalla piscina in poi, uno alla volta, quando non sono inquadrati (SalaDiPrima).
 ## Tutto da qui e non nel GLB della sala, che lo usa anche lo spot VHS. Indietro: [member attivo] falso.
 
 const VENE := preload("res://assets/ambiente/sala/sala_vene.glb")
@@ -62,8 +63,12 @@ func _vene() -> void:
 	add_child(v)
 	m_rosso = _pelle(v.find_child("sala_vena_rossa", true, false), Color(0.62, 0.045, 0.035), R_ROSSO)
 	m_turchese = _pelle(v.find_child("sala_vena_turchese", true, false), Color(0.02, 0.36, 0.37), R_TURCHESE)
-	_collisione(curva_rossa, R_ROSSO, &"rosso")
-	_collisione(curva_turchese, R_TURCHESE, &"turchese")
+	for t: Array in [["sala_vena_rossa", curva_rossa, R_ROSSO, &"rosso"], ["sala_vena_turchese", curva_turchese, R_TURCHESE, &"turchese"]]:
+		var c := t[1] as Curve3D
+		var punti := PackedVector3Array()
+		for i in 13:
+			punti.append(c.sample_baked(c.get_baked_length() * i / 12.0))
+		SalaDiPrima.nascondi([v.find_child(t[0], true, false), _collisione(c, t[2], t[3])], SalaDiPrima.Tempo.PISCINA, punti, t[2])
 
 
 func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:
@@ -77,9 +82,9 @@ func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:
 
 
 ## Capsule da due metri lungo il tubo: il getto ci batte contro.
-func _collisione(c: Curve3D, raggio: float, tubo: StringName) -> void:
+func _collisione(c: Curve3D, raggio: float, tubo: StringName) -> StaticBody3D:
 	var corpo := StaticBody3D.new()
-	corpo.set_meta(Materie.META, &"scivolo")   # il getto ci suona da plastica cava, non da piastrella
+	corpo.set_meta(&"superficie", &"scivolo")   # il getto ci suona da plastica cava, non da piastrella
 	corpo.set_meta(&"tubo", tubo)   # chi ci spara può sentirsi rispondere (ArrivaDalloScivolo)
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
@@ -95,6 +100,7 @@ func _collisione(c: Curve3D, raggio: float, tubo: StringName) -> void:
 		f.transform = Transform3D(Basis(Quaternion(Vector3.UP, (b - a).normalized())), (a + b) * 0.5)
 		corpo.add_child(f)
 	add_child(corpo)
+	return corpo
 
 
 func _palme() -> void:
@@ -141,6 +147,7 @@ func _palma(nome: String, mesh: Mesh, m: Material, dove: Transform3D, dritta: bo
 	mi.add_child(corpo)
 	if not dritta:
 		mi.set_meta(&"caduta", true)
+	SalaDiPrima.nascondi([mi], SalaDiPrima.Tempo.PISCINA)
 	return mi
 
 

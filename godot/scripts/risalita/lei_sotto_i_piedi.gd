@@ -109,7 +109,6 @@ func _entra(q: Vector3) -> void:
 	if labirinto.lei:
 		labirinto.lei.lascia()
 		labirinto.lei.abilitata = false
-	Lei.occupato(&"labirinto", true)
 	_t_dentro = 0.0
 	_colpi = 0
 	Audio.silenzio(SILENZIO)
@@ -138,7 +137,6 @@ func _esce() -> void:
 	AcquaDiLei.fai_brillare(_luce, false)
 	if labirinto.lei:
 		labirinto.lei.abilitata = true
-	Lei.occupato(&"labirinto", false)
 
 
 func _onda() -> float:
@@ -166,8 +164,3 @@ func metti(_delta: float) -> void:
 	_luce.position = Vector3(_x + 0.42, LabirintoCieli.PELO + 0.10 - 0.8 * (1.0 - k), _z + 0.12)      # (di fianco al viso, un palmo sopra il pelo)
 	_luce.light_energy = 2.8 * k
 	AcquaDiLei.fai_brillare(_luce, true, labirinto.to_global(Vector3(0, LabirintoCieli.PELO, 0)).y)
-
-
-func _exit_tree() -> void:
-	if _in_scena:
-		Lei.occupato(&"labirinto", false)

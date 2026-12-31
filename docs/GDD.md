@@ -1053,3 +1053,16 @@ L'autore ha provato la 0.8.x e il 26 dicembre l'ha bocciata: «hai fatto un casi
 - «L'ottimizzazione adesso è terribile, lagga tantissimo»: ogni zona pesa al più il 10% in più della stessa zona nella 0.6.1, e il caricamento non è più lungo.
 - Lo squalo: «dovevi creare uno scheletro epico per quello squalo e animarlo benissimo». Prima si vede in video, poi entra nel gioco.
 - Si resta su Godot («Allora tieni Godot»).
+
+**Come sono venute le stanze (31 dicembre).**
+- **Interni**: dal risveglio alla sala l'aria è quella dei locali tecnici (cielo nero, luce ambiente quasi a zero, esposizione 1,4), com'era giocando nella 0.6.1. Il corridoio nuovo ha le rosse di allora; durante la scena dello squalo ci sono solo le otto luci rosse e il viola della 0.6.1, poi sfumano in tre secondi e mezzo.
+- **Cabine**: si entra dalla porta stagna e si torna indietro da lì. Si caricano solo quando la porta si apre.
+- **Sala in due età**: chi entra vede quella della 0.6.1. Superata la vasca centrale compaiono, mai inquadrate, le cose nuove di piscina e area bimbi, e i neon si spengono uno alla volta alle spalle, a partire da quelli che non si guardano. Dal blackout è tutta quella nuova.
+- **Rapide col sole**: un tramonto che muore, che accende quello che ha davanti e lascia il resto in sagoma. Una lampada rossa o a gabbia ogni 12-15 metri, sul punto dove si va.
+- **Rapide, caduto il sole**: nero, il vulcano batte, un filo di freddo dal boccaporto. Dalla terrazza il faro caduto prova a ripartire circa ogni mezzo minuto: un secondo di rosso e si vede tutto. Mai più di tre colpi di luce al secondo; con «riduci i lampi» la luce sale e scende piano.
+- **Stazione**: una pozza di luce sola sotto la lanterna, una lampada morta, pavimento bagnato e ruggine. Il freddo viene dal mare.
+- **La lancia**: aspetto, gesto e getto della 0.6.1; della 0.8 resta la mira, che va dove si guarda.
+- **Il finale** è quello del 15 novembre: il nuovo usava le mani e la foto dell'inizio, che non ci sono più. Resta in git.
+- **Lei** ha di nuovo l'aspetto approvato a ottobre (capelli, occhio, campana, nastri), sulle ossa e coi gesti nuovi. Nelle zone nuove il petto è sempre coperto.
+- **Le ombre più vere** sono state provate e tolte: non si notavano, e sulle sbarre sottili facevano il bordo seghettato.
+
