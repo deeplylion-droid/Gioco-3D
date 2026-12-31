@@ -421,12 +421,16 @@ func _tunnel() -> void:
 			await get_tree().create_timer(0.55, false).timeout)
 
 
+## (ColpoBussa e StazioneTunnel non si nominano: si portavano dietro tutto il tunnel, 16.000 righe compilate prima di aprire la sala)
+const COLPO_BUSSA := "res://scripts/regia/colpo_bussa.gd"
+
+
 ## Colpo 10, nella stazione: il tunnel si costruisce a pezzi, si aspetta che ci sia.
 func _bussa() -> void:
 	for i in 60:
 		var st = casa.get(&"stazione")
-		if st is StazioneTunnel:
-			var c := ColpoBussa.new()
+		if st is Node3D and st.has_signal(&"chiusa_dentro"):
+			var c: Node = (load(COLPO_BUSSA) as GDScript).new()
 			c.name = "Colpo10Bussa"
 			c.stazione = st
 			add_child(c)

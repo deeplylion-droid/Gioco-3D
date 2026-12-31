@@ -1,5 +1,5 @@
 #!/bin/bash
-# robustezza.sh <thread del pool> <nuova|continua|f9> <quante> [dal giro]: tante partite di chi ha fretta, ognuna da un processo nuovo, senza schermo
+# robustezza.sh <thread del pool> <nuova|corsa|continua|f9> <quante> [dal giro]: tante partite di chi ha fretta, ognuna da un processo nuovo, senza schermo
 # e coi thread di chi gioca (la CI ne ha 4, e certi blocchi con 4 non esistono: docs/tecnico/thread/LEGGIMI.md). Stampa i tempi e il peggiore; chi non
 # arriva in LIMITE secondi è un blocco: si dice dove stavano i suoi thread, e alla fine si esce con 1.
 set -u; FILI=$1; COSA=$2; QUANTE=$3; DAL=${4:-1}; LIMITE=${LIMITE:-180}
@@ -28,8 +28,10 @@ for ((k = DAL; k < DAL + QUANTE; k++)); do
   else
     male=$((male + 1)); echo "  FALLITO $k: esce $e dopo $(($(date +%s) - t0)) s"; tail -25 "$f" | sed 's/^/        /'
   fi
+  # (chi è arrivato a una porta prima della sua zona)
+  grep -h '^AttesaZone: .* pronta dopo' "$f" | sed 's/^/        /'
   # (gli errori degli script contano: una partita che arriva con un pezzo rotto non è riuscita)
-  if grep -q 'SCRIPT ERROR\|ERROR: BUG' "$f"; then male=$((male + 1)); echo "  FALLITO $k: errori"; grep -m5 -A2 'SCRIPT ERROR\|ERROR: BUG' "$f" | sed 's/^/        /'; fi
+  if grep -q 'SCRIPT ERROR\|ERROR: BUG\|  FALLITO' "$f"; then male=$((male + 1)); echo "  FALLITO $k: errori"; grep -m5 -A2 'SCRIPT ERROR\|ERROR: BUG\|  FALLITO' "$f" | sed 's/^/        /'; fi
   rm -rf "$dati"
 done
 ordina() { printf '%s\n' "$@" | sort -n; }

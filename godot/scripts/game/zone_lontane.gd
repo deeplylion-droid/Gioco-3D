@@ -13,6 +13,7 @@ const FILE: Array[String] = [
 	"res://scenes/show_quinte/quinte_show.tscn", "res://scenes/show/vasca_show.tscn",
 	"res://scenes/sala/torre/sala_torre.tscn", "res://scripts/game/sala_inseguimento.gd",
 	"res://scenes/sala/sottomarino/sala_sottomarino.tscn", "res://scripts/environment/forme_tunnel.gd",
+	"res://scripts/regia/colpo_bussa.gd",
 ]
 ## Gli innesti che queste zone montano.
 const INNESTI: Array[StringName] = [&"fiume", &"infermeria", &"pozze", &"torre", &"condotte", &"tunnel"]
