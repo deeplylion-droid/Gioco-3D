@@ -12,7 +12,7 @@ extends Node
 ## Una lampada è morta o si è riaccesa (spegni_fila, riaccendi_fila): l'audio ci mette il relè.
 signal lampada_spenta(luce: Node3D, dove: Vector3)
 signal lampada_accesa(luce: Node3D, dove: Vector3)
-## (non parte più: la guardano ancora LookInterni e LuciSala)
+## (non parte più: la guarda ancora LuciSala)
 @warning_ignore("unused_signal")
 signal attiva_cambiata(si: bool)
 
@@ -299,28 +299,6 @@ func _conta_luci(delta: float, pos: Vector3) -> void:
 		sfoltisci(gi)
 
 
-# --- Finché le altre squadre non tolgono le loro chiamate ------------------------------------------
-# (rapide: imposta_stato, zona; apertura: fissa, libera, scheda; Percezione: imposta_fattore, scheda. Non fanno più niente.)
+# --- Finché la sala non toglie le sue chiamate ----------------------------------------------------
 
 var attiva := true
-var zona: StringName = &""
-
-
-func imposta_stato(_quale: StringName, _nuovo: StringName, _durata := -1.0) -> void:
-	pass
-
-
-func fissa(_quale: Resource, _durata := 0.0) -> void:
-	pass
-
-
-func libera(_durata := 0.0) -> void:
-	pass
-
-
-func scheda() -> SchedaLuce:
-	return null
-
-
-func imposta_fattore(_nome: StringName, _valore: float) -> void:
-	pass
