@@ -1,0 +1,80 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+--- chi entra
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+  ok  la sala è quella di sempre (PRIMA, 96 cose piccole da cambiare, dormono: sala_vena_rossa fino a PISCINA, sala_vena_turchese fino a PISCINA, palma_0 fino a PISCINA, palma_1 fino a PISCINA, palma_2 fino a PISCINA, palma_3 fino a PISCINA, palma_caduta fino a PISCINA, 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO, Lumino32 fino a BUIO, Lumino33 fino a BUIO, Lumino34 fino a BUIO, Lumino35 fino a BUIO, Lumino36 fino a BUIO, Lumino37 fino a BUIO)
+  ok  dormono palme e scivoli fino alla piscina (sala_vena_rossa, @StaticBody3D@338, sala_vena_turchese, @StaticBody3D@349, palma_0, palma_1, palma_2, palma_3, palma_caduta), lumini e torta fino al buio (31_racconto_torta, Lumino30, Lumino31, Lumino32, Lumino33, Lumino34, Lumino35, Lumino36, Lumino37)
+  ok  i 18 nodi che dormono non pesano []
+  ok  i 29 tubi e le 20 rosse sono accesi (29 e 20)
+  ok  e i loro vetri ([29, 20])
+  ok  muore una lampada ogni 2-5 secondi, e ci mette 1,8
+  ok  i muri hanno i materiali di sempre (0 superfici nuove su 129)
+  ok  non piove, e i teli non pendono
+  ok  96 cartacce della piscina e dei bimbi aspettano, e nessun foglio è una barca
+  ok  la luna è quella di sempre, ferma (0.30)
+--- camminando oltre la vasca
+  ok  prima della vasca non cambia niente
+  ok  superata la vasca comincia la piscina
+  ok  palme e scivoli hanno preso posto (palma_2, palma_3, palma_1, sala_vena_rossa, @StaticBody3D@338, sala_vena_turchese, @StaticBody3D@349, palma_0, palma_caduta; PISCINA, 0 cose piccole da cambiare, dormono: 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO,)
+  ok  niente è comparso mentre era inquadrato []
+  ok  e adesso hanno i loro corpi
+  ok  lo scivolo rosso non toglie la luna a chi aspira sul bordo (0, 0)
+  ok  i 9 nodi che dormono non pesano []
+  ok  una nuvola ha coperto la luna, ed è tornata da un'altra parte (minimo 0.00, adesso 1.48)
+  ok  piove dai buchi della cupola (1.00)
+  ok  e i fogli della piscina sono barche (28; ne mancano 0)
+  ok  i muri sono ancora quelli di sempre (0 superfici nuove)
+  ok  restano quattro tubi e cinque rosse (4 e 5, vetri [4, 5])
+  ok  le altre 40 sono morte una alla volta (40, 0 insieme)
+  ok  nessuna mentre era inquadrata []
+--- il blackout, da sotto
+  ok  nel lampo non cambia ancora niente
+  ok  al buio non dorme più niente (BUIO, 0 cose piccole da cambiare, dormono: )
+  ok  lumini e torta sono al loro posto
+  ok  i muri sono quelli nuovi (52 superfici su 130; le altre sono vetri, insegne e oggetti)
+  ok  tubi e rosse di prima sono morti, tranne sulle uscite (0 e 5, vetri [0, 5])
+  ok  lo scivolo rosso fa ombra, anche alla luna (1, 1)
+  ok  otto rosse basse fanno le sagome (8)
+  ok  piove, e dietro gli oblò c'è il mare
+--- ripartire
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+  ok  dalla statua: la sala di sempre (PRIMA, 96 cose piccole da cambiare, dormono: sala_vena_rossa fino a PISCINA, sala_vena_turchese fino a PISCINA, palma_0 fino a PISCINA, palma_1 fino a PISCINA, palma_2 fino a PISCINA, palma_3 fino a PISCINA, palma_caduta fino a PISCINA, 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO, Lumino32 fino a BUIO, Lumino33 fino a BUIO, Lumino34 fino a BUIO, Lumino35 fino a BUIO, Lumino36 fino a BUIO, Lumino37 fino a BUIO)
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+  ok  dalla spiaggia: la piscina nuova c'è già (PISCINA, 0 cose piccole da cambiare, dormono: Fascio fino a BUIO, 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO, Lumino32 fino a BUIO, Lumino33 fino a BUIO, Lumino34 fino a BUIO, Lumino35 fino a BUIO, Lumino36 fino a BUIO, Lumino37 fino a BUIO)
+  ok  coi fogli già barche (28)
+  ok  con le lampade di troppo già spente (4 tubi e 5 rosse), i muri di sempre, e piove già
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+  ok  dal fondo della piscina: lo stesso
+  ok  dalla sala pompe, prima del blackout: lo stesso
+  ok  al buio non dorme più niente (BUIO, 0 cose piccole da cambiare, dormono: )
+  ok  lumini e torta sono al loro posto
+  ok  i muri sono quelli nuovi (52 superfici su 130; le altre sono vetri, insegne e oggetti)
+  ok  tubi e rosse di prima sono morti, tranne sulle uscite (0 e 5, vetri [0, 5])
+  ok  lo scivolo rosso fa ombra, anche alla luna (1, 1)
+  ok  otto rosse basse fanno le sagome (8)
+  ok  piove, e dietro gli oblò c'è il mare
+RISULTATO: 45 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 618 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    la regia entra da sola nella sala
+Eventi
+  ok    le stanze di prima tacciono 
+  ok    7 eventi al loro posto 
+  ok    tutti nel catalogo 
+  ok    spogliatoi_annusa parte
+  ok    sala_orsacchiotto parte
+  ok    sala_secchio parte
+  ok    sala_vasca_respira parte
+  ok    onde_pala parte
+  ok    onde_corre_nel_tubo parte
+  ok    sala_pompe_bolle parte
+Colpo 2: si è girata
+  ok    guardandola non si gira
+  ok    gli occhi in basso: si è girata
+  ok    e tutto tace
+  ok    si accende il lampeggiante (attivo true, visto true, stato 2, lei false, legge false, fill 0.0000)
+  ok    sotto i tuoi occhi non si muove più
+  ok    nel pozzo torna com'era
+Colpo 6: un passo in più
+  ok    c'è
+  ok    fermata 1: 1 passi in più
+  ok    fermata 2: 2 passi in più
+  ok    fermata 3: 0 passi in più
+  ok    poi uno da sopra
+Colpo 3: CAM 3
+  ok    c'è
+  angolo (2.729503, -5.795373, 47.657) guarda (-1.35, -9.05, 42.93)
+  ok    la telecamera di carta è lontana dalle insegne, e fra lei e te non c'è niente
+  ok    il tuo corpo e il bambino non li vedi con i tuoi occhi (5 mesh)
+  ok    la telecamera sì
+Colpo 8: sei paia di piedi
+  ok    a serranda chiusa sono già in fila
+  ok    sale piano (0.26 m)
+  ok    si inceppa a 60 cm
+  ok    poi nessuno: sei file di impronte
+  ok    e la serranda si apre come sempre
+Colpo 9: l'occhio nella lente
+  ok    c'è
+  ok    aspirando il punto diventa un occhio che riempie il vetro
+  ok    un passo di lato e non c'è più: una lucina va sotto, laggiù
+  ok    e si spegne
+  ok    sopra la soglia no
+  ok    aspirando sotto la soglia parte da solo
+  ok    chi smette di aspirare lo ferma
+L'acqua ricorda
+  ok    finché lei c'è la piscina resta vuota
+  ok    mentre la guardi non si riempie
+  ok    di spalle: è di nuovo piena
+  ok    e ci resta
+  ok    a meno di tre minuti da un'altra meraviglia no
+  ok    la guardi dalla spiaggia: comincia
+  ok    prima due secondi di niente
+  ok    l'onda passa
+  ok    intanto il Regista non concede niente
+  ok    finisce in 8.7 s
+  ok    poi si resta in silenzio
+  ok    e il gioco riprende
+  ok    una volta sola, e la grande onda aspetta tre minuti
+  ok    poi tocca all'onda
+RISULTATO: 52 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde

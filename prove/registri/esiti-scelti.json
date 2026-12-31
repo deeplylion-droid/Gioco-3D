@@ -1,0 +1,56 @@
+[
+ {
+  "nome": "Il Regista: i colpi e gli eventi dell'atto I",
+  "id": "3da48d8219",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 30.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La campana e la soglia della sala",
+  "id": "1da2eb629f",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 2.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Ha riordinato: la sala dopo il blackout",
+  "id": "7ba078cd02",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 7.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La sala dopo il blackout: ha la sua aria e nessun'altra, e dalla catasta di sdraio si esce sempre",
+  "id": "810c4328e9",
+  "da": "godot/tests/squadre/sala/test_dopo_il_blackout.gd",
+  "secondi": 17.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La sala a due età: chi entra vede quella di sempre, il nuovo arriva senza farsi vedere",
+  "id": "2448a80028",
+  "da": "godot/tests/squadre/sala/test_due_eta.gd",
+  "secondi": 18.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 15.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
