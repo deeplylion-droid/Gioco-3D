@@ -632,8 +632,8 @@ func luce_scena() -> float:
 
 
 ## La luce su di lui in ogni lampo: quanto è forte (più lontano, più forte) e dov'è, dalla sua testa (a destra di chi guarda, in alto da terra,
-## verso chi guarda). Nel terzo lui è sopra: dall'alto si vedeva solo il mento, da più in basso si accendono i denti e l'occhio (31 dicembre).
-const LAMPO_SU_DI_LUI := [[7.0, Vector3(0.0, 2.3, 1.3)], [3.0, Vector3(0.0, 2.3, 1.3)], [1.8, Vector3(0.8, 1.1, 1.1)]]
+## verso chi guarda). Nel terzo lui è sopra: dall'alto si vedeva solo il mento, dal basso (come la darebbe il pavimento bagnato) si accendono i denti e l'occhio (31 dicembre).
+const LAMPO_SU_DI_LUI := [[7.0, Vector3(0.0, 2.3, 1.3)], [3.0, Vector3(0.0, 2.3, 1.3)], [1.6, Vector3(0.6, 0.4, 0.9)]]
 
 
 func _luci_del_buio() -> void:
