@@ -159,3 +159,19 @@ Succede solo dove il pool fa due caricamenti insieme: i posti a bassa priorità 
 Con un compilatore solo il lucchetto nel pool non serve più a nessuno: quando una scena ci arriva, i suoi script sono già in memoria.
 
 Lo provano `tests/squadre/tecnica/test_script_nei_thread.gd` (con 12 thread nel pool; con `--come-prima` si ferma) e `test_carica_senza_fermarsi.gd`, che dal titolo alla sala cade se un thread del pool legge anche un solo `.gd`.
+
+La settima regola con tanti processi veri: `tools/ci/robustezza.sh <thread> <nuova|corsa|continua|f9> <quante>` fa partire tante partite di chi ha fretta, ognuna da un processo nuovo e coi thread di chi gioca. Prima di una build che tocca i caricamenti si lancia con 12 e con 16.
+
+## Ottava regola: la sala non nomina le zone lontane
+
+**Torre, condotte, tunnel, fiume, infermeria, pozze, show e deposito si caricano per percorso, mai per nome (`class_name`, `preload` dello script, tipi delle variabili), da nessuno script che si legge con la sala o prima.**
+
+In GDScript chi nomina una classe la compila, con tutte quelle che nomina lei. Il 31 dicembre 2026 la sala, prima di aprirsi, compilava 270 script e 85.000 righe: ne servivano 34.000. Metà dell'attesa dopo «Nuova partita» era questa. Basta una riga: `if st is StazioneTunnel`, in uno script della regia, si portava dietro tutto il tunnel, 16.000 righe.
+
+Quindi:
+- una misura o una costante che serve a due zone sta in un file piccolo a parte (`MisureStanze`, `CampioniTorre`, `ZonaVasca.ORDINI`);
+- un nodo di una zona lontana si riconosce da un segnale o da un metodo suo (`has_signal`), e la variabile che lo tiene è un `Node3D`;
+- gli script delle zone lontane li compila un thread solo, `ZoneLontane` (`scripts/game/zone_lontane.gd`): in una partita nuova appena il gioco si vede, per chi resta al titolo già lì, e per chi continua, usa F9 o muore **prima di entrare**. Lo stato salvato rimette in piedi quelle zone subito, sul thread principale: compilate lì fermerebbero tutto, e col compilatore al lavoro ci si potrebbe fermare per sempre;
+- chi carica con `load()` uno script lontano durante il gioco guarda prima `Game.script_pronti([...])`, e se non è pronto riprova al fotogramma dopo.
+
+Lo prova `test_carica_senza_fermarsi.gd`: entrati in sala, nessuna zona lontana è in memoria, e poi arrivano tutte da sole senza che il principale legga niente. Se cade dice chi è tornato.

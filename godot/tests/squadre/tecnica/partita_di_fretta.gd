@@ -129,10 +129,11 @@ func _aspetta(ms: int) -> void:
 		await get_tree().process_frame
 
 
-## La sala c'è, il giocatore anche, e lo schermo non è più nero.
+## La sala c'è, il giocatore anche, e lo schermo non è più nero (neanche del nero di chi è appena morto).
 func _in_gioco() -> void:
 	while _scena() != GameState.SCENA_SALA or not is_instance_valid(GameState.player) or CodaSala.attiva \
-			or get_tree().root.get_node_or_null(^"SogliaCaricamento") != null or Dissolvenza.di(get_tree()).opacita() > 0.98:
+			or get_tree().root.get_node_or_null(^"SogliaCaricamento") != null or Dissolvenza.di(get_tree()).opacita() > 0.98 \
+			or GameState.get_children().any(func(n: Node) -> bool: return n is DeathSequence and (n.get(&"_black") as ColorRect).color.a > 0.98):
 		await get_tree().process_frame
 
 
