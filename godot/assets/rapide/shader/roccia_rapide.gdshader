@@ -20,7 +20,7 @@ uniform vec3 lei = vec3(0.0, -90.0, 0.0);
 uniform float lei_luce = 0.0;
 uniform float lava = 0.0;     // il vulcano di notte
 uniform float chiara = 1.5;   // quanta luce rende la vernice asciutta
-uniform float filo = 0.20;    // il filo di brace sugli spigoli contro il telo (tre volte tanto dalla galleria a R5, dove il faro non arriva, e quando il faro caduto riparte)
+uniform float filo = 0.20;    // il filo di brace sugli spigoli contro il telo (tre volte tanto dalla pedana a R5, dove il faro non arriva, e quando il faro caduto riparte)
 uniform float batte = 0.0;    // il cuore del vulcano, nella notte: 0 fermo, 1 il colpo
 uniform float piena = -90.0;  // il pelo della piena (dopo l'onda)
 varying vec3 v_r; varying vec3 v_n;
@@ -103,7 +103,7 @@ void fragment() {
 		vec2 vd = vec2(cos(rap_sole.x), sin(rap_sole.x)), pc = v_r.xz - RAP_C; float lungo = dot(pc, vd), lato = abs(pc.x * vd.y - pc.y * vd.x);
 		vec3 L = normalize(vec3(RAP_C.x + vd.x * RAP_R, rap_sole.y + 0.6, RAP_C.y + vd.y * RAP_R) - v_r);
 		float bordo = pow(1.0 - clamp(dot(-v, nn), 0.0, 1.0), 3.0) * smoothstep(0.02, 0.5, dot(nn, L)) * occ * occ;
-		em += rap_brace() * rap_sole.w * filo * (1.0 + 2.2 * max(smoothstep(27.0, 22.0, v_r.x), rap_prova)) * bordo * mix(1.0, smoothstep(6.0, 9.0, lato), smoothstep(1.0, -2.0, lungo));
+		em += rap_brace() * rap_sole.w * filo * (1.0 + 2.2 * max(smoothstep(27.0, 22.0, v_r.x) * smoothstep(6.0, 8.5, v_r.x), rap_prova)) * bordo * mix(1.0, smoothstep(6.0, 9.0, lato), smoothstep(1.0, -2.0, lungo));
 	}
 	if (specchia > 0.02 && rap_sole.w > 0.01) {
 		vec3 rf = reflect(v, nn);

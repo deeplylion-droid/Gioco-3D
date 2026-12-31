@@ -186,7 +186,7 @@ func _run() -> void:
 	check(ultimo > 0.9 and posa > 1.5, "nel nero l'ultimo lampo: è in piedi")
 	z.giro.set_physics_process(false)
 	z.giro._notte(5.1)
-	check(_emergenza() == [4, false], "con la corrente del cratere tornano le quattro rosse, la gabbia della pedana no")
+	check(_emergenza() == [3, false], "con la corrente del cratere tornano le tre rosse, le due lampade dell'ingresso no")
 	print("Il vulcano batte")
 	var batte: Array[float] = []
 	for i in 60 * 12:

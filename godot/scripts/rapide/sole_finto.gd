@@ -13,14 +13,15 @@ signal prova_iniziata(secondi: float)
 
 const QUOTE := {&"inizio": 5.0, &"pedana": 4.2, &"passata_a": 3.2, &"bivio": 1.8, &"agnellino": 1.3, &"gola": 0.6, &"seconda": 0.1}
 const DISCO := 3.9
-## La brace: quanto accende (piena col sole alto, poi sempre meno), fin dove, di che colore. Il colpo del faro caduto è appena più forte della
-## brace bassa: dura un secondo, ed è l'unica luce che c'è.
+## La brace: quanto accende (piena col sole alto, poi sempre meno), fin dove, di che colore. Il colpo del faro caduto è molto più forte, e largo:
+## dura un secondo, ed è l'unica volta che si vede tutta la zona.
 const LUCE := 8.0
 const LUCE_BASSA := 5.5
-const LUCE_PROVA := 5.0
+const LUCE_PROVA := 22.0
 const PORTATA := 26.0
-## Nel colpo la luce arriva dappertutto, fino alla terrazza.
-const PORTATA_PROVA := 46.0
+## Nel colpo la luce arriva dappertutto, fino alla terrazza che è a quaranta metri: per un secondo si vede tutto, e chi c'è.
+const PORTATA_PROVA := 60.0
+const TELA_PROVA := 1.6
 const ROSSO := Color(1.0, 0.28, 0.06)
 const ROSSO_BASSO := Color(1.0, 0.17, 0.035)
 const PERNO := 12.0
@@ -282,8 +283,10 @@ func _applica() -> void:
 	var fin_dove := PORTATA if notte < 0.5 else PORTATA_PROVA
 	if luce.spot_range != fin_dove:
 		luce.spot_range = fin_dove
+		luce.spot_attenuation = 1.0 if notte < 0.5 else 0.6
+		luce.light_volumetric_fog_energy = 1.2 if notte < 0.5 else 0.5
 	# (nel colpo la tela si rivede tutta, per un secondo)
-	var acceso := maxf(forza, _prova)
+	var acceso := maxf(forza, _prova * TELA_PROVA)
 	var buio := notte * (1.0 - _prova)
 	for m in materiali:
 		m.set_shader_parameter(&"rap_sole", Vector4(angolo, quota, DISCO, acceso))

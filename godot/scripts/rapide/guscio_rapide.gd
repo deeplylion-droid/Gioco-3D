@@ -644,9 +644,10 @@ const PALO_B := Vector3(33.6, 4.2, -5.0)
 ## Le lampade d'emergenza, le stesse della sala: una ogni dodici-quindici metri, sul punto dove si va. Una gabbia sopra la bocca della galleria,
 ## alle spalle di chi esce sulla pedana; una rossa sul palo in mezzo (la si vede già dalla curva: di lì passa la strada alta); una sul muro in
 ## faccia alla bocca della gola; una in fondo, sopra l'imbarco; e una alla prima curva della galleria, in faccia alla porta. Il faro cadendo se
-## le porta via: le rosse tornano con la corrente del cratere (GiroRapide), la gabbia no.
+## le porta via: le rosse tornano con la corrente del cratere (GiroRapide), le due dell'ingresso no.
 var _rosse: Array[OmniLight3D] = []
 var _gabbia: SpotLight3D
+var _curva: OmniLight3D
 var _globo: StandardMaterial3D
 ## Quanto è acceso il vetro di una lampada a gabbia.
 const GLOBO := 2.2
@@ -675,7 +676,10 @@ func _lampade() -> void:
 		_gabbia.set_meta(&"risveglio_ignora", true)
 		add_child(_gabbia)
 	# alla prima curva della galleria, in faccia a chi apre la porta: è il punto a cui andare. Lì le pareti sono a un metro: metà luce
-	_rossa_a_muro("LampadaRossaCurva", Vector3(2.4, 2.2, 1.9), Vector3(1, 0, 0), 0.5, 0.045)
+	# (non fa ombra: arriva poco, se no passava la roccia fin sul pianerottolo e sulla terrazza. E muore col sole, come la gabbia)
+	_curva = _rossa_a_muro("LampadaRossaCurva", Vector3(2.4, 2.2, 1.9), Vector3(1, 0, 0), 0.5, 0.045)
+	if _curva:
+		_curva.omni_range = 4.2
 	# sul palo di mezzo, dalla parte della strada
 	var q := PALO_MEZZO + Vector3.DOWN * 1.15
 	var lp := LampadaMuro.monta(self, q, Vector3(1.0, -0.35, 0.55), true, 0.056)
@@ -689,10 +693,10 @@ func _lampade() -> void:
 
 ## Una rossa sulla roccia che si incontra da [param da] verso [param verso]. La roccia è a gobbe: la piastra sta su una piazzola di cemento, che
 ## sporge di [param sporge] m sul punto e copre i vuoti.
-func _rossa_a_muro(nome: String, da: Vector3, verso: Vector3, quanto := 1.0, sporge := 0.025) -> void:
+func _rossa_a_muro(nome: String, da: Vector3, verso: Vector3, quanto := 1.0, sporge := 0.025) -> OmniLight3D:
 	var h := _muro(da, verso, 6.0)
 	if h.is_empty():
-		return
+		return null
 	var n: Vector3 = h[1]
 	var p: Vector3 = h[0] + n * sporge
 	var l := LampadaMuro.monta(self, p, n + Vector3.DOWN * 0.35)
@@ -702,6 +706,7 @@ func _rossa_a_muro(nome: String, da: Vector3, verso: Vector3, quanto := 1.0, spo
 	b.size = Vector3(0.36, 0.19, 0.20)
 	_mesh(b, _cemento(), Vector3(0.0, 0.0, -LampadaMuro.PIASTRA.z * 0.5 - b.size.z * 0.5), false, piastra).name = "Piazzola"
 	_rosse.append(_rossa(p + n * 0.40 + Vector3.DOWN * 0.12, quanto))
+	return _rosse[-1]
 
 
 var _m_cemento: StandardMaterial3D
@@ -768,13 +773,15 @@ func _rossa(dove: Vector3, quanto := 1.0) -> OmniLight3D:
 	return o
 
 
-## Quanto sono accese le rosse (0-1), e la gabbia della pedana ([param gabbia], di serie uguale).
-func rosse(k: float, gabbia := -1.0) -> void:
+## Quanto sono accese le rosse (0-1), e le due lampade dell'ingresso, la gabbia della pedana e la rossa della curva ([param ingresso], di serie
+## uguale).
+func rosse(k: float, ingresso := -1.0) -> void:
+	var g := k if ingresso < 0.0 else ingresso
 	for o in _rosse:
-		o.light_energy = GiroRapide.ROSSA * k * float(o.get_meta(&"quanto"))
-		o.visible = k > 0.01
+		var q := g if o == _curva else k
+		o.light_energy = GiroRapide.ROSSA * q * float(o.get_meta(&"quanto"))
+		o.visible = q > 0.01
 	if _gabbia:
-		var g := k if gabbia < 0.0 else gabbia
 		_gabbia.light_energy = GABBIA * g
 		_gabbia.visible = g > 0.01
 		_globo.emission_energy_multiplier = GLOBO * g

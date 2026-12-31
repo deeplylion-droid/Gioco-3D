@@ -45,6 +45,7 @@ static func risorse() -> PackedStringArray:
 		out.append("res://assets/fiume_lento/texture/%s.jpg" % k)
 	for m in MODELLI:
 		out.append(GIUNGLA % m)
+	out.append("res://assets/enigma_acquari/lampada_gabbia.glb")      # (la gabbia della sala: quasi sempre è già in memoria)
 	for f in ResourceLoader.list_directory("res://assets/rapide/shader/"):
 		if f.ends_with(".gdshader"):
 			out.append("res://assets/rapide/shader/" + f)

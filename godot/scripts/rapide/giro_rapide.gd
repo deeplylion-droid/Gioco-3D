@@ -562,7 +562,7 @@ func _notte(s: float) -> void:
 		zona.sole.lampeggia(SoleFinto.POSA_IN_PIEDI)
 	if s > CRATERE and _una(&"cratere"):
 		Audio.suona(&"cratere_apre", luce_lava)
-	# (il faro cadendo si porta via tutte le lampade: è il nero. Con la corrente del cratere tornano le rosse, la gabbia della pedana no)
+	# (il faro cadendo si porta via tutte le lampade: è il nero. Con la corrente del cratere tornano le rosse, le due dell'ingresso no)
 	zona.guscio.rosse(smoothstep(CRATERE + 0.5, CRATERE + 0.6, s), 0.0)
 	_rossa_nastro.visible = s > CRATERE + 0.5
 	var k := smoothstep(CRATERE, CRATERE + 0.7, s)
