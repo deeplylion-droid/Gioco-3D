@@ -1,7 +1,7 @@
 extends Node
 ## «Continua» e una morte per ogni checkpoint di una partenza di prova (MenuProva), guardate da fine_guarda.gd: che cosa si vede nei primi
 ## secondi, chi compare davanti agli occhi, quanto dura il nero, dove ci si ritrova.
-## Uso: fine_ripartenze.gd <cartella> partenza=torre[,tunnel] [salvataggio=res://…json] [modo=righe|foto] [ogni=0.3] [dopo=5: secondi
+## Uso: fine_ripartenze.gd <cartella> partenza=torre[,tunnel] [salvataggio=res://…json] [vecchi=res://…json,…: solo «Continua» da ognuno] [modo=righe|foto] [ogni=0.3] [dopo=5: secondi
 ##      guardati dopo ogni ripartenza] [salta=0 quanti=99: quali checkpoint dopo il primo] [causa=medusa] [solo_continua=1]
 ##      [aspetta_lei=60: fermi dove si riparte, finché lei prende] [vicino=30] [scala=0.6] [disegni=3] --senza-riscaldamento
 ## I file: <partenza>_<giro>_NNN.jpg; righe.tsv ha tutto.
@@ -11,8 +11,9 @@ const STRADA := preload("res://tests/collaudo/fine_strada.gd")
 ## Quali checkpoint sono di ogni partenza (inizio della chiave).
 const DI := {"sala_buio": ["Gioco/"], "torre": ["SalaTorre/Checkpoint"], "inseguimento": ["SalaTorre/SalaInseguimento/"],
 	"tunnel": ["SalaSottomarino/"], "stazione": ["SalaSottomarino/"], "abisso": ["SalaSottomarino/"], "portello": ["SalaSottomarino/"],
-	"rapide": ["60_rapide_innesto/"], "fiume": ["Risalita/Fiume/"], "infermeria": ["Risalita/Infermeria/"], "pozze": ["Risalita/StanzaPozze/"], "camerini": ["Risalita/ZonaQuinte/"],
-	"vasca_show": ["Risalita/ZonaVasca/"], "deposito": ["Risalita/Deposito/", "Tecnici/Logica/Checkpoint/CheckpointMagazzino"]}
+	"risalita": ["Tecnici/Logica/Checkpoint/CheckpointT7"], "rapide": ["60_rapide_innesto/"], "fiume": ["Risalita/Fiume/"], "infermeria": ["Risalita/Infermeria/"],
+	"pozze": ["Risalita/StanzaPozze/"], "camerini": ["Risalita/ZonaQuinte/"], "vasca_show": ["Risalita/ZonaVasca/"],
+	"deposito": ["Risalita/Deposito/", "Tecnici/Logica/Checkpoint/CheckpointMagazzino"]}
 
 var o: Node
 var a := {}
@@ -39,6 +40,7 @@ func _ready() -> void:
 	o.disegni = int(a.get("disegni", "3"))
 	o.vicino = float(a.get("vicino", "30"))
 	o.scala = float(a.get("scala", "0.6"))
+	o.svelto = a.get("svelto", "0") == "1"
 	o.da_subito = true
 	STRADA._grafica(o.modo, a.get("preset", "alto"), o.scala)
 	get_tree().root.add_child.call_deferred(o)
@@ -54,8 +56,16 @@ func check(c: bool, cosa: String) -> void:
 
 func _run() -> void:
 	await get_tree().process_frame
-	for id: String in String(a.get("partenza", "torre")).split(",", false):
+	for id: String in String(a.get("partenza", "torre" if not a.has("vecchi") else "")).split(",", false):
 		await _partenza(id)
+	# (i salvataggi delle versioni di prima: «Continua», e i primi secondi)
+	for f: String in String(a.get("vecchi", "")).split(",", false):
+		var nome := "%s_%s" % [f.get_base_dir().get_file(), f.get_file().get_basename()]
+		print("== ", nome)
+		o.vai(nome)
+		DirAccess.copy_absolute(ProjectSettings.globalize_path(f), GameState.SAVE_PATH)
+		check(GameState.continue_from_disk(), "%s: «Continua» parte" % nome)
+		await _arriva(nome)
 	o.finisci()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)
@@ -92,10 +102,15 @@ func _partenza(id: String) -> void:
 		if c == null or p == null:
 			check(false, "%s: il checkpoint %s c'è" % [id, n])
 			continue
+		# (nell'area: la ripartenza può stare qualche metro più in là, dove comincia il tratto dopo)
 		var t := c.get_spawn_transform()
-		p.teleport(t.origin + Vector3.UP * 0.05, atan2(t.basis.z.x, t.basis.z.z), 0.0)
+		p.teleport(c.global_position + Vector3.UP * 0.05, atan2(t.basis.z.x, t.basis.z.z), 0.0)
 		var salvato := await _finche(func() -> bool: return String(GameState.snapshot.get("checkpoint", "")) == n, 4.0)
-		check(salvato, "%s: entrando si salva" % n)
+		check(salvato, "%s: entrando si salva (in %s, si riparte da %s)" % [n, c.global_position.snappedf(0.1), t.origin.snappedf(0.1)])
+		if GameState.is_dying:
+			check(false, "%s: entrando si muore (%s) a %s" % [n, GameState.last_death_cause, p.global_position.snappedf(0.1) if p else Vector3.ZERO])
+			await _dopo_una_morte(id + "_" + n.get_file())
+			continue
 		await _passano(1.0)
 		await _muori(id, n)
 
@@ -105,7 +120,7 @@ func _arriva(nome: String) -> bool:
 	var t0 := Time.get_ticks_msec()
 	# (il caricamento non si disegna: si guarda da quando la schermata comincia ad andarsene)
 	var arrivato := false
-	while Time.get_ticks_msec() - t0 < 400000:
+	while Time.get_ticks_msec() - t0 < 1200000:
 		await get_tree().process_frame
 		var s := get_tree().root.get_node_or_null(^"SogliaCaricamento")
 		var via := s == null or bool(s.get(&"_va"))
@@ -143,6 +158,7 @@ func _guarda(nome: String, secondi: float) -> void:
 	var q := Vector3(atteso[0], atteso[1], atteso[2]) if atteso.size() == 3 else Vector3.ZERO
 	check(libero >= 0.0 and libero < 4.0, "%s: si vede dopo %.1f s" % [nome, libero])
 	check(comandi >= 0.0 and comandi < 4.0, "%s: i comandi dopo %.1f s" % [nome, comandi])
+	check(not GameState.is_dying, "%s: nei primi %.0f s non si muore da soli" % [nome, secondi])
 	check(g != null and g.is_on_floor(), "%s: in piedi a %s" % [nome, g.global_position.snappedf(0.01) if g else "?"])
 	check(g != null and g.global_position.distance_to(q) < 1.5, "%s: dove dice il salvataggio (%s)" % [nome, q.snappedf(0.01)])
 
@@ -165,6 +181,15 @@ func _muori(id: String, dove: String) -> void:
 		await get_tree().process_frame
 	print("  la scena della morte: %.1f s" % (o._tempo - da))
 	o._righe.append("%.2f\t%s\tMORTE\tdurata %.1f s" % [o._tempo, nome, o._tempo - da])
+	await _arriva(nome + "_riparte")
+
+
+## Si è morti senza volerlo: si aspetta la ripartenza.
+func _dopo_una_morte(nome: String) -> void:
+	var sala := get_tree().current_scene
+	var da: float = o._tempo
+	while is_instance_valid(sala) and get_tree().current_scene == sala and o._tempo - da < 20.0:
+		await get_tree().process_frame
 	await _arriva(nome + "_riparte")
 
 

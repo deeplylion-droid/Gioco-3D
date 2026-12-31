@@ -12,6 +12,8 @@ var ogni := 2.5
 var disegni := 2
 var da := 0.0          # si scatta solo fra questi due secondi di gioco (per dividere il film in più righe)
 var a := 1e9
+var veri := false      # vero: materiali, luci e nebbia veri (più lento), falso: disegno svelto
+var vivi := 0          # fotogrammi disegnati col gioco che va, prima di fermarlo per lo scatto (le onde dell'acqua, i riflessi)
 var tappa := "caricamento"
 
 var _t := 0.0
@@ -35,8 +37,9 @@ func _enter_tree() -> void:
 	DirAccess.make_dir_recursive_absolute(cartella)
 	_t0 = Time.get_ticks_msec()
 	if modo == "foto":
-		RenderingServer.render_loop_enabled = false
-		get_viewport().scaling_3d_scale = 0.4
+		_disegna(false)
+		if not veri:
+			get_viewport().scaling_3d_scale = 0.4
 	elif modo == "suoni":
 		# (senza una scheda audio il gioco non fa partire i suoni: qui sì)
 		AudioLoop.forza_riproduzione(true)
@@ -68,6 +71,13 @@ func _process(delta: float) -> void:
 				print("RISULTATO: %d scatti, 0 falliti" % _n)
 				get_tree().quit(0)
 				return
+			_tv += delta
+			if _tv >= 0.5:
+				_tv = 0.0
+				var v := _vicini()
+				if v != _vicini_prima:
+					_vicini_prima = v
+					_righe.append("%.1f\tVICINI\t%s\t%s" % [_secondi(), tappa, v])
 			if _t >= ogni and not _occupato:
 				_t = 0.0
 				if _tempo >= da and _tempo < a:
@@ -132,17 +142,62 @@ func _alfa(c: CanvasItem) -> float:
 	return a
 
 
+var _tv := 0.0
+var _vicini_prima := ""
+
+
+## Che cosa si vede a meno di 40 cm dagli occhi, che non sia la lancia: niente corpo, niente mani, niente roba addosso alla camera.
+func _vicini() -> String:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or not cam.is_inside_tree():
+		return ""
+	var g := _g()
+	var c := cam.global_position
+	var out := {}
+	for id in RenderingServer.instances_cull_aabb(AABB(c - Vector3.ONE * 0.4, Vector3.ONE * 0.8), cam.get_world_3d().scenario):
+		var n := instance_from_id(id) as GeometryInstance3D
+		if n == null or not n.is_visible_in_tree() or (n.layers & cam.cull_mask) == 0 or n.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			continue
+		if g and g.is_ancestor_of(n):
+			continue
+		var b := n.global_transform * n.get_aabb()
+		if b.size[b.size.max_axis_index()] > 3.0:
+			continue      # (la stanza, i pezzi grandi)
+		var q := n.get_parent()
+		out["%s/%s" % [q.name if q else "", n.name]] = true
+	var k := out.keys()
+	k.sort()
+	return ", ".join(k)
+
+
 # --- Foto ------------------------------------------------------------------------------------------------------------------
+
+## Spegnere solo il ciclo del disegno non basta: ogni fotogramma d'attesa costa come uno disegnato. Si spegne anche la vista (come scatti_inizio.gd).
+func _disegna(si: bool) -> void:
+	RenderingServer.render_loop_enabled = si
+	RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), si)
+
 
 func _scatta(coda: String) -> void:
 	_occupato = true
-	_svelto()
-	RenderingServer.render_loop_enabled = true
+	var fermo := get_tree().paused
+	if veri:
+		if vivi > 0:
+			_disegna(true)
+			for i in vivi:
+				await RenderingServer.frame_post_draw
+			fermo = get_tree().paused
+		# (la nebbia e l'antialiasing si assestano a gioco fermo)
+		get_tree().paused = true
+		Grafica.aggiorna_environment()
+	else:
+		_svelto()
+	_disegna(true)
 	for i in disegni:
-		await get_tree().process_frame
-	await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
 	var im := get_viewport().get_texture().get_image()
-	RenderingServer.render_loop_enabled = false
+	_disegna(false)
+	get_tree().paused = fermo
 	_n += 1
 	var nome := "%03d_%s%s" % [_n, tappa.replace(" ", "_").replace("/", "-"), coda]
 	im.resize(960, 540, Image.INTERPOLATE_LANCZOS)

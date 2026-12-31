@@ -9,6 +9,10 @@ extends "res://tests/regole_guarda.gd"
 var vicino := 34.0
 var scala := 0.6
 var spia := true
+## Vero: tutto disegnato svelto, come regole_guarda.gd (la partita intera coi materiali veri non sta nella memoria di quelle macchine).
+var svelto := false
+## Dove si scatta più fitto: [da, a, ogni] in secondi.
+var fitto: Array = []
 ## Si comincia a contare subito (le ripartenze guardano anche la fine del caricamento).
 var da_subito := false
 
@@ -24,6 +28,7 @@ func _enter_tree() -> void:
 	super._enter_tree()
 	if modo == "foto":
 		get_viewport().scaling_3d_scale = scala
+	get_tree().node_added.connect(_foto_vera)
 	if spia:
 		get_tree().node_added.connect(_spia_nodo)
 		for n in get_tree().root.find_children("*", "GeometryInstance3D", true, false):
@@ -40,6 +45,32 @@ func _si_gioca() -> bool:
 			and get_tree().root.get_node_or_null(^"SogliaCaricamento") == null
 
 
+## La foto ricordo si scatta in un mondo suo: finché c'è, il disegno resta acceso (lo schermo no), se no viene fuori della spazzatura.
+func _foto_vera(n: Node) -> void:
+	if modo == "foto" and n is SubViewport and String(n.name).begins_with("FotoRicordo"):
+		print("  [%.1f s] la foto ricordo si scatta: disegno acceso" % _tempo)
+		RenderingServer.render_loop_enabled = true
+		n.tree_exiting.connect(func() -> void:
+			if not _occupato:
+				RenderingServer.render_loop_enabled = false)
+
+
+var _t_visore := 0.0
+
+
+## Le foto a schermo mettono in pausa finché non si preme un tasto: la strada automatica non lo preme, qui si chiudono dopo tre secondi.
+func _chiudi_il_visore(delta: float) -> void:
+	for n in get_tree().root.get_children():
+		if n is CanvasLayer and n.get_script() and String((n.get_script() as Script).resource_path).ends_with("photo_viewer.gd"):
+			_t_visore += delta
+			if _t_visore > 3.0:
+				_t_visore = 0.0
+				print("  [%.1f s] la foto a schermo si chiude" % _tempo)
+				n.call(&"chiudi")
+			return
+	_t_visore = 0.0
+
+
 func _process(delta: float) -> void:
 	if not _via:
 		_via = da_subito or _si_gioca()
@@ -49,9 +80,17 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	_t += delta
 	_t_nero += delta
+	_chiudi_il_visore(delta)
 	if _t_nero >= 0.1:
 		_t_nero = 0.0
 		_guarda_il_nero()
+	_tv += delta
+	if _tv >= 0.5:
+		_tv = 0.0
+		var v := _vicini()
+		if v != _vicini_prima:
+			_vicini_prima = v
+			_righe.append("%.1f\tVICINI\t%s\t%s" % [_secondi(), tappa, v])
 	if modo == "foto":
 		if _tempo > a + 1.0 and not _occupato:
 			_occupato = true
@@ -59,7 +98,11 @@ func _process(delta: float) -> void:
 			print("RISULTATO: %d scatti, 0 falliti" % _n)
 			get_tree().quit(0)
 			return
-		if _t >= ogni and not _occupato:
+		var passo := ogni
+		for f: Array in fitto:
+			if _tempo >= float(f[0]) and _tempo < float(f[1]):
+				passo = float(f[2])
+		if _t >= passo and not _occupato:
 			_t = 0.0
 			if _tempo >= da and _tempo < a:
 				_scatta("")
@@ -71,6 +114,9 @@ func _process(delta: float) -> void:
 # --- Il disegno vero, solo da vicino -------------------------------------------------------------------------------------------
 
 func _svelto() -> void:
+	if svelto:
+		super._svelto()
+		return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
@@ -130,6 +176,8 @@ func _spia_nodo(n: Node) -> void:
 	if not n is GeometryInstance3D or n is GPUParticles3D or n is CPUParticles3D or n is Label3D:
 		return
 	var o := n as GeometryInstance3D
+	if o.visibility_changed.is_connected(_cambia.bind(o.get_instance_id())):
+		return
 	o.visibility_changed.connect(_cambia.bind(o.get_instance_id()))
 	o.tree_exiting.connect(_esce.bind(o.get_instance_id()))
 	if _via:
@@ -149,6 +197,8 @@ func _esce(k: int) -> void:
 
 
 func _annota(o: GeometryInstance3D, che: String) -> void:
+	if not is_inside_tree() or get_viewport() == null:
+		return
 	if not _via or _nero_da >= 0.0 or GameState.is_dying or GameState.is_restoring() or o.transparency > 0.95:
 		return
 	var g := _g()
