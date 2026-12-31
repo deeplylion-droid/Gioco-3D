@@ -1,0 +1,1 @@
+sala-dopo: esce 0 in 1724 s, 15.3 GB, 40 immagini, 0 errori di script

@@ -1,0 +1,1 @@
+torre-a: esce 0 in 520 s, 9.9 GB, 33 immagini, 0 errori di script

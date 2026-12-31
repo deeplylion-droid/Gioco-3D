@@ -1,0 +1,87 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTO s002_blackout  occhi (38.0, -28.4, -5.0)  nebbia viola 100%  102 s
+SCATTO s002_i_blackout  occhi (38.0, -28.4, -5.0)  nebbia viola 100%  110 s
+SCATTO s008_blackout  occhi (38.0, -28.4, 1.0)  nebbia viola 100%  125 s
+SCATTO s014_blackout  occhi (38.0, -28.4, 7.0)  nebbia viola 100%  140 s
+SCATTO s014_i_blackout  occhi (38.0, -28.4, 7.0)  nebbia viola 100%  146 s
+SCATTO s020_blackout  occhi (38.0, -28.4, 13.0)  nebbia viola 100%  157 s
+SCATTO s026_blackout  occhi (38.0, -28.4, 19.0)  nebbia viola 100%  171 s
+SCATTO s026_i_blackout  occhi (38.0, -28.4, 19.0)  nebbia viola 100%  177 s
+SCATTO s032_blackout  occhi (38.0, -28.4, 25.0)  nebbia viola 100%  191 s
+SCATTO s038_blackout  occhi (37.66, -28.4, 31.78)  nebbia viola 100%  205 s
+SCATTO s038_i_blackout  occhi (37.66, -28.4, 31.78)  nebbia viola 100%  214 s
+SCATTO s044_blackout  occhi (35.92, -28.4, 38.56)  nebbia viola 100%  227 s
+SCATTO s050_blackout  occhi (34.0, -28.4, 44.4)  nebbia viola 100%  240 s
+SCATTO s050_i_blackout  occhi (34.0, -28.4, 44.4)  nebbia viola 100%  251 s
+SCATTO s056_blackout  occhi (33.04, -28.4, 49.35)  nebbia viola 100%  262 s
+SCATTO s062_blackout  occhi (33.36, -28.4, 54.03)  nebbia viola 100%  270 s
+SCATTO s062_i_blackout  occhi (33.36, -28.4, 54.03)  nebbia viola 100%  283 s
+SCATTO s068_blackout  occhi (25.42, -28.4, 62.6)  nebbia viola 100%  290 s
+SCATTO s074_blackout  occhi (27.24, -28.4, 68.28)  nebbia viola 100%  298 s
+SCATTO s074_i_blackout  occhi (27.24, -28.4, 68.28)  nebbia viola 100%  308 s
+SCATTO s080_blackout  occhi (28.0, -28.4, 73.12)  nebbia viola 100%  315 s
+SCATTO s086_blackout  occhi (28.0, -28.4, 79.0)  nebbia viola 100%  323 s
+SCATTO s086_i_blackout  occhi (28.0, -28.4, 79.0)  nebbia viola 100%  331 s
+SCATTO s092_blackout  occhi (28.0, -28.4, 85.0)  nebbia viola 100%  338 s
+SCATTO s098_blackout  occhi (28.0, -28.4, 91.0)  nebbia viola 100%  345 s
+SCATTO s098_i_blackout  occhi (28.0, -28.4, 91.0)  nebbia viola 100%  353 s
+SCATTO s104_blackout  occhi (28.0, -28.4, 97.0)  nebbia viola 100%  360 s
+SCATTO s110_blackout  occhi (28.0, -28.4, 103.0)  nebbia viola 100%  366 s
+SCATTO s110_i_blackout  occhi (28.0, -28.4, 103.0)  nebbia viola 100%  374 s
+SCATTO s116_blackout  occhi (27.98, -28.4, 108.67)  nebbia viola 100%  381 s
+SCATTO s122_blackout  occhi (26.93, -28.4, 112.51)  nebbia viola 100%  387 s
+SCATTO s122_i_blackout  occhi (26.93, -28.4, 112.51)  nebbia viola 100%  395 s
+SCATTO s128_blackout  occhi (24.46, -28.4, 115.64)  nebbia viola 100%  402 s
+SCATTO s134_blackout  occhi (23.93, -28.4, 127.1)  nebbia viola 100%  412 s
+SCATTO s134_i_blackout  occhi (23.93, -28.4, 127.1)  nebbia viola 100%  420 s
+SCATTO s140_blackout  occhi (16.0, -28.4, 127.9)  nebbia viola 0%  429 s
+SCATTO s146_blackout  occhi (8.389999, -28.4, 125.54)  nebbia viola 0%  438 s
+SCATTO s146_i_blackout  occhi (8.389999, -28.4, 125.54)  nebbia viola 0%  443 s
+SCATTO s152_blackout  occhi (2.3, -28.4, 120.39)  nebbia viola 0%  453 s
+SCATTO s158_blackout  occhi (-1.29, -28.4, 113.28)  nebbia viola 0%  463 s
+SCATTO s158_i_blackout  occhi (-1.29, -28.4, 113.28)  nebbia viola 0%  469 s
+SCATTO s164_blackout  occhi (-2.0, -28.4, 106.0)  nebbia viola 100%  485 s
+SCATTO s170_blackout  occhi (-2.0, -28.4, 100.0)  nebbia viola 100%  500 s
+SCATTO s170_i_blackout  occhi (-2.0, -28.4, 100.0)  nebbia viola 100%  508 s
+SCATTO s176_blackout  occhi (-2.0, -28.4, 94.0)  nebbia viola 100%  522 s
+SCATTO s182_blackout  occhi (-2.0, -28.4, 88.0)  nebbia viola 100%  537 s
+SCATTO s182_i_blackout  occhi (-2.0, -28.4, 88.0)  nebbia viola 100%  547 s
+SCATTO s188_blackout  occhi (-2.0, -28.4, 82.0)  nebbia viola 100%  563 s
+SCATTO s194_blackout  occhi (-1.93, -28.4, 75.59)  nebbia viola 0%  576 s
+SCATTO s194_i_blackout  occhi (-1.93, -28.4, 75.59)  nebbia viola 0%  585 s
+SCATTO s200_blackout  occhi (-0.26, -28.4, 68.35)  nebbia viola 100%  604 s
+SCATTO s218_blackout  occhi (2.46, -28.4, 53.29)  nebbia viola 100%  616 s
+SCATTO s218_i_blackout  occhi (2.46, -28.4, 53.29)  nebbia viola 100%  634 s
+SCATTO s224_blackout  occhi (0.52, -28.4, 47.78)  nebbia viola 100%  644 s
+SCATTO s230_blackout  occhi (-1.58, -28.4, 40.94)  nebbia viola 100%  653 s
+SCATTO s230_i_blackout  occhi (-1.58, -28.4, 40.94)  nebbia viola 100%  668 s
+SCATTO s236_blackout  occhi (-2.0, -28.4, 34.0)  nebbia viola 100%  675 s
+SCATTO s242_blackout  occhi (-2.0, -28.4, 28.0)  nebbia viola 100%  682 s
+SCATTO s242_i_blackout  occhi (-2.0, -28.4, 28.0)  nebbia viola 100%  696 s
+SCATTO s248_blackout  occhi (-2.0, -28.4, 22.0)  nebbia viola 100%  703 s
+SCATTO s254_blackout  occhi (-2.0, -28.4, 16.0)  nebbia viola 100%  709 s
+SCATTO s254_i_blackout  occhi (-2.0, -28.4, 16.0)  nebbia viola 100%  721 s
+SCATTO s260_blackout  occhi (8.0, -28.4, 10.0)  nebbia viola 100%  727 s
+SCATTO s266_blackout  occhi (7.82, -28.4, 3.33)  nebbia viola 100%  734 s
+SCATTO s266_i_blackout  occhi (7.82, -28.4, 3.33)  nebbia viola 100%  745 s
+SCATTO s272_blackout  occhi (5.21, -28.4, -4.19)  nebbia viola 100%  752 s
+SCATTI VERI: finito, 66
+SI CHIUDE
+WARNING: 633 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

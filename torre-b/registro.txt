@@ -1,0 +1,70 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTO t3_arrivo_blackout  occhi (27.99, -7.4, -8.24)  nebbia viola 0%  230 s
+SCATTO t3_indietro_blackout  occhi (27.99, -7.4, -8.24)  nebbia viola 0%  270 s
+SCATTO t3_parte_blackout  occhi (24.59, -7.4, -11.05)  nebbia viola 0%  283 s
+SCATTO t3_imbocco_blackout  occhi (25.12, -7.4, -9.33)  nebbia viola 0%  295 s
+SCATTO t3_dall_imbocco_blackout  occhi (24.49, -7.4, -11.23)  nebbia viola 0%  305 s
+SCATTO t3_giu_blackout  occhi (24.59, -7.4, -11.05)  nebbia viola 0%  343 s
+SCATTO t3_scivolo0_blackout  occhi (24.07, -7.53, -12.42)  nebbia viola 0%  350 s
+SCATTO t3_scivolo1_blackout  occhi (23.7, -8.429999, -13.85)  nebbia viola 0%  358 s
+SCATTO t3_vasca_blackout  occhi (24.68, -12.2, -14.97)  nebbia viola 0%  371 s
+SCATTO t4_arrivo_blackout  occhi (23.12, -10.4, -19.35)  nebbia viola 0%  385 s
+SCATTO t4_indietro_blackout  occhi (23.12, -10.4, -19.35)  nebbia viola 0%  394 s
+SCATTO t4_parte_blackout  occhi (27.05, -10.4, -21.41)  nebbia viola 0%  400 s
+SCATTO t4_imbocco_blackout  occhi (25.33, -10.4, -20.88)  nebbia viola 0%  408 s
+SCATTO t4_dall_imbocco_blackout  occhi (27.23, -10.4, -21.51)  nebbia viola 0%  413 s
+SCATTO t4_giu_blackout  occhi (27.05, -10.4, -21.41)  nebbia viola 0%  424 s
+SCATTO t4_scivolo0_blackout  occhi (28.42, -10.54, -21.93)  nebbia viola 0%  431 s
+SCATTO t4_scivolo1_blackout  occhi (29.47, -11.3, -22.23)  nebbia viola 0%  438 s
+SCATTO t4_vasca_blackout  occhi (30.97, -15.2, -21.42)  nebbia viola 0%  446 s
+SCATTO t5_arrivo_blackout  occhi (35.33, -13.41, -23.16)  nebbia viola 0%  453 s
+SCATTO t5_indietro_blackout  occhi (35.33, -13.4, -23.16)  nebbia viola 0%  461 s
+SCATTO t5_parte_blackout  occhi (37.42, -13.4, -18.95)  nebbia viola 0%  467 s
+SCATTO t5_imbocco_blackout  occhi (36.9, -13.4, -20.68)  nebbia viola 0%  475 s
+SCATTO t5_dall_imbocco_blackout  occhi (37.52, -13.4, -18.78)  nebbia viola 0%  483 s
+SCATTO t5_giu_blackout  occhi (37.42, -13.4, -18.95)  nebbia viola 0%  491 s
+SCATTO t5_scivolo0_blackout  occhi (37.94, -13.62, -17.55)  nebbia viola 0%  498 s
+SCATTO t5_scivolo1_blackout  occhi (38.17, -14.65, -16.78)  nebbia viola 0%  504 s
+SCATTO t6_arrivo_blackout  occhi (37.89, -18.4, -14.85)  nebbia viola 0%  514 s
+SCATTO t6_indietro_blackout  occhi (37.89, -18.4, -14.85)  nebbia viola 0%  521 s
+SCATTO f_cp_blackout  occhi (37.9, -18.4, -14.85)  nebbia viola 0%  530 s
+SCATTO f_sud_blackout  occhi (37.9, -18.4, -14.0)  nebbia viola 0%  538 s
+SCATTO f_oblo_blackout  occhi (37.2, -18.4, -13.4)  nebbia viola 0%  623 s
+SCATTO f_ovest_blackout  occhi (38.6, -18.4, -14.5)  nebbia viola 0%  631 s
+SCATTO f_su_blackout  occhi (37.9, -18.4, -13.5)  nebbia viola 0%  648 s
+SCATTO f_bocca_blackout  occhi (37.6, -18.1, -15.4)  nebbia viola 0%  655 s
+SCATTO f_bocca_vicino_blackout  occhi (37.6, -17.7, -16.6)  nebbia viola 0%  662 s
+SCATTO f_dal_volo_blackout  occhi (38.3, -15.2, -16.2)  nebbia viola 0%  697 s
+SCATTO f_balena_blackout  occhi (38.0, -18.4, -14.5)  nebbia viola 0%  702 s
+SCATTO f_pozzo_blackout  occhi (36.3, -18.4, -12.0)  nebbia viola 0%  708 s
+SCATTO f_mastello_blackout  occhi (26.3, -10.4, -18.9)  nebbia viola 0%  716 s
+SCATTO f_mastello_lontano_blackout  occhi (23.19, -10.91, -19.01)  nebbia viola 0%  724 s
+SCATTO SBAGLIATO: gli occhi non sono dove li ha chiesti la vista f_mastello_lontano
+SCATTO f_brandina_blackout  occhi (25.67, -11.4, -21.11)  nebbia viola 0%  729 s
+SCATTO SBAGLIATO: gli occhi non sono dove li ha chiesti la vista f_brandina
+SCATTO f_portone_sx_blackout  occhi (22.36, 0.49, -14.75)  nebbia viola 0%  738 s
+SCATTO SBAGLIATO: gli occhi non sono dove li ha chiesti la vista f_portone_sx
+SCATTO f_portone_dx_blackout  occhi (22.38, 0.5, -15.26)  nebbia viola 0%  744 s
+SCATTO SBAGLIATO: gli occhi non sono dove li ha chiesti la vista f_portone_dx
+SCATTO f_portone_su_blackout  occhi (22.88, 0.86, -14.91)  nebbia viola 0%  751 s
+SCATTO SBAGLIATO: gli occhi non sono dove li ha chiesti la vista f_portone_su
+SCATTI VERI: finito, 44
+SI CHIUDE
+WARNING: 610 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
