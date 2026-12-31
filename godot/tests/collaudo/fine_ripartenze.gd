@@ -156,7 +156,7 @@ func _muori(id: String, dove: String) -> void:
 	var da: float = o._tempo
 	var k := 0
 	var ogni := float(a.get("ogni", "0.3")) * 2.0
-	while get_tree().current_scene == sala and is_instance_valid(sala) and o._tempo - da < 20.0:
+	while is_instance_valid(sala) and get_tree().current_scene == sala and o._tempo - da < 20.0:
 		if o.modo == "foto" and o._tempo - da >= k * ogni and o._tempo - da < 5.6:
 			k += 1
 			await o._scatta("")
@@ -188,7 +188,7 @@ func _aspetta_lei(id: String) -> void:
 	da = o._tempo
 	k = 0
 	o.tappa = id + "_presa"
-	while get_tree().current_scene == sala and is_instance_valid(sala) and o._tempo - da < 20.0:
+	while is_instance_valid(sala) and get_tree().current_scene == sala and o._tempo - da < 20.0:
 		if o.modo == "foto" and o._tempo - da >= k * ogni and o._tempo - da < 5.6:
 			k += 1
 			await o._scatta("")
