@@ -1,0 +1,1 @@
+blu: esce 137 in 540 s, 9.9 GB, 10 immagini, 0 errori di script
