@@ -81,17 +81,16 @@ func _run() -> void:
 	print("caricata ", zona, " in ", Time.get_ticks_msec() / 1000, " s")
 	for v in String(o.get("varianti", "com")).split(",", false):
 		_variante(v)
-		for i in 30:
-			await get_tree().process_frame
+		await _passano(30)
 		for nome: String in viste:
 			_vai(viste[nome])
-			for i in int(o.get("attesa", "12")):
-				await get_tree().process_frame
+			var fermi: float = await _passano(int(o.get("attesa", "12")))
 			_vai(viste[nome])
 			_fermi()
 			if o.has("elenco"):
 				_elenco(nome)
 			if DisplayServer.get_name() == "headless":      # (senza schermo: solo l'elenco delle lampade)
+				print("%s: un fotogramma di logica %.0f ms" % [nome, fermi])
 				continue
 			RenderingServer.render_loop_enabled = true
 			var quanti := int(o.get("disegni", "10"))
@@ -105,8 +104,20 @@ func _run() -> void:
 			RenderingServer.render_loop_enabled = false
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
-			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms" % ms)
+			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms, senza disegnarlo %.0f" % [ms, fermi])
 	get_tree().quit()
+
+
+## Passano [param quanti] fotogrammi del gioco, ma svelti: al massimo sei, col tempo che corre (negli interni anche quelli che non si
+## disegnano costano come gli altri). Restituisce quanti millisecondi è durato ognuno.
+func _passano(quanti: int) -> float:
+	var veri := mini(quanti, 6)
+	var da := Time.get_ticks_usec()
+	Engine.time_scale = float(quanti) / veri
+	for i in veri:
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	return (Time.get_ticks_usec() - da) / 1000.0 / veri
 
 
 # --- le varianti --------------------------------------------------------------------------------

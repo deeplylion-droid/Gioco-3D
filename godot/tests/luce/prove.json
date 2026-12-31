@@ -19,6 +19,22 @@
    "ambiente": {
     "di": "tecnici"
    }
+  },
+  "r8": {
+   "luce_emergenza_04_rossa": {
+    "energia": 8.0
+   },
+   "luce_emergenza_05_rossa": {
+    "energia": 8.0
+   }
+  },
+  "r14": {
+   "luce_emergenza_04_rossa": {
+    "energia": 14.0
+   },
+   "luce_emergenza_05_rossa": {
+    "energia": 14.0
+   }
   }
  },
  "tecnici": {
