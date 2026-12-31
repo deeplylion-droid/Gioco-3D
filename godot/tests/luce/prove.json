@@ -1,8 +1,8 @@
 {
  "interni": {
-  "polvere": {
+  "senza_polvere": {
    "res://addons/grafica/nave/polvere_luce.gd": {
-    "accesa": true
+    "accesa": false
    }
   },
   "lei_vicina": {
@@ -38,9 +38,9 @@
   }
  },
  "tecnici": {
-  "polvere": {
+  "senza_polvere": {
    "res://addons/grafica/nave/polvere_luce.gd": {
-    "accesa": true
+    "accesa": false
    }
   },
   "lei_vicina": {
@@ -50,9 +50,9 @@
   }
  },
  "tecnici_buio": {
-  "polvere": {
+  "senza_polvere": {
    "res://addons/grafica/nave/polvere_luce.gd": {
-    "accesa": true
+    "accesa": false
    }
   },
   "lei_vicina": {
@@ -62,6 +62,11 @@
   }
  },
  "sala": {
+  "senza_polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": false
+   }
+  },
   "lei_vicina": {
    "lei": {
     "vicina": 1.0
@@ -69,6 +74,11 @@
   }
  },
  "buia": {
+  "senza_polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": false
+   }
+  },
   "lei_vicina": {
    "lei": {
     "vicina": 1.0
@@ -100,6 +110,11 @@
   }
  },
  "fiume": {
+  "senza_polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": false
+   }
+  },
   "lei_vicina": {
    "lei": {
     "vicina": 1.0
@@ -107,6 +122,11 @@
   }
  },
  "tunnel": {
+  "senza_polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": false
+   }
+  },
   "lei_vicina": {
    "lei": {
     "vicina": 1.0
@@ -114,6 +134,11 @@
   }
  },
  "torre": {
+  "senza_polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": false
+   }
+  },
   "lei_vicina": {
    "lei": {
     "vicina": 1.0
@@ -121,9 +146,9 @@
   }
  },
  "infermeria": {
-  "polvere": {
+  "senza_polvere": {
    "res://addons/grafica/nave/polvere_luce.gd": {
-    "accesa": true
+    "accesa": false
    }
   },
   "lei_vicina": {
@@ -133,6 +158,11 @@
   }
  },
  "pozze": {
+  "senza_polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": false
+   }
+  },
   "lei_vicina": {
    "lei": {
     "vicina": 1.0
