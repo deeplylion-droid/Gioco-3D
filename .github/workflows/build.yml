@@ -12,7 +12,8 @@ name: Build del gioco
 
 on:
   push:
-    branches: ["**"]
+    # (i rami scatti/ hanno il loro workflow, scatti.yml; i rami foto/ sono solo immagini)
+    branches: ["**", "!scatti/**", "!foto/**"]
   workflow_dispatch:
 
 permissions:

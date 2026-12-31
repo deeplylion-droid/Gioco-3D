@@ -1,0 +1,5 @@
+# riusa 52838082110
+# La scala di servizio nella 0.8.2, dalle stesse camere, con la rossa in faccia (come luce-20).
+scale-a || luce/bilancio.gd | {} zona=scale viste=tratto varianti=com giro=0.92 scala=0.6
+scale-b || luce/bilancio.gd | {} zona=scale viste=cima varianti=com giro=0.59 scala=0.6
+scale-c || luce/bilancio.gd | {} zona=scale viste=piede,piano varianti=com giro=0.25 scala=0.6
