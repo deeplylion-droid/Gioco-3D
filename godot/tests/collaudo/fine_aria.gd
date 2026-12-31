@@ -5,10 +5,29 @@ extends "res://tests/collaudo/fine_ripartenze.gd"
 var _viste := {}
 
 
+## Con occhio=1, senza schermo: nell'albero c'è già la camera nascosta del caricamento (OcchioVuoto, che senza schermo non nasce), col suo
+## mondo e il suo ambiente. Come nel gioco vero se ne va dopo che la sala si vede.
+func _run() -> void:
+	if a.get("occhio", "0") == "1":
+		var v := SubViewport.new()
+		v.name = "OcchioVuoto"
+		v.own_world_3d = true
+		get_tree().root.add_child(v)
+		var we := WorldEnvironment.new()
+		we.environment = RiscaldamentoShader.ambiente()
+		v.add_child(we)
+	await super()
+
+
 func _guarda(nome: String, secondi: float) -> void:
 	_scrivi(nome + " (appena arrivati)")
 	await super(nome, secondi)
+	var v := get_tree().root.get_node_or_null(^"OcchioVuoto")
+	if v and a.get("occhio", "0") == "1":
+		v.free()
 	_scrivi(nome)
+	var cam := get_viewport().get_camera_3d()
+	check(cam != null and PassaggioAria._che_si_vede(cam) != null, "%s: il mondo ha un ambiente (cielo, nebbia, esposizione)" % nome)
 
 
 func _scrivi(nome: String) -> void:
