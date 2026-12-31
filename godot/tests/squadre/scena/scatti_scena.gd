@@ -102,7 +102,8 @@ const VICINI := {
 	"labirinto": [["RossaCieli", Vector3(0.6, -0.2, 1.0), 0.8], ["LampadaCielo1", Vector3(0.6, -0.5, 1.0), 1.6]],
 	"vasca": [["RossaOvest", Vector3(1.0, -0.2, 0.5), 0.8], ["RossaEst", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaNicchia", Vector3(1.0, -0.2, 0.5), 0.8],
 			["Quinta", Vector3(0.6, 0.0, 1.0), 4.5], ["Mantovana", Vector3(0.1, -0.2, 1.0), 6.0],
-			[Vector3(-46.85, 1.0, 13.14), Vector3(0.9, 0.05, -0.7), 1.0], [Vector3(-46.85, 1.0, 13.14), Vector3(-0.8, 0.5, -0.8), 1.0]],
+			[Vector3(-46.85, 1.0, 13.14), Vector3(0.9, 0.05, -0.7), 1.0], [Vector3(-46.85, 1.0, 13.14), Vector3(-0.8, 0.5, -0.8), 1.0],
+			[Vector3(-50.54, 1.85, 15.4), Vector3(0.4, 0.3, -1.0), 1.5], [Vector3(-51.95, 2.7, 18.1), Vector3(0.9, 0.25, -0.8), 1.3]],
 }
 
 

@@ -58,7 +58,8 @@ func _sedili() -> void:
 				var b: Vector3 = punto.call(i, k + 1, g)
 				var c: Vector3 = punto.call(i + 1, k + 1, g)
 				var d: Vector3 = punto.call(i + 1, k, g)
-				for v: Vector3 in ([a, c, b, a, d, c] if faccia == 0 else [a, b, c, a, c, d]):
+				# (la pelle di sopra si vede da sopra, quella di sotto da sotto: erano girate, e il sedile sembrava due centimetri più basso)
+				for v: Vector3 in ([a, b, c, a, c, d] if faccia == 0 else [a, c, b, a, d, c]):
 					st.add_vertex(v)
 	# il bordo del guscio, tutto attorno (se no sopra e sotto sono due pelli con l'aria in mezzo)
 	var giro: Array[Vector2i] = []
