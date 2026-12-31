@@ -82,6 +82,9 @@ func _elenca() -> String:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
+	# (senza salvataggi: se no «Nuova partita» prima fa una domanda)
+	for f: String in [GameState.SAVE_PATH, GameState.SAVE_PATH + ".tmp", GameState.RISERVA]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
 	ResourceLoader.add_resource_format_loader(_spia, true)
 	if OS.get_cmdline_user_args().has("--campioni"):
 		_campioni()

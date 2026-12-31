@@ -232,7 +232,8 @@ func _domanda_nuova_partita() -> void:
 	await _premi_tasto(KEY_ENTER)
 	t.call(&"nuova_partita")
 	var spot: Array = []
-	for i in 200:
+	var ts := Time.get_ticks_msec()      # (lo spot parte quando i thread l'hanno letto: secondi veri, non fotogrammi)
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		spot = get_tree().root.get_children().filter(func(n): return n is LettoreSpot)
 		if not spot.is_empty():
