@@ -192,7 +192,7 @@ func _porte_basse(p: PezziShow) -> void:
 		p.box(Vector3(0.85, 0.09, 0.075), Vector3(x, 1.505, z + v * 0.0375), PezziShow.assi(), &"")
 		p.sfera(Vector3(x + 0.27, 0.62, z + v * 0.075), 0.028, PezziShow.ottone())
 		p.tubo(Vector3(x + 0.27, 0.62, z + v * 0.04), Vector3(x + 0.27, 0.62, z + v * 0.07), 0.010, PezziShow.ottone(), 8)
-		_stella(p, Vector3(x, 0.98, z + v * 0.047), 0.085, v)
+		p.stella(Vector3(x, 0.98, z + v * 0.047), 0.085, v)
 		# il contrassegno, come all'asilo; il cubo non ce l'ha: per lui il cartoncino col sorriso
 		var id: StringName = [&"", &"margherita", &"berretto", &"squalo", &"aquilone", &"ape"][i]
 		var q := Contrassegni.targhetta(5) if id == &"" else Contrassegni.segno(id, 0.19)
@@ -211,25 +211,6 @@ func _porte_basse(p: PezziShow) -> void:
 			var mm := (g as MeshInstance3D).mesh.surface_get_material(0).duplicate() as BaseMaterial3D
 			mm.albedo_color = colori[i]
 			(g as MeshInstance3D).set_surface_override_material(0, mm)
-
-
-func _stella(p: PezziShow, c: Vector3, r: float, verso: float) -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var cima := Vector3(0, 0, 0.022 * verso)
-	for k in 10:
-		var a0 := PI * 0.5 + TAU * k / 10.0
-		var a1 := PI * 0.5 + TAU * (k + 1) / 10.0
-		var q0 := Vector3(cos(a0), sin(a0), 0) * (r if k % 2 == 0 else r * 0.42)
-		var q1 := Vector3(cos(a1), sin(a1), 0) * (r if k % 2 == 1 else r * 0.42)
-		var tri := [cima, q1, q0] if verso > 0.0 else [cima, q0, q1]
-		var n: Vector3 = (tri[2] - tri[0]).cross(tri[1] - tri[0]).normalized()
-		for t: Vector3 in tri:
-			st.set_normal(n)
-			st.add_vertex(t)
-	# (con gli indici, come il resto dell'ottone: senza, nella mesh unita le stelle sparivano)
-	st.index()
-	p.mesh(st.commit(), Transform3D(Basis.IDENTITY, c), PezziShow.ottone())
 
 
 func _tombino(p: PezziShow, c: Vector3, lato := 0.45) -> void:

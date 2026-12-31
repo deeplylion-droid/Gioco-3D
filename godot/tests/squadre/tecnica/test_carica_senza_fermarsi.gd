@@ -8,9 +8,17 @@ extends Node
 const TITOLO := "res://scenes/ui/menu_principale.tscn"
 const SALA := "res://scenes/sala_principale.tscn"
 const FERMO_S := 60
+## Il cuore delle zone lontane ([ZoneLontane]): la sala non le nomina, né lei né chi lei nomina. Se una ci torna, prima di entrare si ricompila
+## tutta, e l'attesa si allunga di secondi (31 dicembre: 85.000 righe invece di 34.000).
+const LONTANI: Array[String] = ["res://scripts/game/sala_torre.gd", "res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd",
+	"res://scripts/game/sala_sottomarino.gd", "res://scripts/risalita/fiume_gioco.gd", "res://scripts/risalita/infermeria_gioco.gd",
+	"res://scripts/risalita/stanza_pozze.gd", "res://scripts/show_quinte/quinte_show.gd", "res://scripts/show/vasca_show.gd",
+	"res://scripts/risalita/deposito/deposito_premi.gd", "res://scripts/risalita/deposito/montacarichi.gd"]
 var _ok := 0
 var _ko := 0
 var _battito := 0
+var _prima := 0
+var _fermo_piu_lungo := 0
 var _guardia := Thread.new()
 var _smetti := false
 var _spia := Spia.new()
@@ -71,6 +79,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_battito += 1
+	var ora := Time.get_ticks_msec()
+	_fermo_piu_lungo = maxi(_fermo_piu_lungo, ora - _prima)
+	_prima = ora
 
 
 func check(vero: bool, cosa: String) -> void:
@@ -142,6 +153,28 @@ func _strada() -> void:
 	check(_spia.script_nel_pool.is_empty(), "nel pool non si è compilato nessuno script (settima regola) %s" % [_spia.script_nel_pool.keys()])
 	await _fino_a(func() -> bool: return _scena() == SALA and is_instance_valid(GameState.player), 120.0)
 	check(_scena() == SALA, "si entra in sala")
+	var gia := LONTANI.filter(func(f: String) -> bool: return ResourceLoader.has_cached(f))
+	check(gia.is_empty(), "la sala non ha compilato le zone lontane prima di entrare (chi le nomina? %s)" % [gia])
+	# la sala è entrata tutta: le zone lontane si compilano in sottofondo, e il principale non ne compila nessuna
+	await _fino_a(func() -> bool: return not CodaSala.attiva, 60.0)
+	_spia.letti.clear()
+	_spia.sempre = true
+	_fermo_piu_lungo = 0
+	var t := Time.get_ticks_msec()
+	await _fino_a(func() -> bool: return LONTANI.all(func(f: String) -> bool: return ResourceLoader.has_cached(f)) and not Game.caricamenti_in_corso(), 120.0)
+	check(LONTANI.all(func(f: String) -> bool: return ResourceLoader.has_cached(f)), "poi le zone lontane si compilano da sole (%.1f s, fotogramma più lungo %d ms)" % [
+			(Time.get_ticks_msec() - t) / 1000.0, _fermo_piu_lungo])
+	_spia.letti = _tieni(_spia.letti, func(f: String) -> bool: return f.get_extension() in CompilaScript.CON_SCRIPT)
+	check(_spia.letti.is_empty(), "e intanto il principale non ha letto né script né scene da solo\n%s" % _elenca())
+	check(_spia.script_nel_pool.is_empty(), "né li ha compilati il pool %s" % [_spia.script_nel_pool.keys()])
+
+
+static func _tieni(d: Dictionary, quali: Callable) -> Dictionary:
+	var out := {}
+	for k: String in d:
+		if quali.call(k):
+			out[k] = d[k]
+	return out
 
 
 func _scena() -> String:
