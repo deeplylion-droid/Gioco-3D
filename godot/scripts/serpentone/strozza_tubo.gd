@@ -17,6 +17,10 @@ const Y_COLLO := 3.51
 const DITA := ["pollice", "indice", "medio", "anulare", "mignolo"]
 ## I due nastri che strisciano avanti, attaccati alla parete; gli altri vanno indietro.
 const AVANTI := [2, 5]
+## I due tentacoli che le si incrociano sul petto, nella posa delle condotte («incombe»): a braccia aperte la coprono anche qui. Per ogni
+## loro osso, dalla radice alla punta, il pezzo del busto che segue.
+const SUL_PETTO := [1, 6]
+const SEGUE := ["campana", "colonna_1", "colonna_1", "colonna_2", "petto", "colonna_2", "campana", "campana", "campana", "campana"]
 
 var modo := Modo.TUBO
 var binario: BinarioTubo
@@ -69,6 +73,7 @@ var _nome: PackedStringArray = []
 var _i := {}
 var _catene: Array = []
 var _d: Array[Transform3D] = []
+var _incrocio := {}            # osso dei due tentacoli -> [osso del busto, dove sta rispetto a lui]
 
 
 func _prepara() -> bool:
@@ -106,7 +111,34 @@ func _prepara() -> bool:
 				c.append(o)
 		if not c.is_empty():
 			_catene.append([t, c])
+	_leggi_l_incrocio()
 	return true
+
+
+## Dove stanno i due tentacoli sul petto: si legge una volta dalla clip, rispetto al busto.
+func _leggi_l_incrocio() -> void:
+	var a := (load(MedusaAffacciata.ANIMAZIONI_INSEGUIMENTO) as AnimationLibrary).get_animation(&"incombe")
+	var locale: Array[Transform3D] = []
+	for i in _nome.size():
+		locale.append(_sk.get_bone_rest(i))
+	for k in a.get_track_count():
+		var o: int = _i.get(String(a.track_get_path(k).get_concatenated_subnames()), -1)
+		if o < 0:
+			continue
+		if a.track_get_type(k) == Animation.TYPE_POSITION_3D:
+			locale[o].origin = a.position_track_interpolate(k, 0.0)
+		elif a.track_get_type(k) == Animation.TYPE_ROTATION_3D:
+			locale[o].basis = Basis(a.rotation_track_interpolate(k, 0.0))
+	var pezzi: Array[Transform3D] = []
+	for i in locale.size():
+		if _genitore[i] >= 0:
+			locale[i] = locale[_genitore[i]] * locale[i]
+		pezzi.append(locale[i] * _bind[i].affine_inverse())
+	for c: Array in _catene:
+		if c[0] in SUL_PETTO:
+			for k in (c[1] as PackedInt32Array).size():
+				var b: int = _i[SEGUE[k]]
+				_incrocio[c[1][k]] = [b, pezzi[b].affine_inverse() * pezzi[c[1][k]]]
 
 
 func _process_modification_with_delta(_delta: float) -> void:
@@ -404,6 +436,13 @@ func _corpo_aperte() -> void:
 	for c in _catene:
 		var ossa: PackedInt32Array = c[1]
 		var t := int(c[0])
+		if t in SUL_PETTO:
+			for o in ossa:
+				var segue: Transform3D = _d[_incrocio[o][0]]
+				var qui: Transform3D = _incrocio[o][1]
+				# (la campana aperta a ombrello li porta con sé, senza allargarli)
+				_d[o] = _porta(_bind[o].origin, segue * qui * _bind[o].origin, segue.basis.orthonormalized() * qui.basis)
+			continue
 		var d: Transform3D = _d[id]
 		for k in ossa.size():
 			var o := ossa[k]
