@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCENA: teatro pronta in 202 s
+SCATTO 10_palco  occhi (-53.5, 1.6, 29.1)  disegni 31 + 38 ombre (totale 240)  triangoli 280 k + 42 k ombre (totale 374 k)  luci 4, con ombra 1  983 s
+   luce /root/ProvaScena/QuinteShow/Teatro/QuintaCheSale/LampadaServizio/Luce  e 5.50  ffa857  ombra false
+   luce /root/ProvaScena/QuinteShow/Teatro/LuceRossaCorsia  e 5.50  ff0905  ombra false
+   luce /root/ProvaScena/QuinteShow/Teatro/LuceRossaUltimaFila  e 5.50  ff0905  ombra false
+   luce /root/ProvaScena/QuinteShow/Regola/Seguipersona/Luci/Testa/Fascio  e 5.76  ff994a  ombra true
+SCATTO 15_sipario_lei  occhi (-53.5, 1.6, 29.1)  disegni 56 + 48 ombre (totale 163)  triangoli 424 k + 183 k ombre (totale 812 k)  luci 5, con ombra 1  1248 s
+   luce /root/ProvaScena/QuinteShow/Teatro/QuintaCheSale/LampadaServizio/Luce  e 5.50  ffa857  ombra false
+   luce /root/ProvaScena/QuinteShow/Teatro/LuceRossaCorsia  e 5.50  ff0905  ombra false
+   luce /root/ProvaScena/QuinteShow/Teatro/LuceRossaUltimaFila  e 5.50  ff0905  ombra false
+   luce /root/ProvaScena/QuinteShow/Regola/Seguipersona/Luci/Testa/Fascio  e 0.76  ff994a  ombra true
+   luce /root/ProvaScena/QuinteShow/Sipario/jilly_luci/RosaSulViso  e 2.40  ff6b9e  ombra false
+SCENA: finito
+SI CHIUDE
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
