@@ -1,2 +1,2 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52840081145
+corridoio-061 || costo_vista.gd | res://scenes/interni/interni.tscn {} 21.2,1.6,-1.35 9.0,1.25,-1.05 nude,aniso_0,aniso_4,senza_trasparenti,senza_oblo,senza_decal,senza_sonde,senza_gi,senza_luci_senza_ombra,senza_luci,senza_effetti
