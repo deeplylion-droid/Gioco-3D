@@ -137,17 +137,47 @@ func _scatta(nome: String) -> void:
 	_n += 1
 	if _n < int(_opz("da", "0")) or _n > int(_opz("a", "999")):
 		return
+	# a tempo fermo: le lampade che tremano farebbero rifare il rimbalzo a ogni fotogramma (due minuti l'uno, senza scheda video)
+	var ritmo := Engine.time_scale
+	Engine.time_scale = 0.0
 	RenderingServer.render_loop_enabled = true
-	for i in int(_opz("disegni", "14")):
-		await get_tree().process_frame
-	await RenderingServer.frame_post_draw
 	var file := "%s_%02d.jpg" % [nome, _n]
-	get_viewport().get_texture().get_image().save_jpg(_dove.path_join(file), 0.92)
+	await _disegna(file)
+	for v in _opz("varianti", "").split(",", false):
+		var spente := _spegni(v)
+		await _disegna("%s_%02d_%s.jpg" % [nome, _n, v])
+		for l: Light3D in spente:
+			l.show()
 	RenderingServer.render_loop_enabled = false
+	Engine.time_scale = ritmo
 	var chi := livello.get_node_or_null(^"SalaDiPrima")
 	print("%s a %s, %.0f s, %s%s" % [file, p.global_position.snapped(Vector3.ONE * 0.1), Time.get_ticks_msec() / 1000.0,
 			String(chi.call(&"racconta")) + _tubi() if chi else "0.6.1",
 			_peso()])
+
+
+func _disegna(file: String) -> void:
+	for i in int(_opz("disegni", "14")):
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(_dove.path_join(file), 0.92)
+
+
+## (varianti=rosa,basse,uscite,lumini,luna: lo stesso scatto senza quelle lampade, per sapere quanto fanno)
+func _spegni(quali: String) -> Array:
+	return livello.find_children("*", "Light3D", true, false).filter(func(l: Light3D) -> bool:
+		if not l.is_visible_in_tree():
+			return false
+		var si := false
+		match quali:
+			"rosa": si = l.light_color.h > 0.72 and l.light_color.h < 0.97 and l.light_color.s > 0.3
+			"basse": si = String(l.name).begins_with("RossaBassa")
+			"uscite": si = String(l.name).begins_with("luce_emergenza")
+			"lumini": si = l.get_parent() and String(l.get_parent().get_script().resource_path if l.get_parent().get_script() else "").ends_with("lumino_notte.gd")
+			"luna": si = l is DirectionalLight3D
+		if si:
+			l.hide()
+		return si)
 
 
 ## Quanto costa questa vista: disegni e triangoli, quelli delle ombre rifatte in questo fotogramma, le lampade con l'ombra in vista, la memoria.
