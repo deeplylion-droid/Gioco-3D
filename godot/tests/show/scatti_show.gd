@@ -11,6 +11,7 @@ const SCATTI := {
 	"viso_solo_faro": [&"bordo", "riverenza solo faro", Vector3(-3.9, 2.95, 20.9), Vector3(-2.6, 1.3, 7.0), 13.0],
 	"cartolina1c": [&"bordo", "riverenza", Vector3(-1.35, 2.75, 19.9), Vector3(-0.5, 0.9, 7.0), 62.0],
 	"cartolina1b": [&"bordo", "riverenza", Vector3(-3.0, 1.75, 16.6), Vector3(-2.2, 0.8, 7.0), 62.0],
+	"ritratto": [&"bordo", "riverenza", Vector3(-3.75, 2.75, 19.95), Vector3(-2.0, 0.3, 7.0), 50.0],      # lei da due metri e mezzo
 	"tribuna": [&"bordo", "culla", Vector3(0.0, 4.2, 25.0), Vector3(0.0, 0.0, 0.0), 62.0],
 	"bordo": [&"bordo", "culla", Vector3(-1.0, 1.6, 14.6), Vector3(-1.5, 0.3, 0.0), 62.0],
 	"isola": [&"isola", "culla", Vector3(0.2, 1.93, 0.4), Vector3(0.0, 1.2, -14.0), 62.0],
@@ -83,18 +84,20 @@ func _run() -> void:
 		cam.fov = s[4]
 		cam.make_current()
 		_prepara(v, s[1])
+		if nome == "ritratto":
+			# (all'altezza dell'occhio, mentre l'inchino comincia)
+			v.lei.ap.seek(0.2, true)
+			v.lei.subito()
+			await get_tree().process_frame
+			var occhio := v.lei.corpo.get_eye_position()
+			cam.global_position = occhio + Vector3(0.7, 0.1, 2.4)
+			cam.look_at(occhio + Vector3.DOWN * 0.55)
 		if String(s[1]).begins_with("presa"):
 			v.lei.ap.play("inseguimento/presa")
 			v.lei.ap.seek(float(String(s[1]).get_slice(" ", 1)), true)
 			v.lei.ap.pause()
 			for i in 6:
 				await get_tree().process_frame
-			# (ogni fotogramma, come nel gioco: l'occhio si legge dallo scheletro del fotogramma prima)
-			var da := cam.global_transform
-			for i in 6:
-				cam.global_transform = MorteShow.posa(v, v.lei.corpo, da, float(String(s[1]).get_slice(" ", 1)), MorteShow.PRIMA)
-				await get_tree().process_frame
-			cam.global_transform = MorteShow.posa(v, v.lei.corpo, da, float(String(s[1]).get_slice(" ", 1)), MorteShow.PRIMA)
 		var quanti := int(OS.get_environment("SHOW_FRAME")) if OS.has_environment("SHOW_FRAME") else 26
 		if v.lei.corpo._bersaglio:
 			# (senza il mezzo giro dell'occhio dei primi fotogrammi: misura_occhio.gd)
