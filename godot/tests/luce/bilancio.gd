@@ -3,7 +3,7 @@ extends Node
 ## abbassare le lampade nuove prima di toccarle. Gira uguale sulla 0.6.1 (lì c'è solo la variante «com»).
 ##
 ## Uso: ... -- res://tests/luce/bilancio.gd <cartella> zona=<nome> [viste=a,b] [varianti=com,com:0.5] [disegni=10] [attesa=12]
-##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel, infermeria, pozze. Le camere
+##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel, infermeria, pozze, scale (quella di servizio). Le camere
 ##         sono quelle degli scatti di sempre (com-era, 082, manca); altre si scrivono: viste="x,y,z,mx,my,mz;…" (occhio e punto guardato).
 ##   varianti: «com» il gioco com'è; dopo i due punti il fattore di tutte le lampade; dopo la chiocciola il respiro della luna
 ##         (0-1), per esempio com:0.5@1. Un altro nome è una prova scritta in tests/luce/prove.json: {"zona": {"prova": {"nome del nodo
@@ -13,8 +13,12 @@ extends Node
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
 ##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
+##   film=96: dopo lo scatto di ogni prova (di «com» se è da sola), altrettanti fotogrammi a 24 al secondo, con la testa che gira
+##         appena; la rossa che gira fa il suo giro (72 fotogrammi: serve anche a misurarne la media).
+##   peso=1: per ogni camera misura che cosa pesa, togliendo una cosa per volta (ombre, lampade, materiali, rimbalzo, nebbia…).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
-##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh). scala=0.5: disegna a metà risoluzione, per tarare in fretta.
+##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh); la sala senza le altre zone. scala=0.5: disegna a metà
+##         risoluzione, per tarare in fretta.
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -48,6 +52,7 @@ var regia: Node          # RegiaLuce, se c'è
 var bianche: Node        # LuciBianche
 var livello: Node
 var _sala: Node
+var _parti: RefCounted   # la sala leggera
 
 
 func _ready() -> void:
@@ -72,7 +77,7 @@ func _run() -> void:
 		Grafica.imposta("risoluzione_dinamica", false)
 	if o.has("scala"):
 		Grafica.imposta("scala_rendering", float(o["scala"]))
-	RenderingServer.render_loop_enabled = false      # finché si carica non si disegna
+	_disegna(false)      # finché si carica
 	var zona: String = o.get("zona", "")
 	await _carica(zona)
 	for i in 40:
@@ -81,19 +86,18 @@ func _run() -> void:
 	print("caricata ", zona, " in ", Time.get_ticks_msec() / 1000, " s")
 	for v in String(o.get("varianti", "com")).split(",", false):
 		_variante(v)
-		for i in 30:
-			await get_tree().process_frame
+		await _passano(30)
 		for nome: String in viste:
 			_vai(viste[nome])
-			for i in int(o.get("attesa", "12")):
-				await get_tree().process_frame
+			var fermi: float = await _passano(int(o.get("attesa", "12")))
 			_vai(viste[nome])
 			_fermi()
 			if o.has("elenco"):
 				_elenco(nome)
 			if DisplayServer.get_name() == "headless":      # (senza schermo: solo l'elenco delle lampade)
+				print("%s: un fotogramma di logica %.0f ms" % [nome, fermi])
 				continue
-			RenderingServer.render_loop_enabled = true
+			_disegna(true)
 			var quanti := int(o.get("disegni", "10"))
 			var da := 0
 			for i in quanti:
@@ -102,11 +106,92 @@ func _run() -> void:
 					da = Time.get_ticks_usec()
 			var ms := (Time.get_ticks_usec() - da) / 1000.0 / maxf(quanti - quanti / 2, 1.0)
 			var img := get_viewport().get_texture().get_image()
-			RenderingServer.render_loop_enabled = false
+			_disegna(false)
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
-			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms" % ms)
+			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms, senza disegnarlo %.0f" % [ms, fermi])
+			if o.has("peso"):
+				await _peso(nome)
+			if o.has("film") and (v != "com" or o.get("varianti", "com") == "com"):
+				await _film(viste[nome], "%s_%s__%s" % [zona, nome, v], int(o["film"]))
+	_disegna(true)      # (con la vista spenta gli interni non uscivano più)
 	get_tree().quit()
+
+
+## Un filmato della vista: [param quanti] fotogrammi, 24 al secondo, larghi 960, con la testa che gira appena (per vedere cose che si muovono).
+func _film(vista: Array, nome: String, quanti: int) -> void:
+	_disegna(true)
+	Engine.time_scale = Engine.physics_ticks_per_second / 24.0      # (la corsa va a 60 fotogrammi al secondo fissi)
+	for i in quanti:
+		var t := i / 24.0
+		_gira(t / 3.0)
+		var k := smoothstep(0.0, 1.0, float(i) / quanti) - 0.5
+		cam.look_at_from_position(vista[0] + Vector3(0, 0.004 * sin(t * 1.9), 0), vista[1])
+		cam.rotate_y(deg_to_rad(1.6 * k))
+		cam.rotate_object_local(Vector3.RIGHT, deg_to_rad(0.18 * sin(t * 1.9)))
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		img.resize(960, 540, Image.INTERPOLATE_LANCZOS)
+		img.save_jpg(cartella.path_join("%s_film%03d.jpg" % [nome, i]), 0.95)
+	Engine.time_scale = 1.0
+	_disegna(false)
+	print("filmato di ", quanti, " fotogrammi, ", Time.get_ticks_msec() / 1000, " s")
+
+
+## Che cosa pesa in questa vista: quanto dura un fotogramma com'è, e togliendo una cosa per volta. Sul renderer software conta il lavoro
+## per ogni punto dello schermo: i millisecondi non sono quelli di una scheda vera, le proporzioni sì, all'incirca.
+func _peso(vista: String) -> void:
+	var env: Environment = get_viewport().get_camera_3d().environment
+	if env == null:
+		env = get_viewport().find_world_3d().environment
+	var radice := get_tree().root
+	var luci := radice.find_children("*", "Light3D", true, false)
+	var grigio := StandardMaterial3D.new()
+	grigio.albedo_color = Color(0.35, 0.35, 0.35)
+	var togli := {
+		"com'è": [], "le ombre": [luci, "shadow_enabled", false], "tutte le lampade": [luci, "visible", false],
+		"i materiali (tutto grigio)": [radice.find_children("*", "GeometryInstance3D", true, false), "material_override", grigio],
+		"il rimbalzo": [radice.find_children("*", "VoxelGI", true, false), "visible", false],
+		"la nebbia volumetrica": [[env], "volumetric_fog_enabled", false], "i riflessi a schermo": [[env], "ssr_enabled", false],
+		"l'ombra di contatto": [[env], "ssao_enabled", false], "la luce indiretta a schermo": [[env], "ssil_enabled", false],
+		"nebbia bassa e vapore": [radice.find_children("AriaCorridoio", "", true, false), "visible", false], "com'è, di nuovo": []}
+	_disegna(true)
+	get_tree().paused = true      # (i neon si riaccendono da soli)
+	for cosa: String in togli:
+		var t: Array = togli[cosa]
+		var prima := []
+		for n: Object in (t[0] if t else []):
+			prima.append(n.get(t[1]))
+			n.set(t[1], t[2])
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		var da := Time.get_ticks_usec()
+		for i in 5:
+			await RenderingServer.frame_post_draw
+		print("PESO %s  senza %-30s %6.0f ms" % [vista, cosa, (Time.get_ticks_usec() - da) / 5000.0])
+		for i in prima.size():
+			t[0][i].set(t[1], prima[i])
+	get_tree().paused = false
+	_disegna(false)
+
+
+## Mentre si carica e si aspetta non si disegna: sul renderer software un fotogramma dura secondi. (Fermare solo il giro del disegno non
+## basta: negli interni qualcosa la vista la chiede lo stesso.)
+func _disegna(si: bool) -> void:
+	RenderingServer.render_loop_enabled = si
+	RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), si)
+
+
+## Passano [param quanti] fotogrammi del gioco, ma svelti: al massimo sei, col tempo che corre. Restituisce quanti millisecondi è
+## durato ognuno.
+func _passano(quanti: int) -> float:
+	var veri := mini(quanti, 6)
+	var da := Time.get_ticks_usec()
+	Engine.time_scale = float(quanti) / veri
+	for i in veri:
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	return (Time.get_ticks_usec() - da) / 1000.0 / veri
 
 
 # --- le varianti --------------------------------------------------------------------------------
@@ -269,6 +354,20 @@ func _per_nome(zona: String, nomi: Array) -> Dictionary:
 			var t: Dictionary = sc.get_script_constant_map()["SCATTI"]
 			for k in ["p0_portone", "p2_se6", "vista_giu"] if nomi.is_empty() else nomi:
 				tutte[k] = [sc.b(t[k][0]), sc.b(t[k][1]), t[k][2]]
+		"scale":
+			var k: Dictionary = (load("res://scripts/risalita/risalita_gioco.gd") as GDScript).get_script_constant_map()
+			var pz: Dictionary = (k["P"] as GDScript).get_script_constant_map()
+			var y: float = k["Y"]
+			var xs: float = k["CENTRO_POZZE"].x + pz["PORTA_X"]
+			var z: float = k["CENTRO_POZZE"].z - pz["MEZZA"] - pz["MURO"] - 1.2      # (a metà della scala, larga due metri)
+			var xc := xs + 10.9      # la cima: due rampe da 15 gradini e un pianerottolo
+			var c3: Vector3 = k["PORTA_C3"]
+			var s := {"piede": [Vector3(xs, y + 1.6, z), Vector3(xs + 8.0, -1.0, z)], "cima": [Vector3(xc + 1.0, 1.6, z), Vector3(xs + 2.0, y + 1.0, z)],
+					"tratto": [Vector3(xc + 1.0, 1.6, z - 0.4), Vector3(xc + 1.0, 1.2, c3.z)], "piano": [Vector3(xc + 1.2, 1.6, c3.z), Vector3(c3.x, 1.3, c3.z)],
+					"personale": [Vector3(-35.0, y + 1.6, 50.5), Vector3(-35.0, y + 1.3, 48.0)]}
+			for n in s:
+				if nomi.is_empty() or n in nomi:
+					tutte[n] = s[n]
 		"tunnel":
 			var t: Node = load("res://tests/scatti_sottomarino.gd").new()
 			for k in ["02_partenza", "30_palombaro", "08_volta"] if nomi.is_empty() else nomi:
@@ -279,7 +378,7 @@ func _per_nome(zona: String, nomi: Array) -> Dictionary:
 			var t: Dictionary = CAMERE[zona.trim_suffix("_buio")]
 			for k in t:
 				if nomi.is_empty() or k in nomi:      # (con la camera libera i piedi diventano occhi)
-					tutte[k] = [t[k][0] + Vector3(0, 1.6, 0), t[k][1]] if cam else t[k]
+					tutte[k] = [t[k][0] + Vector3(0, 1.7 if _parti else 1.6, 0), t[k][1]] if cam else t[k]
 	return tutte
 
 
@@ -287,8 +386,10 @@ func _vai(v: Array) -> void:
 	if cam:
 		cam.fov = v[2] if v.size() > 2 else 62.0
 		cam.look_at_from_position(v[0], v[1])
-		if p:
+		if p and o.get("zona", "") != "scale":
 			p.global_position = v[0] - Vector3(0, 1.6, 0)
+		if _parti:
+			_parti.call(&"accendi", v[0], v[1])
 	else:
 		p.teleport(v[0], 0.0, 0.0)
 		p.look_at_point(v[1])
@@ -312,12 +413,32 @@ func _fermi() -> void:
 			n.set(&"livello_fermo", -0.9)
 		elif &"ferma" in n and n is OmniLight3D:
 			n.set(&"ferma", 1.0)
+	_gira(float(o.get("giro", "0.25")))
+
+
+## Le rosse che girano, ferme a un punto del giro (0-1; a 0,25 è in faccia quella che parte da 0).
+func _gira(g: float) -> void:
+	for n in get_tree().root.find_children("*", "RossoChePassa", true, false):
+		n.set_process(false)
+		n.call(&"metti", fposmod(g + float(n.get(&"fase")), 1.0))
 
 
 # --- le stanze ----------------------------------------------------------------------------------
 
 func _carica(zona: String) -> void:
 	match zona:
+		"scale":
+			# i corridoi e le scale della risalita, dopo il blackout: senza le stanze (chi gioca resta lontano) e senza la sala
+			GameState.luci = GameState.Luci.BLACKOUT
+			var ps: RefCounted = PARTI.new()
+			livello = await ps.call(&"carica", get_tree(), ["Risalita"], SALA, false)
+			p = ps.get(&"giocatore")
+			p.process_mode = Node.PROCESS_MODE_DISABLED
+			p.global_position = Vector3(0, 0, 19)
+			_camera()
+			await _fotogrammi(120)
+		"sala", "buia" when o.has("da_sola"):
+			await _sala_leggera(zona == "buia")
 		"sala", "buia":
 			livello = (load(SALA) as PackedScene).instantiate()
 			var n := livello.get_node_or_null(^"Interni")      # (dalle camere della sala non si vedono, e la memoria non basta)
@@ -342,7 +463,11 @@ func _carica(zona: String) -> void:
 			await _giocatore(false)
 			livello = get_tree().current_scene
 			await _fotogrammi(20)
-			(livello.find_child("LuciTecnici", true, false) as LookTecnici).imposta_stato(2 if zona == "tecnici_buio" else 0)
+			if zona == "tecnici_buio":      # (dal gioco, come il risveglio: lo seguono LookTecnici e tutte le altre)
+				GameState.imposta_luci(GameState.Luci.BLACKOUT)
+				await _fotogrammi(90)
+			else:
+				(livello.find_child("LuciTecnici", true, false) as LookTecnici).imposta_stato(0)
 		"interni":
 			Engine.set_meta(&"cabine_subito", true)      # (quelle dietro la porta stagna si caricano a richiesta)
 			if o.has("da_sola"):      # (senza passare dalla sala: molta meno memoria, per gli scatti in locale)
@@ -375,6 +500,29 @@ func _carica(zona: String) -> void:
 			livello = _sala
 			_camera()
 			await _fotogrammi(60)
+
+
+## La sala senza la logica che prepara le altre zone (intera non sta nei 16 GB del renderer software): vasche, lampade, cupola, vetrate,
+## al loro posto, e accese solo le mesh entro 22 m dalla vista. Mancano la scia di bava, la pioggia e chi sta nelle altre stanze.
+func _sala_leggera(al_buio: bool) -> void:
+	GameState.luci = GameState.Luci.BLACKOUT if al_buio else GameState.Luci.PRIMA_DEL_RISVEGLIO
+	_parti = PARTI.new()
+	livello = await _parti.call(&"carica", get_tree(), ["Sala", "LuciSala", "Vasca", "Piscina", "Vasche", "Gioco/Campana", "Gioco/Vetrate", "Gioco/Ordine"], SALA)
+	p = _parti.get(&"giocatore")
+	p.process_mode = Node.PROCESS_MODE_DISABLED
+	_senza_mano()
+	const DUE_ETA := "res://scripts/game/sala_di_prima.gd"
+	if ResourceLoader.exists(DUE_ETA):      # (i muri nuovi del buio)
+		(load(DUE_ETA) as GDScript).call(&"entra", livello)
+	var lei := livello.get_node_or_null(^"Vasca/Medusa") as Node3D
+	if lei and al_buio:
+		lei.process_mode = Node.PROCESS_MODE_DISABLED
+		(_parti.get(&"sempre") as Array).append(lei)
+		lei.visible = false
+	var spegne := LuciRisveglio.new()      # (al blackout spegne tutto tranne le rosse: nella sala intera è fra i suoi nodi)
+	livello.add_child(spegne)
+	_camera()
+	await _fotogrammi(240)
 
 
 ## La stanza da sola, con l'ambiente della sala e il giocatore vero, fermo (come scatti_veri.gd).
