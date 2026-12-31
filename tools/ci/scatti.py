@@ -94,7 +94,8 @@ def gioco(dove, amb, arg):
         subprocess.run("sudo apt-get install -y -qq gdb > /dev/null", shell=True)
     comando = ["xvfb-run", "-a", "-s", "-screen 0 640x360x24", "godot", "--path", "godot", "--rendering-driver", "vulkan", "--resolution", "640x360", "--",
                *arg, "--registro-prova=" + prova]
-    limite, fermo, tracce, da = float(amb.get("LIMITE", 3000)), float(amb.get("FERMO", 240)), 0, 0.0
+    # (MUTA: la prima immagine di una zona, qui senza scheda video, tiene fermo tutto anche 11 minuti: gli shader si compilano disegnando)
+    limite, fermo, muta_da, tracce, da = float(amb.get("LIMITE", 3000)), float(amb.get("FERMO", 240)), float(amb.get("MUTA", 960)), 0, 0.0
     inizio = time.time()
     with open(os.path.join(dove, "registro.txt"), "w", encoding="utf-8") as r:
         p = subprocess.Popen(comando, cwd=RADICE, env=amb, stdout=r, stderr=subprocess.STDOUT)
@@ -102,12 +103,12 @@ def gioco(dove, amb, arg):
             time.sleep(10)
             righe = open(prova, encoding="utf-8", errors="replace").read().splitlines()
             ultima = next((x for x in reversed(righe) if "PROVA t=" in x), "")
-            muta = time.time() - os.path.getmtime(prova) > fermo and "Caricamento" not in ultima
+            muta = time.time() - os.path.getmtime(prova) > muta_da and "Caricamento" not in ultima
             if muta or "carica=[" in ultima:
                 da = da or time.time()
             else:
                 da = 0.0
-            if da and time.time() - da > fermo and tracce < 3:
+            if da and (muta or time.time() - da > fermo) and tracce < 3:
                 tracce += 1
                 da = time.time() - fermo / 2
                 for pid in figli(p.pid):
