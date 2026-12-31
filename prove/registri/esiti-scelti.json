@@ -1,0 +1,147 @@
+[
+ {
+  "nome": "Test della demo (sala principale)",
+  "id": "73cd5ff8fd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 47.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)",
+  "id": "fb266444c4",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli interni (corridoio, spogliatoi, stanzino)",
+  "id": "f24ec92cab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 18.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della sala al buio (0.4.0; la luce gira nelle vasche, lei esce dal bordo e prende, poi l'avviso e la fossa)",
+  "id": "8675561133",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 33.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: i colpi e gli eventi dell'atto I",
+  "id": "3da48d8219",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 600.0,
+  "ok": false,
+  "motivi": [
+   "fermato dopo 10 minuti"
+  ],
+  "righe": [
+   "SCRIPT ERROR: Invalid assignment of property or key 'acceso' with value of type 'bool' on a base object of type 'Nil'."
+  ]
+ },
+ {
+  "nome": "La campana e la soglia della sala",
+  "id": "1da2eb629f",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 4.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Ha riordinato: la sala dopo il blackout",
+  "id": "7ba078cd02",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 8.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lei arriva dallo scivolo",
+  "id": "d8437e5886",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 13.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Atmosfera nella sala vera: l'ombra sulla cupola e la grande onda partono quando devono, una volta sola",
+  "id": "916fefe33f",
+  "da": "godot/tests/squadre/atmosfera/test_meraviglie_sala.gd",
+  "secondi": 18.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/infermeria/test_sala_attesa.gd",
+  "id": "63f13c53fa",
+  "da": "godot/tests/squadre/infermeria/test_sala_attesa.gd",
+  "secondi": 4.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_flotta.gd",
+  "id": "83e315bcb9",
+  "da": "godot/tests/squadre/racconto/test_flotta.gd",
+  "secondi": 3.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_flotta_a_galla.gd",
+  "id": "2028686300",
+  "da": "godot/tests/squadre/racconto/test_flotta_a_galla.gd",
+  "secondi": 26.5,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": []
+ },
+ {
+  "nome": "La sala a due età: chi entra vede quella di sempre, il nuovo arriva senza farsi vedere",
+  "id": "2448a80028",
+  "da": "godot/tests/squadre/sala/test_due_eta.gd",
+  "secondi": 18.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "L'ingresso nella sala: dalla schermata di caricamento, un pezzo per fotogramma",
+  "id": "11d8ba78af",
+  "da": "godot/tests/squadre/sala/test_ingresso.gd",
+  "secondi": 12.3,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO  la regia ha trovato i suoi oggetti"
+  ]
+ },
+ {
+  "nome": "squadre/sala/test_ritorni.gd",
+  "id": "ea2455b5a9",
+  "da": "godot/tests/squadre/sala/test_ritorni.gd",
+  "secondi": 10.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

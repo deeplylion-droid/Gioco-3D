@@ -1,0 +1,10 @@
+prove: esce 1 in 823 s
+   ::group::ROSSO   600 s  Il Regista: i colpi e gli eventi dell'atto I
+   ::group::ROSSO    26 s  squadre/racconto/test_flotta_a_galla.gd
+   ::group::ROSSO    12 s  L'ingresso nella sala: dalla schermata di caricamento, un pezzo per fotogramma
+   FALLITO  la regia ha trovato i suoi oggetti
+   FALLITO  la regia ha trovato i suoi oggetti
+   TEST: 12 verdi, 3 rossi, 13.7 minuti
+   ROSSO Il Regista: i colpi e gli eventi dell'atto I
+   ROSSO squadre/racconto/test_flotta_a_galla.gd
+   ROSSO L'ingresso nella sala: dalla schermata di caricamento, un pezzo per fotogramma

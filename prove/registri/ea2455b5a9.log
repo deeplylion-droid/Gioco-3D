@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+--- 2. il ritorno al buio
+  ok  due paperelle giganti e una sui fogli
+  ok  ogg_paperella_gigante_0 sta in piedi sullo scivolo della spiaggia ((-2.4, -0.383333, -10.7), { "position": (-2.4, -0.383334, -10.7), "normal": (0.0, 0.986394, 0.1644), "face_index": -1, "collider_id": 837166311178, "collider": sala_piscina_onde:<StaticBody3D#837166311178>, "shape": 0, "rid": RID(13164074762487) })
+  ok  ogg_paperella_gigante_1 sta in piedi sullo scivolo della spiaggia ((3.6, -0.416667, -10.5), { "position": (3.6, -0.416667, -10.5), "normal": (0.0, 0.986394, 0.1644), "face_index": -1, "collider_id": 837166311178, "collider": sala_piscina_onde:<StaticBody3D#837166311178>, "shape": 0, "rid": RID(13164074762487) })
+  ok  senza acqua versata non cambia niente
+--- 3. tra gli acquari
+  ok  guardando le paperelle non si girano
+  ok  guardando l'acquario, alle spalle si girano
+  ok  ogg_paperella_gigante_0 guarda chi gioca
+  ok  ogg_paperella_gigante_1 guarda chi gioca
+  ok  la barchetta non compare addosso a chi gioca
+  ok  dove era fermo c'è una barchetta, per terra
+--- 4. verso il portone
+  ok  guardando il portone la paperella non compare
+  ok  guardando l'acquario è già sulla soglia
+  ok  poggia per terra (0.000)
+--- indietro
+  ok  ripartendo da prima, tutto com'era
+RISULTATO: 14 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 996 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
