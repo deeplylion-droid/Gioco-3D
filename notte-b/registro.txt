@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTI RAPIDE: pronti in 240 s
+PESO terr_giu     visibile 237 disegni 1111k, ombre 0 disegni 0k, luci 18, con ombra 0  2405 ms
+PESO terr_giu_b   visibile 233 disegni 1102k, ombre 0 disegni 0k, luci 10, con ombra 0  1562 ms
+PESO terr_giu_p   visibile 250 disegni 1166k, ombre 123 disegni 991k, luci 12, con ombra 1  2043 ms
+PESO balcone      visibile 220 disegni 1128k, ombre 0 disegni 0k, luci 10, con ombra 0  1208 ms
+PESO balcone_b    visibile 220 disegni 1128k, ombre 0 disegni 0k, luci 10, con ombra 0  1201 ms
+PESO balcone_p    visibile 237 disegni 1193k, ombre 120 disegni 1003k, luci 12, con ombra 1  2135 ms
+PESO nastro_a     visibile 139 disegni 621k, ombre 0 disegni 0k, luci 9, con ombra 0  634 ms
+PESO nastro_b     visibile 53 disegni 107k, ombre 0 disegni 0k, luci 10, con ombra 0  389 ms
+PESO terr_porta   visibile 50 disegni 92k, ombre 0 disegni 0k, luci 10, con ombra 0  439 ms
+SCATTI RAPIDE: finito
+Killed

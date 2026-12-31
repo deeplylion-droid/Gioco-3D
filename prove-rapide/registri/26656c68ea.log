@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Le scaglie e il tubo
+  ok  340 scaglie, staccate dalla roccia 0
+  ok  il gommone arenato poggia: 24 punti su 24, il piu' alto a 0.0 cm, in (39.4, -0.9, 14.9)
+  ok  il tubo ha 29 giunti e scende a 4 pozze
+Le lampade
+  ok  quattro rosse e la gabbia della pedana, accese [4, true]
+  ok  da ogni passo della strada (27) se ne vede almeno una; ciechi []
+  ok  la più sola ne ha un'altra a 14.6 m
+  ok  appese: [["LampadaGabbiaPedana", 8.0], ["LampadaRossaCurva", 4.2], ["LampadaRossaPalo", 30.8], ["LampadaRossaBocca", 41.4], ["LampadaRossaGola", 34.9]]
+L'orma
+  ok  dal secondo scoglio la scena parte
+  ok  la mano arriva sull'orma (palmo a 0.10 m) e se ne va
+  ok  e lascia libera la scena
+I lampi
+  ok  il primo, guardando il sole
+  ok  il secondo aspetta che si guardi
+  ok  e poi arriva
+Il momento prima, la caduta, il nero
+  ok  prima di cadere il sole cresce (1.55) e le lucine che restano sono tutte accese
+  ok  il tremito: al più 1 colpi di luce in un secondo
+  ok  tre quarti di secondo dopo è tutto spento, le rosse e la gabbia comprese
+  ok  nel nero l'ultimo lampo: è in piedi
+  ok  con la corrente del cratere tornano le quattro rosse, la gabbia della pedana no
+Il vulcano batte
+  ok  due colpi e una pausa: al più 2 al secondo, e fra uno e l'altro è buio (0.000)
+  ok  con «riduci i lampi» sale e scende piano (massimo 0.50, salto 0.008 a fotogramma)
+  ok  nel colpo la gola si accende (da 1.6 a 4.6), e mentre il faro riparte il vulcano aspetta
+Gli occhi al buio
+  ok  dal boccaporto entra la notte: dopo un secondo 0.19, dopo sei 1.80, e dopo un colpo di luce di nuovo 0.30
+Il faro caduto prova a ripartire
+  ok  caduto, è spento: nessuna luce
+  ok  un colpo di 0.8 s: si accende e muore (0.78 s)
+  ok  al più 2 colpi di luce in un secondo
+  ok  un colpo di 1.5 s: si accende e muore (1.48 s)
+  ok  al più 2 colpi di luce in un secondo
+  ok  la prima volta entro 7 s anche a chi non guarda, poi 3 volte in un minuto e mezzo
+  ok  fra una e l'altra [38, 33] s
+  ok  lei si vede solo nel colpo di luce (4.8 s in tutto)
+Riduci i lampi
+  ok  un chiarore solo, lento (massimo 0.45, salto 0.015 a fotogramma)
+  ok  anche il faro: metà e lento (massimo 0.50, salto 0.011 a fotogramma)
+TEST rapide stupore: 32 ok, 0 KO
+WARNING: 999 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

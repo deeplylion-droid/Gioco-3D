@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  ordine 81
+  ok  da 81 si sta in piedi ((1.8, 0.0, 0.0))
+  ok  ordine 82
+  ok  da 82 si sta in piedi ((8.400001, 0.6, 2.6))
+  ok  ordine 83
+  ok  da 83 si sta in piedi ((21.6, -0.2, -3.6))
+  ok  ordine 84
+  ok  da 84 si sta in piedi ((31.4, -0.5, -0.1))
+  ok  ordine 85
+  ok  da 85 si sta in piedi ((35.8, -0.9, 17.2))
+  ok  ordine 86
+  ok  da 86 si sta in piedi ((22.4, -2.6, 27.0))
+  ok  ordine 87
+  ok  da 87 si sta in piedi ((4.0, 3.6, -8.6))
+  ok  le quattro pozze restano chiuse
+  ok  traghetto e lezione fatti
+  ok  dopo il giro è notte, col sole a mezzo
+TEST rapide ripartenze: 17 ok, 0 KO
+WARNING: 1037 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

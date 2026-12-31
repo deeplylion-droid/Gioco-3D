@@ -1,0 +1,1 @@
+vicini: esce 137 in 324 s, 8.8 GB, 32 immagini, 0 errori di script
