@@ -357,6 +357,11 @@ func _via_tutto(col_telo := false) -> void:
 		casa.giostra.lucina_di = &""
 
 
+## Se si esce a metà (al titolo dalla pausa) gli occhi si riaprono: se no restavano socchiusi anche nella partita dopo.
+func _exit_tree() -> void:
+	Lente.palpebre(0.0, 0.0)
+
+
 # --- quello che si vede --------------------------------------------------------------------------------------------
 
 ## La sua luce: arriva da lontano, sotto le stelle riflesse, e si ferma sotto di lei.

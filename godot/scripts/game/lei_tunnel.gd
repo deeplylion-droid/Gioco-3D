@@ -40,7 +40,7 @@ const QUOTA := 0.72
 const OBLO := Vector2(0.95, 4.62)
 ## Quando la faccia tocca il vetro nello schianto (s).
 const SCHIANTO_CONTRO := 0.35
-const ROSA := ColoriLuce.LEI_CACCIA
+const ROSA := Color(1.0, 0.35, 0.6)
 const LUCE := 6.0
 ## Le animazioni della carica (2 s: si tira indietro a bocca spalancata e resta ferma col tremito) e dello scatto
 ## (0,8 s, in avanti con la testa) di mascotte (medusa_inseguimento.res, lavoro/acqua-di-lei).
@@ -98,6 +98,7 @@ func _ready() -> void:
 	lei.animazioni_inseguimento = true
 	lei.animazione = StringName(ANIM + "insegue_aperta")
 	lei.morbidezza = 1.0          # i tentacoli e la campana morbidi (MorbidezzaLei), accesi quando compare
+	lei.ombra_fino_a = 0.0
 	lei.visible = false
 	add_child(lei)
 	var luce := OmniLight3D.new()

@@ -1,15 +1,18 @@
 # Medusa in Godot
 
-> **Dal 24 dicembre 2026, il corpo vivo.** Il GLB del gioco (`godot/assets/models/medusa/medusa.glb`) non è più la copia di
-> `assets_src/medusa/medusa.glb`: lo fa `tools/blender/medusa_dati_cotti.py` da quello approvato, che non cambia. Gira le ciocche dei capelli
-> (erano a rovescio: i buchi neri), rifà i tentacoli con uno spessore vero e le ventose (`medusa_tentacoli_carne.py`), sfoltisce mani, campana e
-> ciocche, toglie `Medusa_Interno` e le immagini grandi (stanno come file) e cuoce posa di riposo, spessore e occlusione in CUSTOM0 e CUSTOM1.
-> Dopo averlo rifatto: `tests/genera_sezioni_tentacoli.gd`. Gli shader sono `medusa_pelle`, `_occhio`, `_cornea`, `_capelli`, `_tentacoli`, `_campana`,
-> `_bocca` con `medusa_vivo.gdshaderinc`; crepe e trame le fanno `medusa_crepe.py`, `medusa_trama3d.py`, `medusa_ditate.py`. I numeri (cuore, crepe,
-> luce, pupilla) li muove `CorpoLei` (`scripts/creature/corpo_lei.gd`; `medusa.vivo`). I materiali vivi sono i `*_bagnata.tres`; quelli asciutti e i
-> `*_spot.*` sono lei nuova, per lo spot. Per tornare indietro: `git show 0bcd3eda:godot/assets/models/medusa/<file>`.
-> I gesti (`medusa_gesti.res`, "gesti/<nome>", `medusa.gesto(&"offre")`) li fa `tools/blender/medusa_gesti.py`; i segni coi tempi stanno in
-> `godot/assets/lei/gesti.json`.
+> **Dal 31 dicembre 2026 il corpo del gioco è uno solo, quello approvato** (lo stesso della 0.6.1), dalla statua del titolo alle zone nuove.
+> `medusa.glb` lo fa `tools/medusa_corpo.py` da `assets_src/medusa/medusa.glb`, senza cambiare un numero di forme, ossa e animazioni: toglie
+> le immagini grandi (stanno qui come file, una volta sola in memoria), scrive sulla campana i metri dalla vita per il battito e dà ai capelli
+> tre forme per arrivare dopo la testa. Quello che si muove da solo lo muove `CorpoLei` (`scripts/creature/corpo_lei.gd`, `medusa.vivo`):
+> il battito nella campana, la pupilla, le vene, i capelli. I colori non li tocca. I materiali bagnati sono di tutti i corpi vivi, quelli
+> asciutti della statua del titolo e dello spot; i capelli asciutti sono `assets/menu/medusa_titolo_capelli.tres`.
+> - Le clip delle condotte e degli oblò (`medusa_inseguimento.res`) sono quelle della 0.6.1; chi le fece è
+>   `git show v0.6.1:tools/blender/medusa_inseguimento.py` (quello di adesso serve ai gesti, e avvolge i tentacoli in un altro modo).
+> - I gesti al bordo dell'acqua (`medusa_gesti.res`, `medusa.gesto(&"offre")`) li fa `tools/blender/medusa_gesti.py`, e poi
+>   `godot/tools/lei_gesti.gd` li rimette sui tentacoli dell'«affacciata». I segni coi tempi stanno in `godot/assets/lei/gesti.json`.
+> - Il petto lo coprono i suoi due tentacoli grossi (l'uno e il sei, incrociati davanti) o l'acqua, in ogni clip: lo controlla
+>   `tests/squadre/jilly_corpo/test_petto_coperto.gd`. Chi fa una clip nuova parta dalla posa di «incombe».
+> - Il corpo provato fra la 0.7 e la 0.8 (pelle con le crepe, tentacoli con le ventose, corpetto) è in git, fino al commit 2be1ff356.
 
 File:
 
