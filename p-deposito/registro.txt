@@ -1,0 +1,62 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCENA: deposito pronta in 94 s
+PUNTO d1_01_a, 183 s
+PUNTO d1_02_a, 191 s
+PUNTO d1_03_a, 199 s
+PUNTO d1_03_i, 204 s
+PUNTO d1_04_a, 218 s
+PUNTO d1_05_a, 226 s
+PUNTO d1_05_i, 232 s
+PUNTO d1_06_a, 241 s
+PUNTO d1_07_a, 252 s
+PUNTO d1_07_i, 258 s
+PUNTO d1_08_a, 265 s
+PUNTO d1_09_a, 278 s
+PUNTO d1_09_i, 283 s
+PUNTO d1_10_a, 290 s
+STATO apri_covo
+PUNTO d2_01_a, 297 s
+PUNTO d2_02_a, 304 s
+PUNTO d2_03_a, 313 s
+PUNTO d2_03_i, 321 s
+STATO ripresa
+PUNTO d3_01_a, 326 s
+PUNTO d3_02_a, 332 s
+PUNTO d3_02_i, 338 s
+PUNTO d3_03_a, 344 s
+PUNTO d3_03_i, 350 s
+PUNTO d3_04_a, 355 s
+PUNTO d3_04_i, 362 s
+PUNTO d3_05_a, 366 s
+PUNTO d3_05_i, 371 s
+PUNTO d3_06_a, 376 s
+PUNTO d3_06_i, 381 s
+PUNTO d3_07_a, 387 s
+PUNTO d3_07_i, 392 s
+PUNTO d3_08_a, 400 s
+PUNTO d3_08_i, 406 s
+PUNTO d3_argano, 411 s
+PUNTO d3_montacarichi, 417 s
+PUNTO d3_montacarichi_su, 425 s
+PUNTO v_fili, 429 s
+PUNTO v_peluche_buco, 435 s
+PUNTO v_fogli, 441 s
+PUNTI: 39
+SCENA: finito
+SI CHIUDE
