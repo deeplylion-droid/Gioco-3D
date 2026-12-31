@@ -116,7 +116,8 @@ func _metti(p: Posto) -> void:
 	p.mat.set_shader_parameter(&"lungo", lungo)
 	p.mat.set_shader_parameter(&"apre", tan(deg_to_rad(minf(spot.spot_angle, 60.0))) * 0.85 if spot else 0.0)
 	p.mat.set_shader_parameter(&"quanta", p.quanta)
-	var c := l.light_color.srgb_to_linear() * minf(l.light_energy * float(LuciBianche.call(&"_fattore_di", l)), 5.0)
+	# (non cresce quanto la lampada: sotto una lampada bassa i granelli si devono ancora vedere, sotto una forte non devono bucare)
+	var c := l.light_color.srgb_to_linear() * minf(1.6 * sqrt(l.light_energy * float(LuciBianche.call(&"_fattore_di", l))), 4.0)
 	p.mat.set_shader_parameter(&"luce", Vector3(c.r, c.g, c.b))
 	p.mi.global_position = l.global_position
 	p.mi.custom_aabb = AABB(Vector3.ONE * -(lungo + 0.6), Vector3.ONE * (lungo + 0.6) * 2.0)
