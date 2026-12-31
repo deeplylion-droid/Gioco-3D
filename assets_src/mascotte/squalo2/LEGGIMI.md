@@ -88,3 +88,5 @@ Tutte le curve sono scritte a mano in `risveglio.py` e `vetrina.py`: niente catt
   `passi` e `passi_db` (i colpi delle zampe e quanto forti: nel buio crescono); `colpi` (coda e mano contro i muri, le slittate: quando, dove, che suono, tono, dB);
   `spruzzi` (quando, dove, quanto); `bava` (quando i fili si staccano); `occhio` (quale osso guardare e fra quando e quando).
 - **Il modello del gioco** porta solo le chiavi che servono (`esporta.py`: 0,04 mm e 0,02 gradi di scarto al più).
+- **I filmati** si girano col motore: `godot/tests/video_risveglio.gd` (la scena, un'immagine per fotogramma), `suono_risveglio.gd` (la traccia dei suoni, al passo della
+  scena) e `vetrina_squalo.gd` (la vetrina). Come si lanciano è scritto in testa a ognuno.
