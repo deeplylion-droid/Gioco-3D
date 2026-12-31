@@ -12,8 +12,9 @@ extends Node
 ##         «nome/luci» sono le lampade dentro quel nodo;
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
+##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
-##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh).
+##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh). scala=0.5: disegna a metà risoluzione, per tarare in fretta.
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -67,6 +68,10 @@ func _run() -> void:
 		Engine.set_meta(m, true)
 	Grafica.applica_preset("alto")
 	Grafica.imposta("antialiasing", 2)
+	if Grafica.valori.has("risoluzione_dinamica"):      # (sul renderer software scenderebbe di qualità da sola)
+		Grafica.imposta("risoluzione_dinamica", false)
+	if o.has("scala"):
+		Grafica.imposta("scala_rendering", float(o["scala"]))
 	RenderingServer.render_loop_enabled = false      # finché si carica non si disegna
 	var zona: String = o.get("zona", "")
 	await _carica(zona)
@@ -150,6 +155,15 @@ func _metti(chi: String, che: Dictionary) -> void:
 	if chi == "lei":
 		_lei = che["vicina"]
 		return
+	if chi == "ambiente":
+		var e := AmbienteHorror.crea(false)
+		e.ambient_light_color = Color(0.35, 0.55, 0.65)
+		e.ambient_light_energy = 0.1
+		_prima.append([cam, &"environment", cam.environment, false])
+		cam.environment = e
+		Grafica.aggiorna_environment()
+		print("  ambiente dei tecnici: esposizione ", e.tonemap_exposure, " nebbia ", e.volumetric_fog_density)
+		return
 	var trovati := get_tree().root.find_children(chi.trim_suffix("/luci"), "", true, false)
 	if chi.ends_with("/luci"):      # (le lampade dentro i nodi trovati)
 		var dentro: Array[Node] = []
@@ -226,11 +240,17 @@ func _viste(zona: String) -> Dictionary:
 	var out := {}
 	if ";" in chieste or chieste.count(",") == 5 and chieste.get_slice(",", 0).is_valid_float():
 		for r in chieste.split(";", false):
+			if not "," in r:      # (un nome in mezzo ai numeri)
+				out.merge(_per_nome(zona, [r]))
+				continue
 			var c := r.split_floats(",")
 			# (il giocatore si mette dai piedi)
 			out["v%02d" % out.size()] = [Vector3(c[0], c[1] - (0.0 if cam else p.stand_eye_height), c[2]), Vector3(c[3], c[4], c[5])]
 		return out
-	var nomi := chieste.split(",", false)
+	return _per_nome(zona, Array(chieste.split(",", false)))
+
+
+func _per_nome(zona: String, nomi: Array) -> Dictionary:
 	var tutte := {}
 	match zona:
 		"fiume":
