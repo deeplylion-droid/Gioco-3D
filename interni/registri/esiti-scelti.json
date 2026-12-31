@@ -1,0 +1,29 @@
+[
+ {
+  "nome": "Test degli interni (corridoio, spogliatoi, stanzino)",
+  "id": "f24ec92cab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 16.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/interni/test_squalo_corridoio.gd",
+  "id": "92b488dfda",
+  "da": "godot/tests/squadre/interni/test_squalo_corridoio.gd",
+  "secondi": 8.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Una texture sola per tutti i modelli che usano la stessa immagine",
+  "id": "4cbf12f153",
+  "da": "godot/tests/squadre/materiali/test_texture_comuni.gd",
+  "secondi": 3.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

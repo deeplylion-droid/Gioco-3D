@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Cannot open file 'res://.godot/imported/lancia_opzione1.gltf-e0ec1431a80bbae17bb2dabb1eabae95.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/lancia_opzione3.gltf-acc82b4efdadc06579f555731cf6f8c7.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/zaino_opzione1.gltf-f7b09d22b2cc2432e60f607a5f51559c.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/zaino_opzione3.gltf-6c90d179f78386e84e24ecfe58260fd9.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+texture_comuni: nessuna copia nuova (43 gruppi, tutti nell'elenco)
+TEXTURE COMUNI: 275 copie, 125 usi, TUTTO BENE
+SI CHIUDE
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
