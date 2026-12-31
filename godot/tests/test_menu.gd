@@ -223,7 +223,8 @@ func _run() -> void:
 	voci[0].pressed.emit()
 	# prima del caricamento lo spot VHS della crociera (scripts/spot/lettore_spot.gd): si salta, come tenendo premuto
 	var spot: Node = null
-	for i in 200:
+	var ts := Time.get_ticks_msec()      # (lo spot parte quando i thread l'hanno letto: secondi veri, non fotogrammi)
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		spot = get_tree().root.get_children().filter(func(n): return n is LettoreSpot).front() if get_tree().root.get_children().any(func(n): return n is LettoreSpot) else null
 		if spot:
@@ -232,7 +233,8 @@ func _run() -> void:
 	if spot:
 		spot.call(&"_fine")
 	var car: Node = null
-	for i in 400:
+	ts = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		if s and s.scene_file_path == CARICAMENTO:

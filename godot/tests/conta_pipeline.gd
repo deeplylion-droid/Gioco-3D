@@ -85,8 +85,8 @@ func _conta(g: GeometryInstance3D, mesh: Mesh, i: int, m: Material, s: Node) -> 
 		nome = sh.resource_path if sh and sh.resource_path else "codice %d" % (sh.code.hash() if sh else 0)
 		tipo = nome
 	elif m is BaseMaterial3D:
-		tipo = "std %d" % (m as BaseMaterial3D).get_shader_rid().get_id()
 		nome = _descrivi(m as BaseMaterial3D)
+		tipo = nome
 	else:
 		return
 	var primitiva := (mesh as ArrayMesh).surface_get_primitive_type(i) if mesh is ArrayMesh else Mesh.PRIMITIVE_TRIANGLES
