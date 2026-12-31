@@ -33,6 +33,11 @@
    "luce_emergenza_0*_rossa/luci": {
     "light_volumetric_fog_energy": 4.0
    }
+  },
+  "tecnici": {
+   "ambiente": {
+    "di": "tecnici"
+   }
   }
  },
  "tecnici": {
