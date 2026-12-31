@@ -26,9 +26,8 @@ extends Node3D
 
 signal finito
 
-const MODELLO := "res://assets/models/mascotte/mostro_squalo_A_risveglio.glb"
-const TEMPI := "res://assets/models/mascotte/mostro_squalo_A_risveglio.json"
-const SHADER_BOCCA := preload("res://shaders/creature/bocca_squalo.gdshader")
+const MODELLO := "res://assets/models/mascotte/mostro_squalo_A2.glb"
+const TEMPI := "res://assets/models/mascotte/mostro_squalo_A2.json"
 ## I denti in più (file di squalo dietro quelli del modello): avorio sporco, le file dentro in ombra.
 const SHADER_DENTI := preload("res://shaders/creature/denti_squalo.gdshader")
 ## Dove stanno le luci del corridoio che si spengono nel buio (spazio di questo nodo: x di lato, z verso il giocatore;
@@ -60,6 +59,10 @@ const CELLA := 0.08
 ## per tutta la scena; torna a 0 mentre ci si alza in piedi (riscontro dell'utente sulla 0.3.21: "arretriamo
 ## leggermente la camera, pochissimo").
 const ARRETRA := 0.10
+## (31 dicembre) Il rinculo dalla bocca è quello di una testa: al più tanto (m), e ci mette un attimo a partire. Prima la camera
+## scappava indietro più di quanto lui si avvicinasse (fino a 33 cm), e la bocca restava sempre a più di mezzo metro.
+const RINCULO := 0.12
+const PRONTO := 14.0
 ## Altezza degli occhi mentre si è in ginocchio, a terra, davanti allo squalo.
 @export var occhi_a_terra := 0.98
 
@@ -83,6 +86,7 @@ var _luce_corsa: OmniLight3D
 var _pelle: Array = []       # [posizione a riposo, PackedInt32Array ossa della skin, PackedFloat32Array pesi]
 var _pelle_mi: MeshInstance3D
 var _pelle_bind: Array = []  # per ogni bind della skin: [osso dello scheletro, matrice di bind]
+var _rinculo := 0.0
 var _spinta := Vector3.ZERO  # di quanto la camera è spostata fuori dalla pelle (nello spazio del mondo)
 var _lampade: Array = []     # le lampade del corridoio (LuceEmergenza, la conchiglia, gli oblò): si spengono nel buio
 var _dalla_porta: Light3D    # il freddo che passa dal vetro della porta della sala pompe (LookInterni)
@@ -175,18 +179,14 @@ func _crea_squalo() -> void:
 		_scheletro = s as Skeleton3D
 	for nome in ["bocca", "mento_punta", "testa", "spina", "radice", "collo", "petto", "mano.L", "mano.R", "coda2"]:
 		_ossa[nome] = _scheletro.find_bone(nome) if _scheletro else -1
-	# l'interno della bocca: carne bagnata che scurisce verso la gola
-	var mat := ShaderMaterial.new()
-	mat.shader = SHADER_BOCCA
+	# (31 dicembre) gengiva, lingua e interno della bocca hanno le loro texture nel modello; ai denti resta lo smalto di sempre
 	var mat_denti := ShaderMaterial.new()
 	mat_denti.shader = SHADER_DENTI
 	for mi in squalo.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).mesh
 		for i in m.get_surface_count():
 			var sm := m.surface_get_material(i)
-			if sm and (sm.resource_name.begins_with("bocca_interno") or sm.resource_name.begins_with("gengiva")):
-				(mi as MeshInstance3D).set_surface_override_material(i, mat)
-			elif sm and sm.resource_name.begins_with("denti"):
+			if sm and sm.resource_name.begins_with("denti"):
 				(mi as MeshInstance3D).set_surface_override_material(i, mat_denti)
 	# la bava: fili tra le labbra e gocce dal mento (si spegne quando si gira)
 	if _scheletro:
@@ -235,6 +235,7 @@ func _prepara_pelle() -> void:
 	_pelle.clear()
 	_pelle_bind.clear()
 	_spinta = Vector3.ZERO
+	_rinculo = 0.0
 	for n in squalo.find_children("*", "MeshInstance3D", true, false):
 		if (n as MeshInstance3D).skin:
 			_pelle_mi = n as MeshInstance3D
@@ -259,7 +260,14 @@ func _prepara_pelle() -> void:
 			if visti.has(c):
 				continue
 			visti[c] = true
-			_pelle.append([v[i], b.slice(i * k, i * k + k), w.slice(i * k, i * k + k)])
+			# (le ossa con peso 0 non servono: con otto ossa per vertice sono la metà)
+			var ossa := PackedInt32Array()
+			var pesi := PackedFloat32Array()
+			for j in range(i * k, i * k + k):
+				if w[j] > 0.0:
+					ossa.append(b[j])
+					pesi.append(w[j])
+			_pelle.append([v[i], ossa, pesi])
 
 
 ## Quanto spostare la camera (nel mondo) perché stia almeno a DISTANZA_PELLE dalla pelle dello squalo: indietro,
@@ -658,29 +666,31 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 		var dal_richiamo := _liscio(0.0, 1.0, R, R + 0.3)
 		for osso in ["testa", "collo", "petto", "mano.L", "mano.R", "coda2"]:
 			indietro = maxf(indietro, clampf(0.55 - occhio.distance_to(_bone_mondo(osso)), 0.0, 0.3) * dal_richiamo)
-	# (dalla 0.3.22 niente tremore, né scosse ai passi, al richiamo o alla porta)
+	_rinculo = lerpf(_rinculo, minf(indietro, RINCULO), 1.0 - exp(-PRONTO * delta)) if delta > 0.0 else minf(indietro, RINCULO)
+	# dove stanno gli occhi: sopra il giocatore, all'altezza h, un filo più indietro via dallo squalo (mentre ci si alza torna a 0:
+	# alla fine la camera è quella del giocatore, senza scatti). (31 dicembre) L'altezza si conta in verticale: prima si contava
+	# lungo la testa inclinata, e guardando in su da terra gli occhi finivano mezzo metro avanti
 	var d := _sguardo - occhio
-	var yaw := atan2(-d.x, -d.z)
-	var pitch := atan2(d.y, Vector2(d.x, d.z).length())
-	_p.set_look(yaw, pitch)
-	# la testa sdraiata è girata su un fianco e si raddrizza mentre si tira su
-	var rollio := deg_to_rad(_liscio(25.0, 0.0, luce + 0.1, luce + 0.9))
+	var base := occhio - Vector3.UP * _rinculo * 0.3 - _dir_yaw(atan2(-d.x, -d.z)) * _rinculo - _dir_yaw(_yaw0) * arretra(_t, alzati)
 	# mai dentro lo squalo: fuori dalla sua pelle (la spinta sale subito e cala piano, senza scatti)
-	# la testa del giocatore subito con lo sguardo di adesso (lo rifà lui dopo, uguale): così la posizione
-	# della camera nel mondo è già quella che si vedrà
-	_p.call(&"_update_head", Engine.get_physics_interpolation_fraction())
-	# un filo più indietro, in orizzontale via dallo squalo; mentre ci si alza torna a 0 (alla fine la camera è
-	# quella del giocatore, senza scatti)
-	var testa: Transform3D = _p.head.global_transform
-	var base := testa * Vector3(0.0, h - _p.stand_eye_height - indietro * 0.3, indietro) - _dir_yaw(_yaw0) * arretra(_t, alzati)
 	# la spinta va verso quella che tiene la camera a DISTANZA_PELLE + PELLE_MORBIDA, a non più di VEL_SPINTA m/s; se
 	# non basta per la distanza minima, quanto manca subito (i test vogliono che non succeda: niente salti)
 	var margine := lerpf(PELLE_MORBIDA, PELLE_MORBIDA_MINACCIA, _liscio(0.0, 1.0, apre - 0.3, apre))
 	var morbida := _fuori_dalla_pelle(base, DISTANZA_PELLE + MARGINE_PELLE + margine)
 	_spinta = _spinta.move_toward(morbida, VEL_SPINTA * delta) if delta > 0.0 else morbida
 	_spinta += _fuori_dalla_pelle(base + _spinta)
-	# (la camera la scrive RegiaCamera, ultima dopo tutti: la posa è quella della 0.6.1)
-	RegiaCamera.scena(&"risveglio", Transform3D(testa.basis * Basis(Vector3.BACK, rollio), base + _spinta))
+	base += _spinta
+	# (dalla 0.3.22 niente tremore, né scosse ai passi, al richiamo o alla porta)
+	# guarda il suo bersaglio da dove sta davvero (31 dicembre: prima mirava da mezzo passo più avanti, e la bocca restava in alto nel quadro)
+	d = _sguardo - base
+	_p.set_look(atan2(-d.x, -d.z), atan2(d.y, Vector2(d.x, d.z).length()))
+	# la testa sdraiata è girata su un fianco e si raddrizza mentre si tira su
+	var rollio := deg_to_rad(_liscio(25.0, 0.0, luce + 0.1, luce + 0.9))
+	# la testa del giocatore subito con lo sguardo di adesso (lo rifà lui dopo, uguale): così la camera nel mondo è già quella
+	# che si vedrà
+	_p.call(&"_update_head", Engine.get_physics_interpolation_fraction())
+	# (la camera la scrive RegiaCamera, ultima dopo tutti)
+	RegiaCamera.scena(&"risveglio", Transform3D(_p.head.global_transform.basis * Basis(Vector3.BACK, rollio), base))
 
 
 ## Il perno della porta entra nell'albero con una chiamata differita (_prepara_porta): se gli interni si liberano prima
