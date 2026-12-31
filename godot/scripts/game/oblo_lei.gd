@@ -643,11 +643,12 @@ func _metti_la_faccia() -> void:
 	var m := lei.lei if lei else null
 	if m == null:
 		return
-	m.bambola = 1.0
-	if m.pausa:
-		# (premuta contro il vetro la testa non si piega: ci entrerebbe)
-		m.pausa.inclinata = 0.4 if posa == "sbircia" and Lei.gioca() else 0.0
 	_broncio = _RICORDI.broncio() and posa == "schiacciata"
+	# (da bambola, con la testa che tiene la posa, solo se sbircia o ti dà le spalle: premuta contro il vetro si muove tutta insieme, com'è
+	# nell'animazione. Se no viso e ciocche restavano dieci centimetri più avanti del busto e ci passavano attraverso)
+	m.bambola = 1.0 if _broncio or posa.begins_with("sbircia") else 0.0
+	if m.pausa:
+		m.pausa.inclinata = 0.4 if posa == "sbircia" and Lei.gioca() else 0.0
 	_broncio_t = 0.0
 	_colpetti = false
 	m.rotation.y = PI if _broncio else 0.0
@@ -677,6 +678,7 @@ func _col_broncio(delta: float, d: float, ang: float, libera: bool, dentro: bool
 			var tw := m.create_tween().set_parallel()
 			tw.tween_property(m, ^"rotation:y", 0.0, 1.5).set_trans(Tween.TRANS_SINE)
 			tw.tween_property(m, ^"position:z", 0.0, 1.5).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(m, ^"bambola", 0.0, 1.2)
 			tw.chain().tween_callback(m.volto.palpebra_lenta)
 			stato = Stato.VISTA
 			vista.emit()

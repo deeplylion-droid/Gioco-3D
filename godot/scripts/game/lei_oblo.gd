@@ -199,9 +199,7 @@ func _metti(centro_vetro: Vector3, normale: Vector3, p: String) -> String:
 	var n := -normale        # verso l'acqua, verso di lei
 	n.y = 0.0
 	n = n.normalized() if n.length() > 1e-3 else Vector3.BACK
-	# (sei millimetri più indietro: da bambola la testa tiene la posa mentre il busto respira, e le ciocche passavano il vetro di cinque.
-	# Con l'occhio schiacciato, dodici: lì ce le ha tutte davanti)
-	global_position = centro_vetro + n * (OBLO.x + (0.012 if p == "occhio" else 0.006)) - Vector3.UP * OBLO.y
+	global_position = centro_vetro + n * OBLO.x - Vector3.UP * OBLO.y
 	# il modello guarda verso +Z: verso il vetro, cioè verso il corridoio
 	global_basis = Basis.looking_at(-n, Vector3.UP, true)
 	return p
