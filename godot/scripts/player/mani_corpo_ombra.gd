@@ -1,9 +1,9 @@
 class_name CorpoOmbra
 extends Node3D
 ## Il giocatore visto da fuori: giacca cerata arancione col cappuccio alzato, zaino-pompa, stivali. Senza volto: sotto il
-## cappuccio c'è solo buio. Uno per tutti: l'ombra del giocatore, i monitor, il teatro d'ombre, la foto.
+## cappuccio c'è solo buio. C'è solo dove una scena lo mette: il teatro d'ombre, la gemella con la giacca, i monitor, la torre di
+## scivoli. In prima persona il giocatore non ha corpo né ombra, come nella 0.6.1.
 ##
-## Come ombra del giocatore ci pensa Corpo (opzione [member Corpo.ombra_corpo]). Per gli altri:
 ##   var o := CorpoOmbra.new(); add_child(o); o.solo_ombra = false
 ##   o.posa(&"cammina", fase, 1.0)      # &"fermo" &"cammina" &"corre" &"chino" &"seduto" &"sdraiato" &"mira" &"mano_alzata"
 ##   o.con_lancia = true; o.tende = 1.0 (la sinistra tesa); o.solleva = 0.3; o.mano_sinistra() nel mondo
@@ -186,15 +186,15 @@ func _process(dt: float) -> void:
 	if segue == null or not is_instance_valid(segue):
 		return
 	var p := segue
-	global_transform = Transform3D(Basis(Vector3.UP, p.yaw_corpo), p.get_global_transform_interpolated().origin + Vector3(0.0, solleva, 0.0))
+	global_transform = Transform3D(Basis(Vector3.UP, p.yaw), p.get_global_transform_interpolated().origin + Vector3(0.0, solleva, 0.0))
 	_teso = move_toward(_teso, tende, dt * 1.6)
 	var v := p.get_slide_speed() if p.is_sliding else Vector2(p.velocity.x, p.velocity.z).length()
 	var k := clampf(v / 3.4, 0.0, 1.0)
 	var corre := clampf((v - 3.6) / 2.0, 0.0, 1.0)
 	_abbassa = lerpf(_abbassa, 1.0 if p.is_crouching else 0.0, 1.0 - exp(-9.0 * dt))
-	var c := Corpo.di(p)
-	_mira = lerpf(_mira, 1.0 if c and c.stato_lancia == Corpo.Lancia.MIRA else 0.0, 1.0 - exp(-10.0 * dt))
-	_alza = lerpf(_alza, 1.0 if c and not c.mano(Corpo.SINISTRA).libera() else 0.0, 1.0 - exp(-7.0 * dt))
+	var spruzza := p.water_pack != null and (p.water_pack.is_spraying or p.water_pack.is_sucking)
+	_mira = lerpf(_mira, 1.0 if spruzza else 0.0, 1.0 - exp(-10.0 * dt))
+	_alza = lerpf(_alza, 0.0, 1.0 - exp(-7.0 * dt))
 	if p.is_sliding or p.seduto:
 		posa(&"seduto")
 		return

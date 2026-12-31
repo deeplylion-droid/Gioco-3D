@@ -8,14 +8,7 @@ const LUCE_DIETRO := 3.2
 ## Quanto si spegne la campana (1: resta solo quello che c'è dietro). Un filo di luce sul bordo serve alla sagoma.
 const CAMPANA_SCURA := 0.86
 
-## La scena della presa: sul telo, in ombra ([PresaInOmbra]). Senza, quella di sempre.
-var scena: PresaInOmbra
 var _e_spenta := false
-
-
-func _init() -> void:
-	# (qui non ti sente e non ti vede: guarda il telo. A tradirti è solo la tua ombra che manca)
-	usa_senso = false
 
 
 func _esci() -> void:
@@ -59,19 +52,3 @@ func _cambia(f: Fase) -> void:
 func _exit_tree() -> void:
 	_spenta(false)
 	super()
-
-
-func _prendi() -> void:
-	if scena == null:
-		super()
-		return
-	if scena.in_corso():
-		return
-	_cambia(Fase.PRESA)
-	# (il conto delle prese troppo vicine vale per tutto il gioco)
-	_ultima_presa = SensoDiLei.adesso()
-	presa.emit()
-	# lei adesso è alle tue spalle: quello che vedi è solo l'ombra
-	_lei.visible = false
-	_luce.visible = false
-	scena.comincia()

@@ -66,6 +66,7 @@ static func crea(a: AcquaDiLei, u: Node3D, r: Array[Node3D]) -> ContaLei:
 	c.uscita = u
 	c.ripari = r
 	a.add_child(c)
+	SensoDiLei.ascolta(c)
 	return c
 
 
@@ -128,7 +129,7 @@ func _physics_process(delta: float) -> void:
 				ascolta.emit()
 		Fase.ASCOLTA:
 			# (tace, e ascolta l'acqua che si muove)
-			var s := SensoDiLei.sentito_da(uscita.global_position, Callable(), true)
+			var s := SensoDiLei.sentito_da(uscita.global_position)
 			if float(s.valore) >= SensoDiLei.SI_VOLTA:
 				_sentito = s.dove
 			if _t >= ASCOLTO:
@@ -248,12 +249,12 @@ func _cerca(delta: float, p: Player) -> void:
 	# (le mani si aprono a 1,45 s: da lì la luce è intera, e vale)
 	faro.velo = move_toward(faro.velo, 1.0 if _t > 1.3 else 0.35, delta * 4.0)
 	faro.riconosce = _t > 1.9
-	faro.lanterna_scoperta = SensoDiLei.segno(&"luce") > 0.2
+	faro.lanterna_scoperta = false
 	faro.mira = _mira()
 	if _t < 1.3 or faro.visto:
 		return
 	# (un rumore mentre cerca: si volta subito lì)
-	var s := SensoDiLei.sentito_da(uscita.global_position, Callable(), true)
+	var s := SensoDiLei.sentito_da(uscita.global_position)
 	if float(s.valore) >= RUMORE_FORTE and (_meta >= _mete.size() or AcquaDiLei._in_pianta(_mete[_meta][0], s.dove) > 1.0):
 		_mete.insert(_meta, [s.dove, 0.9, null])
 		_sosta = 0.0

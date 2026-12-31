@@ -28,7 +28,7 @@ var _manovelle := 0.0
 func _init() -> void:
 	super()
 	prompt = "Gira l'argano (tieni premuto)"
-	gesto = &"volantino"
+	add_to_group(Interactor.LARGHE)
 
 
 func _ready() -> void:
@@ -46,8 +46,6 @@ func _ready() -> void:
 	_ruota.name = "Ruota"
 	_ruota.position = Vector3(0, 0, 0.13)
 	add_child(_ruota)
-	_ruota.set_meta(&"raggio", 0.15)
-	mano_su = _ruota
 	var t := TorusMesh.new()
 	t.inner_radius = 0.135
 	t.outer_radius = 0.165
@@ -101,7 +99,8 @@ func _physics_process(delta: float) -> void:
 		_tiene = false
 		montacarichi.molla()
 		return
-	SensoDiLei.tieni(&"leva", global_position, RUMORE)
+	if SensoDiLei.serve():
+		SensoDiLei.tieni(&"leva", global_position, RUMORE)
 	if bloccato:
 		# (lei tiene la catena dall'altra parte: la ruota trema sotto le mani, la cabina non si muove)
 		_trema += delta

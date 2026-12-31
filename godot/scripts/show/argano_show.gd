@@ -45,6 +45,7 @@ func _ready() -> void:
 	PezziVasca.unisci(self, ["Base", "Colonna", "Tamburo"])
 	_uso = Interactable.new()
 	_uso.name = "Uso"
+	_uso.add_to_group(Interactor.LARGHE)
 	_uso.prompt = "Gira l'argano"
 	Graybox.box_shape(_uso, Vector3(0.75, 0.55, 0.75), Vector3(0, 0.85, 0))
 	add_child(_uso)

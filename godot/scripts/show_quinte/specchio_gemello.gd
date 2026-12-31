@@ -212,6 +212,7 @@ func _fai_pulsante() -> void:
 	_pulsante.material_override = m
 	n.add_child(_pulsante)
 	var h := WaterHitbox.new()
+	h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	h.name = "Bersaglio"
 	h.classe = WaterHitbox.Classe.TOCCO
 	var cs := CollisionShape3D.new()

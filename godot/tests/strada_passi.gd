@@ -33,13 +33,22 @@ func guarda(q: Vector3) -> void:
 	p.look_at_point(q)
 
 
+## Il centro della forma di una cosa, nel mondo: l'origine del nodo a volte sta altrove (un cassetto ce l'ha in fondo).
+static func centro_di(cosa: Node3D) -> Vector3:
+	for c in cosa.get_children(true):
+		var cs := c as CollisionShape3D
+		if cs and cs.shape and not cs.disabled:
+			return cs.global_transform * cs.shape.get_debug_mesh().get_aabb().get_center()
+	return cosa.global_position
+
+
 ## Preme E guardando [param cosa], finché [param fatto] non è vera (chi gioca ci riprova), al più [param volte].
 func usa(cosa: Node3D, fatto: Callable, volte := 3, pausa := 60) -> bool:
 	for k in volte:
 		if fatto.call():
 			return true
 		if cosa and is_instance_valid(cosa):
-			guarda((cosa as Interactable).centro() if cosa is Interactable else cosa.global_position)
+			guarda(centro_di(cosa))
 		await passi(4)
 		Input.action_press(&"interact")
 		await passi(2)
@@ -75,10 +84,13 @@ func cammina(t: Vector3, secondi := 15.0, vicino := 0.3) -> bool:
 		if p == null:
 			break
 		var d := t - p.global_position
-		if Vector2(d.x, d.z).length() < vicino:
+		var quanto := Vector2(d.x, d.z).length()
+		if quanto < vicino:
 			arrivato = true
 			break
 		p.set_look(atan2(-d.x, -d.z), 0.0)
+		# (per fermarsi in un punto preciso si va piano nell'ultimo passo: di slancio ci si gira intorno, e dall'isola si cadeva)
+		Input.action_press(&"move_forward", 0.5 if vicino < 0.2 and quanto < 0.6 else 1.0)
 		await chi.get_tree().physics_frame
 		if i % 60 == 59 and p:
 			fermo = fermo + 1 if p.global_position.distance_to(prima) < 0.05 else 0
@@ -137,8 +149,8 @@ func prendi_zaino(sala: Node) -> void:
 	await usa(z[0] as Node3D, preso, 3, 150)
 	if not preso.call():
 		var o := z[0] as Interactable
-		print("  (diagnosi: regalo %s, zaino acceso %s, gesto in corso %s, centro %s, occhi %s, mano su %s)" % [regalo.enabled if regalo else "-", o.enabled,
-				Corpo.di(p).gesti.in_corso, o.centro(), p.get_eye_position(), p.interactor._find_target()])
+		print("  (diagnosi: regalo %s, zaino acceso %s, posto %s, occhi %s, mira su %s)" % [regalo.enabled if regalo else "-", o.enabled,
+				o.global_position, p.get_eye_position(), p.interactor._find_target()])
 	check.call(preso.call(), "nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in %s, la mano su %s)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
 
@@ -189,7 +201,7 @@ func deposito(sala: Node) -> void:
 	await vai("mentre lei conta, fino all'argano", [Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)])
 	# (si tiene premuto finché conta; quando tace, dietro il riparo; poi si torna a girare)
 	for giro in 6:
-		guarda(d.argano.centro())
+		guarda(centro_di(d.argano))
 		await passi(4)
 		Input.action_press(&"interact")
 		check.call(await finche(func() -> bool: return d.argano.gira(), 2.0), "col tasto giù le mani prendono la ruota")

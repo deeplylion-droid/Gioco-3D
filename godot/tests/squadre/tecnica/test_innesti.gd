@@ -4,8 +4,7 @@ extends Node
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_innesti.gd
 
 const FINTI := "user://innesti_prova/"
-const ALTRE := {&"torre": "res://scenes/sala/torre/sala_torre.tscn", &"menu": "res://scenes/ui/menu_principale.tscn",
-		&"spot": "res://scenes/spot/lettore_spot.tscn"}
+const ALTRE := {&"torre": "res://scenes/sala/torre/sala_torre.tscn"}
 
 var _ok := 0
 var _no := 0

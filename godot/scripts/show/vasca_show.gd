@@ -39,15 +39,14 @@ var gommoni: Array = [null]
 var casse := {}
 var grata: GrataShow
 var campane: CampaneShow
-## Le due scalette (Nuoto): quella del bordo si spegne quando gira l'argano.
-var _scaletta_bordo: Marker3D
+## La scala a pioli del bordo: si spegne quando gira l'argano.
+var _scaletta_bordo: Ladder
 var luci: LuciShow
 var regia: RegiaShow
 var arredo: ArredoShow
 var pubblico: PubblicoCartone
 ## I quattro del coro, seduti in mezzo ai cartoni: dondolano a tempo con la sigla.
 var veri: PubblicoVero
-var morte: MorteShow
 var acque := {}
 var argano: ArganoShow
 var tappa: StringName = &""
@@ -128,19 +127,10 @@ func _costruisci() -> void:
 	acqua.pausa_respinta = 0.3
 	acqua.pausa_dopo = 0.1
 	acqua.chiave_zona = &"vasca_show"
-	# qui la presa è a tempo fisso (show_vasca.md 2.2): sotto il faro ti vede sempre, e con la tregua di 45 s dopo una presa
-	# si attraverserebbe senza musica
-	acqua.usa_senso = false
 	add_child(acqua)
 	acqua.pelo = to_global(Vector3(0, ReteShow.PELO, 0)).y
 	acqua.respinta.connect(func(): _respinta = true)
 	acqua.tornata_sotto.connect(_su_tornata_sotto)
-	await _pausa()
-	morte = MorteShow.new()
-	morte.name = "Morte"
-	morte.zona = self
-	add_child(morte)
-	acqua.presa.connect(func(): morte.comincia(AcquaDiLei._lei))
 	await _pausa()
 	lei = LeiShow.new()
 	lei.name = "Lei"
@@ -283,27 +273,19 @@ static func stile(quale: String) -> WaterStyle:
 	return s
 
 
-## Si nuota nella vasca (scripts/player/nuoto.gd). Muri, bordo, isola e palco non sono un appiglio, se no l'enigma si salta a
-## nuoto: si sale dai gommoni all'ormeggio e dalle due scalette.
-const NON_CI_SI_SALE := &"non_ci_si_aggrappa"
-
-
+## Nella vasca non si nuota (regole della 0.6.1): chi cade va a fondo. Con lei in vasca lo prende; se lei è via, o lo spettacolo è finito,
+## ci sono le due scale a pioli della piscina ([Ladder]), dal fondo al bordo e all'isola.
 func _scalette() -> void:
-	var volumi: Array[WaterVolume] = []
-	for n in get_children():
-		if n is WaterVolume:
-			n.nuotabile = true
-			volumi.append(n)
-	for n in struttura.get_children():
-		if n is CollisionObject3D:
-			n.add_to_group(NON_CI_SI_SALE)
-	for q: Array in [["ScalettaIsola", Vector3(ReteShow.SCALETTA_ISOLA.x, 0.12, -1.25)], ["ScalettaBordo", Vector3(ReteShow.SCALETTA_BORDO.x, 0.05, 13.75)]]:
-		var m := Marker3D.new()
-		m.name = q[0]
-		m.position = q[1]
-		add_child(m)
-		(get_node(^"VolumeVasca") as WaterVolume).scalette.append(m)
-		_scaletta_bordo = m
+	for q: Array in [["ScalettaIsola", ReteShow.SCALETTA_ISOLA, -0.13, PI * 0.5], ["ScalettaBordo", ReteShow.SCALETTA_BORDO, 0.0, PI]]:
+		var s := Ladder.new()
+		s.name = q[0]
+		s.show_model = false
+		s.height = float(q[2]) - StrutturaShow.FONDO
+		var base: Vector3 = q[1]
+		s.position = Vector3(base.x, StrutturaShow.FONDO, base.z)
+		s.rotation.y = q[3]      # (il giocatore sta dalla parte dell'acqua)
+		add_child(s)
+		_scaletta_bordo = s
 
 
 func _gommoni() -> void:
@@ -432,7 +414,7 @@ func vai_alla_tappa(t: StringName) -> void:
 	argano.imposta(rete.argano_girato)
 	_apri_sipario(rete.sipario_aperto)
 	apri_botola(not attiva, true)
-	_scaletta_bordo.visible = not rete.argano_girato
+	_scaletta_bordo.monitorable = not rete.argano_girato
 	luci.riparti(t)
 	for k in casse:
 		casse[k].viva = rete.casse_vive[k]
@@ -507,6 +489,7 @@ var _luce_posto: SpotLight3D
 func _fai_posto() -> void:
 	_siediti = Interactable.new()
 	_siediti.name = "PostoLibero"
+	_siediti.add_to_group(Interactor.LARGHE)
 	_siediti.prompt = "Siediti"
 	var f := CollisionShape3D.new()
 	var b := BoxShape3D.new()
@@ -556,7 +539,6 @@ func _physics_process(delta: float) -> void:
 			GameState.capture_snapshot("show_tribuna", ORDINI[t], punto_tappa(t))
 		regia.comincia(t)
 	_posto_giocatore()
-	_tanica()
 	rete.passo(delta)
 	for i in range(1, 5):
 		var g: GommoneShow = gommoni[i]
@@ -564,12 +546,6 @@ func _physics_process(delta: float) -> void:
 			continue
 		g.dove = rete.posto_canotto(i)
 		g.ormeggiato = rete.pronto(i)
-		# (da quello che culla lei non si sale)
-		if g.ormeggiato == g.corpo.is_in_group(NON_CI_SI_SALE):
-			if g.ormeggiato:
-				g.corpo.remove_from_group(NON_CI_SI_SALE)
-			else:
-				g.corpo.add_to_group(NON_CI_SI_SALE)
 		g.pende = 0.05 * sin(Time.get_ticks_msec() * 0.0016 + i) if rete.canotti[i] == ReteShow.Canotto.CULLA else 0.0
 		g.pende_verso = Vector3.RIGHT
 	if rete.cassa != "":
@@ -580,33 +556,13 @@ func _physics_process(delta: float) -> void:
 	_scia(delta)
 
 
-var _tanica_ferma := false
-
-
-## La tanica non tira verso di lei finché il giocatore è qui: la si vede sempre (accordo con l'interfaccia).
-func _tanica() -> void:
-	var p := GameState.player
-	if p == null or not is_instance_valid(p):
-		return
-	var l := to_local(p.global_position)
-	var qui := l.x > -16.5 and l.x < 12.5 and l.z > -22.0 and l.z < 26.5 and l.y > -7.0 and l.y < 12.0
-	if qui != _tanica_ferma:
-		_tanica_ferma = qui
-		ReservoirGauge.tira_zona = 0.0 if qui else 1.0
-
-
-func _exit_tree() -> void:
-	if _tanica_ferma:
-		ReservoirGauge.tira_zona = 1.0
-
-
 func _posto_giocatore() -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p):
 		return
 	var l := to_local(p.global_position)
 	rete.giocatore = l
-	if p.nuoto.attivo():
+	if p.is_in_water(0.9):
 		rete.posto = ReteShow.Posto.ACQUA
 		return
 	for i in range(1, 5):
@@ -851,7 +807,7 @@ func _su_argano() -> void:
 	if not rete.gira_argano():
 		argano.imposta(false)
 		return
-	_scaletta_bordo.visible = false
+	_scaletta_bordo.set_deferred(&"monitorable", false)
 	regia.argano()
 
 

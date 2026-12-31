@@ -420,8 +420,8 @@ func _process(delta: float) -> void:
 		var u := clampf((CORR.end.x - g.x) / CORR.size.x, 0.0, 1.0)
 		var dentro := g.x < CORR.position.x - 0.2
 		# in fondo è una sala piena; aperta l'ultima porta, è pioggia
-		var a := 0.0 if dentro or not vicino else sin(u * PI * 0.5)
-		var pi := (0.35 if dentro else cos(u * PI * 0.5)) if vicino else 0.0
+		var a := 0.0 if dentro or not vicino else sin(u * PI * 0.5) * 1.58   # (+4 dB: Audio.ALZA_COSE)
+		var pi := (0.55 if dentro else cos(u * PI * 0.5) * 1.58) if vicino else 0.0
 		var ka := db_to_linear(_applauso.volume_db)
 		var kp := db_to_linear(_pioggia.volume_db)
 		_applauso.volume_db = linear_to_db(maxf(move_toward(ka, a, delta * 1.6), 0.0005))

@@ -166,6 +166,7 @@ func _posto_dei_grandi() -> void:
 	sedia.add_child(_corpo_sedia)
 	var i := Interactable.new()
 	i.name = "Siediti"
+	i.add_to_group(Interactor.LARGHE)
 	i.prompt = "Siediti"
 	i.one_shot = true
 	var f := CollisionShape3D.new()

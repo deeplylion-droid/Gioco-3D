@@ -175,7 +175,7 @@ func _suona() -> void:
 			_carillon.play()
 		_carillon.stream_paused = false
 		_carillon.pitch_scale = 0.30 + 0.70 * giri
-		_carillon.volume_db = linear_to_db(clampf(giri * 1.6, 0.05, 1.0)) - 4.0
+		_carillon.volume_db = linear_to_db(clampf(giri * 1.6, 0.05, 1.0)) - 4.0 + Audio.ALZA_COSE
 	elif _carillon.playing and not _carillon.stream_paused:
 		_carillon.stream_paused = true
 

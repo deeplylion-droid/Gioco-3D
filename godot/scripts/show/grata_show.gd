@@ -74,6 +74,7 @@ func _fai_disco() -> void:
 	d.rotation_degrees = Vector3(0, 0, -90)
 	_disco.add_child(d)
 	var h := WaterHitbox.new()
+	h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	h.name = "Bersaglio"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()

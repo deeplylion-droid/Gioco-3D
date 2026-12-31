@@ -191,6 +191,7 @@ func _fai_boa() -> void:
 	teatro.telo.rimbalzo.omni_range = 12.0
 	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.15)
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "BersaglioBoa"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()

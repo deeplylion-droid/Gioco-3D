@@ -113,11 +113,6 @@ func grazia() -> void:
 	_vai(Stato.RESPIRO)
 
 
-## Quanto manca alla fine del respiro (0 se non sta respirando).
-func respiro_rimasto() -> float:
-	return maxf(0.0, _durata - _stato_t) if stato == Stato.RESPIRO else 0.0
-
-
 func _vai(s: Stato) -> void:
 	stato = s
 	_stato_t = 0.0
