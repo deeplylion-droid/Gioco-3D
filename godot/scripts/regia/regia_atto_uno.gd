@@ -239,7 +239,6 @@ func _colpi() -> void:
 		cam3.risveglio = ris
 		cam3.guarda = Vector3(-1.35, -9.05, 42.93)
 		add_child(cam3)
-	# (l'occhio nella lente è degli acquari, dopo il blackout: quella sala è piaciuta così com'è)
 	var giallo := sala.get_node_or_null(^"Gioco/EnigmaAcquari/AcquarioGiallo") as Node3D
 	if giallo:
 		var lente := ColpoLente.new()
