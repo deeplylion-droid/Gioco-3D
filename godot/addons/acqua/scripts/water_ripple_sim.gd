@@ -38,6 +38,7 @@ var _gpu_ready := false
 ## L'acqua che nessuno tocca è ferma: dopo questi secondi dall'ultimo impulso non si calcola più niente (la scia rosa sbiadisce
 ## in una quarantina: dopo un impulso rosa si aspetta di più). Il primo impulso la risveglia. Indietro: riposa = false.
 static var riposa := true
+static var prova_ferma := false   # (solo per questa prova: niente passi mentre il film non disegna)
 const RIPOSO := 15.0
 const RIPOSO_ROSA := 100.0
 var _sveglia := RIPOSO
@@ -85,6 +86,10 @@ func add_impulse(world_pos: Vector3, radius: float, amplitude: float, foam := 0.
 ## Avanza la simulazione di `delta` secondi (passi fissi a 60 Hz, al massimo 4 per fotogramma).
 func step(delta: float) -> void:
 	if not _gpu_ready:
+		return
+	if prova_ferma and not RenderingServer.render_loop_enabled:
+		_pending.clear()
+		_pending_count = 0
 		return
 	_sveglia -= delta
 	if riposa and _sveglia <= 0.0:
@@ -134,7 +139,8 @@ func _init_gpu(tex_size: Vector2i, spirv: RDShaderSPIRV) -> void:
 	tf.usage_bits = (RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
 			| RenderingDevice.TEXTURE_USAGE_STORAGE_BIT
 			| RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT
-			| RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT)
+			| RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT
+			| RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT)
 	for i in 2:
 		_tex[i] = _rd.texture_create(tf, RDTextureView.new(), [])
 		_rd.texture_clear(_tex[i], Color(0, 0, 0, 0), 0, 1, 0, 1)
