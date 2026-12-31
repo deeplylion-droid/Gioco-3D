@@ -14,11 +14,11 @@ signal preso(abbraccio: bool)
 signal ripartito(s: float)
 
 ## Le scene della 0.8.0 (decisione del direttore, 24 dicembre), un interruttore per una. Falso: quella scena torna com'era nella 0.7.0.
-## La lampada davanti al viso di lei. Falso (DECISIONI 38): la luce le viene da dentro, dallo stato del corpo (CorpoLei).
-const LAMPADA_VISO := false
-const FARO := 2.6
+## La lampada davanti al viso di lei: nel tubo e nella torre le lampade di scena non la raggiungono.
+const LAMPADA_VISO := true
+## Qui è sempre in controluce: i canali della campana (CorpoLei) e l'occhio devono bucare il buio da soli.
 const LUCE_DENTRO := 1.6
-const IRIDE := 1.4
+const LUCE_OCCHIO := 0.6
 const ANELLO := true     ## l'anello di vetro sul mare
 const BRACCIA := true    ## lei a braccia aperte in fondo allo scivolo
 const SALUTO := true     ## lei alla grata: bussa e chiede «ancora?»
@@ -522,12 +522,12 @@ func _lei_crea() -> void:
 		lei._occhio.active = false
 	for m: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 6.0
-		# (l'iride più accesa solo per questa lei: stesso shader, niente pipeline nuove)
+		# (l'occhio più acceso solo per questa lei: stesso shader, niente pipeline nuove)
 		for q in m.get_surface_override_material_count():
 			var mt := m.get_active_material(q) as ShaderMaterial
 			if mt and mt.shader and mt.shader.resource_path.ends_with("medusa_occhio.gdshader"):
 				mt = mt.duplicate()
-				mt.set_shader_parameter(&"luce_iride", IRIDE)
+				mt.set_shader_parameter(&"luce_propria", LUCE_OCCHIO)
 				if m.material_override:
 					m.material_override = mt
 				else:
@@ -1042,16 +1042,14 @@ func aggiorna_vista(delta: float) -> void:
 		viso.global_position = binario.punto(ls - 0.95, 1) - t.y * 0.45
 
 
-## La luce di dentro: lo stato del suo corpo (CorpoLei.STATI). Nel tubo ha fame, quando affonda è furiosa, alla fine è tenera.
+## Lo stato del suo corpo (CorpoLei.STATI): nel tubo ha fame, quando affonda è furiosa (le vene nell'occhio), alla fine è tenera.
 func sente(nome: StringName, secondi := 0.6) -> void:
 	var c := CorpoLei.di(lei)
 	if c:
 		c.segue_umore = false
-		if c.nome_stato == nome and c._sopra.has(&"faro"):
+		if c.nome_stato == nome and c._sopra.has(&"luce"):
 			return
 		c.stato(nome, secondi)
-		# (qui è sempre in controluce: l'anello dell'occhio e i canali devono bucare il buio da soli)
-		c.mette(&"faro", FARO, secondi)
 		c.mette(&"luce", LUCE_DENTRO, secondi)
 
 
