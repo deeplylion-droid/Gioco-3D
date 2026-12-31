@@ -3,12 +3,20 @@ extends "res://tests/costo_vista.gd"
 ## l'altro, quanto cambia, e quanto costano le due passate dei materiali. Gli shader di prima stanno in una cartella a parte, con lo stesso nome
 ## di file (anche quelli inclusi): si passano solo al giro di prova, nel progetto non ci stanno.
 ## Uso, col renderer vero e print_gpu_profile: ... run.gd -- res://tests/confronto_materiali.gd <scena.tscn | parti:Sala,Vasche> <cartella>
-##   <cartella degli shader di prima> <vista;vista;...> [--misura=1280x720] [--comprese]
+##   <cartella degli shader di prima, o - per misurare solo quelli che ci sono> <vista;vista;...> [--misura=1280x720] [--comprese] [--cabine] [--buio] [--conta]
 ##   una vista: nome=x,y,z>x,y,z   oppure   nome=muro:x,y,z>x,y,z (dal muro che si incontra guardando lì: a un metro, a tre metri e di taglio)
-## Con --comprese le texture restano BC7 (come nel gioco, ma llvmpipe ci mette molto di più).
+## Ogni vista si scatta anche con la camera spostata di tre centimetri di lato: se di quanto cambia l'immagine cresce con gli shader nuovi, il
+## muro brulica mentre si cammina.
+## Con --comprese le texture restano BC7 (come nel gioco, ma llvmpipe ci mette molto di più). Con --cabine ci sono anche quelle dietro la porta
+## stagna, con --buio è dopo il blackout. Con --conta, alla fine, anche quante texture legge ogni punto con gli uni e con gli altri
+## (conta_letture.gd): su una scheda vera il costo dei muri è quello, i millisecondi di llvmpipe no (esegue tutti e due i rami degli if).
+
+## Di quanto si sposta la camera, di lato, per la seconda foto di ogni vista (m).
+const PASSO := 0.03
 
 var _da := ""
 var _parti: RefCounted
+var _vecchi := {}      # gli shader di prima già fatti
 
 
 func _run() -> void:
@@ -22,6 +30,8 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
 	Engine.set_meta(&"precarica_torre_spento", true)
+	if a.has("--cabine"):
+		Engine.set_meta(&"cabine_subito", true)
 	seed(1)
 	Grafica.applica_preset("alto")
 	var misura := Vector2i(1280, 720)
@@ -39,6 +49,8 @@ func _run() -> void:
 		env.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()
 		get_tree().root.add_child(env)
 		get_tree().root.add_child((load(a[1]) as PackedScene).instantiate())
+	if a.has("--buio"):
+		GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	for i in 60:
 		await get_tree().process_frame
 	get_window().size = misura
@@ -64,21 +76,52 @@ func _run() -> void:
 		print("COSTO texture decompresse: %d" % _decomprimi())
 	RenderingServer.render_loop_enabled = true
 	for nome: String in viste:
-		_cam.look_at_from_position(viste[nome][0], viste[nome][1])
-		await _misura_prova(nome + "_nuovo")
-		var nuova := await _scatta(nome + "_nuovo")
-		var ancora := await _scatta(nome + "_nuovo")
-		var indietro := _codice_di_prima()
-		await _misura_prova(nome + "_prima")
-		var vecchia := await _scatta(nome + "_prima")
-		indietro.call()
-		var d := _diverse(vecchia, nuova)
-		var r := _diverse(nuova, ancora)
+		var foto := {}
+		for chi: String in (["nuovo"] if _da == "-" else ["nuovo", "prima"]):
+			var indietro := _codice_di_prima() if chi == "prima" else Callable()
+			_cam.look_at_from_position(viste[nome][0], viste[nome][1])
+			await _misura_prova("%s_%s" % [nome, chi])
+			foto[chi] = await _scatta("%s_%s" % [nome, chi])
+			foto[chi + "_ancora"] = await _scatta("%s_%s" % [nome, chi])
+			_cam.global_position += _cam.global_basis.x * PASSO
+			for i in 8:
+				await RenderingServer.frame_post_draw
+			foto[chi + "_lato"] = await _scatta("%s_%s_lato" % [nome, chi])
+			if indietro.is_valid():
+				indietro.call()
 		var x: Dictionary = _ris[nome + "_nuovo"]["passate"]
+		if _da == "-":
+			print("MATERIALI %-24s profondità %.0f ms, colore %.0f ms" % [nome, x.get("Render Depth Pre-Pass", 0.0), x.get("Render Opaque Pass", 0.0)])
+			continue
 		var y: Dictionary = _ris[nome + "_prima"]["passate"]
-		print("MATERIALI %-24s immagine: media %.4f su 255, massima %d, quadretto peggiore %.2f (da sola %.4f) | profondità %.0f -> %.0f ms, colore %.0f -> %.0f ms" % [nome,
-				d[0], d[1], d[2], r[0], y.get("Render Depth Pre-Pass", 0.0), x.get("Render Depth Pre-Pass", 0.0), y.get("Render Opaque Pass", 0.0), x.get("Render Opaque Pass", 0.0)])
+		var d := _diverse(foto["prima"], foto["nuovo"])
+		var l := _diverse(foto["prima_lato"], foto["nuovo_lato"])
+		print("MATERIALI %-24s immagine: media %.4f su 255, massima %d, quadretto peggiore %.2f (da sola %.4f e %.4f) | tre centimetri di lato: media %.4f, quadretto %.2f" % [nome,
+				d[0], d[1], d[2], _diverse(foto["prima"], foto["prima_ancora"])[0], _diverse(foto["nuovo"], foto["nuovo_ancora"])[0], l[0], l[2]])
+		var m := _diverse(foto["prima"], foto["prima_lato"])
+		var n := _diverse(foto["nuovo"], foto["nuovo_lato"])
+		print("MATERIALI %-24s muovendosi: cambia di %.4f (era %.4f), quadretto peggiore %.2f (era %.2f) | profondità %.0f -> %.0f ms, colore %.0f -> %.0f ms" % [nome,
+				n[0], m[0], n[2], m[2], y.get("Render Depth Pre-Pass", 0.0), x.get("Render Depth Pre-Pass", 0.0), y.get("Render Opaque Pass", 0.0), x.get("Render Opaque Pass", 0.0)])
+	if a.has("--conta"):
+		await _conta(viste)
 	get_tree().quit()
+
+
+## Quante texture legge ogni punto di ogni vista.
+func _conta(viste: Dictionary) -> void:
+	var conta: RefCounted = load("res://tests/conta_letture.gd").new()
+	for chi: String in (["nuovo"] if _da == "-" else ["nuovo", "prima"]):
+		var indietro := _codice_di_prima() if chi == "prima" else Callable()
+		conta.call(&"prepara", get_tree(), _cam, _trasparente, _materiali_di)
+		for nome: String in viste:
+			_cam.look_at_from_position(viste[nome][0], viste[nome][1])
+			for i in 12:
+				await RenderingServer.frame_post_draw
+			var im := await _scatta("%s_%s_letture" % [nome, chi])
+			print("LETTURE %-24s %-6s %s" % [nome, chi, conta.call(&"leggi", im)])
+		conta.call(&"rimetti")
+		if indietro.is_valid():
+			indietro.call()
 
 
 ## Le tre viste di un muro: a un metro, a tre metri (o quanto ce n'è) e di taglio.
@@ -104,25 +147,22 @@ func _dal_muro(nome: String, da: Vector3, verso: Vector3) -> Dictionary:
 ## I materiali con lo shader che c'è in [member _da], con lo stesso nome di file: di nuovo quello.
 func _codice_di_prima() -> Callable:
 	var cambiati := []
-	var fatti := {}
 	for m in _tutti_i_materiali():
 		var sm := m as ShaderMaterial
-		if sm == null or sm.shader == null:
+		if sm == null or sm.shader == null or sm.shader.resource_path == "":
 			continue
 		var via := _da.path_join(sm.shader.resource_path.get_file())
 		if not FileAccess.file_exists(via):
 			continue
-		if not fatti.has(via):
+		if not _vecchi.has(via):
 			var s := Shader.new()
 			s.code = _con_dentro(FileAccess.get_file_as_string(via))
-			fatti[via] = s
+			s.set_meta(&"conta_nostro", true)
+			_vecchi[via] = s
 		cambiati.append([sm, sm.shader])
-		sm.shader = fatti[via]
-	print("MATERIALI   shader di prima: %d, materiali %d" % [fatti.size(), cambiati.size()])
-	var filtro: int = get_viewport().get(&"anisotropic_filtering_level")
-	get_viewport().set(&"anisotropic_filtering_level", 4)      # (16x, com'era con «alto»)
+		sm.shader = _vecchi[via]
+	print("MATERIALI   shader di prima: %d, materiali %d" % [_vecchi.size(), cambiati.size()])
 	return func() -> void:
-		get_viewport().set(&"anisotropic_filtering_level", filtro)
 		for c: Array in cambiati:
 			(c[0] as ShaderMaterial).shader = c[1]
 
