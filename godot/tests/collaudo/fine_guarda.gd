@@ -9,6 +9,8 @@ extends "res://tests/regole_guarda.gd"
 var vicino := 34.0
 var scala := 0.6
 var spia := true
+## Vero: tutto disegnato svelto, come regole_guarda.gd (la partita intera coi materiali veri non sta nella memoria di quelle macchine).
+var svelto := false
 ## Si comincia a contare subito (le ripartenze guardano anche la fine del caricamento).
 var da_subito := false
 
@@ -52,6 +54,13 @@ func _process(delta: float) -> void:
 	if _t_nero >= 0.1:
 		_t_nero = 0.0
 		_guarda_il_nero()
+	_tv += delta
+	if _tv >= 0.5:
+		_tv = 0.0
+		var v := _vicini()
+		if v != _vicini_prima:
+			_vicini_prima = v
+			_righe.append("%.1f\tVICINI\t%s\t%s" % [_secondi(), tappa, v])
 	if modo == "foto":
 		if _tempo > a + 1.0 and not _occupato:
 			_occupato = true
@@ -71,6 +80,9 @@ func _process(delta: float) -> void:
 # --- Il disegno vero, solo da vicino -------------------------------------------------------------------------------------------
 
 func _svelto() -> void:
+	if svelto:
+		super._svelto()
+		return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
@@ -130,6 +142,8 @@ func _spia_nodo(n: Node) -> void:
 	if not n is GeometryInstance3D or n is GPUParticles3D or n is CPUParticles3D or n is Label3D:
 		return
 	var o := n as GeometryInstance3D
+	if o.visibility_changed.is_connected(_cambia.bind(o.get_instance_id())):
+		return
 	o.visibility_changed.connect(_cambia.bind(o.get_instance_id()))
 	o.tree_exiting.connect(_esce.bind(o.get_instance_id()))
 	if _via:
@@ -149,6 +163,8 @@ func _esce(k: int) -> void:
 
 
 func _annota(o: GeometryInstance3D, che: String) -> void:
+	if not is_inside_tree() or get_viewport() == null:
+		return
 	if not _via or _nero_da >= 0.0 or GameState.is_dying or GameState.is_restoring() or o.transparency > 0.95:
 		return
 	var g := _g()

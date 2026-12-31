@@ -37,6 +37,7 @@ func _ready() -> void:
 	o.disegni = int(a.get("disegni", "3"))
 	o.vicino = float(a.get("vicino", "30"))
 	o.scala = float(a.get("scala", "0.6"))
+	o.svelto = a.get("svelto", "0") == "1"
 	o.da_subito = true
 	STRADA._grafica(o.modo, a.get("preset", "alto"), o.scala)
 	get_tree().root.add_child.call_deferred(o)
@@ -90,10 +91,15 @@ func _partenza(id: String) -> void:
 		if c == null or p == null:
 			check(false, "%s: il checkpoint %s c'è" % [id, n])
 			continue
+		# (nell'area: la ripartenza può stare qualche metro più in là, dove comincia il tratto dopo)
 		var t := c.get_spawn_transform()
-		p.teleport(t.origin + Vector3.UP * 0.05, atan2(t.basis.z.x, t.basis.z.z), 0.0)
+		p.teleport(c.global_position + Vector3.UP * 0.05, atan2(t.basis.z.x, t.basis.z.z), 0.0)
 		var salvato := await _finche(func() -> bool: return String(GameState.snapshot.get("checkpoint", "")) == n, 4.0)
-		check(salvato, "%s: entrando si salva" % n)
+		check(salvato, "%s: entrando si salva (in %s, si riparte da %s)" % [n, c.global_position.snappedf(0.1), t.origin.snappedf(0.1)])
+		if GameState.is_dying:
+			check(false, "%s: entrando si muore (%s) a %s" % [n, GameState.last_death_cause, p.global_position.snappedf(0.1) if p else Vector3.ZERO])
+			await _dopo_una_morte(id + "_" + n.get_file())
+			continue
 		await _passano(1.0)
 		await _muori(id, n)
 
@@ -141,6 +147,7 @@ func _guarda(nome: String, secondi: float) -> void:
 	var q := Vector3(atteso[0], atteso[1], atteso[2]) if atteso.size() == 3 else Vector3.ZERO
 	check(libero >= 0.0 and libero < 4.0, "%s: si vede dopo %.1f s" % [nome, libero])
 	check(comandi >= 0.0 and comandi < 4.0, "%s: i comandi dopo %.1f s" % [nome, comandi])
+	check(not GameState.is_dying, "%s: nei primi %.0f s non si muore da soli" % [nome, secondi])
 	check(g != null and g.is_on_floor(), "%s: in piedi a %s" % [nome, g.global_position.snappedf(0.01) if g else "?"])
 	check(g != null and g.global_position.distance_to(q) < 1.5, "%s: dove dice il salvataggio (%s)" % [nome, q.snappedf(0.01)])
 
@@ -163,6 +170,15 @@ func _muori(id: String, dove: String) -> void:
 		await get_tree().process_frame
 	print("  la scena della morte: %.1f s" % (o._tempo - da))
 	o._righe.append("%.2f\t%s\tMORTE\tdurata %.1f s" % [o._tempo, nome, o._tempo - da])
+	await _arriva(nome + "_riparte")
+
+
+## Si è morti senza volerlo: si aspetta la ripartenza.
+func _dopo_una_morte(nome: String) -> void:
+	var sala := get_tree().current_scene
+	var da: float = o._tempo
+	while is_instance_valid(sala) and get_tree().current_scene == sala and o._tempo - da < 20.0:
+		await get_tree().process_frame
 	await _arriva(nome + "_riparte")
 
 

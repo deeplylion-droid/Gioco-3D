@@ -22,6 +22,7 @@ func _ready() -> void:
 	o.a = float(a.get("a", "1e9"))
 	o.vicino = float(a.get("vicino", "34"))
 	o.scala = float(a.get("scala", "0.6"))
+	o.svelto = a.get("svelto", "0") == "1"
 	o.tappa = "tratto " + String(a.get("tratto", "1"))
 	_grafica(o.modo, a.get("preset", "alto"), o.scala)
 	get_tree().root.add_child.call_deferred(o)

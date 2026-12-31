@@ -91,6 +91,9 @@ func _fase(f: String) -> void:
 
 func _vai(v: Array) -> void:
 	super._vai(v)
+	# (la testa subito dove guarda, e la camera dritta nella testa: se no la rotazione si conta due volte)
+	p.call(&"_update_head", 1.0, true)
+	p.camera.transform = Transform3D.IDENTITY
 	if livello == null or not o.has("da_sola"):
 		return
 	var da: Vector3 = p.camera.global_position
