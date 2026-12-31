@@ -1,0 +1,321 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _colonne (res://addons/grafica/nave/sala_nave.gd:386)
+         [1] _ready (res://addons/grafica/nave/sala_nave.gd:59)
+         [2] _crea_effetti (res://addons/grafica/look_sala.gd:701)
+         [3] _prepara_effetti (res://addons/grafica/look_sala.gd:131)
+         [4] fai (res://scripts/game/coda_sala.gd:50)
+         [5] _prepara (res://addons/grafica/look_sala.gd:113)
+  [0.0 s] risveglio
+  ok    si gioca
+  [17.3 s] corridoio
+  ok    dal corridoio del risveglio agli spogliatoi
+  [20.4 s] spogliatoi
+  ok    dentro lo stanzino
+  [23.3 s] stanzino
+  ok    lo zaino-pompa in spalla
+  [24.9 s] lavapiedi
+  ok    al lavapiedi
+ACQUA 1 a 27.5 s: lavapiedi, in (0.0, 0.0, 29.3), /root/SalaPrincipale/Interni/Acqua/AcquaLavapiedi/Surface
+SUCCHIO 1 a 27.7 s: lavapiedi, in (0.0, 0.0, 29.3)
+  ok    la tanica si riempie dal lavapiedi (20.0 l)
+  ok    davanti al tornello
+  [30.7 s] tornello
+  ok    il getto preme il pulsante del tornello
+  ok    oltre il tornello
+  [31.9 s] saracinesca
+  ok    la turbina alza la saracinesca
+  ok    accovacciati sotto la saracinesca
+  [41.1 s] sala ingresso
+  ok    nella sala, fino alla statua
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _scrivi (res://addons/grafica/nave/pulci_di_mare.gd:116)
+         [1] _process (res://addons/grafica/nave/pulci_di_mare.gd:107)
+  ok    al bordo della piscina
+  [68.8 s] piscina
+ACQUA 2 a 69.3 s: piscina, in (7.3, 0.0, 2.0), /root/SalaPrincipale/Piscina/AcquaPozza/Surface
+SUCCHIO 2 a 69.9 s: piscina, in (7.3, 0.0, 2.0)
+ACQUA 3 a 75.7 s: piscina, in (7.3, 0.0, 2.0), /root/SalaPrincipale/Piscina/AcquaPozza/Surface
+SUCCHIO 3 a 76.3 s: piscina, in (7.3, 0.0, 2.0)
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _scrivi (res://addons/grafica/nave/pulci_di_mare.gd:116)
+         [1] _process (res://addons/grafica/nave/pulci_di_mare.gd:107)
+SUCCHIO 4 a 82.7 s: piscina, in (7.3, 0.0, 2.0)
+SUCCHIO 5 a 89.0 s: piscina, in (7.3, 0.0, 2.0)
+  ok    la piscina si svuota (4 pieni)
+  [91.6 s] piscina vuota
+  ok    giù nella piscina vuota
+  ok    il pulsante della botola si accende
+  ok    davanti al pulsante
+  ok    il getto preme il pulsante
+  ok    e il portello si apre
+  ok    intorno al buco, dal lato della scala
+  [100.9 s] scala del pozzo
+WARNING: [Physics interpolation] MultiMesh interpolation is being triggered from outside physics process, this might lead to issues (possibly benign).
+     at: multimesh_instance_set_transform (servers/rendering/storage/mesh_storage.cpp:107)
+     GDScript backtrace (most recent call first):
+         [0] _scrivi (res://addons/grafica/nave/pulci_di_mare.gd:116)
+         [1] _process (res://addons/grafica/nave/pulci_di_mare.gd:107)
+  ok    giù per la scala del pozzo
+  [104.4 s] camera delle onde e tunnel
+  ok    la camera delle onde e il tunnel fino alla sala pompe
+  [114.3 s] sala pompe
+  ok    alla vasca di raccolta, 1
+ACQUA 4 a 116.5 s: sala pompe, in (-3.1, -9.0, 37.8), /root/SalaPrincipale/Tecnici/Acqua/AcquaVascaRaccolta/Surface
+  ok    la tanica si riempie (18.1 l)
+ERROR: Can't make active a Viewport that is already active.
+   at: viewport_set_active (servers/rendering/renderer_viewport.cpp:1132)
+   GDScript backtrace (most recent call first):
+       [0] _disegna (res://tests/regole_guarda.gd:267)
+       [1] _scatta (res://tests/regole_guarda.gd:284)
+ACQUE 11 peli, 141 luci con ombre, 15 sonde
+LUCI 001_sala_pompe_a4: 13 luci sull'acqua /root/SalaPrincipale/Tecnici/Acqua/AcquaVascaRaccolta/Surface
+   /root/SalaPrincipale/Sala/Luci/luce_vasca_0 [SpotLight3D] energia 2.20000004768372 colore (0.45, 0.85, 1.0, 1.0) portata 40.00 strati 4294967295 ombre false grandezza 0.000 speculare 0.50 negativa false sfuma false a (-1.4, 0.25, 10.2)
+   /root/SalaPrincipale/Sala/Luci/luce_vasca_1 [SpotLight3D] energia 2.20000004768372 colore (0.45, 0.85, 1.0, 1.0) portata 40.00 strati 4294967295 ombre false grandezza 0.000 speculare 0.50 negativa false sfuma false a (1.4, 0.25, 10.2)
+   /root/SalaPrincipale/Tecnici/LuciTecnici/Faretto_QUADRO_strumenti [SpotLight3D] energia 0.63999998569489 colore (0.75, 0.9, 1.0, 1.0) portata 4.00 strati 4294967295 ombre true grandezza 0.050 speculare 0.60 negativa false sfuma true a (-2.58, -5.9, 37.06)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_faro_cavedio [SpotLight3D] energia 6.0 colore (0.5, 0.8, 1.0, 1.0) portata 13.00 strati 4294967295 ombre true grandezza 0.000 speculare 0.50 negativa false sfuma true a (-0.9, -1.1, 37.16)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_rimbalzo_vasca [OmniLight3D] energia 0.10000000149012 colore (0.5, 0.8, 1.0, 1.0) portata 8.00 strati 4294967295 ombre false grandezza 0.000 speculare 0.50 negativa false sfuma true a (-0.9, -8.05, 37.16)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_scrivania [SpotLight3D] energia 2.5 colore (1.0, 0.66, 0.34, 1.0) portata 5.50 strati 4294967295 ombre true grandezza 0.000 speculare 0.50 negativa false sfuma true a (-3.3, -7.92, 43.8)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_scrivania_alone [OmniLight3D] energia 0.5 colore (1.0, 0.66, 0.34, 1.0) portata 4.50 strati 4294967295 ombre false grandezza 0.000 speculare 0.50 negativa false sfuma true a (-2.95, -7.8, 43.71)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_terra_1 [OmniLight3D] energia 1.95000004768372 colore (0.4, 0.69, 0.86, 1.0) portata 7.50 strati 4294967295 ombre true grandezza 0.000 speculare 0.50 negativa false sfuma true a (7.45, -8.5, 32.86)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_terra_2 [OmniLight3D] energia 3.0 colore (0.4, 0.69, 0.86, 1.0) portata 7.50 strati 4294967295 ombre true grandezza 0.000 speculare 0.50 negativa false sfuma true a (7.45, -8.5, 37.36)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_terra_3 [OmniLight3D] energia 2.09999990463257 colore (0.4, 0.69, 0.86, 1.0) portata 7.50 strati 4294967295 ombre false grandezza 0.000 speculare 0.50 negativa false sfuma true a (7.45, -8.5, 41.86)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_terra_ovest [OmniLight3D] energia 0.37999999523163 colore (0.4, 0.69, 0.86, 1.0) portata 8.00 strati 4294967295 ombre true grandezza 0.000 speculare 0.50 negativa false sfuma true a (-2.4, -8.429999, 30.11)
+   /root/SalaPrincipale/Tecnici/Buio/Buio_stivali [SpotLight3D] energia 3.25 colore (0.98, 0.86, 0.7, 1.0) portata 6.50 strati 4294967295 ombre true grandezza 0.000 speculare 0.50 negativa false sfuma true a (3.02, -8.45, 39.81)
+   /root/SalaPrincipale/Tecnici/ControluceStivaletti [SpotLight3D] energia 2.20000004768372 colore (0.55, 0.72, 1.0, 1.0) portata 6.00 strati 4294967295 ombre true grandezza 0.050 speculare 0.50 negativa false sfuma true a (0.39, -8.3, 40.34)
+LUCI luci_tutte: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI luci_nessuna: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_00_luce_vasca_0: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_01_luce_vasca_1: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_02_Faretto_QUADRO_strumenti: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_03_Buio_faro_cavedio: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_04_Buio_rimbalzo_vasca: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_05_Buio_scrivania: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_06_Buio_scrivania_alone: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_07_Buio_terra_1: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_08_Buio_terra_2: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_09_Buio_terra_3: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_10_Buio_terra_ovest: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_11_Buio_stivali: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_12_ControluceStivaletti: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI senza_decalcomanie: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+LUCI luci_tutte_dopo: punti 0, neri 0.0%, luce 0.0000, salto 0.0000
+PELO /root/SalaPrincipale/Tecnici/Acqua/AcquaVascaRaccolta/Surface strati 524288
+   distanza_vetro = <null>
+   pendenza = <null>
+   menisco = <null>
+   rifrazione_vetro = <null>
+   filo_colore = <null>
+   filo_entro = <null>
+   absorption = (5.5, 4.2, 4.0)
+   turbidity = 0.07
+   scatter_color = (0.006, 0.018, 0.02, 1.0)
+   scatter_ambient = 0.0
+   max_view_depth = <null>
+   glow_scatter = 2.5
+   normal_a = CompressedTexture2D res://addons/acqua/textures/water_normal_a.png
+   normal_b = CompressedTexture2D res://addons/acqua/textures/water_normal_b.png
+   wave_scale_a = <null>
+   wave_scale_b = <null>
+   wave_strength_a = 0.006
+   wave_strength_b = 0.005
+   wave_speed = 0.035
+   wave_dir = <null>
+   ripple_tex = Texture2DRD 
+   ripple_rect = (-3.300002, 36.36, 4.8, 3.0)
+   ripple_normal_strength = <null>
+   ripple_height_scale = <null>
+   roughness = 0.022
+   onde_scala = 2.0
+   onde_forza = 0.5
+   onde_pende = 0.34661622649334
+   onde_centro = (-0.900002, 37.86)
+   refraction_strength = 0.15
+   refraction_dispersion = <null>
+   foam_tex = CompressedTexture2D res://addons/acqua/textures/foam.png
+   foam_color = (0.55, 0.58, 0.56, 1.0)
+   foam_shore_width = 0.22
+   alta = 1.49693489074707
+   foam_shore_amount = 0.25
+   foam_ripple_amount = 0.15
+   foam_scale = <null>
+   scum_amount = 0.0
+   scum_color = (0.05, 0.05, 0.04, 1.0)
+   scum_scale = <null>
+   flow_point_0 = (-0.900002, 37.86, 1.6, 0.0)
+   flow_shape_0 = (1.0, 0.18, 0.35, 0.9)
+   flow_point_1 = (0.0, 0.0, 1.0, 0.0)
+   flow_shape_1 = (1.0, 0.3, 0.35, 0.8)
+   reflection_mode = 1
+   riflesso_alto = 0.0
+   riva_chiara = <null>
+   reflection_strength = 5.0
+   planar_reflection_tex = <null>
+   doppio_tex = <null>
+   doppio = <null>
+   ricordo_tex = <null>
+   ricordo_onda = <null>
+   ricordo = <null>
+   ricordo_cresta = <null>
+   ricordo_min = <null>
+   ricordo_max = <null>
+   ricordo_da = <null>
+   ricordo_pelo = <null>
+   ricordo_palloncino = <null>
+   planar_distortion = <null>
+   reflection_stretch = 0.02
+   ssr_steps = 28
+   riflesso_in_emissione = 1.0
+   ssr_max_distance = <null>
+   ssr_thickness = <null>
+   env_cubemap = Cubemap 
+   env_cubemap_valid = true
+   env_box_min = (-3.800002, -10.75, 29.66)
+   env_box_max = (8.199999, -3.55, 47.66)
+   env_capture_pos = (-0.900002, -7.59994, 37.86)
+   env_intensity = <null>
+   env_fallback_color = <null>
+   underwater_window_strength = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_lei = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_lei_stato = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_lei_velo = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_quality = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE nave_giu = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_body_count = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_glow_count = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_mappa_box = <null>
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1913)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://tests/regole_guarda.gd:735)
+       [1] _varianti (res://tests/regole_guarda.gd:360)
+       [2] _cerca_luce (res://tests/regole_guarda.gd:847)
+       [3] <anonymous lambda> (res://tests/regole_guarda.gd:836)
+GLOBALE water_ripple_rect = <null>
+SCATTO 001_sala_pompe_a4_mostra01 in 766 s
+SCATTO 001_sala_pompe_a4_mostra02 in 789 s
+SCATTO 001_sala_pompe_a4_mostra03 in 795 s
+SCATTO 001_sala_pompe_a4_mostra04 in 801 s
+SCATTO 001_sala_pompe_a4_mostra05 in 807 s
+SCATTO 001_sala_pompe_a4_mostra06 in 875 s
+SCATTO 001_sala_pompe_a4_mostra07 in 881 s
+SCATTO 001_sala_pompe_a4_mostra08 in 887 s
+SCATTO 001_sala_pompe_a4_mostra09 in 893 s
+SCATTO 001_sala_pompe_a4_mostra10 in 901 s
+SCATTO 001_sala_pompe_a4_mostra11 in 907 s
+SCATTO 001_sala_pompe_a4_mostra12 in 913 s
+SCATTO 001_sala_pompe_a4_mostra13 in 919 s
+SCATTO 001_sala_pompe_a4_mostra14 in 926 s
+SCATTO 001_sala_pompe_a4_mostra15 in 932 s
+SCATTO 001_sala_pompe_a4_mostra16 in 938 s
+SCATTO 001_sala_pompe_a4 in 938 s
+  ok    alla turbina 1
+RISULTATO: 1 scatti, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+FERMO MENTRE SI CHIUDE, processo 2392:
+   godot D folio_wait_bit_common
+   godot S futex_do_wait
+   WorkerThread 0 S futex_do_wait
+   WorkerThread 1 S futex_do_wait
+   WorkerThread 2 S futex_do_wait
+   WorkerThread 3 S futex_do_wait
+   godot S futex_do_wait
+   async-io S ep_poll
+   godot S futex_do_wait
+   llvmpipe-0 S futex_do_wait
+   llvmpipe-1 S futex_do_wait
+   llvmpipe-2 S futex_do_wait
+   llvmpipe-3 S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot:disk$0 S futex_do_wait
+   godot S hrtimer_nanosleep
+   godot S hrtimer_nanosleep
+   godot:disk$1 S futex_do_wait
+   WSI swapchain q S futex_do_wait
+   WSI swapchain e S futex_do_wait
+   godot:disk$2 S futex_do_wait
+   godot:disk$3 S futex_do_wait
+Killed

@@ -1,0 +1,1 @@
+nuovo-lava: esce 137 in 1172 s, 15.5 GB, 20 immagini, 0 errori di script
