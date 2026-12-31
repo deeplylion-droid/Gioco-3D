@@ -49,6 +49,11 @@ func _seno() -> float:
 	return (t * Vector3(0.0, 3.08, 0.21)).y
 
 
+## Di quanto una scala si allontana da 1, sull'asse peggiore.
+func _piu_largo(q: Vector3) -> float:
+	return maxf(absf(q.x - 1.0), maxf(absf(q.y - 1.0), absf(q.z - 1.0)))
+
+
 func _prendi(lei: Node) -> void:
 	_sk = lei.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_petto = _sk.find_bone("petto")
@@ -99,18 +104,21 @@ func _run() -> void:
 	_sk.move_child(st, 0)
 	st.modo = StrozzaTubo.Modo.APERTE
 	var meno := [99]
+	var storto := [0.0]
 	# (lo scheletro si aggiorna anche senza i suoi modificatori: conta solo quando la posa delle braccia è passata)
 	var posata := [false]
 	st.modification_processed.connect(func() -> void: posata[0] = true)
 	_sk.skeleton_updated.connect(func() -> void:
 		if posata[0]:
 			posata[0] = false
-			meno[0] = mini(meno[0], _davanti()))
+			meno[0] = mini(meno[0], _davanti())
+			storto[0] = maxf(storto[0], _piu_largo(_sk.get_bone_global_pose(_petto).basis.get_scale())))
 	for k in 60:
 		st.tempo += 0.1
 		st.ombrello = clampf(k / 30.0, 0.0, 1.0)
 		st.protesa = clampf((k - 30) / 20.0, 0.0, 1.0)
 		await get_tree().process_frame
 	_check(meno[0] >= 2 and meno[0] < 99, "nella torre, a braccia aperte, i due tentacoli le si incrociano sul petto (al meno %d ossa)" % meno[0])
+	_check(storto[0] < 0.02, "e il busto resta com'è mentre la campana si apre a ombrello (%.2f)" % storto[0])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)

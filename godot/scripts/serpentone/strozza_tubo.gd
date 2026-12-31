@@ -76,6 +76,10 @@ var _d: Array[Transform3D] = []
 var _incrocio := {}            # osso dei due tentacoli -> [osso del busto, dove sta rispetto a lui]
 
 
+func _ready() -> void:
+	_prepara()
+
+
 func _prepara() -> bool:
 	_sk = get_skeleton()
 	if _sk == null:
@@ -112,6 +116,14 @@ func _prepara() -> bool:
 		if not c.is_empty():
 			_catene.append([t, c])
 	_leggi_l_incrocio()
+	# un osso tiene posizione, giro e scala: sotto la campana allargata a ombrello, che tira solo di lato, il busto diventava un terzo più largo e
+	# i due tentacoli sul petto finivano a più di un metro. Si attaccano un gradino più su, dove restano com'è lei
+	for nome: String in ["colonna_1"] + SUL_PETTO.map(func(t: int) -> String: return "tentacolo_%02d_01" % t):
+		var o: int = _i[nome]
+		var c := _genitore[o]
+		_sk.set_bone_rest(o, _sk.get_bone_rest(c) * _sk.get_bone_rest(o))
+		_sk.set_bone_parent(o, _genitore[c])
+		_genitore[o] = _genitore[c]
 	return true
 
 
