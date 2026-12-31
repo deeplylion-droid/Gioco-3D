@@ -1,2 +1,12 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52897156556
+m-lungo || confronto_materiali.gd | res://scenes/interni/interni.tscn {} res://tests/materiali_prima lungo=21.2,1.6,-1.35>9.0,1.25,-1.05;terra=18.0,1.6,-1.3>11.0,0.0,-1.3 --misura=960x540 --conta
+m-ferro || confronto_materiali.gd | res://scenes/interni/interni.tscn {} res://tests/materiali_prima ferro=muro:12.0,1.5,-1.3>12.0,1.4,-6.0 --misura=960x540 --conta
+m-carta || confronto_materiali.gd | res://scenes/interni/interni.tscn {} res://tests/materiali_prima carta=muro:12.0,1.5,-1.3>12.0,1.4,3.0 --misura=960x540 --conta
+m-cabine || confronto_materiali.gd | res://scenes/interni/interni.tscn {} res://tests/materiali_prima corsia=-0.95,1.6,-2.4>-0.95,1.35,-10.0;biancheria=-0.7,1.6,-11.7>2.6,1.0,-12.05;cabina=0.35,1.6,-7.4>2.3,0.8,-9.4 --misura=960x540 --cabine --conta
+m-pompe || confronto_materiali.gd | res://scenes/tecnici/tecnici.tscn {} res://tests/materiali_prima camera=1.4,1.6,0.9>20,1.9,-0.4;pompe=40.5,1.6,3.2>34,1,-4.2;muro=muro:40.5,1.6,2.5>34,1.4,-9 --misura=960x540 --conta
+m-piscina || confronto_materiali.gd | parti:Sala,LuciSala,Vasca,Vasche,Piscina {} res://tests/materiali_prima spiaggia=2,1.55,-11>-1,-1.6,1.5;fondo=0,-0.6,-2>0,-1,6 --misura=960x540 --conta
+m-buio || confronto_materiali.gd | parti:Sala,LuciSala,Vasca,Vasche,Piscina {} res://tests/materiali_prima spiaggia=2,1.55,-11>-1,-1.6,1.5;muro=muro:0,-0.6,-2>0,-1.2,8 --misura=960x540 --buio --conta
+m-deposito || confronto_materiali.gd | res://tests/squadre/scena/prova_deposito.tscn {} res://tests/materiali_prima canyon=-26.1,-3.0,27.4>-26.4,-3.1,24.8;sala=-30.6,-3.0,29.3>-36.0,-3.0,25.4;montacarichi=-23.6,-3.0,23.2>-20.0,-3.4,21.4 --misura=960x540 --conta
+prove-a || ci | test_superfici test_shader_senza_salti test_morbidezza test_interni test_cabine test_squalo_corridoio test_texture_comuni test_mai_uno_scatto
+prove-b || ci | test_campioni_squadre test_effetti_primo_uso test_riscaldamento_pipeline test_riscaldamento_gruppi test_riscaldamento_nei_thread
+script || script | check_scripts.gd
