@@ -1,0 +1,1 @@
+infermeria: esce 0 in 188 s, 5.3 GB, 8 immagini, 0 errori di script
