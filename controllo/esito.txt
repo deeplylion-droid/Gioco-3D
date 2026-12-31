@@ -1,0 +1,3 @@
+controllo: esce 1 in 13 s
+   CHECK: script non valido: res://addons/grafica/lente/alone_di_lei.gd
+   CHECK: 1 errori

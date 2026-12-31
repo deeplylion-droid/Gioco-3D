@@ -1,0 +1,62 @@
+[
+ {
+  "nome": "Test delle stanze della risalita chieste subito col thread ancora in corso (si aspetta a fotogrammi, nessuna load_threaded_get prima della fine; poi la ripartenza)",
+  "id": "a2ba62e4e0",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 23.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della strada nuova della risalita",
+  "id": "e6708779bc",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 29.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della risalita caricata più tardi (memoria)",
+  "id": "f5905139bf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 24.6,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": []
+ },
+ {
+  "nome": "Test della stanza delle pozze tolta mentre lei posa per il riscaldamento (niente errori coi nodi già liberati)",
+  "id": "b3f922b497",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 7.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 142.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti",
+  "id": "0ed2fa1f71",
+  "da": "godot/tests/squadre/tecnica/test_conti.gd",
+  "secondi": 16.6,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO fiume: luci 76, tetto 75 (0.6.1: 47). Si toglie qualcosa, o il tetto si decide in docs/visione/bilanci/fiume.json"
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Compile Error: Identifier not found: AloneDiLei
+          at: GDScript::reload (res://addons/grafica/lente/alone_di_lei.gd:38)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://addons/grafica/lente/alone_di_lei.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _scan (res://tests/check_scripts.gd:21)
+       [4] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://addons/grafica/lente/alone_di_lei.gd
+CHECK: 1 errori
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
