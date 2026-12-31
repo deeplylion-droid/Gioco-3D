@@ -3330,11 +3330,12 @@ func _approdo_galleria() -> void:
 	sc.name = "Scaletta"
 	# (i corrimano stanno sull'orlo: non ci si passa attraverso)
 	_muro_box(Vector3(0.8, 0.75, 0.5), Vector3(APPRODO.x + 1.1, 0.375, 2.37), null)
-	# (col labirinto davanti alla porta scende la sua scala: la ciambella e il salvagente stanno dall'altra parte)
+	# (col labirinto davanti alla porta scende la sua scala: la ciambella sta dall'altra parte, il salvagente contro la quinta in fondo, fra la
+	# grata e la scala)
 	_a_terra(_metti("ciambella", Vector3(-31.6, 0, -2.2) if LabirintoCieli.attivo else Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
-	var xs := -36.9 if LabirintoCieli.attivo else -35.9
-	_metti("salvagente", Vector3(xs, 0, PORTA_Z - 2.7), 0.0)
-	_ostacolo(Vector3(xs, 0, PORTA_Z - 2.7), 0.5, 1.4)
+	var salva := Vector3(-37.0, 0, LabirintoCieli.Z0 + LabirintoCieli.SPESSO + 0.09) if LabirintoCieli.attivo else Vector3(-35.9, 0, PORTA_Z - 2.7)
+	_metti("salvagente", salva, 0.0)
+	_ostacolo(salva, 0.5, 1.4)
 	_metti("ciabatta", Vector3(-38.9, 0, -1.7), 200.0)
 	PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, 2.0), 140.0)
 

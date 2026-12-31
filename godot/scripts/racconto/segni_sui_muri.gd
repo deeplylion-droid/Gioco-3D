@@ -5,7 +5,9 @@ extends Node3D
 const MURI := {
 	&"fiume": [
 		[&"colori_sei", Vector3(-6.4, -4.6, 75.03), Vector3(-1, 0, 0), 1.0, Vector2.ZERO],
-		[&"bianco_letti", Vector3(-28.12, -4.7, 51.0), Vector3(0, 0, 1), 0.58, Vector2(1.30, 0.90)],
+		# (stava accanto alla porta del personale, e lì adesso c'è il palco del labirinto: era finito sotto la griglia. Sta sul muro est
+		# dell'approdo, a destra della scala che sale al labirinto)
+		[&"bianco_letti", Vector3(-30.7, -4.65, 61.35), Vector3(0, 0, -1), 0.58, Vector2(1.30, 0.90)],
 		[&"bianco_corde", Vector3(-4.16, -4.6, 48.2), Vector3(0, 0, 1), 1.0, Vector2(1.90, 1.20)]],
 	&"torre": [
 		[&"bianco_riga", Vector3(36.64, -19.2, -4.0), Vector3(0, 0, -1), 0.92, Vector2(1.90, 1.50)]],
