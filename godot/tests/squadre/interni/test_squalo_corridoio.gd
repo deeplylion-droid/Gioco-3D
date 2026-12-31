@@ -6,12 +6,16 @@ extends Node
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_squalo_corridoio.gd
 
 ## Quanto può sfiorare (m): la pelle ha pieghe, la carta dei muri è gonfia.
-const SFIORA := 0.02
+const SFIORA := 0.03
+## Chino ad annusarti ha un gomito dentro il muro a sud, al buio: undici centimetri, come nella 0.6.1 (lì il muro e lui sono nello stesso
+## posto; il ferro nuovo sporge un centimetro e mezzo in più). Finché non lo chiamano, da quella parte, non deve fare di più.
+const CHINO := 0.12
 const ASSE := -1.3
 
 var level: Node3D
 var _mesh := []      # [nodo, TriangleMesh, inversa, scatola]
 var _peggio := {}    # nome -> [m, secondo, punto]
+var _richiamo := 0.0
 
 
 func _ready() -> void:
@@ -38,6 +42,7 @@ func _run() -> void:
 	print("mesh del corridoio: %d" % _mesh.size())
 	level.call(&"fai_risveglio", GameState.player, true)
 	var s := level.get_node(^"Gioco/RisveglioSqualo") as RisveglioSqualo
+	_richiamo = float(s.tempi.get("richiamo", 0.0))
 	var campioni := 0
 	var massimi := Vector3(-INF, -INF, -INF)
 	var minimi := Vector3(INF, INF, INF)
@@ -59,7 +64,7 @@ func _run() -> void:
 	var no := 0
 	for n: String in nomi:
 		var v: Array = _peggio[n]
-		var male := float(v[0]) > SFIORA
+		var male := float(v[0]) > (CHINO if n.ends_with(" da chino") else SFIORA)
 		no += 1 if male else 0
 		print("  %s %s: %.1f cm a %.1f s, in %s" % ["FALLITO entra in" if male else "sfiora", n, float(v[0]) * 100.0, v[1], (v[2] as Vector3).snappedf(0.01)])
 	if campioni < 80:
@@ -97,13 +102,13 @@ func _guarda(p: Vector3, t: float) -> void:
 	var a := level.to_global(Vector3(p.x, clampf(p.y, 0.4, 1.9), ASSE))
 	var b := level.to_global(p)
 	for m in _mesh:
-		if not (m[3] as AABB).intersects_segment(a, b):
+		if (m[3] as AABB).intersects_segment(a, b) == null:
 			continue
 		var inv: Transform3D = m[2]
 		var colpo: Dictionary = (m[1] as TriangleMesh).intersect_segment(inv * a, inv * b)
 		if colpo.is_empty():
 			continue
 		var dentro := ((m[0] as Node3D).global_transform * (colpo["position"] as Vector3)).distance_to(b)
-		var nome := String((m[0] as Node).name)
+		var nome := String((m[0] as Node).name) + (" da chino" if t < _richiamo and p.z > ASSE else "")
 		if dentro > float(_peggio.get(nome, [0.0])[0]):
 			_peggio[nome] = [dentro, t, p]

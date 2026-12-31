@@ -319,6 +319,22 @@ func _lampada_tornelli() -> void:
 	add_child(neon)
 
 
+## Nel lava-piedi la ceramica bagnata e l'acciaio dei tornelli hanno qualcosa da riflettere: la stanza stessa, fotografata una volta sola al
+## caricamento (la luce lì è ferma). Bassa: deve far luccicare, non schiarire.
+func _riflessi_lavapiedi() -> void:
+	var s := ReflectionProbe.new()
+	s.name = "RiflessiLavapiedi"
+	s.size = Vector3(2.2, 2.6, 9.5)
+	s.box_projection = true
+	s.interior = true
+	s.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+	s.intensity = 0.5
+	s.max_distance = 12.0
+	s.blend_distance = 0.4
+	add_child(s)
+	s.position = Vector3(9.7, 1.1, -15.95)
+
+
 ## La Polaroid 2 attaccata con lo scotch fuori dallo sportello chiuso dell'armadietto rosso, sotto la lampada
 ## rossa degli spogliatoi, sulle feritoie (scelta A dell'utente, 23 ottobre): prima stava sul ripiano
 ## dell'armadietto aperto, e al buio era nero pieno. Le feritoie (15 x 21 cm, alette che sporgono 2 cm) sono l'unico
@@ -408,6 +424,7 @@ func _prepara_luci() -> void:
 		neon.add_child(luce)
 		genitore.add_child(neon)
 	_lampada_tornelli()
+	_riflessi_lavapiedi()
 	# La lucina del pulsante del tornello: solo un alone sul pulsante.
 	var spia := ambienti.find_child("luce_pulsante_tornello", true, false) as OmniLight3D
 	if spia:

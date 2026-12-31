@@ -37,6 +37,8 @@ static func applica(radice: Node) -> int:
 			n += Superfici.converti(stanza, "interni/corridoio")
 		else:
 			n += _di_prima(stanza)
+			if stanza.name == &"Spogliatoi":
+				_lavapiedi(stanza as Node3D)
 	return n
 
 
@@ -85,18 +87,55 @@ static func materiale(nome: String) -> Material:
 		sm.set_shader_parameter("colature", load(SHT + "colature.png"))
 		sm.set_shader_parameter("rumore", load(SHT + "rumore.png"))
 	elif PIASTRELLE_MAT.has(nome):
-		var d: Dictionary = PIASTRELLE_MAT[nome]
-		sm = ShaderMaterial.new()
-		sm.shader = PIASTRELLE
-		sm.set_shader_parameter("albedo_tex", load(TEX + nome + "_col.jpg"))
-		sm.set_shader_parameter("normal_tex", load(TEX + nome + "_nrm.jpg"))
-		sm.set_shader_parameter("rough_tex", load(TEX + nome + "_met-" + nome + "_rgh.jpg"))
-		sm.set_shader_parameter("altezza_tex", load(SHT + d["alt"] + "_alt.png"))
-		sm.set_shader_parameter("rumore", load(SHT + "rumore.png"))
-		sm.set_shader_parameter("piastrelle_per_lato", d["per_lato"])
-		sm.set_shader_parameter("bagnato", d["bagnato"])
+		sm = _piastrelle(nome, PIASTRELLE)
 	_cache[nome] = sm
 	return sm
+
+
+static func _piastrelle(nome: String, shader: Shader) -> ShaderMaterial:
+	var d: Dictionary = PIASTRELLE_MAT[nome]
+	var sm := ShaderMaterial.new()
+	sm.shader = shader
+	sm.set_shader_parameter("albedo_tex", load(TEX + nome + "_col.jpg"))
+	sm.set_shader_parameter("normal_tex", load(TEX + nome + "_nrm.jpg"))
+	sm.set_shader_parameter("rough_tex", load(TEX + nome + "_met-" + nome + "_rgh.jpg"))
+	sm.set_shader_parameter("altezza_tex", load(SHT + d["alt"] + "_alt.png"))
+	sm.set_shader_parameter("rumore", load(SHT + "rumore.png"))
+	sm.set_shader_parameter("piastrelle_per_lato", d["per_lato"])
+	sm.set_shader_parameter("bagnato", d["bagnato"])
+	return sm
+
+
+# --- Il lava-piedi e i tornelli ----------------------------------------------------------------
+
+## Superfici più vere (l'autore, 30 dicembre): texture, colori e luce sono quelli della 0.6.1; la ceramica però è bagnata e posata a mano.
+## I muri sono una mesh sola con le docce, che restano com'erano: lo shader guarda la zona.
+const BAGNATE := preload("res://shaders/interni/lavapiedi_piastrelle.gdshader")
+const LAVAPIEDI := AABB(Vector3(8.5, -0.6, -20.75), Vector3(2.4, 3.3, 9.7))
+const VASCA := AABB(Vector3(8.6, -0.2, -14.4), Vector3(2.2, 0.2, 2.0))
+## In una ripetizione della texture: piastrelle per lungo e per alto, e di quanto è sfalsata una fila dall'altra.
+const GRIGLIE := {"piastrelle_doccia": [Vector2(10, 10), 0.0], "piastrelle_verdi": [Vector2(4, 12), 0.5], "piastrelle_pavimento": [Vector2(8, 8), 0.0]}
+
+
+static func _lavapiedi(spogliatoi: Node3D) -> void:
+	var muri := spogliatoi.find_child("spogliatoi_statico", true, false) as MeshInstance3D
+	if muri == null:
+		return
+	var qui := spogliatoi.global_transform * LAVAPIEDI
+	var vasca := spogliatoi.global_transform * VASCA
+	for i in muri.mesh.get_surface_count():
+		var m := muri.mesh.surface_get_material(i)
+		if m == null or not GRIGLIE.has(m.resource_name):
+			continue
+		var g: Array = GRIGLIE[m.resource_name]
+		var sm := _piastrelle(m.resource_name, BAGNATE)
+		sm.set_shader_parameter("colature", load(SHT + "colature.png"))
+		sm.set_shader_parameter("zona", Vector4(qui.position.x, qui.position.z, qui.end.x, qui.end.z))
+		sm.set_shader_parameter("vasca", Vector4(vasca.position.x, vasca.position.z, vasca.end.x, vasca.end.z))
+		sm.set_shader_parameter("quota", spogliatoi.global_position.y)
+		sm.set_shader_parameter("griglia", g[0])
+		sm.set_shader_parameter("sfalsa", g[1])
+		muri.set_surface_override_material(i, sm)
 
 
 ## Quante colature di ruggine si sono chieste dall'inizio della scena (si mette una su due).
