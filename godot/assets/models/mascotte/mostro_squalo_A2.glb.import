@@ -3,10 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
+uid="uid://doww8vakftwqn"
+path="res://.godot/imported/mostro_squalo_A2.glb-d6c47be6aa51990b0a05780c17619750.scn"
 
 [deps]
 
 source_file="res://assets/models/mascotte/mostro_squalo_A2.glb"
+dest_files=["res://.godot/imported/mostro_squalo_A2.glb-d6c47be6aa51990b0a05780c17619750.scn"]
 
 [params]
 

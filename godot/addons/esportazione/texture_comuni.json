@@ -1071,6 +1071,18 @@
 "res://assets/models/mascotte/jilly_nuova/insegna_ferro_rug.jpg",
 "f46e2ec72c0fd7017e1231b7c4695379"
 ],
+"res://assets/models/mascotte/mostro_squalo_A2_mostro_squalo_A_colore.jpg": [
+"res://assets/models/mascotte/mostro_squalo_A_mostro_squalo_A_colore.jpg",
+"e752e4bdcd0d13d95e03a35a49aed14b"
+],
+"res://assets/models/mascotte/mostro_squalo_A2_mostro_squalo_A_normali.jpg": [
+"res://assets/models/mascotte/mostro_squalo_A_mostro_squalo_A_normali.jpg",
+"b2ee5492dfe46d916d43d8fc79c9f85f"
+],
+"res://assets/models/mascotte/mostro_squalo_A2_mostro_squalo_A_rugosita.jpg": [
+"res://assets/models/mascotte/mostro_squalo_A_mostro_squalo_A_rugosita.jpg",
+"fec5de9e4a1ea94935f3b040c6bc1b4a"
+],
 "res://assets/models/mascotte/mostro_squalo_A_rig_mostro_squalo_A_normali.jpg": [
 "res://assets/models/mascotte/mostro_squalo_A_mostro_squalo_A_normali.jpg",
 "b2ee5492dfe46d916d43d8fc79c9f85f"
