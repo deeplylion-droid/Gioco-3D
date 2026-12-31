@@ -8,7 +8,7 @@ extends Node3D
 const SCENA := "res://scenes/show_quinte/quinte_show.tscn"
 const RISORSE := ["res://assets/show_quinte/tutu.glb", "res://assets/show_quinte/scarpine.glb", "res://assets/show_quinte/macchina_del_sole.glb",
 	"res://assets/show_quinte/lavagna_luminosa.glb", "res://assets/show_quinte/pupazzo_polpo.glb", "res://assets/show_quinte/grancassa.glb",
-	"res://assets/show_quinte/lei_ombra.res", "res://assets/show_quinte/texture/moquette_col.jpg", "res://assets/show_quinte/texture/velluto_col.jpg",
+	"res://assets/show_quinte/lei_ombra.res", "res://assets/models/medusa/medusa_occhio.tres", "res://assets/show_quinte/texture/moquette_col.jpg", "res://assets/show_quinte/texture/velluto_col.jpg",
 	"res://assets/show_quinte/texture/moquette_nrm.jpg", "res://assets/show_quinte/texture/velluto_nrm.jpg",
 	PezziShow.TI + "lamiera_petrolio_col.jpg", PezziShow.TI + "lamiera_petrolio_nrm.jpg", PezziShow.TI + "lamiera_petrolio_met-lamiera_petrolio_rgh.jpg",
 	PezziShow.TI + "cemento_col.jpg", PezziShow.TI + "cemento_nrm.jpg", PezziShow.TI + "cemento_met-cemento_rgh.jpg",
