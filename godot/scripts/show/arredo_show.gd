@@ -58,7 +58,8 @@ func _sedili() -> void:
 				var b: Vector3 = punto.call(i, k + 1, g)
 				var c: Vector3 = punto.call(i + 1, k + 1, g)
 				var d: Vector3 = punto.call(i + 1, k, g)
-				for v: Vector3 in ([a, c, b, a, d, c] if faccia == 0 else [a, b, c, a, c, d]):
+				# (la pelle di sopra si vede da sopra, quella di sotto da sotto: erano girate, e il sedile sembrava due centimetri più basso)
+				for v: Vector3 in ([a, b, c, a, c, d] if faccia == 0 else [a, c, b, a, d, c]):
 					st.add_vertex(v)
 	# il bordo del guscio, tutto attorno (se no sopra e sotto sono due pelli con l'aria in mezzo)
 	var giro: Array[Vector2i] = []
@@ -416,13 +417,14 @@ func _castello() -> void:
 
 
 func _ringhiere() -> void:
-	# il parapetto fra il grigliato e il bacino di A, e quello del bordo verso ovest
-	for r: Array in [[Vector3(-15.1, 0, 13.0), Vector3(-9.65, 0, 13.0)]]:
+	# il parapetto fra il grigliato e il bacino di A: i montanti stanno sulla prima traversa del grigliato (dieci centimetri più in là finivano
+	# sopra l'acqua, senza niente sotto)
+	for r: Array in [[Vector3(-15.1, 0, 13.12), Vector3(-9.65, 0, 13.12)]]:
 		var a: Vector3 = r[0]
 		var b: Vector3 = r[1]
 		var n := int(a.distance_to(b) / 1.3) + 1
 		for i in n + 1:
-			PezziVasca.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
+			PezziVasca.cylinder(self, 0.022, 1.08, a.lerp(b, float(i) / n) + Vector3.UP * 0.51, _ferro, "Montante")
 		for y: float in [0.5, 1.05]:
 			var t := PezziVasca.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
 			t.rotation_degrees.z = 90

@@ -351,9 +351,15 @@ func _parapetto(p: PezziShow, a: Vector3, b: Vector3, alto := 0.95) -> void:
 	var lungo := a.distance_to(b)
 	var k := int(lungo / 0.16)
 	for i in k:
-		var u := a + d * (i + 0.5) * lungo / k
-		p.tubo(u - d * 0.16 + Vector3(0, 0.13, 0), u + d * 0.16 + Vector3(0, alto - 0.01, 0), 0.0045, PezziShow.ottone(), 4)
-		p.tubo(u + d * 0.16 + Vector3(0, 0.13, 0), u - d * 0.16 + Vector3(0, alto - 0.01, 0), 0.0045, PezziShow.ottone(), 4)
+		var m := (i + 0.5) * lungo / k
+		for pende: float in [-1.0, 1.0]:
+			var da := m - 0.16 * pende
+			var capi: Array[Vector3] = []
+			for fine: float in [0.0, lungo]:
+				# (il filo si ferma sul paletto di testa: la prima e l'ultima maglia sporgevano di otto centimetri, coi fili in aria)
+				var t := clampf((fine - da) / (0.32 * pende), 0.0, 1.0)
+				capi.append(a + d * (da + 0.32 * pende * t) + Vector3(0, lerpf(0.13, alto - 0.01, t), 0))
+			p.tubo(capi[0], capi[1], 0.0045, PezziShow.ottone(), 4)
 
 
 func _traliccio(p: PezziShow, a: Vector3, b: Vector3) -> void:

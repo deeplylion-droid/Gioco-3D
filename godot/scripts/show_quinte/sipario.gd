@@ -25,6 +25,8 @@ const BIANCO_BUIO := 0.03
 const BIANCO_FARO := 0.75
 const SPILLO := 16.0
 const RIMBALZO := 13.0
+## Il faro quando sei a tre metri dal telo (di suo è 9): la stoffa riempie tutto quello che vedi, e intera accesa abbagliava.
+const FARO_SUL_PALCO := 5.5
 
 @export var bagnato_trasparente := true
 @export var sorriso := true
@@ -233,6 +235,7 @@ func comincia() -> void:
 	fase = Fase.OMBRA
 	_t = 0.0
 	_bianco.emission_energy_multiplier = BIANCO_FARO
+	regola.faro.energia = FARO_SUL_PALCO
 	Regista.copione(&"sipario_bagnato", true)
 	if regola.faro.acceso == false:
 		_buio_e_luce()
@@ -386,7 +389,7 @@ func _scopri(p: Player, delta: float) -> void:
 	boa.rotation = Vector3(-0.35 * su, 0.0, 0.75 * su + 0.05 * sin(t * 19.0) * su)
 	_rosa.light_energy = 2.4 * smoothstep(0.15, 1.1, t)
 	# il faro cala appena: più buio di qua, più luce di là
-	regola.faro.energia = lerpf(9.0, 0.75, smoothstep(0.0, 1.1, t))
+	regola.faro.energia = lerpf(FARO_SUL_PALCO, 0.75, smoothstep(0.0, 1.1, t))
 	# la pupilla: prima l'ombra (la stoffa davanti a lei), poi te
 	if _guarda and is_instance_valid(_guarda):
 		var ombra := c + Vector3(-0.10, -0.42, 0.10)
