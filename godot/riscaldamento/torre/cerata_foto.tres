@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/serpentone/cerata_foto.gdshader" id="1_b62f0"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_b62f0")

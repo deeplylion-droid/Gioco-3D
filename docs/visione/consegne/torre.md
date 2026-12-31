@@ -20,7 +20,7 @@ ripartenze in corsa. **Nella 0.8.0, in più:** gli scarichi della torre e le sei
   sul mare e l'occhio (una volta per partita, solo per chi guarda da quella parte); il cuscino che ti gira, tre affondi; la caduta di nove metri e lei
   che scende con la campana aperta; la spirale; il buio; in fondo lei a braccia aperte.
 - **La presa** nei tubi non ricarica niente: rosa, nero, e dopo 1,35 s si sta già scivolando dall'ultimo tratto `riparte` della partitura.
-- **La foto.** Il flash alla fine dell'anello la scatta (un vero fotogramma 3D: sguardo, parete, acqua, lancia di quel secondo). In fondo al bacino il
+- **La foto.** Il flash alla fine dell'anello la scatta (un vero fotogramma 3D: lo sguardo e la parete di quel secondo; dal 31 dicembre chi gioca è sotto un impermeabile col cappuccio, senza mani né viso, con la lancia nello zaino). In fondo al bacino il
   baracchino la stampa; chi la guarda, abbassandola trova SB1. Resta in `user://foto_ricordo/` e in `FotoRicordo.ultima` per il riepilogo.
 
 ## Come è fatto

@@ -1073,3 +1073,9 @@ L'autore ha provato la 0.8.x e il 26 dicembre l'ha bocciata: «hai fatto un casi
 - **Le ombre più vere** sono state provate e tolte: non si notavano, e sulle sbarre sottili facevano il bordo seghettato.
 - **Le cose tolte** (televisore, gocce, omino, mani, icone, menu e finale nuovi, corpo nuovo di lei) non sono perse: stanno tutte intere nel tag `v0.8.2` e nella sua Release.
 
+**Le risposte del 31 dicembre, dopo la 0.9.0** (pagina «Le ultime scelte»). Entrano nella 0.9.1.
+- **Lo squalo del risveglio** è quello nuovo: «Mettilo nel gioco», dopo averlo visto in due filmati. Stesso aspetto e stessi eventi di sempre; 146 ossa, bocca che si apre e si protende, occhi che si rovesciano, animazioni scritte a mano. Come si rifà: `assets_src/mascotte/squalo2/LEGGIMI.md`.
+- **Jilly**: «È lei».
+- **La polvere nella luce**: «Mettila». Granelli lenti dove passa la luce, in tutte le stanze. Non nel menu, che è quello di prima, non nella scena dello squalo, che resta quella dei filmati, non sulla torre, dove piove. Col preset basso non c'è.
+- **Infermeria e pozze colorate** restano quelle nuove.
+- **La foto ricordo della torre**: «Rifalla senza mani». Chi gioca è sotto un impermeabile arancione lungo, col cappuccio calato: braccia e mani stanno sotto, e dentro il cappuccio è buio. La lancia è infilata nello zaino, dietro la spalla. Lei gli tiene una mano sulla spalla e saluta con l'altra. Il viso non si vede mai, da nessuna parte lui guardasse.

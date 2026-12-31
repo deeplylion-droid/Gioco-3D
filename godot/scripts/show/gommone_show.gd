@@ -29,6 +29,9 @@ var _q := Vector3.ZERO     # (con sync_to_physics la posizione del corpo arriva 
 var _t := 0.0
 var _corda: MeshInstance3D
 var _matassa: MeshInstance3D
+var _arrotolata := true
+## Quanto pende dall'anello la corda slegata (m).
+const CORDA_PENDE := 0.75
 var _maniglia := Vector3.ZERO
 var _tubo: MeshInstance3D
 var _pende := 0.0
@@ -283,18 +286,30 @@ func _mesh_pelle() -> ArrayMesh:
 	return st.commit()
 
 
-## La corda: dalla maniglia più vicina all'anello, quando è all'ormeggio; se no pende dritta nell'acqua dall'anello.
+## L'anello è davanti a chi guarda, abbastanza vicino da vedere che cosa c'è appeso.
+func _guardata() -> bool:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var p := to_global(anello)
+	return cam != null and cam.global_position.distance_to(p) < 22.0 and cam.is_position_in_frustum(p)
+
+
+## La corda: dalla maniglia più vicina all'anello, quando è all'ormeggio. Appena slegata pende nell'acqua dall'anello; arrotolata la si
+## ritrova quando non la si stava guardando (prima la matassa compariva davanti agli occhi, collaudo del 31 dicembre).
 func _aggiorna_corda() -> void:
 	if scoppiato:
 		return
 	var im := _corda.mesh as ImmediateMesh
 	im.clear_surfaces()
 	var da := anello
-	var a := anello
+	var a := anello + Vector3.DOWN * CORDA_PENDE
 	var vicino := ormeggiato and Vector2(_q.x - dove.x, _q.z - dove.z).length() < 0.4
-	_corda.visible = vicino
-	_matassa.visible = not vicino
-	if not vicino:
+	if vicino:
+		_arrotolata = false
+	elif not _arrotolata:
+		_arrotolata = not _guardata()
+	_corda.visible = not _arrotolata
+	_matassa.visible = _arrotolata
+	if _arrotolata:
 		return
 	if vicino:
 		var meglio := INF
