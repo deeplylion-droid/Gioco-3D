@@ -1,0 +1,1 @@
+m-lungo: esce 0 in 812 s, 13.7 GB, 8 immagini, 0 errori di script
