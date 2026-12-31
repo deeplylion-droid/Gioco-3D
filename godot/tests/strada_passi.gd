@@ -84,10 +84,13 @@ func cammina(t: Vector3, secondi := 15.0, vicino := 0.3) -> bool:
 		if p == null:
 			break
 		var d := t - p.global_position
-		if Vector2(d.x, d.z).length() < vicino:
+		var quanto := Vector2(d.x, d.z).length()
+		if quanto < vicino:
 			arrivato = true
 			break
 		p.set_look(atan2(-d.x, -d.z), 0.0)
+		# (per fermarsi in un punto preciso si va piano nell'ultimo passo: di slancio ci si gira intorno, e dall'isola si cadeva)
+		Input.action_press(&"move_forward", 0.5 if vicino < 0.2 and quanto < 0.6 else 1.0)
 		await chi.get_tree().physics_frame
 		if i % 60 == 59 and p:
 			fermo = fermo + 1 if p.global_position.distance_to(prima) < 0.05 else 0
