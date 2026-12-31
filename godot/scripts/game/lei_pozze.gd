@@ -99,13 +99,9 @@ const NOMI := [&"dorme", &"gira", &"viene", &"finita"]
 ## è nuova e tutto torna com'era.
 @export var liquido_trasparente_alla_presa := false
 
-## «La visita» (24 dicembre): la presa ti porta sotto il pavimento, davanti al suo viso (MorteVisita, col set SottoLePozze).
-## Falso: la morte del 15 novembre (il viso mai visto, il glitch con l'urlo).
-static var scena_visita := true
-
 ## Il motore di lei.
 var acqua: AcquaDiLei
-## Lo specchio, la pianola, mosca cieca, l'applauso, la mano tesa.
+## Lo specchio, la pianola, i sandaletti, l'applauso, la mano tesa.
 var gesti: GestiPozze
 ## Il punto d'uscita dove sta venendo (o null).
 var uscita_scelta: Marker3D
@@ -187,12 +183,6 @@ func _metti_motore() -> void:
 	acqua.fase_cambiata.connect(_su_fase_motore)
 	acqua.uscita.connect(func(): uscite += 1)
 	acqua.presa.connect(func(): prese += 1)
-	if scena_visita and modo == AcquaDiLei.Modo.MANO:
-		acqua.causa_mano = &"medusa_sotto"
-		var sotto := SottoLePozze.new()
-		sotto.name = "SottoLePozze"
-		acqua.add_child(sotto)
-		sotto.global_position = _enigma.global_position + Vector3.DOWN * SottoLePozze.GIU
 	acqua.respinta.connect(func(): respinte += 1)
 	acqua.percorso_finito.connect(_su_percorso_finito)
 	gesti = GestiPozze.new()
@@ -685,10 +675,8 @@ func _bersaglio() -> WaterTank:
 		return null
 	var migliore: WaterTank
 	var d_min := INF
-	# (mosca cieca: va dove ha sentito l'ultimo rumore; se no la più vicina a te)
-	var rumore := gesti.ultimo_rumore() if gesti else Vector3.INF
 	for t in _pozze_buone():
-		var d := _distanza(g, t) if rumore == Vector3.INF else _distanza_punto(rumore, t)
+		var d := _distanza(g, t)
 		if d < d_min:
 			d_min = d
 			migliore = t

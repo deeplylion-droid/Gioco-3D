@@ -331,7 +331,6 @@ func _process(delta: float) -> void:
 	var fl: FiumeLento = casa.fiume
 	if fl.a_bordo():
 		_a_bordo = true
-		_tieni_la_lancia(delta, fl)
 		if casa.galleria:
 			_galleria(fl)
 		_t_settori -= delta
@@ -349,10 +348,6 @@ func _process(delta: float) -> void:
 		_a_bordo = false
 		casa.acqua.calma_in = 2.0
 		casa.acqua.calma_voluta = 0.0
-		_lancia_messa = -1
-		var c := Corpo.di(GameState.player) if is_instance_valid(GameState.player) else null
-		if c:
-			c.lancia(Corpo.Lancia.AUTO)
 		_verde_a(1.0, 1.0)
 	if lucina_di != &"" or filo.in_corsa or fl.arrivato or GameState.player == null or not is_instance_valid(GameState.player):
 		return
@@ -365,28 +360,6 @@ func _process(delta: float) -> void:
 		var f: FiloLampadine.Filo = filo.fili[&"Fila"]
 		var s := (q - _fila_da).dot(_fila_dir)
 		filo.corri([[&"Fila", clampf(s + 1.0, f.s[0], f.s[-1] - 3.0), f.s[-1]]], LUCINA_V, 1.0)
-
-
-## Seduti la lancia sta bassa, in una mano sola (se no copre gli stivali e l'acqua), e torna in mira appena spruzzi, mentre
-## lui attacca e davanti ai dischi.
-var _in_mira := 0.0
-var _lancia_messa := -1
-
-
-func _tieni_la_lancia(delta: float, fl: FiumeLento) -> void:
-	if casa.ninna and casa.ninna.in_corso():
-		_lancia_messa = -1
-		return
-	var pack := fl.giocatore.water_pack
-	_in_mira = maxf(0.0, _in_mira - delta)
-	if pack and pack.is_spraying or arrivi.in_corso in [FiumeArrivi.Arrivo.MANO, FiumeArrivi.Arrivo.DIETRO]:
-		_in_mira = 1.6
-	var vuole := Corpo.Lancia.AUTO if _in_mira > 0.0 else Corpo.Lancia.UNA_MANO
-	if vuole != _lancia_messa:
-		_lancia_messa = vuole
-		var c := Corpo.di(fl.giocatore)
-		if c:
-			c.lancia(vuole)
 
 
 ## Entrando nella Galleria: clac, la luce nera, le stelle a onda, e il carillon che si scarica. Uscendo resta accesa.

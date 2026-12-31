@@ -146,9 +146,11 @@ func prepara(z: RapideGioco) -> void:
 	_slacci.name = "Slaccia"
 	_slacci.prompt = "Slaccia"
 	_slacci.enabled = false
+	# (in grembo, dove sta la fibbia: lo sguardo scende al più di 57 gradi, e sotto il sedile non ci arrivava)
+	_slacci.position = Vector3(0.0, 0.5, 0.55)
 	var f := CollisionShape3D.new()
 	var b := SphereShape3D.new()
-	b.radius = 0.35
+	b.radius = 0.5
 	f.shape = b
 	_slacci.add_child(f)
 	gommone.add_child(_slacci)
@@ -628,17 +630,10 @@ func _siedi() -> void:
 	if p == null or seduto:
 		return
 	seduto = true
-	_mani(p, true)
+	LanciaRiposta.metti(p, &"gommone")      # (davanti c'è lei)
 	p.set_physics_process(false)
 	p.velocity = Vector3.ZERO
 	_yaw_prima = gommone.global_rotation.y + PI
-
-
-## Seduto, la lancia sta appesa: le mani sono libere e davanti c'è lei.
-func _mani(p: Player, libere: bool) -> void:
-	var c := p.find_child("Corpo", true, false)
-	if c is Corpo:
-		(c as Corpo).lancia(Corpo.Lancia.APPESA if libere else Corpo.Lancia.AUTO)
 
 
 ## Il giocatore gira col gommone; guarda dove vuole, fino a 70 gradi per parte. Nei primi secondi, mentre l'onda lo mette a sedere, il
@@ -886,7 +881,7 @@ func slaccia() -> void:
 	Regista.copione(&"rapide_notte", false)
 	zona.chiudi_scena()
 	var p := GameState.player
-	_mani(p, false)
+	LanciaRiposta.togli(p, &"gommone")
 	p.set_physics_process(true)
 	p.teleport(zona.to_global(Vector3(4.2, 3.75, -9.2)), p.yaw, 0.0)
 	slacciato.emit()

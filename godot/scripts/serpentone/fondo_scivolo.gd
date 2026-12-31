@@ -188,6 +188,7 @@ func _appendi_sole(a: Vector3, dir: Vector3) -> void:
 		mc.position = Vector3(x, -0.06, 0)
 		_sole.add_child(mc)
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "BersaglioFondo"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()

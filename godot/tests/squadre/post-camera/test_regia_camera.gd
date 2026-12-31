@@ -7,8 +7,9 @@ const DT := 1.0 / 60.0
 ## Chi scrive ancora sulla camera del giocatore o sul campo, e perché. L'elenco può solo accorciarsi.
 const AMMESSI := {
 	"res://scripts/player/regia_camera.gd": "è il padrone",
+	"res://scripts/ui/death_sequence.gd": "le morti della 0.6.1, come sono",
+	"res://addons/grafica/jumpscare_glitch.gd": "le scosse del suo urlo, della 0.6.1",
 	"res://addons/grafica/impostazioni_grafiche.gd": "il campo di base delle Opzioni, per ogni camera che nasce",
-	"res://scripts/regia/ti_rimette_a_posto.gd": "il risveglio da terra coi cerotti, regista: Ripresa",
 	"res://scripts/interni/risveglio_squalo.gd": "a scena finita rimette dritta la camera (la scena passa da RegiaCamera), squadra stanze",
 	"res://scripts/interni/interni.gd": "il risveglio semplice, senza squalo: squadra interni",
 	"res://scripts/creature/squalo_fiume.gd": "lo squalo del fiume, bambini_squalo",
@@ -39,11 +40,10 @@ func _run() -> void:
 	add_child(p)
 	for i in 30:
 		await get_tree().physics_frame
-	var r := RegiaCamera.attiva
+	var r := RegiaCamera._sveglia()       # (nasce la prima volta che qualcuno la chiede)
 	var base := float(Grafica.valore("fov"))
 	r.set_process(false)
 
-	# (dritta vuol dire ferma nel corpo: il respiro, ManiCamera, la muove di un paio di millimetri)
 	# i colpi
 	for c: Array in [["getto", Vector3.BACK, 0.6, 1.0], ["petto", Vector3.BACK, 0.0, 3.0], ["onda d'uscita", Vector3(1, 0, 1), 1.6, 3.0], ["presa", Vector3.FORWARD, 4.0, 9.0]]:
 		RegiaCamera.colpo(c[1], c[2], c[3])
@@ -61,7 +61,7 @@ func _run() -> void:
 	_controlla(rad_to_deg(p.camera.rotation.length()) < RegiaCamera.MAX_GRADI + 0.5 and p.camera.position.length() < RegiaCamera.MAX_METRI + 0.01, "sessanta colpi di fila non passano il tetto")
 	for i in 60:
 		r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo) and is_equal_approx(p.camera.fov, base), "poi la camera è dritta e il campo è quello delle Opzioni")
+	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY) and is_equal_approx(p.camera.fov, base), "poi la camera è dritta e il campo è quello delle Opzioni")
 	# a 30 e a 144 fotogrammi al secondo la stessa molla
 	var esiti := []
 	for fps: float in [30.0, 144.0]:
@@ -76,7 +76,7 @@ func _run() -> void:
 	p.head_bob_enabled = false
 	RegiaCamera.colpo(Vector3.BACK, 4.0, 9.0)
 	r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo), "con l'oscillazione spenta niente colpi")
+	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY), "con l'oscillazione spenta niente colpi")
 	p.head_bob_enabled = true
 	# il campo
 	RegiaCamera.campo(&"tubo", 14.0, 0.8)
@@ -92,7 +92,7 @@ func _run() -> void:
 		r._process(DT)
 	_controlla(is_equal_approx(p.camera.fov, base) and r._campi.is_empty(), "e torna")
 	# una scena
-	var posa := Ripresa.posa(Vector3(2, 1, 2), Vector3(5, 1, 2), 20.0)
+	var posa := Transform3D(Basis.looking_at(Vector3(3, 0, 0)) * Basis(Vector3.BACK, deg_to_rad(20.0)), Vector3(2, 1, 2))
 	var salto := 0.0
 	var dove := p.camera.global_position
 	for i in 40:
@@ -104,20 +104,7 @@ func _run() -> void:
 	RegiaCamera.lascia(&"prova", 0.4)
 	for i in 30:
 		r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo) and not RegiaCamera.occupata(), "e la ridà")
-	# la ripresa
-	var rip := Ripresa.da([{"t": 0.0, "pos": Vector3.ZERO, "guarda": Vector3.FORWARD, "campo": 62.0}, {"t": 1.0, "pos": Vector3(0, 0, -1), "campo": 46.0, "curva": &"svelta"}, {"t": 1.05, "campo": 84.0, "curva": &"cade"}])
-	_controlla(rip.a(-1.0)["campo"] == 62.0 and rip.a(2.0)["campo"] == 84.0 and (rip.a(2.0)["pos"] as Vector3).z == -1.0 and rip.a(0.3)["campo"] < 55.0, "la ripresa riempie le chiavi e segue le curve")
-	# fermo e spaventato: niente si muove
-	r.set_process(true)
-	Percezione.chiama(Vector3(3, 1, 3), 1.0)
-	var gira := 0.0
-	for i in 60:
-		var b := p.camera.global_basis
-		await get_tree().process_frame
-		gira = maxf(gira, rad_to_deg(b.get_rotation_quaternion().angle_to(p.camera.global_basis.get_rotation_quaternion())))
-	Percezione.libera()
-	_controlla(gira < 0.02, "chiamata da lei, ferma: l'orizzonte non si muove (%.3f°)" % gira)
+	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY) and not RegiaCamera.occupata(), "e la ridà")
 	_scritture()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	p.queue_free()

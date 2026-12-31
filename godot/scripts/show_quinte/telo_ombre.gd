@@ -75,6 +75,7 @@ func _ready() -> void:
 	rimbalzo.set_meta(&"risveglio_ignora", true)
 	g.add_child(rimbalzo)
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "BersaglioTelo"
 	bersaglio.add_child(_scatola(Vector3(LARGO, ALTO, 0.12)))
 	bersaglio.position.y = ALTO * 0.5

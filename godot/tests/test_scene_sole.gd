@@ -52,6 +52,7 @@ func _zitto(scena: String) -> void:
 	Lei.cervello.ultima_uscita = 640.0
 	Lei.cervello.ultima_attenzione = 640.0
 	SensoDiLei.azzera()
+	SensoDiLei.ascolta(self)
 
 
 func _aspetta(f: AcquaDiLei.Fase, secondi: float) -> bool:

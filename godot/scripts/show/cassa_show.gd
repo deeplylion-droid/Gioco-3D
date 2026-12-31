@@ -94,6 +94,7 @@ func _ready() -> void:
 	_suono.unit_size = 9.0
 	_suono.max_distance = 60.0
 	_suono.bus = &"Musica" if AudioServer.get_bus_index(&"Musica") >= 0 else &"Master"
+	_suono.volume_db = Audio.ALZA_COSE
 	add_child(_suono)
 
 
