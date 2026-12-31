@@ -1,0 +1,1 @@
+stazione: esce 137 in 502 s, 10.1 GB, 10 immagini, 0 errori di script
