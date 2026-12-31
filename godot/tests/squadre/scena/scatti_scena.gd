@@ -5,7 +5,8 @@ extends Node
 ## Uso (o una riga di tools/ci/scatti.txt):
 ##   ... --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/scatti_scena.gd <cartella> zona=camerini [viste=a,b]
 ## preset=alto, disegni=12, lancia=1, elenco=1 (le luci accese a ogni vista). I file: <vista>.jpg
-## vicino=1: al posto delle viste (vicino=anche: dopo), da un metro e con una luce in mano, le cose piccole appese o appoggiate (collaudo).
+## vicino=1: al posto delle viste (vicino=anche: dopo), da un metro e con una luce in mano, le cose piccole appese o appoggiate (collaudo);
+## solo=13,14: soltanto quelle, col loro numero.
 ## costo=1 (o costo=<vista>): quanto dura un fotogramma senza un pezzo per volta (sul renderer software: vale il confronto, non il valore).
 
 const OCCHI := 1.6
@@ -147,6 +148,8 @@ func _vicini(nome: String) -> void:
 	var i := 0
 	for q: Array in VICINI.get(nome, []):
 		i += 1
+		if o.has("solo") and not str(i) in String(o["solo"]).split(","):
+			continue
 		var c := Vector3.ZERO
 		if q[0] is Vector3:
 			c = q[0]
