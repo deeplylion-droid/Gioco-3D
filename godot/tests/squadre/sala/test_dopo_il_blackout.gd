@@ -351,9 +351,8 @@ func _camminando() -> void:
 func _ripartenze() -> void:
 	var male: Array[String] = []
 	var quanti := 0
-	for n in get_tree().get_nodes_in_group(Checkpoint.GRUPPO):
-		var c := n as Checkpoint
-		if not livello.is_ancestor_of(c) or c.order < 60:
+	for c: Checkpoint in livello.find_children("*", "Checkpoint", true, false):
+		if c.order < 60:
 			continue
 		quanti += 1
 		var q := c.get_spawn_transform().origin
