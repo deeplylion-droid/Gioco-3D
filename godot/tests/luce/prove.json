@@ -47,6 +47,27 @@
    "lei": {
     "vicina": 1.0
    }
+  },
+  "p1": {
+   "Buio_rimbalzo_vasca": {
+    "light_energy": "x2.2"
+   }
+  },
+  "p2": {
+   "Buio_terra_1": {
+    "light_energy": "x1.5"
+   },
+   "Buio_terra_2": {
+    "light_energy": "x1.5"
+   },
+   "Buio_terra_3": {
+    "light_energy": "x1.5"
+   }
+  },
+  "p3": {
+   "Buio_rimbalzo_vasca": {
+    "light_energy": "x3.0"
+   }
   }
  },
  "tecnici_buio": {
