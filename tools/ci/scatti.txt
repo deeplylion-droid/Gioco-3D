@@ -1,2 +1,8 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52933813710
+giro || scatti_rapide.gd | {} viste=giro_14,giro_7,galleria disegni=8
+teatro || collaudo/scatti_punti.gd | {} zona=teatro vicino=1 solo=t3_03_a,t1_03_a
+deposito || collaudo/scatti_punti.gd | {} zona=deposito vicino=1 solo=d1_05_a
+camerini || collaudo/scatti_punti.gd | {} zona=camerini vicino=1 solo=tana_est,c11_a
+tunnel || collaudo/fine_zona.gd | {} zona=res://scripts/game/sala_sottomarino.gd stati=blackout disegni=8 chiama=costruisci viva=1 attesa=100 viste="-5,-28.4,58,-4,-28.8,64"
+squalo || video_risveglio.gd | {} da=5.5 a=5.7 fps=15 preset=basso
+corda || collaudo/fine_strada.gd | {} tratto=3 modo=foto svelto=1 scala=0.6 disegni=2 ogni=9 da=290 a=312 fitto=297:305:0.5 --senza-riscaldamento
