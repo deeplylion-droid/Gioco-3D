@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52909855813
+ciambella || collaudo/scatti_punti.gd | {} zona=labirinto gruppo=fiume vicino=1 solo=z_
+nanna | VICINO=22 INTORNO=-36,14 | collaudo/scatti_fiume_stupore.gd | {} nanna_entra,nanna_arriva,nanna_telo,nanna_lembo,nanna_ritorno
+lavandino || collaudo/scatti_sala_attesa.gd | {} luce lavandino,lavandino_lato,lavandino_fronte,sud
+tribuna || collaudo/scatti_punti.gd | {} zona=vasca vicino=1 solo=z_ acqua=0
+film-imbarco || collaudo/fine_strada.gd | {} tratto=2 modo=foto svelto=1 scala=0.6 disegni=2 ogni=9 da=176 a=310 fitto=178.5:183.9:0.35,276:303:1.6,306.5:309.5:0.6 --senza-riscaldamento
