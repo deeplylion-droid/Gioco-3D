@@ -1,0 +1,186 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+WARNING: Adding 'Sala' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'LuciSala' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Vasca' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Piscina' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Vasche' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+PARTI: manca Gioco/Campana
+PARTI: manca Gioco/Vetrate
+PARTI: manca Gioco/Ordine
+ERROR: Node origin and target are in the same position, look_at() failed.
+   at: look_at_from_position (scene/3d/node_3d.cpp:1260)
+   GDScript backtrace (most recent call first):
+       [0] _camera (res://scripts/game/riscaldamento_shader.gd:707)
+       [1] disegna_fuori_vista (res://scripts/game/riscaldamento_shader.gd:560)
+       [2] _appoggia (res://scripts/game/enigma_giocattoli.gd:738)
+caricata buia in 102 s
+variante com luna 0.4
+LUCI a_ingresso da (0.0, 1.7, 19.2)
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  5 m
+  Luci/luce_emergenza_39             (5.0, 2.9, 19.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  5 m
+  Luci/luce_neon_24                  (8.0, 3.9, 19.7)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  ombra  8 m
+  Luci/luce_neon_17                  (-12.0, 3.9, 19.7)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  12 m
+  Luci/luce_emergenza_43             (12.0, 8.6, 19.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  14 m
+  Luci/luce_neon_07                  (19.7, 3.9, 0.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  28 m
+  Luci/luce_emergenza_40             (19.9, 8.6, 0.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  28 m
+  Luci/luce_emergenza_31             (19.9, 2.9, -5.0)  energia 4.01 x1.0  portata 7.0  (1.00 0.04 0.02)  31 m
+  Luci/luce_emergenza_34             (-19.9, 2.9, -8.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  34 m
+  Luci/luce_emergenza_41             (-19.9, 8.6, -12.0)  energia 4.01 x1.0  portata 7.0  (1.00 0.04 0.02)  38 m
+  LuciAreaBimbi/@OmniLight3D@211     (-19.2, 4.3, -14.3)  energia 1.10 x1.0  portata 3.2  (1.00 0.45 0.85)  39 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  39 m
+  LuciAreaBimbi/@OmniLight3D@237     (-16.7, 6.2, -18.3)  energia 1.10 x1.0  portata 3.2  (1.00 0.45 0.85)  41 m
+  LuciAreaBimbi/@OmniLight3D@257     (-13.8, 7.1, -19.6)  energia 1.10 x1.0  portata 3.2  (1.00 0.80 0.20)  42 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 4.01 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  44 m
+  Luci/luce_emergenza_44             (2.0, 8.6, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  44 m
+  Luci/luce_emergenza_37             (8.0, 2.9, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  44 m
+  Luci/luce_emergenza_35             (-19.9, 2.9, -20.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  44 m
+  con l'ombra: 4
+salvato buia_a_ingresso__com.jpg  286 s   un fotogramma 3579 ms, senza disegnarlo 2
+LUCI serranda da (-15.0, 1.7, 19.0)
+  Luci/luce_neon_17                  (-12.0, 3.9, 19.7)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  4 m
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  6 m
+  Luci/luce_neon_01                  (-19.7, 3.9, 16.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  6 m
+  Luci/luce_emergenza_50             (-14.0, 8.6, 19.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  7 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  10 m
+  Luci/luce_neon_04                  (-19.7, 3.9, 8.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  ombra  12 m
+  Luci/luce_neon_06                  (-19.7, 3.9, 4.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  ombra  16 m
+  Luci/luce_emergenza_34             (-19.9, 2.9, -8.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  27 m
+  Luci/luce_emergenza_41             (-19.9, 8.6, -12.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  32 m
+  LuciAreaBimbi/@OmniLight3D@211     (-19.2, 4.3, -14.3)  energia 1.10 x1.0  portata 3.2  (1.00 0.45 0.85)  34 m
+  Luci/luce_neon_03                  (19.7, 3.9, 8.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  36 m
+  Luci/luce_emergenza_30             (19.9, 2.9, 6.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  37 m
+  LuciAreaBimbi/@OmniLight3D@237     (-16.7, 6.2, -18.3)  energia 1.10 x1.0  portata 3.2  (1.00 0.45 0.85)  38 m
+  LuciAreaBimbi/@OmniLight3D@257     (-13.8, 7.1, -19.6)  energia 1.10 x1.0  portata 3.2  (1.00 0.80 0.20)  39 m
+  Luci/luce_emergenza_35             (-19.9, 2.9, -20.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  39 m
+  Luci/luce_neon_07                  (19.7, 3.9, 0.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  40 m
+  Luci/luce_emergenza_40             (19.9, 8.6, 0.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  40 m
+  Luci/luce_emergenza_31             (19.9, 2.9, -5.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  42 m
+  Luci/luce_emergenza_42             (-12.0, 8.6, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  44 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  44 m
+  con l'ombra: 6
+salvato buia_serranda__com.jpg  342 s   un fotogramma 13248 ms, senza disegnarlo 4
+LUCI bordo da (-9.5, 1.7, 9.0)
+  Luci/luce_neon_04                  (-19.7, 3.9, 8.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  ombra  10 m
+  Luci/luce_neon_17                  (-12.0, 3.9, 19.7)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  11 m
+  Luci/luce_neon_06                  (-19.7, 3.9, 4.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  ombra  12 m
+  Luci/luce_emergenza_33             (-19.9, 2.9, 4.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  12 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  12 m
+  Luci/luce_neon_01                  (-19.7, 3.9, 16.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  13 m
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  13 m
+  Luci/luce_emergenza_46             (-19.9, 8.6, 6.0)  energia 1.38 x1.0  portata 7.0  (1.00 0.04 0.02)  13 m
+  Luci/luce_emergenza_50             (-14.0, 8.6, 19.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  14 m
+  LuciAreaBimbi/@OmniLight3D@257     (-13.8, 7.1, -19.6)  energia 1.10 x1.0  portata 3.2  (1.00 0.80 0.20)  29 m
+  Luci/luce_neon_07                  (19.7, 3.9, 0.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  31 m
+  Luci/luce_emergenza_40             (19.9, 8.6, 0.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  31 m
+  Luci/luce_emergenza_31             (19.9, 2.9, -5.0)  energia 1.38 x1.0  portata 7.0  (1.00 0.04 0.02)  33 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.38 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  33 m
+  Luci/luce_emergenza_42             (-12.0, 8.6, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  34 m
+  Luci/luce_emergenza_44             (2.0, 8.6, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  36 m
+  Luci/luce_neon_25                  (8.0, 3.9, -23.7)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  37 m
+  Luci/luce_emergenza_37             (8.0, 2.9, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  37 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  38 m
+  Luci/luce_neon_13                  (19.7, 3.9, -20.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  41 m
+  con l'ombra: 7
+salvato buia_bordo__com.jpg  385 s   un fotogramma 7846 ms, senza disegnarlo 3
+LUCI bimbi da (-12.5, 1.7, -4.5)
+  Luci/luce_emergenza_34             (-19.9, 2.9, -8.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  8 m
+  Luci/luce_emergenza_33             (-19.9, 2.9, 4.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  11 m
+  Luci/luce_neon_06                  (-19.7, 3.9, 4.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  ombra  11 m
+  LuciAreaBimbi/@OmniLight3D@211     (-19.2, 4.3, -14.3)  energia 1.10 x1.0  portata 3.2  (1.00 0.45 0.85)  12 m
+  Luci/luce_emergenza_41             (-19.9, 8.6, -12.0)  energia 1.38 x1.0  portata 7.0  (1.00 0.04 0.02)  13 m
+  Luci/luce_emergenza_46             (-19.9, 8.6, 6.0)  energia 1.38 x1.0  portata 7.0  (1.00 0.04 0.02)  15 m
+  Luci/luce_neon_04                  (-19.7, 3.9, 8.0)  energia 3.00 x1.0  portata 8.0  (0.78 1.00 0.90)  ombra  15 m
+  LuciAreaBimbi/@OmniLight3D@237     (-16.7, 6.2, -18.3)  energia 1.10 x1.0  portata 3.2  (1.00 0.45 0.85)  15 m
+  LuciAreaBimbi/@OmniLight3D@257     (-13.8, 7.1, -19.6)  energia 1.10 x1.0  portata 3.2  (1.00 0.80 0.20)  16 m
+  Luci/luce_emergenza_35             (-19.9, 2.9, -20.0)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  17 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.38 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  20 m
+  Luci/luce_emergenza_42             (-12.0, 8.6, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  ombra  21 m
+  Luci/luce_emergenza_44             (2.0, 8.6, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  25 m
+  Luci/luce_emergenza_37             (8.0, 2.9, -23.9)  energia 5.50 x1.0  portata 7.0  (1.00 0.04 0.02)  28 m
+  con l'ombra: 5
+salvato buia_bimbi__com.jpg  407 s   un fotogramma 3877 ms, senza disegnarlo 3
+SI CHIUDE
+ERROR: 28 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 1 shaders of type SkyShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 1 shaders of type CanvasShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 3 shaders of type ParticlesShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 11 RIDs of type "StorageBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 43 RIDs of type "UniformBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 160 RIDs of type "IndexArray" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 160 RIDs of type "IndexBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 8 RIDs of type "VertexArray" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 102 RIDs of type "VertexBuffer" were leaked.
+   at: _free_rids (servers/rendering/rendering_device.cpp:8686)
+WARNING: 103 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 790 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 388 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 39 RID allocations of type 'N10RendererRD11MeshStorage4MeshE' were leaked at exit.
+ERROR: 43 RID allocations of type 'N10RendererRD15MaterialStorage8MaterialE' were leaked at exit.
+ERROR: 33 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.
+ERROR: 54 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N24RendererCameraAttributes16CameraAttributesE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
