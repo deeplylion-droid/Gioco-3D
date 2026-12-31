@@ -8,6 +8,7 @@ extends "res://tests/test_strada_080.gd"
 ##   da: un file di tests/strada_080 (dopo_1, dopo_2) o una partenza di F9 (rapide, fiume, pozze, camerini, passerella, vasca_show, deposito)
 ##   fa: alle_rapide rapide al_fiume corridoio fiume labirinto infermeria pozze artisti camerini teatro vasca ritorno magazzino serranda
 ##   dal, al: si disegnano solo gli scatti con questi numeri (per dividere un giro in piu' lavori); a «al» si chiude
+##      e in piu': approdo sbagliate turno terrazza spiaggia muori (causa=medusa) vicini
 ##   vicini: alla fine, le cose piccole da vicino, dai punti dove si e' passati (radici=nodi della sala, separati da virgole; largo2=640)
 ##   in: dopo il caricamento il giocatore si mette li'
 
@@ -140,6 +141,86 @@ func _magazzino() -> bool:
 	GameState.capture_snapshot("Tecnici/Logica/Checkpoint/CheckpointMagazzino", 160, Transform3D(Basis.IDENTITY, Vector3(-15.0, 0.03, 29.0)))
 	await s.passi(60)
 	return true
+
+
+## In infermeria, presa la tessera: l'agnellino scappa, il quadretto chiama te, ci si siede e ci si rialza.
+func _turno() -> bool:
+	var inf := ris.get_node(^"Infermeria") as Node3D
+	var sala := inf.find_children("*", "SalaAttesa", true, false)[0] as SalaAttesa
+	var turno := inf.find_children("*", "TurnoInfermeria", true, false)[0] as TurnoInfermeria
+	o["ogni"] = "1.0"
+	if not sala.partito:
+		await s.trova("davanti alle seggioline", inf.to_global(Vector3(-0.2, 0, -0.9)))
+		s.guarda(inf.to_global(Vector3(-1.04, 0.75, 0.9)))
+		await s.finche(func() -> bool: return sala.partito and not sala._in_corso, 12.0)
+	_nota("l'agnellino e' partito: %s" % sala.partito)
+	await s.finche(func() -> bool: return turno.tocca_a_te() and turno.quale == TurnoInfermeria.TU, 15.0)
+	s.guarda(inf.to_global(TurnoInfermeria.QUADRETTO))
+	await s.passi(90)
+	await s.trova("davanti alla sedia vuota", inf.to_global(Vector3(-1.04, 0, 0.35)))
+	s.guarda(turno._sedia.global_position)
+	await s.passi(60)
+	await s.usa(turno._sedia, func() -> bool: return turno.seduto, 4)
+	check(turno.seduto, "ci si siede sulla sedia dell'agnellino")
+	await s.passi(60 * 12)
+	Input.action_press(&"move_forward")
+	await s.passi(60)
+	Input.action_release(&"move_forward")
+	await s.passi(60)
+	check(not turno.seduto, "e ci si rialza")
+	o["ogni"] = "4"
+	return true
+
+
+## Le quattro strade sbagliate del labirinto, ognuna fino a tornare al suo incrocio.
+func _sbagliate() -> bool:
+	var casa := ris.get_node(^"Fiume") as Node3D
+	for n: String in ["C1", "C2", "D2", "D1", "C1", "C2", "C3", "C4", "B4", "B3", "C3", "C4", "D4", "D5", "D6", "C6", "C5", "D5", "D6", "D7", "D8", "C8", "C7", "D7", "D8", "C8", "C9"]:
+		_fermo = false
+		if not await s.trova("labirinto, alla cella %s" % n, casa.to_global(LabirintoCieli.centro(n)), 8.0):
+			_nota("non si arriva a %s: %s%s" % [n, p.global_position.snapped(Vector3.ONE * 0.1) if p else "morto", s.contro_chi()])
+		if p == null:
+			return false
+	return true
+
+
+## Si muore qui (causa=medusa...), si guarda la scena e la ripartenza.
+func _muori() -> bool:
+	o["ogni"] = "0.6"
+	GameState.kill_player(StringName(o.get("causa", "medusa")))
+	await s.finche(func() -> bool: return p == null, 30.0)
+	acceso = false
+	while _occupato:
+		await get_tree().process_frame
+	if not await _aspetta_sala():
+		return false
+	_pota()
+	_ultimo = Vector3.INF
+	acceso = true
+	o["ogni"] = "2"
+	_nota("ripartito in %s, checkpoint %s" % [p.global_position.snapped(Vector3.ONE * 0.1), String(GameState.snapshot.get("checkpoint", ""))])
+	await s.passi(60 * 6)
+	o["ogni"] = "4"
+	return true
+
+
+## Sulla terrazza delle rapide, a guardare giu' finche' il sole prova a ripartire (circa ogni mezzo minuto).
+func _terrazza() -> bool:
+	var z := (level.get_node(^"60_rapide_innesto") as InnestoRapide).rapide
+	await s.vai("di nuovo sulla terrazza", [z.to_global(Vector3(4.2, 3.6, -5.0))])
+	o["ogni"] = "1.2"
+	for i in 60 * 42:
+		p.look_at_point(z.to_global(Vector3(22.0, 0.0, 6.0)))
+		await s.passi(1)
+	o["ogni"] = "4"
+	return true
+
+
+## Al bivio delle rapide, la strada sbagliata: la spiaggia.
+func _spiaggia() -> bool:
+	var z := (level.get_node(^"60_rapide_innesto") as InnestoRapide).rapide
+	await s.salta("sulla spiaggia", z, [Vector3(36.5, 0.0, 8.5), Vector3(36.4, -0.6, 12.5), Vector3(35.6, -0.9, 16.0)], 12.0)
+	return p != null
 
 
 # --- da vicino ---------------------------------------------------------------------------------------------------------
