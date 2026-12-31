@@ -499,11 +499,11 @@ func _carica(zona: String) -> void:
 
 
 ## La sala senza la logica che prepara le altre zone (intera non sta nei 16 GB del renderer software): vasche, lampade, cupola, vetrate,
-## al loro posto, e accese solo le mesh entro 22 m dalla vista. Mancano la scia di bava, la pioggia e chi sta nelle altre stanze.
+## al loro posto, e la scia di bava; accese solo le mesh entro 22 m dalla vista. Mancano la pioggia e chi sta nelle altre stanze.
 func _sala_leggera(al_buio: bool) -> void:
 	GameState.luci = GameState.Luci.BLACKOUT if al_buio else GameState.Luci.PRIMA_DEL_RISVEGLIO
 	_parti = PARTI.new()
-	livello = await _parti.call(&"carica", get_tree(), ["Sala", "LuciSala", "Vasca", "Piscina", "Vasche", "Gioco/Campana", "Gioco/Vetrate", "Gioco/Ordine"], SALA)
+	livello = await _parti.call(&"carica", get_tree(), ["Sala", "LuciSala", "Vasca", "Piscina", "Vasche", "Gioco/Campana", "Gioco/Vetrate", "Gioco/Ordine", "Gioco/RitornoAlBuio"], SALA)
 	p = _parti.get(&"giocatore")
 	p.process_mode = Node.PROCESS_MODE_DISABLED
 	_senza_mano()

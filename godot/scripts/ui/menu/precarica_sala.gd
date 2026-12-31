@@ -31,6 +31,7 @@ var _dopo: Array[String] = []
 var _campioni_da_leggere: Array[String] = []
 var _campioni_chiesti: Array[String] = []
 var _script_chiesti := false
+var _lontane_chieste := false
 var _fretta := false
 var _fra := 0.0
 var _tenute: Array[Resource] = []
@@ -112,6 +113,10 @@ func _process(delta: float) -> void:
 			_chiedi([_campioni_chiesti.back()])
 		while not _dopo.is_empty() and (_fretta or chieste.size() < POCHI):
 			_chiedi([_dopo.pop_front()])
+	if not _lontane_chieste and not _fretta and pronta():
+		# (chi resta al titolo le trova pronte tutte e due, la sala e le zone lontane)
+		_lontane_chieste = true
+		ZoneLontane.prepara()
 	_scalda()
 	var ora := get_tree().current_scene
 	var dove := ora.scene_file_path if ora else ""

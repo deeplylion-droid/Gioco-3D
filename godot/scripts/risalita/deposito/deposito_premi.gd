@@ -19,11 +19,11 @@ extends Node3D
 ## Quote: il fondo di cemento, il pelo dell'acqua, il piano dei bancali (dove si cammina), il soffitto.
 const FONDO := -5.2
 const ACQUA := -4.74
-const PIANO := -4.6
+const PIANO := DepositoARichiesta.PIANO
 const SOFFITTO := -0.35
 const X0 := -43.2
 const X1 := -18.6
-const Z0 := 20.6
+const Z0 := DepositoARichiesta.Z0
 const Z1 := 30.2
 ## Il muro dei peluche fra la sala e il covo (faccia est e ovest), il buco e la porta nord: [z da, z a, altezza].
 const MURO_E := -36.65

@@ -36,7 +36,7 @@ const BANCA := 1.4
 const VASCA := 3.6
 const CONCA := 3.0
 ## Il capannone: da X0 a X1, da Z0 a Z1, alto TETTO.
-const X0 := -41.0
+const X0 := MisureStanze.FIUME_X0
 const X1 := 28.6
 const Z0 := -28.6
 const Z1 := 28.6

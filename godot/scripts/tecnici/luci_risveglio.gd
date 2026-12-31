@@ -12,6 +12,9 @@ extends Node
 @export var attivo := true
 ## Di quanto si moltiplicano le luci nel flash.
 @export var forza_flash := 3.0
+## Sopra questa energia una luce è il segnaposto di un modello (migliaia di candele, dal glTF): chi monta la stanza la spegne e ne mette una sua. Il
+## flash riaccendeva anche quelle: undici, dagli interni, senza ombre e lunghe 40 m, e i cinque secondi di festa delle pompe erano un muro bianco e rosso.
+const SEGNAPOSTO := 200.0
 
 # luce -> [energia, visibile] com'erano prima del risveglio
 var _originali := {}
@@ -94,7 +97,7 @@ func _luci() -> Array[Light3D]:
 			continue
 		if giocatore and giocatore.is_ancestor_of(l):
 			continue
-		if l.has_meta(&"risveglio_ignora"):
+		if l.has_meta(&"risveglio_ignora") or float(_originali[l][0] if _originali.has(l) else l.light_energy) > SEGNAPOSTO:
 			continue
 		out.append(l)
 	return out
