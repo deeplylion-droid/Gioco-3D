@@ -1,0 +1,2379 @@
+::group::verde    13 s  Test degli interni (corridoio, spogliatoi, stanzino)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_interni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La scena e il risveglio
+  ok    la scena degli interni è caricata
+  ok    il giocatore è stato creato
+  ok    il giocatore parte dal marker del risveglio
+  ok    e guarda verso est, verso la porta tagliafuoco (inizio con il mostro-squalo)
+  ok    il pavimento del corridoio ha la collisione
+  ok    il muro sud del corridoio ha la collisione
+  ok    il passaggio verso gli spogliatoi è libero
+  ok    i neon che sfarfallano sono nodi Neon
+  ok    le luci rosse sono LuceEmergenza (11)
+Si cammina
+L'inizio con il mostro-squalo
+  ok    c'è la scena dello squalo, con i tempi dell'animazione
+  ok    il giocatore non ha la torcia, e niente tasto F
+  ok    il giocatore non si muove: la camera è guidata
+  ok    la porta tagliafuoco è aperta (120 gradi)
+  ok    nella scena il corridoio ha le otto rosse della 0.6.1 (8) e nessuna delle luci nuove
+  ok    la bocca arriva addosso alla camera (0.46 m)
+  ok    ed è spalancata (0.43 m tra il labbro e il mento)
+  ok    la camera la guarda in faccia (al massimo 13° di lato)
+  ok    lo squalo resta dentro il corridoio (niente muri attraversati)
+  ok    anche le mani, fino alla porta: nel giro non entrano nei muri (polsi fra z -2.33 e -0.31, i muri a -2,5 e -0,1; la più a nord: mano.L a 11.98 s)
+  ok    polsi, mani e artigli non entrano mai negli oggetti del corridoio, cartello compreso (3 cm di margine)
+  ok    le braccia restano accanto al muso: gomiti, polsi e artigli ad almeno 26 cm da bocca, mascella e mento (al più vicino 0.27 m, artigli.L da mento_punta a 11.57 s)
+  ok    mani e gomiti si muovono lisci: la velocità rispetto al petto non cambia più che nella 0.3.16 in un fotogramma (polso.L a 12.83 s, 1.49 m/s su 2.70)
+  ok    con la porta chiusa la coda è tutta oltre il battente (il punto più indietro a x 22.12, il battente fino a 22,00; a 14.47 s, (22.12, 1.33, -1.85), porta a 0.0 gradi)
+  ok    la pelle non entra nei muri, neanche oltre la porta (al più 0.000 m)
+  ok    la camera non entra mai nello squalo (al più vicino 0.284 m dalla sua pelle)
+  ok    e non salta mai: al più 0.039 m in un fotogramma a 60 fps (a 2.15 s)
+  ok    la camera non trema: niente rollio dopo che la testa si è raddrizzata (0.0000 rad), niente scosse ai passi
+  ok    lo sguardo gira senza scatti (la sua velocità cambia al più di 32 °/s in un fotogramma, a 6.23 s)
+  ok    la camera, un filo più indietro (0.10 m), non entra nei muri: 12 cm liberi tutto intorno
+  ok    all'inizio il corridoio è al buio (luce al più 0.03) e la luce sfarfalla tre volte (3 lampi)
+  ok    a ogni lampo lui è più vicino (la testa a [2.77, 1.72, 1.11] m)
+  ok    e nei lampi la camera lo guarda (al più 5° di lato)
+  ok    nei lampi le rosse riempiono il corridoio, dopo stanno attorno alle lampade (la portata va da 4.2 a 2.0 m)
+  ok    e una luce lo illumina davanti (forza 7.0, nel primo lampo)
+  ok    annusando la bocca è chiusa (labbro-mento al più 0.090 m)
+  ok    il muso (e il fiuto) passa dalla sinistra alla destra della camera ([-0.13, 0.35] m)
+  ok    niente sullo schermo: né gocce né fiato (l'autore, 26 dicembre)
+  ok    nella pausa la testa resta ferma (al più 0.023 m/s)
+  ok    l'ultimo morso resta chiuso (24 fotogrammi a 60 fps)
+  ok    quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più 0.7% in un fotogramma)
+  ok    nella nebbia della scena il fascio dell'oblò non fa una nuvola (al più 0.10, di solito 0,10), poi torna com'è
+  ok    e le rosse di allora non ci sono più
+  ok    finito il passaggio le lampade del corridoio sono accese come prima (11)
+  ok    nei morsi la bocca si chiude del tutto, più del sorriso scolpito che lascia una fessura (labbro-mento al minimo 0.077 m, nella posa del modello 0.104)
+  ok    corre fino oltre la porta tagliafuoco (x 23.46)
+  ok    alla porta si abbassa per passare (schiena a 1.12 m)
+  ok    la scena finisce (17.3 s)
+  ok    si sentono il fiato, il richiamo di Jilly, lo sbuffo e la porta che sbatte
+  ok    e i passi pesanti (15)
+  ok    i denti ai tre morsi e il ringhio quando si gira
+  ok    il giocatore riprende il controllo, la camera torna normale
+  ok    ed è ancora dove si è svegliato
+  ok    lo squalo non c'è più
+  ok    la porta tagliafuoco è chiusa
+  ok    e da lì non si passa
+  ok    a 30 fps la camera non salta (al più 0.077 m in un fotogramma, a 2.17 s) e non entra nello squalo (al più vicino 0.282 m)
+  ok    il giocatore cammina lungo il corridoio
+Le lampade con l'ombra che si vedono dal corridoio
+  ok    sono al più tredici (12, a x 21.2, verso ovest)
+  ok    nel corridoio la rossa che filtrava negli spogliatoi non c'è
+  ok    negli spogliatoi gli oblò tengono l'ombra e non accendono la nebbia, e la rossa filtra come allora
+  ok    tornando nel corridoio i fasci ci sono di nuovo
+  ok    e di lampade con l'ombra se ne vedono al più quindici (11, a (6.8, 0.0, -3.6), girato di 270 gradi)
+Lo zaino sulla rastrelliera dello stanzino
+  ok    si parte senza zaino
+  ok    il raggio trova lo zaino
+  ok    preso lo zaino: la pistola è in mano
+  ok    lo zaino sparisce dalla rastrelliera
+La vasca lava-piedi riempie il serbatoio
+  ok    il serbatoio si riempie dalla vasca (15.0 l)
+  ok    il livello della vasca lava-piedi scende
+  ok    la vasca lava-piedi si riempie di nuovo fino al livello di partenza (22.5 l)
+  ok    appena smetti di aspirare l'acqua non risale subito
+  ok    poi risale piano (da 7.5 a 10.2 l in 4 s)
+  ok    e torna com'era (22.5 l)
+Il pulsante del tornello dietro il vetro rotto
+  ok    il tornello chiuso blocca il passaggio
+  ok    il getto passa dal vetro rotto e preme il pulsante
+  ok    il tornello si sblocca
+  ok    si passa dal tornello
+La turbina alza la saracinesca
+  ok    la saracinesca è chiusa
+  ok    la saracinesca è su (turbina 1.00)
+  ok    l'uscita verso la sala principale è libera
+La Polaroid sullo sportello dell'armadietto rosso
+  ok    la P2 poggia sulle alette fuori dallo sportello e guarda il corridoio (x 3.4737)
+  ok    sulle feritoie, dritta ((3.473667, 1.65, -7.08))
+  ok    con due pezzetti di scotch
+  ok    il raggio trova la Polaroid P2 sullo sportello
+
+RISULTATO: 83 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 613 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     6 s  Test della luce viola e della nebbia della scena dello squalo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_viola.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  la luce viola e la nebbia ci sono già col livello (pronte prima della scena)
+  ok  prima della scena sono spente
+  ok  nel buio dell'inizio il viola è spento (0.8)
+  ok  durante la scena la luce viola è accesa, fortissima e con l'ombra (28)
+  ok  la luce sta dietro la porta, più in là dello squalo
+  ok  la luce punta verso il giocatore (lo squalo in controluce)
+  ok  la nebbia del corridoio è densa (0.30)
+  ok  la nebbia è più fitta verso la porta
+  ok  la controluce dietro lo squalo è accesa e illumina solo lui
+  ok  a porta chiusa la luce viola è spenta
+  ok  la nebbia resta finché il giocatore non riprende il controllo
+  ok  il giocatore riprende il controllo
+  ok  a metà la nebbia si sta diradando (0.15)
+  ok  dopo 4 s la nebbia non c'è più (resta quella normale del gioco)
+  ok  e il volume della nebbia è nascosto (a densità zero costava lo stesso, per tutto il gioco)
+RISULTATO: 15 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 631 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   316 s  I campioni delle squadre compilano, una cartella per volta (Vulkan software)
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_campioni_squadre.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+GPU PROFILE (total 2742.94ms): 
+	-Frame Begin: 0.01400000043213ms
+	-Prepare Render Frame: 0.04850000143051ms
+	-Setup 3D Scene: 0.07450000196695ms
+	-Render Depth Pre-Pass: 52.744499206543ms
+	-Process Pre Opaque Compositor Effects: 0.0285000000149ms
+	-Setup Shadows: 0.01049999985844ms
+	-Update Volumetric Fog: 0.01049999985844ms
+	-Render Opaque Pass: 1122.57250976562ms
+	-Process Post Sky Compositor Effects: 0.01899999938905ms
+	-Sub-Surface Scattering: 18.3915004730225ms
+	-Merge Specular: 13.0834999084473ms
+	-Copy Depth Texture: 0.01899999938905ms
+	-Process Pre Transparent Compositor Effects: 0.01850000023842ms
+	-Render 3D Transparent Pass: 0.03350000083447ms
+	-Resolve: 0.01950000040233ms
+	-Process Post Transparent Compositor Effects: 0.01449999958277ms
+	-Tonemap: 163.991500854492ms
+	-Cull 2D Lights: 0.01700000092387ms
+	-Cull CanvasItem Tree: 0.01849999837577ms
+	-Render CanvasItems: 0.07549999654293ms
+GPU PROFILE (total 814.655ms): 
+	-Frame Begin: 0.02350000105798ms
+	-Prepare Render Frame: 0.07750000059605ms
+	-Update Occlusion Buffer: 0.01200000010431ms
+	-Setup 3D Scene: 0.07800000160933ms
+	-Render Depth Pre-Pass: 52.7905006408691ms
+	-Process Pre Opaque Compositor Effects: 0.03249999880791ms
+	-Setup Shadows: 1.83350002765656ms
+	-Pre Opaque Render: 0.64899998903275ms
+	-Update Volumetric Fog: 0.5164999961853ms
+	-Render Opaque Pass: 1122.64453125ms
+	-Process Post Opaque Compositor Effects: 0.01549999974668ms
+	-Process Post Sky Compositor Effects: 0.02349999919534ms
+	-Sub-Surface Scattering: 18.3915004730225ms
+	-Merge Specular: 13.0834999084473ms
+	-Copy Depth Texture: 0.09149999916553ms
+	-Process Pre Transparent Compositor Effects: 0.02999999932945ms
+	-Render 3D Transparent Pass: 401.299499511719ms
+	-Resolve: 0.02700000070035ms
+	-Process Post Transparent Compositor Effects: 0.02099999971688ms
+	-Tonemap: 164.136505126953ms
+	-Cull 2D Lights: 0.03350000083447ms
+	-Cull CanvasItem Tree: 0.05550000444055ms
+	-Render CanvasItems: 0.82800000905991ms
+	-Render Directional/SpotLight Shadows: 0.64300000667572ms
+	-Copy Screen Texture: 0.11649999767542ms
+GPU PROFILE (total 13.12ms): 
+	-Frame Begin: 0.46333332856496ms
+	-Prepare Render Frame: 0.0470000008742ms
+	-Setup 3D Scene: 0.08833333849907ms
+	-Render Depth Pre-Pass: 24.4006678263346ms
+	-Process Pre Opaque Compositor Effects: 0.02066666632891ms
+	-Setup Shadows: 3.72066656748454ms
+	-Render Directional/SpotLight Shadows: 13.5399996439616ms
+	-Pre Opaque Render: 0.63366663455963ms
+	-Update Volumetric Fog: 0.49966665108999ms
+	-Render Opaque Pass: 793.747639973958ms
+	-Process Post Opaque Compositor Effects: 0.02566666652759ms
+	-Process Post Sky Compositor Effects: 0.02933333317439ms
+	-Copy Screen Texture: 0.03766666849454ms
+	-Copy Depth Texture: 0.03233333428701ms
+	-Process Pre Transparent Compositor Effects: 0.03399999936422ms
+	-Render 3D Transparent Pass: 0.08733333150546ms
+	-Resolve: 0.04200000067552ms
+	-Tonemap: 0.17633332808812ms
+	-Cull 2D Lights: 0.04233333468437ms
+	-Cull CanvasItem Tree: 0.0793333252271ms
+	-Render CanvasItems: 1.11466677983602ms
+GPU PROFILE (total 11.776ms): 
+	-Frame Begin: 0.02433333297571ms
+	-Prepare Render Frame: 0.04033333311478ms
+	-Update Visibility Dependencies: 0.02433333545923ms
+	-Cull DirectionalLight3D, Split 1: 0.01200000072519ms
+	-Setup 3D Scene: 0.03700000047684ms
+	-Render Depth Pre-Pass: 0.09299999475479ms
+	-Setup Shadows: 3.45033327738444ms
+	-Render Directional/SpotLight Shadows: 1.25799997647603ms
+	-Pre Opaque Render: 1.1366666952769ms
+	-Update Volumetric Fog: 1.0766666730245ms
+	-Render Opaque Pass: 0.15700000524521ms
+	-Process Post Opaque Compositor Effects: 0.01166666671634ms
+	-Process Post Sky Compositor Effects: 0.02833333363136ms
+	-Copy Screen Texture: 0.20733332633972ms
+	-Copy Depth Texture: 0.03366666535536ms
+	-Process Pre Transparent Compositor Effects: 0.04066666712364ms
+	-Render 3D Transparent Pass: 807.955647786458ms
+	-Resolve: 0.0279999996225ms
+	-Process Post Transparent Compositor Effects: 0.02133333186309ms
+	-Tonemap: 0.22433334589005ms
+	-Cull 2D Lights: 0.03833333402872ms
+	-Cull CanvasItem Tree: 0.0936666627725ms
+	-Render CanvasItems: 0.9950000445048ms
+  acqua: 4 campioni, 16.4 s
+GPU PROFILE (total 1.166ms): 
+	-Frame Begin: 0.0190000012517ms
+	-Prepare Render Frame: 0.04087500274181ms
+	-Render Depth Pre-Pass: 0.05800000205636ms
+	-Setup Shadows: 1.78712499141693ms
+	-Render Directional/SpotLight Shadows: 0.53387498855591ms
+	-Pre Opaque Render: 0.57537496089935ms
+	-Update Volumetric Fog: 0.50287503004074ms
+	-Render Opaque Pass: 0.04524999856949ms
+	-Copy Screen Texture: 0.09074999392033ms
+	-Render 3D Transparent Pass: 285.529846191406ms
+	-Resolve: 0.01025000028312ms
+	-Tonemap: 0.10312500596046ms
+	-Cull 2D Lights: 0.01649999991059ms
+	-Cull CanvasItem Tree: 0.07025000452995ms
+	-Render CanvasItems: 8.80887317657471ms
+  apertura: 1 campioni, 3.7 s
+GPU PROFILE (total 1.075ms): 
+	-Frame Begin: 0.01950000040233ms
+	-Prepare Render Frame: 0.06750000268221ms
+	-Render Depth Pre-Pass: 0.09149999916553ms
+	-Setup Shadows: 1.74300003051758ms
+	-Render Directional/SpotLight Shadows: 0.6103749871254ms
+	-Pre Opaque Render: 0.55912494659424ms
+	-Update Volumetric Fog: 0.52149999141693ms
+	-Render Opaque Pass: 0.03600000217557ms
+	-Render 3D Transparent Pass: 291.270477294922ms
+	-Tonemap: 0.08387500047684ms
+	-Cull 2D Lights: 0.01137499976903ms
+	-Cull CanvasItem Tree: 0.06100000068545ms
+	-Render CanvasItems: 0.89812505245209ms
+  atmosfera: 1 campioni, 4.0 s
+GPU PROFILE (total 1.39ms): 
+	-Frame Begin: 0.06974999606609ms
+	-Prepare Render Frame: 0.12824998795986ms
+	-Setup 3D Scene: 0.04399999976158ms
+	-Render Depth Pre-Pass: 8.02012538909912ms
+	-Setup Shadows: 1.78537487983704ms
+	-Render Directional/SpotLight Shadows: 4.68599987030029ms
+	-Pre Opaque Render: 0.38874998688698ms
+	-Update Volumetric Fog: 0.3291249871254ms
+	-Render Opaque Pass: 290.426361083984ms
+	-Process Post Opaque Compositor Effects: 0.01175000052899ms
+	-Process Post Sky Compositor Effects: 0.01362499967217ms
+	-Copy Screen Texture: 0.01100000087172ms
+	-Copy Depth Texture: 0.01162499934435ms
+	-Render 3D Transparent Pass: 0.02125000022352ms
+	-Tonemap: 0.0777499973774ms
+	-Cull 2D Lights: 0.02137500047684ms
+	-Cull CanvasItem Tree: 0.07787501066923ms
+	-Render CanvasItems: 4.87249946594238ms
+  bambini: 1 campioni, 3.8 s
+GPU PROFILE (total 1.233ms): 
+	-Frame Begin: 0.01937500014901ms
+	-Prepare Render Frame: 0.07249999791384ms
+	-Setup 3D Scene: 0.10624999552965ms
+	-Render Depth Pre-Pass: 8.28625011444092ms
+	-Setup Shadows: 1.70174992084503ms
+	-Render Directional/SpotLight Shadows: 5.20800018310547ms
+	-Pre Opaque Render: 0.3754999935627ms
+	-Update Volumetric Fog: 0.32300001382828ms
+	-Render Opaque Pass: 284.026641845703ms
+	-Render 3D Transparent Pass: 0.02987499907613ms
+	-Tonemap: 0.07750000059605ms
+	-Cull 2D Lights: 0.01875000074506ms
+	-Cull CanvasItem Tree: 0.06587499380112ms
+	-Render CanvasItems: 0.91775000095367ms
+GPU PROFILE (total 11.027ms): 
+	-Frame Begin: 0.01933333277702ms
+	-Prepare Render Frame: 0.17599999904633ms
+	-Update Occlusion Buffer: 0.01266666625937ms
+	-Setup 3D Scene: 0.06799999872843ms
+	-Render Depth Pre-Pass: 29.9303334554036ms
+	-Process Pre Opaque Compositor Effects: 0.01866666724284ms
+	-Setup Shadows: 3.56433327992757ms
+	-Render Directional/SpotLight Shadows: 16.5483334859212ms
+	-Pre Opaque Render: 0.59400002161662ms
+	-Update Volumetric Fog: 0.50633335113525ms
+	-Render Opaque Pass: 756.75830078125ms
+	-Process Post Opaque Compositor Effects: 0.0316666662693ms
+	-Process Post Sky Compositor Effects: 0.0316666662693ms
+	-Copy Screen Texture: 0.03533333539963ms
+	-Copy Depth Texture: 0.02899999916553ms
+	-Process Pre Transparent Compositor Effects: 0.03566666692495ms
+	-Render 3D Transparent Pass: 0.06433332959811ms
+	-Resolve: 0.01666666691502ms
+	-Process Post Transparent Compositor Effects: 0.01766666645805ms
+	-Tonemap: 0.16299999753634ms
+	-Cull 2D Lights: 0.02766666809718ms
+	-Cull CanvasItem Tree: 0.1090000073115ms
+	-Render CanvasItems: 0.97033333778381ms
+GPU PROFILE (total 10.807ms): 
+	-Frame Begin: 0.02433333297571ms
+	-Prepare Render Frame: 0.20899999141693ms
+	-Setup 3D Scene: 0.16999999682109ms
+	-Render Depth Pre-Pass: 19.5979983011882ms
+	-Process Pre Opaque Compositor Effects: 0.01699999968211ms
+	-Setup Shadows: 3.59633350372314ms
+	-Render Directional/SpotLight Shadows: 11.3273340861003ms
+	-Pre Opaque Render: 0.53233333428701ms
+	-Update Volumetric Fog: 0.48133333524068ms
+	-Render Opaque Pass: 738.8203125ms
+	-Process Post Opaque Compositor Effects: 0.02100000033776ms
+	-Process Post Sky Compositor Effects: 0.02100000033776ms
+	-Copy Screen Texture: 0.01966666554411ms
+	-Copy Depth Texture: 0.02166666587194ms
+	-Process Pre Transparent Compositor Effects: 0.0180000004669ms
+	-Render 3D Transparent Pass: 0.0786666671435ms
+	-Resolve: 0.02166666835546ms
+	-Process Post Transparent Compositor Effects: 0.01266666625937ms
+	-Tonemap: 0.18033333619436ms
+	-Cull 2D Lights: 0.01933333277702ms
+	-Cull CanvasItem Tree: 0.07700000703335ms
+	-Render CanvasItems: 0.90099994341532ms
+GPU PROFILE (total 11.707ms): 
+	-Frame Begin: 0.03966666509708ms
+	-Prepare Render Frame: 0.03100000073512ms
+	-Update Occlusion Buffer: 0.01533333336314ms
+	-Cull 3D Scene: 0.01666666567326ms
+	-Cull DirectionalLight3D, Split 1: 0.01033333316445ms
+	-Setup 3D Scene: 0.13666666547457ms
+	-Render Depth Pre-Pass: 5.9466667175293ms
+	-Process Pre Opaque Compositor Effects: 0.01699999968211ms
+	-Setup Shadows: 3.61800003051758ms
+	-Render Directional/SpotLight Shadows: 6.1743335723877ms
+	-Pre Opaque Render: 0.57500000794729ms
+	-Update Volumetric Fog: 0.50566669305166ms
+	-Render Opaque Pass: 724.2763671875ms
+	-Process Post Opaque Compositor Effects: 0.02899999916553ms
+	-Process Post Sky Compositor Effects: 0.03200000027816ms
+	-Copy Screen Texture: 0.03633333245913ms
+	-Copy Depth Texture: 0.03833333402872ms
+	-Process Pre Transparent Compositor Effects: 0.03133333226045ms
+	-Render 3D Transparent Pass: 0.08133333424727ms
+	-Resolve: 0.01300000026822ms
+	-Process Post Transparent Compositor Effects: 0.01300000026822ms
+	-Tonemap: 0.20733332633972ms
+	-Cull 2D Lights: 0.03566666692495ms
+	-Cull CanvasItem Tree: 0.09033333261808ms
+	-Render CanvasItems: 0.93166669209798ms
+GPU PROFILE (total 10.394ms): 
+	-Frame Begin: 0.14800000190735ms
+	-Prepare Render Frame: 0.05933333436648ms
+	-Setup 3D Scene: 0.19366665681203ms
+	-Render Depth Pre-Pass: 1.17933328946431ms
+	-Setup Shadows: 3.39966678619385ms
+	-Render Directional/SpotLight Shadows: 2.18600002924601ms
+	-Pre Opaque Render: 0.57566670576731ms
+	-Update Volumetric Fog: 0.49166667461395ms
+	-Render Opaque Pass: 2.20966657002767ms
+	-Process Post Opaque Compositor Effects: 0.02299999942382ms
+	-Process Post Sky Compositor Effects: 0.0279999996225ms
+	-Copy Screen Texture: 0.03600000093381ms
+	-Copy Depth Texture: 0.01933333277702ms
+	-Render 3D Transparent Pass: 0.06033333142598ms
+	-Resolve: 0.01500000059605ms
+	-Process Post Transparent Compositor Effects: 0.01300000026822ms
+	-Tonemap: 0.19733333587646ms
+	-Cull 2D Lights: 0.04166666418314ms
+	-Cull CanvasItem Tree: 0.10100000103315ms
+	-Render CanvasItems: 0.88766662279765ms
+  bambini_squalo: 5 campioni, 15.7 s
+GPU PROFILE (total 1.153ms): 
+	-Frame Begin: 0.17374999821186ms
+	-Prepare Render Frame: 0.03899999707937ms
+	-Setup 3D Scene: 0.05712500214577ms
+	-Render Depth Pre-Pass: 13.7821254730225ms
+	-Setup Shadows: 1.7647500038147ms
+	-Render Directional/SpotLight Shadows: 6.67362499237061ms
+	-Pre Opaque Render: 0.36750000715256ms
+	-Update Volumetric Fog: 0.32437500357628ms
+	-Render Opaque Pass: 311.565612792969ms
+	-Process Post Opaque Compositor Effects: 0.01787499897182ms
+	-Process Post Sky Compositor Effects: 0.01787499897182ms
+	-Copy Screen Texture: 0.01312499959022ms
+	-Copy Depth Texture: 0.01487500034273ms
+	-Process Pre Transparent Compositor Effects: 0.01262500043958ms
+	-Render 3D Transparent Pass: 0.0346250012517ms
+	-Resolve: 0.01087499968708ms
+	-Tonemap: 0.08412500470877ms
+	-Cull 2D Lights: 0.01599999889731ms
+	-Cull CanvasItem Tree: 0.05262500047684ms
+	-Render CanvasItems: 0.92212498188019ms
+  fiume: 1 campioni, 0.8 s
+GPU PROFILE (total 9.146ms): 
+	-Frame Begin: 0.03627272898501ms
+	-Prepare Render Frame: 0.05209091034803ms
+	-Setup 3D Scene: 0.02299999919805ms
+	-Render Depth Pre-Pass: 1.93445448441939ms
+	-Setup Shadows: 2.19600001248446ms
+	-Render Directional/SpotLight Shadows: 3.18890901045366ms
+	-Pre Opaque Render: 0.55436364087191ms
+	-Update Volumetric Fog: 0.51372727480802ms
+	-Render Opaque Pass: 16.6856370405717ms
+	-Process Post Sky Compositor Effects: 0.01309090852737ms
+	-Render 3D Transparent Pass: 31.7271811745384ms
+	-Tonemap: 0.10054544969039ms
+	-Cull 2D Lights: 0.0256363641132ms
+	-Cull CanvasItem Tree: 0.08581818775697ms
+	-Render CanvasItems: 0.92154554887251ms
+GPU PROFILE (total 9.97ms): 
+	-Frame Begin: 0.05200000107288ms
+	-Prepare Render Frame: 0.04366666575273ms
+	-Update Occlusion Buffer: 0.01033333378534ms
+	-Setup 3D Scene: 0.12733333309491ms
+	-Render Depth Pre-Pass: 0.31500001748403ms
+	-Process Pre Opaque Compositor Effects: 0.01933333277702ms
+	-Setup Shadows: 3.48866653442383ms
+	-Render Directional/SpotLight Shadows: 1.32100001970927ms
+	-Pre Opaque Render: 0.59466667970022ms
+	-Update Volumetric Fog: 0.5203332901001ms
+	-Render Opaque Pass: 801.508626302083ms
+	-Process Post Opaque Compositor Effects: 0.03133333474398ms
+	-Process Post Sky Compositor Effects: 0.02466666698456ms
+	-Copy Screen Texture: 0.01933333277702ms
+	-Copy Depth Texture: 0.02733333408833ms
+	-Process Pre Transparent Compositor Effects: 0.02600000053644ms
+	-Render 3D Transparent Pass: 0.07099999984105ms
+	-Resolve: 0.02333333343267ms
+	-Process Post Transparent Compositor Effects: 0.02500000099341ms
+	-Tonemap: 0.16833333174388ms
+	-Cull 2D Lights: 0.03733333448569ms
+	-Cull CanvasItem Tree: 0.08400000135104ms
+	-Render CanvasItems: 0.97633337974548ms
+  interni: 3 campioni, 8.0 s
+GPU PROFILE (total 1.26ms): 
+	-Frame Begin: 0.03637499734759ms
+	-Prepare Render Frame: 0.1042500063777ms
+	-Setup 3D Scene: 0.09399999678135ms
+	-Render Depth Pre-Pass: 0.13674999773502ms
+	-Setup Shadows: 1.77250003814697ms
+	-Render Directional/SpotLight Shadows: 0.60875004529953ms
+	-Pre Opaque Render: 0.38062497973442ms
+	-Update Volumetric Fog: 0.32825002074242ms
+	-Render Opaque Pass: 282.434875488281ms
+	-Render 3D Transparent Pass: 0.02637499943376ms
+	-Resolve: 0.0101250000298ms
+	-Tonemap: 0.08262500166893ms
+	-Cull 2D Lights: 0.02162499912083ms
+	-Cull CanvasItem Tree: 0.08075001835823ms
+	-Render CanvasItems: 0.90762501955032ms
+GPU PROFILE (total 9.545ms): 
+	-Frame Begin: 0.0143333338201ms
+	-Prepare Render Frame: 0.09033333261808ms
+	-Update Occlusion Buffer: 0.01200000072519ms
+	-Setup 3D Scene: 0.07200000186761ms
+	-Render Depth Pre-Pass: 0.45733332633972ms
+	-Process Pre Opaque Compositor Effects: 0.01066666717331ms
+	-Setup Shadows: 3.35599994659424ms
+	-Render Directional/SpotLight Shadows: 1.30833331743876ms
+	-Pre Opaque Render: 0.57466665903727ms
+	-Update Volumetric Fog: 0.51433336734772ms
+	-Render Opaque Pass: 760.24560546875ms
+	-Process Post Opaque Compositor Effects: 0.01166666671634ms
+	-Process Post Sky Compositor Effects: 0.01700000092387ms
+	-Copy Screen Texture: 0.01333333303531ms
+	-Copy Depth Texture: 0.01966666678588ms
+	-Process Pre Transparent Compositor Effects: 0.01033333378534ms
+	-Render 3D Transparent Pass: 0.05533333619436ms
+	-Resolve: 0.02199999988079ms
+	-Process Post Transparent Compositor Effects: 0.01266666625937ms
+	-Tonemap: 0.14733333388964ms
+	-Cull 2D Lights: 0.04333333174388ms
+	-Cull CanvasItem Tree: 0.10133333007495ms
+	-Render CanvasItems: 11.0606676737467ms
+  luce: 2 campioni, 6.3 s
+GPU PROFILE (total 1.151ms): 
+	-Frame Begin: 0.015500000678ms
+	-Prepare Render Frame: 0.0472500026226ms
+	-Setup 3D Scene: 0.06562500447035ms
+	-Render Depth Pre-Pass: 10.3311252593994ms
+	-Setup Shadows: 1.75525009632111ms
+	-Render Directional/SpotLight Shadows: 5.99037504196167ms
+	-Pre Opaque Render: 0.38275000452995ms
+	-Update Volumetric Fog: 0.32150000333786ms
+	-Render Opaque Pass: 179.472610473633ms
+	-Process Post Opaque Compositor Effects: 0.01225000061095ms
+	-Process Post Sky Compositor Effects: 0.01337500009686ms
+	-Copy Screen Texture: 0.01312499959022ms
+	-Copy Depth Texture: 0.01387500017881ms
+	-Render 3D Transparent Pass: 0.02624999918044ms
+	-Tonemap: 0.08387500047684ms
+	-Cull 2D Lights: 0.01750000007451ms
+	-Cull CanvasItem Tree: 0.06937499344349ms
+	-Render CanvasItems: 0.9291250705719ms
+GPU PROFILE (total 11.277ms): 
+	-Frame Begin: 0.02199999988079ms
+	-Prepare Render Frame: 0.09833332896233ms
+	-Update Visibility Dependencies: 0.01000000039736ms
+	-Render Depth Pre-Pass: 0.25833332538605ms
+	-Setup Shadows: 3.57966677347819ms
+	-Render Directional/SpotLight Shadows: 1.03299999237061ms
+	-Pre Opaque Render: 1.03500000635783ms
+	-Update Volumetric Fog: 0.9539999961853ms
+	-Render Opaque Pass: 0.06900000075499ms
+	-Process Post Opaque Compositor Effects: 0.01633333290617ms
+	-Process Post Sky Compositor Effects: 0.01066666717331ms
+	-Copy Screen Texture: 0.01066666717331ms
+	-Copy Depth Texture: 0.01466666658719ms
+	-Render 3D Transparent Pass: 482.150309244792ms
+	-Resolve: 0.01500000059605ms
+	-Process Post Transparent Compositor Effects: 0.0109999999404ms
+	-Tonemap: 0.20033333698908ms
+	-Cull 2D Lights: 0.02100000033776ms
+	-Cull CanvasItem Tree: 0.05833333233992ms
+	-Render CanvasItems: 0.9043333530426ms
+GPU PROFILE (total 10.519ms): 
+	-Frame Begin: 0.10166666905085ms
+	-Prepare Render Frame: 0.0463333328565ms
+	-Update Occlusion Buffer: 0.01666666691502ms
+	-Setup 3D Scene: 0.06766666471958ms
+	-Render Depth Pre-Pass: 0.36666667461395ms
+	-Process Pre Opaque Compositor Effects: 0.01466666658719ms
+	-Setup Shadows: 3.65599981943766ms
+	-Render Directional/SpotLight Shadows: 1.33533334732056ms
+	-Pre Opaque Render: 0.60266665617625ms
+	-Update Volumetric Fog: 0.51133334636688ms
+	-Render Opaque Pass: 1015.93570963542ms
+	-Process Post Opaque Compositor Effects: 0.0279999996225ms
+	-Process Post Sky Compositor Effects: 0.02100000033776ms
+	-Copy Screen Texture: 0.01933333401879ms
+	-Copy Depth Texture: 0.02133333434661ms
+	-Process Pre Transparent Compositor Effects: 0.01700000092387ms
+	-Render 3D Transparent Pass: 0.06733333567778ms
+	-Resolve: 0.01566666737199ms
+	-Process Post Transparent Compositor Effects: 0.02966666718324ms
+	-Tonemap: 0.18099999427795ms
+	-Cull 2D Lights: 0.03066666672627ms
+	-Cull CanvasItem Tree: 0.09066666165988ms
+	-Render CanvasItems: 10.9629999796549ms
+GPU PROFILE (total 10.651ms): 
+	-Frame Begin: 0.11199999849002ms
+	-Prepare Render Frame: 0.11533333857854ms
+	-Update Occlusion Buffer: 0.01466666658719ms
+	-Setup 3D Scene: 0.37666666507721ms
+	-Render Depth Pre-Pass: 0.36466666062673ms
+	-Process Pre Opaque Compositor Effects: 0.02900000164906ms
+	-Setup Shadows: 3.48066679636637ms
+	-Render Directional/SpotLight Shadows: 1.23033332824707ms
+	-Pre Opaque Render: 0.58233332633972ms
+	-Update Volumetric Fog: 0.49966665108999ms
+	-Render Opaque Pass: 974.040364583333ms
+	-Process Post Opaque Compositor Effects: 0.01366666704416ms
+	-Process Post Sky Compositor Effects: 0.02733333408833ms
+	-Copy Screen Texture: 0.01866666724284ms
+	-Copy Depth Texture: 0.02199999988079ms
+	-Process Pre Transparent Compositor Effects: 0.0109999999404ms
+	-Render 3D Transparent Pass: 0.0633333325386ms
+	-Resolve: 0.02100000033776ms
+	-Process Post Transparent Compositor Effects: 0.01699999968211ms
+	-Tonemap: 0.16833333174388ms
+	-Cull 2D Lights: 0.03600000093381ms
+	-Cull CanvasItem Tree: 0.09466666976611ms
+	-Render CanvasItems: 0.89266665776571ms
+GPU PROFILE (total 10.457ms): 
+	-Frame Begin: 0.01866666724284ms
+	-Prepare Render Frame: 0.1259999970595ms
+	-Update Occlusion Buffer: 0.02100000033776ms
+	-Cull DirectionalLight3D, Split 3: 0.01166666671634ms
+	-Setup 3D Scene: 0.13933332761129ms
+	-Render Depth Pre-Pass: 0.53633332252502ms
+	-Process Pre Opaque Compositor Effects: 0.01933333277702ms
+	-Setup Shadows: 3.56466674804688ms
+	-Render Directional/SpotLight Shadows: 1.17766658465068ms
+	-Pre Opaque Render: 0.59233331680298ms
+	-Update Volumetric Fog: 0.49799998601278ms
+	-Render Opaque Pass: 797.419352213542ms
+	-Process Post Opaque Compositor Effects: 0.02333333343267ms
+	-Process Post Sky Compositor Effects: 0.01200000072519ms
+	-Copy Screen Texture: 0.01766666645805ms
+	-Copy Depth Texture: 0.02066666632891ms
+	-Process Pre Transparent Compositor Effects: 0.03399999936422ms
+	-Render 3D Transparent Pass: 0.05466666817665ms
+	-Resolve: 0.02366666744153ms
+	-Process Post Transparent Compositor Effects: 0.01833333447576ms
+	-Tonemap: 0.16399999459585ms
+	-Cull 2D Lights: 0.01766666645805ms
+	-Cull CanvasItem Tree: 0.08233333130678ms
+	-Render CanvasItems: 0.9020000298818ms
+GPU PROFILE (total 4016.444ms): 
+	-Frame Begin: 0.0230000000447ms
+	-Prepare Render Frame: 0.01400000043213ms
+	-Setup 3D Scene: 0.15199999511242ms
+	-Render Depth Pre-Pass: 146.960998535156ms
+	-Process Pre Opaque Compositor Effects: 0.03999999910593ms
+	-Setup Shadows: 3.27699995040894ms
+	-Render Directional/SpotLight Shadows: 93.3440017700195ms
+	-Pre Opaque Render: 0.57800000905991ms
+	-Update Volumetric Fog: 0.4839999973774ms
+	-Render Opaque Pass: 3768.94702148438ms
+	-Process Post Opaque Compositor Effects: 0.01999999955297ms
+	-Process Post Sky Compositor Effects: 0.02500000037253ms
+	-Copy Depth Texture: 0.02099999971688ms
+	-Render 3D Transparent Pass: 0.07000000029802ms
+	-Resolve: 0.02199999988079ms
+	-Process Post Transparent Compositor Effects: 0.02199999988079ms
+	-Tonemap: 0.266999989748ms
+	-Cull 2D Lights: 0.01700000092387ms
+	-Cull CanvasItem Tree: 0.04800000041723ms
+	-Render CanvasItems: 0.85099995136261ms
+  materiali: 5 campioni, 26.2 s
+GPU PROFILE (total 1.254ms): 
+	-Frame Begin: 0.03257142858846ms
+	-Prepare Render Frame: 0.09428571803229ms
+	-Setup 3D Scene: 0.0400000001703ms
+	-Render Depth Pre-Pass: 17.2882853916713ms
+	-Setup Shadows: 1.5634286063058ms
+	-Render Directional/SpotLight Shadows: 17.6229989188058ms
+	-Pre Opaque Render: 0.33685714857919ms
+	-Update Volumetric Fog: 0.29385716574533ms
+	-Render Opaque Pass: 310.11328125ms
+	-Process Post Opaque Compositor Effects: 0.01085714250803ms
+	-Copy Screen Texture: 0.01028571384294ms
+	-Render 3D Transparent Pass: 0.02000000008515ms
+	-Tonemap: 0.06614286133221ms
+	-Cull 2D Lights: 0.01328571460077ms
+	-Cull CanvasItem Tree: 0.07828572818211ms
+	-Render CanvasItems: 1.02485718045916ms
+GPU PROFILE (total 11.678ms): 
+	-Frame Begin: 0.02066666632891ms
+	-Prepare Render Frame: 0.06366666654746ms
+	-Render Depth Pre-Pass: 0.22933334112167ms
+	-Setup Shadows: 3.22233327229818ms
+	-Render Directional/SpotLight Shadows: 1.23333326975505ms
+	-Pre Opaque Render: 1.05800000826518ms
+	-Update Volumetric Fog: 1.03500008583069ms
+	-Render Opaque Pass: 0.05766666928927ms
+	-Copy Screen Texture: 0.19833332300186ms
+	-Copy Depth Texture: 0.01466666782896ms
+	-Process Pre Transparent Compositor Effects: 0.02700000007947ms
+	-Render 3D Transparent Pass: 756.374348958333ms
+	-Resolve: 0.03133333474398ms
+	-Process Post Transparent Compositor Effects: 0.02333333343267ms
+	-Tonemap: 0.22566668192546ms
+	-Cull 2D Lights: 0.04033333311478ms
+	-Cull CanvasItem Tree: 0.09499999880791ms
+	-Render CanvasItems: 0.94133321444194ms
+GPU PROFILE (total 12.877ms): 
+	-Frame Begin: 0.02366666744153ms
+	-Prepare Render Frame: 0.06033333142598ms
+	-Cull DirectionalLight3D, Split 0: 0.02366666744153ms
+	-Cull DirectionalLight3D, Split 1: 0.03500000139078ms
+	-Cull DirectionalLight3D, Split 2: 0.06200000147025ms
+	-Render Depth Pre-Pass: 0.13633333643277ms
+	-Setup Shadows: 3.57900015513102ms
+	-Render Directional/SpotLight Shadows: 1.19333330790202ms
+	-Pre Opaque Render: 1.18266669909159ms
+	-Update Volumetric Fog: 1.04499999682109ms
+	-Render Opaque Pass: 0.07133333384991ms
+	-Process Post Opaque Compositor Effects: 0.01500000059605ms
+	-Copy Screen Texture: 0.19400000572205ms
+	-Copy Depth Texture: 0.01799999922514ms
+	-Process Pre Transparent Compositor Effects: 0.01799999922514ms
+	-Render 3D Transparent Pass: 747.729654947917ms
+	-Resolve: 0.03399999936422ms
+	-Process Post Transparent Compositor Effects: 0.03033333271742ms
+	-Tonemap: 0.22866666316986ms
+	-Cull 2D Lights: 0.03233333428701ms
+	-Cull CanvasItem Tree: 0.09800000985463ms
+	-Render CanvasItems: 0.96700000762939ms
+GPU PROFILE (total 12.477ms): 
+	-Frame Begin: 0.08400000135104ms
+	-Prepare Render Frame: 0.05266666412354ms
+	-Update Occlusion Buffer: 0.01666666691502ms
+	-Render Depth Pre-Pass: 0.10233333706856ms
+	-Setup Shadows: 3.50366655985514ms
+	-Render Directional/SpotLight Shadows: 1.19766664505005ms
+	-Pre Opaque Render: 1.1629999478658ms
+	-Update Volumetric Fog: 1.04800001780192ms
+	-Render Opaque Pass: 0.06266666948795ms
+	-Process Post Sky Compositor Effects: 0.01033333316445ms
+	-Copy Screen Texture: 0.16199999054273ms
+	-Copy Depth Texture: 0.01600000013908ms
+	-Process Pre Transparent Compositor Effects: 0.02166666587194ms
+	-Render 3D Transparent Pass: 734.008951822917ms
+	-Resolve: 0.01766666645805ms
+	-Process Post Transparent Compositor Effects: 0.02700000007947ms
+	-Tonemap: 0.21499999364217ms
+	-Cull 2D Lights: 0.02800000210603ms
+	-Cull CanvasItem Tree: 0.10433334112167ms
+	-Render CanvasItems: 0.92133323351542ms
+  meccaniche: 4 campioni, 14.5 s
+GPU PROFILE (total 1.162ms): 
+	-Frame Begin: 0.01412500068545ms
+	-Prepare Render Frame: 0.05262500047684ms
+	-Render Depth Pre-Pass: 0.05737499892712ms
+	-Setup Shadows: 1.68624997138977ms
+	-Render Directional/SpotLight Shadows: 0.580874979496ms
+	-Pre Opaque Render: 0.59125000238419ms
+	-Update Volumetric Fog: 0.51625001430511ms
+	-Render Opaque Pass: 0.0379999987781ms
+	-Render 3D Transparent Pass: 285.875ms
+	-Tonemap: 0.08587500452995ms
+	-Cull 2D Lights: 0.04087500274181ms
+	-Cull CanvasItem Tree: 0.07887502014637ms
+	-Render CanvasItems: 0.97800004482269ms
+GPU PROFILE (total 11.167ms): 
+	-Frame Begin: 0.01866666724284ms
+	-Prepare Render Frame: 0.11933333675067ms
+	-Render Depth Pre-Pass: 0.10600000619888ms
+	-Setup Shadows: 3.65333334604899ms
+	-Render Directional/SpotLight Shadows: 1.21333328882853ms
+	-Pre Opaque Render: 1.04266667366028ms
+	-Update Volumetric Fog: 1.05499998728434ms
+	-Render Opaque Pass: 0.08266666531563ms
+	-Process Post Sky Compositor Effects: 0.01799999922514ms
+	-Copy Screen Texture: 0.02233333388964ms
+	-Render 3D Transparent Pass: 122.460001627604ms
+	-Process Post Transparent Compositor Effects: 0.01733333369096ms
+	-Tonemap: 0.17433333396912ms
+	-Cull 2D Lights: 0.02933333565791ms
+	-Cull CanvasItem Tree: 0.07833333313465ms
+	-Render CanvasItems: 0.95500000317891ms
+GPU PROFILE (total 10.54ms): 
+	-Frame Begin: 0.02766666809718ms
+	-Prepare Render Frame: 0.03966666509708ms
+	-Update Occlusion Buffer: 0.03033333271742ms
+	-Setup 3D Scene: 0.125ms
+	-Render Depth Pre-Pass: 30.5900014241536ms
+	-Process Pre Opaque Compositor Effects: 0.02933333317439ms
+	-Setup Shadows: 3.64833323160807ms
+	-Render Directional/SpotLight Shadows: 16.6856676737467ms
+	-Pre Opaque Render: 0.59466667970022ms
+	-Update Volumetric Fog: 0.51266666253408ms
+	-Render Opaque Pass: 835.0673828125ms
+	-Process Post Opaque Compositor Effects: 0.02033333356182ms
+	-Process Post Sky Compositor Effects: 0.02933333317439ms
+	-Copy Screen Texture: 0.0309999982516ms
+	-Copy Depth Texture: 0.02533333251874ms
+	-Process Pre Transparent Compositor Effects: 0.02100000033776ms
+	-Render 3D Transparent Pass: 0.06133333345254ms
+	-Resolve: 0.01666666691502ms
+	-Process Post Transparent Compositor Effects: 0.01033333316445ms
+	-Tonemap: 0.16666665673256ms
+	-Cull 2D Lights: 0.0279999996225ms
+	-Cull CanvasItem Tree: 0.08033332228661ms
+	-Render CanvasItems: 0.88233327865601ms
+GPU PROFILE (total 11.282ms): 
+	-Frame Begin: 0.02199999988079ms
+	-Prepare Render Frame: 0.03399999936422ms
+	-Setup 3D Scene: 0.05666666726271ms
+	-Render Depth Pre-Pass: 0.0696666687727ms
+	-Setup Shadows: 3.48299980163574ms
+	-Render Directional/SpotLight Shadows: 1.22400005658468ms
+	-Pre Opaque Render: 1.16033331553141ms
+	-Update Volumetric Fog: 1.07866668701172ms
+	-Render Opaque Pass: 0.07700000206629ms
+	-Process Post Opaque Compositor Effects: 0.01166666671634ms
+	-Process Post Sky Compositor Effects: 0.01766666645805ms
+	-Copy Screen Texture: 0.01566666737199ms
+	-Process Pre Transparent Compositor Effects: 0.01266666625937ms
+	-Render 3D Transparent Pass: 509.884318033854ms
+	-Resolve: 0.01966666678588ms
+	-Process Post Transparent Compositor Effects: 0.01966666678588ms
+	-Tonemap: 0.1863333384196ms
+	-Cull 2D Lights: 0.02166666587194ms
+	-Cull CanvasItem Tree: 0.08366667230924ms
+	-Render CanvasItems: 0.92799997329712ms
+  racconto: 4 campioni, 11.5 s
+GPU PROFILE (total 1.354ms): 
+	-Frame Begin: 0.02099999971688ms
+	-Prepare Render Frame: 0.04462499916553ms
+	-Update Occlusion Buffer: 0.01987500116229ms
+	-Setup 3D Scene: 0.03162499889731ms
+	-Render Depth Pre-Pass: 10.9248752593994ms
+	-Setup Shadows: 1.81462502479553ms
+	-Render Directional/SpotLight Shadows: 5.89575004577637ms
+	-Pre Opaque Render: 0.36825001239777ms
+	-Update Volumetric Fog: 0.33762499690056ms
+	-Render Opaque Pass: 291.316101074219ms
+	-Process Post Sky Compositor Effects: 0.0109999999404ms
+	-Render 3D Transparent Pass: 0.02200000174344ms
+	-Tonemap: 0.07775000482798ms
+	-Cull 2D Lights: 0.02875000238419ms
+	-Cull CanvasItem Tree: 0.0785000026226ms
+	-Render CanvasItems: 0.96050000190735ms
+GPU PROFILE (total 9.575ms): 
+	-Frame Begin: 0.01833333323399ms
+	-Prepare Render Frame: 0.07566666603088ms
+	-Update Visibility Dependencies: 0.01133333394925ms
+	-Setup 3D Scene: 0.16599999864896ms
+	-Render Depth Pre-Pass: 0.42499999205271ms
+	-Process Pre Opaque Compositor Effects: 0.02199999988079ms
+	-Setup Shadows: 3.36599985758464ms
+	-Render Directional/SpotLight Shadows: 1.23766668637594ms
+	-Pre Opaque Render: 0.61100002129873ms
+	-Update Volumetric Fog: 0.50766666730245ms
+	-Render Opaque Pass: 769.170654296875ms
+	-Process Post Opaque Compositor Effects: 0.02633333206177ms
+	-Process Post Sky Compositor Effects: 0.02233333388964ms
+	-Copy Screen Texture: 0.02266666541497ms
+	-Copy Depth Texture: 0.02333333343267ms
+	-Process Pre Transparent Compositor Effects: 0.03266666829586ms
+	-Render 3D Transparent Pass: 0.06333333750566ms
+	-Resolve: 0.02066666757067ms
+	-Process Post Transparent Compositor Effects: 0.0226666678985ms
+	-Tonemap: 0.1886666615804ms
+	-Cull 2D Lights: 0.02133333434661ms
+	-Cull CanvasItem Tree: 0.077666670084ms
+	-Render CanvasItems: 0.89866662025452ms
+GPU PROFILE (total 11.191ms): 
+	-Frame Begin: 0.17866667111715ms
+	-Prepare Render Frame: 0.04100000113249ms
+	-Setup 3D Scene: 0.1406666636467ms
+	-Render Depth Pre-Pass: 25.2150014241536ms
+	-Process Pre Opaque Compositor Effects: 0.02700000007947ms
+	-Setup Shadows: 3.57999992370605ms
+	-Render Directional/SpotLight Shadows: 14.6609992980957ms
+	-Pre Opaque Render: 0.60000002384186ms
+	-Update Volumetric Fog: 0.52999997138977ms
+	-Render Opaque Pass: 807.385009765625ms
+	-Process Post Opaque Compositor Effects: 0.02733333408833ms
+	-Process Post Sky Compositor Effects: 0.03500000139078ms
+	-Copy Screen Texture: 0.03700000047684ms
+	-Copy Depth Texture: 0.02633333206177ms
+	-Process Pre Transparent Compositor Effects: 0.02100000033776ms
+	-Render 3D Transparent Pass: 0.07900000115236ms
+	-Resolve: 0.01566666613022ms
+	-Process Post Transparent Compositor Effects: 0.01699999968211ms
+	-Tonemap: 0.18333333730698ms
+	-Cull 2D Lights: 0.03733333200216ms
+	-Cull CanvasItem Tree: 0.08799999952316ms
+	-Render CanvasItems: 0.89066664377848ms
+GPU PROFILE (total 10.495ms): 
+	-Frame Begin: 0.03466666738192ms
+	-Prepare Render Frame: 0.08700000246366ms
+	-Update Visibility Dependencies: 0.0109999999404ms
+	-Setup 3D Scene: 0.11833332975705ms
+	-Render Depth Pre-Pass: 0.31566667556763ms
+	-Setup Shadows: 3.53700002034505ms
+	-Render Directional/SpotLight Shadows: 1.3009999593099ms
+	-Pre Opaque Render: 0.62199997901917ms
+	-Update Volumetric Fog: 0.50633335113525ms
+	-Render Opaque Pass: 812.874674479167ms
+	-Process Post Opaque Compositor Effects: 0.02333333343267ms
+	-Process Post Sky Compositor Effects: 0.03100000073512ms
+	-Copy Screen Texture: 0.02766666809718ms
+	-Copy Depth Texture: 0.02833333363136ms
+	-Process Pre Transparent Compositor Effects: 0.0226666678985ms
+	-Render 3D Transparent Pass: 0.06399999558926ms
+	-Resolve: 0.02233333140612ms
+	-Process Post Transparent Compositor Effects: 0.01633333414793ms
+	-Tonemap: 0.17533334096273ms
+	-Cull 2D Lights: 0.04500000178814ms
+	-Cull CanvasItem Tree: 0.08900000651677ms
+	-Render CanvasItems: 0.98333326975505ms
+GPU PROFILE (total 11.403ms): 
+	-Frame Begin: 0.02133333434661ms
+	-Prepare Render Frame: 0.07900000115236ms
+	-Update Occlusion Buffer: 0.01066666717331ms
+	-Cull 3D Scene: 0.12666666507721ms
+	-Cull DirectionalLight3D, Split 0: 0.01133333270748ms
+	-Setup 3D Scene: 0.17466666301092ms
+	-Render Depth Pre-Pass: 29.1356658935547ms
+	-Process Pre Opaque Compositor Effects: 0.0389999995629ms
+	-Setup Shadows: 3.56800015767415ms
+	-Render Directional/SpotLight Shadows: 15.9796676635742ms
+	-Pre Opaque Render: 0.61066667238871ms
+	-Update Volumetric Fog: 0.49666666984558ms
+	-Render Opaque Pass: 464.830037434896ms
+	-Process Post Opaque Compositor Effects: 0.02399999896685ms
+	-Process Post Sky Compositor Effects: 0.03033333271742ms
+	-Copy Screen Texture: 0.01233333349228ms
+	-Copy Depth Texture: 0.01933333277702ms
+	-Process Pre Transparent Compositor Effects: 0.02100000033776ms
+	-Render 3D Transparent Pass: 0.07666666805744ms
+	-Resolve: 0.01500000059605ms
+	-Process Post Transparent Compositor Effects: 0.01933333401879ms
+	-Tonemap: 0.17233333985011ms
+	-Cull 2D Lights: 0.03333333383004ms
+	-Cull CanvasItem Tree: 0.09966667493184ms
+	-Render CanvasItems: 0.98400004704793ms
+GPU PROFILE (total 11.626ms): 
+	-Frame Begin: 0.12199999888738ms
+	-Prepare Render Frame: 0.03566666692495ms
+	-Update Occlusion Buffer: 0.01033333378534ms
+	-Setup 3D Scene: 0.04733333488305ms
+	-Render Depth Pre-Pass: 0.07000000278155ms
+	-Process Pre Opaque Compositor Effects: 0.01033333316445ms
+	-Setup Shadows: 3.59866650899251ms
+	-Render Directional/SpotLight Shadows: 1.20999995867411ms
+	-Pre Opaque Render: 1.17366663614909ms
+	-Update Volumetric Fog: 1.03933334350586ms
+	-Render Opaque Pass: 0.08466666936874ms
+	-Process Post Opaque Compositor Effects: 0.02166666587194ms
+	-Process Post Sky Compositor Effects: 0.0143333338201ms
+	-Copy Screen Texture: 0.02366666744153ms
+	-Process Pre Transparent Compositor Effects: 0.0136666658024ms
+	-Render 3D Transparent Pass: 123.709330240885ms
+	-Resolve: 0.0143333338201ms
+	-Process Post Transparent Compositor Effects: 0.01066666717331ms
+	-Tonemap: 0.21366665760676ms
+	-Cull 2D Lights: 0.02533333251874ms
+	-Cull CanvasItem Tree: 0.09000000357628ms
+	-Render CanvasItems: 0.97966663042704ms
+GPU PROFILE (total 11.356ms): 
+	-Frame Begin: 0.01966666678588ms
+	-Prepare Render Frame: 0.0396666675806ms
+	-Cull 3D Scene: 0.01300000026822ms
+	-Cull DirectionalLight3D, Split 1: 0.0109999999404ms
+	-Render Depth Pre-Pass: 0.10366667310397ms
+	-Setup Shadows: 3.59799989064535ms
+	-Render Directional/SpotLight Shadows: 1.13766662279765ms
+	-Pre Opaque Render: 1.1966667175293ms
+	-Update Volumetric Fog: 1.0460000038147ms
+	-Render Opaque Pass: 0.08900000651677ms
+	-Process Post Opaque Compositor Effects: 0.0226666678985ms
+	-Process Post Sky Compositor Effects: 0.01399999981125ms
+	-Copy Depth Texture: 0.01133333394925ms
+	-Process Pre Transparent Compositor Effects: 0.01600000138084ms
+	-Render 3D Transparent Pass: 474.52734375ms
+	-Resolve: 0.02599999805291ms
+	-Process Post Transparent Compositor Effects: 0.02666666607062ms
+	-Tonemap: 0.21166666348775ms
+	-Cull 2D Lights: 0.03933333357175ms
+	-Cull CanvasItem Tree: 0.10100001096725ms
+	-Render CanvasItems: 0.92200001080831ms
+GPU PROFILE (total 10.286ms): 
+	-Frame Begin: 0.03399999936422ms
+	-Prepare Render Frame: 0.21266667048136ms
+	-Update Occlusion Buffer: 0.01133333394925ms
+	-Cull 3D Scene: 0.01266666625937ms
+	-Setup 3D Scene: 0.11766666173935ms
+	-Render Depth Pre-Pass: 0.36233333746592ms
+	-Process Pre Opaque Compositor Effects: 0.01633333290617ms
+	-Setup Shadows: 3.77533340454102ms
+	-Render Directional/SpotLight Shadows: 1.27833334604899ms
+	-Pre Opaque Render: 0.58566669623057ms
+	-Update Volumetric Fog: 0.47999997933706ms
+	-Render Opaque Pass: 773.497639973958ms
+	-Process Post Opaque Compositor Effects: 0.02500000099341ms
+	-Process Post Sky Compositor Effects: 0.02100000033776ms
+	-Copy Screen Texture: 0.01799999922514ms
+	-Copy Depth Texture: 0.01966666678588ms
+	-Process Pre Transparent Compositor Effects: 0.01166666671634ms
+	-Render 3D Transparent Pass: 0.06200000147025ms
+	-Resolve: 0.01633333290617ms
+	-Process Post Transparent Compositor Effects: 0.02133333434661ms
+	-Tonemap: 0.17199999094009ms
+	-Cull 2D Lights: 0.01699999844035ms
+	-Cull CanvasItem Tree: 0.07966666420301ms
+	-Render CanvasItems: 0.92866659164429ms
+GPU PROFILE (total 11.507ms): 
+	-Frame Begin: 0.02700000007947ms
+	-Prepare Render Frame: 0.05966666837533ms
+	-Update Visibility Dependencies: 0.01233333349228ms
+	-Setup 3D Scene: 0.05566667020321ms
+	-Render Depth Pre-Pass: 0.0706666658322ms
+	-Setup Shadows: 3.54566669464111ms
+	-Render Directional/SpotLight Shadows: 1.160666624705ms
+	-Pre Opaque Render: 1.09166669845581ms
+	-Update Volumetric Fog: 1.05566668510437ms
+	-Render Opaque Pass: 0.06866666674614ms
+	-Process Post Opaque Compositor Effects: 0.0143333338201ms
+	-Process Post Sky Compositor Effects: 0.01033333316445ms
+	-Copy Depth Texture: 0.06733333567778ms
+	-Render 3D Transparent Pass: 687.057047526042ms
+	-Resolve: 0.02299999942382ms
+	-Process Post Transparent Compositor Effects: 0.01900000000993ms
+	-Tonemap: 0.20200000206629ms
+	-Cull 2D Lights: 0.02066666632891ms
+	-Cull CanvasItem Tree: 0.07866666217645ms
+	-Render CanvasItems: 0.91766667366028ms
+GPU PROFILE (total 10.012ms): 
+	-Frame Begin: 0.09166666865349ms
+	-Prepare Render Frame: 0.05400000015895ms
+	-Update Occlusion Buffer: 0.01499999935428ms
+	-Setup 3D Scene: 0.05766666432222ms
+	-Render Depth Pre-Pass: 0.38733331362406ms
+	-Process Pre Opaque Compositor Effects: 0.01233333349228ms
+	-Setup Shadows: 3.52133337656657ms
+	-Render Directional/SpotLight Shadows: 1.24899999300639ms
+	-Pre Opaque Render: 0.5760000149409ms
+	-Update Volumetric Fog: 0.50566665331523ms
+	-Render Opaque Pass: 994.871419270833ms
+	-Process Post Opaque Compositor Effects: 0.02699999759595ms
+	-Process Post Sky Compositor Effects: 0.03033333271742ms
+	-Copy Screen Texture: 0.03100000073512ms
+	-Copy Depth Texture: 0.02600000053644ms
+	-Process Pre Transparent Compositor Effects: 0.02299999942382ms
+	-Render 3D Transparent Pass: 0.06833333770434ms
+	-Resolve: 0.01900000000993ms
+	-Process Post Transparent Compositor Effects: 0.01233333349228ms
+	-Tonemap: 0.20666666825612ms
+	-Cull 2D Lights: 0.02933333317439ms
+	-Cull CanvasItem Tree: 0.09533332784971ms
+	-Render CanvasItems: 11.0500005086263ms
+GPU PROFILE (total 10.739ms): 
+	-Frame Begin: 0.13800000150998ms
+	-Prepare Render Frame: 0.07200000186761ms
+	-Setup 3D Scene: 0.11533333857854ms
+	-Render Depth Pre-Pass: 24.2603327433268ms
+	-Process Pre Opaque Compositor Effects: 0.02233333388964ms
+	-Setup Shadows: 3.62866655985514ms
+	-Render Directional/SpotLight Shadows: 13.7313346862793ms
+	-Pre Opaque Render: 0.56699999173482ms
+	-Update Volumetric Fog: 0.49733332792918ms
+	-Render Opaque Pass: 789.99072265625ms
+	-Process Post Opaque Compositor Effects: 0.02466666698456ms
+	-Process Post Sky Compositor Effects: 0.03233333428701ms
+	-Copy Screen Texture: 0.03766666601102ms
+	-Copy Depth Texture: 0.02400000145038ms
+	-Process Pre Transparent Compositor Effects: 0.01900000000993ms
+	-Render 3D Transparent Pass: 0.070999994874ms
+	-Resolve: 0.02333333343267ms
+	-Process Post Transparent Compositor Effects: 0.01200000072519ms
+	-Tonemap: 0.22433332602183ms
+	-Cull 2D Lights: 0.02399999896685ms
+	-Cull CanvasItem Tree: 0.06200000147025ms
+	-Render CanvasItems: 0.88199996948242ms
+GPU PROFILE (total 11.593ms): 
+	-Frame Begin: 0.0279999996225ms
+	-Prepare Render Frame: 0.19933332999547ms
+	-Cull DirectionalLight3D, Split 3: 0.01000000039736ms
+	-Setup 3D Scene: 0.0943333307902ms
+	-Render Depth Pre-Pass: 32.5756683349609ms
+	-Process Pre Opaque Compositor Effects: 0.01600000013908ms
+	-Setup Shadows: 3.74833329518636ms
+	-Render Directional/SpotLight Shadows: 21.6876653035482ms
+	-Pre Opaque Render: 0.59933336575826ms
+	-Update Volumetric Fog: 0.49899999300639ms
+	-Render Opaque Pass: 134.091664632161ms
+	-Process Post Opaque Compositor Effects: 0.02366666744153ms
+	-Process Post Sky Compositor Effects: 0.02966666718324ms
+	-Copy Screen Texture: 0.01833333323399ms
+	-Copy Depth Texture: 0.01366666704416ms
+	-Process Pre Transparent Compositor Effects: 0.01466666658719ms
+	-Render 3D Transparent Pass: 0.07966666420301ms
+	-Resolve: 0.01066666593154ms
+	-Tonemap: 0.17866667111715ms
+	-Cull 2D Lights: 0.03299999982119ms
+	-Cull CanvasItem Tree: 0.09633333484332ms
+	-Render CanvasItems: 0.95166659355164ms
+GPU PROFILE (total 198.634ms): 
+	-Frame Begin: 0.09166666865349ms
+	-Prepare Render Frame: 0.4386666615804ms
+	-Setup 3D Scene: 0.62733336289724ms
+	-Render Depth Pre-Pass: 31.2379989624023ms
+	-Process Pre Opaque Compositor Effects: 0.01766666645805ms
+	-Setup Shadows: 3.68199984232585ms
+	-Render Directional/SpotLight Shadows: 16.5146675109863ms
+	-Pre Opaque Render: 0.59833331902822ms
+	-Update Volumetric Fog: 0.50700000921885ms
+	-Render Opaque Pass: 138.532338460286ms
+	-Process Post Opaque Compositor Effects: 0.01933333277702ms
+	-Process Post Sky Compositor Effects: 0.02499999850988ms
+	-Copy Screen Texture: 0.02299999942382ms
+	-Copy Depth Texture: 0.0180000004669ms
+	-Process Pre Transparent Compositor Effects: 0.01966666678588ms
+	-Render 3D Transparent Pass: 0.0786666671435ms
+	-Resolve: 0.023666664958ms
+	-Process Post Transparent Compositor Effects: 0.02500000099341ms
+	-Tonemap: 0.17500001192093ms
+	-Cull 2D Lights: 0.04500000178814ms
+	-Cull CanvasItem Tree: 0.11599999666214ms
+	-Render CanvasItems: 0.94066667556763ms
+  rapide: 13 campioni, 37.5 s
+GPU PROFILE (total 393.869ms): 
+	-Frame Begin: 0.03722222314941ms
+	-Prepare Render Frame: 0.1308888859219ms
+	-Setup 3D Scene: 0.02388889094194ms
+	-Update GPUParticles: 60.8103366427951ms
+	-Render Depth Pre-Pass: 6.76388888888889ms
+	-Setup Shadows: 2.1560001373291ms
+	-Render Directional/SpotLight Shadows: 4.87000020345052ms
+	-Pre Opaque Render: 0.42844443851047ms
+	-Update Volumetric Fog: 0.3375555674235ms
+	-Render Opaque Pass: 32.1746656629774ms
+	-Process Post Opaque Compositor Effects: 0.01344444437159ms
+	-Process Post Sky Compositor Effects: 0.01188888980283ms
+	-Copy Depth Texture: 0.01022222224209ms
+	-Process Pre Transparent Compositor Effects: 0.01133333312141ms
+	-Render 3D Transparent Pass: 0.20555555820465ms
+	-Process Post Transparent Compositor Effects: 0.01011111090581ms
+	-Tonemap: 0.10511110888587ms
+	-Cull 2D Lights: 0.01722222235468ms
+	-Cull CanvasItem Tree: 0.0616666674614ms
+	-Render CanvasItems: 1.0674442715115ms
+  regia: 1 campioni, 1.2 s
+GPU PROFILE (total 1.118ms): 
+	-Frame Begin: 0.01428571449859ms
+	-Prepare Render Frame: 0.08385714462825ms
+	-Setup 3D Scene: 0.04299999986376ms
+	-Render Depth Pre-Pass: 5.84842899867466ms
+	-Setup Shadows: 1.46600001198905ms
+	-Render Directional/SpotLight Shadows: 6.38057163783482ms
+	-Pre Opaque Render: 0.35128573008946ms
+	-Update Volumetric Fog: 0.29500000817435ms
+	-Render Opaque Pass: 37.4889962332589ms
+	-Render 3D Transparent Pass: 0.02428571454116ms
+	-Tonemap: 0.05942857265472ms
+	-Cull 2D Lights: 0.01085714250803ms
+	-Cull CanvasItem Tree: 0.06285713825907ms
+	-Render CanvasItems: 0.91657161712646ms
+GPU PROFILE (total 11.601ms): 
+	-Frame Begin: 0.01833333323399ms
+	-Prepare Render Frame: 0.08400000135104ms
+	-Render Depth Pre-Pass: 0.11999999483426ms
+	-Setup Shadows: 3.55233319600423ms
+	-Render Directional/SpotLight Shadows: 1.17366671562195ms
+	-Pre Opaque Render: 1.09366663297017ms
+	-Update Volumetric Fog: 1.07033332188924ms
+	-Render Opaque Pass: 0.0616666674614ms
+	-Process Post Opaque Compositor Effects: 0.01033333316445ms
+	-Process Post Sky Compositor Effects: 0.01300000026822ms
+	-Copy Screen Texture: 0.20599999030431ms
+	-Copy Depth Texture: 0.02166666587194ms
+	-Process Pre Transparent Compositor Effects: 0.01666666691502ms
+	-Render 3D Transparent Pass: 880.669026692708ms
+	-Resolve: 0.02433333545923ms
+	-Process Post Transparent Compositor Effects: 0.01666666691502ms
+	-Tonemap: 0.18233333031336ms
+	-Cull 2D Lights: 0.02299999942382ms
+	-Cull CanvasItem Tree: 0.06499999761581ms
+	-Render CanvasItems: 0.95100005467733ms
+GPU PROFILE (total 12.221ms): 
+	-Frame Begin: 0.04433333377043ms
+	-Prepare Render Frame: 0.06300000349681ms
+	-Update Occlusion Buffer: 0.0143333338201ms
+	-Setup 3D Scene: 0.06366666654746ms
+	-Render Depth Pre-Pass: 34.021001180013ms
+	-Process Pre Opaque Compositor Effects: 0.0180000004669ms
+	-Setup Shadows: 3.66266663869222ms
+	-Render Directional/SpotLight Shadows: 18.0629997253418ms
+	-Pre Opaque Render: 0.59500002861023ms
+	-Update Volumetric Fog: 0.50700000921885ms
+	-Render Opaque Pass: 867.314290364583ms
+	-Process Post Opaque Compositor Effects: 0.04333333671093ms
+	-Process Post Sky Compositor Effects: 0.02600000053644ms
+	-Copy Screen Texture: 0.0353333329161ms
+	-Copy Depth Texture: 0.03733333448569ms
+	-Process Pre Transparent Compositor Effects: 0.04099999864896ms
+	-Render 3D Transparent Pass: 0.07733333607515ms
+	-Resolve: 0.01700000092387ms
+	-Process Post Transparent Compositor Effects: 0.01566666613022ms
+	-Tonemap: 0.16433332363764ms
+	-Cull 2D Lights: 0.0226666678985ms
+	-Cull CanvasItem Tree: 0.06799999872843ms
+	-Render CanvasItems: 0.98366673787435ms
+GPU PROFILE (total 12.977ms): 
+	-Frame Begin: 0.15433333317439ms
+	-Prepare Render Frame: 0.04166666666667ms
+	-Update Visibility Dependencies: 0.01200000072519ms
+	-Setup 3D Scene: 0.04566666483879ms
+	-Render Depth Pre-Pass: 0.08766667048136ms
+	-Setup Shadows: 3.75533326466878ms
+	-Render Directional/SpotLight Shadows: 0.71133335431417ms
+	-Pre Opaque Render: 1.10833334922791ms
+	-Update Volumetric Fog: 0.91000000635783ms
+	-Render Opaque Pass: 0.10100000103315ms
+	-Process Post Opaque Compositor Effects: 0.0180000004669ms
+	-Process Post Sky Compositor Effects: 0.02399999896685ms
+	-Copy Screen Texture: 0.02033333356182ms
+	-Copy Depth Texture: 0.01466666658719ms
+	-Process Pre Transparent Compositor Effects: 0.0143333338201ms
+	-Render 3D Transparent Pass: 883.246337890625ms
+	-Resolve: 0.03133333474398ms
+	-Process Post Transparent Compositor Effects: 0.02666666607062ms
+	-Tonemap: 0.22566666205724ms
+	-Cull 2D Lights: 0.03066666424274ms
+	-Cull CanvasItem Tree: 0.08866666754087ms
+	-Render CanvasItems: 0.90299995740255ms
+GPU PROFILE (total 12.94ms): 
+	-Frame Begin: 0.02533333251874ms
+	-Prepare Render Frame: 0.0353333329161ms
+	-Update Occlusion Buffer: 0.09199999769529ms
+	-Setup 3D Scene: 0.10400000214577ms
+	-Render Depth Pre-Pass: 41.6433308919271ms
+	-Process Pre Opaque Compositor Effects: 0.02966666718324ms
+	-Setup Shadows: 3.62433338165283ms
+	-Render Directional/SpotLight Shadows: 21.7486673990885ms
+	-Pre Opaque Render: 0.59800000985463ms
+	-Update Volumetric Fog: 0.50166666507721ms
+	-Render Opaque Pass: 842.982014973958ms
+	-Process Post Opaque Compositor Effects: 0.03033333271742ms
+	-Process Post Sky Compositor Effects: 0.03766666849454ms
+	-Copy Screen Texture: 0.03066666672627ms
+	-Copy Depth Texture: 0.02600000053644ms
+	-Process Pre Transparent Compositor Effects: 0.03333333134651ms
+	-Render 3D Transparent Pass: 0.08499999841054ms
+	-Resolve: 0.02233333388964ms
+	-Process Post Transparent Compositor Effects: 0.01666666691502ms
+	-Tonemap: 0.20699999729792ms
+	-Cull 2D Lights: 0.0460000038147ms
+	-Cull CanvasItem Tree: 0.07466666400433ms
+	-Render CanvasItems: 0.91199994087219ms
+GPU PROFILE (total 10.209ms): 
+	-Frame Begin: 0.10366666316986ms
+	-Prepare Render Frame: 0.20866666237513ms
+	-Setup 3D Scene: 0.18933333953222ms
+	-Render Depth Pre-Pass: 26.4503326416016ms
+	-Process Pre Opaque Compositor Effects: 0.01933333401879ms
+	-Setup Shadows: 3.51500002543131ms
+	-Render Directional/SpotLight Shadows: 13.7666664123535ms
+	-Pre Opaque Render: 0.56233334541321ms
+	-Update Volumetric Fog: 0.4853333234787ms
+	-Render Opaque Pass: 897.130696614583ms
+	-Process Post Opaque Compositor Effects: 0.02633333454529ms
+	-Process Post Sky Compositor Effects: 0.03366666535536ms
+	-Copy Screen Texture: 0.02033333356182ms
+	-Copy Depth Texture: 0.0226666678985ms
+	-Process Pre Transparent Compositor Effects: 0.02333333343267ms
+	-Render 3D Transparent Pass: 0.06933332979679ms
+	-Resolve: 0.02299999942382ms
+	-Tonemap: 0.17433333396912ms
+	-Cull 2D Lights: 0.0316666662693ms
+	-Cull CanvasItem Tree: 0.09066666165988ms
+	-Render CanvasItems: 0.9350000222524ms
+  sala: 6 campioni, 26.7 s
+GPU PROFILE (total 1.153ms): 
+	-Frame Begin: 0.01862500049174ms
+	-Prepare Render Frame: 0.11587499827147ms
+	-Update Visibility Dependencies: 0.0591249987483ms
+	-Setup 3D Scene: 0.06887499988079ms
+	-Render Depth Pre-Pass: 10.8752489089966ms
+	-Setup Shadows: 1.80237507820129ms
+	-Render Directional/SpotLight Shadows: 5.66074991226196ms
+	-Pre Opaque Render: 0.38612499833107ms
+	-Update Volumetric Fog: 0.3285000026226ms
+	-Render Opaque Pass: 313.478485107422ms
+	-Copy Screen Texture: 0.01399999950081ms
+	-Render 3D Transparent Pass: 0.0337500013411ms
+	-Resolve: 0.01075000036508ms
+	-Tonemap: 0.07562499493361ms
+	-Cull 2D Lights: 0.07524999976158ms
+	-Cull CanvasItem Tree: 0.0687500089407ms
+	-Render CanvasItems: 0.92037487030029ms
+GPU PROFILE (total 9.666ms): 
+	-Frame Begin: 0.01733333369096ms
+	-Prepare Render Frame: 0.0783333281676ms
+	-Cull 3D Scene: 0.01300000026822ms
+	-Setup 3D Scene: 0.0779999991258ms
+	-Render Depth Pre-Pass: 0.34333332379659ms
+	-Process Pre Opaque Compositor Effects: 0.02233333388964ms
+	-Setup Shadows: 3.61766656239827ms
+	-Render Directional/SpotLight Shadows: 1.3443333307902ms
+	-Pre Opaque Render: 0.60133334000905ms
+	-Update Volumetric Fog: 0.52599998315175ms
+	-Render Opaque Pass: 805.845703125ms
+	-Process Post Opaque Compositor Effects: 0.02500000099341ms
+	-Process Post Sky Compositor Effects: 0.02333333343267ms
+	-Copy Screen Texture: 0.01699999968211ms
+	-Copy Depth Texture: 0.01900000000993ms
+	-Process Pre Transparent Compositor Effects: 0.01733333369096ms
+	-Render 3D Transparent Pass: 0.07433333496253ms
+	-Resolve: 0.023666664958ms
+	-Process Post Transparent Compositor Effects: 0.0109999999404ms
+	-Tonemap: 0.16333332657814ms
+	-Cull 2D Lights: 0.02199999988079ms
+	-Cull CanvasItem Tree: 0.06933333476384ms
+	-Render CanvasItems: 0.85733342170715ms
+GPU PROFILE (total 10.747ms): 
+	-Frame Begin: 0.08266666531563ms
+	-Prepare Render Frame: 0.08566666642825ms
+	-Update Occlusion Buffer: 0.05466666817665ms
+	-Update Visibility Dependencies: 0.06099999944369ms
+	-Setup 3D Scene: 0.15266666809718ms
+	-Render Depth Pre-Pass: 45.8643341064453ms
+	-Process Pre Opaque Compositor Effects: 0.01433333257834ms
+	-Setup Shadows: 3.38066673278809ms
+	-Render Directional/SpotLight Shadows: 22.298334757487ms
+	-Pre Opaque Render: 0.61966665585836ms
+	-Update Volumetric Fog: 0.49299999078115ms
+	-Render Opaque Pass: 814.327311197917ms
+	-Process Post Opaque Compositor Effects: 0.02100000033776ms
+	-Process Post Sky Compositor Effects: 0.0226666678985ms
+	-Copy Screen Texture: 0.01533333336314ms
+	-Copy Depth Texture: 0.01166666671634ms
+	-Process Pre Transparent Compositor Effects: 0.01566666613022ms
+	-Render 3D Transparent Pass: 0.04166666666667ms
+	-Resolve: 0.01366666704416ms
+	-Tonemap: 0.17400000492732ms
+	-Cull 2D Lights: 0.02566666652759ms
+	-Cull CanvasItem Tree: 0.06799999872843ms
+	-Render CanvasItems: 0.87633339564006ms
+GPU PROFILE (total 10.325ms): 
+	-Frame Begin: 0.16033333539963ms
+	-Prepare Render Frame: 0.03333333383004ms
+	-Setup 3D Scene: 0.16466666261355ms
+	-Render Depth Pre-Pass: 0.31233332554499ms
+	-Setup Shadows: 3.52600002288818ms
+	-Render Directional/SpotLight Shadows: 1.24566666285197ms
+	-Pre Opaque Render: 0.58966664473216ms
+	-Update Volumetric Fog: 0.50533334414164ms
+	-Render Opaque Pass: 786.145670572917ms
+	-Process Post Opaque Compositor Effects: 0.02866666515668ms
+	-Process Post Sky Compositor Effects: 0.03399999936422ms
+	-Copy Screen Texture: 0.01966666678588ms
+	-Copy Depth Texture: 0.02066666757067ms
+	-Process Pre Transparent Compositor Effects: 0.02566666652759ms
+	-Render 3D Transparent Pass: 0.06066666543484ms
+	-Resolve: 0.02700000007947ms
+	-Process Post Transparent Compositor Effects: 0.01566666737199ms
+	-Tonemap: 0.17866667111715ms
+	-Cull 2D Lights: 0.03266666581233ms
+	-Cull CanvasItem Tree: 0.10733333230019ms
+	-Render CanvasItems: 0.93299992879232ms
+GPU PROFILE (total 11.439ms): 
+	-Frame Begin: 0.18133332331975ms
+	-Prepare Render Frame: 0.04266666869322ms
+	-Update Occlusion Buffer: 0.01233333349228ms
+	-Update Visibility Dependencies: 0.01033333378534ms
+	-Cull DirectionalLight3D, Split 0: 0.01399999981125ms
+	-Setup 3D Scene: 0.11400000254313ms
+	-Render Depth Pre-Pass: 27.1366653442383ms
+	-Process Pre Opaque Compositor Effects: 0.01200000072519ms
+	-Setup Shadows: 3.68400001525879ms
+	-Render Directional/SpotLight Shadows: 19.5936660766602ms
+	-Pre Opaque Render: 0.61899999777476ms
+	-Update Volumetric Fog: 0.5189999739329ms
+	-Render Opaque Pass: 807.461669921875ms
+	-Process Post Opaque Compositor Effects: 0.02166666587194ms
+	-Process Post Sky Compositor Effects: 0.02933333317439ms
+	-Copy Screen Texture: 0.02233333388964ms
+	-Copy Depth Texture: 0.02433333297571ms
+	-Process Pre Transparent Compositor Effects: 0.03233333428701ms
+	-Render 3D Transparent Pass: 0.06833333273729ms
+	-Resolve: 0.01166666671634ms
+	-Tonemap: 0.18766667445501ms
+	-Cull 2D Lights: 0.03066666672627ms
+	-Cull CanvasItem Tree: 0.05966666340828ms
+	-Render CanvasItems: 0.90600005785624ms
+GPU PROFILE (total 12.552ms): 
+	-Frame Begin: 0.07400000095367ms
+	-Prepare Render Frame: 0.16699999570847ms
+	-Update Occlusion Buffer: 0.03066666672627ms
+	-Update Visibility Dependencies: 0.02933333317439ms
+	-Cull 3D Scene: 0.01199999948343ms
+	-Cull DirectionalLight3D, Split 0: 0.07966666917006ms
+	-Setup 3D Scene: 0.0543333341678ms
+	-Render Depth Pre-Pass: 0.07633332908154ms
+	-Setup Shadows: 3.47599983215332ms
+	-Render Directional/SpotLight Shadows: 1.22633337974548ms
+	-Pre Opaque Render: 1.23233334223429ms
+	-Update Volumetric Fog: 1.03033336003621ms
+	-Render Opaque Pass: 0.1086666683356ms
+	-Process Post Opaque Compositor Effects: 0.01566666613022ms
+	-Process Post Sky Compositor Effects: 0.02933333317439ms
+	-Copy Screen Texture: 0.0143333338201ms
+	-Copy Depth Texture: 0.01333333427707ms
+	-Render 3D Transparent Pass: 135.325998942057ms
+	-Resolve: 0.02100000033776ms
+	-Process Post Transparent Compositor Effects: 0.02533333251874ms
+	-Tonemap: 0.19999998807907ms
+	-Cull 2D Lights: 0.02100000033776ms
+	-Cull CanvasItem Tree: 0.08466666936874ms
+	-Render CanvasItems: 0.96466660499573ms
+GPU PROFILE (total 10.154ms): 
+	-Frame Begin: 0.01999999955297ms
+	-Prepare Render Frame: 0.04200000067552ms
+	-Setup 3D Scene: 0.05799999833107ms
+	-Render Depth Pre-Pass: 0.36600001653035ms
+	-Setup Shadows: 3.48166656494141ms
+	-Render Directional/SpotLight Shadows: 1.26633334159851ms
+	-Pre Opaque Render: 0.59300001462301ms
+	-Update Volumetric Fog: 0.50966668128967ms
+	-Render Opaque Pass: 841.909342447917ms
+	-Process Post Opaque Compositor Effects: 0.02966666718324ms
+	-Process Post Sky Compositor Effects: 0.03266666581233ms
+	-Copy Screen Texture: 0.02199999988079ms
+	-Copy Depth Texture: 0.02866666764021ms
+	-Process Pre Transparent Compositor Effects: 0.03200000027816ms
+	-Render 3D Transparent Pass: 0.07966666420301ms
+	-Resolve: 0.01766666769981ms
+	-Process Post Transparent Compositor Effects: 0.01933333277702ms
+	-Tonemap: 0.2016666730245ms
+	-Cull 2D Lights: 0.02966666718324ms
+	-Cull CanvasItem Tree: 0.09899999698003ms
+	-Render CanvasItems: 0.94899996121724ms
+GPU PROFILE (total 12.695ms): 
+	-Frame Begin: 0.02399999896685ms
+	-Prepare Render Frame: 0.1086666683356ms
+	-Update Occlusion Buffer: 0.01033333378534ms
+	-Cull DirectionalLight3D, Split 0: 0.0109999999404ms
+	-Setup 3D Scene: 0.05066667000453ms
+	-Render Depth Pre-Pass: 0.07833333313465ms
+	-Setup Shadows: 3.59966659545898ms
+	-Render Directional/SpotLight Shadows: 1.25766666730245ms
+	-Pre Opaque Render: 1.13100004196167ms
+	-Update Volumetric Fog: 1.00533334414164ms
+	-Render Opaque Pass: 0.0786666671435ms
+	-Process Post Opaque Compositor Effects: 0.02499999850988ms
+	-Process Post Sky Compositor Effects: 0.02533333251874ms
+	-Copy Screen Texture: 0.01499999935428ms
+	-Copy Depth Texture: 0.01333333303531ms
+	-Process Pre Transparent Compositor Effects: 0.01233333349228ms
+	-Render 3D Transparent Pass: 477.792683919271ms
+	-Resolve: 0.01533333336314ms
+	-Process Post Transparent Compositor Effects: 0.02100000033776ms
+	-Tonemap: 0.23166666428248ms
+	-Cull 2D Lights: 0.02233333388964ms
+	-Cull CanvasItem Tree: 0.07166666785876ms
+	-Render CanvasItems: 0.9093333085378ms
+GPU PROFILE (total 11.905ms): 
+	-Frame Begin: 0.02466666698456ms
+	-Prepare Render Frame: 0.03866666803757ms
+	-Render Depth Pre-Pass: 0.26333334048589ms
+	-Setup Shadows: 3.64900016784668ms
+	-Render Directional/SpotLight Shadows: 1.10933335622152ms
+	-Pre Opaque Render: 0.78033336003621ms
+	-Update Volumetric Fog: 1.01833335558573ms
+	-Render Opaque Pass: 0.10700000325839ms
+	-Process Post Opaque Compositor Effects: 0.01733333369096ms
+	-Process Post Sky Compositor Effects: 0.01666666691502ms
+	-Copy Screen Texture: 0.01866666600108ms
+	-Copy Depth Texture: 0.0143333338201ms
+	-Process Pre Transparent Compositor Effects: 0.01033333316445ms
+	-Render 3D Transparent Pass: 859.896321614583ms
+	-Resolve: 0.02666666607062ms
+	-Process Post Transparent Compositor Effects: 0.0279999996225ms
+	-Tonemap: 0.20000000794729ms
+	-Cull 2D Lights: 0.03333333383004ms
+	-Cull CanvasItem Tree: 0.0936666727066ms
+	-Render CanvasItems: 0.94566663106283ms
+GPU PROFILE (total 2187.328ms): 
+	-Frame Begin: 0.02899999916553ms
+	-Prepare Render Frame: 0.01499999966472ms
+	-Update Occlusion Buffer: 0.01499999966472ms
+	-Cull 3D Scene: 0.01700000092387ms
+	-Render Depth Pre-Pass: 0.11200000345707ms
+	-Setup Shadows: 4.12799978256226ms
+	-Render Directional/SpotLight Shadows: 1.23500001430511ms
+	-Pre Opaque Render: 1.17799997329712ms
+	-Update Volumetric Fog: 1.08800005912781ms
+	-Render Opaque Pass: 0.0599999986589ms
+	-Process Post Opaque Compositor Effects: 0.01300000026822ms
+	-Copy Screen Texture: 0.15299999713898ms
+	-Render 3D Transparent Pass: 2175.23901367188ms
+	-Resolve: 0.0379999987781ms
+	-Process Post Transparent Compositor Effects: 0.03500000014901ms
+	-Tonemap: 0.22599999606609ms
+	-Cull 2D Lights: 0.01899999938905ms
+	-Cull CanvasItem Tree: 0.10300000011921ms
+	-Render CanvasItems: 0.99400001764297ms
+  show-quinte: 9 campioni, 33.1 s
+GPU PROFILE (total 12.492ms): 
+	-Frame Begin: 0.1057000041008ms
+	-Prepare Render Frame: 0.05ms
+	-Render Depth Pre-Pass: 0.12719999551773ms
+	-Setup Shadows: 2.09330005645752ms
+	-Render Directional/SpotLight Shadows: 0.7335000038147ms
+	-Pre Opaque Render: 0.63730001449585ms
+	-Update Volumetric Fog: 0.62310004234314ms
+	-Render Opaque Pass: 0.0660000026226ms
+	-Process Post Opaque Compositor Effects: 0.01469999998808ms
+	-Process Post Sky Compositor Effects: 0.01100000068545ms
+	-Copy Screen Texture: 0.0464999973774ms
+	-Copy Depth Texture: 0.02899999916553ms
+	-Render 3D Transparent Pass: 136.106604003906ms
+	-Resolve: 0.01220000013709ms
+	-Process Post Transparent Compositor Effects: 0.01239999979734ms
+	-Tonemap: 0.13400001525879ms
+	-Cull 2D Lights: 0.019099996984ms
+	-Cull CanvasItem Tree: 0.05939999222755ms
+	-Render CanvasItems: 0.95420007705688ms
+  show-vasca: 2 campioni, 4.7 s
+GPU PROFILE (total 1.238ms): 
+	-Frame Begin: 0.02425000071526ms
+	-Prepare Render Frame: 0.04000000283122ms
+	-Render Depth Pre-Pass: 0.05674999952316ms
+	-Setup Shadows: 1.71024990081787ms
+	-Render Directional/SpotLight Shadows: 0.60675001144409ms
+	-Pre Opaque Render: 0.5743750333786ms
+	-Update Volumetric Fog: 0.51237499713898ms
+	-Render Opaque Pass: 0.03325000032783ms
+	-Copy Screen Texture: 0.08599999547005ms
+	-Render 3D Transparent Pass: 305.420257568359ms
+	-Tonemap: 0.09850000590086ms
+	-Cull 2D Lights: 0.0422499999404ms
+	-Cull CanvasItem Tree: 0.07437500357628ms
+	-Render CanvasItems: 0.9142501950264ms
+GPU PROFILE (total 9.543ms): 
+	-Frame Begin: 0.02033333356182ms
+	-Prepare Render Frame: 0.1263333261013ms
+	-Update Occlusion Buffer: 0.01033333316445ms
+	-Setup 3D Scene: 0.09766667087873ms
+	-Render Depth Pre-Pass: 32.0589981079102ms
+	-Process Pre Opaque Compositor Effects: 0.01799999922514ms
+	-Setup Shadows: 3.47299989064535ms
+	-Render Directional/SpotLight Shadows: 17.2723325093587ms
+	-Pre Opaque Render: 0.60766665140788ms
+	-Update Volumetric Fog: 0.50499999523163ms
+	-Render Opaque Pass: 903.649332682292ms
+	-Process Post Opaque Compositor Effects: 0.02600000053644ms
+	-Process Post Sky Compositor Effects: 0.02533333251874ms
+	-Copy Screen Texture: 0.02466666698456ms
+	-Copy Depth Texture: 0.02433333297571ms
+	-Process Pre Transparent Compositor Effects: 0.02000000079473ms
+	-Render 3D Transparent Pass: 0.05300000309944ms
+	-Resolve: 0.0173333324492ms
+	-Tonemap: 0.20666666825612ms
+	-Cull 2D Lights: 0.03366666535536ms
+	-Cull CanvasItem Tree: 0.09133332967758ms
+	-Render CanvasItems: 0.91200002034505ms
+GPU PROFILE (total 12.687ms): 
+	-Frame Begin: 0.07133333384991ms
+	-Prepare Render Frame: 0.04833333194256ms
+	-Update Occlusion Buffer: 0.12800000111262ms
+	-Setup 3D Scene: 0.05666666726271ms
+	-Render Depth Pre-Pass: 0.05833333233992ms
+	-Setup Shadows: 3.55666669209798ms
+	-Render Directional/SpotLight Shadows: 1.24466665585836ms
+	-Pre Opaque Render: 1.16166671117147ms
+	-Update Volumetric Fog: 1.06333335240682ms
+	-Render Opaque Pass: 0.08899999658267ms
+	-Process Post Opaque Compositor Effects: 0.01200000072519ms
+	-Process Post Sky Compositor Effects: 0.0109999999404ms
+	-Copy Screen Texture: 0.02633333454529ms
+	-Copy Depth Texture: 0.01566666737199ms
+	-Process Pre Transparent Compositor Effects: 0.01633333414793ms
+	-Render 3D Transparent Pass: 479.565673828125ms
+	-Resolve: 0.02366666744153ms
+	-Process Post Transparent Compositor Effects: 0.02666666607062ms
+	-Tonemap: 0.19666667779287ms
+	-Cull 2D Lights: 0.02066666632891ms
+	-Cull CanvasItem Tree: 0.0933333337307ms
+	-Render CanvasItems: 0.93466663360596ms
+GPU PROFILE (total 12.082ms): 
+	-Frame Begin: 0.01966666678588ms
+	-Prepare Render Frame: 0.03266666581233ms
+	-Update Occlusion Buffer: 0.01133333394925ms
+	-Render Depth Pre-Pass: 0.16466666261355ms
+	-Setup Shadows: 3.54566669464111ms
+	-Render Directional/SpotLight Shadows: 1.2793333530426ms
+	-Pre Opaque Render: 1.21166666348775ms
+	-Update Volumetric Fog: 1.02466662724813ms
+	-Render Opaque Pass: 0.07733333607515ms
+	-Process Post Opaque Compositor Effects: 0.01399999981125ms
+	-Process Post Sky Compositor Effects: 0.01166666671634ms
+	-Copy Screen Texture: 0.01466666658719ms
+	-Process Pre Transparent Compositor Effects: 0.01266666625937ms
+	-Render 3D Transparent Pass: 807.414713541667ms
+	-Resolve: 0.02300000190735ms
+	-Process Post Transparent Compositor Effects: 0.01933333401879ms
+	-Tonemap: 0.21333332856496ms
+	-Cull 2D Lights: 0.02766666561365ms
+	-Cull CanvasItem Tree: 0.06933333476384ms
+	-Render CanvasItems: 0.93599994977315ms
+GPU PROFILE (total 10.317ms): 
+	-Frame Begin: 0.02066666757067ms
+	-Prepare Render Frame: 0.13133333126704ms
+	-Update Occlusion Buffer: 0.01333333427707ms
+	-Setup 3D Scene: 0.07566666603088ms
+	-Render Depth Pre-Pass: 33.2670008341471ms
+	-Process Pre Opaque Compositor Effects: 0.0180000004669ms
+	-Setup Shadows: 3.49533335367839ms
+	-Render Directional/SpotLight Shadows: 19.1110000610352ms
+	-Pre Opaque Render: 0.59466667970022ms
+	-Update Volumetric Fog: 0.503666639328ms
+	-Render Opaque Pass: 793.211995442708ms
+	-Process Post Opaque Compositor Effects: 0.01466666658719ms
+	-Process Post Sky Compositor Effects: 0.0180000004669ms
+	-Copy Screen Texture: 0.01733333369096ms
+	-Copy Depth Texture: 0.01566666613022ms
+	-Process Pre Transparent Compositor Effects: 0.01066666717331ms
+	-Render 3D Transparent Pass: 0.05466666817665ms
+	-Resolve: 0.02633333454529ms
+	-Tonemap: 0.1703333457311ms
+	-Cull 2D Lights: 0.04266666869322ms
+	-Cull CanvasItem Tree: 0.07733333607515ms
+	-Render CanvasItems: 0.94433339436849ms
+GPU PROFILE (total 11.434ms): 
+	-Frame Begin: 0.13366666436195ms
+	-Prepare Render Frame: 0.07933333516121ms
+	-Update Occlusion Buffer: 0.01399999981125ms
+	-Setup 3D Scene: 0.12766666213671ms
+	-Render Depth Pre-Pass: 23.8956680297852ms
+	-Process Pre Opaque Compositor Effects: 0.02266666541497ms
+	-Setup Shadows: 3.54833316802979ms
+	-Render Directional/SpotLight Shadows: 15.3066660563151ms
+	-Pre Opaque Render: 0.59300001462301ms
+	-Update Volumetric Fog: 0.49966669082642ms
+	-Render Opaque Pass: 795.684977213542ms
+	-Process Post Opaque Compositor Effects: 0.03299999982119ms
+	-Process Post Sky Compositor Effects: 0.03233333180348ms
+	-Copy Screen Texture: 0.02433333297571ms
+	-Copy Depth Texture: 0.02866666764021ms
+	-Process Pre Transparent Compositor Effects: 0.02333333343267ms
+	-Render 3D Transparent Pass: 0.0786666671435ms
+	-Resolve: 0.02100000033776ms
+	-Process Post Transparent Compositor Effects: 0.01833333323399ms
+	-Tonemap: 0.19700000683467ms
+	-Cull 2D Lights: 0.02400000145038ms
+	-Cull CanvasItem Tree: 0.0936666727066ms
+	-Render CanvasItems: 0.9313333829244ms
+GPU PROFILE (total 11.473ms): 
+	-Frame Begin: 0.02666666607062ms
+	-Prepare Render Frame: 0.1096666653951ms
+	-Update Occlusion Buffer: 0.11166666944822ms
+	-Update Visibility Dependencies: 0.03766666601102ms
+	-Cull DirectionalLight3D, Split 0: 0.01233333349228ms
+	-Setup 3D Scene: 0.1253333290418ms
+	-Render Depth Pre-Pass: 5.86733309427897ms
+	-Process Pre Opaque Compositor Effects: 0.0226666678985ms
+	-Setup Shadows: 3.65699990590413ms
+	-Render Directional/SpotLight Shadows: 6.25966644287109ms
+	-Pre Opaque Render: 0.58766667048136ms
+	-Update Volumetric Fog: 0.50266667207082ms
+	-Render Opaque Pass: 748.712972005208ms
+	-Process Post Opaque Compositor Effects: 0.02699999759595ms
+	-Process Post Sky Compositor Effects: 0.02966666718324ms
+	-Copy Screen Texture: 0.03633333494266ms
+	-Copy Depth Texture: 0.02766666561365ms
+	-Process Pre Transparent Compositor Effects: 0.02700000007947ms
+	-Render 3D Transparent Pass: 0.09833332896233ms
+	-Resolve: 0.01833333323399ms
+	-Process Post Transparent Compositor Effects: 0.01199999948343ms
+	-Tonemap: 0.20299998919169ms
+	-Cull 2D Lights: 0.02300000190735ms
+	-Cull CanvasItem Tree: 0.07966666917006ms
+	-Render CanvasItems: 0.95500008265177ms
+GPU PROFILE (total 10.607ms): 
+	-Frame Begin: 0.02666666607062ms
+	-Prepare Render Frame: 0.04499999682109ms
+	-Setup 3D Scene: 0.17966665824254ms
+	-Render Depth Pre-Pass: 1.40599997838338ms
+	-Process Pre Opaque Compositor Effects: 0.0109999999404ms
+	-Setup Shadows: 3.70199998219808ms
+	-Render Directional/SpotLight Shadows: 2.44999996821086ms
+	-Pre Opaque Render: 0.49333333969116ms
+	-Update Volumetric Fog: 0.44099998474121ms
+	-Render Opaque Pass: 2.67266686757406ms
+	-Process Post Opaque Compositor Effects: 0.02266666541497ms
+	-Process Post Sky Compositor Effects: 0.02766666561365ms
+	-Copy Screen Texture: 0.02333333343267ms
+	-Copy Depth Texture: 0.01466666658719ms
+	-Process Pre Transparent Compositor Effects: 0.01466666658719ms
+	-Render 3D Transparent Pass: 0.08333333333333ms
+	-Resolve: 0.01199999948343ms
+	-Tonemap: 0.19900000095367ms
+	-Cull 2D Lights: 0.03233333428701ms
+	-Cull CanvasItem Tree: 0.08733333150546ms
+	-Render CanvasItems: 0.96133335431417ms
+  tecnica: 8 campioni, 25.8 s
+  tecnici: 1 campioni, 0.2 s
+GPU PROFILE (total 1.153ms): 
+	-Frame Begin: 0.01600000075996ms
+	-Prepare Render Frame: 0.03687500208616ms
+	-Cull DirectionalLight3D, Split 1: 0.02468749880791ms
+	-Setup 3D Scene: 0.0289374999702ms
+	-Render Depth Pre-Pass: 0.22893749177456ms
+	-Setup Shadows: 1.70456254482269ms
+	-Render Directional/SpotLight Shadows: 0.76818746328354ms
+	-Pre Opaque Render: 0.39381250739098ms
+	-Update Volumetric Fog: 0.37756249308586ms
+	-Render Opaque Pass: 137.090713500977ms
+	-Process Post Sky Compositor Effects: 0.01368749979883ms
+	-Render 3D Transparent Pass: 0.0331874974072ms
+	-Tonemap: 0.07893750071526ms
+	-Cull 2D Lights: 0.01756249926984ms
+	-Cull CanvasItem Tree: 0.06912498921156ms
+	-Render CanvasItems: 4.86668682098389ms
+GPU PROFILE (total 11.912ms): 
+	-Frame Begin: 0.02400000145038ms
+	-Prepare Render Frame: 0.09633333484332ms
+	-Update Visibility Dependencies: 0.01033333378534ms
+	-Setup 3D Scene: 0.01699999968211ms
+	-Render Depth Pre-Pass: 0.22000000874201ms
+	-Setup Shadows: 3.71866671244303ms
+	-Render Directional/SpotLight Shadows: 1.16800006230672ms
+	-Pre Opaque Render: 0.79566669464111ms
+	-Update Volumetric Fog: 1.00500003496806ms
+	-Render Opaque Pass: 0.07466666400433ms
+	-Process Post Opaque Compositor Effects: 0.01033333316445ms
+	-Process Post Sky Compositor Effects: 0.01666666691502ms
+	-Render 3D Transparent Pass: 794.806722005208ms
+	-Resolve: 0.01866666724284ms
+	-Process Post Transparent Compositor Effects: 0.01133333394925ms
+	-Tonemap: 0.19066667556763ms
+	-Cull 2D Lights: 0.01666666691502ms
+	-Cull CanvasItem Tree: 0.09499999880791ms
+	-Render CanvasItems: 0.91333333651225ms
+GPU PROFILE (total 11.897ms): 
+	-Frame Begin: 0.02466666698456ms
+	-Prepare Render Frame: 0.03933333357175ms
+	-Update Visibility Dependencies: 0.01633333290617ms
+	-Cull DirectionalLight3D, Split 0: 0.01033333378534ms
+	-Cull DirectionalLight3D, Split 1: 0.01033333378534ms
+	-Render Depth Pre-Pass: 0.12933332721392ms
+	-Setup Shadows: 3.76900005340576ms
+	-Render Directional/SpotLight Shadows: 1.19000005722046ms
+	-Pre Opaque Render: 1.16133332252502ms
+	-Update Volumetric Fog: 1.05066665013631ms
+	-Render Opaque Pass: 0.09899999698003ms
+	-Process Post Opaque Compositor Effects: 0.01066666593154ms
+	-Process Post Sky Compositor Effects: 0.01766666645805ms
+	-Copy Screen Texture: 0.01533333336314ms
+	-Copy Depth Texture: 0.01066666717331ms
+	-Process Pre Transparent Compositor Effects: 0.01299999902646ms
+	-Render 3D Transparent Pass: 63.0453287760417ms
+	-Resolve: 0.01066666717331ms
+	-Process Post Transparent Compositor Effects: 0.02500000099341ms
+	-Tonemap: 0.19233332077662ms
+	-Cull 2D Lights: 0.01966666678588ms
+	-Cull CanvasItem Tree: 0.09233333667119ms
+	-Render CanvasItems: 0.97166673342387ms
+GPU PROFILE (total 10.758ms): 
+	-Frame Begin: 0.01900000000993ms
+	-Prepare Render Frame: 0.05200000107288ms
+	-Cull DirectionalLight3D, Split 2: 0.01166666671634ms
+	-Setup 3D Scene: 0.0543333341678ms
+	-Render Depth Pre-Pass: 21.1403338114421ms
+	-Process Pre Opaque Compositor Effects: 0.01233333349228ms
+	-Setup Shadows: 3.56000010172526ms
+	-Render Directional/SpotLight Shadows: 12.621332804362ms
+	-Pre Opaque Render: 0.55566664536794ms
+	-Update Volumetric Fog: 0.51966667175293ms
+	-Render Opaque Pass: 780.777750651042ms
+	-Process Post Opaque Compositor Effects: 0.02199999988079ms
+	-Process Post Sky Compositor Effects: 0.0109999999404ms
+	-Copy Screen Texture: 0.01399999981125ms
+	-Copy Depth Texture: 0.0143333338201ms
+	-Process Pre Transparent Compositor Effects: 0.01833333323399ms
+	-Render 3D Transparent Pass: 0.06133333345254ms
+	-Resolve: 0.0279999996225ms
+	-Process Post Transparent Compositor Effects: 0.01766666645805ms
+	-Tonemap: 0.18300000826518ms
+	-Cull 2D Lights: 0.02866666764021ms
+	-Cull CanvasItem Tree: 0.094666659832ms
+	-Render CanvasItems: 0.92366671562195ms
+GPU PROFILE (total 10.72ms): 
+	-Frame Begin: 0.02466666698456ms
+	-Prepare Render Frame: 0.03666666646798ms
+	-Setup 3D Scene: 0.6556666692098ms
+	-Render Depth Pre-Pass: 21.3183339436849ms
+	-Process Pre Opaque Compositor Effects: 0.02100000033776ms
+	-Setup Shadows: 3.55966663360596ms
+	-Render Directional/SpotLight Shadows: 11.0946667989095ms
+	-Pre Opaque Render: 0.59966663519541ms
+	-Update Volumetric Fog: 0.5183333158493ms
+	-Render Opaque Pass: 769.415690104167ms
+	-Process Post Opaque Compositor Effects: 0.03600000093381ms
+	-Process Post Sky Compositor Effects: 0.02833333363136ms
+	-Copy Screen Texture: 0.02766666561365ms
+	-Copy Depth Texture: 0.02933333317439ms
+	-Process Pre Transparent Compositor Effects: 0.02766666561365ms
+	-Render 3D Transparent Pass: 0.06733333567778ms
+	-Resolve: 0.02299999942382ms
+	-Process Post Transparent Compositor Effects: 0.01600000013908ms
+	-Tonemap: 0.19100000460943ms
+	-Cull 2D Lights: 0.03633333245913ms
+	-Cull CanvasItem Tree: 0.09766666094462ms
+	-Render CanvasItems: 0.98299980163574ms
+GPU PROFILE (total 10.214ms): 
+	-Frame Begin: 0.02100000033776ms
+	-Prepare Render Frame: 0.10766666134199ms
+	-Update Visibility Dependencies: 0.01333333303531ms
+	-Setup 3D Scene: 0.13866666952769ms
+	-Render Depth Pre-Pass: 35.4659983317057ms
+	-Process Pre Opaque Compositor Effects: 0.02366666744153ms
+	-Setup Shadows: 3.53366661071777ms
+	-Render Directional/SpotLight Shadows: 18.5706659952799ms
+	-Pre Opaque Render: 0.58666666348775ms
+	-Update Volumetric Fog: 0.50266667207082ms
+	-Render Opaque Pass: 806.101969401042ms
+	-Process Post Opaque Compositor Effects: 0.01266666750113ms
+	-Process Post Sky Compositor Effects: 0.01866666600108ms
+	-Copy Screen Texture: 0.01866666724284ms
+	-Copy Depth Texture: 0.01933333401879ms
+	-Process Pre Transparent Compositor Effects: 0.01066666717331ms
+	-Render 3D Transparent Pass: 0.04899999996026ms
+	-Resolve: 0.01500000059605ms
+	-Process Post Transparent Compositor Effects: 0.01933333401879ms
+	-Tonemap: 0.1716666618983ms
+	-Cull 2D Lights: 0.02266666541497ms
+	-Cull CanvasItem Tree: 0.08766667048136ms
+	-Render CanvasItems: 0.93466663360596ms
+GPU PROFILE (total 11.479ms): 
+	-Frame Begin: 0.03599999845028ms
+	-Prepare Render Frame: 0.05483333269755ms
+	-Setup 3D Scene: 0.05949999888738ms
+	-Render Depth Pre-Pass: 0.09949999054273ms
+	-Setup Shadows: 3.51016680399577ms
+	-Render Directional/SpotLight Shadows: 1.20933326085409ms
+	-Pre Opaque Render: 1.17133339246114ms
+	-Update Volumetric Fog: 0.92766666412354ms
+	-Render Opaque Pass: 0.10116666555405ms
+	-Process Post Opaque Compositor Effects: 0.01866666724284ms
+	-Process Post Sky Compositor Effects: 0.02116666734219ms
+	-Copy Screen Texture: 0.01050000016888ms
+	-Copy Depth Texture: 0.01066666717331ms
+	-Process Pre Transparent Compositor Effects: 0.01300000026822ms
+	-Render 3D Transparent Pass: 68.7876688639323ms
+	-Resolve: 0.02199999988079ms
+	-Process Post Transparent Compositor Effects: 0.02299999942382ms
+	-Tonemap: 0.21683331330617ms
+	-Cull 2D Lights: 0.02616666754087ms
+	-Cull CanvasItem Tree: 0.08616665999095ms
+	-Render CanvasItems: 0.92933328946431ms
+GPU PROFILE (total 10.98ms): 
+	-Frame Begin: 0.02199999988079ms
+	-Prepare Render Frame: 0.03633333245913ms
+	-Render 3D Scene: 0.01000000039736ms
+	-Setup 3D Scene: 0.01433333257834ms
+	-Render Depth Pre-Pass: 0.63799997170766ms
+	-Setup Shadows: 3.4793332417806ms
+	-Render Directional/SpotLight Shadows: 1.20933334032695ms
+	-Pre Opaque Render: 1.25933329264323ms
+	-Update Volumetric Fog: 1.03366669019063ms
+	-Render Opaque Pass: 0.0936666727066ms
+	-Process Post Opaque Compositor Effects: 0.01333333427707ms
+	-Process Post Sky Compositor Effects: 0.02066666757067ms
+	-Copy Depth Texture: 0.01399999981125ms
+	-Process Pre Transparent Compositor Effects: 0.01799999922514ms
+	-Render 3D Transparent Pass: 62.8133341471354ms
+	-Resolve: 0.01633333290617ms
+	-Process Post Transparent Compositor Effects: 0.02033333356182ms
+	-Tonemap: 0.16700001557668ms
+	-Cull 2D Lights: 0.0316666662693ms
+	-Cull CanvasItem Tree: 0.07233332594236ms
+	-Render CanvasItems: 11.2779986063639ms
+GPU PROFILE (total 9.712ms): 
+	-Frame Begin: 0.02033333356182ms
+	-Prepare Render Frame: 0.0470000008742ms
+	-Update Occlusion Buffer: 0.0143333338201ms
+	-Setup 3D Scene: 0.0696666687727ms
+	-Render Depth Pre-Pass: 0.33733332157135ms
+	-Setup Shadows: 3.56000010172526ms
+	-Render Directional/SpotLight Shadows: 1.23666667938232ms
+	-Pre Opaque Render: 0.62033335367839ms
+	-Update Volumetric Fog: 0.50800001621246ms
+	-Render Opaque Pass: 787.164388020833ms
+	-Process Post Opaque Compositor Effects: 0.02733333408833ms
+	-Process Post Sky Compositor Effects: 0.03399999936422ms
+	-Copy Screen Texture: 0.02899999916553ms
+	-Copy Depth Texture: 0.03333333134651ms
+	-Process Pre Transparent Compositor Effects: 0.02666666607062ms
+	-Render 3D Transparent Pass: 0.06266666948795ms
+	-Resolve: 0.02566666652759ms
+	-Process Post Transparent Compositor Effects: 0.02033333232005ms
+	-Tonemap: 0.18366666634878ms
+	-Cull 2D Lights: 0.02299999942382ms
+	-Cull CanvasItem Tree: 0.07900000115236ms
+	-Render CanvasItems: 0.92633326848348ms
+GPU PROFILE (total 10.532ms): 
+	-Frame Begin: 0.11516667405764ms
+	-Prepare Render Frame: 0.06650000313918ms
+	-Cull 3D Scene: 0.01050000016888ms
+	-Cull DirectionalLight3D, Split 0: 0.01083333293597ms
+	-Cull DirectionalLight3D, Split 2: 0.01000000039736ms
+	-Cull DirectionalLight3D, Split 3: 0.03216666728258ms
+	-Setup 3D Scene: 0.13516666491826ms
+	-Render Depth Pre-Pass: 0.1888333161672ms
+	-Process Pre Opaque Compositor Effects: 0.0135000012815ms
+	-Setup Shadows: 3.43166669209798ms
+	-Render Directional/SpotLight Shadows: 1.19833326339722ms
+	-Pre Opaque Render: 0.68466671307882ms
+	-Update Volumetric Fog: 0.69099998474121ms
+	-Render Opaque Pass: 58.0381673177083ms
+	-Process Post Opaque Compositor Effects: 0.01783333222071ms
+	-Process Post Sky Compositor Effects: 0.02600000053644ms
+	-Copy Screen Texture: 0.01650000115236ms
+	-Copy Depth Texture: 0.0180000004669ms
+	-Process Pre Transparent Compositor Effects: 0.01533333336314ms
+	-Render 3D Transparent Pass: 0.05466666817665ms
+	-Resolve: 0.01666666691502ms
+	-Process Post Transparent Compositor Effects: 0.01100000118216ms
+	-Tonemap: 0.18599998950958ms
+	-Cull 2D Lights: 0.03683333595594ms
+	-Cull CanvasItem Tree: 0.08950000007947ms
+	-Render CanvasItems: 11.2093353271484ms
+GPU PROFILE (total 10.242ms): 
+	-Frame Begin: 0.01966666678588ms
+	-Prepare Render Frame: 0.03933333357175ms
+	-Cull DirectionalLight3D, Split 1: 0.01000000039736ms
+	-Cull DirectionalLight3D, Split 3: 0.01133333394925ms
+	-Setup 3D Scene: 0.07900000115236ms
+	-Render Depth Pre-Pass: 25.8116658528646ms
+	-Process Pre Opaque Compositor Effects: 0.01200000072519ms
+	-Setup Shadows: 3.49233341217041ms
+	-Render Directional/SpotLight Shadows: 14.1783332824707ms
+	-Pre Opaque Render: 0.59700000286102ms
+	-Update Volumetric Fog: 0.46766666571299ms
+	-Render Opaque Pass: 763.201578776042ms
+	-Process Post Opaque Compositor Effects: 0.02199999988079ms
+	-Process Post Sky Compositor Effects: 0.0190000012517ms
+	-Copy Screen Texture: 0.01833333323399ms
+	-Copy Depth Texture: 0.01700000092387ms
+	-Process Pre Transparent Compositor Effects: 0.01766666645805ms
+	-Render 3D Transparent Pass: 0.06033333142598ms
+	-Resolve: 0.01699999968211ms
+	-Process Post Transparent Compositor Effects: 0.01466666782896ms
+	-Tonemap: 0.17533334096273ms
+	-Cull 2D Lights: 0.03033333271742ms
+	-Cull CanvasItem Tree: 0.09799998998642ms
+	-Render CanvasItems: 0.9129999478658ms
+GPU PROFILE (total 12.892ms): 
+	-Frame Begin: 0.02000000079473ms
+	-Prepare Render Frame: 0.04366666575273ms
+	-Update Occlusion Buffer: 0.06866666674614ms
+	-Cull DirectionalLight3D, Split 1: 0.01833333323399ms
+	-Cull DirectionalLight3D, Split 3: 0.03033333271742ms
+	-Setup 3D Scene: 0.06066667040189ms
+	-Render Depth Pre-Pass: 0.06600000460943ms
+	-Process Pre Opaque Compositor Effects: 0.01533333336314ms
+	-Setup Shadows: 3.56733322143555ms
+	-Render Directional/SpotLight Shadows: 1.16099993387858ms
+	-Pre Opaque Render: 1.05333336194356ms
+	-Update Volumetric Fog: 1.00100000699361ms
+	-Render Opaque Pass: 0.07700000206629ms
+	-Process Post Opaque Compositor Effects: 0.02133333186309ms
+	-Process Post Sky Compositor Effects: 0.01133333394925ms
+	-Copy Screen Texture: 0.01199999948343ms
+	-Copy Depth Texture: 0.01600000013908ms
+	-Render 3D Transparent Pass: 763.302001953125ms
+	-Resolve: 0.02766666809718ms
+	-Process Post Transparent Compositor Effects: 0.02533333251874ms
+	-Tonemap: 0.22766665617625ms
+	-Cull 2D Lights: 0.02033333356182ms
+	-Cull CanvasItem Tree: 0.08333333333333ms
+	-Render CanvasItems: 0.95233337084452ms
+GPU PROFILE (total 13.224ms): 
+	-Frame Begin: 0.02566666652759ms
+	-Prepare Render Frame: 0.05299999813239ms
+	-Render 3D Scene: 0.01333333303531ms
+	-Setup 3D Scene: 0.05866666634878ms
+	-Render Depth Pre-Pass: 57.5273284912109ms
+	-Process Pre Opaque Compositor Effects: 0.0279999996225ms
+	-Setup Shadows: 3.55633354187012ms
+	-Render Directional/SpotLight Shadows: 39.093999226888ms
+	-Pre Opaque Render: 0.57099997997284ms
+	-Update Volumetric Fog: 0.49033331871033ms
+	-Render Opaque Pass: 905.201985677083ms
+	-Process Post Opaque Compositor Effects: 0.03566666692495ms
+	-Process Post Sky Compositor Effects: 0.02899999916553ms
+	-Copy Screen Texture: 0.02700000007947ms
+	-Copy Depth Texture: 0.02833333363136ms
+	-Process Pre Transparent Compositor Effects: 0.02999999870857ms
+	-Render 3D Transparent Pass: 0.06866666674614ms
+	-Resolve: 0.01766666645805ms
+	-Process Post Transparent Compositor Effects: 0.0279999996225ms
+	-Tonemap: 0.17466666301092ms
+	-Cull 2D Lights: 0.03666666646798ms
+	-Cull CanvasItem Tree: 0.07699999709924ms
+	-Render CanvasItems: 0.90766668319702ms
+  torre: 14 campioni, 34.9 s
+GPU PROFILE (total 11.326ms): 
+	-Frame Begin: 0.02737500146031ms
+	-Prepare Render Frame: 0.0472500026226ms
+	-Setup 3D Scene: 0.01575000025332ms
+	-Render Depth Pre-Pass: 0.06024999916553ms
+	-Setup Shadows: 1.67812502384186ms
+	-Render Directional/SpotLight Shadows: 0.64849996566772ms
+	-Pre Opaque Render: 0.54199999570847ms
+	-Update Volumetric Fog: 0.52062499523163ms
+	-Render Opaque Pass: 0.03624999895692ms
+	-Copy Screen Texture: 0.01499999966472ms
+	-Render 3D Transparent Pass: 24.9713745117188ms
+	-Process Post Transparent Compositor Effects: 0.01525000017136ms
+	-Tonemap: 0.097999997437ms
+	-Cull 2D Lights: 0.01712499931455ms
+	-Cull CanvasItem Tree: 0.10562502592802ms
+	-Render CanvasItems: 0.89087504148483ms
+GPU PROFILE (total 322.102ms): 
+	-Frame Begin: 0.02724999934435ms
+	-Prepare Render Frame: 0.0379999987781ms
+	-Cull 3D Scene: 0.0129999993369ms
+	-Cull DirectionalLight3D, Split 1: 0.01075000036508ms
+	-Setup 3D Scene: 0.01150000002235ms
+	-Render Depth Pre-Pass: 16.7957496643066ms
+	-Setup Shadows: 3.43274998664856ms
+	-Render Directional/SpotLight Shadows: 4.13574981689453ms
+	-Pre Opaque Render: 1.06175005435944ms
+	-Update Volumetric Fog: 0.91374999284744ms
+	-Render Opaque Pass: 58.7490005493164ms
+	-Process Post Sky Compositor Effects: 0.0230000000447ms
+	-Copy Screen Texture: 0.01850000023842ms
+	-Copy Depth Texture: 0.01649999991059ms
+	-Process Pre Transparent Compositor Effects: 0.015500000678ms
+	-Render 3D Transparent Pass: 49.1694984436035ms
+	-Resolve: 0.02425000071526ms
+	-Process Post Transparent Compositor Effects: 0.02425000071526ms
+	-Tonemap: 0.19049999117851ms
+	-Cull 2D Lights: 0.02775000035763ms
+	-Cull CanvasItem Tree: 0.06375000625849ms
+	-Render CanvasItems: 0.99424993991852ms
+GPU PROFILE (total 198.001ms): 
+	-Frame Begin: 0.01499999966472ms
+	-Prepare Render Frame: 0.06700000166893ms
+	-Update Occlusion Buffer: 0.01150000002235ms
+	-Update Visibility Dependencies: 0.0109999999404ms
+	-Setup 3D Scene: 0.20999999344349ms
+	-Render Depth Pre-Pass: 22.4724998474121ms
+	-Process Pre Opaque Compositor Effects: 0.01750000007451ms
+	-Setup Shadows: 3.48800015449524ms
+	-Render Directional/SpotLight Shadows: 22.7730007171631ms
+	-Pre Opaque Render: 0.6424999833107ms
+	-Update Volumetric Fog: 0.50400000810623ms
+	-Render Opaque Pass: 94.7095031738281ms
+	-Process Post Opaque Compositor Effects: 0.02699999883771ms
+	-Process Post Sky Compositor Effects: 0.04149999842048ms
+	-Copy Screen Texture: 0.01950000040233ms
+	-Copy Depth Texture: 0.02649999968708ms
+	-Process Pre Transparent Compositor Effects: 0.01649999991059ms
+	-Render 3D Transparent Pass: 0.06849999725819ms
+	-Resolve: 0.02349999919534ms
+	-Process Post Transparent Compositor Effects: 0.02050000056624ms
+	-Tonemap: 0.20049999654293ms
+	-Cull 2D Lights: 0.02749999985099ms
+	-Cull CanvasItem Tree: 0.07350000739098ms
+	-Render CanvasItems: 0.90500003099442ms
+GPU PROFILE (total 87.372ms): 
+	-Frame Begin: 0.02540000081062ms
+	-Prepare Render Frame: 0.04079999923706ms
+	-Update Occlusion Buffer: 0.01120000034571ms
+	-Render 3D Scene: 0.01220000013709ms
+	-Setup 3D Scene: 0.04200000166893ms
+	-Render Depth Pre-Pass: 0.11679999828339ms
+	-Setup Shadows: 3.53460006713867ms
+	-Render Directional/SpotLight Shadows: 1.19180002212524ms
+	-Pre Opaque Render: 1.01560001373291ms
+	-Update Volumetric Fog: 0.90979995727539ms
+	-Render Opaque Pass: 0.07300000190735ms
+	-Process Post Opaque Compositor Effects: 0.01459999978542ms
+	-Process Post Sky Compositor Effects: 0.01720000058413ms
+	-Copy Screen Texture: 0.0169999986887ms
+	-Process Pre Transparent Compositor Effects: 0.01019999980927ms
+	-Render 3D Transparent Pass: 343.898413085937ms
+	-Resolve: 0.0222000002861ms
+	-Process Post Transparent Compositor Effects: 0.02399999946356ms
+	-Tonemap: 0.22299997806549ms
+	-Cull 2D Lights: 0.03039999902248ms
+	-Cull CanvasItem Tree: 0.08439999222755ms
+	-Render CanvasItems: 0.91579990386963ms
+GPU PROFILE (total 10.697ms): 
+	-Frame Begin: 0.07400000095367ms
+	-Prepare Render Frame: 0.05050000175834ms
+	-Cull DirectionalLight3D, Split 0: 0.07550000399351ms
+	-Setup 3D Scene: 0.01150000002235ms
+	-Render Depth Pre-Pass: 0.10799999535084ms
+	-Setup Shadows: 3.7279999256134ms
+	-Render Directional/SpotLight Shadows: 1.19024991989136ms
+	-Pre Opaque Render: 1.15799999237061ms
+	-Update Volumetric Fog: 0.98049998283386ms
+	-Render Opaque Pass: 0.08825000375509ms
+	-Process Post Opaque Compositor Effects: 0.02074999921024ms
+	-Process Post Sky Compositor Effects: 0.01750000007451ms
+	-Copy Screen Texture: 0.01274999976158ms
+	-Copy Depth Texture: 0.01175000052899ms
+	-Process Pre Transparent Compositor Effects: 0.01124999951571ms
+	-Render 3D Transparent Pass: 45.5439987182617ms
+	-Resolve: 0.0259999986738ms
+	-Process Post Transparent Compositor Effects: 0.01524999924004ms
+	-Tonemap: 0.17125001549721ms
+	-Cull 2D Lights: 0.03050000034273ms
+	-Cull CanvasItem Tree: 0.09699999541044ms
+	-Render CanvasItems: 0.91624999046326ms
+GPU PROFILE (total 219.094ms): 
+	-Frame Begin: 0.01999999955297ms
+	-Prepare Render Frame: 0.03999999910593ms
+	-Setup 3D Scene: 0.15275000035763ms
+	-Render Depth Pre-Pass: 15.7612495422363ms
+	-Process Pre Opaque Compositor Effects: 0.01125000044703ms
+	-Setup Shadows: 3.5164999961853ms
+	-Render Directional/SpotLight Shadows: 9.71249961853027ms
+	-Pre Opaque Render: 0.74624997377396ms
+	-Update Volumetric Fog: 0.63350003957748ms
+	-Render Opaque Pass: 70.3947525024414ms
+	-Process Post Opaque Compositor Effects: 0.02500000037253ms
+	-Process Post Sky Compositor Effects: 0.02775000222027ms
+	-Copy Screen Texture: 0.02699999883771ms
+	-Copy Depth Texture: 0.02374999970198ms
+	-Process Pre Transparent Compositor Effects: 0.02099999971688ms
+	-Render 3D Transparent Pass: 44.2470016479492ms
+	-Resolve: 0.01699999906123ms
+	-Process Post Transparent Compositor Effects: 0.01575000025332ms
+	-Tonemap: 0.20549999177456ms
+	-Cull 2D Lights: 0.02875000052154ms
+	-Cull CanvasItem Tree: 0.10124998539686ms
+	-Render CanvasItems: 8.79050064086914ms
+GPU PROFILE (total 11.977ms): 
+	-Frame Begin: 0.04339999854565ms
+	-Prepare Render Frame: 0.04839999973774ms
+	-Update Occlusion Buffer: 0.01159999966621ms
+	-Update Visibility Dependencies: 0.01179999932647ms
+	-Setup 3D Scene: 0.01260000020266ms
+	-Render Depth Pre-Pass: 0.17920000553131ms
+	-Setup Shadows: 3.42459983825684ms
+	-Render Directional/SpotLight Shadows: 1.0326000213623ms
+	-Pre Opaque Render: 1.00419998168945ms
+	-Update Volumetric Fog: 0.98119993209839ms
+	-Render Opaque Pass: 0.09359999895096ms
+	-Process Post Opaque Compositor Effects: 0.016400000453ms
+	-Process Post Sky Compositor Effects: 0.02039999961853ms
+	-Copy Screen Texture: 0.01220000013709ms
+	-Copy Depth Texture: 0.01560000032187ms
+	-Process Pre Transparent Compositor Effects: 0.01420000046492ms
+	-Render 3D Transparent Pass: 101.753204345703ms
+	-Resolve: 0.02660000026226ms
+	-Process Post Transparent Compositor Effects: 0.01939999908209ms
+	-Tonemap: 0.1892000079155ms
+	-Cull 2D Lights: 0.03039999902248ms
+	-Cull CanvasItem Tree: 0.08079999089241ms
+	-Render CanvasItems: 0.91400003433228ms
+GPU PROFILE (total 11.669ms): 
+	-Frame Begin: 0.02133333186309ms
+	-Prepare Render Frame: 0.05033333599567ms
+	-Update Occlusion Buffer: 0.01366666704416ms
+	-Update Visibility Dependencies: 0.01000000039736ms
+	-Cull 3D Scene: 0.01133333394925ms
+	-Cull DirectionalLight3D, Split 1: 0.01033333378534ms
+	-Render Depth Pre-Pass: 0.10566666722298ms
+	-Setup Shadows: 3.4896666208903ms
+	-Render Directional/SpotLight Shadows: 1.16499996185303ms
+	-Pre Opaque Render: 1.15799999237061ms
+	-Update Volumetric Fog: 1.01566664377848ms
+	-Render Opaque Pass: 0.07699999709924ms
+	-Process Post Opaque Compositor Effects: 0.01266666625937ms
+	-Process Post Sky Compositor Effects: 0.01733333369096ms
+	-Copy Depth Texture: 0.08833332856496ms
+	-Render 3D Transparent Pass: 462.347330729167ms
+	-Resolve: 0.0143333338201ms
+	-Process Post Transparent Compositor Effects: 0.01766666645805ms
+	-Tonemap: 0.17566667000453ms
+	-Cull 2D Lights: 0.01600000013908ms
+	-Cull CanvasItem Tree: 0.0706666658322ms
+	-Render CanvasItems: 0.88733339309692ms
+GPU PROFILE (total 11.441ms): 
+	-Frame Begin: 0.02033333356182ms
+	-Prepare Render Frame: 0.05900000035763ms
+	-Cull 3D Scene: 0.01300000026822ms
+	-Render Depth Pre-Pass: 0.21133333444595ms
+	-Setup Shadows: 3.56433327992757ms
+	-Render Directional/SpotLight Shadows: 1.21466660499573ms
+	-Pre Opaque Render: 1.19299999872843ms
+	-Update Volumetric Fog: 1.06900000572205ms
+	-Render Opaque Pass: 0.08266666531563ms
+	-Process Post Opaque Compositor Effects: 0.01833333323399ms
+	-Process Post Sky Compositor Effects: 0.01833333323399ms
+	-Process Pre Transparent Compositor Effects: 0.01066666717331ms
+	-Render 3D Transparent Pass: 130.100331624349ms
+	-Resolve: 0.01833333323399ms
+	-Tonemap: 0.20500000317891ms
+	-Cull 2D Lights: 0.01433333257834ms
+	-Cull CanvasItem Tree: 0.05666667222977ms
+	-Render CanvasItems: 0.94033336639404ms
+  tunnel: 12 campioni, 13.7 s
+GPU PROFILE (total 15.933ms): 
+	-Frame Begin: 0.0210000011656ms
+	-Prepare Render Frame: 0.0528888867961ms
+	-Render Depth Pre-Pass: 0.23633334371779ms
+	-Setup Shadows: 1.96166674296061ms
+	-Render Directional/SpotLight Shadows: 0.76222223705716ms
+	-Pre Opaque Render: 0.63277774386936ms
+	-Update Volumetric Fog: 0.53233332104153ms
+	-Render Opaque Pass: 0.4819999800788ms
+	-Render 3D Transparent Pass: 111.065667046441ms
+	-Resolve: 0.01233333432012ms
+	-Process Post Transparent Compositor Effects: 0.01122222178512ms
+	-Tonemap: 0.10577778021495ms
+	-Cull 2D Lights: 0.03955555624432ms
+	-Cull CanvasItem Tree: 0.0875555674235ms
+	-Render CanvasItems: 0.93333350287543ms
+GPU PROFILE (total 10.453ms): 
+	-Frame Begin: 0.01780000180006ms
+	-Prepare Render Frame: 0.13380000591278ms
+	-Setup 3D Scene: 0.14700000286102ms
+	-Render Depth Pre-Pass: 0.94820003509521ms
+	-Setup Shadows: 3.37280006408691ms
+	-Render Directional/SpotLight Shadows: 2.05699996948242ms
+	-Pre Opaque Render: 0.58520002365112ms
+	-Update Volumetric Fog: 0.51180000305176ms
+	-Render Opaque Pass: 2.14739990234375ms
+	-Process Post Opaque Compositor Effects: 0.02499999850988ms
+	-Process Post Sky Compositor Effects: 0.01459999978542ms
+	-Copy Screen Texture: 0.0140000000596ms
+	-Copy Depth Texture: 0.01000000014901ms
+	-Process Pre Transparent Compositor Effects: 0.01780000030994ms
+	-Render 3D Transparent Pass: 0.05580000281334ms
+	-Process Post Transparent Compositor Effects: 0.01120000034571ms
+	-Tonemap: 0.21960000991821ms
+	-Cull 2D Lights: 0.03140000104904ms
+	-Cull CanvasItem Tree: 0.07839999198914ms
+	-Render CanvasItems: 0.92099990844727ms
+  unione: 3 campioni, 2.3 s
+RISULTATO: 200 controlli ok, 0 falliti
+GPU PROFILE (total 1.489ms): 
+	-Frame Begin: 0.01563722628524ms
+	-Prepare Render Frame: 0.06470662186198ms
+	-Setup Shadows: 0.04255520733373ms
+	-Render Directional/SpotLight Shadows: 0.01490220812969ms
+	-Pre Opaque Render: 0.01501892793818ms
+	-Update Volumetric Fog: 0.01308517275549ms
+	-Render 3D Transparent Pass: 1.6165111072432ms
+	-Cull CanvasItem Tree: 0.05911977509219ms
+	-Render CanvasItems: 1.00114561255422ms
+SI CHIUDE
+PROVA FINITA: verde
+
+MEMORIA della macchina: al minimo 12689 MB liberi, swap fino a 0 MB
+::endgroup::
+::group::verde     5 s  squadre/interni/test_cabine.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_cabine.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Prima di aprire
+  ok    le cabine non sono caricate
+  ok    né modello né porte
+  ok    né lampade (0)
+  ok    il modello non è in memoria
+La porta stagna
+  ok    c'è la porta stagna
+  ok    il raggio trova il volantino
+  ok    tre quarti di giro e il battente è aperto
+  ok    e dietro ci sono le cabine, con le loro lampade (4)
+  ok    alle spalle il mucchio è diventato un cigno, senza farsi vedere
+  ok    il mucchio non c'è più
+  ok    il giocatore ha fatto un passo indietro e ha i comandi (x 1.71)
+Le porte seguono il mare
+  ok    le sei porte ci sono
+  ok    in 200 respiri nessuna porta va contro il rollio (0 casi)
+  ok    si aprono di un palmo (25 gradi al più)
+  ok    la storta si apre dal secondo respiro (a 14 s)
+  ok    e le altre si fermano
+  ok    lei resta aperta di 40 gradi
+  ok    chi corre e la supera se la sente aprire alle spalle
+Fino in biancheria, e ritorno
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (1.7; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (3.0; 1.3)
+  ok    la porta stagna è rimasta aperta
+  ok    la biancheria è in fondo: niente varco verso le docce
+I grandi di asciugamano
+  ok    i grandi sono a letto
+  ok    dalla porta spalancata si entra nella cabina
+  ok    finché lo guardi non si muove
+  ok    quando te ne vai ha girato la testa
+  ok    verso la porta ((0.0, 0.438371, 0.898794))
+  ok    e si salva
+Una partita ripresa
+  ok    salvata { "aperta": true }: porta aperta e cabine al loro posto
+  ok    salvata { "aperta": false, "mare": true }: porta aperta e cabine al loro posto
+RISULTATO: 42 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     7 s  squadre/interni/test_squalo_corridoio.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_squalo_corridoio.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mesh del corridoio: 38
+141 momenti; lui sta fra (14.41, -0.12, -2.6) e (24.39, 2.18, 0.09)
+  sfiora corridoio_statico da chino: 11.3 cm a 3.3 s, in (16.94, 1.55, 0.07)
+  sfiora scafo_ferro da chino: 10.5 cm a 3.4 s, in (16.89, 1.56, 0.09)
+  sfiora scafo_carta: 2.7 cm a 3.4 s, in (15.78, 0.56, -2.6)
+  sfiora scafo_ferro: 0.3 cm a 3.4 s, in (15.78, 0.56, -2.6)
+RISULTATO: 38 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     2 s  Superfici: strati interi e neutri, ricette, zone, piani, spigoli
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/materiali/test_superfici.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+    marea sull'oggetto: (0.7, -1000.0, -1000.0, -1000.0)
+SUPERFICI: TUTTO BENE
+SI CHIUDE
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     2 s  Una texture sola per tutti i modelli che usano la stessa immagine
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/materiali/test_texture_comuni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Cannot open file 'res://.godot/imported/lancia_opzione1.gltf-e0ec1431a80bbae17bb2dabb1eabae95.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/lancia_opzione3.gltf-acc82b4efdadc06579f555731cf6f8c7.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/zaino_opzione1.gltf-f7b09d22b2cc2432e60f607a5f51559c.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+ERROR: Cannot open file 'res://.godot/imported/zaino_opzione3.gltf-6c90d179f78386e84e24ecfe58260fd9.scn'.
+   at: get_dependencies (core/io/resource_format_binary.cpp:1233)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/squadre/materiali/test_texture_comuni.gd:23)
+texture_comuni: nessuna copia nuova (43 gruppi, tutti nell'elenco)
+TEXTURE COMUNI: 272 copie, 125 usi, TUTTO BENE
+SI CHIUDE
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     1 s  squadre/sala/test_shader_senza_salti.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/sala/test_shader_senza_salti.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nessun continue o while in 224 shader 
+RISULTATO: 1 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_mai_uno_scatto.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 41 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+shader già caldi: 254
+risorse nominate negli script: 274
+  ammesso  res://assets/materials/water_placeholder.tres: solo i segnaposto delle scene di prova (graybox.gd)
+  ammesso  res://scripts/game/enigma_giocattoli_cerchio.gdshader: il segnaposto dei cerchi: nel gioco ci sono i materiali veri
+RISULTATO: 274 risorse controllate, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 641 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 9 verdi, 0 rossi, 6.1 minuti

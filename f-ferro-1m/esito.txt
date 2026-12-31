@@ -1,0 +1,1 @@
+f-ferro-1m: esce 0 in 1008 s, 13.5 GB, 4 immagini, 0 errori di script
