@@ -17,6 +17,8 @@ const RAGGIO := 5.2                 ## la mezzeria della passerella
 const DRITTO := 2.6
 const LARGA := 1.6
 const LUNGA := DRITTO * 2.0 + PI * RAGGIO      ## 21,5 m
+const ASSI := 86                    ## le assi della passerella, e quella che manca
+const ASSE_CHE_MANCA := 61
 const PLATEA_Z := 9.3               ## dove comincia la platea
 const CORSIA_X := 6.9
 const FARO := Vector3(0.9, 0.9, 15.2)
@@ -85,10 +87,11 @@ func costruisci() -> void:
 	_emergenza()
 
 
-## Le due rosse d'emergenza che in un teatro restano sempre accese: una sulla corsia, dalla parte dove si deve andare, una dietro le ultime
-## seggioline (i numeri sono quelli delle rosse della sala). Non toccano la stoffa: sul telo c'è un colore per volta, ed è quello della scena.
+## Le due rosse d'emergenza che in un teatro restano sempre accese: una sulla corsia, dalla parte dove si deve andare, una nel muro di fondo,
+## dietro le ultime seggioline: entrando se ne vedono le spalliere, e dalla passerella chi ci sta seduto è in controluce. I numeri sono quelli
+## delle rosse della sala. Non toccano la stoffa: sul telo c'è un colore per volta, ed è quello della scena.
 func _emergenza() -> void:
-	for q: Array in [["RossaCorsia", Vector3(X, PLATEA + 2.35, 5.9), Vector3.LEFT], ["RossaUltimaFila", Vector3(-X, PLATEA + 2.35, 11.7), Vector3.RIGHT]]:
+	for q: Array in [["RossaCorsia", Vector3(X, PLATEA + 2.35, 5.9), Vector3.LEFT], ["RossaUltimaFila", Vector3(-3.2, PLATEA + 2.35, Z1), Vector3.FORWARD]]:
 		var l := PezziShow.rossa(self, q[0], q[1], q[2], 5.5, 7.0, 1.2)
 		l.light_color = Color(1.0, 0.035, 0.02)
 		Strati.maschera_luce(l, 0xFFFFF & ~TeloOmbre.STRATO_TELO)
@@ -130,14 +133,14 @@ func _muro_con_vano(p: PezziShow, z: float, vx: float, vl: float, vy: float, vh:
 func _passerella() -> void:
 	var p := PezziShow.new()
 	var legno := PezziShow.assi()
-	var n := 86
+	var n := ASSI
 	var passo := LUNGA / n
 	var caso := RandomNumberGenerator.new()
 	caso.seed = 11
 	for i in n:
 		var s := passo * (i + 0.5)
-		if i == 61:
-			continue            # l'asse che manca (la collisione c'è: il piede la passa)
+		if i == ASSE_CHE_MANCA:
+			continue            # (la collisione c'è: il piede la passa)
 		var q := passerella(s)
 		var v := verso(s)
 		var b := Basis(v, Vector3.UP, v.cross(Vector3.UP)).orthonormalized()
@@ -227,6 +230,10 @@ func _fai_lampadine() -> void:
 
 static func posto_lampadina(i: int, n: int) -> Vector3:
 	var s := LUNGA * (i / 2 + 0.5) / (n / 2)
+	# (dove manca l'asse il portalampade restava per aria: sta avvitato su quella prima)
+	var vuoto := LUNGA * (ASSE_CHE_MANCA + 0.5) / ASSI
+	if absf(s - vuoto) < 0.16:
+		s = vuoto - 0.21
 	var lato := 1.0 if i % 2 == 0 else -1.0
 	return passerella(s) + verso(s).cross(Vector3.UP) * lato * (LARGA * 0.5 - 0.07)
 
@@ -471,7 +478,8 @@ func _orchestra() -> void:
 		var a := -1.15 + i * 0.385
 		var q := Vector3(sin(a) * 3.35, 0, 1.2 + cos(a) * 2.35)
 		var b := Basis(Vector3.UP, a) * Basis(Vector3.FORWARD, 0.07 * sin(i * 2.1))
-		p.tubo(q + Vector3(0, FONDO, 0), q + Vector3(0, 0.36, 0), 0.014, nero, 6)
+		# (l'asta arriva dietro il ripiano, a metà: fermandosi sotto gli restava quattro centimetri dietro)
+		p.tubo(q + Vector3(0, FONDO, 0), q + Vector3(0, 0.498, 0), 0.014, nero, 6)
 		p.box(Vector3(0.46, 0.33, 0.012), Transform3D(b * Basis(Vector3.RIGHT, -0.45), q + Vector3(0, 0.50, 0)), nero, &"")
 		p.box(Vector3(0.46, 0.012, 0.06), Transform3D(b, q + Vector3(0, 0.35, 0) + b * Vector3(0, 0, 0.09)), nero, &"")
 	p.chiudi(self, "Leggii")

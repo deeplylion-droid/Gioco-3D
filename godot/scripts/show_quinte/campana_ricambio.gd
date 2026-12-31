@@ -18,6 +18,8 @@ func _ready() -> void:
 		var g := Basis(Vector3.UP, PI * 0.5 * (i % 2))
 		for s: float in [-1.0, 1.0]:
 			p.tubo(g * Vector3(s * 0.011, 0, 0) + Vector3(0, y - 0.026, 0), g * Vector3(s * 0.011, 0, 0) + Vector3(0, y + 0.026, 0), 0.0045, PezziShow.ferro(), 6)
+			# (l'anello si chiude sopra e sotto, e passa dentro quello dopo)
+			p.tubo(g * Vector3(-0.015, 0, 0) + Vector3(0, y + s * 0.026, 0), g * Vector3(0.015, 0, 0) + Vector3(0, y + s * 0.026, 0), 0.0045, PezziShow.ferro(), 6)
 	p.tubo(Vector3(0, -0.002, 0), Vector3(0, -0.03, 0), 0.05, PezziShow.ottone(), 14)
 	# il pomello che regge la campana
 	p.tubo(Vector3(0, -CATENA + 0.035, 0), Vector3(0, -CATENA - 0.055, 0), 0.022, PezziShow.ottone(), 12)

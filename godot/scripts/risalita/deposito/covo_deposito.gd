@@ -376,7 +376,7 @@ func _per_terra() -> void:
 		for k in [0, 1, 2, 0, 2, 3]:
 			st.set_normal(Vector3.UP)
 			st.set_uv(uv[k])
-			st.add_vertex(Vector3(p[0], F + 0.002 + 0.0006 * i, p[1]) + b * (q[k] as Vector3))
+			st.add_vertex(Vector3(p[0], F + 0.001 + 0.0003 * i, p[1]) + b * (q[k] as Vector3))
 	st.generate_tangents()
 	var mi := MeshInstance3D.new()
 	mi.name = "Prove"
