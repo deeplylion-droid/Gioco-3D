@@ -28,6 +28,10 @@ float hash21(vec2 p) {
 	return fract(p.x * p.y);
 }
 
+// (per chi legge i rumori una volta sola, senza calcolare il livello)
+float rum(vec2 p) { return texture(rumore, p).r; }
+float rum2(vec2 p) { return clamp((0.68 * rum(p) + 0.32 * rum(p * 5.3 + 0.37) - 0.5) * 1.9 + 0.5, 0.0, 1.0); }
+
 // rumore fine calcolato: da vicino la texture compressa mostra i suoi quadretti, questo no
 float vrum(vec2 p) {
 	vec2 i = floor(p);
