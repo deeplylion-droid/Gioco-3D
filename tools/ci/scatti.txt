@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52933813710
+sala-a || luce/bilancio.gd | {} zona=sala da_sola=1 viste="5.5,1.7,5.9,7.0,-0.7,0.5;-8.0,1.7,3.2,-9.2,-0.5,-0.5;-8.2,1.7,2.0,-16.2,0.6,2.0" varianti=com disegni=6 attesa=30
+sala-b || luce/bilancio.gd | {} zona=sala da_sola=1 viste="0.9,1.7,13.9,0.2,0.9,12.0;-9.4,1.7,-9.2,-12.8,0.2,-9.2;-8.6,1.7,-13.4,-10.5,0.8,-17.5" varianti=com disegni=6 attesa=30
+buia-a || luce/bilancio.gd | {} zona=buia da_sola=1 viste="-9.5,1.7,9.0,4.0,1.2,-12.0;-17.2,1.7,7.0,-14.0,1.2,-10.0;-17.0,1.7,0.0,-13.6,0.6,-9.0;5.5,1.7,5.9,7.0,-0.7,0.5" varianti=com disegni=6 attesa=30
+buia-b || luce/bilancio.gd | {} zona=buia da_sola=1 viste="-16.2,1.7,-5.6,-13.6,-0.6,-8.0;-8.0,1.7,3.2,-9.2,-0.5,-0.5;0.9,1.7,13.9,0.2,0.9,12.0;-8.6,1.7,-13.4,-10.5,0.8,-17.5" varianti=com disegni=6 attesa=30
+pozze || luce/bilancio.gd | {} zona=pozze varianti=com disegni=6 attesa=30
+vasca || collaudo/scatti_punti.gd | {} zona=vasca vicino=1 solo=v1_03_a,v2_03_a,v4_03_a
