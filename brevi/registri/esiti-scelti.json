@@ -1,0 +1,249 @@
+[
+ {
+  "nome": "Test del menu (titolo, caricamento, pausa)",
+  "id": "696dfae73b",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 10.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)",
+  "id": "2dd148343c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 14.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)",
+  "id": "80ec27d609",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 2.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'avvio sicuro (dopo una chiusura di colpo il titolo propone qualità bassa e l'altro driver; senza, niente)",
+  "id": "5cd7976990",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 3.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle opzioni dalla pausa nel gioco (sala principale e torre; tutte le schede, appena arrivati e dopo una morte) — test_menu_pausa_zone --partenza=inizio",
+  "id": "2bc342ecbe",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 66.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle opzioni dalla pausa nel gioco (sala principale e torre; tutte le schede, appena arrivati e dopo una morte) — test_menu_pausa_zone --partenza=torre",
+  "id": "c112036dfd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 27.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della qualità automatica (al primo avvio sceglie il preset più alto che resta fluido; una scelta a mano resta del giocatore)",
+  "id": "f26505bffc",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del primo ingresso nella sala col profilo nuovo (dalla schermata di caricamento vera la qualità automatica parte e lo schermo si schiarisce)",
+  "id": "77e487efa6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 12.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della scena di morte breve (dalla seconda morte allo stesso checkpoint dura 1,1 s)",
+  "id": "b7dd44bef5",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 1.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La chiusura di netto del gioco esportato: tutto già sul disco, e all'avvio dopo non risulta chiuso male",
+  "id": "48797801f8",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 9.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'uscita dal gioco con un caricamento nel thread in corso",
+  "id": "528da10eab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 35.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei compiti del tunnel ad alta priorità (non tengono il posto a bassa priorità del pool; un caricamento nel thread non aspetta la loro fila; limite di tempo)",
+  "id": "4645089daf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 15.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I contatori della partita e il riepilogo di fine capitolo (tempo, morti, Polaroid; morte, Continua, partita nuova, ritorno al titolo)",
+  "id": "2ab760a959",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 3.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del menu di prova nascosto (partenze da F9 nel titolo)",
+  "id": "7e8ec52253",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 160.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 155.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Caricamenti nel thread: mai più di Game.insieme scene per volta (il pool resta libero di compilare gli shader)",
+  "id": "7e917b2361",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 3.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)",
+  "id": "54d2a2433d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 28.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Dal caricamento alla sala mai uno schermo nero e fermo: la schermata resta davanti, la sala entra col 3D spento",
+  "id": "1aef0e047d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 10.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo",
+  "id": "40ba060c6c",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 12.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)",
+  "id": "b8b1616a9e",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 12.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I file che leggono i campioni del riscaldamento si chiedono tutti prima ai thread",
+  "id": "acd3c44a81",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 4.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La stiva leggera (il raccordo a richiesta, la porta che lo aspetta, ogni ripartenza)",
+  "id": "b3f58a7050",
+  "da": "tools/ci/elenco/tecnici.toml",
+  "secondi": 39.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_innesti_racconto.gd",
+  "id": "eba13cf9c0",
+  "da": "godot/tests/squadre/racconto/test_innesti_racconto.gd",
+  "secondi": 12.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti",
+  "id": "0ed2fa1f71",
+  "da": "godot/tests/squadre/tecnica/test_conti.gd",
+  "secondi": 18.3,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO fiume: luci 76, tetto 75 (0.6.1: 47). Si toglie qualcosa, o il tetto si decide in docs/visione/bilanci/fiume.json"
+  ]
+ },
+ {
+  "nome": "Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una",
+  "id": "3db18b26c2",
+  "da": "godot/tests/squadre/tecnica/test_innesti.gd",
+  "secondi": 15.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 18.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Script e scene chiesti insieme ai thread non si fermano a vicenda (12 thread nel pool)",
+  "id": "c3a795f292",
+  "da": "godot/tests/squadre/tecnica/test_script_nei_thread.gd",
+  "secondi": 3.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

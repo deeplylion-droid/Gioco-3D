@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://addons/grafica/tempesta.gd:98)
+ERROR: Initializing already initialized RID
+   at: get_or_null (./core/templates/rid_owner.h:236)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://addons/grafica/tempesta.gd:98)
+ERROR: Parameter "mem" is null.
+   at: initialize_rid (./core/templates/rid_owner.h:284)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://addons/grafica/tempesta.gd:98)
+ERROR: Parameter "shader" is null.
+   at: shader_set_code (servers/rendering/dummy/storage/material_storage.cpp:163)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://addons/grafica/tempesta.gd:98)
+PARTITA f9 abisso: premuto dopo 1516 ms, si gioca dopo 11595 ms; in sottofondo ancora 0 ms, fotogramma più lungo 13 ms; morto, si rigioca dopo 3673 ms, in sottofondo ancora 0 ms, fotogramma più lungo 15 ms
+SI CHIUDE
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

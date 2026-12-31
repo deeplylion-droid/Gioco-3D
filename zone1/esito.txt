@@ -1,0 +1,4 @@
+zone1: esce 1 in 559 s
+   ::group::ROSSO    22 s  Test della risalita caricata più tardi (memoria)
+   TEST: 27 verdi, 1 rossi, 9.3 minuti
+   ROSSO Test della risalita caricata più tardi (memoria)

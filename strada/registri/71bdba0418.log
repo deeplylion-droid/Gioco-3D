@@ -1,0 +1,72 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 1: dal risveglio alla sala pompe
+  · checkpoint Interni/Gioco/CheckpointRisveglio, a 0:17
+  ok    si gioca, in (4.8, 0.0, 39.6) (9 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+Gli interni
+  · checkpoint Interni/Gioco/CheckpointIngressoSpogliatoi, a 0:20
+  ok    dal corridoio del risveglio agli spogliatoi
+  · checkpoint Interni/Gioco/CheckpointStanzino, a 0:22
+  ok    dentro lo stanzino
+  ok    nello stanzino si prende lo zaino-pompa (in (3.61, 0.0, 32.47), la mano su <null>)
+  · checkpoint Interni/Gioco/CheckpointLavapiedi, a 0:26
+  ok    al lavapiedi
+  ok    la tanica si riempie dal lavapiedi (20.0 l)
+  · checkpoint Interni/Gioco/CheckpointTornello, a 0:29
+  ok    davanti al tornello
+  ok    il getto dal vetro rotto preme il pulsante del tornello
+  ok    oltre il tornello
+  · checkpoint Interni/Gioco/CheckpointSaracinesca, a 0:30
+  ok    la turbina alza la saracinesca
+  · checkpoint Gioco/CheckpointIngresso, a 0:37
+  ok    in piedi sotto la saracinesca, che è salita tutta
+  · checkpoint Gioco/CheckpointStatua, a 0:38
+  ok    nella sala, fino alla statua
+La sala: la piscina a onde
+  ok    al bordo della piscina
+  · checkpoint Piscina/CheckpointPozzaVuota, a 1:09
+  ok    la piscina si svuota aspirando dal bordo e buttando fuori (4 pieni, restano 16.3 l nella tanica)
+  ok    giù nella piscina vuota
+  (scorciatoia: i tre giocattoli sui loro cerchi: test_enigma_giocattoli)
+  ok    coi piatti scesi il pulsante della botola si accende
+  ok    davanti al pulsante
+  ok    il getto preme il pulsante
+  ok    e il portello si apre
+  ok    intorno al buco, dal lato della scala
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointPozzo, a 1:21
+  ok    giù per la scala del pozzo (y -9.05)
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointSalaPompe, a 1:32
+  ok    la camera delle onde e il tunnel fino alla sala pompe
+La sala pompe
+  ok    alla vasca di raccolta, 1
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 1
+  ok    la turbina 1 avvia la sua pompa
+  ok    alla vasca di raccolta, 2
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 2
+  ok    la turbina 2 avvia la sua pompa
+  ok    alla vasca di raccolta, 3
+  ok    la tanica si riempie (18.0 l)
+  ok    alla turbina 3
+  ok    la turbina 3 avvia la sua pompa
+  ok    alla vasca di raccolta, 4
+  ok    la tanica si riempie (18.1 l)
+  ok    davanti alla leva dietro la grata
+  ok    il getto tira giù la leva grande
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] prendi (res://addons/grafica/fosfene.gd:67)
+  ok    il risveglio: il lampo, il buio, la porta si sblocca
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointRisveglio, a 2:22
+  ok    e il gioco salva
+  ok    sul disco c'è il salvataggio (Tecnici/Logica/Checkpoint/CheckpointRisveglio, ordine 70.0)
+
+Checkpoint: CheckpointRisveglio, CheckpointIngressoSpogliatoi, CheckpointStanzino, CheckpointLavapiedi, CheckpointTornello, CheckpointSaracinesca, CheckpointIngresso, CheckpointStatua, CheckpointPozzaVuota, CheckpointPozzo, CheckpointSalaPompe, CheckpointRisveglio
+Scorciatoie: 1. Morti: 0. Tempo di gioco: 2:22
+RISULTATO: 42 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde

@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] _effetto (res://scripts/spot/lettore_spot.gd:212)
+       [1] _ready (res://scripts/spot/lettore_spot.gd:78)
+       [2] avvia (res://scripts/spot/lettore_spot.gd:68)
+       [3] _avvia_nuova_partita (res://scripts/ui/menu/menu_principale.gd:346)
+       [4] a_schermo_nero (res://scripts/ui/menu/precarica_sala.gd:158)
+       [5] aspetta_le_prime (res://scripts/ui/menu/precarica_sala.gd:151)
+PARTITA corsa -: premuto dopo 0 ms, si gioca dopo 6071 ms; in sottofondo ancora 0 ms, fotogramma più lungo 46 ms; di corsa nella sala pompe in 8856 ms, fotogramma più lungo 46 ms, in sottofondo niente
+SI CHIUDE
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

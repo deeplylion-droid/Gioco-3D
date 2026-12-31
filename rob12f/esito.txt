@@ -1,0 +1,9 @@
+rob12f: esce 0 in 681 s
+   TEST: si gioca dopo 10433 ms (mediana), 12049 ms il peggiore; fotogramma più lungo 142 ms
+   TEST: morti, si rigioca dopo 3656 ms (mediana), 4804 ms il peggiore
+   TEST: 16 partite «f9» su 16 arrivate con 12 thread, 0 falliti
+   TEST: si gioca dopo 6132 ms (mediana), 6228 ms il peggiore; fotogramma più lungo 47 ms
+   TEST: 12 partite «corsa» su 12 arrivate con 12 thread, 0 falliti
+   TEST: si gioca dopo 6471 ms (mediana), 6511 ms il peggiore; fotogramma più lungo 46 ms
+   TEST: 4 partite «corsa» su 4 arrivate con 4 thread, 0 falliti
+   TEST: 3 verdi, 0 rossi, 11.4 minuti

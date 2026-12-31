@@ -1,0 +1,19 @@
+  ok  1: continua sala_pompe: premuto dopo 0 ms, si gioca dopo 7680 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 1323 ms, in sottofondo ancora 0 ms, fotogramma più lungo 35 ms
+  ok  2: continua risalita: premuto dopo 0 ms, si gioca dopo 11090 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 4625 ms, in sottofondo ancora 0 ms, fotogramma più lungo 68 ms
+  ok  3: continua rapide: premuto dopo 3244 ms, si gioca dopo 9502 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 4596 ms, in sottofondo ancora 0 ms, fotogramma più lungo 72 ms
+  ok  4: continua fiume: premuto dopo 0 ms, si gioca dopo 10885 ms; in sottofondo ancora 0 ms, fotogramma più lungo 11 ms; morto, si rigioca dopo 4136 ms, in sottofondo ancora 0 ms, fotogramma più lungo 57 ms
+  ok  5: continua pozze: premuto dopo 0 ms, si gioca dopo 10145 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 3955 ms, in sottofondo ancora 0 ms, fotogramma più lungo 94 ms
+  ok  6: continua camerini: premuto dopo 3806 ms, si gioca dopo 8641 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 4205 ms, in sottofondo ancora 0 ms, fotogramma più lungo 68 ms
+  ok  7: continua passerella: premuto dopo 0 ms, si gioca dopo 9605 ms; in sottofondo ancora 0 ms, fotogramma più lungo 50 ms; morto, si rigioca dopo 2277 ms, in sottofondo ancora 200 ms, fotogramma più lungo 107 ms
+  ok  8: continua vasca_show: premuto dopo 0 ms, si gioca dopo 9951 ms; in sottofondo ancora 0 ms, fotogramma più lungo 53 ms; morto, si rigioca dopo 2586 ms, in sottofondo ancora 112 ms, fotogramma più lungo 124 ms
+  ok  9: continua deposito: premuto dopo 714 ms, si gioca dopo 8488 ms; in sottofondo ancora 0 ms, fotogramma più lungo 14 ms; morto, si rigioca dopo 2104 ms, in sottofondo ancora 0 ms, fotogramma più lungo 49 ms
+  ok  10: continua sala_buio: premuto dopo 0 ms, si gioca dopo 8681 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 2084 ms, in sottofondo ancora 0 ms, fotogramma più lungo 97 ms
+  ok  11: continua torre: premuto dopo 0 ms, si gioca dopo 8909 ms; in sottofondo ancora 0 ms, fotogramma più lungo 33 ms; morto, si rigioca dopo 3970 ms, in sottofondo ancora 0 ms, fotogramma più lungo 136 ms
+  ok  12: continua inseguimento: premuto dopo 221 ms, si gioca dopo 8839 ms; in sottofondo ancora 0 ms, fotogramma più lungo 27 ms; morto, si rigioca dopo 3993 ms, in sottofondo ancora 0 ms, fotogramma più lungo 144 ms
+  ok  13: continua tunnel: premuto dopo 0 ms, si gioca dopo 10860 ms; in sottofondo ancora 0 ms, fotogramma più lungo 12 ms; morto, si rigioca dopo 3458 ms, in sottofondo ancora 0 ms, fotogramma più lungo 16 ms
+  ok  14: continua stazione: premuto dopo 0 ms, si gioca dopo 10875 ms; in sottofondo ancora 0 ms, fotogramma più lungo 12 ms; morto, si rigioca dopo 3490 ms, in sottofondo ancora 0 ms, fotogramma più lungo 21 ms
+  ok  15: continua abisso: premuto dopo 1516 ms, si gioca dopo 10610 ms; in sottofondo ancora 0 ms, fotogramma più lungo 14 ms; morto, si rigioca dopo 3527 ms, in sottofondo ancora 0 ms, fotogramma più lungo 17 ms
+  ok  16: continua portello: premuto dopo 0 ms, si gioca dopo 10772 ms; in sottofondo ancora 0 ms, fotogramma più lungo 11 ms; morto, si rigioca dopo 3309 ms, in sottofondo ancora 0 ms, fotogramma più lungo 12 ms
+TEST: si gioca dopo 9951 ms (mediana), 11090 ms il peggiore; fotogramma più lungo 144 ms
+TEST: morti, si rigioca dopo 3527 ms (mediana), 4625 ms il peggiore
+TEST: 16 partite «continua» su 16 arrivate con 16 thread, 0 falliti

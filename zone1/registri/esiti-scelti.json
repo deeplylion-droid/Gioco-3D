@@ -1,0 +1,258 @@
+[
+ {
+  "nome": "Il Regista (vista, silenzio, permessi, zone, punti, pose, memoria) e gli ordini dei checkpoint coi salvataggi della 0.6.1 — test_ordini",
+  "id": "55e2e444b6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della tappa 7 (il ritorno al buio)",
+  "id": "fe5694acb7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 19.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test di lei sotto le pozze sulla strada vera (dalla partenza F9 del fiume con la sala intera, checkpoint 14, uscita dimostrativa, presa e morte vera, ripartenza con le pozze piene e lei che dorme)",
+  "id": "4fb19a48c9",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 38.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle stanze della risalita chieste subito col thread ancora in corso (si aspetta a fotogrammi, nessuna load_threaded_get prima della fine; poi la ripartenza)",
+  "id": "a2ba62e4e0",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 22.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del fiume lento del gioco",
+  "id": "0472387633",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 18.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'infermeria del gioco",
+  "id": "352381fa0e",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 8.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della strada nuova della risalita",
+  "id": "e6708779bc",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 22.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della risalita caricata più tardi (memoria)",
+  "id": "f5905139bf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 21.9,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FAIL gli shader delle stanze ci sono già dall'avvio (nuovi 1: [\"\"]; rifai i campioni con tests/aggiorna_risorse_risalita.gd)"
+  ]
+ },
+ {
+  "nome": "Test della stanza delle pozze tolta mentre lei posa per il riscaldamento (niente errori coi nodi già liberati)",
+  "id": "b3f922b497",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Inviti a parole nelle zone vere (ogni oggetto da usare scrive cosa fa, e c'è anche in inglese)",
+  "id": "f09e5202a4",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 18.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lei: la conta montata nel deposito dei premi",
+  "id": "fe9d913ea1",
+  "da": "tools/ci/elenco/jilly_mente.toml",
+  "secondi": 3.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: gli eventi delle altre zone",
+  "id": "062fdf941c",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 10.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: bussa col tuo ritmo",
+  "id": "a202710700",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 15.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Fai finta di dormire, nella Galleria della nanna",
+  "id": "3affdeceba",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 12.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La parete degli agnellini nel deposito vero: niente attraversa una testa, e il buco si apre sempre",
+  "id": "6eaf5ff85c",
+  "da": "godot/tests/squadre/bambini_squalo/test_parete_deposito.gd",
+  "secondi": 2.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Camerini, teatro, deposito, vasca dello show, retro della giostra: le lampade seguono le regole del gioco di prima",
+  "id": "13a2643d38",
+  "da": "godot/tests/squadre/scena/test_luci_scena.gd",
+  "secondi": 63.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_montato.gd",
+  "id": "54b95820a3",
+  "da": "godot/tests/squadre/show-vasca/test_show_montato.gd",
+  "secondi": 24.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_vasca.gd",
+  "id": "9ee6d3031f",
+  "da": "godot/tests/squadre/show-vasca/test_show_vasca.gd",
+  "secondi": 51.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lo show a piedi, dalla porta degli artisti al magazzino",
+  "id": "3bb9ca967d",
+  "da": "godot/tests/squadre/show_quinte/test_giro_show.gd",
+  "secondi": 63.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_costruzione.gd",
+  "id": "7e11ae9546",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_costruzione.gd",
+  "secondi": 3.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_ripartenza.gd",
+  "id": "f349e9b585",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_ripartenza.gd",
+  "secondi": 10.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_fossa.gd",
+  "id": "41ae36e467",
+  "da": "godot/tests/squadre/show_quinte/test_show_fossa.gd",
+  "secondi": 13.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_paure.gd",
+  "id": "f3c5538cba",
+  "da": "godot/tests/squadre/show_quinte/test_show_paure.gd",
+  "secondi": 5.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_traversate.gd",
+  "id": "9c37482c23",
+  "da": "godot/tests/squadre/show_quinte/test_show_traversate.gd",
+  "secondi": 15.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_zona_quinte.gd",
+  "id": "ad600dc9a9",
+  "da": "godot/tests/squadre/show_quinte/test_zona_quinte.gd",
+  "secondi": 7.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il deposito dei premi a piedi: furto, scivolo, anello, montacarichi, ripartenze",
+  "id": "b650ea64c7",
+  "da": "godot/tests/squadre/tecnici/test_deposito.gd",
+  "secondi": 32.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Nessuno resta chiuso alla serranda: salvataggi di prima, partenze di prova, deposito che non arriva; la presa nel deposito",
+  "id": "8c459b3bf4",
+  "da": "godot/tests/squadre/tecnici/test_serranda_mai_chiusa.gd",
+  "secondi": 34.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I due vani del deposito: chiusi quando di là non c'è niente, aperti quando il deposito c'è",
+  "id": "25c195000a",
+  "da": "godot/tests/squadre/tecnici/test_vani_chiusi.gd",
+  "secondi": 9.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

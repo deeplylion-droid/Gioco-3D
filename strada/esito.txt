@@ -1,0 +1,2 @@
+strada: esce 0 in 763 s
+   TEST: 6 verdi, 0 rossi, 12.7 minuti

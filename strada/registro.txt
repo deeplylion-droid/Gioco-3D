@@ -1,0 +1,854 @@
+::group::verde   103 s  Test della strada del capitolo col controller vero (dal risveglio alla torre, porta per porta)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    dopo il risveglio nel corridoio si gioca ((4.8, 0.0, 39.6))
+Gli interni: corridoio, spogliatoi, lo stanzino del bagnino con lo zaino
+  ok    dal corridoio del risveglio agli spogliatoi
+  ok    dagli spogliatoi dentro lo stanzino
+  ok    nello stanzino si prende lo zaino-pompa (in (3.54, 0.0, 32.47), la mano su <null>)
+  ok    dallo stanzino al lavapiedi, fino al tornello
+  (scorciatoia: il tornello sbloccato col getto, lo prova test_interni)
+  ok    il tornello
+  (scorciatoia: la saracinesca aperta con la turbina, lo prova test_interni)
+  ok    sotto la saracinesca, nella sala, fino alla statua
+La sala: la piscina a onde e il pozzo
+  (scorciatoia: la piscina vuota e il portello aperto, la tappa 5 la prova test_tappe56)
+  ok    giù per la scala del pozzo fino alla camera delle onde (y -9.05)
+  ok    la camera delle onde: le paratie si aprono al passaggio, il tunnel fino alla sala pompe
+La sala pompe, il risveglio e il raccordo
+  (scorciatoia: le pompe avviate e la leva tirata, li prova test_tappe56)
+  ok    nella sala pompe fino alla porta del ponte inferiore
+  ok    col maniglione la porta del ponte si apre (attesa 0.0 s)
+  ok    dalla porta del ponte su per le due rampe del raccordo
+  ok    la porta tiepida di L1 si apre sulle rapide
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 10 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    tutte le rapide a piedi, dagli scogli al giro ({ "pedana": 4.68333333333333, "scogli": 9.93333333333333, "traghetto": 34.8, "cengia": 43.05, "gola": 50.1, "giro": 110.733333333333, "porta T": 113.85 })
+  ok    fuori sul pianerottolo T
+  ok    il corridoio C2 fino alla porta di servizio
+La Risalita: la scala verso il fiume, il capannone, la barca, l'infermeria, la scala di servizio
+  ok    dalla porta di servizio giù per la scala fino al capannone
+  ok    le stanze della Risalita sono caricate (nel thread, dalla sala pompe)
+  ok    nel capannone fino all'imbarco
+  (scorciatoia: le paratie girate per il giro giusto, lo prova test_risalita)
+  ok    in barca fino all'approdo, giù sulla banchina ((-35.8, -5.399141, 53.8))
+  (scorciatoia: il pulsantone dell'infermeria colpito col getto, la porta nord si apre; lo prova test_infermeria_gioco)
+  ok    il labirinto dei cieli, dalla scala dell'approdo a quella della porta
+  ok    dall'approdo, porta di servizio, zona del personale, infermeria, porta nord
+  ok    nella stanza delle pozze, sulla passerella fino alla porta stagna
+  (scorciatoia: l'enigma risolto, con le pozze dei colori giusti vuote e la porta stagna aperta; lo prova test_pozze)
+  ok    su per la scala di servizio fino alla porta di C3
+C3, il magazzino, la serranda, la sala
+  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)
+  ok    da C3 al magazzino dei gonfiabili
+  ok    il deposito si costruisce mentre si gioca
+  ok    fino al lettore
+  ok    l'agnellino ruba la tessera davanti al lettore
+  ok    sparisce nella bocca dello scivolo, che resta aperta
+  ok    fino alla bocca dello scivolo
+  ok    giù per lo scivolo dei pacchi, in piedi nel deposito ((-24.67, -4.6, 28.8))
+  ok    il canyon e la sala fino alla parete dei premi
+  ok    fra i peluche si trova lui guardandolo: scappa e la tenda cade
+  ok    nel covo
+  ok    un getto sulla paletta e la cassetta scende
+  ok    in fondo alla rulliera
+  ok    la tessera ripresa con E
+  ok    mentre lei conta, fino all'argano
+  ok    col tasto giù le mani prendono la ruota
+  ok    l'argano fa scendere il montacarichi (manca 0.58)
+  ok    dietro il riparo
+  ok    di nuovo all'argano
+  ok    col tasto giù le mani prendono la ruota
+  ok    il montacarichi è giù e dietro il riparo lei non ti trova
+  ok    fino al montacarichi
+  ok    il montacarichi porta su (y 0.00)
+  ok    dal montacarichi al lettore
+  ok    la tessera nel lettore col tasto E: verde
+  ok    la serranda si apre del tutto dopo la tessera
+  ok    sotto la serranda, nella sala
+La sala al buio: l'area bimbi, la spiaggia, il portone della torre
+  (scorciatoia: lei già tuffata nella fossa, la tappa 8 la prova test_tappa8)
+  ok    dalla serranda lungo la scia fino all'area bimbi
+  (scorciatoia: l'enigma degli acquari risolto, il portone si apre; lo prova test_acquari)
+  ok    dall'area bimbi lungo la spiaggia fino al portone
+  ok    il portone è aperto e dietro c'è la sala della torre
+  ok    attraverso il portone, sulla passerella della torre
+  ok    si entra nella sala della torre
+I checkpoint lungo la strada: CheckpointRisveglio, CheckpointIngressoSpogliatoi, CheckpointStanzino, CheckpointLavapiedi, CheckpointTornello, CheckpointSaracinesca, CheckpointIngresso, CheckpointStatua, CheckpointPozzaVuota, CheckpointPozzo, CheckpointSalaPompe, CheckpointRisveglio, CheckpointT7Inizio, Ripartenza81, Ripartenza82, Ripartenza83, Ripartenza84, Ripartenza85, Ripartenza86, Ripartenza87, CheckpointRaccordo, CheckpointIngresso, CheckpointApprodo, DopoLuce, CheckpointIngresso, CheckpointMagazzino, CheckpointCanyon, CheckpointPremi, CheckpointCovo, CheckpointTessera, CheckpointSerranda, CheckpointAreaBimbi, CheckpointSpiaggiaBuio, CheckpointTorre, Checkpoint_portone
+  ok    checkpoint CheckpointRisveglio
+  ok    checkpoint CheckpointRaccordo
+  ok    checkpoint CheckpointIngresso
+  ok    checkpoint CheckpointApprodo
+  ok    checkpoint CheckpointMagazzino
+  ok    checkpoint CheckpointSerranda
+  ok    checkpoint CheckpointAreaBimbi
+  ok    checkpoint CheckpointTorre
+
+RISULTATO: 63 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    46 s  test_strada_080, tratto 1: dal risveglio alla sala pompe, col giocatore vero e tutto acceso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd tratto=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 1: dal risveglio alla sala pompe
+  · checkpoint Interni/Gioco/CheckpointRisveglio, a 0:17
+  ok    si gioca, in (4.8, 0.0, 39.6) (9 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+Gli interni
+  · checkpoint Interni/Gioco/CheckpointIngressoSpogliatoi, a 0:20
+  ok    dal corridoio del risveglio agli spogliatoi
+  · checkpoint Interni/Gioco/CheckpointStanzino, a 0:22
+  ok    dentro lo stanzino
+  ok    nello stanzino si prende lo zaino-pompa (in (3.61, 0.0, 32.47), la mano su <null>)
+  · checkpoint Interni/Gioco/CheckpointLavapiedi, a 0:26
+  ok    al lavapiedi
+  ok    la tanica si riempie dal lavapiedi (20.0 l)
+  · checkpoint Interni/Gioco/CheckpointTornello, a 0:29
+  ok    davanti al tornello
+  ok    il getto dal vetro rotto preme il pulsante del tornello
+  ok    oltre il tornello
+  · checkpoint Interni/Gioco/CheckpointSaracinesca, a 0:30
+  ok    la turbina alza la saracinesca
+  · checkpoint Gioco/CheckpointIngresso, a 0:37
+  ok    in piedi sotto la saracinesca, che è salita tutta
+  · checkpoint Gioco/CheckpointStatua, a 0:38
+  ok    nella sala, fino alla statua
+La sala: la piscina a onde
+  ok    al bordo della piscina
+  · checkpoint Piscina/CheckpointPozzaVuota, a 1:09
+  ok    la piscina si svuota aspirando dal bordo e buttando fuori (4 pieni, restano 16.3 l nella tanica)
+  ok    giù nella piscina vuota
+  (scorciatoia: i tre giocattoli sui loro cerchi: test_enigma_giocattoli)
+  ok    coi piatti scesi il pulsante della botola si accende
+  ok    davanti al pulsante
+  ok    il getto preme il pulsante
+  ok    e il portello si apre
+  ok    intorno al buco, dal lato della scala
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointPozzo, a 1:21
+  ok    giù per la scala del pozzo (y -9.05)
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointSalaPompe, a 1:32
+  ok    la camera delle onde e il tunnel fino alla sala pompe
+La sala pompe
+  ok    alla vasca di raccolta, 1
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 1
+  ok    la turbina 1 avvia la sua pompa
+  ok    alla vasca di raccolta, 2
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 2
+  ok    la turbina 2 avvia la sua pompa
+  ok    alla vasca di raccolta, 3
+  ok    la tanica si riempie (18.0 l)
+  ok    alla turbina 3
+  ok    la turbina 3 avvia la sua pompa
+  ok    alla vasca di raccolta, 4
+  ok    la tanica si riempie (18.1 l)
+  ok    davanti alla leva dietro la grata
+  ok    il getto tira giù la leva grande
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] prendi (res://addons/grafica/fosfene.gd:67)
+  ok    il risveglio: il lampo, il buio, la porta si sblocca
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointRisveglio, a 2:22
+  ok    e il gioco salva
+  ok    sul disco c'è il salvataggio (Tecnici/Logica/Checkpoint/CheckpointRisveglio, ordine 70.0)
+
+Checkpoint: CheckpointRisveglio, CheckpointIngressoSpogliatoi, CheckpointStanzino, CheckpointLavapiedi, CheckpointTornello, CheckpointSaracinesca, CheckpointIngresso, CheckpointStatua, CheckpointPozzaVuota, CheckpointPozzo, CheckpointSalaPompe, CheckpointRisveglio
+Scorciatoie: 1. Morti: 0. Tempo di gioco: 2:22
+RISULTATO: 42 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde   126 s  test_strada_080, tratto 2: le rapide, il fiume, il labirinto, l'infermeria, le pozze, col giocatore vero e tutto acceso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd tratto=2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 2: le rapide, il fiume, il labirinto, l'infermeria, le pozze
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 43 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    si gioca, in (-1.4, -9.05, 46.06) (6 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+Dalla sala pompe al raccordo
+  ok    alla porta del ponte
+  ok    col maniglione la porta si apre
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio, a 2:26
+  ok    su per le due rampe del raccordo
+  ok    la porta tiepida si apre sulle rapide
+Le rapide
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza81, a 2:32
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza82, a 2:34
+  ok    dalla porta alla pedana
+  ok    la lezione della riga del sale
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza83, a 3:28
+  ok    gli scogli fino a R5
+  ok    lei spinge il gommone fino allo scoglio
+  ok    sul gommone
+  ok    e porta di là
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza84, a 3:47
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 11 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza85, a 3:54
+  ok    dal gommone al bivio, la cengia
+  ok    la gola fino in fondo
+  (gola: le pozze chiuse sono 0)
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza86, a 4:01
+  ok    cade il sole e ci si ritrova seduti sul gommone giallo
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza87, a 5:00
+  ok    il gorgo e il nastro portano in cima
+  ok    si slaccia la cintura con E
+  ok    sulla terrazza fino alla porta
+  ok    la porta della terrazza si apre sul raccordo
+Il corridoio C2 e la scala del fiume
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointRaccordo, a 5:05
+  ok    dalla terrazza alla porta di servizio
+  ok    giù per la scala fino al capannone
+  ok    il fiume è caricato
+Il fiume lento, con lo squalo
+  · checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso, a 5:15
+  ok    nel capannone, accanto al bagnino in coda, fino all'imbarco
+  ok    si sale sulla ciambella con E
+  · checkpoint Risalita/Fiume/Checkpoint/CheckpointApprodo, a 7:31
+  ok    in ciambella fino all'approdo (tratti ["Imbarco", "Giusto1", "Giusto2", "Uscita"], morsi 0, acqua 20 l)
+  ok    il labirinto dei cieli
+L'infermeria
+  ok    per la porta del personale, dentro l'infermeria
+  · checkpoint Risalita/Infermeria/Checkpoint/DopoLuce, a 7:56
+  ok    il getto sull'interruttore: torna la luce (restano 19.2 l)
+  ok    allo schedario
+  ok    il cassetto con l'adesivo rosa
+  · checkpoint Risalita/Infermeria/Checkpoint/DopoRadiografia, a 7:58
+  ok    la radiografia
+  ok    al negatoscopio
+  · checkpoint Risalita/Infermeria/Checkpoint/DopoNegatoscopio, a 7:59
+  ok    la radiografia appoggiata: si contano i puntini
+  ok    alla cassaforte
+  ok    le rotelle su [4, 1, 7] aprono la cassaforte
+  ok    la tessera
+  ok    la porta nord si spalanca
+La stanza delle pozze
+  ok    alla porta nord
+  · checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, a 8:10
+  ok    nella stanza delle pozze
+  ok    davanti a una pozza turchese
+  ok    le pozze turchese si svuotano
+  ok    davanti a una pozza viola
+  ok    le pozze viola si svuotano
+  ok    davanti a una pozza arancione
+  · checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointRisolto, a 8:23
+  ok    le pozze arancione si svuotano
+  ok    i tre colori giusti: la porta stagna si apre
+  ok    intorno alle pozze fino alla porta stagna
+  ok    su per la scala di servizio fino a C3
+La porta degli artisti
+  ok    davanti alla porta
+  ok    le quinte si caricano
+  · checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointPorta, a 8:40
+  ok    nei camerini
+  ok    e il gioco salva dietro la porta
+  ok    sul disco c'è il salvataggio (Risalita/ZonaQuinte/QuinteShow/CheckpointPorta, ordine 151.0)
+
+Checkpoint: CheckpointT7Inizio, Ripartenza81, Ripartenza82, Ripartenza83, Ripartenza84, Ripartenza85, Ripartenza86, Ripartenza87, CheckpointRaccordo, CheckpointIngresso, CheckpointApprodo, DopoLuce, DopoRadiografia, DopoNegatoscopio, CheckpointIngresso, CheckpointRisolto, CheckpointPorta
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 8:40
+RISULTATO: 53 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   187 s  test_strada_080, tratto 3: i camerini, lo show, il deposito, la serranda, col giocatore vero e tutto acceso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd tratto=3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 3: i camerini, lo show, il deposito, la serranda
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    si gioca, in (-18.6, 0.02, 40.4) (6 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+I camerini e la tana
+  · checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointTana, a 8:51
+  ok    i camerini, i costumi, la tana, fino alla platea del teatro d'ombre
+Il teatro d'ombre
+  ok    alla sedia da grandi
+  ok    ci si siede e lo spettacolo d'ombre comincia
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@919" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@919" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:402)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:402)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@919" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    lo spettacolo finisce
+  ok    in piedi e avanti dalla sedia
+  ok    alla corsia
+  · checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoA, a 10:57
+  ok    su per la corsia fino alla passerella
+  ok    sul primo segno, nella luce
+  ok    la luce si spegne
+  ok    al segno 2 prima di lei
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@919" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    la luce si spegne
+  · checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoC, a 11:35
+  ok    al segno 3 prima di lei
+  ok    la sfilata
+  ok    poi il faro tradisce
+  · checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointPalco, a 11:52
+  ok    sul palco, vivo
+  ok    al centro del palco
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@4355" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    i cartoni scendono e resta la boa
+  (acqua nella tanica: 4.2 l)
+  ok    il getto sulla boa: dietro la stoffa c'è lei, e il nodo cede
+  ok    il sipario si apre
+  ok    dietro il telo e su per la scala delle orme
+  ok    la vasca dello show è pronta dietro la porta
+  ok    nella tribuna
+La vasca dello show
+  ok    al posto vuoto fra i cartoni
+  ok    ci si siede e lo spettacolo delle quattro comincia
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@4355" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@4355" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    lo spettacolo finisce
+  ok    giù al bordo della vasca
+  ok    si beve dal ciglio della vasca (19.2 l)
+  ok    sul grigliato, di fronte alla cassa
+  ok    il getto accende la cassa A
+  ok    la musica la porta via e i due gommoni tornano ai loro anelli
+  ok    salto sul gommone 1
+  ok    sul gommone 2
+  ok    sull'isola
+  ok    l'argano apre il sipario
+  ok    la scena dell'argano finisce
+  ok    il disco alza la grata
+  ok    la cassa B
+  ok    lei va nel bacino
+  ok    il disco ce la chiude dentro
+  ok    sul gommone 3
+  ok    sul gommone 4
+  ok    sul palco
+  ok    e il gioco salva sul palco
+  ok    dietro il pozzo delle campane
+  ok    si beve dal pozzo (19.0 l)
+  ok    lei piega la grata, arriva al pozzo e canta le prime due note
+  ok    la coppia di note 1
+  ok    la coppia di note 2
+  ok    la coppia di note 3
+  ok    l'ultima nota
+  ok    la botola si apre
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@4664" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    giù per la botola e nella galleria
+Il ritorno in C3
+  ok    dalla galleria su per la scala
+  ok    la saracinesca cala alle spalle e la vasca si toglie
+  ok    il corridoio e il passaggio stretto fino a C3
+Il magazzino, il deposito dei premi, la serranda
+  ok    il deposito si costruisce mentre si gioca
+  ok    fino al lettore
+  ok    l'agnellino ruba la tessera davanti al lettore
+  ok    sparisce nella bocca dello scivolo, che resta aperta
+  ok    fino alla bocca dello scivolo
+  ok    giù per lo scivolo dei pacchi, in piedi nel deposito ((-24.67, -4.6, 28.8))
+  · checkpoint Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCanyon, a 15:40
+  · checkpoint Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointPremi, a 15:43
+  ok    il canyon e la sala fino alla parete dei premi
+  ok    fra i peluche si trova lui guardandolo: scappa e la tenda cade
+  · checkpoint Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCovo, a 15:56
+  ok    nel covo
+  ok    un getto sulla paletta e la cassetta scende
+  ok    in fondo alla rulliera
+  · checkpoint Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointTessera, a 16:00
+  ok    la tessera ripresa con E
+  ok    mentre lei conta, fino all'argano
+  ok    col tasto giù le mani prendono la ruota
+  ok    l'argano fa scendere il montacarichi (manca 0.58)
+  ok    dietro il riparo
+  ok    di nuovo all'argano
+  ok    col tasto giù le mani prendono la ruota
+  ok    il montacarichi è giù e dietro il riparo lei non ti trova
+  ok    fino al montacarichi
+  ok    il montacarichi porta su (y 0.00)
+  ok    dal montacarichi al lettore
+  ok    la tessera nel lettore col tasto E: verde
+  ok    la serranda si apre
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointSerranda, a 16:51
+  ok    sotto la serranda, nella sala morta
+  ok    sul disco c'è il salvataggio (Tecnici/Logica/Checkpoint/CheckpointSerranda, ordine 169.0)
+
+Checkpoint: CheckpointTana, CheckpointSegnoA, CheckpointSegnoC, CheckpointPalco, CheckpointCanyon, CheckpointPremi, CheckpointCovo, CheckpointTessera, CheckpointSerranda
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 16:52
+RISULTATO: 83 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    55 s  test_strada_080, tratto 4: la sala morta, gli acquari, la torre, col giocatore vero e tutto acceso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd tratto=4
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 4: la sala morta, gli acquari, la torre
+  ok    si gioca, in (-15.0, 0.0, 19.3) (4 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+La sala morta: la scia, lei affacciata alla fossa
+  (nella tanica 0.0 l)
+  ok    a prendere acqua (VascaArrivo)
+  · checkpoint Gioco/CheckpointAreaBimbi, a 17:03
+  ok    lungo la spiaggia fin davanti alla fossa
+  ok    lei è affacciata alla fossa
+  ok    un getto in faccia e se ne va
+  ok    sparisce sott'acqua
+Gli acquari e il portone della torre
+  · checkpoint Gioco/CheckpointSpiaggiaBuio, a 17:22
+  ok    davanti all'acquario AcquarioGiallo
+  ok    la tanica è piena di giallo
+  ok    ai piedi della pedana
+  ok    su per i gradini
+  ok    giù dalla pedana
+  ok    davanti all'acquario AcquarioBlu
+  ok    la tanica è piena di blu
+  ok    ai piedi della pedana
+  ok    su per i gradini
+  ok    giù dalla pedana
+  ok    davanti all'acquario AcquarioGiallo
+  ok    la tanica è piena di giallo
+  ok    ai piedi della pedana
+  ok    su per i gradini
+  ok    giù dalla pedana
+  ok    due gialli e un blu: verde, e il portone della torre si apre
+La torre
+  ok    a prendere acqua (VascaBimbi2)
+  · checkpoint Gioco/CheckpointTorre, a 18:22
+  ok    al portone
+  · checkpoint SalaTorre/Checkpoint_portone, a 18:23
+  ok    dentro la torre
+  ok    si entra nella sala della torre
+  ok    all'imbocco 1
+  · checkpoint SalaTorre/Checkpoint_NEm3, a 18:29
+  ok    discesa 1: in piedi a -3.0 (doveva -3.0), tanica 18.2 l
+  ok    all'imbocco 2
+  · checkpoint SalaTorre/Checkpoint_SEm6, a 18:33
+  ok    discesa 2: in piedi a -5.7 (doveva -6.0), tanica 18.2 l
+  ok    all'imbocco 3
+  · checkpoint SalaTorre/Checkpoint_SOm9, a 18:37
+  ok    discesa 3: in piedi a -9.0 (doveva -9.0), tanica 18.2 l
+  ok    all'imbocco 4
+  · checkpoint SalaTorre/Checkpoint_NOm12, a 18:42
+  ok    discesa 4 col getto: in piedi a -12.0 (doveva -12.0), tanica 3.5 l
+  ok    al mastello
+  ok    al mastello si riempie la tanica (19.6 l)
+  ok    all'imbocco 5
+  · checkpoint SalaTorre/Checkpoint_NEm15, a 18:48
+  ok    discesa 5 col getto: in piedi a -15.0 (doveva -15.0), tanica 5.9 l
+  ok    all'imbocco 6
+  · checkpoint SalaTorre/Checkpoint_fondo, a 18:51
+  ok    discesa 6: in piedi a -20.0 (doveva -20.0), tanica 5.9 l
+  (la conta: in corso true, colpi 6)
+  (al fondo in (38.7, -20.0, -14.6))
+  (verso (37.0, -19.9, -13.8): in (36.8, -20.0, -13.7))
+  (verso (37.0, -19.0, -17.4): in (37.0, -18.9, -17.4))
+  (verso (45.0, -18.3, -17.4): in (38.6, -19.1, -17.4))
+  ok    nella bocca del serpente prima che finisca di contare
+  ok    sul disco c'è il salvataggio (SalaTorre/Checkpoint_fondo, ordine 260.0)
+
+Checkpoint: CheckpointAreaBimbi, CheckpointSpiaggiaBuio, CheckpointTorre, Checkpoint_portone, Checkpoint_NEm3, Checkpoint_SEm6, Checkpoint_SOm9, Checkpoint_NOm12, Checkpoint_NEm15, Checkpoint_fondo
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 18:53
+RISULTATO: 43 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   247 s  test_strada_080, tratto 5: le condotte, il tunnel, il finale, il titolo, col giocatore vero e tutto acceso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd tratto=5
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 5: le condotte, il tunnel, il finale, il titolo
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+  ok    si gioca, in (37.89, -20.0, -14.85) (4 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+Le condotte
+  ok    le condotte ci sono
+  (al fondo in (37.9, -20.0, -14.8))
+  (verso (37.0, -19.9, -13.8): in (36.9, -20.0, -13.7))
+  (verso (37.0, -19.0, -17.4): in (37.0, -18.9, -17.3))
+  (verso (45.0, -18.3, -17.4): in (38.6, -19.1, -17.4))
+  ok    nella bocca del serpente prima che finisca di contare
+  · checkpoint SalaTorre/SalaInseguimento/Checkpoint_vasca_1, a 19:19
+  ok    tubo 0: 23 s, lei al minimo a 10.3 m, prese 0, tanica 20.0 l
+  ok    in piedi nella vasca 1 ((50.1, -22.3, -14.8))
+  ok    la paratia della vasca 1 si apre col getto (11.1 l)
+  ok    nel tubo dopo la vasca 1
+  · checkpoint SalaTorre/SalaInseguimento/Checkpoint_vasca_2, a 19:50
+  ok    tubo 1: 27 s, lei al minimo a 11.3 m, prese 0, tanica 20.0 l
+  ok    in piedi nella vasca 2 ((64.1, -25.6, -28.0))
+  ok    la paratia della vasca 2 si apre col getto (11.1 l)
+  (lei e' su: getto in faccia, 11.1 l)
+  ok    nel tubo dopo la vasca 2
+  ok    tubo 2: 14 s, lei al minimo a 6.4 m, prese 0, tanica 20.0 l
+  · checkpoint SalaTorre/SalaInseguimento/Checkpoint_vasca_3, a 20:13
+  ok    in piedi nella vasca 3 ((68.4, -28.6, -5.0))
+  ok    lei scende con l'ombrello
+  ok    la paratia della vasca 3 si apre col getto (11.1 l)
+  (lei e' giu' con l'ombrello, a 0.0 m: getto in faccia)
+WARNING: Audio: suono sconosciuto "passo_scivolo"
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] stream_di (res://addons/audio/audio.gd:747)
+         [1] suona (res://addons/audio/audio.gd:399)
+         [2] <anonymous lambda> (res://addons/audio/audio.gd:1390)
+         [3] _after_move (res://scripts/player/player.gd:734)
+         [4] _physics_process (res://scripts/player/player.gd:504)
+  ok    nel tubo dopo la vasca 3
+  ok    l'ultimo tubo: 29 s, lei al minimo a 14.6 m, prese 0, tanica 9.8 l
+Il bacino
+  (in (51.1, -33.4, -7.2))
+  (senza schermo il gioco non scatta la foto: il baracchino non stampa, si va alla scaletta)
+  · checkpoint SalaTorre/SalaInseguimento/Checkpoint_bacino, a 20:48
+  ok    la grata cala e lei si affaccia dal pozzo ((43.3, -30.7, -3.5))
+  ok    tornano i comandi
+  ok    su per la scaletta ((42.4, -30.0, -3.3))
+Il tunnel
+  ok    il tunnel c'e'
+  ok    oltre la porta del bacino
+  (dentro a 2.4 m, lato -1, L 552, lei 0)
+  · checkpoint SalaSottomarino/Checkpoint_6, a 21:02
+  (a 66.7 m, gommoni a [67.0, 70.5])
+    . (33.6, -30.0, 57.6) verso (30.7, -30.6, 58.8), acqua false, terra true, lei a 66.7
+    . (32.3, -29.0, 58.6) verso (30.7, -30.6, 58.8), acqua false, terra false, lei a 67.3
+    . (30.7, -29.7, 59.0) verso (30.7, -30.6, 58.8), acqua false, terra false, lei a 67.2
+    . (30.5, -30.1, 58.1) verso (29.5, -30.6, 62.9), acqua false, terra true, lei a 66.2
+    . (30.2, -29.8, 59.6) verso (29.5, -30.6, 62.9), acqua false, terra false, lei a 67.6
+    . (29.8, -28.9, 61.4) verso (29.5, -30.6, 62.9), acqua false, terra false, lei a 69.2
+    . (30.1, -30.1, 62.8) verso (26.3, -30.4, 64.8), acqua false, terra true, lei a 70.6
+    . (28.9, -30.0, 63.5) verso (26.3, -30.4, 64.8), acqua false, terra true, lei a 70.8
+    . (27.4, -28.9, 64.2) verso (26.3, -30.4, 64.8), acqua false, terra false, lei a 71.1
+  (attraversato a 74 m: ora lato 1, 2 gommoni, lei a 71.4 m)
+  (a 130.5 m, gommoni a [130.7, 135.0])
+    . (24.3, -30.0, 116.7) verso (26.0, -30.6, 119.5), acqua false, terra true, lei a 13.3
+    . (24.7, -29.0, 118.3) verso (26.0, -30.6, 119.5), acqua false, terra false, lei a 10.9
+    . (25.8, -29.8, 119.6) verso (26.0, -30.6, 119.5), acqua false, terra false, lei a 8.4
+    . (26.6, -30.1, 119.3) verso (23.1, -30.6, 123.2), acqua false, terra true, lei a 7.2
+    . (25.4, -29.6, 120.6) verso (23.1, -30.6, 123.2), acqua false, terra false, lei a 8.0
+    . (24.0, -28.9, 122.1) verso (23.1, -30.6, 123.2), acqua false, terra false, lei a 8.0
+    . (22.7, -30.1, 122.7) verso (23.3, -30.4, 127.2), acqua false, terra true, lei a 7.9
+    . (22.9, -30.0, 124.1) verso (23.3, -30.4, 127.2), acqua false, terra true, lei a 8.0
+    . (23.1, -28.9, 125.8) verso (23.3, -30.4, 127.2), acqua false, terra false, lei a 8.0
+  (attraversato a 138 m: ora lato -1, 2 gommoni, lei a 8.0 m)
+  · checkpoint SalaSottomarino/Checkpoint_160, a 21:37
+La stazione
+  · checkpoint SalaSottomarino/Checkpoint_211, a 21:49
+  ok    carponi nella stazione, e la grata cala (silenzio, (-2.1, -30.0, 65.2))
+  ok    davanti al quadro dell'appello
+  ok    l'interruttore risponde a E: le lucine
+  ok    lei disegna sul vetro e la porta si apre (guarda)
+  ok    fuori dalla porta della stazione
+  ok    e ti cancella (cancella)
+  · checkpoint SalaSottomarino/Checkpoint_224, a 23:07
+  (a 255.4 m, gommoni a [255.2, 259.9, 264.5])
+    . (-1.2, -30.0, 17.5) verso (2.2, -30.6, 17.7), acqua false, terra true, lei a 13.3
+    . (0.1, -29.0, 17.6) verso (2.2, -30.6, 17.7), acqua false, terra false, lei a 13.8
+    . (1.6, -29.7, 17.7) verso (2.2, -30.6, 17.7), acqua false, terra false, lei a 13.7
+    . (2.2, -30.2, 18.2) verso (3.0, -30.6, 13.0), acqua false, terra true, lei a 12.1
+    . (2.5, -29.7, 16.5) verso (3.0, -30.6, 13.0), acqua false, terra false, lei a 11.5
+    . (2.8, -29.0, 14.5) verso (3.0, -30.6, 13.0), acqua false, terra false, lei a 11.3
+    . (2.9, -30.2, 13.6) verso (3.8, -30.6, 8.400001), acqua false, terra true, lei a 8.7
+    . (3.2, -29.6, 11.9) verso (3.8, -30.6, 8.400001), acqua false, terra false, lei a 8.1
+    . (3.6, -28.9, 9.8) verso (3.8, -30.6, 8.400001), acqua false, terra false, lei a 8.0
+    . (3.3, -30.2, 8.1) verso (7.9, -30.4, 7.6), acqua false, terra true, lei a 8.0
+    . (4.8, -29.8, 7.9) verso (7.9, -30.4, 7.6), acqua false, terra false, lei a 8.0
+    . (6.5, -28.9, 7.7) verso (7.9, -30.4, 7.6), acqua false, terra false, lei a 8.0
+  (attraversato a 268 m: ora lato 1, 3 gommoni, lei a 8.0 m)
+  (a 285 m lei e' davanti, a 17.0 m: getto in faccia, 3.7 l)
+  (dopo: via, 9.1 l)
+  · checkpoint SalaSottomarino/Checkpoint_300, a 23:30
+  (a 334.3 m, gommoni a [334.5, 339.6, 344.5])
+    . (-31.3, -30.0, 26.2) verso (-27.6, -30.6, 26.5), acqua false, terra true, lei a 12.4
+    . (-29.8, -29.0, 26.9) verso (-27.6, -30.6, 26.5), acqua false, terra false, lei a 10.5
+    . (-28.2, -29.7, 26.8) verso (-27.6, -30.6, 26.5), acqua false, terra false, lei a 8.2
+    . (-27.6, -30.2, 26.0) verso (-27.0, -30.6, 31.6), acqua false, terra true, lei a 7.1
+    . (-27.4, -29.7, 27.8) verso (-27.0, -30.6, 31.6), acqua false, terra false, lei a 8.1
+    . (-27.1, -29.0, 30.6) verso (-27.0, -30.6, 31.6), acqua false, terra false, lei a 8.2
+    . (-27.1, -30.2, 31.1) verso (-26.4, -30.6, 36.5), acqua false, terra true, lei a 6.7
+    . (-26.9, -29.8, 32.7) verso (-26.4, -30.6, 36.5), acqua false, terra false, lei a 8.0
+    . (-26.5, -29.0, 35.5) verso (-26.4, -30.6, 36.5), acqua false, terra false, lei a 8.2
+    . (-27.1, -29.9, 37.3) verso (-22.1, -30.4, 37.5), acqua false, terra true, lei a 7.9
+    . (-25.5, -29.9, 37.3) verso (-22.1, -30.4, 37.5), acqua false, terra true, lei a 7.9
+    . (-23.7, -28.9, 37.4) verso (-22.1, -30.4, 37.5), acqua false, terra false, lei a 7.9
+  (attraversato a 348 m: ora lato -1, 3 gommoni, lei a 8.0 m)
+  · checkpoint SalaSottomarino/Checkpoint_400, a 23:56
+  · checkpoint SalaSottomarino/Checkpoint_445, a 24:18
+  (a 464.4 m, gommoni a [464.7, 470.1, 475.2, 480.5])
+    . (-61.2, -30.0, 108.2) verso (-57.4, -30.6, 107.9), acqua false, terra true, lei a 17.1
+    . (-59.9, -29.0, 107.6) verso (-57.4, -30.6, 107.9), acqua false, terra false, lei a 15.4
+    . (-58.3, -29.6, 107.6) verso (-57.4, -30.6, 107.9), acqua false, terra false, lei a 13.1
+    . (-57.6, -30.1, 108.4) verso (-57.1, -30.6, 102.6), acqua false, terra true, lei a 10.2
+    . (-57.4, -29.7, 106.6) verso (-57.1, -30.6, 102.6), acqua false, terra false, lei a 9.7
+    . (-57.2, -29.0, 103.8) verso (-57.1, -30.6, 102.6), acqua false, terra false, lei a 9.9
+    . (-57.2, -30.2, 103.1) verso (-56.9, -30.6, 97.4), acqua false, terra true, lei a 7.3
+    . (-57.1, -29.8, 101.5) verso (-56.9, -30.6, 97.4), acqua false, terra false, lei a 8.0
+    . (-56.9, -28.9, 98.6) verso (-56.9, -30.6, 97.4), acqua false, terra false, lei a 8.3
+    . (-56.9, -30.2, 98.0) verso (-56.6, -30.6, 92.1), acqua false, terra true, lei a 6.7
+    . (-56.8, -29.8, 96.4) verso (-56.6, -30.6, 92.1), acqua false, terra false, lei a 8.0
+    . (-56.6, -28.9, 93.5) verso (-56.6, -30.6, 92.1), acqua false, terra false, lei a 8.3
+    . (-57.3, -29.9, 91.3) verso (-52.1, -30.4, 91.3), acqua false, terra true, lei a 8.0
+    . (-55.6, -29.8, 91.4) verso (-52.1, -30.4, 91.3), acqua false, terra false, lei a 7.9
+    . (-53.7, -28.9, 91.3) verso (-52.1, -30.4, 91.3), acqua false, terra false, lei a 8.0
+  (attraversato a 484 m: ora lato 1, 4 gommoni, lei a 8.0 m)
+  · checkpoint SalaSottomarino/Checkpoint_535, a 24:40
+  ok    in fondo al tunnel in 75 s ({ "cariche": 5, "respinte": 6, "bagni": 0 }, tanica 13.0 l)
+  ok    a guado all'altra banchina: (-62.5, -30.0, 27.9), lei a 8.0 m
+  ok    su per la scala: (-62.8, -27.0, 22.8), lei a 8.0 m
+  ok    sul pontile: (-58.7, -27.0, 22.4), lei a 8.0 m
+  ok    sulla soglia: (-57.4, -27.0, 22.4), lei a 8.0 m
+  ok    nella camera stagna: (-57.0, -27.0, 21.3), lei a 8.0 m
+Il portello e il finale
+  ok    il portello risponde a E
+  · schianto
+  ok    il volantino gira e lei sbatte sull'oblo'
+  · stacca
+  · silenzio
+  · girata
+  · fermi
+  · porge
+  · foglio
+  · nero
+  ok    il finale arriva in fondo in 20 s ["schianto", "stacca", "silenzio", "girata", "fermi", "porge", "foglio", "nero"]
+  ok    i bambini ti aspettano, e quello col cubo ti dà il foglio
+  ok    dopo la scritta c'e' il riepilogo
+  ok    e con un tasto si torna al titolo (res://scenes/ui/menu_principale.tscn)
+  ok    il titolo si vede []
+  ok    sul disco c'è il salvataggio (SalaSottomarino/Checkpoint_535, ordine 635.0)
+
+Checkpoint: Checkpoint_vasca_1, Checkpoint_vasca_2, Checkpoint_vasca_3, Checkpoint_bacino, Checkpoint_6, Checkpoint_160, Checkpoint_211, Checkpoint_224, Checkpoint_300, Checkpoint_400, Checkpoint_445, Checkpoint_535
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 0:00
+RISULTATO: 43 controlli ok, 0 falliti
+Uscita: aspettati 1 caricamenti nel thread (1.0 s)
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 6 verdi, 0 rossi, 12.7 minuti

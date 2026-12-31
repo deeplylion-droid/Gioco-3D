@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok      se corri lei guadagna terreno e carica a 8 m dopo circa 15 s
+  ok      la prima carica della partita dura 4 s
+  ok      mentre carica il canto tace
+  ok      la carica suona la clip inseguimento/carica
+  ok      lo scatto suona la clip inseguimento/scatto
+  ok      se non la colpisci scatta e ti prende
+  ok      morto alla prima carica e ripartito, la finestra è ancora di 4 s
+  ok      colpita nella finestra torna a 18 m e il canto riprende
+  ok      dopo la respinta la carica dopo arriva fra 15 e 20 s circa
+  ok      dopo la prima respinta la finestra è di 2.5 s
+  ok      fermo sulla banchina lei arriva a 8 m e carica, senza prenderti prima
+  ok      con la carica spenta corri e lei resta fra 8 e 18 m
+  ok      nel tunnel lo zaino ha il serbatoio del tunnel (20 litri)
+    serbatoio: 3 respinte con 20 litri, litri per carica [3.1, 3.1, 3.1], dalla carica alla respinta [1.9, 1.9, 1.9] s, preso false, 10.7 litri rimasti
+  ok      un serbatoio pieno respinge circa tre cariche (3-6)
+    ricarica: da (-60.43333, -29.99961, 53.18655), fonte Canale_521:<Area3D#328095241325>
+  ok      si ricarica dal canale in circa 2 s da fermo
+  ok      con lei via, un'acqua di lei vicina canta da lontano
+  ok      mentre lei insegue nel tunnel è in scena, e l'acqua di lei vicina è ferma
+  ok      sparita lei, esce dalla scena e il canto lontano riprende
+  ok      uscendo dal tunnel lo zaino torna com'era
+RISULTATO: 19 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 598 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

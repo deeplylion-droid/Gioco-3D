@@ -1,0 +1,2 @@
+zone2: esce 0 in 1221 s
+   TEST: 26 verdi, 0 rossi, 20.4 minuti

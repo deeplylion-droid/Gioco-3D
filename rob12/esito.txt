@@ -1,0 +1,7 @@
+rob12: esce 0 in 578 s
+   TEST: si gioca dopo 5295 ms (mediana), 5976 ms il peggiore; fotogramma più lungo 11 ms
+   TEST: 24 partite «nuova» su 24 arrivate con 12 thread, 0 falliti
+   TEST: si gioca dopo 8265 ms (mediana), 9727 ms il peggiore; fotogramma più lungo 110 ms
+   TEST: morti, si rigioca dopo 2884 ms (mediana), 3938 ms il peggiore
+   TEST: 16 partite «continua» su 16 arrivate con 12 thread, 0 falliti
+   TEST: 2 verdi, 0 rossi, 9.6 minuti

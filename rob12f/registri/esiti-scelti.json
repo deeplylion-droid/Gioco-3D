@@ -1,0 +1,29 @@
+[
+ {
+  "nome": "rob12f",
+  "id": "be1f0faebb",
+  "da": "tools/ci/elenco/zz_rob.toml",
+  "secondi": 337.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "robcorsa12",
+  "id": "efff04ab23",
+  "da": "tools/ci/elenco/zz_rob.toml",
+  "secondi": 257.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "robcorsa4",
+  "id": "23c073f216",
+  "da": "tools/ci/elenco/zz_rob.toml",
+  "secondi": 86.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

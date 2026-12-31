@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROVA: parto da inizio (nuova partita)
+PROVA t=6 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=666 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9168 fps=145 pipeline=0/0/0/0/0
+PROVA t=11 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=1391 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9168 fps=145 pipeline=0/0/0/0/0
+PROVA t=16 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=2116 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9168 fps=145 pipeline=0/0/0/0/0
+PROVA t=21 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=2840 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9167 fps=145 pipeline=0/0/0/0/0
+PROVA t=26 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=3565 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9167 fps=145 pipeline=0/0/0/0/0
+PROVA t=31 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=4290 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9168 fps=145 pipeline=0/0/0/0/0
+PROVA t=36 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=5014 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9167 fps=145 pipeline=0/0/0/0/0
+PROVA t=41 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=5739 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9168 fps=145 pipeline=0/0/0/0/0
+PROVA t=46 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=6463 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=9174 fps=145 pipeline=0/0/0/0/0
+  ok  arrivati nel gioco (inizio)
+--- giro: appena arrivati
+  ok  appena arrivati: dalla pausa si aprono le opzioni
+  ok  appena arrivati: tastiera e joypad arrivano ad Audio
+  ok  appena arrivati: Esc chiude le opzioni
+PROVA t=51 scena=SalaPrincipale caricamenti=true pos=(4.8, 0.0, 39.6) fotogrammi=6983 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=17383 fps=36 pipeline=0/0/0/0/0
+--- giro: a gioco fermo 0
+  ok  a gioco fermo 0: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 0: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 0: Esc chiude le opzioni
+--- giro: a gioco fermo 1
+  ok  a gioco fermo 1: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 1: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 1: Esc chiude le opzioni
+--- giro: a gioco fermo 2
+  ok  a gioco fermo 2: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 2: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 2: Esc chiude le opzioni
+--- giro: a gioco fermo 3
+  ok  a gioco fermo 3: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 3: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 3: Esc chiude le opzioni
+--- giro: durante la morte
+  ok  durante la morte: dalla pausa si aprono le opzioni
+PROVA t=56 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=7034 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=18465 fps=141 pipeline=0/0/0/0/0
+  ok  durante la morte: tastiera e joypad arrivano ad Audio
+  ok  durante la morte: Esc chiude le opzioni
+PROVA t=61 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=7726 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=17378 fps=145 pipeline=0/0/0/0/0
+  ok  dopo la morte si riparte
+--- giro: appena ripartiti
+  ok  appena ripartiti: dalla pausa si aprono le opzioni
+  ok  appena ripartiti: tastiera e joypad arrivano ad Audio
+  ok  appena ripartiti: Esc chiude le opzioni
+--- giro: dopo la ripartenza
+  ok  dopo la ripartenza: dalla pausa si aprono le opzioni
+  ok  dopo la ripartenza: tastiera e joypad arrivano ad Audio
+  ok  dopo la ripartenza: Esc chiude le opzioni
+RISULTATO: 26 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
