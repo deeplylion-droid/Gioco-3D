@@ -13,6 +13,7 @@ extends Node
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
 ##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
+##   peso=1: per ogni camera misura che cosa pesa, togliendo una cosa per volta (ombre, lampade, materiali, rimbalzo, nebbia…).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
 ##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh); la sala senza le altre zone. scala=0.5: disegna a metà
 ##         risoluzione, per tarare in fretta.
@@ -107,8 +108,47 @@ func _run() -> void:
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
 			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms, senza disegnarlo %.0f" % [ms, fermi])
+			if o.has("peso"):
+				await _peso(nome)
 	_disegna(true)      # (con la vista spenta gli interni non uscivano più)
 	get_tree().quit()
+
+
+## Che cosa pesa in questa vista: quanto dura un fotogramma com'è, e togliendo una cosa per volta. Sul renderer software conta il lavoro
+## per ogni punto dello schermo: i millisecondi non sono quelli di una scheda vera, le proporzioni sì, all'incirca.
+func _peso(vista: String) -> void:
+	var env: Environment = get_viewport().get_camera_3d().environment
+	if env == null:
+		env = get_viewport().find_world_3d().environment
+	var radice := get_tree().root
+	var luci := radice.find_children("*", "Light3D", true, false)
+	var grigio := StandardMaterial3D.new()
+	grigio.albedo_color = Color(0.35, 0.35, 0.35)
+	var togli := {
+		"com'è": [], "le ombre": [luci, "shadow_enabled", false], "tutte le lampade": [luci, "visible", false],
+		"i materiali (tutto grigio)": [radice.find_children("*", "GeometryInstance3D", true, false), "material_override", grigio],
+		"il rimbalzo": [radice.find_children("*", "VoxelGI", true, false), "visible", false],
+		"la nebbia volumetrica": [[env], "volumetric_fog_enabled", false], "i riflessi a schermo": [[env], "ssr_enabled", false],
+		"l'ombra di contatto": [[env], "ssao_enabled", false], "la luce indiretta a schermo": [[env], "ssil_enabled", false],
+		"nebbia bassa e vapore": [radice.find_children("AriaCorridoio", "", true, false), "visible", false], "com'è, di nuovo": []}
+	_disegna(true)
+	get_tree().paused = true      # (i neon si riaccendono da soli)
+	for cosa: String in togli:
+		var t: Array = togli[cosa]
+		var prima := []
+		for n: Object in (t[0] if t else []):
+			prima.append(n.get(t[1]))
+			n.set(t[1], t[2])
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		var da := Time.get_ticks_usec()
+		for i in 5:
+			await RenderingServer.frame_post_draw
+		print("PESO %s  senza %-30s %6.0f ms" % [vista, cosa, (Time.get_ticks_usec() - da) / 5000.0])
+		for i in prima.size():
+			t[0][i].set(t[1], prima[i])
+	get_tree().paused = false
+	_disegna(false)
 
 
 ## Mentre si carica e si aspetta non si disegna: sul renderer software un fotogramma dura secondi. (Fermare solo il giro del disegno non
