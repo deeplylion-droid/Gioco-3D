@@ -108,56 +108,6 @@
    "fine": 19.0
   }
  },
- "prende_viso": {
-  "durata": 2.8,
-  "ciclo": false,
-  "famiglia": "presa",
-  "segni": {
-   "tiene": 0.42,
-   "pupilla": 1.2,
-   "palpebra": 2.42
-  },
-  "occhi": [
-   0.0,
-   4.3,
-   1.62
-  ]
- },
- "abbraccia": {
-  "durata": 4.2,
-  "ciclo": false,
-  "famiglia": "presa",
-  "segni": {
-   "stringe": 0.38,
-   "solleva": 0.5,
-   "dondola": 0.95,
-   "tempia": 2.0,
-   "viso": 3.0,
-   "acqua": 3.3
-  },
-  "occhi": [
-   0.0,
-   4.3,
-   1.62
-  ]
- },
- "in_fila": {
-  "durata": 4.0,
-  "ciclo": false,
-  "famiglia": "presa",
-  "segni": {
-   "tac": 0.8,
-   "si_allontana": 1.5,
-   "piega": 2.45,
-   "tac_2": 3.3,
-   "palpebra": 3.55
-  },
-  "occhi": [
-   0.0,
-   4.3,
-   1.62
-  ]
- },
  "tocca_segno": {
   "durata": 4.2,
   "ciclo": false,

@@ -13,7 +13,7 @@ const DI_LATO := ["tentacolo_03_", "tentacolo_04_"]
 const CAMPANA := "/Medusa:"
 const FODERA := "/Medusa_Interno:"
 const USATI := ["affacciata", "affiora", "si_copre", "coperta", "scivola_sotto", "cucu", "manata", "offre", "offre_attesa", "prova_sorriso",
-	"nasconde_dietro", "io_e_te", "tocca_segno", "prende_viso", "abbraccia", "in_fila"]
+	"nasconde_dietro", "io_e_te", "tocca_segno"]
 
 
 func _init() -> void:
