@@ -1,0 +1,332 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+Scena res://scenes/show/livello_show.tscn
+  stato: show_bordo
+  MultiMesh: 371 istanze controllate come mesh
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  mesh con scheletro nella posa del momento (modificatori compresi): 15
+  611 mesh visibili
+  nascoste all'inizio (non controllate): 24 parti, 46 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Impugnatura · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Lancia · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Valvola · 1 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@441 · 1 mesh
+    NASCOSTA VascaShow/AcquaDiLeiShow/LeiNellAcqua · 13 mesh
+    NASCOSTA VascaShow/Gommone1/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Matassa · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Matassa · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Rivelato · 2 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_blu/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_rosso/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_verde/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_viola/Rivelato · 3 mesh
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@745:<StaticBody3D#640604446334>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1030)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:337)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:814)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  486 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  2603 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 2
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (420 s)
+Scena res://scenes/show/livello_show.tscn
+  stato: show_isola
+  MultiMesh: 371 istanze controllate come mesh
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  mesh con scheletro nella posa del momento (modificatori compresi): 15
+  589 mesh visibili
+  nascoste all'inizio (non controllate): 32 parti, 69 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Impugnatura · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Lancia · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Valvola · 1 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@2088 · 1 mesh
+    NASCOSTA VascaShow/AcquaDiLeiShow/LeiNellAcqua · 13 mesh
+    NASCOSTA VascaShow/CassaA · 16 mesh
+    NASCOSTA VascaShow/Gommone1/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/PezziUniti · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/PezziUniti2 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Tubolare · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Matassa · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/PezziUniti · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/PezziUniti2 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Tubolare · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Matassa · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo · 1 mesh
+    NASCOSTA VascaShow/LuciDiScena/Schizzi_sipario · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Rivelato · 2 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_blu/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_rosso/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_verde/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_viola/Rivelato · 3 mesh
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@2348:<StaticBody3D#4211433545067>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1030)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:337)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:814)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  464 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  2603 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (214 s)
+Scena res://scenes/show/livello_show.tscn
+  stato: show_fine
+  MultiMesh: 371 istanze controllate come mesh
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_capelli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://assets/models/medusa/medusa_tentacoli.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  mesh con scheletro nella posa del momento (modificatori compresi): 15
+  588 mesh visibili
+  nascoste all'inizio (non controllate): 33 parti, 70 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Impugnatura · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Lancia · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Valvola · 1 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@3689 · 1 mesh
+    NASCOSTA VascaShow/AcquaDiLeiShow/LeiNellAcqua · 13 mesh
+    NASCOSTA VascaShow/CassaA · 16 mesh
+    NASCOSTA VascaShow/Gommone1/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/PezziUniti · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/PezziUniti2 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Tubolare · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Matassa · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/PezziUniti · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/PezziUniti2 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Tubolare · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Matassa · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo · 1 mesh
+    NASCOSTA VascaShow/LuciDiScena/Schizzi_sipario · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Rivelato · 2 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_blu/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_rosso/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_verde/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_viola/Rivelato · 3 mesh
+    NASCOSTA VascaShow/Tentacoli/Medusa_abbraccio · 1 mesh
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@3949:<StaticBody3D#7558655909033>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1030)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:337)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:814)
+WARNING: Attempting to use a shader (res://shaders/creature/creatura.gdshader) that requires tangents with a mesh  that doesn't contain tangents. Ensure that meshes are imported with the 'ensure_tangents' option. If creating your own meshes, add an `ARRAY_TANGENT` array (when using ArrayMesh) or call `generate_tangents()` (when using SurfaceTool).
+     at: _geometry_instance_add_surface_with_material (servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp:4281)
+  463 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  2603 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (160 s)
+Scena res://scenes/show_quinte/quinte_show.tscn
+WARNING: Posa: nessun muro dietro Lumino09 ((-43.4, 0.34, 46.05), verso (0.0, 0.0, 1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _physics_process (res://scripts/show_quinte/quinte_show.gd:232)
+  226 mesh visibili
+  nascoste all'inizio (non controllate): 5 parti, 103 mesh
+    NASCOSTA Camerini/Specchio/Gemella · 74 mesh
+    NASCOSTA DietroIlTelo/LuceLavagna · 1 mesh
+    NASCOSTA Regola/CorpoOmbra · 2 mesh
+    NASCOSTA Regola/LeiDietroIlTelo/OmbraDiJilly · 13 mesh
+    NASCOSTA Regola/LeiNellaFossa/LeiNellAcqua · 13 mesh
+  218 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  3211 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (175 s)
+Scena res://tests/squadre/scena/prova_deposito.tscn
+  MultiMesh: 548 istanze controllate come mesh
+  744 mesh visibili
+  nascoste all'inizio (non controllate): 1 parti, 3 mesh
+    NASCOSTA DepositoPremi/Sala/Parete/Presenza_agnellino · 3 mesh
+  698 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  1478 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (13 s)
+Scena res://tests/squadre/scena/prova_labirinto.tscn
+  MultiMesh: 1435 istanze controllate come mesh
+  1451 mesh visibili
+  1445 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  1901 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (5 s)
+  parti nascoste all'inizio mai controllate: 14 (vedi il rapporto, "Copertura")
+  MultiMesh non controllati: 7
+rapporto: /home/runner/work/Gioco-3D/Gioco-3D/build/posizionamento/rapporto.md
+  ok    nessun caso nuovo di posizionamento (0 nuovi, 2 già noti, 172 eccezioni non più trovate)
+  casi da correggere (non "voluto"): 0
+  ok    nessun caso da correggere (0 da correggere; passano solo i casi "voluto", decisi dall'utente)
+
+RISULTATO: 2 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)

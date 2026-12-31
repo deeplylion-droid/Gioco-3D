@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   all'inizio i due gommoni sono in culla
+  ok   C: balla in vasca e i gommoni restano suoi
+  ok   A: li posa ai loro anelli prima di andare
+  ok   A: ci arriva prima che la sigla finisca ((-13.0, -1.0, 10.2))
+  ok   A: poi torna e se li riprende
+  ok   prima dell'argano il disco è spento
+  ok   B con la grata chiusa: si ferma alle sbarre, i gommoni restano in culla
+  ok   B con la grata aperta: è dentro, e la strada è fatta
+  ok   chiusa dentro: batte
+  ok   la grata regge quasi 12 s
+  ok   poi resta piegata e aperta
+  ok   in acqua, con lei che balla: preso in 3 s
+  ok   a metà strada la musica finisce e lei lo punta
+  ok   sparare a C la fa tornare a ballare
+  ok   la prima traversata riesce di passo, esitando (restano 6.2 s di musica)
+  ok   dal bordo, con le culle piene, c1 è a 11.1 m: non ci si arriva
+  ok   dal bordo, con le culle piene, c2 è a 11.1 m: non ci si arriva
+  ok   dal bordo, con le culle piene, isola è a 11.0 m: non ci si arriva
+  ok   dal bordo, con le culle piene, palco è a 26.0 m: non ci si arriva
+  ok   dall'isola, bordo è a 11.0 m: non ci si arriva
+  ok   dall'isola, palco è a 11.0 m: non ci si arriva
+  ok   dalla culla c3 il palco è a 11.9 m
+  ok   dalla culla c4 il palco è a 11.9 m
+  ok   la spina si stacca sull'ultimo gommone
+       finestra per saltare con la grata aperta: 9.2 s
+  ok   la finestra è giusta
+  ok   la spina si stacca sull'ultimo gommone
+       finestra per saltare con la grata chiusa: 21.2 s
+  ok   la finestra è giusta
+       stati 1957, uscite 14, ciechi 0
+  ok   si esce
+  ok   nessun vicolo cieco
+  ok   senza A non si esce
+  ok   senza B non si esce
+  ok   senza disco non si esce
+  ok   senza argano non si esce
+       acrobata: stati 4234, uscite 44, ciechi 0
+  ok   l'acrobata non trova vicoli ciechi
+  ok   nemmeno l'acrobata esce senza A
+  ok   nemmeno l'acrobata esce senza B
+  ok   nemmeno l'acrobata esce senza disco
+  ok   nemmeno l'acrobata esce senza argano
+  ok   lei è sempre in acqua e non salta mai (0 passi fuori)
+RISULTATO: 39 ok, 0 falliti (27.4 s)
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

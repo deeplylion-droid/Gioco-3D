@@ -1,0 +1,224 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AttesaZone: show_quinte non ancora pronta, si aspetta senza bloccare
+AttesaZone: show_quinte pronta dopo 462 ms di attesa
+  OK  la porta degli artisti è pronta
+  OK  la porta e il corridoio
+  [0:06] corridoio delle porte basse  (+6 s)
+  OK  nel camerino
+  OK  ti volti, torni a guardare, e qualcuno passa fra i costumi
+  [0:18] specchio  (+13 s)
+  OK  attraverso i costumi, nella tana
+  [0:31] costumi e tana  (+13 s)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@2189" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  OK  nella platea
+  OK  comincia lo spettacolo d'ombre
+  OK  davanti al telo la lancia non sta in mezzo
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@2189" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:402)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:402)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _nastro (res://scripts/show_quinte/lastra.gd:437)
+       [1] _i_soli (res://scripts/show_quinte/lastra.gd:398)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:317)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+  OK  e finisce
+  OK  e poi torna in mano
+  [2:32] spettacolo  (+121 s)
+  OK  la corsia fino al segno A
+  OK  la luce si spegne sul segno A
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@2189" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  OK  la luce si spegne sul segno B
+  OK  lei ti ha rubato l'ombra
+  [3:15] segni A e B, l'ombra rubata  (+42 s)
+  OK  comincia la sfilata
+  OK  sul palco, vivo
+  [3:33] sfilata e tradimento  (+18 s)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@2745" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  OK  i cartoni scendono, la boa aspetta (PRONTO)
+  OK  il sipario si apre
+  [3:46] sipario bagnato  (+13 s)
+       fermo in (-53.49717, 0.000905, 27.60092) andando a (-53.5, 0.0, 26.0)
+  OK  andando dritti non si cade nel canale ((0.0, 0.0, -2.4))
+  OK  dietro il telo, su per la scala
+  OK  sul pianerottolo
+  OK  senza la vasca la quinta resta giù, e non si cade
+  OK  dallo sbocco alla tribuna, a piedi
+  OK  in piedi sulla tribuna (2.60)
+  [4:01] scala e tribuna  (+15 s)
+  OK  mai preso
+  OK  la vasca dello show c'è
+  (lo spettacolo delle quattro si salta: ha le sue prove)
+  OK  botola, galleria, scala, corridoio
+  OK  oltre la grata di C3, nel magazzino
+  [4:29] galleria, corridoio, magazzino  (+27 s)
+RISULTATO: 28 ok, 0 no
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 561 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
