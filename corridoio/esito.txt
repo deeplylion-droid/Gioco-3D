@@ -1,0 +1,1 @@
+corridoio: esce 137 in 576 s, 10.6 GB, 6 immagini, 0 errori di script
