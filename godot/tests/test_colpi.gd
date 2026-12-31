@@ -24,6 +24,7 @@ func _run() -> void:
 	await _passi(30)
 	g = GameState.player
 	sala = get_tree().current_scene
+	SalaDiPrima.vai_subito(SalaDiPrima.Tempo.PISCINA)      # (gli eventi della piscina: chi entra non li ha ancora)
 	regia = sala.get_node_or_null(^"Regia") as RegiaAttoUno
 	check(regia != null, "la regia entra da sola nella sala")
 	if regia == null:
