@@ -110,9 +110,9 @@ float sup_hash(vec2 p) {
 
 // Il livello di mip di un rumore, da quanto si sposta il punto fra un pixel e l'altro: serve anche dentro un if, dove le derivate non valgono.
 // Di taglio l'impronta di un pixel e' stretta e lunga: si prende il livello a meta' fra i due lati (al piu' due sotto quello lungo), se no le
-// macchie lontane si sfocano. E mezzo livello piu' nitido, come col filtro anisotropo di prima.
+// macchie lontane si sfocano.
 float sup_mip(int lato, vec2 dx, vec2 dy) {
-	return max(0.5 * log2(abs(dx.x * dy.y - dx.y * dy.x) + 1e-12), log2(max(length(dx), length(dy)) + 1e-6) - 2.0) + log2(float(lato)) - 0.5;
+	return max(0.5 * log2(abs(dx.x * dy.y - dx.y * dy.x) + 1e-12), log2(max(length(dx), length(dy)) + 1e-6) - 2.0) + log2(float(lato));
 }
 
 // L'altezza dal pavimento giusto (nave a piu' piani).
