@@ -18,7 +18,7 @@
 /assets/menu/*.jpg.import
 /assets/menu/*.png
 /assets/menu/*.png.import
-# ...ma non la ruvidezza dei capelli della statua del titolo (assets_src/menu/medusa_titolo.py)
+# ...ma non la ruvidezza dei capelli della statua del titolo (tools/medusa_corpo.py --ruvidezza)
 !/assets/menu/medusa_titolo_ruvidezza.jpg
 !/assets/menu/medusa_titolo_ruvidezza.jpg.import
 # ...e non i materiali della medusa che si chiamano come loro (texture 4K della pelle).
