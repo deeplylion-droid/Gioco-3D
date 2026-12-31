@@ -1422,3 +1422,10 @@ Alla ripartenza, nell'ordine:
 - **Pagina «Le ultime scelte»** aggiornata con una sesta domanda: la foto ricordo della torre, dove si vedono le mani.
 
 **Difetti piccoli rimasti, per la 0.9.1** (dai due rapporti): disegno dei letti nel labirinto al buio totale; giunta di un pixel e macchie lisce nella galleria delle rapide; ellissi grigie voltandosi nello scivolo del deposito; matassa del terzo gommone che compare a 3,4 m; striscia aperta di 14 cm sotto il vano del montacarichi (nera); fascia nera sugli smussi della galleria bassa; riga viola nello spigolo del portello; manopola della stazione quasi nera; bava rosa oltre il bordo e puntone tagliato nelle condotte e nella torre (com'erano); tubo dell'interruttore a metà muro nel bacino; secchio e parapetti della torre 1 cm sopra il grigliato; passi muti sugli scivoli (com'era).
+
+### 31 dicembre, 07:55 UTC — l'acqua dei film era un difetto dello strumento, la Release va avanti
+
+- **Fasce nere nel lava-piedi e puntini in piscina** nei film di regole: la causa è la fotografia della stanza che l'acqua usa come riflesso (`WaterEnvCapture`). Nei film la vista principale è spenta mentre la sala entra (`viewport_set_active(root, false)`), una SubViewport figlia non si disegna, `frame_post_draw` arriva lo stesso e si legge memoria vecchia. Provato due volte (io con gli interni da soli, regole col codice copiato): **disegnando sempre, come nel gioco, la foto è giusta** (massimi 10-120, nessun valore non valido), anche col 3D dello schermo spento dal caricamento. La 0.6.1 aveva la stessa foto vuota nei film, ma non la riga della 0.7.0 che la fa vedere.
+- `main` 2012f4a644, run 52920724266: **12 gruppi verdi su 12**, posizionamento compreso. L'avevo fermata dopo il verdetto, per prudenza; alle 07:53 ho fatto ripartire solo esportazione e Release.
+- **Per la prossima build, già su `lavoro/misto`** (non in `main`): scivolo dei pacchi asciutto senza schizzi (8c10a04158), secchio della torre poggiato. In arrivo da regole: il valore non valido si ferma dentro `env_lookup`.
+- Per i film: non spegnere la vista principale finché ogni acqua non ha `env_cubemap_valid`.
