@@ -1445,3 +1445,13 @@ Alla ripartenza, nell'ordine:
 - Corda del gommone: appesa a cappio alla sua piastra (la CI aveva trovato 5 cm di compenetrazione).
 - Candidata `lavoro/candidata-091b`: CI 52949601040, Vulkan 52949601019. Correzione dal gioco vero: giro fermo-4 (52949481954), export torre e inseguimento 52949517062 su `lavoro/correttiva-diag091`. Collaudo degli scatti col-1 affidato a una squadra che non ha costruito niente.
 - Dopo: esiti, fogli guardati, main, Release, link in chat.
+
+### 31 dicembre, 11:09 UTC: il blocco corretto alla radice, candidata finale
+- **Tracce del blocco col codice vecchio** (fermo-3, run 52946433009): alla ripartenza il principale libera la sala vecchia e aspetta una pipeline in coda; l'unico posto a bassa priorità ce l'ha un caricamento di mesh che aspetta il renderer. Con 8 thread no.
+- **Prova della correzione col renderer vero** (fermo-4, solo l'attesa): torre a 4 thread, morte subito dopo l'arrivo, 223 s di attesa, poi riparte e resta. Prima si fermava per sempre.
+- **Causa di fondo tolta** (decima regola): `low_priority_thread_ratio=0.5` e `Game.insieme` = posti - 1. Test locali verdi con 4 e 12 thread. In prova: fermo-5 (torre, inseguimento, robustezza 4/12/16), run 52953349649.
+- **Collaudo col-1** (squadra che non ha costruito): niente di bloccante. Corretti: granello bianco sul viso di lei nelle rapide (niente polvere nelle sue luci), granelli troppo vicini, faro del teatro troppo fitto, riga nera di 3 px in fondo a qualità bassa (482 righe interne: 15x32+2, lì il motore non assegna lampade).
+- **Per dopo** (c'erano già, piccoli): ganci delle grucce che sbucano dalla stoffa nei camerini (c07, costumi_corridoio); pezzi arancio piatti dietro lo steccato delle rapide (terr_giu_p, 25-112, 507-588); macchia bianca «a dita» sul gomito dello squalo; lineetta chiara sul muro a qualità bassa.
+- Il «lampione» spento in f1_07 non è un difetto: è il filo di lampadine che corre.
+- Le classi nuove (`class_name`) non vanno nei giri che riusano un'importazione vecchia: fermo-4 e col-2/tunnel avevano `CioccheFoto` sconosciuta. Tolta la classe, basta un `preload`.
+- **Candidata finale `lavoro/candidata-091c`**: CI 52953785311, Vulkan 52953785187.
