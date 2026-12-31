@@ -296,6 +296,12 @@ vec3 env_lookup(vec3 wp, vec3 dir_world, float rough) {
 	vec3 d = box_projected_dir(wp, dir_world);
 	// (una lampada nella cubemap vale anche 50: riflessa a pezzi farebbe ritagli bianchi, senza più il suo colore)
 	vec3 c = textureLod(env_cubemap, d, rough * 6.0).rgb * env_intensity;
+	// (nella fotografia della stanza può esserci un punto non valido, o una lampada oltre il massimo dei mezzi float: si ferma qui, se no il
+	// controllo in fondo spegne tutto il pelo. Le fasce nere nel lava-piedi, 31 dicembre)
+	if (any(isnan(c)) || any(isinf(c))) {
+		return env_fallback_color;
+	}
+	c = max(c, vec3(0.0));
 	return c * min(1.0, 7.0 / max(max(c.r, max(c.g, c.b)), 1e-4));
 }
 
@@ -623,7 +629,9 @@ void fragment() {
 		EMISSION = mix(EMISSION, EMISSION * 0.25 + allora, rammenta);
 		EMISSION = mix(EMISSION, EMISSION * 0.2 + lei_colore, lei_specchio);
 		RADIANCE = vec4(refl * reflection_strength * (1.0 - riflesso_in_emissione), 1.0);
-		EMISSION += refl * reflection_strength * fres * (1.0 - cover) * riflesso_in_emissione;
+		if (riflesso_in_emissione > 0.0) {
+			EMISSION += refl * reflection_strength * fres * (1.0 - cover) * riflesso_in_emissione;
+		}
 		ROUGHNESS = mix(ruvida, 0.75, cover);
 		SPECULAR = mix(0.354, 0.3, cover);
 		METALLIC = 0.0;
