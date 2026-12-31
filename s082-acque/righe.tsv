@@ -1,0 +1,33 @@
+0.0	risveglio	INIZIA
+0.5	VICINI	risveglio	FotoNera/@MeshInstance3D@1332, FotoNera/Balena, FotoNera/Immagine
+4.1	VICINI	risveglio	31_apertura_televisore/RiflessoTubo, DovEriSteso/ContornoArancione
+5.7	VICINI	risveglio	DovEriSteso/ContornoArancione
+7.7	VICINI	risveglio	DovEriSteso/ContornoArancione, Skeleton3D/MostroSqualo_corpo
+10.9	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+12.9	VICINI	risveglio	Bava/@MeshInstance3D@1328, Skeleton3D/MostroSqualo_corpo
+13.4	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+14.0	VICINI	risveglio	Bava/@MeshInstance3D@1328, Skeleton3D/MostroSqualo_corpo
+14.5	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+15.0	VICINI	risveglio	Bava/@MeshInstance3D@1328, Skeleton3D/MostroSqualo_corpo
+16.0	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+17.6	VICINI	risveglio	
+24.8	corridoio	INIZIA
+27.9	spogliatoi	INIZIA
+30.8	stanzino	INIZIA
+31.5	VICINI	stanzino	Stanzino/regalo
+33.1	VICINI	stanzino	
+35.2	lavapiedi	INIZIA
+38.2	VICINI	lavapiedi	AcquaLavapiedi/Surface
+38.5	lavapiedi	(0.0, 0.0, 29.3)	comandi		in mano			001_lavapiedi_a1
+40.3	VICINI	lavapiedi	
+41.3	VICINI	lavapiedi	Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+41.3	tornello	INIZIA
+42.2	saracinesca	INIZIA
+42.4	VICINI	saracinesca	
+47.5	VICINI	saracinesca	Spogliatoi/saracinesca
+48.6	VICINI	saracinesca	Architettura/sala_porta_stagna, NebbiaViola/Nebbia, Spogliatoi/mani_serranda, Spogliatoi/saracinesca
+49.1	VICINI	saracinesca	Architettura/sala_porta_stagna, NebbiaViola/Nebbia
+49.9	sala ingresso	INIZIA
+50.6	VICINI	sala ingresso	NebbiaViola/Nebbia
+62.5	VICINI	sala ingresso	NebbiaViola/Nebbia, Piscina/sala_scaletta_e
+63.5	VICINI	sala ingresso	NebbiaViola/Nebbia
