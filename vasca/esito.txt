@@ -1,0 +1,1 @@
+vasca: esce 0 in 2183 s, 10.6 GB, 4 immagini, 0 errori di script

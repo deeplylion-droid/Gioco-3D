@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCENA: vasca pronta in 235 s
+SCATTO 01_tribuna  occhi (-48.0, 4.2, 20.0)  disegni 307 + 144 ombre (totale 663)  triangoli 630 k + 347 k ombre (totale 1176 k)  luci 14, con ombra 1  907 s
+SCATTO 04_bordo  occhi (-49.0, 1.65, 9.599999)  disegni 193 + 201 ombre (totale 572)  triangoli 408 k + 482 k ombre (totale 1030 k)  luci 20, con ombra 2  1121 s
+SCATTO 06_isola  occhi (-47.8, 1.93, -4.6)  disegni 84 + 121 ombre (totale 208)  triangoli 361 k + 559 k ombre (totale 921 k)  luci 20, con ombra 2  1607 s
+SCATTO 09_palco  occhi (-47.2, 1.93, -20.0)  disegni 221 + 65 ombre (totale 289)  triangoli 438 k + 159 k ombre (totale 597 k)  luci 20, con ombra 2  2175 s
+SCENA: finito
+WARNING: 1047 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

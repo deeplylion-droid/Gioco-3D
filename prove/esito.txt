@@ -1,0 +1,16 @@
+prove: esce 1 in 2282 s
+   ::group::ROSSO   419 s  Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 1 di 3
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 37 eccezioni non più trovate)
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 37 eccezioni non più trovate)
+   ::group::ROSSO   486 s  Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 2 di 3
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 111 già noti, 74 eccezioni non più trovate)
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 111 già noti, 74 eccezioni non più trovate)
+   ::group::ROSSO  1043 s  Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 3 di 3
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 87 eccezioni non più trovate)
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 87 eccezioni non più trovate)
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 87 eccezioni non più trovate)
+   FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 87 eccezioni non più trovate)
+   TEST: 15 verdi, 3 rossi, 38.0 minuti
+   ROSSO Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 1 di 3
+   ROSSO Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 2 di 3
+   ROSSO Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 3 di 3

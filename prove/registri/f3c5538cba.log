@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+0. La sedia da grandi
+  OK  non si attraversa (0.66 m)
+  OK  seduto, e la sedia non spinge
+  OK  ci si alza andando dritti (2.0 m)
+  OK  e la sedia torna solida
+  OK  e si va alla corsia (x 8.1)
+1. L'ombra rubata
+  OK  la prima volta sul segno B comincia la scena (RUBATA)
+  OK  quando esce dall'acqua non è più anche dietro il telo
+  OK  e la tua ombra non c'è
+  OK  la mano enorme è comparsa
+  OK  lei si è alzata dalla fossa (a 8.5 s)
+  OK  la scena dura 13.4 s (fra 9 e 16,5)
+  OK  non ti ha preso, e ti muovi
+  OK  si torna al segno B
+  OK  l'ombra e lei al loro posto
+  OK  poi la luce dura quanto deve
+  OK  la seconda volta non succede
+2. Il riflesso
+  OK  i costumi coprono la porta nascosta
+  OK  guardi: non ci sei, e non succede niente (1)
+  OK  nello specchio non c'è nessun corpo
+  OK  ti volti
+  OK  torni a guardare e resti fermo: qualcuno passa, in 3.5 s
+  OK  e i costumi veri, dietro di te, si scostano (0.89)
+  OK  poi tornano chiusi
+  OK  metà delle lampadine sono bruciate (11 vive)
+RISULTATO: 24 ok, 0 no
+PROVA FINITA: verde
+WARNING: 992 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

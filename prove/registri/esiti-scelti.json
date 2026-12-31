@@ -1,0 +1,181 @@
+[
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 1 di 3",
+  "id": "d3a2bc178d",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 419.3,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 37 eccezioni non più trovate)",
+   "NUOVO show · compenetra · VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/cubo_calmo · [-45.53, 6.8, 19.31] · passa dentro VascaShow/Arredo/PezziUniti6 per 4 cm (nel pieno, per esempio, in (-45.6, 6.23, 19.54)) (stato: show_bordo)"
+  ]
+ },
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 2 di 3",
+  "id": "3fc223d724",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 485.6,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO nessun caso nuovo di posizionamento (1 nuovi, 111 già noti, 74 eccezioni non più trovate)",
+   "NUOVO show · compenetra · VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/cubo_calmo · [-45.53, 6.8, 19.31] · passa dentro VascaShow/Arredo/PezziUniti6 per 4 cm (nel pieno, per esempio, in (-45.6, 6.23, 19.54)) (stato: show_isola)"
+  ]
+ },
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 3 di 3",
+  "id": "cd85082c76",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 1042.7,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 134"
+  ],
+  "righe": [
+   "FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 87 eccezioni non più trovate)",
+   "NUOVO show · compenetra · VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/cubo_calmo · [-45.53, 6.8, 19.31] · passa dentro VascaShow/Arredo/PezziUniti6 per 4 cm (nel pieno, per esempio, in (-45.6, 6.23, 19.54)) (stato: show_fine)",
+   "FALLITO nessun caso nuovo di posizionamento (1 nuovi, 148 già noti, 87 eccezioni non più trovate)",
+   "NUOVO show · compenetra · VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/cubo_calmo · [-45.53, 6.8, 19.31] · passa dentro VascaShow/Arredo/PezziUniti6 per 4 cm (nel pieno, per esempio, in (-45.6, 6.23, 19.54)) (stato: show_fine)"
+  ]
+ },
+ {
+  "nome": "test_labirinto_cieli: Il labirinto dei cieli dipinti a piedi: la strada giusta, i quattro anelli sbagliati, la grata, i posti dei fogli",
+  "id": "5d171832ff",
+  "da": "tools/ci/elenco/fiume.toml",
+  "secondi": 11.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Camerini, teatro, deposito, vasca dello show, retro della giostra: le lampade seguono le regole del gioco di prima",
+  "id": "13a2643d38",
+  "da": "godot/tests/squadre/scena/test_luci_scena.gd",
+  "secondi": 4.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_rete_show.gd",
+  "id": "56e97cff51",
+  "da": "godot/tests/squadre/show-vasca/test_rete_show.gd",
+  "secondi": 22.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_montato.gd",
+  "id": "54b95820a3",
+  "da": "godot/tests/squadre/show-vasca/test_show_montato.gd",
+  "secondi": 22.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_vasca.gd",
+  "id": "9ee6d3031f",
+  "da": "godot/tests/squadre/show-vasca/test_show_vasca.gd",
+  "secondi": 56.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lo show a piedi, dalla porta degli artisti al magazzino",
+  "id": "3bb9ca967d",
+  "da": "godot/tests/squadre/show_quinte/test_giro_show.gd",
+  "secondi": 63.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_costruzione.gd",
+  "id": "7e11ae9546",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_costruzione.gd",
+  "secondi": 5.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_ripartenza.gd",
+  "id": "f349e9b585",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_ripartenza.gd",
+  "secondi": 10.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_fossa.gd",
+  "id": "41ae36e467",
+  "da": "godot/tests/squadre/show_quinte/test_show_fossa.gd",
+  "secondi": 17.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_paure.gd",
+  "id": "f3c5538cba",
+  "da": "godot/tests/squadre/show_quinte/test_show_paure.gd",
+  "secondi": 7.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_traversate.gd",
+  "id": "9c37482c23",
+  "da": "godot/tests/squadre/show_quinte/test_show_traversate.gd",
+  "secondi": 22.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_zona_quinte.gd",
+  "id": "ad600dc9a9",
+  "da": "godot/tests/squadre/show_quinte/test_zona_quinte.gd",
+  "secondi": 8.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 12.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il deposito dei premi a piedi: furto, scivolo, anello, montacarichi, ripartenze",
+  "id": "b650ea64c7",
+  "da": "godot/tests/squadre/tecnici/test_deposito.gd",
+  "secondi": 35.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Nessuno resta chiuso alla serranda: salvataggi di prima, partenze di prova, deposito che non arriva; la presa nel deposito",
+  "id": "8c459b3bf4",
+  "da": "godot/tests/squadre/tecnici/test_serranda_mai_chiusa.gd",
+  "secondi": 33.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
