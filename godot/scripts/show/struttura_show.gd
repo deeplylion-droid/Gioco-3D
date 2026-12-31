@@ -77,7 +77,10 @@ func _materiali() -> void:
 		var sala := "res://assets/ambiente/sala/sala_architettura_"
 		_mat["scuro"] = PezziShow.bagnato("show_scuro", sala + "cemento", Color(0.43, 0.46, 0.57), 3.6, 0.3, 0.85, 0.9)
 		_mat["cemento"] = PezziShow.bagnato("show_cemento", sala + "cemento", Color(0.64, 0.66, 0.76), 2.4, 0.66, 0.9, 0.7)
-		_mat["metallo"] = PezziShow.bagnato("show_metallo", sala + "metallo", Color(0.55, 0.57, 0.62), 1.6, 0.4, 0.8, 0.4)
+		var ferro := PezziShow.bagnato("show_metallo", sala + "metallo", Color(0.55, 0.57, 0.62), 1.6, 0.4, 0.8, 0.4)
+		ferro.set_shader_parameter(&"rilievo", load(sala + "metallo_verniciato_nrm.jpg"))      # (il colore ha un nome suo)
+		ferro.set_shader_parameter(&"ruvido", load(sala + "metallo_verniciato_orm.jpg"))
+		_mat["metallo"] = ferro
 		_mat["assi"] = PezziShow.bagnato("show_assi", "res://assets/show/assi", Color(0.85, 0.76, 0.67), 2.2, 0.62, 0.9, 0.0)
 		_mat["pavimento"] = PezziShow.bagnato("show_pavimento", "res://addons/acqua/textures/superfici/piastrelle_pavimento", Color(0.66, 0.70, 0.76), 1.67, 0.68, 0.9, 0.3)
 		return
