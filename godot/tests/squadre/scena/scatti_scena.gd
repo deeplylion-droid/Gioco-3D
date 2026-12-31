@@ -581,6 +581,7 @@ func _carica_uscita() -> void:
 	m.free()
 	radice.add_child(u)
 	u.costruisci()
+	u.collega(zona)
 
 
 func _viste_uscita() -> Dictionary:

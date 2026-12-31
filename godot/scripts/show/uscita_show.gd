@@ -38,6 +38,7 @@ var giallo: Material
 var _corpo: StaticBody3D
 var _anta: AnimatableBody3D
 var _vasca: Node3D      ## (VascaShow: vedi ZonaVasca.vasca)
+var _guardia: OmniLight3D      ## (la lampada blu sulla parete destra della vasca, ParetePalco)
 var _raccordo_fatto := false
 
 
@@ -223,6 +224,12 @@ func _physics_process(_delta: float) -> void:
 	if chiusa or p == null or not is_instance_valid(p) or GameState.is_dying or _vasca == null or not is_instance_valid(_vasca):
 		return
 	var q := p.global_position
+	# (non fa ombra, e da dietro il muro tingeva di blu il fianco della scala: chi è nella galleria o qui la vasca da sopra non la vede, e si spegne)
+	var qui := q.x > -37.0 or (q.x > -38.5 and q.y < -1.0)
+	if qui and not is_instance_valid(_guardia):
+		_guardia = _vasca.find_child("LuceGuardia", true, false) as OmniLight3D
+	if is_instance_valid(_guardia):
+		_guardia.visible = not qui
 	if q.x > SX0 - 0.1 and q.x < SX1 + 0.1 and q.y > -0.3 and q.y < 1.5 and q.z > Z_SARACINESCA + 1.6 and q.z < Z_SARACINESCA + 8.0:
 		GameState.capture_snapshot("show_uscita", ZonaVasca.ORDINI[&"palco"],
 				Transform3D(Basis(Vector3.UP, PI), Vector3((SX0 + SX1) * 0.5, 0.05, Z_SARACINESCA + 2.4)))
