@@ -1363,3 +1363,10 @@ Alla ripartenza, nell'ordine:
 - Squalo: bozza della recitazione approvata con note (fiuto di tre quarti, denti di sotto fuori dal labbro); poi rifinitura e video dal motore.
 - Strumento nuovo: `classi.py`, chiamato da `squadra.sh monta`: i class_name si rileggono senza importare.
 
+### 31 dicembre, 00:50 UTC — unioni e prestazioni
+
+- `lavoro/misto` = d6ec925ed: dentro interfaccia (con la statua di prima nel titolo), cura delle ombre, luci bianche, ambiente vero degli interni, stanze (risveglio rosso della 0.6.1 nel corridoio nuovo, tre stanze di prima, cabine facoltative).
+- Prestazioni: corridoio nuovo, il grosso sono i muri (14-16 letture di texture per pixel, tutte anisotrope a 16x, pagate due volte). Deciso: anisotropo a 4x su alto e medio; `Superfici` e `pelle_*` a 4-6 letture a parità d'immagine, li ha in mano prestazioni. Sala da 2.812 a 2.328 MB. All'avvio si compilano 118 script invece di 271 (con regole dentro).
+- Approvati: rapide di notte col sole che prova a ripartire, sala pompe, camera delle onde, corridoio rosso (da rifinire con l'ambiente vero).
+- Mancano: regole (la prossima unione), sala, luce, scena, rapide, lei, caricamento; poi squalo in video.
+
