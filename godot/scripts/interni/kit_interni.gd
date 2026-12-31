@@ -200,7 +200,7 @@ static func accendi(interni: Node3D) -> void:
 		if String(r.name).begins_with("luce_emergenza_06"):
 			r.position += Vector3(0.40, -0.10, 0)
 			# sopra il volantino il rosso non deve mangiarsi l'ottone e la carta: più raccolto
-			r.set_meta(&"kit_energia", 1.25)
+			r.set_meta(&"kit_energia", 2.0)
 			r.set_meta(&"kit_portata", 3.0)
 		elif String(r.name).begins_with("luce_emergenza_04"):
 			r.position += Vector3(0, -0.05, -0.30)

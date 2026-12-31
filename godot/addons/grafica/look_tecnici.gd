@@ -176,7 +176,7 @@ func _controluce_stivaletti() -> void:
 		dietro = -dietro
 	var mezzo := (da + a) * 0.5
 	var l := RegiaLuce.chiave(_tecnici, mezzo + dietro * 1.9 - fila * 0.9 + Vector3.UP * 0.75, mezzo + fila * 0.3 + Vector3.UP * 0.12,
-			ColoriLuce.TEMPESTA, 9.0, {"ruolo": &"contro", "cono": 40.0, "portata": 6.0, "attenuazione": 0.7})
+			ColoriLuce.TEMPESTA, 2.2, {"ruolo": &"contro", "cono": 40.0, "portata": 6.0, "attenuazione": 0.7})
 	l.name = "ControluceStivaletti"
 	_altre.append(l)
 
@@ -266,10 +266,10 @@ func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
 		m.emission_energy_multiplier = m.get_meta(&"piena", 14.0) if muore else 0.0
 	for q in _quadri:
 		q.visible = festa or nuova == &"nave"
-		q.light_energy = energia_quadri * (2.0 if festa else 0.5)
+		q.light_energy = energia_quadri * (2.0 if festa else 0.4)
 	if _portello:
 		_portello.visible = nuova == &"nave"
-		_portello.light_energy = LuciBuio.finale(_portello.light_color, 3.6)
+		_portello.light_energy = LuciBuio.finale(_portello.light_color, 1.4)
 	for l in _altre:
 		l.visible = festa or nuova == &"nave"
 	for e in _emissioni_servizio:
@@ -515,6 +515,8 @@ func _prepara_emergenza(ambienti: Node3D) -> void:
 			_portello.light_color = colore_servizio
 			_portello.set_meta(&"servizio", 1.2)
 			_portello.shadow_enabled = true
+			if _portello is OmniLight3D:      # (dal modello arrivava lunga quattro chilometri: nella sua ombra ci finiva tutto)
+				(_portello as OmniLight3D).omni_range = 14.0
 	# I vetri rossi delle lampade a muro e le cupole: si accendono con le luci d'emergenza.
 	var fatti := {}
 	for mi in ambienti.find_children("*", "MeshInstance3D", true, false):
