@@ -38,7 +38,7 @@ signal sb1_in_attesa
 const DIR := "res://assets/ambiente/inseguimento/"
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := ColoriLuce.LEI_CACCIA
+const ROSA := Color(1.0, 0.32, 0.62)
 ## L'energia della luce rosa di lei (si spegne piano quando torna sotto: _scendi).
 const LUCE_LEI := 6.0
 const VERDE := Color(0.25, 1.0, 0.45)
@@ -796,6 +796,7 @@ func _lei_crea() -> void:
 	# le animazioni dell'inseguimento (tools/blender/medusa_inseguimento.py): portano anche il su e giù
 	lei.animazioni_inseguimento = true
 	lei.animazione = &"inseguimento/incombe"
+	lei.ombra_fino_a = 0.0      # (nelle condotte la sua ombra si vede da lontano, con una lampada dietro)
 	lei.visible = false
 	add_child(lei)
 
@@ -850,8 +851,7 @@ func _anima(nome: String, fondi := 0.0) -> float:
 	var ap := lei.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap == null or not ap.has_animation(n):
 		return 1.0
-	n = MedusaAffacciata.clip_da_suonare(ap, n)      # (incombe ha tre sagome che si alternano)
-	ap.play(n, 0.25 if n != lei.animazione and fondi < 0.25 else fondi)
+	ap.play(n, fondi)
 	return ap.get_animation(n).length
 
 
