@@ -1,0 +1,24 @@
+[[test]]
+nome = "rob12n"
+comando = "tools/ci/robustezza.sh 12 nuova 24"
+limite_minuti = 50
+
+[[test]]
+nome = "rob16n"
+comando = "tools/ci/robustezza.sh 16 nuova 24"
+limite_minuti = 50
+
+[[test]]
+nome = "rob12c"
+comando = "tools/ci/robustezza.sh 12 continua 16"
+limite_minuti = 50
+
+[[test]]
+nome = "rob16c"
+comando = "tools/ci/robustezza.sh 16 continua 16"
+limite_minuti = 50
+
+[[test]]
+nome = "rob12f"
+comando = "tools/ci/robustezza.sh 12 f9 16"
+limite_minuti = 50

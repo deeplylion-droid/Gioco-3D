@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52897156556
+rob12n || ci | rob12n
+rob16n || ci | rob16n
+rob12c || ci | rob12c
+rob16c || ci | rob16c
+rob12f || ci | rob12f
+aniso-corridoio || confronto_anisotropo.gd | {} corridoio --misura=640x360
