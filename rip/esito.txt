@@ -1,0 +1,12 @@
+rip: esce 1 in 1199 s
+   FALLITO Gioco/CheckpointStatua: entrando si salva (in (0.0, 1.5, 14.4), si riparte da (0.0, 0.0, 14.4))
+   FALLITO Gioco/CheckpointSpiaggia: entrando si salva (in (0.0, 1.5, -14.2), si riparte da (0.0, 0.0, -14.2))
+   FALLITO Gioco/CheckpointFondo: entrando si salva (in (0.0, -0.6, -1.0), si riparte da (0.0, -2.1, -1.0))
+   FALLITO Risalita/Infermeria/Checkpoint/DopoLuce: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+   FALLITO Risalita/Infermeria/Checkpoint/DopoRadiografia: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+   FALLITO Risalita/Infermeria/Checkpoint/DopoNegatoscopio: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+   FALLITO Risalita/StanzaPozze/Checkpoint/CheckpointRisolto: entrando si salva (in (-40.5, -5.4, 34.2), si riparte da (-40.5, -5.4, 34.2))
+   FALLITO Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoA: entrando si salva (in (-48.3, 1.1, 30.7), si riparte da (-48.3, 0.0, 30.7))
+   FALLITO Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoC: entrando si salva (in (-51.1, 1.1, 37.2), si riparte da (-51.1, 0.0, 37.2))
+   FALLITO Risalita/ZonaQuinte/QuinteShow/CheckpointPalco: entrando si salva (in (-56.5, 1.1, 28.8), si riparte da (-56.5, 0.0, 28.8))
+   FALLITO Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointTessera: entrando si salva (in (-38.4, -3.5, 22.4), si riparte da (-38.4, -4.6, 22.4))

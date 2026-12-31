@@ -1,0 +1,276 @@
+0.0	si gioca in -150 00 193 250 s di attesa	INIZIA
+0.35	si gioca in -150 00 193 250 s di attesa	NERO	velo	durato 0.2 s
+0.5	VICINI	si gioca in -150 00 193 250 s di attesa	LuciSala/@GPUParticles3D@1706, NebbiaViola/Nebbia
+1.00	si gioca in -150 00 193 250 s di attesa	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/FerriLanterna	a 43.8 m	larga 30.09 m	in (30.1, 15.8, -15.0)	occhi (-15.0, 1.6, 19.3)
+1.00	si gioca in -150 00 193 250 s di attesa	SPARISCE	SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna	a 44.0 m	larga 29.82 m	in (30.1, 15.8, -15.0)	occhi (-15.0, 1.6, 19.3)
+1.6	e si vede il velo nero si è tolto	INIZIA
+1.6	e si vede il velo nero si è tolto	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_e_si_vede_il_velo_nero_si_è_tolto
+2.1	VICINI	e si vede il velo nero si è tolto	NebbiaViola/Nebbia
+2.10	e si vede il velo nero si è tolto	SPARISCE	OcchioVuoto/@MeshInstance3D@113	a 24.5 m	larga 1.68 m	in (0.0, 0.0, -2.0)	occhi (-15.2, 1.6, 18.0)
+2.6	VICINI	e si vede il velo nero si è tolto	Fila0_paperella/@MeshInstance3D@2137, NebbiaViola/Nebbia
+3.2	e si vede il velo nero si è tolto	(-15.6, 0.0, 14.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_e_si_vede_il_velo_nero_si_è_tolto
+3.40	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@1733	a 9.6 m	larga 36.49 m	in (-2.8, 16.9, -5.0)	occhi (-15.5, 1.6, 13.6)
+3.6	VICINI	e si vede il velo nero si è tolto	NebbiaViola/Nebbia
+3.83	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@1739	a 16.6 m	larga 3.27 m	in (-11.3, 0.0, -5.0)	occhi (-15.0, 1.6, 12.2)
+4.1	VICINI	e si vede il velo nero si è tolto	Fila2_pallone/@MeshInstance3D@2141, NebbiaViola/Nebbia
+4.6	VICINI	e si vede il velo nero si è tolto	NebbiaViola/Nebbia
+4.9	e si vede il velo nero si è tolto	(-13.7, 0.0, 8.900001)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_e_si_vede_il_velo_nero_si_è_tolto
+5.1	a prendere acqua VascaArrivo	INIZIA
+6.5	a prendere acqua VascaArrivo	(-13.3, 0.0, 7.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_a_prendere_acqua_VascaArrivo
+8.1	a prendere acqua VascaArrivo	(-16.2, 0.0, 6.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_a_prendere_acqua_VascaArrivo
+9.7	a prendere acqua VascaArrivo	(-16.9, 0.0, 1.0)	comandi		in mano			006_a_prendere_acqua_VascaArrivo
+9.8	VICINI	a prendere acqua VascaArrivo	Fila6_paperella/@MeshInstance3D@2149, NebbiaViola/Nebbia
+10.3	VICINI	a prendere acqua VascaArrivo	NebbiaViola/Nebbia
+10.7	lungo la spiaggia fin davanti alla fossa	INIZIA
+11.3	lungo la spiaggia fin davanti alla fossa	(-18.5, 0.0, -2.3)	comandi		in mano			007_lungo_la_spiaggia_fin_davanti_alla_fossa
+13.0	lungo la spiaggia fin davanti alla fossa	(-18.5, 0.0, -2.3)	comandi		in mano			008_lungo_la_spiaggia_fin_davanti_alla_fossa
+13.80	lungo la spiaggia fin davanti alla fossa	SPARISCE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@1733	a 7.1 m	larga 36.49 m	in (-2.8, 16.9, -5.0)	occhi (-18.5, 1.6, -2.3)
+14.0	VICINI	lungo la spiaggia fin davanti alla fossa	@Node3D@2842/@GPUParticles3D@2843, @Node3D@2842/@GPUParticles3D@2844, @Node3D@2842/@GPUParticles3D@2845, NebbiaViola/Nebbia
+14.6	lungo la spiaggia fin davanti alla fossa	(-18.5, 0.0, -2.3)	comandi		in mano			009_lungo_la_spiaggia_fin_davanti_alla_fossa
+15.0	VICINI	lungo la spiaggia fin davanti alla fossa	NebbiaViola/Nebbia
+15.5	lei è affacciata alla fossa	INIZIA
+16.0	un getto in faccia e se ne va	INIZIA
+16.0	VICINI	un getto in faccia e se ne va	@Node3D@2849/@GPUParticles3D@2850, @Node3D@2849/@GPUParticles3D@2851, @Node3D@2849/@GPUParticles3D@2852, NebbiaViola/Nebbia, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre
+16.2	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			010_un_getto_in_faccia_e_se_ne_va
+16.5	VICINI	un getto in faccia e se ne va	NebbiaViola/Nebbia, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre
+16.63	un getto in faccia e se ne va	COMPARE	SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta/Corona	a 5.8 m	larga 2.35 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+16.63	un getto in faccia e se ne va	COMPARE	SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta/Schiuma	a 4.8 m	larga 4.24 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+16.63	un getto in faccia e se ne va	SPARISCE	SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta/Corona	a 5.8 m	larga 2.35 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+16.63	un getto in faccia e se ne va	COMPARE	SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta/Corona	a 5.8 m	larga 2.12 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+16.7	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			011_un_getto_in_faccia_e_se_ne_va
+17.2	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			012_un_getto_in_faccia_e_se_ne_va
+17.62	un getto in faccia e se ne va	SPARISCE	SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta/Corona	a 4.6 m	larga 4.52 m	in (-14.1, 0.8, -7.3)	occhi (-18.5, 1.6, -2.3)
+17.7	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			013_un_getto_in_faccia_e_se_ne_va
+18.03	un getto in faccia e se ne va	COMPARE	SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda/Corona	a 5.8 m	larga 2.35 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+18.03	un getto in faccia e se ne va	COMPARE	SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda/Schiuma	a 4.8 m	larga 4.24 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+18.03	un getto in faccia e se ne va	SPARISCE	SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda/Corona	a 5.8 m	larga 2.35 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+18.03	un getto in faccia e se ne va	COMPARE	SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda/Corona	a 6.2 m	larga 1.42 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+18.1	VICINI	un getto in faccia e se ne va	@Node3D@2857/@GPUParticles3D@2858, @Node3D@2857/@GPUParticles3D@2859, @Node3D@2857/@GPUParticles3D@2860, NebbiaViola/Nebbia
+18.3	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			014_un_getto_in_faccia_e_se_ne_va
+18.6	VICINI	un getto in faccia e se ne va	NebbiaViola/Nebbia
+18.8	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			015_un_getto_in_faccia_e_se_ne_va
+19.02	un getto in faccia e se ne va	SPARISCE	SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda/Corona	a 5.3 m	larga 3.03 m	in (-14.1, 0.7, -7.3)	occhi (-18.5, 1.6, -2.3)
+19.3	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			016_un_getto_in_faccia_e_se_ne_va
+19.63	un getto in faccia e se ne va	SPARISCE	SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta/Schiuma	a 3.2 m	larga 7.64 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+20.9	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			017_un_getto_in_faccia_e_se_ne_va
+21.03	un getto in faccia e se ne va	SPARISCE	SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda/Schiuma	a 4.4 m	larga 5.12 m	in (-14.1, 0.4, -7.3)	occhi (-18.5, 1.6, -2.3)
+22.5	un getto in faccia e se ne va	(-18.5, 0.0, -2.3)	comandi		in mano			018_un_getto_in_faccia_e_se_ne_va
+22.6	sparisce sottacqua	INIZIA
+24.1	sparisce sottacqua	(-14.2, 0.0, -4.6)	comandi		in mano			019_sparisce_sottacqua
+25.7	sparisce sottacqua	(-9.8, 0.0, -7.4)	comandi		in mano			020_sparisce_sottacqua
+26.70	sparisce sottacqua	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@1738	a 16.8 m	larga 3.54 m	in (10.0, 0.0, -11.8)	occhi (-7.7, 1.6, -9.900001)
+27.4	sparisce sottacqua	(-6.1, -0.3, -11.3)	comandi		in mano			021_sparisce_sottacqua
+28.88	sparisce sottacqua	COMPARE	SalaPrincipale/30_racconto_flotta/Flotta	a 1.3 m	larga 48.23 m	in (-0.2, -1.0, -10.0)	occhi (-1.2, 1.5, -12.4)
+29.0	sparisce sottacqua	(-0.8, -0.1, -12.6)	comandi		in mano			022_sparisce_sottacqua
+30.6	sparisce sottacqua	(4.2, 0.0, -14.8)	comandi		in mano			023_sparisce_sottacqua
+32.2	sparisce sottacqua	(9.0, 0.0, -17.3)	comandi		in mano			024_sparisce_sottacqua
+33.6	sparisce sottacqua	(13.7, 0.0, -18.3)	comandi		in mano			025_sparisce_sottacqua
+34.0	sparisce sottacqua	(14.8, 0.0, -18.6)	comandi		in mano			026_sparisce_sottacqua
+34.23	sparisce sottacqua	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello	a 3.0 m	larga 0.10 m	in (17.9, 0.5, -20.4)	occhi (15.4, 1.6, -19.1)
+34.23	sparisce sottacqua	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello	a 3.0 m	larga 0.10 m	in (17.9, 0.5, -20.4)	occhi (15.4, 1.6, -19.1)
+34.3	sparisce sottacqua	(15.7, 0.0, -19.4)	comandi		in mano			027_sparisce_sottacqua
+34.7	sparisce sottacqua	(16.7, 0.0, -20.1)	comandi		in mano			028_sparisce_sottacqua
+34.7	davanti allacquario AcquarioGiallo	INIZIA
+35.1	VICINI	davanti allacquario AcquarioGiallo	Acqua/Surface, Graybox/Superficie, NebbiaViola/Nebbia
+36.3	davanti allacquario AcquarioGiallo	(16.9, 0.0, -20.3)	comandi		in mano			029_davanti_allacquario_AcquarioGiallo
+36.8	la tanica è piena di giallo	INIZIA
+37.2	VICINI	la tanica è piena di giallo	NebbiaViola/Nebbia
+37.7	ai piedi della pedana	INIZIA
+37.9	ai piedi della pedana	(13.7, 0.2, -19.3)	comandi		in mano			030_ai_piedi_della_pedana
+38.7	su per i gradini	INIZIA
+39.13	su per i gradini	COMPARE	SalaPrincipale/Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface	a 1.9 m	larga 4.50 m	in (11.3, 0.8, -21.6)	occhi (11.3, 2.5, -19.2)
+39.20	su per i gradini	COMPARE	SalaPrincipale/Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie	a 1.9 m	larga 4.51 m	in (11.3, 0.8, -21.6)	occhi (11.3, 2.5, -19.2)
+39.20	su per i gradini	COMPARE	SalaPrincipale/Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume	a 1.2 m	larga 4.56 m	in (11.3, 1.2, -21.6)	occhi (11.3, 2.5, -19.2)
+39.5	su per i gradini	(11.3, 0.9, -19.2)	comandi		in mano			031_su_per_i_gradini
+41.1	su per i gradini	(11.3, 0.9, -19.2)	comandi		in mano			032_su_per_i_gradini
+42.8	su per i gradini	(11.3, 0.9, -19.2)	comandi		in mano			033_su_per_i_gradini
+43.8	giù dalla pedana	INIZIA
+44.4	giù dalla pedana	(14.5, 0.0, -18.4)	comandi		in mano			034_giù_dalla_pedana
+46.0	giù dalla pedana	(9.3, 0.0, -18.5)	comandi		in mano			035_giù_dalla_pedana
+47.1	davanti allacquario AcquarioBlu	INIZIA
+47.5	VICINI	davanti allacquario AcquarioBlu	Acqua/Surface, NebbiaViola/Nebbia
+47.6	davanti allacquario AcquarioBlu	(5.7, 0.0, -20.3)	comandi		in mano			036_davanti_allacquario_AcquarioBlu
+48.0	VICINI	davanti allacquario AcquarioBlu	Acqua/Surface, Graybox/Superficie, NebbiaViola/Nebbia
+49.2	la tanica è piena di blu	INIZIA
+49.2	la tanica è piena di blu	(5.8, 0.0, -20.2)	comandi		in mano			037_la_tanica_è_piena_di_blu
+49.6	VICINI	la tanica è piena di blu	NebbiaViola/Nebbia
+50.1	VICINI	la tanica è piena di blu	Modello/Mesh_0, NebbiaViola/Nebbia
+50.6	VICINI	la tanica è piena di blu	NebbiaViola/Nebbia
+50.8	la tanica è piena di blu	(10.6, 0.0, -18.2)	comandi		in mano			038_la_tanica_è_piena_di_blu
+52.5	la tanica è piena di blu	(14.2, 0.0, -19.3)	comandi		in mano			039_la_tanica_è_piena_di_blu
+52.5	ai piedi della pedana	INIZIA
+53.4	su per i gradini	INIZIA
+54.1	su per i gradini	(11.3, 0.9, -19.3)	comandi		in mano			040_su_per_i_gradini
+55.7	su per i gradini	(11.3, 0.9, -19.3)	comandi		in mano			041_su_per_i_gradini
+57.3	su per i gradini	(11.3, 0.9, -19.3)	comandi		in mano			042_su_per_i_gradini
+58.6	giù dalla pedana	INIZIA
+58.9	giù dalla pedana	(14.7, 0.0, -19.5)	comandi		in mano			043_giù_dalla_pedana
+59.5	davanti allacquario AcquarioGiallo	INIZIA
+59.9	VICINI	davanti allacquario AcquarioGiallo	Acqua/Surface, Graybox/Superficie, NebbiaViola/Nebbia
+60.5	davanti allacquario AcquarioGiallo	(16.9, 0.0, -20.3)	comandi		in mano			044_davanti_allacquario_AcquarioGiallo
+61.6	la tanica è piena di giallo	INIZIA
+62.0	VICINI	la tanica è piena di giallo	Graybox/Superficie, NebbiaViola/Nebbia
+62.2	la tanica è piena di giallo	(15.4, 0.0, -19.8)	comandi		in mano			045_la_tanica_è_piena_di_giallo
+62.5	VICINI	la tanica è piena di giallo	NebbiaViola/Nebbia
+62.5	ai piedi della pedana	INIZIA
+63.5	su per i gradini	INIZIA
+63.8	su per i gradini	(11.3, 0.9, -19.2)	comandi		in mano			046_su_per_i_gradini
+65.4	su per i gradini	(11.3, 0.9, -19.2)	comandi		in mano			047_su_per_i_gradini
+67.0	su per i gradini	(11.3, 0.9, -19.2)	comandi		in mano			048_su_per_i_gradini
+68.6	su per i gradini	(13.4, 0.4, -19.2)	comandi		in mano			049_su_per_i_gradini
+68.7	giù dalla pedana	INIZIA
+70.17	giù dalla pedana	SPARISCE	SalaPrincipale/SalaSottomarino/MareFuori/Scafo	a 0.0 m	larga 344.36 m	in (0.0, -3.0, 40.0)	occhi (13.9, 1.7, -19.2)
+70.2	giù dalla pedana	(13.9, 0.1, -19.2)	comandi		in mano			050_giù_dalla_pedana
+71.9	giù dalla pedana	(13.9, 0.1, -19.2)	comandi		in mano			051_giù_dalla_pedana
+73.4	due gialli e un blu verde e il portone della t	INIZIA
+73.5	due gialli e un blu verde e il portone della t	(14.1, 0.0, -19.2)	comandi		in mano			052_due_gialli_e_un_blu_verde_e_il_portone_della_t
+75.1	due gialli e un blu verde e il portone della t	(10.7, 0.0, -18.2)	comandi		in mano			053_due_gialli_e_un_blu_verde_e_il_portone_della_t
+76.7	due gialli e un blu verde e il portone della t	(5.2, 0.0, -18.2)	comandi		in mano			054_due_gialli_e_un_blu_verde_e_il_portone_della_t
+77.77	due gialli e un blu verde e il portone della t	COMPARE	SalaPrincipale/SalaSottomarino/MareFuori/Scafo	a 0.0 m	larga 344.36 m	in (0.0, -3.0, 40.0)	occhi (1.6, 1.6, -18.2)
+77.85	due gialli e un blu verde e il portone della t	SPARISCE	SalaPrincipale/SalaSottomarino/MareFuori/Scafo	a 0.0 m	larga 344.36 m	in (0.0, -3.0, 40.0)	occhi (1.4, 1.6, -18.2)
+78.17	due gialli e un blu verde e il portone della t	COMPARE	SalaPrincipale/LuciSala/SalaNave/@MultiMeshInstance3D@1739	a 16.5 m	larga 2.62 m	in (-11.5, 0.0, -5.0)	occhi (0.3, 1.6, -18.2)
+78.3	due gialli e un blu verde e il portone della t	(-0.3, 0.0, -18.2)	comandi		in mano			055_due_gialli_e_un_blu_verde_e_il_portone_della_t
+79.9	due gialli e un blu verde e il portone della t	(-5.6, 0.0, -19.5)	comandi		in mano			056_due_gialli_e_un_blu_verde_e_il_portone_della_t
+80.5	a prendere acqua VascaBimbi2	INIZIA
+80.6	VICINI	a prendere acqua VascaBimbi2	AcquaVascaBimbi2/Surface, NebbiaViola/Nebbia
+81.6	a prendere acqua VascaBimbi2	(-7.3, 0.0, -18.3)	comandi		in mano			057_a_prendere_acqua_VascaBimbi2
+82.7	VICINI	a prendere acqua VascaBimbi2	AcquaVascaBimbi2/Surface, NebbiaViola/Nebbia, StatuaPolpoA/statua_polpo_A
+83.2	VICINI	a prendere acqua VascaBimbi2	NebbiaViola/Nebbia
+83.2	a prendere acqua VascaBimbi2	(-5.3, 0.0, -19.3)	comandi		in mano			058_a_prendere_acqua_VascaBimbi2
+84.8	a prendere acqua VascaBimbi2	(0.1, 0.0, -18.5)	comandi		in mano			059_a_prendere_acqua_VascaBimbi2
+86.4	a prendere acqua VascaBimbi2	(5.6, 0.0, -18.3)	comandi		in mano			060_a_prendere_acqua_VascaBimbi2
+88.0	a prendere acqua VascaBimbi2	(11.1, 0.0, -18.3)	comandi		in mano			061_a_prendere_acqua_VascaBimbi2
+89.6	a prendere acqua VascaBimbi2	(16.2, 0.0, -16.2)	comandi		in mano			062_a_prendere_acqua_VascaBimbi2
+90.4	al portone	INIZIA
+91.3	al portone	(21.4, 0.0, -15.0)	comandi		in mano			063_al_portone
+91.37	al portone	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (21.8, 1.4, -15.0)	occhi (21.7, 1.6, -15.0)
+91.4	VICINI	al portone	AriaVicina/@MultiMeshInstance3D@13, NebbiaViola/Nebbia
+91.5	dentro la torre	INIZIA
+91.5	si entra nella sala della torre	INIZIA
+92.0	si entra nella sala della torre	(22.2, 0.0, -16.5)	comandi		in mano			064_si_entra_nella_sala_della_torre
+92.3	si entra nella sala della torre	(22.0, 0.0, -17.4)	comandi		in mano			065_si_entra_nella_sala_della_torre
+92.6	si entra nella sala della torre	(21.9, 0.0, -18.2)	comandi		in mano			066_si_entra_nella_sala_della_torre
+92.8	si entra nella sala della torre	(22.6, 0.0, -18.6)	comandi		in mano			067_si_entra_nella_sala_della_torre
+93.0	VICINI	si entra nella sala della torre	NebbiaViola/Nebbia
+93.1	si entra nella sala della torre	(23.4, 0.0, -18.9)	comandi		in mano			068_si_entra_nella_sala_della_torre
+93.4	si entra nella sala della torre	(24.3, 0.0, -18.9)	comandi		in mano			069_si_entra_nella_sala_della_torre
+93.6	si entra nella sala della torre	(25.2, 0.0, -18.9)	comandi		in mano			070_si_entra_nella_sala_della_torre
+93.9	si entra nella sala della torre	(26.1, 0.0, -18.9)	comandi		in mano			071_si_entra_nella_sala_della_torre
+94.0	VICINI	si entra nella sala della torre	
+94.2	si entra nella sala della torre	(26.9, 0.0, -19.1)	comandi		in mano			072_si_entra_nella_sala_della_torre
+94.4	si entra nella sala della torre	(27.4, 0.0, -19.8)	comandi		in mano			073_si_entra_nella_sala_della_torre
+94.5	VICINI	si entra nella sala della torre	Luci/LedImbocco
+94.7	si entra nella sala della torre	(27.3, 0.0, -20.6)	comandi		in mano			074_si_entra_nella_sala_della_torre
+94.88	si entra nella sala della torre	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (27.2, 1.4, -21.1)	occhi (27.3, 1.6, -21.0)
+94.9	allimbocco 1	INIZIA
+95.0	allimbocco 1	(27.3, 0.0, -21.2)	comandi		in mano			075_allimbocco_1
+95.1	VICINI	allimbocco 1	AriaVicina/@MultiMeshInstance3D@13, Luci/LedImbocco
+95.2	allimbocco 1	(27.5, 0.0, -21.6)	comandi		in mano			076_allimbocco_1
+95.5	allimbocco 1	(28.1, 0.1, -21.8)	comandi		in mano			077_allimbocco_1
+95.53	allimbocco 1	COMPARE	SalaPrincipale/SalaTorre/BambinoBalconata1/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_verde	a 4.2 m	larga 1.47 m	in (30.7, -0.6, -25.3)	occhi (28.1, 1.7, -21.8)
+95.53	allimbocco 1	COMPARE	SalaPrincipale/SalaTorre/BambinoBalconata2/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_viola	a 4.4 m	larga 1.55 m	in (31.3, -0.5, -25.3)	occhi (28.1, 1.7, -21.8)
+95.53	allimbocco 1	COMPARE	SalaPrincipale/SalaTorre/BambinoBalconata3/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_blu	a 5.1 m	larga 1.14 m	in (32.0, -0.6, -25.2)	occhi (28.1, 1.7, -21.8)
+95.75	allimbocco 1	COMPARE	SalaPrincipale/SalaTorre/BambinoBalconata0/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_rosso	a 3.4 m	larga 1.31 m	in (30.1, -0.4, -25.3)	occhi (28.7, 1.5, -22.0)
+95.75	allimbocco 1	SPARISCE	SalaPrincipale/SalaTorre/BambinoBalconata1/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_verde	a 3.6 m	larga 1.66 m	in (30.7, -0.6, -25.3)	occhi (28.7, 1.5, -22.0)
+95.75	allimbocco 1	COMPARE	SalaPrincipale/SalaTorre/BambinoBalconata1/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_verde	a 3.4 m	larga 2.01 m	in (30.8, -0.4, -25.3)	occhi (28.7, 1.5, -22.0)
+95.75	allimbocco 1	SPARISCE	SalaPrincipale/SalaTorre/BambinoBalconata2/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_viola	a 3.8 m	larga 1.92 m	in (31.4, -0.5, -25.3)	occhi (28.7, 1.5, -22.0)
+95.75	allimbocco 1	COMPARE	SalaPrincipale/SalaTorre/BambinoBalconata2/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_viola	a 3.6 m	larga 2.27 m	in (31.5, -0.3, -25.3)	occhi (28.7, 1.5, -22.0)
+95.75	allimbocco 1	SPARISCE	SalaPrincipale/SalaTorre/BambinoBalconata3/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_blu	a 4.4 m	larga 1.41 m	in (32.0, -0.6, -25.3)	occhi (28.7, 1.5, -22.0)
+95.75	allimbocco 1	COMPARE	SalaPrincipale/SalaTorre/BambinoBalconata3/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_blu	a 4.3 m	larga 1.64 m	in (32.1, -0.3, -25.2)	occhi (28.7, 1.5, -22.0)
+95.8	allimbocco 1	(28.8, -0.2, -22.0)	comandi		in mano			078_allimbocco_1
+95.98	allimbocco 1	SPARISCE	SalaPrincipale/SalaTorre/BambinoBalconata1/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_verde	a 2.9 m	larga 2.00 m	in (30.8, -0.4, -25.3)	occhi (29.5, 1.1, -22.1)
+95.98	allimbocco 1	SPARISCE	SalaPrincipale/SalaTorre/BambinoBalconata2/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_viola	a 3.0 m	larga 2.26 m	in (31.5, -0.3, -25.3)	occhi (29.5, 1.1, -22.1)
+95.98	allimbocco 1	SPARISCE	SalaPrincipale/SalaTorre/BambinoBalconata3/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta/testa_blu	a 3.6 m	larga 1.64 m	in (32.1, -0.3, -25.2)	occhi (29.5, 1.1, -22.1)
+96.0	allimbocco 1	(29.7, -0.6, -22.2)	comandi		in mano			079_allimbocco_1
+96.1	VICINI	allimbocco 1	AriaVicina/@MultiMeshInstance3D@13
+96.3	allimbocco 1	(30.9, -1.3, -22.2)	comandi		in mano			080_allimbocco_1
+96.6	allimbocco 1	(32.1, -2.5, -22.3)	comandi		in mano			081_allimbocco_1
+96.6	VICINI	allimbocco 1	
+97.2	discesa 1 in piedi a -30 doveva -30 tanica	INIZIA
+98.2	discesa 1 in piedi a -30 doveva -30 tanica	(35.2, -3.0, -19.0)	comandi		in mano			082_discesa_1_in_piedi_a_-30_doveva_-30_tanica
+98.40	discesa 1 in piedi a -30 doveva -30 tanica	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (35.9, -1.6, -18.8)	occhi (35.8, -1.4, -18.8)
+98.7	VICINI	discesa 1 in piedi a -30 doveva -30 tanica	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@2418, TorreScivoli/discesa_1_0
+98.8	allimbocco 2	INIZIA
+99.7	VICINI	allimbocco 2	AriaVicina/@MultiMeshInstance3D@13, TorreScivoli/discesa_1_0
+99.8	allimbocco 2	(38.1, -3.2, -16.9)	comandi		in mano			083_allimbocco_2
+100.2	VICINI	allimbocco 2	TorreScivoli/discesa_1_0
+100.7	VICINI	allimbocco 2	
+101.3	discesa 2 in piedi a -58 doveva -60 tanica	INIZIA
+101.4	discesa 2 in piedi a -58 doveva -60 tanica	(37.6, -5.8, -11.2)	comandi		in mano			084_discesa_2_in_piedi_a_-58_doveva_-60_tanica
+101.92	discesa 2 in piedi a -58 doveva -60 tanica	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (36.1, -4.6, -11.0)	occhi (36.2, -4.4, -11.0)
+102.3	VICINI	discesa 2 in piedi a -58 doveva -60 tanica	AriaVicina/@MultiMeshInstance3D@13
+102.8	VICINI	discesa 2 in piedi a -58 doveva -60 tanica	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@2425
+102.8	allimbocco 3	INIZIA
+103.0	allimbocco 3	(34.5, -6.0, -8.8)	comandi		in mano			085_allimbocco_3
+103.3	VICINI	allimbocco 3	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@2425, TorreScivoli/discesa_2_0
+103.8	VICINI	allimbocco 3	TorreScivoli/discesa_2_0
+104.4	VICINI	allimbocco 3	
+104.6	allimbocco 3	(29.2, -9.1, -8.0)	comandi		in mano			086_allimbocco_3
+105.1	discesa 3 in piedi a -90 doveva -90 tanica	INIZIA
+105.43	discesa 3 in piedi a -90 doveva -90 tanica	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (27.3, -7.5, -8.8)	occhi (27.3, -7.4, -8.7)
+105.9	VICINI	discesa 3 in piedi a -90 doveva -90 tanica	AriaVicina/@MultiMeshInstance3D@13
+106.3	discesa 3 in piedi a -90 doveva -90 tanica	(26.4, -9.0, -11.2)	comandi		in mano			087_discesa_3_in_piedi_a_-90_doveva_-90_tanica
+106.4	VICINI	discesa 3 in piedi a -90 doveva -90 tanica	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@2431
+106.7	allimbocco 4	INIZIA
+107.5	VICINI	allimbocco 4	
+107.9	allimbocco 4	(23.7, -9.7, -13.7)	comandi		in mano			088_allimbocco_4
+108.95	allimbocco 4	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (23.0, -10.4, -19.0)	occhi (23.0, -10.3, -19.2)
+109.0	VICINI	allimbocco 4	AriaVicina/@MultiMeshInstance3D@13
+109.1	discesa 4 col getto in piedi a -120 doveva -1	INIZIA
+109.5	discesa 4 col getto in piedi a -120 doveva -1	(23.5, -12.0, -19.4)	comandi		in mano			089_discesa_4_col_getto_in_piedi_a_-120_doveva_-1
+110.3	al mastello	INIZIA
+111.1	al mastello	(26.3, -12.0, -18.9)	comandi		in mano			090_al_mastello
+111.6	VICINI	al mastello	
+112.0	al mastello si riempie la tanica 196 l	INIZIA
+112.47	al mastello si riempie la tanica 196 l	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (27.2, -10.6, -19.5)	occhi (27.2, -10.4, -19.4)
+112.6	VICINI	al mastello si riempie la tanica 196 l	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@2437
+112.7	al mastello si riempie la tanica 196 l	(27.3, -12.0, -20.2)	comandi		in mano			091_al_mastello_si_riempie_la_tanica_196_l
+112.9	allimbocco 5	INIZIA
+113.1	VICINI	allimbocco 5	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@2437, TorreScivoli/discesa_4_0
+113.7	VICINI	allimbocco 5	AriaVicina/@MultiMeshInstance3D@13, TorreScivoli/discesa_4_0
+114.3	allimbocco 5	(30.9, -14.0, -22.6)	comandi		in mano			092_allimbocco_5
+114.7	VICINI	allimbocco 5	
+115.0	discesa 5 col getto in piedi a -150 doveva -1	INIZIA
+116.0	discesa 5 col getto in piedi a -150 doveva -1	(35.5, -15.0, -18.8)	comandi		in mano			093_discesa_5_col_getto_in_piedi_a_-150_doveva_-1
+115.98	discesa 5 col getto in piedi a -150 doveva -1	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (35.6, -13.6, -18.8)	occhi (35.5, -13.4, -18.8)
+116.2	VICINI	discesa 5 col getto in piedi a -150 doveva -1	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@2443
+116.3	allimbocco 6	INIZIA
+117.3	VICINI	allimbocco 6	AriaVicina/@MultiMeshInstance3D@13
+117.6	allimbocco 6	(38.4, -16.9, -16.1)	comandi		in mano			094_allimbocco_6
+118.1	discesa 6 in piedi a -200 doveva -200 tani	INIZIA
+118.3	VICINI	discesa 6 in piedi a -200 doveva -200 tani	
+119.2	discesa 6 in piedi a -200 doveva -200 tani	(36.9, -19.2, -16.1)	comandi		in mano			095_discesa_6_in_piedi_a_-200_doveva_-200_tani
+119.50	discesa 6 in piedi a -200 doveva -200 tani	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (37.0, -18.0, -17.4)	occhi (37.0, -17.8, -17.3)
+119.9	VICINI	discesa 6 in piedi a -200 doveva -200 tani	AriaVicina/@MultiMeshInstance3D@13
+120.5	nella bocca del serpente prima che finisca di co	INIZIA
+120.5	sul disco cè il salvataggio SalaTorreCheckpoi	INIZIA
+CONTO	2	SPARISCE SalaPrincipale/SalaTorre/TempestaTorre
+CONTO	1	SPARISCE OcchioVuoto
+CONTO	4	COMPARE SalaPrincipale/LuciSala/SalaNave
+CONTO	1	SPARISCE SalaPrincipale/LuciSala/SalaNave
+CONTO	3	COMPARE SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta
+CONTO	3	SPARISCE SalaPrincipale/Gioco/LeiSbuca/SchizzoTesta
+CONTO	3	COMPARE SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda
+CONTO	3	SPARISCE SalaPrincipale/Gioco/LeiSbuca/SchizzoCoda
+CONTO	1	COMPARE SalaPrincipale/30_racconto_flotta
+CONTO	1	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand
+CONTO	1	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand
+CONTO	1	COMPARE SalaPrincipale/Gioco/EnigmaAcquari/AcquarioMisto/Acqua
+CONTO	1	COMPARE SalaPrincipale/Gioco/EnigmaAcquari/AcquarioMisto/Graybox
+CONTO	1	COMPARE SalaPrincipale/Gioco/EnigmaAcquari/AcquarioMisto/Vetro
+CONTO	2	SPARISCE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	1	COMPARE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	9	COMPARE Nave/AriaVicina
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/BambinoBalconata1/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/BambinoBalconata2/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/BambinoBalconata3/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/BambinoBalconata0/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre/BambinoBalconata1/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/BambinoBalconata1/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre/BambinoBalconata2/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/BambinoBalconata2/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre/BambinoBalconata3/Calmo/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	COMPARE SalaPrincipale/SalaTorre/BambinoBalconata3/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre/BambinoBalconata1/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre/BambinoBalconata2/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre/BambinoBalconata3/Rivelato/Scheletro/Skeleton3D/AttaccoTesta/TestaFinta

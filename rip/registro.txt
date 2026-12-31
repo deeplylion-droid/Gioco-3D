@@ -1,0 +1,1786 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== sala_buio
+  [0.0 s] sala_buio continua
+  ok    la partenza c'è
+  [via: 0 s di orologio]
+  ok    sala_buio_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.3 s (fino a 6.5)
+  NERO velo: 0.3 s (fino a 6.9)
+  ok    sala_buio_continua: si vede dopo 2.3 s
+  ok    sala_buio_continua: i comandi dopo 0.0 s
+  ok    sala_buio_continua: nei primi 6 s non si muore da soli
+  ok    sala_buio_continua: in piedi a (-15.0, 0.0, 19.3)
+  ok    sala_buio_continua: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+  checkpoint: ["Gioco/CheckpointIngresso", "Gioco/CheckpointStatua", "Gioco/CheckpointSpiaggia", "Gioco/CheckpointFondo", "Gioco/CheckpointAreaBimbi", "Gioco/CheckpointSpiaggiaBuio", "Gioco/CheckpointTorre"]
+  -- muore a Tecnici/Logica/Checkpoint/CheckpointSerranda
+  [11.7 s] sala_buio_CheckpointSerranda_morte
+  la scena della morte: 5.0 s
+  ok    sala_buio_CheckpointSerranda_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@2809: 4.4 s (fino a 17.9)
+  SPARISCE 18.0 s  SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3934  a 1.5 m, larga 0.05 m
+  SPARISCE 18.0 s  SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3948  a 1.5 m, larga 0.05 m
+  SPARISCE 18.0 s  SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3949  a 1.5 m, larga 0.05 m
+  ok    sala_buio_CheckpointSerranda_riparte: si vede dopo 0.3 s
+  ok    sala_buio_CheckpointSerranda_riparte: i comandi dopo 0.0 s
+  ok    sala_buio_CheckpointSerranda_riparte: nei primi 6 s non si muore da soli
+  ok    sala_buio_CheckpointSerranda_riparte: in piedi a (-15.0, 0.0, 19.3)
+  ok    sala_buio_CheckpointSerranda_riparte: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+  FALLITO Gioco/CheckpointStatua: entrando si salva (in (0.0, 1.5, 14.4), si riparte da (0.0, 0.0, 14.4))
+  -- muore a Gioco/CheckpointStatua
+  [28.6 s] sala_buio_CheckpointStatua_morte
+  la scena della morte: 1.1 s
+  ok    sala_buio_CheckpointStatua_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@5512: 1.2 s (fino a 30.8)
+  ok    sala_buio_CheckpointStatua_riparte: si vede dopo 0.3 s
+  ok    sala_buio_CheckpointStatua_riparte: i comandi dopo 0.0 s
+  ok    sala_buio_CheckpointStatua_riparte: nei primi 6 s non si muore da soli
+  ok    sala_buio_CheckpointStatua_riparte: in piedi a (-15.0, 0.0, 19.3)
+  ok    sala_buio_CheckpointStatua_riparte: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+  FALLITO Gioco/CheckpointSpiaggia: entrando si salva (in (0.0, 1.5, -14.2), si riparte da (0.0, 0.0, -14.2))
+  -- muore a Gioco/CheckpointSpiaggia
+  [41.6 s] sala_buio_CheckpointSpiaggia_morte
+  la scena della morte: 1.1 s
+  ok    sala_buio_CheckpointSpiaggia_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@8250: 1.2 s (fino a 43.8)
+  ok    sala_buio_CheckpointSpiaggia_riparte: si vede dopo 0.3 s
+  ok    sala_buio_CheckpointSpiaggia_riparte: i comandi dopo 0.0 s
+  ok    sala_buio_CheckpointSpiaggia_riparte: nei primi 6 s non si muore da soli
+  ok    sala_buio_CheckpointSpiaggia_riparte: in piedi a (-15.0, 0.0, 19.3)
+  ok    sala_buio_CheckpointSpiaggia_riparte: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+  FALLITO Gioco/CheckpointFondo: entrando si salva (in (0.0, -0.6, -1.0), si riparte da (0.0, -2.1, -1.0))
+  -- muore a Gioco/CheckpointFondo
+  [54.6 s] sala_buio_CheckpointFondo_morte
+  la scena della morte: 1.1 s
+  ok    sala_buio_CheckpointFondo_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@10988: 1.2 s (fino a 56.8)
+  ok    sala_buio_CheckpointFondo_riparte: si vede dopo 0.2 s
+  ok    sala_buio_CheckpointFondo_riparte: i comandi dopo 0.0 s
+  ok    sala_buio_CheckpointFondo_riparte: nei primi 6 s non si muore da soli
+  ok    sala_buio_CheckpointFondo_riparte: in piedi a (-15.0, 0.0, 19.3)
+  ok    sala_buio_CheckpointFondo_riparte: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+  ok    Gioco/CheckpointAreaBimbi: entrando si salva (in (-18.3, 1.5, -0.5), si riparte da (-18.3, 0.0, -0.5))
+  -- muore a Gioco/CheckpointAreaBimbi
+  [63.6 s] sala_buio_CheckpointAreaBimbi_morte
+  la scena della morte: 5.0 s
+  ok    sala_buio_CheckpointAreaBimbi_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@13699: 4.3 s (fino a 69.7)
+  ok    sala_buio_CheckpointAreaBimbi_riparte: si vede dopo 0.3 s
+  ok    sala_buio_CheckpointAreaBimbi_riparte: i comandi dopo 0.0 s
+  ok    sala_buio_CheckpointAreaBimbi_riparte: nei primi 6 s non si muore da soli
+  ok    sala_buio_CheckpointAreaBimbi_riparte: in piedi a (-18.3, 0.0, -0.5)
+  ok    sala_buio_CheckpointAreaBimbi_riparte: dove dice il salvataggio ((-18.3, 0.0, -0.5))
+  ok    Gioco/CheckpointSpiaggiaBuio: entrando si salva (in (2.0, 1.4, -12.6), si riparte da (2.0, -0.1, -12.6))
+  -- muore a Gioco/CheckpointSpiaggiaBuio
+  [76.5 s] sala_buio_CheckpointSpiaggiaBuio_morte
+  la scena della morte: 5.0 s
+  ok    sala_buio_CheckpointSpiaggiaBuio_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@16446: 4.3 s (fino a 82.6)
+  SPARISCE 83.0 s  SalaPrincipale/SalaTorre/Luci/@Node3D@18618/@MeshInstance3D@18619  a 27.5 m, larga 0.94 m
+  SPARISCE 83.1 s  SalaPrincipale/SalaTorre/34_racconto_metro/MetroDelleAltezze  a 19.2 m, larga 1.62 m
+  SPARISCE 83.1 s  SalaPrincipale/SalaTorre/Mastello/Secchio  a 28.7 m, larga 1.83 m
+  SPARISCE 83.1 s  SalaPrincipale/SalaTorre/Mastello/Pelo  a 29.0 m, larga 0.89 m
+  SPARISCE 83.2 s  SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna  a 22.0 m, larga 29.82 m
+  SPARISCE 83.2 s  SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_grigliati  a 44.1 m, larga 51.63 m
+  SPARISCE 83.2 s  SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_struttura  a 38.9 m, larga 62.20 m
+  SPARISCE 83.3 s  SalaPrincipale/SalaTorre/SalaInseguimento/Luci/@MeshInstance3D@18890  a 44.8 m, larga 12.89 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/TorreStruttura/acqua_raccolta_4  a 32.5 m, larga 7.05 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/TorreStruttura/torre_A  a 18.0 m, larga 51.58 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/TorreStruttura/torre_A_grigliati  a 18.0 m, larga 38.70 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/TorreScivoli/discesa_2_0  a 30.4 m, larga 4.47 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/TorreScivoli/discesa_4_0  a 29.6 m, larga 4.82 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/Luci/@Node3D@18618/@MeshInstance3D@18619  a 27.5 m, larga 0.94 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/34_racconto_metro/MetroDelleAltezze  a 19.2 m, larga 1.62 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/Mastello/Secchio  a 28.7 m, larga 1.83 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/Mastello/Pelo  a 29.0 m, larga 0.89 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna  a 22.0 m, larga 29.82 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_grigliati  a 44.1 m, larga 51.63 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_struttura  a 38.9 m, larga 62.20 m
+  COMPARE 83.4 s  SalaPrincipale/SalaTorre/SalaInseguimento/Luci/@MeshInstance3D@18890  a 44.8 m, larga 12.89 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/TorreStruttura/acqua_raccolta_4  a 32.5 m, larga 7.05 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/TorreStruttura/torre_A  a 18.0 m, larga 51.58 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/TorreStruttura/torre_A_grigliati  a 18.0 m, larga 38.70 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/TorreScivoli/discesa_2_0  a 30.4 m, larga 4.47 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/TorreScivoli/discesa_4_0  a 29.6 m, larga 4.82 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/Luci/@Node3D@18618/@MeshInstance3D@18619  a 27.5 m, larga 0.94 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/34_racconto_metro/MetroDelleAltezze  a 19.2 m, larga 1.62 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/Mastello/Secchio  a 28.7 m, larga 1.83 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/TempestaTorre/VetriLanterna  a 22.0 m, larga 29.82 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/SalaInseguimento/InseguimentoStruttura/ins_A_grigliati  a 44.1 m, larga 51.63 m
+  SPARISCE 83.8 s  SalaPrincipale/SalaTorre/SalaInseguimento/Luci/@MeshInstance3D@18890  a 44.8 m, larga 12.89 m
+  ok    sala_buio_CheckpointSpiaggiaBuio_riparte: si vede dopo 0.2 s
+  ok    sala_buio_CheckpointSpiaggiaBuio_riparte: i comandi dopo 0.0 s
+  ok    sala_buio_CheckpointSpiaggiaBuio_riparte: nei primi 6 s non si muore da soli
+  ok    sala_buio_CheckpointSpiaggiaBuio_riparte: in piedi a (2.0, -0.05, -12.59)
+  ok    sala_buio_CheckpointSpiaggiaBuio_riparte: dove dice il salvataggio ((2.0, -0.1, -12.6))
+  ok    Gioco/CheckpointTorre: entrando si salva (in (16.5, 1.5, -15.0), si riparte da (16.5, 0.0, -15.0))
+  -- muore a Gioco/CheckpointTorre
+  [89.5 s] sala_buio_CheckpointTorre_morte
+  la scena della morte: 5.0 s
+  ok    sala_buio_CheckpointTorre_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@19187: 4.3 s (fino a 95.6)
+  ok    sala_buio_CheckpointTorre_riparte: si vede dopo 0.3 s
+  ok    sala_buio_CheckpointTorre_riparte: i comandi dopo 0.0 s
+  ok    sala_buio_CheckpointTorre_riparte: nei primi 6 s non si muore da soli
+  ok    sala_buio_CheckpointTorre_riparte: in piedi a (16.5, 0.0, -15.0)
+  ok    sala_buio_CheckpointTorre_riparte: dove dice il salvataggio ((16.5, 0.0, -15.0))
+== torre
+  [101.3 s] torre continua
+  ok    la partenza c'è
+  ok    torre_continua: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 5.2 s (fino a 106.6)
+  NERO velo: 0.3 s (fino a 107.0)
+  ok    torre_continua: si vede dopo 2.4 s
+  ok    torre_continua: i comandi dopo 0.0 s
+  ok    torre_continua: nei primi 6 s non si muore da soli
+  ok    torre_continua: in piedi a (21.4, -0.01, -15.0)
+  ok    torre_continua: dove dice il salvataggio ((21.4, 0.0, -15.0))
+  checkpoint: ["SalaTorre/Checkpoint_portone", "SalaTorre/Checkpoint_NEm3", "SalaTorre/Checkpoint_SEm6", "SalaTorre/Checkpoint_SOm9", "SalaTorre/Checkpoint_NOm12", "SalaTorre/Checkpoint_NEm15", "SalaTorre/Checkpoint_fondo"]
+  -- muore a SalaTorre/Checkpoint_portone
+  [111.7 s] torre_Checkpoint_portone_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre_Checkpoint_portone_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@25770: 4.4 s (fino a 117.9)
+  COMPARE 119.0 s  SalaPrincipale/SalaSottomarino/MareFuori/Scafo  a 0.0 m, larga 344.36 m
+  SPARISCE 119.0 s  SalaPrincipale/SalaSottomarino/MareFuori/Scafo  a 0.0 m, larga 344.36 m
+  ok    torre_Checkpoint_portone_riparte: si vede dopo 0.3 s
+  ok    torre_Checkpoint_portone_riparte: i comandi dopo 0.0 s
+  ok    torre_Checkpoint_portone_riparte: nei primi 6 s non si muore da soli
+  ok    torre_Checkpoint_portone_riparte: in piedi a (21.4, -0.01, -15.0)
+  ok    torre_Checkpoint_portone_riparte: dove dice il salvataggio ((21.4, 0.0, -15.0))
+  ok    SalaTorre/Checkpoint_NEm3: entrando si salva (in (34.0, -3.0, -21.8), si riparte da (37.5, -3.0, -19.0))
+  -- muore a SalaTorre/Checkpoint_NEm3
+  [124.7 s] torre_Checkpoint_NEm3_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre_Checkpoint_NEm3_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@29587: 4.5 s (fino a 130.9)
+  ok    torre_Checkpoint_NEm3_riparte: si vede dopo 0.3 s
+  ok    torre_Checkpoint_NEm3_riparte: i comandi dopo 0.0 s
+  ok    torre_Checkpoint_NEm3_riparte: nei primi 6 s non si muore da soli
+  ok    torre_Checkpoint_NEm3_riparte: in piedi a (37.47, -3.01, -18.97)
+  ok    torre_Checkpoint_NEm3_riparte: dove dice il salvataggio ((37.47, -3.0, -18.97))
+  ok    SalaTorre/Checkpoint_SEm6: entrando si salva (in (37.8, -6.0, -12.0), si riparte da (35.0, -6.0, -8.5))
+  -- muore a SalaTorre/Checkpoint_SEm6
+  [137.7 s] torre_Checkpoint_SEm6_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre_Checkpoint_SEm6_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@33404: 4.5 s (fino a 143.9)
+  ok    torre_Checkpoint_SEm6_riparte: si vede dopo 0.3 s
+  ok    torre_Checkpoint_SEm6_riparte: i comandi dopo 0.0 s
+  ok    torre_Checkpoint_SEm6_riparte: nei primi 6 s non si muore da soli
+  ok    torre_Checkpoint_SEm6_riparte: in piedi a (34.97, -6.01, -8.53)
+  ok    torre_Checkpoint_SEm6_riparte: dove dice il salvataggio ((34.97, -6.0, -8.53))
+  ok    SalaTorre/Checkpoint_SOm9: entrando si salva (in (28.0, -9.0, -8.2), si riparte da (24.6, -9.0, -11.0))
+  -- muore a SalaTorre/Checkpoint_SOm9
+  [150.7 s] torre_Checkpoint_SOm9_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre_Checkpoint_SOm9_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@37221: 4.5 s (fino a 156.9)
+  COMPARE 158.1 s  SalaPrincipale/SalaSottomarino/MareFuori/Scafo  a 0.0 m, larga 344.36 m
+  SPARISCE 158.1 s  SalaPrincipale/SalaSottomarino/MareFuori/Scafo  a 0.0 m, larga 344.36 m
+  ok    torre_Checkpoint_SOm9_riparte: si vede dopo 0.3 s
+  ok    torre_Checkpoint_SOm9_riparte: i comandi dopo 0.0 s
+  ok    torre_Checkpoint_SOm9_riparte: nei primi 6 s non si muore da soli
+  ok    torre_Checkpoint_SOm9_riparte: in piedi a (24.59, -9.01, -11.05)
+  ok    torre_Checkpoint_SOm9_riparte: dove dice il salvataggio ((24.59, -9.0, -11.05))
+  ok    SalaTorre/Checkpoint_NOm12: entrando si salva (in (23.1, -12.0, -19.4), si riparte da (27.0, -12.0, -21.4))
+  -- muore a SalaTorre/Checkpoint_NOm12
+  [163.7 s] torre_Checkpoint_NOm12_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre_Checkpoint_NOm12_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@41039: 4.4 s (fino a 169.9)
+  ok    torre_Checkpoint_NOm12_riparte: si vede dopo 0.3 s
+  ok    torre_Checkpoint_NOm12_riparte: i comandi dopo 0.0 s
+  ok    torre_Checkpoint_NOm12_riparte: nei primi 6 s non si muore da soli
+  ok    torre_Checkpoint_NOm12_riparte: in piedi a (27.05, -12.01, -21.41)
+  ok    torre_Checkpoint_NOm12_riparte: dove dice il salvataggio ((27.05, -12.0, -21.41))
+  ok    SalaTorre/Checkpoint_NEm15: entrando si salva (in (35.3, -15.0, -23.2), si riparte da (37.4, -15.0, -19.0))
+  -- muore a SalaTorre/Checkpoint_NEm15
+  [176.7 s] torre_Checkpoint_NEm15_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre_Checkpoint_NEm15_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@44856: 4.5 s (fino a 182.9)
+  SPARISCE 184.1 s  SalaPrincipale/SalaSottomarino/MareFuori/Tiranti  a 7.5 m, larga 154.44 m
+  ok    torre_Checkpoint_NEm15_riparte: si vede dopo 0.3 s
+  ok    torre_Checkpoint_NEm15_riparte: i comandi dopo 0.0 s
+  ok    torre_Checkpoint_NEm15_riparte: nei primi 6 s non si muore da soli
+  ok    torre_Checkpoint_NEm15_riparte: in piedi a (37.42, -15.01, -18.95)
+  ok    torre_Checkpoint_NEm15_riparte: dove dice il salvataggio ((37.42, -15.0, -18.95))
+  ok    SalaTorre/Checkpoint_fondo: entrando si salva (in (37.9, -20.0, -14.9), si riparte da (37.9, -20.0, -14.9))
+  -- muore a SalaTorre/Checkpoint_fondo
+  [189.7 s] torre_Checkpoint_fondo_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    torre_Checkpoint_fondo_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@48673: 4.5 s (fino a 195.9)
+  ok    torre_Checkpoint_fondo_riparte: si vede dopo 0.3 s
+  ok    torre_Checkpoint_fondo_riparte: i comandi dopo 0.0 s
+  ok    torre_Checkpoint_fondo_riparte: nei primi 6 s non si muore da soli
+  ok    torre_Checkpoint_fondo_riparte: in piedi a (37.91, -19.98, -14.84)
+  ok    torre_Checkpoint_fondo_riparte: dove dice il salvataggio ((37.89, -20.0, -14.85))
+== inseguimento
+  [201.6 s] inseguimento continua
+  ok    la partenza c'è
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    inseguimento_continua: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 4.5 s (fino a 206.3)
+  NERO velo: 0.4 s (fino a 206.8)
+  ok    inseguimento_continua: si vede dopo 2.3 s
+  ok    inseguimento_continua: i comandi dopo 0.0 s
+  ok    inseguimento_continua: nei primi 6 s non si muore da soli
+  ok    inseguimento_continua: in piedi a (37.91, -19.98, -14.84)
+  ok    inseguimento_continua: dove dice il salvataggio ((37.89, -20.0, -14.85))
+  checkpoint: ["SalaTorre/SalaInseguimento/Checkpoint_vasca_1", "SalaTorre/SalaInseguimento/Checkpoint_vasca_2", "SalaTorre/SalaInseguimento/Checkpoint_vasca_3", "SalaTorre/SalaInseguimento/Checkpoint_bacino"]
+  -- muore a SalaTorre/Checkpoint_fondo
+  [211.6 s] inseguimento_Checkpoint_fondo_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    inseguimento_Checkpoint_fondo_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@56371: 4.5 s (fino a 217.9)
+  ok    inseguimento_Checkpoint_fondo_riparte: si vede dopo 0.3 s
+  ok    inseguimento_Checkpoint_fondo_riparte: i comandi dopo 0.0 s
+  ok    inseguimento_Checkpoint_fondo_riparte: nei primi 6 s non si muore da soli
+  ok    inseguimento_Checkpoint_fondo_riparte: in piedi a (37.91, -19.98, -14.84)
+  ok    inseguimento_Checkpoint_fondo_riparte: dove dice il salvataggio ((37.89, -20.0, -14.85))
+  ok    SalaTorre/SalaInseguimento/Checkpoint_vasca_2: entrando si salva (in (64.0, -25.6, -28.6), si riparte da (64.0, -25.6, -28.6))
+  -- muore a SalaTorre/SalaInseguimento/Checkpoint_vasca_2
+  [224.6 s] inseguimento_Checkpoint_vasca_2_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    inseguimento_Checkpoint_vasca_2_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@60188: 4.5 s (fino a 230.9)
+  ok    inseguimento_Checkpoint_vasca_2_riparte: si vede dopo 0.3 s
+  ok    inseguimento_Checkpoint_vasca_2_riparte: i comandi dopo 0.0 s
+  ok    inseguimento_Checkpoint_vasca_2_riparte: nei primi 6 s non si muore da soli
+  ok    inseguimento_Checkpoint_vasca_2_riparte: in piedi a (64.0, -25.58, -28.6)
+  ok    inseguimento_Checkpoint_vasca_2_riparte: dove dice il salvataggio ((64.0, -25.6, -28.6))
+  ok    SalaTorre/SalaInseguimento/Checkpoint_vasca_3: entrando si salva (in (69.5, -28.6, -5.0), si riparte da (69.5, -28.6, -5.0))
+  -- muore a SalaTorre/SalaInseguimento/Checkpoint_vasca_3
+  [237.7 s] inseguimento_Checkpoint_vasca_3_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    inseguimento_Checkpoint_vasca_3_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@64005: 4.4 s (fino a 243.9)
+  ok    inseguimento_Checkpoint_vasca_3_riparte: si vede dopo 0.3 s
+  ok    inseguimento_Checkpoint_vasca_3_riparte: i comandi dopo 0.0 s
+  ok    inseguimento_Checkpoint_vasca_3_riparte: nei primi 6 s non si muore da soli
+  ok    inseguimento_Checkpoint_vasca_3_riparte: in piedi a (69.5, -28.58, -5.0)
+  ok    inseguimento_Checkpoint_vasca_3_riparte: dove dice il salvataggio ((69.5, -28.6, -5.0))
+  ok    SalaTorre/SalaInseguimento/Checkpoint_bacino: entrando si salva (in (48.6, -34.0, -6.5), si riparte da (48.6, -34.0, -6.5))
+  -- muore a SalaTorre/SalaInseguimento/Checkpoint_bacino
+  [250.6 s] inseguimento_Checkpoint_bacino_morte
+  la scena della morte: 5.0 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    inseguimento_Checkpoint_bacino_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@67822: 4.5 s (fino a 256.9)
+  ok    inseguimento_Checkpoint_bacino_riparte: si vede dopo 0.3 s
+  ok    inseguimento_Checkpoint_bacino_riparte: i comandi dopo 0.0 s
+  ok    inseguimento_Checkpoint_bacino_riparte: nei primi 6 s non si muore da soli
+  ok    inseguimento_Checkpoint_bacino_riparte: in piedi a (48.6, -34.0, -6.5)
+  ok    inseguimento_Checkpoint_bacino_riparte: dove dice il salvataggio ((48.6, -34.0, -6.5))
+== tunnel
+  [262.6 s] tunnel continua
+  ok    la partenza c'è
+  ok    tunnel_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.1 s (fino a 268.9)
+  NERO velo: 0.3 s (fino a 269.2)
+  ok    tunnel_continua: si vede dopo 2.3 s
+  ok    tunnel_continua: i comandi dopo 0.0 s
+  ok    tunnel_continua: nei primi 6 s non si muore da soli
+  ok    tunnel_continua: in piedi a (38.0, -30.0, -1.0)
+  ok    tunnel_continua: dove dice il salvataggio ((38.0, -30.0, -1.0))
+  checkpoint: ["SalaSottomarino/Checkpoint_6", "SalaSottomarino/Checkpoint_160", "SalaSottomarino/Checkpoint_211", "SalaSottomarino/Checkpoint_224", "SalaSottomarino/Checkpoint_300", "SalaSottomarino/Checkpoint_400", "SalaSottomarino/Checkpoint_445", "SalaSottomarino/Checkpoint_535"]
+  -- muore a SalaSottomarino/Checkpoint_6
+  [274.1 s] tunnel_Checkpoint_6_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_6_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@74847: 6.1 s (fino a 282.0)
+  ok    tunnel_Checkpoint_6_riparte: si vede dopo 2.4 s
+  ok    tunnel_Checkpoint_6_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_6_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_6_riparte: in piedi a (38.0, -30.0, -1.0)
+  ok    tunnel_Checkpoint_6_riparte: dove dice il salvataggio ((38.0, -30.0, -1.0))
+  COMPARE 285.7 s  SalaPrincipale/SalaSottomarino/MareFuori/Riflesso_168  a 8.9 m, larga 36.36 m
+  ok    SalaSottomarino/Checkpoint_160: entrando si salva (in (3.4, -28.8, 111.4), si riparte da (-1.5, -30.0, 112.5))
+  -- muore a SalaSottomarino/Checkpoint_160
+  [286.7 s] tunnel_Checkpoint_160_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_160_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@77989: 6.1 s (fino a 294.6)
+  ok    tunnel_Checkpoint_160_riparte: si vede dopo 2.4 s
+  ok    tunnel_Checkpoint_160_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_160_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_160_riparte: in piedi a (-1.48, -30.0, 112.54)
+  ok    tunnel_Checkpoint_160_riparte: dove dice il salvataggio ((-1.48, -30.0, 112.54))
+  SPARISCE 298.3 s  SalaPrincipale/SalaSottomarino/Stazione/LanternaStazione/alone_acqua  a 0.0 m, larga 10.82 m
+  ok    SalaSottomarino/Checkpoint_211: entrando si salva (in (-3.0, -28.8, 60.5), si riparte da (-2.1, -30.0, 63.9))
+  -- muore a SalaSottomarino/Checkpoint_211
+  [299.3 s] tunnel_Checkpoint_211_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_211_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@81131: 6.1 s (fino a 307.2)
+  ok    tunnel_Checkpoint_211_riparte: si vede dopo 2.3 s
+  ok    tunnel_Checkpoint_211_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_211_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_211_riparte: in piedi a (-2.1, -30.0, 63.9)
+  ok    tunnel_Checkpoint_211_riparte: dove dice il salvataggio ((-2.1, -30.0, 63.9))
+  ok    SalaSottomarino/Checkpoint_224: entrando si salva (in (6.1, -28.8, 48.4), si riparte da (1.4, -30.0, 50.2))
+  -- muore a SalaSottomarino/Checkpoint_224
+  [311.9 s] tunnel_Checkpoint_224_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_224_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@84273: 6.2 s (fino a 319.9)
+  ok    tunnel_Checkpoint_224_riparte: si vede dopo 2.5 s
+  ok    tunnel_Checkpoint_224_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_224_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_224_riparte: in piedi a (1.43, -30.0, 50.17)
+  ok    tunnel_Checkpoint_224_riparte: dove dice il salvataggio ((1.43, -30.0, 50.17))
+  ok    SalaSottomarino/Checkpoint_300: entrando si salva (in (-20.9, -28.8, -6.1), si riparte da (-17.9, -30.0, -2.0))
+  -- muore a SalaSottomarino/Checkpoint_300
+  [324.5 s] tunnel_Checkpoint_300_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_300_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@87424: 6.2 s (fino a 332.4)
+  ok    tunnel_Checkpoint_300_riparte: si vede dopo 2.4 s
+  ok    tunnel_Checkpoint_300_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_300_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_300_riparte: in piedi a (-17.94, -30.0, -2.05)
+  ok    tunnel_Checkpoint_300_riparte: dove dice il salvataggio ((-17.94, -30.0, -2.05))
+  ok    SalaSottomarino/Checkpoint_400: entrando si salva (in (-27.0, -28.8, 90.5), si riparte da (-22.0, -30.0, 90.5))
+  -- muore a SalaSottomarino/Checkpoint_400
+  [337.1 s] tunnel_Checkpoint_400_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_400_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@90587: 6.1 s (fino a 345.0)
+  ok    tunnel_Checkpoint_400_riparte: si vede dopo 2.4 s
+  ok    tunnel_Checkpoint_400_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_400_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_400_riparte: in piedi a (-22.0, -30.0, 90.5)
+  ok    tunnel_Checkpoint_400_riparte: dove dice il salvataggio ((-22.0, -30.0, 90.5))
+  ok    SalaSottomarino/Checkpoint_445: entrando si salva (in (-45.9, -28.8, 122.5), si riparte da (-47.2, -30.0, 127.3))
+  -- muore a SalaSottomarino/Checkpoint_445
+  [349.7 s] tunnel_Checkpoint_445_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_445_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@93729: 6.2 s (fino a 357.6)
+  ok    tunnel_Checkpoint_445_riparte: si vede dopo 2.4 s
+  ok    tunnel_Checkpoint_445_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_445_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_445_riparte: in piedi a (-47.19, -30.0, 127.31)
+  ok    tunnel_Checkpoint_445_riparte: dove dice il salvataggio ((-47.19, -30.0, 127.31))
+  ok    SalaSottomarino/Checkpoint_535: entrando si salva (in (-57.0, -28.8, 39.3), si riparte da (-62.0, -30.0, 39.3))
+  -- muore a SalaSottomarino/Checkpoint_535
+  [362.3 s] tunnel_Checkpoint_535_morte
+  la scena della morte: 5.0 s
+  ok    tunnel_Checkpoint_535_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@96871: 6.1 s (fino a 370.2)
+  ok    tunnel_Checkpoint_535_riparte: si vede dopo 2.4 s
+  ok    tunnel_Checkpoint_535_riparte: i comandi dopo 0.0 s
+  ok    tunnel_Checkpoint_535_riparte: nei primi 6 s non si muore da soli
+  ok    tunnel_Checkpoint_535_riparte: in piedi a (-62.0, -30.0, 39.35)
+  ok    tunnel_Checkpoint_535_riparte: dove dice il salvataggio ((-62.0, -30.0, 39.35))
+== stazione
+  [373.8 s] stazione continua
+  ok    la partenza c'è
+  ok    stazione_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.2 s (fino a 380.1)
+  NERO velo: 0.3 s (fino a 380.5)
+  ok    stazione_continua: si vede dopo 2.3 s
+  ok    stazione_continua: i comandi dopo 0.0 s
+  ok    stazione_continua: nei primi 6 s non si muore da soli
+  ok    stazione_continua: in piedi a (-0.42, -30.0, 112.24)
+  ok    stazione_continua: dove dice il salvataggio ((-0.42, -30.0, 112.24))
+  checkpoint: ["SalaSottomarino/Checkpoint_160", "SalaSottomarino/Checkpoint_211", "SalaSottomarino/Checkpoint_224", "SalaSottomarino/Checkpoint_300", "SalaSottomarino/Checkpoint_400", "SalaSottomarino/Checkpoint_445", "SalaSottomarino/Checkpoint_535"]
+  -- muore a SalaSottomarino/Checkpoint_160
+  [385.4 s] stazione_Checkpoint_160_morte
+  la scena della morte: 5.0 s
+  ok    stazione_Checkpoint_160_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@103221: 6.1 s (fino a 393.3)
+  ok    stazione_Checkpoint_160_riparte: si vede dopo 2.4 s
+  ok    stazione_Checkpoint_160_riparte: i comandi dopo 0.0 s
+  ok    stazione_Checkpoint_160_riparte: nei primi 6 s non si muore da soli
+  ok    stazione_Checkpoint_160_riparte: in piedi a (-0.42, -30.0, 112.24)
+  ok    stazione_Checkpoint_160_riparte: dove dice il salvataggio ((-0.42, -30.0, 112.24))
+  SPARISCE 396.9 s  SalaPrincipale/SalaSottomarino/Stazione/LanternaStazione/alone_acqua  a 0.0 m, larga 10.82 m
+  ok    SalaSottomarino/Checkpoint_211: entrando si salva (in (-3.0, -28.8, 60.5), si riparte da (-2.1, -30.0, 63.9))
+  -- muore a SalaSottomarino/Checkpoint_211
+  [398.0 s] stazione_Checkpoint_211_morte
+  la scena della morte: 5.0 s
+  ok    stazione_Checkpoint_211_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@106363: 6.1 s (fino a 405.9)
+  ok    stazione_Checkpoint_211_riparte: si vede dopo 2.4 s
+  ok    stazione_Checkpoint_211_riparte: i comandi dopo 0.0 s
+  ok    stazione_Checkpoint_211_riparte: nei primi 6 s non si muore da soli
+  ok    stazione_Checkpoint_211_riparte: in piedi a (-2.1, -30.0, 63.9)
+  ok    stazione_Checkpoint_211_riparte: dove dice il salvataggio ((-2.1, -30.0, 63.9))
+  ok    SalaSottomarino/Checkpoint_224: entrando si salva (in (6.1, -28.8, 48.4), si riparte da (1.4, -30.0, 50.2))
+  -- muore a SalaSottomarino/Checkpoint_224
+  [410.6 s] stazione_Checkpoint_224_morte
+  la scena della morte: 5.0 s
+  ok    stazione_Checkpoint_224_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@109505: 6.1 s (fino a 418.5)
+  ok    stazione_Checkpoint_224_riparte: si vede dopo 2.4 s
+  ok    stazione_Checkpoint_224_riparte: i comandi dopo 0.0 s
+  ok    stazione_Checkpoint_224_riparte: nei primi 6 s non si muore da soli
+  ok    stazione_Checkpoint_224_riparte: in piedi a (1.43, -30.0, 50.17)
+  ok    stazione_Checkpoint_224_riparte: dove dice il salvataggio ((1.43, -30.0, 50.17))
+  ok    SalaSottomarino/Checkpoint_300: entrando si salva (in (-20.9, -28.8, -6.1), si riparte da (-17.9, -30.0, -2.0))
+  -- muore a SalaSottomarino/Checkpoint_300
+  [423.2 s] stazione_Checkpoint_300_morte
+  la scena della morte: 5.0 s
+  ok    stazione_Checkpoint_300_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@112656: 6.2 s (fino a 431.2)
+  ok    stazione_Checkpoint_300_riparte: si vede dopo 2.5 s
+  ok    stazione_Checkpoint_300_riparte: i comandi dopo 0.0 s
+  ok    stazione_Checkpoint_300_riparte: nei primi 6 s non si muore da soli
+  ok    stazione_Checkpoint_300_riparte: in piedi a (-17.94, -30.0, -2.05)
+  ok    stazione_Checkpoint_300_riparte: dove dice il salvataggio ((-17.94, -30.0, -2.05))
+  ok    SalaSottomarino/Checkpoint_400: entrando si salva (in (-27.0, -28.8, 90.5), si riparte da (-22.0, -30.0, 90.5))
+  -- muore a SalaSottomarino/Checkpoint_400
+  [435.8 s] stazione_Checkpoint_400_morte
+  la scena della morte: 5.0 s
+  ok    stazione_Checkpoint_400_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@115819: 6.3 s (fino a 443.8)
+  ok    stazione_Checkpoint_400_riparte: si vede dopo 2.5 s
+  ok    stazione_Checkpoint_400_riparte: i comandi dopo 0.0 s
+  ok    stazione_Checkpoint_400_riparte: nei primi 6 s non si muore da soli
+  ok    stazione_Checkpoint_400_riparte: in piedi a (-22.0, -30.0, 90.5)
+  ok    stazione_Checkpoint_400_riparte: dove dice il salvataggio ((-22.0, -30.0, 90.5))
+  ok    SalaSottomarino/Checkpoint_445: entrando si salva (in (-45.9, -28.8, 122.5), si riparte da (-47.2, -30.0, 127.3))
+  -- muore a SalaSottomarino/Checkpoint_445
+  [448.4 s] stazione_Checkpoint_445_morte
+  la scena della morte: 5.0 s
+  ok    stazione_Checkpoint_445_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@118961: 6.1 s (fino a 456.3)
+  ok    stazione_Checkpoint_445_riparte: si vede dopo 2.4 s
+  ok    stazione_Checkpoint_445_riparte: i comandi dopo 0.0 s
+  ok    stazione_Checkpoint_445_riparte: nei primi 6 s non si muore da soli
+  ok    stazione_Checkpoint_445_riparte: in piedi a (-47.19, -30.0, 127.31)
+  ok    stazione_Checkpoint_445_riparte: dove dice il salvataggio ((-47.19, -30.0, 127.31))
+  ok    SalaSottomarino/Checkpoint_535: entrando si salva (in (-57.0, -28.8, 39.3), si riparte da (-62.0, -30.0, 39.3))
+  -- muore a SalaSottomarino/Checkpoint_535
+  [461.0 s] stazione_Checkpoint_535_morte
+  la scena della morte: 5.0 s
+  ok    stazione_Checkpoint_535_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@122103: 6.1 s (fino a 468.9)
+  ok    stazione_Checkpoint_535_riparte: si vede dopo 2.4 s
+  ok    stazione_Checkpoint_535_riparte: i comandi dopo 0.0 s
+  ok    stazione_Checkpoint_535_riparte: nei primi 6 s non si muore da soli
+  ok    stazione_Checkpoint_535_riparte: in piedi a (-62.0, -30.0, 39.35)
+  ok    stazione_Checkpoint_535_riparte: dove dice il salvataggio ((-62.0, -30.0, 39.35))
+== abisso
+  [472.5 s] abisso continua
+  ok    la partenza c'è
+  ok    abisso_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.2 s (fino a 478.8)
+  NERO velo: 0.3 s (fino a 479.1)
+  ok    abisso_continua: si vede dopo 2.3 s
+  ok    abisso_continua: i comandi dopo 0.0 s
+  ok    abisso_continua: nei primi 6 s non si muore da soli
+  ok    abisso_continua: in piedi a (-22.0, -30.0, 90.5)
+  ok    abisso_continua: dove dice il salvataggio ((-22.0, -30.0, 90.5))
+  checkpoint: ["SalaSottomarino/Checkpoint_400", "SalaSottomarino/Checkpoint_445", "SalaSottomarino/Checkpoint_535"]
+  -- muore a SalaSottomarino/Checkpoint_400
+  [484.1 s] abisso_Checkpoint_400_morte
+  la scena della morte: 5.0 s
+  ok    abisso_Checkpoint_400_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@128453: 6.1 s (fino a 492.0)
+  ok    abisso_Checkpoint_400_riparte: si vede dopo 2.4 s
+  ok    abisso_Checkpoint_400_riparte: i comandi dopo 0.0 s
+  ok    abisso_Checkpoint_400_riparte: nei primi 6 s non si muore da soli
+  ok    abisso_Checkpoint_400_riparte: in piedi a (-22.0, -30.0, 90.5)
+  ok    abisso_Checkpoint_400_riparte: dove dice il salvataggio ((-22.0, -30.0, 90.5))
+  ok    SalaSottomarino/Checkpoint_445: entrando si salva (in (-45.9, -28.8, 122.5), si riparte da (-47.2, -30.0, 127.3))
+  -- muore a SalaSottomarino/Checkpoint_445
+  [496.7 s] abisso_Checkpoint_445_morte
+  la scena della morte: 5.0 s
+  ok    abisso_Checkpoint_445_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@131595: 6.2 s (fino a 504.6)
+  ok    abisso_Checkpoint_445_riparte: si vede dopo 2.4 s
+  ok    abisso_Checkpoint_445_riparte: i comandi dopo 0.0 s
+  ok    abisso_Checkpoint_445_riparte: nei primi 6 s non si muore da soli
+  ok    abisso_Checkpoint_445_riparte: in piedi a (-47.19, -30.0, 127.31)
+  ok    abisso_Checkpoint_445_riparte: dove dice il salvataggio ((-47.19, -30.0, 127.31))
+  ok    SalaSottomarino/Checkpoint_535: entrando si salva (in (-57.0, -28.8, 39.3), si riparte da (-62.0, -30.0, 39.3))
+  -- muore a SalaSottomarino/Checkpoint_535
+  [509.3 s] abisso_Checkpoint_535_morte
+  la scena della morte: 5.0 s
+  ok    abisso_Checkpoint_535_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@134737: 6.1 s (fino a 517.2)
+  ok    abisso_Checkpoint_535_riparte: si vede dopo 2.4 s
+  ok    abisso_Checkpoint_535_riparte: i comandi dopo 0.0 s
+  ok    abisso_Checkpoint_535_riparte: nei primi 6 s non si muore da soli
+  ok    abisso_Checkpoint_535_riparte: in piedi a (-62.0, -30.0, 39.35)
+  ok    abisso_Checkpoint_535_riparte: dove dice il salvataggio ((-62.0, -30.0, 39.35))
+== portello
+  [520.8 s] portello continua
+  ok    la partenza c'è
+  ok    portello_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.2 s (fino a 527.1)
+  NERO velo: 0.3 s (fino a 527.5)
+  ok    portello_continua: si vede dopo 2.3 s
+  ok    portello_continua: i comandi dopo 0.0 s
+  ok    portello_continua: nei primi 6 s non si muore da soli
+  ok    portello_continua: in piedi a (-62.0, -30.0, 39.35)
+  ok    portello_continua: dove dice il salvataggio ((-62.0, -30.0, 39.35))
+  checkpoint: ["SalaSottomarino/Checkpoint_535"]
+  -- muore a SalaSottomarino/Checkpoint_535
+  [532.4 s] portello_Checkpoint_535_morte
+  la scena della morte: 5.0 s
+  ok    portello_Checkpoint_535_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@141087: 6.1 s (fino a 540.3)
+  ok    portello_Checkpoint_535_riparte: si vede dopo 2.4 s
+  ok    portello_Checkpoint_535_riparte: i comandi dopo 0.0 s
+  ok    portello_Checkpoint_535_riparte: nei primi 6 s non si muore da soli
+  ok    portello_Checkpoint_535_riparte: in piedi a (-62.0, -30.0, 39.35)
+  ok    portello_Checkpoint_535_riparte: dove dice il salvataggio ((-62.0, -30.0, 39.35))
+== risalita
+  [543.9 s] risalita continua
+  ok    la partenza c'è
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 59 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    risalita_continua: la sala arriva (8 s di orologio)
+  NERO schermata di caricamento: 7.0 s (fino a 551.0)
+  NERO velo: 0.3 s (fino a 551.3)
+  ok    risalita_continua: si vede dopo 2.3 s
+  ok    risalita_continua: i comandi dopo 0.0 s
+  ok    risalita_continua: nei primi 6 s non si muore da soli
+  ok    risalita_continua: in piedi a (-1.4, -9.05, 48.86)
+  ok    risalita_continua: dove dice il salvataggio ((-1.4, -9.05, 48.86))
+  checkpoint: ["Tecnici/Logica/Checkpoint/CheckpointT7Inizio"]
+  -- muore a Tecnici/Logica/Checkpoint/CheckpointT7Inizio
+  [556.3 s] risalita_CheckpointT7Inizio_morte
+  la scena della morte: 5.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 63 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    risalita_CheckpointT7Inizio_riparte: la sala arriva (4 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@148240: 6.6 s (fino a 564.6)
+  ok    risalita_CheckpointT7Inizio_riparte: si vede dopo 0.4 s
+  ok    risalita_CheckpointT7Inizio_riparte: i comandi dopo 0.0 s
+  ok    risalita_CheckpointT7Inizio_riparte: nei primi 6 s non si muore da soli
+  ok    risalita_CheckpointT7Inizio_riparte: in piedi a (-1.4, -9.05, 48.86)
+  ok    risalita_CheckpointT7Inizio_riparte: dove dice il salvataggio ((-1.4, -9.05, 48.86))
+== rapide
+  [570.2 s] rapide continua
+  ok    la partenza c'è
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 55 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    rapide_continua: la sala arriva (8 s di orologio)
+  NERO schermata di caricamento: 6.8 s (fino a 577.2)
+  NERO velo: 0.3 s (fino a 577.5)
+  ok    rapide_continua: si vede dopo 2.3 s
+  ok    rapide_continua: i comandi dopo 0.0 s
+  ok    rapide_continua: nei primi 6 s non si muore da soli
+  ok    rapide_continua: in piedi a (11.16, -5.43, 52.96)
+  ok    rapide_continua: dove dice il salvataggio ((10.9, -5.38, 52.96))
+  checkpoint: ["60_rapide_innesto/Rapide/Ripartenza81", "60_rapide_innesto/Rapide/Ripartenza82", "60_rapide_innesto/Rapide/Ripartenza83", "60_rapide_innesto/Rapide/Ripartenza84", "60_rapide_innesto/Rapide/Ripartenza85", "60_rapide_innesto/Rapide/Ripartenza86", "60_rapide_innesto/Rapide/Ripartenza87"]
+  -- muore a 60_rapide_innesto/Rapide/Ripartenza81
+  [582.4 s] rapide_Ripartenza81_morte
+  la scena della morte: 5.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 60 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    rapide_Ripartenza81_riparte: la sala arriva (4 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@156196: 6.6 s (fino a 590.9)
+  ok    rapide_Ripartenza81_riparte: si vede dopo 0.4 s
+  ok    rapide_Ripartenza81_riparte: i comandi dopo 0.0 s
+  ok    rapide_Ripartenza81_riparte: nei primi 6 s non si muore da soli
+  ok    rapide_Ripartenza81_riparte: in piedi a (11.16, -5.43, 52.96)
+  ok    rapide_Ripartenza81_riparte: dove dice il salvataggio ((10.9, -5.38, 52.96))
+  ok    60_rapide_innesto/Rapide/Ripartenza82: entrando si salva (in (17.8, -4.8, 55.6), si riparte da (17.8, -4.8, 55.6))
+  -- muore a 60_rapide_innesto/Rapide/Ripartenza82
+  [597.5 s] rapide_Ripartenza82_morte
+  la scena della morte: 5.0 s
+  ok    rapide_Ripartenza82_riparte: la sala arriva (2 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@160141: 4.5 s (fino a 603.8)
+  ok    rapide_Ripartenza82_riparte: si vede dopo 0.4 s
+  ok    rapide_Ripartenza82_riparte: i comandi dopo 0.0 s
+  ok    rapide_Ripartenza82_riparte: nei primi 6 s non si muore da soli
+  ok    rapide_Ripartenza82_riparte: in piedi a (17.8, -4.82, 55.56)
+  ok    rapide_Ripartenza82_riparte: dove dice il salvataggio ((17.8, -4.78, 55.56))
+  ok    60_rapide_innesto/Rapide/Ripartenza83: entrando si salva (in (31.0, -5.6, 49.4), si riparte da (31.0, -5.6, 49.4))
+  -- muore a 60_rapide_innesto/Rapide/Ripartenza83
+  [610.5 s] rapide_Ripartenza83_morte
+  la scena della morte: 5.0 s
+  ok    rapide_Ripartenza83_riparte: la sala arriva (2 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@162565: 4.5 s (fino a 616.8)
+  ok    rapide_Ripartenza83_riparte: si vede dopo 0.4 s
+  ok    rapide_Ripartenza83_riparte: i comandi dopo 0.0 s
+  ok    rapide_Ripartenza83_riparte: nei primi 6 s non si muore da soli
+  ok    rapide_Ripartenza83_riparte: in piedi a (31.0, -5.63, 49.36)
+  ok    rapide_Ripartenza83_riparte: dove dice il salvataggio ((31.0, -5.57, 49.36))
+  ok    60_rapide_innesto/Rapide/Ripartenza84: entrando si salva (in (40.8, -5.9, 52.9), si riparte da (40.8, -5.9, 52.9))
+  -- muore a 60_rapide_innesto/Rapide/Ripartenza84
+  [623.4 s] rapide_Ripartenza84_morte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 10 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  la scena della morte: 5.0 s
+  ok    rapide_Ripartenza84_riparte: la sala arriva (2 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@164989: 4.5 s (fino a 629.7)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 14 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    rapide_Ripartenza84_riparte: si vede dopo 0.4 s
+  ok    rapide_Ripartenza84_riparte: i comandi dopo 0.0 s
+  ok    rapide_Ripartenza84_riparte: nei primi 6 s non si muore da soli
+  ok    rapide_Ripartenza84_riparte: in piedi a (40.8, -5.93, 52.86)
+  ok    rapide_Ripartenza84_riparte: dove dice il salvataggio ((40.8, -5.88, 52.86))
+  ok    60_rapide_innesto/Rapide/Ripartenza85: entrando si salva (in (45.2, -6.3, 70.2), si riparte da (45.2, -6.3, 70.2))
+  -- muore a 60_rapide_innesto/Rapide/Ripartenza85
+  [636.3 s] rapide_Ripartenza85_morte
+  la scena della morte: 5.0 s
+  ok    rapide_Ripartenza85_riparte: la sala arriva (2 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@170457: 4.6 s (fino a 642.6)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 21 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    rapide_Ripartenza85_riparte: si vede dopo 0.4 s
+  ok    rapide_Ripartenza85_riparte: i comandi dopo 0.0 s
+  ok    rapide_Ripartenza85_riparte: nei primi 6 s non si muore da soli
+  ok    rapide_Ripartenza85_riparte: in piedi a (45.2, -6.32, 70.16)
+  ok    rapide_Ripartenza85_riparte: dove dice il salvataggio ((45.2, -6.28, 70.16))
+  ok    60_rapide_innesto/Rapide/Ripartenza86: entrando si salva (in (31.8, -8.0, 80.0), si riparte da (31.8, -8.0, 80.0))
+  -- muore a 60_rapide_innesto/Rapide/Ripartenza86
+  [649.3 s] rapide_Ripartenza86_morte
+  la scena della morte: 5.0 s
+  ok    rapide_Ripartenza86_riparte: la sala arriva (2 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@174403: 4.5 s (fino a 655.6)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 20 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    rapide_Ripartenza86_riparte: si vede dopo 0.4 s
+  ok    rapide_Ripartenza86_riparte: i comandi dopo 0.0 s
+  ok    rapide_Ripartenza86_riparte: nei primi 6 s non si muore da soli
+  ok    rapide_Ripartenza86_riparte: in piedi a (31.8, -8.05, 79.96)
+  ok    rapide_Ripartenza86_riparte: dove dice il salvataggio ((31.8, -7.97, 79.96))
+  ok    60_rapide_innesto/Rapide/Ripartenza87: entrando si salva (in (13.4, -1.8, 44.4), si riparte da (13.4, -1.8, 44.4))
+  -- muore a 60_rapide_innesto/Rapide/Ripartenza87
+  [662.2 s] rapide_Ripartenza87_morte
+  la scena della morte: 5.0 s
+  ok    rapide_Ripartenza87_riparte: la sala arriva (2 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@178349: 4.5 s (fino a 668.5)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 13 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    rapide_Ripartenza87_riparte: si vede dopo 0.4 s
+  ok    rapide_Ripartenza87_riparte: i comandi dopo 0.0 s
+  ok    rapide_Ripartenza87_riparte: nei primi 6 s non si muore da soli
+  ok    rapide_Ripartenza87_riparte: in piedi a (13.4, -1.82, 44.36)
+  ok    rapide_Ripartenza87_riparte: dove dice il salvataggio ((13.4, -1.76, 44.36))
+== fiume
+  [674.1 s] fiume continua
+  ok    la partenza c'è
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 54 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.7 s (fino a 681.0)
+  NERO velo: 0.3 s (fino a 681.3)
+  ok    fiume_continua: si vede dopo 2.3 s
+  ok    fiume_continua: i comandi dopo 0.0 s
+  ok    fiume_continua: nei primi 6 s non si muore da soli
+  ok    fiume_continua: in piedi a (-7.6, -5.4, 66.0)
+  ok    fiume_continua: dove dice il salvataggio ((-7.6, -5.4, 66.0))
+  checkpoint: ["Risalita/Fiume/Checkpoint/CheckpointIngresso", "Risalita/Fiume/Checkpoint/CheckpointApprodo", "Risalita/Infermeria/Checkpoint/DopoLuce", "Risalita/Infermeria/Checkpoint/DopoRadiografia", "Risalita/Infermeria/Checkpoint/DopoNegatoscopio"]
+  -- muore a Risalita/Fiume/Checkpoint/CheckpointIngresso
+  [686.2 s] fiume_CheckpointIngresso_morte
+  la scena della morte: 5.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 60 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume_CheckpointIngresso_riparte: la sala arriva (3 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@185914: 6.5 s (fino a 694.4)
+  ok    fiume_CheckpointIngresso_riparte: si vede dopo 0.3 s
+  ok    fiume_CheckpointIngresso_riparte: i comandi dopo 0.0 s
+  ok    fiume_CheckpointIngresso_riparte: nei primi 6 s non si muore da soli
+  ok    fiume_CheckpointIngresso_riparte: in piedi a (-7.6, -5.4, 66.0)
+  ok    fiume_CheckpointIngresso_riparte: dove dice il salvataggio ((-7.6, -5.4, 66.0))
+  ok    Risalita/Fiume/Checkpoint/CheckpointApprodo: entrando si salva (in (-35.6, -3.9, 53.8), si riparte da (-35.6, -5.4, 53.8))
+  -- muore a Risalita/Fiume/Checkpoint/CheckpointApprodo
+  [701.2 s] fiume_CheckpointApprodo_morte
+  la scena della morte: 5.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 60 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume_CheckpointApprodo_riparte: la sala arriva (3 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@189467: 6.5 s (fino a 709.5)
+  ok    fiume_CheckpointApprodo_riparte: si vede dopo 0.3 s
+  ok    fiume_CheckpointApprodo_riparte: i comandi dopo 0.0 s
+  ok    fiume_CheckpointApprodo_riparte: nei primi 6 s non si muore da soli
+  ok    fiume_CheckpointApprodo_riparte: in piedi a (-35.6, -5.4, 53.8)
+  ok    fiume_CheckpointApprodo_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+  FALLITO Risalita/Infermeria/Checkpoint/DopoLuce: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+  -- muore a Risalita/Infermeria/Checkpoint/DopoLuce
+  [720.3 s] fiume_DopoLuce_morte
+  la scena della morte: 1.1 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 60 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume_DopoLuce_riparte: la sala arriva (3 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@193020: 3.4 s (fino a 724.6)
+  ok    fiume_DopoLuce_riparte: si vede dopo 0.3 s
+  ok    fiume_DopoLuce_riparte: i comandi dopo 0.0 s
+  ok    fiume_DopoLuce_riparte: nei primi 6 s non si muore da soli
+  ok    fiume_DopoLuce_riparte: in piedi a (-35.6, -5.4, 53.8)
+  ok    fiume_DopoLuce_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+  FALLITO Risalita/Infermeria/Checkpoint/DopoRadiografia: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+  -- muore a Risalita/Infermeria/Checkpoint/DopoRadiografia
+  [735.4 s] fiume_DopoRadiografia_morte
+  la scena della morte: 1.1 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 60 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume_DopoRadiografia_riparte: la sala arriva (3 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@196573: 3.4 s (fino a 739.8)
+  ok    fiume_DopoRadiografia_riparte: si vede dopo 0.3 s
+  ok    fiume_DopoRadiografia_riparte: i comandi dopo 0.0 s
+  ok    fiume_DopoRadiografia_riparte: nei primi 6 s non si muore da soli
+  ok    fiume_DopoRadiografia_riparte: in piedi a (-35.6, -5.4, 53.8)
+  ok    fiume_DopoRadiografia_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+  FALLITO Risalita/Infermeria/Checkpoint/DopoNegatoscopio: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+  -- muore a Risalita/Infermeria/Checkpoint/DopoNegatoscopio
+  [750.5 s] fiume_DopoNegatoscopio_morte
+  la scena della morte: 1.1 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 51 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume_DopoNegatoscopio_riparte: la sala arriva (3 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@200126: 3.4 s (fino a 754.9)
+  ok    fiume_DopoNegatoscopio_riparte: si vede dopo 0.3 s
+  ok    fiume_DopoNegatoscopio_riparte: i comandi dopo 0.0 s
+  ok    fiume_DopoNegatoscopio_riparte: nei primi 6 s non si muore da soli
+  ok    fiume_DopoNegatoscopio_riparte: in piedi a (-35.6, -5.4, 53.8)
+  ok    fiume_DopoNegatoscopio_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+== pozze
+  [760.6 s] pozze continua
+  ok    la partenza c'è
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 56 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    pozze_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.9 s (fino a 767.7)
+  NERO velo: 0.3 s (fino a 768.0)
+  ok    pozze_continua: si vede dopo 2.3 s
+  ok    pozze_continua: i comandi dopo 0.0 s
+  ok    pozze_continua: nei primi 6 s non si muore da soli
+  ok    pozze_continua: in piedi a (-38.8, -5.4, 40.9)
+  ok    pozze_continua: dove dice il salvataggio ((-38.8, -5.4, 40.9))
+  checkpoint: ["Risalita/StanzaPozze/Checkpoint/CheckpointIngresso", "Risalita/StanzaPozze/Checkpoint/CheckpointRisolto"]
+  -- muore a Risalita/StanzaPozze/Checkpoint/CheckpointIngresso
+  [772.9 s] pozze_CheckpointIngresso_morte
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@207561" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  la scena della morte: 5.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 51 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    pozze_CheckpointIngresso_riparte: la sala arriva (3 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@207825: 6.5 s (fino a 781.2)
+  SPARISCE 781.2 s  SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42  a 13.7 m, larga 6.50 m
+  COMPARE 781.6 s  SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42  a 13.7 m, larga 6.50 m
+  SPARISCE 781.7 s  SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42  a 13.7 m, larga 6.50 m
+  ok    pozze_CheckpointIngresso_riparte: si vede dopo 0.3 s
+  ok    pozze_CheckpointIngresso_riparte: i comandi dopo 0.0 s
+  ok    pozze_CheckpointIngresso_riparte: nei primi 6 s non si muore da soli
+  ok    pozze_CheckpointIngresso_riparte: in piedi a (-38.8, -5.4, 40.9)
+  ok    pozze_CheckpointIngresso_riparte: dove dice il salvataggio ((-38.8, -5.4, 40.9))
+  FALLITO Risalita/StanzaPozze/Checkpoint/CheckpointRisolto: entrando si salva (in (-40.5, -5.4, 34.2), si riparte da (-40.5, -5.4, 34.2))
+  -- muore a Risalita/StanzaPozze/Checkpoint/CheckpointRisolto
+  [791.9 s] pozze_CheckpointRisolto_morte
+  la scena della morte: 1.1 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 60 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    pozze_CheckpointRisolto_riparte: la sala arriva (3 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@211905: 3.4 s (fino a 796.4)
+  SPARISCE 796.4 s  SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42  a 13.7 m, larga 6.50 m
+  COMPARE 796.8 s  SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42  a 13.7 m, larga 6.50 m
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@215721" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    pozze_CheckpointRisolto_riparte: si vede dopo 0.3 s
+  ok    pozze_CheckpointRisolto_riparte: i comandi dopo 0.0 s
+  ok    pozze_CheckpointRisolto_riparte: nei primi 6 s non si muore da soli
+  ok    pozze_CheckpointRisolto_riparte: in piedi a (-38.8, -5.4, 40.9)
+  ok    pozze_CheckpointRisolto_riparte: dove dice il salvataggio ((-38.8, -5.4, 40.9))
+== camerini
+  [802.1 s] camerini continua
+  ok    la partenza c'è
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 56 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    camerini_continua: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.7 s (fino a 808.9)
+  NERO velo: 0.4 s (fino a 809.4)
+  ok    camerini_continua: si vede dopo 2.3 s
+  ok    camerini_continua: i comandi dopo 0.0 s
+  ok    camerini_continua: nei primi 6 s non si muore da soli
+  ok    camerini_continua: in piedi a (-18.6, 0.0, 40.4)
+  ok    camerini_continua: dove dice il salvataggio ((-18.6, 0.02, 40.4))
+  checkpoint: ["Risalita/ZonaQuinte/QuinteShow/CheckpointPorta", "Risalita/ZonaQuinte/QuinteShow/CheckpointTana", "Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoA", "Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoC", "Risalita/ZonaQuinte/QuinteShow/CheckpointPalco"]
+  -- muore a Risalita/ZonaQuinte/QuinteShow/CheckpointPorta
+  [814.2 s] camerini_CheckpointPorta_morte
+  la scena della morte: 5.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 63 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    camerini_CheckpointPorta_riparte: la sala arriva (4 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@220133: 6.6 s (fino a 822.7)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@220945" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    camerini_CheckpointPorta_riparte: si vede dopo 0.3 s
+  ok    camerini_CheckpointPorta_riparte: i comandi dopo 0.0 s
+  ok    camerini_CheckpointPorta_riparte: nei primi 6 s non si muore da soli
+  ok    camerini_CheckpointPorta_riparte: in piedi a (-18.6, 0.0, 40.4)
+  ok    camerini_CheckpointPorta_riparte: dove dice il salvataggio ((-18.6, 0.02, 40.4))
+  COMPARE 828.4 s  SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/Seggioline_seggiolina  a 8.9 m, larga 8.17 m
+  ok    Risalita/ZonaQuinte/QuinteShow/CheckpointTana: entrando si salva (in (-42.2, 1.1, 47.0), si riparte da (-42.2, 0.0, 47.0))
+  -- muore a Risalita/ZonaQuinte/QuinteShow/CheckpointTana
+  [829.4 s] camerini_CheckpointTana_morte
+  la scena della morte: 5.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 63 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    camerini_CheckpointTana_riparte: la sala arriva (4 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@224215: 6.6 s (fino a 837.8)
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@225027" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    camerini_CheckpointTana_riparte: si vede dopo 0.3 s
+  ok    camerini_CheckpointTana_riparte: i comandi dopo 0.0 s
+  ok    camerini_CheckpointTana_riparte: nei primi 6 s non si muore da soli
+  ok    camerini_CheckpointTana_riparte: in piedi a (-42.2, 0.0, 47.0)
+  ok    camerini_CheckpointTana_riparte: dove dice il salvataggio ((-42.2, 0.02, 47.0))
+  FALLITO Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoA: entrando si salva (in (-48.3, 1.1, 30.7), si riparte da (-48.3, 0.0, 30.7))
+  -- muore a Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoA
+  [848.6 s] camerini_CheckpointSegnoA_morte
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+  la scena della morte: 1.1 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 68 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    camerini_CheckpointSegnoA_riparte: la sala arriva (4 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@228294: 3.5 s (fino a 853.0)
+  ok    camerini_CheckpointSegnoA_riparte: si vede dopo 0.3 s
+  ok    camerini_CheckpointSegnoA_riparte: i comandi dopo 0.0 s
+  ok    camerini_CheckpointSegnoA_riparte: nei primi 6 s non si muore da soli
+  ok    camerini_CheckpointSegnoA_riparte: in piedi a (-42.2, 0.0, 47.0)
+  ok    camerini_CheckpointSegnoA_riparte: dove dice il salvataggio ((-42.2, 0.02, 47.0))
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@229106" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  FALLITO Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoC: entrando si salva (in (-51.1, 1.1, 37.2), si riparte da (-51.1, 0.0, 37.2))
+  -- muore a Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoC
+  [863.7 s] camerini_CheckpointSegnoC_morte
+  la scena della morte: 1.1 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 63 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    camerini_CheckpointSegnoC_riparte: la sala arriva (4 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@232373: 3.5 s (fino a 868.2)
+  ok    camerini_CheckpointSegnoC_riparte: si vede dopo 0.3 s
+  ok    camerini_CheckpointSegnoC_riparte: i comandi dopo 0.0 s
+  ok    camerini_CheckpointSegnoC_riparte: nei primi 6 s non si muore da soli
+  ok    camerini_CheckpointSegnoC_riparte: in piedi a (-42.2, 0.0, 47.0)
+  ok    camerini_CheckpointSegnoC_riparte: dove dice il salvataggio ((-42.2, 0.02, 47.0))
+  FALLITO Risalita/ZonaQuinte/QuinteShow/CheckpointPalco: entrando si salva (in (-56.5, 1.1, 28.8), si riparte da (-56.5, 0.0, 28.8))
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@233185" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  -- muore a Risalita/ZonaQuinte/QuinteShow/CheckpointPalco
+  [878.9 s] camerini_CheckpointPalco_morte
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+ERROR: Invalid polygon data, triangulation failed.
+   at: canvas_item_add_polygon (servers/rendering/renderer_canvas_cull.cpp:1770)
+   GDScript backtrace (most recent call first):
+       [0] _acqua (res://scripts/show_quinte/lastra.gd:242)
+       [1] _festa (res://scripts/show_quinte/lastra.gd:363)
+       [2] _spettacolo (res://scripts/show_quinte/lastra.gd:315)
+       [3] _draw (res://scripts/show_quinte/lastra.gd:47)
+  la scena della morte: 1.1 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 63 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    camerini_CheckpointPalco_riparte: la sala arriva (4 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@236452: 3.5 s (fino a 883.4)
+  ok    camerini_CheckpointPalco_riparte: si vede dopo 0.3 s
+  ok    camerini_CheckpointPalco_riparte: i comandi dopo 0.0 s
+  ok    camerini_CheckpointPalco_riparte: nei primi 6 s non si muore da soli
+  ok    camerini_CheckpointPalco_riparte: in piedi a (-42.2, 0.0, 47.0)
+  ok    camerini_CheckpointPalco_riparte: dove dice il salvataggio ((-42.2, 0.02, 47.0))
+== vasca_show
+  [889.1 s] vasca_show continua
+  ok    la partenza c'è
+  ok    vasca_show_continua: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 4.9 s (fino a 894.2)
+  NERO velo: 0.3 s (fino a 894.5)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 14 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaVasca/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@241874" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    vasca_show_continua: si vede dopo 2.3 s
+  ok    vasca_show_continua: i comandi dopo 0.0 s
+  ok    vasca_show_continua: nei primi 6 s non si muore da soli
+  ok    vasca_show_continua: in piedi a (-48.0, 2.6, 20.2)
+  ok    vasca_show_continua: dove dice il salvataggio ((-48.0, 2.62, 20.2))
+  checkpoint: []
+  -- muore a show_tribuna
+  [899.4 s] vasca_show_show_tribuna_morte
+  la scena della morte: 5.0 s
+  ok    vasca_show_show_tribuna_riparte: la sala arriva (2 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@245038: 4.4 s (fino a 905.6)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 15 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    vasca_show_show_tribuna_riparte: si vede dopo 0.3 s
+  ok    vasca_show_show_tribuna_riparte: i comandi dopo 0.0 s
+  ok    vasca_show_show_tribuna_riparte: nei primi 6 s non si muore da soli
+  ok    vasca_show_show_tribuna_riparte: in piedi a (-48.0, 2.6, 20.2)
+  ok    vasca_show_show_tribuna_riparte: dove dice il salvataggio ((-48.0, 2.62, 20.2))
+== deposito
+  [911.3 s] deposito continua
+  ok    la partenza c'è
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Piscina/EnigmaGiocattoli/PreparaMateriali/@Camera3D@251583" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    deposito_continua: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 4.6 s (fino a 916.1)
+  NERO velo: 0.3 s (fino a 916.4)
+  ok    deposito_continua: si vede dopo 2.3 s
+  ok    deposito_continua: i comandi dopo 0.0 s
+  ok    deposito_continua: nei primi 6 s non si muore da soli
+  ok    deposito_continua: in piedi a (-26.1, -4.6, 28.8)
+  ok    deposito_continua: dove dice il salvataggio ((-26.1, -4.58, 28.8))
+  checkpoint: ["Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCanyon", "Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointPremi", "Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCovo", "Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointTessera"]
+  -- muore a Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCanyon
+  [921.3 s] deposito_CheckpointCanyon_morte
+  la scena della morte: 5.0 s
+  ok    deposito_CheckpointCanyon_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@251711: 4.4 s (fino a 927.6)
+  ok    deposito_CheckpointCanyon_riparte: si vede dopo 0.2 s
+  ok    deposito_CheckpointCanyon_riparte: i comandi dopo 0.0 s
+  ok    deposito_CheckpointCanyon_riparte: nei primi 6 s non si muore da soli
+  ok    deposito_CheckpointCanyon_riparte: in piedi a (-26.1, -4.6, 28.8)
+  ok    deposito_CheckpointCanyon_riparte: dove dice il salvataggio ((-26.1, -4.58, 28.8))
+  ok    Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointPremi: entrando si salva (in (-31.2, -3.5, 29.1), si riparte da (-31.2, -4.6, 29.1))
+  -- muore a Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointPremi
+  [934.4 s] deposito_CheckpointPremi_morte
+  la scena della morte: 5.0 s
+  ok    deposito_CheckpointPremi_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@253877: 4.4 s (fino a 940.5)
+  ok    deposito_CheckpointPremi_riparte: si vede dopo 0.2 s
+  ok    deposito_CheckpointPremi_riparte: i comandi dopo 0.0 s
+  ok    deposito_CheckpointPremi_riparte: nei primi 6 s non si muore da soli
+  ok    deposito_CheckpointPremi_riparte: in piedi a (-31.2, -4.6, 29.1)
+  ok    deposito_CheckpointPremi_riparte: dove dice il salvataggio ((-31.2, -4.58, 29.1))
+  ok    Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCovo: entrando si salva (in (-38.0, -3.5, 26.0), si riparte da (-38.0, -4.6, 26.0))
+  -- muore a Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCovo
+  [947.4 s] deposito_CheckpointCovo_morte
+  la scena della morte: 5.0 s
+  ok    deposito_CheckpointCovo_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@256043: 4.4 s (fino a 953.6)
+  ok    deposito_CheckpointCovo_riparte: si vede dopo 0.3 s
+  ok    deposito_CheckpointCovo_riparte: i comandi dopo 0.0 s
+  ok    deposito_CheckpointCovo_riparte: nei primi 6 s non si muore da soli
+  ok    deposito_CheckpointCovo_riparte: in piedi a (-38.0, -4.6, 26.0)
+  ok    deposito_CheckpointCovo_riparte: dove dice il salvataggio ((-38.0, -4.58, 26.0))
+  FALLITO Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointTessera: entrando si salva (in (-38.4, -3.5, 22.4), si riparte da (-38.4, -4.6, 22.4))
+  -- muore a Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointTessera
+  [964.3 s] deposito_CheckpointTessera_morte
+  la scena della morte: 1.1 s
+  ok    deposito_CheckpointTessera_riparte: la sala arriva (1 s di orologio)
+  NERO GameState/DeathSequence/@ColorRect@258209: 1.3 s (fino a 966.6)
+  ok    deposito_CheckpointTessera_riparte: si vede dopo 0.2 s
+  ok    deposito_CheckpointTessera_riparte: i comandi dopo 0.0 s
+  ok    deposito_CheckpointTessera_riparte: nei primi 6 s non si muore da soli
+  ok    deposito_CheckpointTessera_riparte: in piedi a (-38.0, -4.6, 26.0)
+  ok    deposito_CheckpointTessera_riparte: dove dice il salvataggio ((-38.0, -4.58, 26.0))
+== salvataggi_061_fiume
+  [972.4 s] salvataggi_061_fiume
+  ok    salvataggi_061_fiume: «Continua» parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 55 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    salvataggi_061_fiume: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.5 s (fino a 979.1)
+  NERO velo: 0.3 s (fino a 979.4)
+  ok    salvataggi_061_fiume: si vede dopo 2.3 s
+  ok    salvataggi_061_fiume: i comandi dopo 0.0 s
+  ok    salvataggi_061_fiume: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_fiume: in piedi a (-7.6, -5.4, 66.0)
+  ok    salvataggi_061_fiume: dove dice il salvataggio ((-7.6, -5.4, 66.0))
+== salvataggi_061_inseguimento
+  [984.3 s] salvataggi_061_inseguimento
+  ok    salvataggi_061_inseguimento: «Continua» parte
+  ok    salvataggi_061_inseguimento: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 4.9 s (fino a 989.3)
+  NERO velo: 0.4 s (fino a 989.7)
+  ok    salvataggi_061_inseguimento: si vede dopo 2.3 s
+  ok    salvataggi_061_inseguimento: i comandi dopo 0.0 s
+  ok    salvataggi_061_inseguimento: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_inseguimento: in piedi a (37.91, -19.98, -14.84)
+  ok    salvataggi_061_inseguimento: dove dice il salvataggio ((37.89, -20.0, -14.85))
+== salvataggi_061_pozze
+  [994.6 s] salvataggi_061_pozze
+  ok    salvataggi_061_pozze: «Continua» parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 50 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    salvataggi_061_pozze: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.9 s (fino a 1001.7)
+  NERO velo: 0.3 s (fino a 1002.0)
+  ok    salvataggi_061_pozze: si vede dopo 2.3 s
+  ok    salvataggi_061_pozze: i comandi dopo 0.0 s
+  ok    salvataggi_061_pozze: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_pozze: in piedi a (-38.8, -5.4, 40.9)
+  ok    salvataggi_061_pozze: dove dice il salvataggio ((-38.8, -5.4, 40.9))
+== salvataggi_061_risalita
+  [1006.9 s] salvataggi_061_risalita
+  ok    salvataggi_061_risalita: «Continua» parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 55 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    salvataggi_061_risalita: la sala arriva (8 s di orologio)
+  NERO schermata di caricamento: 6.8 s (fino a 1013.8)
+  NERO velo: 0.3 s (fino a 1014.1)
+  ok    salvataggi_061_risalita: si vede dopo 2.3 s
+  ok    salvataggi_061_risalita: i comandi dopo 0.0 s
+  ok    salvataggi_061_risalita: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_risalita: in piedi a (-1.4, -9.05, 48.86)
+  ok    salvataggi_061_risalita: dove dice il salvataggio ((-1.4, -9.05, 48.86))
+== salvataggi_061_sala_buio
+  [1019.1 s] salvataggi_061_sala_buio
+  ok    salvataggi_061_sala_buio: «Continua» parte
+  ok    salvataggi_061_sala_buio: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 4.7 s (fino a 1023.9)
+  NERO velo: 0.4 s (fino a 1024.3)
+  ok    salvataggi_061_sala_buio: si vede dopo 2.3 s
+  ok    salvataggi_061_sala_buio: i comandi dopo 0.0 s
+  ok    salvataggi_061_sala_buio: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_sala_buio: in piedi a (-15.0, 0.0, 19.3)
+  ok    salvataggi_061_sala_buio: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+== salvataggi_061_sala_pompe
+  [1029.1 s] salvataggi_061_sala_pompe
+  ok    salvataggi_061_sala_pompe: «Continua» parte
+  ok    salvataggi_061_sala_pompe: la sala arriva (4 s di orologio)
+  NERO schermata di caricamento: 4.3 s (fino a 1033.6)
+  NERO velo: 0.4 s (fino a 1034.0)
+  ok    salvataggi_061_sala_pompe: si vede dopo 2.3 s
+  ok    salvataggi_061_sala_pompe: i comandi dopo 0.0 s
+  ok    salvataggi_061_sala_pompe: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_sala_pompe: in piedi a (0.0, -9.05, 31.76)
+  ok    salvataggi_061_sala_pompe: dove dice il salvataggio ((0.0, -9.05, 31.76))
+== salvataggi_061_torre
+  [1038.9 s] salvataggi_061_torre
+  ok    salvataggi_061_torre: «Continua» parte
+  ok    salvataggi_061_torre: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 4.9 s (fino a 1043.9)
+  NERO velo: 0.3 s (fino a 1044.2)
+  ok    salvataggi_061_torre: si vede dopo 2.3 s
+  ok    salvataggi_061_torre: i comandi dopo 0.0 s
+  ok    salvataggi_061_torre: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_torre: in piedi a (21.4, -0.01, -15.0)
+  ok    salvataggi_061_torre: dove dice il salvataggio ((21.4, 0.0, -15.0))
+== salvataggi_061_tunnel
+  [1049.2 s] salvataggi_061_tunnel
+  ok    salvataggi_061_tunnel: «Continua» parte
+  ok    salvataggi_061_tunnel: la sala arriva (7 s di orologio)
+  NERO schermata di caricamento: 6.2 s (fino a 1055.5)
+  NERO velo: 0.3 s (fino a 1055.8)
+  ok    salvataggi_061_tunnel: si vede dopo 2.3 s
+  ok    salvataggi_061_tunnel: i comandi dopo 0.0 s
+  ok    salvataggi_061_tunnel: nei primi 6 s non si muore da soli
+  ok    salvataggi_061_tunnel: in piedi a (38.0, -30.0, -1.0)
+  ok    salvataggi_061_tunnel: dove dice il salvataggio ((38.0, -30.0, -1.0))
+== strada_080_dopo_1
+  [1060.7 s] strada_080_dopo_1
+  ok    strada_080_dopo_1: «Continua» parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 54 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    strada_080_dopo_1: la sala arriva (8 s di orologio)
+  NERO schermata di caricamento: 7.1 s (fino a 1068.0)
+  NERO velo: 0.3 s (fino a 1068.3)
+  ok    strada_080_dopo_1: si vede dopo 2.3 s
+  ok    strada_080_dopo_1: i comandi dopo 0.0 s
+  ok    strada_080_dopo_1: nei primi 6 s non si muore da soli
+  ok    strada_080_dopo_1: in piedi a (-1.4, -9.05, 46.06)
+  ok    strada_080_dopo_1: dove dice il salvataggio ((-1.4, -9.05, 46.06))
+== strada_080_dopo_2
+  [1073.2 s] strada_080_dopo_2
+  ok    strada_080_dopo_2: «Continua» parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 50 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    strada_080_dopo_2: la sala arriva (8 s di orologio)
+  NERO schermata di caricamento: 6.9 s (fino a 1080.2)
+  NERO velo: 0.3 s (fino a 1080.6)
+  ok    strada_080_dopo_2: si vede dopo 2.3 s
+  ok    strada_080_dopo_2: i comandi dopo 0.0 s
+  ok    strada_080_dopo_2: nei primi 6 s non si muore da soli
+  ok    strada_080_dopo_2: in piedi a (-18.6, 0.0, 40.4)
+  ok    strada_080_dopo_2: dove dice il salvataggio ((-18.6, 0.02, 40.4))
+== strada_080_dopo_3
+  [1085.5 s] strada_080_dopo_3
+  ok    strada_080_dopo_3: «Continua» parte
+  ok    strada_080_dopo_3: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 4.8 s (fino a 1090.4)
+  NERO velo: 0.3 s (fino a 1090.7)
+  ok    strada_080_dopo_3: si vede dopo 2.3 s
+  ok    strada_080_dopo_3: i comandi dopo 0.0 s
+  ok    strada_080_dopo_3: nei primi 6 s non si muore da soli
+  ok    strada_080_dopo_3: in piedi a (-15.0, 0.0, 19.3)
+  ok    strada_080_dopo_3: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+== strada_080_dopo_4
+  [1095.7 s] strada_080_dopo_4
+  ok    strada_080_dopo_4: «Continua» parte
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+  ok    strada_080_dopo_4: la sala arriva (5 s di orologio)
+  NERO schermata di caricamento: 5.0 s (fino a 1100.8)
+  NERO velo: 0.4 s (fino a 1101.2)
+  ok    strada_080_dopo_4: si vede dopo 2.3 s
+  ok    strada_080_dopo_4: i comandi dopo 0.0 s
+  ok    strada_080_dopo_4: nei primi 6 s non si muore da soli
+  ok    strada_080_dopo_4: in piedi a (37.91, -19.98, -14.84)
+  ok    strada_080_dopo_4: dove dice il salvataggio ((37.89, -20.0, -14.85))
+RISULTATO: 591 controlli ok, 11 falliti
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/Scarichi/Scarico4  a 7.2 m, larga 4.00 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/Scarichi/Scarico3  a 8.7 m, larga 7.84 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/Scarichi/Scarico2  a 6.4 m, larga 10.75 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/Luci/@MeshInstance3D@300283  a 18.7 m, larga 1.46 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/TorreProp/prop_sedia_bagnino_1  a 9.1 m, larga 2.81 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/TorreProp/prop_pallone_spiaggia_1  a 10.9 m, larga 0.74 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/TorreProp/prop_orsacchiotto_grande_1  a 17.0 m, larga 1.65 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/TorreScivoli/torre_A_canali  a 1.4 m, larga 32.90 m
+  SPARISCE 1106.1 s  SalaPrincipale/SalaTorre/TorreStruttura/torre_A/torre_A_toppe  a 0.0 m, larga 42.81 m
+SI CHIUDE
+WARNING: 651 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 5 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 5 RID allocations of type 'P10JoltArea3D' were leaked at exit.

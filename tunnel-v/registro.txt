@@ -1,0 +1,108 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTO v_faretto_362_MeshInstance3D536_blackout  occhi (-26.0, -28.4, 54.5)  nebbia viola 100%  114 s
+SCATTO v_faretto_362_braccio_faretto_blackout  occhi (-26.0, -28.4, 54.5)  nebbia viola 100%  120 s
+SCATTO v_faretto_362_MeshInstance3D541_blackout  occhi (-27.0, -28.4, 54.5)  nebbia viola 100%  125 s
+SCATTO v_faretto_369_braccio_faretto_blackout  occhi (-37.5, -28.4, 61.5)  nebbia viola 100%  132 s
+SCATTO v_faretto_369_MeshInstance3D547_blackout  occhi (-37.5, -28.4, 61.5)  nebbia viola 100%  138 s
+SCATTO v_rete_stelle_325_chiodo_blackout  occhi (-21.5, -28.4, 16.0)  nebbia viola 100%  144 s
+SCATTO v_rete_stelle_325_MeshInstance3D551_blackout  occhi (-21.5, -28.4, 18.0)  nebbia viola 100%  149 s
+SCATTO v_rete_stelle_325_stella_marina_0_blackout  occhi (-21.5, -28.4, 16.5)  nebbia viola 100%  155 s
+SCATTO v_faretto_325_MeshInstance3D553_blackout  occhi (-21.5, -28.4, 17.0)  nebbia viola 100%  161 s
+SCATTO v_faretto_325_braccio_faretto_blackout  occhi (-21.5, -28.4, 16.5)  nebbia viola 100%  167 s
+SCATTO v_Reti_scatola_derivazione_325_blackout  occhi (-21.5, -28.4, 16.5)  nebbia viola 100%  173 s
+SCATTO v_Reti_cavo_faretto_325_blackout  occhi (-21.5, -28.4, 16.5)  nebbia viola 100%  179 s
+SCATTO v_rete_stelle_333_chiodo_blackout  occhi (-32.5, -28.4, 26.5)  nebbia viola 100%  184 s
+SCATTO v_rete_stelle_333_MeshInstance3D564_blackout  occhi (-32.5, -28.4, 24.5)  nebbia viola 100%  190 s
+SCATTO v_rete_stelle_333_stella_marina_0_blackout  occhi (-32.5, -28.4, 26.0)  nebbia viola 100%  198 s
+SCATTO v_faretto_333_MeshInstance3D566_blackout  occhi (-32.5, -28.4, 25.5)  nebbia viola 100%  204 s
+SCATTO v_faretto_333_braccio_faretto_blackout  occhi (-32.5, -28.4, 25.0)  nebbia viola 100%  210 s
+SCATTO v_Reti_scatola_derivazione_333_blackout  occhi (-32.5, -28.4, 25.0)  nebbia viola 100%  216 s
+SCATTO v_Reti_cavo_faretto_333_blackout  occhi (-32.5, -28.4, 25.0)  nebbia viola 100%  222 s
+SCATTO v_rete_stelle_388_chiodo_blackout  occhi (-21.5, -28.4, 78.0)  nebbia viola 100%  227 s
+SCATTO v_rete_stelle_388_MeshInstance3D577_blackout  occhi (-21.5, -28.4, 80.0)  nebbia viola 100%  233 s
+SCATTO v_rete_stelle_388_stella_marina_0_blackout  occhi (-21.5, -28.4, 78.0)  nebbia viola 100%  239 s
+SCATTO v_faretto_388_MeshInstance3D579_blackout  occhi (-21.5, -28.4, 79.0)  nebbia viola 100%  244 s
+SCATTO v_faretto_388_braccio_faretto_blackout  occhi (-21.5, -28.4, 79.0)  nebbia viola 100%  250 s
+SCATTO v_Reti_scatola_derivazione_388_blackout  occhi (-21.5, -28.4, 78.5)  nebbia viola 100%  256 s
+SCATTO v_Reti_cavo_faretto_388_blackout  occhi (-21.5, -28.4, 78.5)  nebbia viola 100%  262 s
+SCATTO v_ArrediA1_lucine_banchine_3_blackout  occhi (-23.0, -28.4, 91.0)  nebbia viola 100%  274 s
+SCATTO v_ArrediA1_lucine_banchine_20_blackout  occhi (-61.0, -28.4, 109.5)  nebbia viola 0%  278 s
+SCATTO v_ArrediA1_lucine_banchine_38_blackout  occhi (-49.0, -28.4, 116.5)  nebbia viola 100%  284 s
+SCATTO v_bitta_497_ghisa_blackout  occhi (-59.0, -28.4, 74.5)  nebbia viola 100%  290 s
+SCATTO v_bitta_503_ghisa_blackout  occhi (-49.5, -28.4, 72.0)  nebbia viola 100%  296 s
+SCATTO v_bitta_517_ghisa_blackout  occhi (-58.0, -28.4, 58.5)  nebbia viola 100%  301 s
+SCATTO v_cartello_portello_494_MeshInstance3D630_blackout  occhi (-50.5, -28.4, 79.5)  nebbia viola 100%  309 s
+SCATTO v_cartello_portello_494_MeshInstance3D631_blackout  occhi (-51.5, -28.4, 80.5)  nebbia viola 100%  317 s
+SCATTO v_cartello_portello_521_MeshInstance3D636_blackout  occhi (-61.0, -28.4, 56.0)  nebbia viola 100%  323 s
+SCATTO v_fanale_rosso_MeshInstance3D638_blackout  occhi (-62.5, -28.4, 42.0)  nebbia viola 100%  329 s
+SCATTO v_fanale_rosso_MeshInstance3D639_blackout  occhi (-62.5, -28.4, 42.0)  nebbia viola 100%  335 s
+SCATTO v_fanale_rosso_MeshInstance3D640_blackout  occhi (-62.5, -28.4, 43.5)  nebbia viola 100%  341 s
+SCATTO v_fanale_verde_MeshInstance3D643_blackout  occhi (-51.5, -28.4, 42.0)  nebbia viola 100%  347 s
+SCATTO v_fanale_verde_MeshInstance3D644_blackout  occhi (-51.5, -28.4, 42.0)  nebbia viola 100%  353 s
+SCATTO v_fanale_verde_MeshInstance3D645_blackout  occhi (-51.5, -28.4, 43.5)  nebbia viola 100%  359 s
+SCATTO v_vetrina_vuota_MeshInstance3D648_blackout  occhi (-62.5, -28.4, 90.0)  nebbia viola 100%  368 s
+SCATTO v_vetrina_vuota_MeshInstance3D654_blackout  occhi (-62.5, -28.4, 91.0)  nebbia viola 100%  374 s
+SCATTO v_vetrina_vuota_MeshInstance3D657_blackout  occhi (-62.0, -28.4, 90.0)  nebbia viola 100%  382 s
+SCATTO v_faretto_pesce_14_MeshInstance3D734_blackout  occhi (7.5, -28.4, 8.5)  nebbia viola 100%  388 s
+SCATTO v_Approdo_MeshInstance3D245_blackout  occhi (-58.5, -25.4, 22.5)  nebbia viola 100%  396 s
+SCATTO v_Telaio_Serraggio_blackout  occhi (-58.5, -25.4, 22.5)  nebbia viola 100%  406 s
+SCATTO v_Telaio_MeshInstance3D253_blackout  occhi (-58.5, -25.4, 22.5)  nebbia viola 100%  415 s
+SCATTO v_Telaio_MeshInstance3D254_blackout  occhi (-57.0, -25.4, 22.0)  nebbia viola 100%  422 s
+SCATTO v_Telaio_MeshInstance3D255_blackout  occhi (-57.0, -25.4, 22.0)  nebbia viola 100%  435 s
+SCATTO v_PortelloPerno_Cerniera_blackout  occhi (-57.0, -25.4, 22.0)  nebbia viola 100%  450 s
+SCATTO v_PortelloPerno_MeshInstance3D258_blackout  occhi (-57.0, -25.4, 21.5)  nebbia viola 0%  462 s
+SCATTO v_PortelloPerno_MeshInstance3D259_blackout  occhi (-57.0, -25.4, 22.0)  nebbia viola 100%  480 s
+SCATTO v_Volantino_MeshInstance3D267_blackout  occhi (-58.5, -25.4, 18.5)  nebbia viola 0%  502 s
+SCATTO v_LampadaStanza_globo_blackout  occhi (-57.5, -25.4, 19.5)  nebbia viola 0%  506 s
+SCATTO v_Relitto_Faretto_blackout  occhi (9.0, -28.4, 125.5)  nebbia viola 100%  513 s
+SCATTO v_SalaPalombaro_Faretto_blackout  occhi (7.0, -28.4, 81.5)  nebbia viola 100%  519 s
+SCATTO v_Stazione_MeshInstance3D797_blackout  occhi (2.5, -28.95, 57.0)  nebbia viola 100%  526 s
+SCATTO v_LanternaStazione_MeshInstance3D819_blackout  occhi (-2.5, -28.4, 60.5)  nebbia viola 100%  544 s
+SCATTO v_LanternaStazione_MeshInstance3D820_blackout  occhi (-2.5, -28.4, 60.5)  nebbia viola 100%  554 s
+SCATTO v_LanternaStazione_MeshInstance3D821_blackout  occhi (-2.5, -28.4, 60.5)  nebbia viola 100%  563 s
+SCATTO v_Stazione_Scatolette_6_blackout  occhi (-6.5, -28.4, 59.0)  nebbia viola 100%  574 s
+SCATTO v_Stazione_Scatolette_19_blackout  occhi (-6.5, -28.4, 59.0)  nebbia viola 100%  584 s
+SCATTO v_Stazione_Cucchiaino_blackout  occhi (-6.5, -28.4, 59.0)  nebbia viola 100%  596 s
+SCATTO v_Stazione_Barchette_0_blackout  occhi (-3.0, -28.4, 66.0)  nebbia viola 100%  603 s
+SCATTO v_Stazione_Barchette_9_blackout  occhi (-6.5, -28.4, 63.0)  nebbia viola 100%  609 s
+SCATTO v_Stazione_Barchette_18_blackout  occhi (-6.5, -28.4, 58.0)  nebbia viola 100%  615 s
+SCATTO v_Stazione_Barchette_27_blackout  occhi (-2.5, -28.4, 55.0)  nebbia viola 100%  622 s
+SCATTO v_QuadroAppello_Ghiera_blackout  occhi (-1.5, -28.4, 60.5)  nebbia viola 100%  658 s
+SCATTO v_QuadroAppello_LucinaRossa_blackout  occhi (-1.5, -28.4, 60.5)  nebbia viola 100%  694 s
+SCATTO v_QuadroAppello_Ghiera2_blackout  occhi (-2.0, -28.4, 60.0)  nebbia viola 100%  710 s
+SCATTO v_QuadroAppello_LucinaRossa2_blackout  occhi (-2.0, -28.4, 60.0)  nebbia viola 100%  726 s
+SCATTO v_QuadroAppello_Ghiera4_blackout  occhi (-1.5, -28.4, 61.0)  nebbia viola 100%  760 s
+SCATTO v_QuadroAppello_LucinaRossa4_blackout  occhi (-1.5, -28.4, 61.0)  nebbia viola 100%  794 s
+SCATTO v_QuadroAppello_Ghiera6_blackout  occhi (-2.0, -28.4, 60.5)  nebbia viola 100%  807 s
+SCATTO v_QuadroAppello_LucinaRossa6_blackout  occhi (-2.0, -28.4, 60.5)  nebbia viola 100%  820 s
+SCATTO v_QuadroAppello_LucinaVerde_blackout  occhi (-1.5, -28.4, 61.5)  nebbia viola 100%  857 s
+SCATTO v_QuadroAppello_Piastra_blackout  occhi (-1.5, -28.4, 59.5)  nebbia viola 100%  878 s
+SCATTO v_Manopola_Presa_blackout  occhi (-1.5, -28.4, 60.5)  nebbia viola 100%  906 s
+SCATTO v_Ostacolo_crollo_203_MeshInstance3D832_blackout  occhi (10.5, -29.02, 68.5)  nebbia viola 100%  912 s
+SCATTO v_Ostacolo_cancello_268_MeshInstance3D846_blackout  occhi (-1.0, -28.4, 4.5)  nebbia viola 100%  918 s
+SCATTO v_Ostacolo_cancello_268_MeshInstance3D848_blackout  occhi (-1.0, -28.4, 4.5)  nebbia viola 100%  924 s
+SCATTO v_Ostacolo_cancello_268_MeshInstance3D850_blackout  occhi (-1.0, -28.4, 6.0)  nebbia viola 100%  930 s
+SCATTO v_Ostacolo_macerie_348_MeshInstance3D855_blackout  occhi (-33.5, -28.4, 42.0)  nebbia viola 100%  940 s
+SCATTO v_Ostacolo_macerie_348_MeshInstance3D861_blackout  occhi (-33.5, -28.4, 42.0)  nebbia viola 100%  949 s
+SCATTO v_Gommone_MeshInstance3D930_blackout  occhi (33.5, -28.4, 59.0)  nebbia viola 100%  954 s
+SCATTO v_Gommone_MeshInstance3D1063_blackout  occhi (-23.0, -28.4, 27.5)  nebbia viola 100%  960 s
+SCATTI VERI: finito, 87
+SI CHIUDE
+WARNING: 645 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,1 @@
+film4: esce 0 in 947 s, 15.3 GB, 96 immagini, 2 errori di script

@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+scatto -> /home/runner/work/Gioco-3D/Gioco-3D/build/scatti/finale/00_stanza_vuota.jpg
+PIPELINE all'inizio di schianto: [0, 76, 224, 58]
+PIPELINE all'inizio di stacca: [0, 111, 224, 58]
+scatto -> /home/runner/work/Gioco-3D/Gioco-3D/build/scatti/finale/01_fermo_col_foglio.jpg
+FERMO: foglio a 0.00 m da terra, 0.00 m in avanti; testa ?
+DI LATO: a 2.34 m in pianta, 0.0 gradi dal davanti del bambino col cubo
+scatto -> /home/runner/work/Gioco-3D/Gioco-3D/build/scatti/finale/04_stretto_sul_braccio.jpg
+STRETTO: fatto nella fase stacca
+PIPELINE all'inizio di silenzio: [0, 111, 224, 58]
+scatto -> /home/runner/work/Gioco-3D/Gioco-3D/build/scatti/finale/02_meta_gesto.jpg
+SCRIPT ERROR: Invalid access to property or key 'porge' on a base object of type 'Dictionary'.
+          at: _run (res://tests/scatti_finale.gd:150)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/scatti_finale.gd:150)
+              [1] _fotogrammi (res://tests/scatti_finale.gd:30)
+PIPELINE all'inizio di girata: [0, 111, 224, 58]
+PIPELINE all'inizio di fermi: [0, 112, 224, 58]
+PIPELINE all'inizio di porge: [0, 112, 224, 58]
+PIPELINE all'inizio di foglio: [0, 112, 224, 58]
+PIPELINE all'inizio di nero: [0, 112, 224, 58]

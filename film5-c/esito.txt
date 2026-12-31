@@ -1,0 +1,1 @@
+film5-c: esce 0 in 1105 s, 15.3 GB, 129 immagini, 0 errori di script

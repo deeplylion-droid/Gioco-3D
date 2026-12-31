@@ -1,0 +1,391 @@
+0.0	si gioca in 3789 -200 -1485 210 s di at	INIZIA
+0.35	si gioca in 3789 -200 -1485 210 s di at	NERO	velo	durato 0.2 s
+0.5	VICINI	si gioca in 3789 -200 -1485 210 s di at	AriaVicina/@MultiMeshInstance3D@13
+1.6	e si vede il velo nero si è tolto	INIZIA
+1.6	le condotte ci sono	INIZIA
+2.1	VICINI	le condotte ci sono	TempestaTorre/SpruzziPozzo
+2.82	le condotte ci sono	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (37.0, -17.7, -16.7)	occhi (37.0, -17.5, -16.6)
+3.1	VICINI	le condotte ci sono	AriaVicina/@MultiMeshInstance3D@13, Luci/@CPUParticles3D@1601, Luci/@CPUParticles3D@1605, TempestaTorre/SpruzziPozzo
+3.6	VICINI	le condotte ci sono	AriaVicina/@MultiMeshInstance3D@13, Luci/@CPUParticles3D@1601, Luci/@CPUParticles3D@1605
+4.1	nella bocca del serpente prima che finisca di co	INIZIA
+4.6	VICINI	nella bocca del serpente prima che finisca di co	Luci/@CPUParticles3D@1601, Luci/@CPUParticles3D@1605, Serpentone/Tenda_Serpentone_0
+5.7	VICINI	nella bocca del serpente prima che finisca di co	G1/Tenda_G1_0
+6.2	VICINI	nella bocca del serpente prima che finisca di co	
+6.33	nella bocca del serpente prima che finisca di co	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (1203.6, 419.5, 1.0)	occhi (1203.4, 419.7, 1.0)
+6.7	VICINI	nella bocca del serpente prima che finisca di co	AriaVicina/@MultiMeshInstance3D@13
+7.7	VICINI	nella bocca del serpente prima che finisca di co	
+10.08	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1896	a 44.0 m	larga 14.84 m	in (1262.2, 395.4, -6.5)	occhi (1218.6, 417.2, 5.3)
+10.43	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1876	a 38.6 m	larga 17.20 m	in (1260.0, 395.7, -8.7)	occhi (1220.7, 415.7, 5.9)
+11.33	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1897	a 36.0 m	larga 4.90 m	in (1256.6, 394.5, -11.8)	occhi (1227.8, 410.3, 7.9)
+11.65	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1877	a 26.7 m	larga 17.27 m	in (1249.6, 394.3, -16.9)	occhi (1230.9, 408.0, 8.8)
+11.65	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1898	a 28.4 m	larga 14.41 m	in (1250.1, 393.7, -16.3)	occhi (1230.9, 408.0, 8.8)
+14.05	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1901	a 43.6 m	larga 5.28 m	in (1257.9, 390.4, -36.9)	occhi (1263.1, 397.7, 7.5)
+14.32	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1880	a 38.5 m	larga 13.37 m	in (1264.9, 390.4, -37.4)	occhi (1265.3, 397.3, 4.3)
+14.32	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1902	a 38.7 m	larga 14.49 m	in (1265.8, 389.6, -37.5)	occhi (1265.3, 397.3, 4.3)
+15.02	nella bocca del serpente prima che finisca di co	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1/@MeshInstance3D@1881	a 29.9 m	larga 13.36 m	in (1274.8, 389.5, -38.2)	occhi (1264.5, 396.3, -5.5)
+15.5	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa_Tentacoli
+16.5	VICINI	nella bocca del serpente prima che finisca di co	
+17.1	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa_Tentacoli
+18.1	VICINI	nella bocca del serpente prima che finisca di co	
+18.6	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa_Tentacoli
+20.7	VICINI	nella bocca del serpente prima che finisca di co	
+21.2	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa_Tentacoli
+21.7	VICINI	nella bocca del serpente prima che finisca di co	
+22.2	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+23.2	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa_Tentacoli
+23.8	VICINI	nella bocca del serpente prima che finisca di co	
+24.3	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+24.8	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+25.3	VICINI	nella bocca del serpente prima che finisca di co	Skeleton3D/Medusa_Tentacoli
+25.8	VICINI	nella bocca del serpente prima che finisca di co	
+26.3	VICINI	nella bocca del serpente prima che finisca di co	G1/Tenda_G1_1, Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+26.8	tubo 0 23 s lei al minimo a 103 m prese 0 t	INIZIA
+26.9	VICINI	tubo 0 23 s lei al minimo a 103 m prese 0 t	Serpentone/Tenda_Serpentone_1
+26.9	in piedi nella vasca 1 501 -223 -148	INIZIA
+27.18	in piedi nella vasca 1 501 -223 -148	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (51.8, -21.3, -15.1)	occhi (51.8, -21.1, -15.0)
+27.4	VICINI	in piedi nella vasca 1 501 -223 -148	AriaVicina/@MultiMeshInstance3D@13
+29.4	la paratia della vasca 1 si apre col getto 111	INIZIA
+30.0	VICINI	la paratia della vasca 1 si apre col getto 111	
+30.70	la paratia della vasca 1 si apre col getto 111	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (53.3, -21.1, -16.4)	occhi (53.2, -21.0, -16.4)
+31.0	VICINI	la paratia della vasca 1 si apre col getto 111	AriaVicina/@MultiMeshInstance3D@13, InseguimentoMobili/ins_paratia_0, ins_paratia_0/@MeshInstance3D@1750
+31.5	VICINI	la paratia della vasca 1 si apre col getto 111	AriaVicina/@MultiMeshInstance3D@13
+31.7	nel tubo dopo la vasca 1	INIZIA
+32.0	VICINI	nel tubo dopo la vasca 1	AriaVicina/@MultiMeshInstance3D@13, Serpentone/Tenda_Serpentone_2
+33.1	VICINI	nel tubo dopo la vasca 1	G2/Tenda_G2_0
+34.1	VICINI	nel tubo dopo la vasca 1	
+35.1	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Tentacoli
+35.6	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+36.2	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa_Tentacoli
+36.7	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+37.2	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+37.7	VICINI	nel tubo dopo la vasca 1	
+38.2	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+38.72	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo	a 0.0 m	larga 2.96 m	in (1637.8, 411.5, 8.8)	occhi (1637.6, 411.2, 9.0)
+38.72	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/SagomaLancia/@MeshInstance3D@2025	a 0.2 m	larga 0.68 m	in (1637.1, 411.1, 9.0)	occhi (1637.6, 411.2, 9.0)
+38.72	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/SagomaLancia/@MeshInstance3D@2026	a 0.1 m	larga 0.41 m	in (1637.4, 411.1, 8.900001)	occhi (1637.6, 411.2, 9.0)
+38.7	VICINI	nel tubo dopo la vasca 1	G2/@MeshInstance3D@1939, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+39.3	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+39.8	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+42.4	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+42.9	VICINI	nel tubo dopo la vasca 1	
+42.88	nel tubo dopo la vasca 1	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/AnelloMare/Fiancata	a 0.0 m	larga 432.10 m	in (1607.7, 394.8, 27.0)	occhi (1595.7, 406.3, 41.8)
+42.88	nel tubo dopo la vasca 1	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/AnelloMare/MuroPioggia	a 0.0 m	larga 1668.49 m	in (1549.1, 432.8, 99.1)	occhi (1595.7, 406.3, 41.8)
+44.30	nel tubo dopo la vasca 1	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/@MeshInstance3D@1928	a 36.5 m	larga 18.58 m	in (1592.2, 402.9, 98.3)	occhi (1584.6, 405.2, 55.3)
+44.30	nel tubo dopo la vasca 1	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/@MeshInstance3D@1952	a 37.0 m	larga 17.16 m	in (1592.2, 402.2, 98.3)	occhi (1584.6, 405.2, 55.3)
+44.58	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo	a 0.0 m	larga 2.42 m	in (1582.6, 405.3, 57.9)	occhi (1582.4, 405.0, 58.1)
+44.58	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/SagomaLancia/@MeshInstance3D@2025	a 0.3 m	larga 0.67 m	in (1581.9, 405.0, 58.3)	occhi (1582.4, 405.0, 58.1)
+44.58	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/SagomaLancia/@MeshInstance3D@2026	a 0.2 m	larga 0.38 m	in (1582.1, 405.0, 58.1)	occhi (1582.4, 405.0, 58.1)
+54.2	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+54.58	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/AnelloMare/Mare	a 41.4 m	larga 1799.79 m	in (1549.1, 357.8, 99.1)	occhi (1629.5, 399.2, 84.6)
+54.58	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/AnelloMare/Fiancata	a 0.0 m	larga 432.10 m	in (1607.7, 394.8, 27.0)	occhi (1629.5, 399.2, 84.6)
+54.58	nel tubo dopo la vasca 1	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/AnelloMare/MuroPioggia	a 0.0 m	larga 1668.49 m	in (1549.1, 432.8, 99.1)	occhi (1629.5, 399.2, 84.6)
+54.8	VICINI	nel tubo dopo la vasca 1	
+55.3	VICINI	nel tubo dopo la vasca 1	Skeleton3D/Medusa, Skeleton3D/Medusa_Tentacoli
+55.8	VICINI	nel tubo dopo la vasca 1	
+57.9	VICINI	nel tubo dopo la vasca 1	G2/Tenda_G2_1
+58.3	tubo 1 27 s lei al minimo a 113 m prese 0 t	INIZIA
+58.4	VICINI	tubo 1 27 s lei al minimo a 113 m prese 0 t	Serpentone/Tenda_Serpentone_3
+58.5	in piedi nella vasca 2 641 -256 -279	INIZIA
+58.65	in piedi nella vasca 2 641 -256 -279	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (64.8, -24.3, -27.9)	occhi (64.7, -24.1, -27.9)
+58.9	VICINI	in piedi nella vasca 2 641 -256 -279	AriaVicina/@MultiMeshInstance3D@13
+61.0	la paratia della vasca 2 si apre col getto 111	INIZIA
+61.5	VICINI	la paratia della vasca 2 si apre col getto 111	
+62.17	la paratia della vasca 2 si apre col getto 111	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (67.0, -24.1, -27.7)	occhi (67.0, -24.0, -27.7)
+62.5	VICINI	la paratia della vasca 2 si apre col getto 111	AriaVicina/@MultiMeshInstance3D@13
+65.1	VICINI	la paratia della vasca 2 si apre col getto 111	InseguimentoMobili/ins_paratia_2, ins_paratia_2/@MeshInstance3D@1758
+65.6	VICINI	la paratia della vasca 2 si apre col getto 111	SalaInseguimento/acqua_velo_bocca_ins_A_tubo_2
+65.68	la paratia della vasca 2 si apre col getto 111	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (67.0, -24.8, -24.6)	occhi (67.0, -24.7, -24.7)
+65.8	nel tubo dopo la vasca 2	INIZIA
+66.1	VICINI	nel tubo dopo la vasca 2	AriaVicina/@MultiMeshInstance3D@13, Serpentone/Tenda_Serpentone_4
+67.2	VICINI	nel tubo dopo la vasca 2	G3/Tenda_G3_0
+67.7	VICINI	nel tubo dopo la vasca 2	
+71.3	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Tentacoli
+71.8	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+72.8	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+73.4	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa_Tentacoli
+73.9	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+74.9	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+75.4	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+75.9	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+77.0	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+77.5	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+78.5	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+79.0	VICINI	nel tubo dopo la vasca 2	Skeleton3D/Medusa, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+79.6	VICINI	nel tubo dopo la vasca 2	Serpentone/FlangiaMoncone, Serpentone/Tenda_Serpentone_5
+80.0	tubo 2 14 s lei al minimo a 64 m prese 0 ta	INIZIA
+80.1	VICINI	tubo 2 14 s lei al minimo a 64 m prese 0 ta	
+80.08	tubo 2 14 s lei al minimo a 64 m prese 0 ta	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (71.7, -19.1, -4.9)	occhi (71.6, -19.0, -5.0)
+80.6	VICINI	tubo 2 14 s lei al minimo a 64 m prese 0 ta	AriaVicina/@MultiMeshInstance3D@13, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+81.1	VICINI	tubo 2 14 s lei al minimo a 64 m prese 0 ta	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+81.4	in piedi nella vasca 3 684 -286 -50	INIZIA
+81.9	lei scende con lombrello	INIZIA
+83.60	lei scende con lombrello	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (69.2, -27.1, -3.6)	occhi (69.2, -27.0, -3.6)
+83.7	VICINI	lei scende con lombrello	AriaVicina/@MultiMeshInstance3D@13, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+84.2	la paratia della vasca 3 si apre col getto 111	INIZIA
+86.3	VICINI	la paratia della vasca 3 si apre col getto 111	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+86.8	VICINI	la paratia della vasca 3 si apre col getto 111	SalaInseguimento/acqua_velo_bocca_ins_A_tubo_3, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+87.1	nel tubo dopo la vasca 3	INIZIA
+87.12	nel tubo dopo la vasca 3	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (65.8, -28.3, -3.6)	occhi (65.9, -28.2, -3.6)
+87.3	VICINI	nel tubo dopo la vasca 3	AriaVicina/@MultiMeshInstance3D@13, Serpentone/Tenda_Serpentone_6
+88.3	VICINI	nel tubo dopo la vasca 3	G4/Tenda_G4_0
+88.37	nel tubo dopo la vasca 3	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G4/@MeshInstance3D@1996	a 12.6 m	larga 14.52 m	in (2451.6, 408.9, 14.3)	occhi (2458.1, 419.3, 0.7)
+88.9	VICINI	nel tubo dopo la vasca 3	
+92.0	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+92.33	nel tubo dopo la vasca 3	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G4/@MeshInstance3D@2015	a 20.0 m	larga 5.30 m	in (2436.6, 403.4, 9.900001)	occhi (2456.1, 412.0, 3.2)
+92.5	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+92.62	nel tubo dopo la vasca 3	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G4/@MeshInstance3D@2000	a 18.5 m	larga 15.50 m	in (2430.2, 403.9, 14.6)	occhi (2452.1, 411.4, 2.6)
+93.5	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Tentacoli
+94.0	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+95.1	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa_Tentacoli
+96.1	VICINI	nel tubo dopo la vasca 3	
+96.6	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa_Tentacoli
+97.6	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Tentacoli
+98.2	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Tentacoli
+98.7	VICINI	nel tubo dopo la vasca 3	
+101.40	nel tubo dopo la vasca 3	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo	a 0.0 m	larga 2.37 m	in (2420.0, 403.7, 20.8)	occhi (2419.9, 403.4, 20.8)
+101.40	nel tubo dopo la vasca 3	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/SagomaLancia/@MeshInstance3D@2025	a 0.4 m	larga 0.66 m	in (2419.2, 403.4, 20.9)	occhi (2419.9, 403.4, 20.8)
+101.40	nel tubo dopo la vasca 3	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/SagomaLancia/@MeshInstance3D@2026	a 0.2 m	larga 0.36 m	in (2419.5, 403.4, 20.8)	occhi (2419.9, 403.4, 20.8)
+111.73	nel tubo dopo la vasca 3	COMPARE	SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G4/@MeshInstance3D@2005	a 5.1 m	larga 12.34 m	in (2378.7, 400.2, 40.4)	occhi (2387.7, 401.9, 34.6)
+112.6	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche
+113.1	VICINI	nel tubo dopo la vasca 3	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+115.2	VICINI	nel tubo dopo la vasca 3	G4/Tenda_G4_1, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+115.6	lultimo tubo 29 s lei al minimo a 146 m pre	INIZIA
+115.7	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	
+115.90	lultimo tubo 29 s lei al minimo a 146 m pre	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (49.2, -32.7, -6.7)	occhi (49.2, -32.5, -6.6)
+116.2	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	AriaVicina/@MultiMeshInstance3D@13, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+118.8	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+119.42	lultimo tubo 29 s lei al minimo a 146 m pre	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (48.3, -32.6, -6.6)	occhi (48.3, -32.4, -6.6)
+119.9	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	AriaVicina/@MultiMeshInstance3D@13, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+122.02	lultimo tubo 29 s lei al minimo a 146 m pre	SPARISCE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (48.3, -32.6, -6.6)	occhi (48.3, -32.4, -6.6)
+122.4	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+122.93	lultimo tubo 29 s lei al minimo a 146 m pre	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (48.3, -32.6, -6.6)	occhi (48.3, -32.4, -6.6)
+123.0	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	AriaVicina/@MultiMeshInstance3D@13, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+125.53	lultimo tubo 29 s lei al minimo a 146 m pre	SPARISCE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (48.3, -32.6, -6.6)	occhi (48.3, -32.4, -6.6)
+125.5	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+126.45	lultimo tubo 29 s lei al minimo a 146 m pre	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (48.3, -32.6, -6.6)	occhi (48.3, -32.4, -6.6)
+126.6	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	AriaVicina/@MultiMeshInstance3D@13, Skeleton3D/Medusa, Skeleton3D/Medusa_Bordo, Skeleton3D/Medusa_Capelli, Skeleton3D/Medusa_Ciocche, Skeleton3D/Medusa_Cornea, Skeleton3D/Medusa_Interno, Skeleton3D/Medusa_Mani, Skeleton3D/Medusa_Occhio, Skeleton3D/Medusa_Palpebre, Skeleton3D/Medusa_Tentacoli
+127.1	VICINI	lultimo tubo 29 s lei al minimo a 146 m pre	AriaVicina/@MultiMeshInstance3D@13
+128.0	il baracchino stampa la foto	INIZIA
+129.2	VICINI	il baracchino stampa la foto	
+129.58	il baracchino stampa la foto	SPARISCE	SalaPrincipale/SalaTorre/SalaInseguimento/BaracchinoFoto/FotoStampata	a 1.1 m	larga 0.15 m	in (42.6, -32.7, -5.1)	occhi (43.7, -32.4, -5.4)
+129.6	la foto si prende con E	INIZIA
+130.9	la foto si prende con E	(43.7, -34.0, -5.4)	comandi		in mano		E · Spazio · clic · A · B per continuare	001_la_foto_si_prende_con_E
+132.6	e la si guarda	INIZIA
+132.6	la grata cala e lei si affaccia dal pozzo 437	INIZIA
+132.98	la grata cala e lei si affaccia dal pozzo 437	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (43.5, -32.5, -5.3)	occhi (43.6, -32.4, -5.4)
+133.3	VICINI	la grata cala e lei si affaccia dal pozzo 437	AriaVicina/@MultiMeshInstance3D@13
+133.4	la grata cala e lei si affaccia dal pozzo 437	(43.6, -34.0, -5.4)	fermo		in mano			002_la_grata_cala_e_lei_si_affaccia_dal_pozzo_437
+135.58	la grata cala e lei si affaccia dal pozzo 437	SPARISCE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (43.5, -32.5, -5.3)	occhi (43.6, -32.4, -5.4)
+135.9	VICINI	la grata cala e lei si affaccia dal pozzo 437	
+135.9	la grata cala e lei si affaccia dal pozzo 437	(43.6, -34.0, -5.4)	fermo		in mano			003_la_grata_cala_e_lei_si_affaccia_dal_pozzo_437
+136.50	la grata cala e lei si affaccia dal pozzo 437	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (43.6, -32.5, -5.4)	occhi (43.6, -32.4, -5.4)
+136.9	VICINI	la grata cala e lei si affaccia dal pozzo 437	AriaVicina/@MultiMeshInstance3D@13
+137.9	tornano i comandi	INIZIA
+138.4	tornano i comandi	(43.4, -34.0, -4.0)	comandi		in mano			004_tornano_i_comandi
+139.5	VICINI	tornano i comandi	
+140.02	tornano i comandi	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (43.1, -29.2, -3.4)	occhi (43.2, -29.0, -3.5)
+140.5	VICINI	tornano i comandi	AriaVicina/@MultiMeshInstance3D@13
+140.6	su per la scaletta 424 -300 -34	INIZIA
+140.6	il tunnel ce	INIZIA
+141.0	il tunnel ce	(41.8, -29.9, -4.2)	comandi		in mano			005_il_tunnel_ce
+142.1	VICINI	il tunnel ce	NebbiaViola/Nebbia
+142.3	oltre la porta del bacino	INIZIA
+143.42	oltre la porta del bacino	COMPARE	SalaPrincipale/SalaSottomarino/MareFuori/Tiranti	a 6.1 m	larga 154.44 m	in (0.3, -17.1, 56.8)	occhi (38.0, -28.4, 1.6)
+143.42	oltre la porta del bacino	COMPARE	SalaPrincipale/SalaSottomarino/MareFuori/Riflesso_33	a 25.0 m	larga 36.38 m	in (30.5, -30.2, 42.4)	occhi (38.0, -28.4, 1.6)
+143.5	oltre la porta del bacino	(38.0, -30.0, 1.9)	comandi		in mano			006_oltre_la_porta_del_bacino
+143.53	oltre la porta del bacino	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (38.0, -28.6, 2.3)	occhi (38.0, -28.4, 2.2)
+143.6	VICINI	oltre la porta del bacino	AriaVicina/@MultiMeshInstance3D@13, MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+144.7	VICINI	oltre la porta del bacino	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+146.0	oltre la porta del bacino	(38.0, -30.0, 16.5)	comandi		in mano			007_oltre_la_porta_del_bacino
+148.5	oltre la porta del bacino	(37.7, -30.0, 31.1)	comandi		in mano			008_oltre_la_porta_del_bacino
+151.0	oltre la porta del bacino	(33.8, -30.0, 45.1)	comandi		in mano			009_oltre_la_porta_del_bacino
+153.5	oltre la porta del bacino	(32.8, -29.3, 58.4)	comandi		in mano			010_oltre_la_porta_del_bacino
+156.1	oltre la porta del bacino	(29.5, -30.0, 62.8)	comandi		in mano			011_oltre_la_porta_del_bacino
+158.6	oltre la porta del bacino	(27.3, -30.0, 68.4)	comandi		in mano			012_oltre_la_porta_del_bacino
+161.1	oltre la porta del bacino	(28.0, -30.0, 83.0)	comandi		in mano			013_oltre_la_porta_del_bacino
+161.2	VICINI	oltre la porta del bacino	NebbiaViola/Nebbia
+163.6	oltre la porta del bacino	(28.0, -30.0, 97.6)	comandi		in mano			014_oltre_la_porta_del_bacino
+166.1	oltre la porta del bacino	(27.2, -30.0, 112.0)	comandi		in mano			015_oltre_la_porta_del_bacino
+168.6	oltre la porta del bacino	(26.4, -30.2, 119.5)	comandi		in mano			016_oltre_la_porta_del_bacino
+171.2	oltre la porta del bacino	(23.1, -28.9, 125.6)	comandi		in mano			017_oltre_la_porta_del_bacino
+173.7	oltre la porta del bacino	(13.1, -30.0, 127.4)	comandi		in mano			018_oltre_la_porta_del_bacino
+174.1	VICINI	oltre la porta del bacino	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+176.2	oltre la porta del bacino	(4.4, -30.0, 122.6)	comandi		in mano			019_oltre_la_porta_del_bacino
+178.7	oltre la porta del bacino	(-1.9, -30.0, 109.8)	comandi		in mano			020_oltre_la_porta_del_bacino
+181.2	oltre la porta del bacino	(-2.0, -30.0, 95.2)	comandi		in mano			021_oltre_la_porta_del_bacino
+183.7	oltre la porta del bacino	(-2.0, -30.0, 80.6)	comandi		in mano			022_oltre_la_porta_del_bacino
+186.3	oltre la porta del bacino	(-0.4, -30.0, 68.7)	comandi		in mano			023_oltre_la_porta_del_bacino
+188.6	VICINI	oltre la porta del bacino	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia, Stazione/Fascia, Stazione/FasciaNera, Stazione/PlafonieraCollo
+188.8	oltre la porta del bacino	(-0.6, -30.0, 65.6)	comandi		in mano			024_oltre_la_porta_del_bacino
+189.1	VICINI	oltre la porta del bacino	GrataStazione/Sbarre, MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia, Stazione/Fascia, Stazione/FasciaNera
+189.6	VICINI	oltre la porta del bacino	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+191.1	carponi nella stazione e la grata cala silenzi	INIZIA
+191.3	carponi nella stazione e la grata cala silenzi	(-2.1, -30.0, 64.9)	comandi		in mano			025_carponi_nella_stazione_e_la_grata_cala_silenzi
+192.6	davanti al quadro dellappello	INIZIA
+192.7	linterruttore risponde a E le lucine	INIZIA
+193.8	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			026_linterruttore_risponde_a_E_le_lucine
+196.3	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			027_linterruttore_risponde_a_E_le_lucine
+198.8	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			028_linterruttore_risponde_a_E_le_lucine
+201.4	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			029_linterruttore_risponde_a_E_le_lucine
+203.9	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			030_linterruttore_risponde_a_E_le_lucine
+206.4	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			031_linterruttore_risponde_a_E_le_lucine
+208.9	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			032_linterruttore_risponde_a_E_le_lucine
+211.4	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			033_linterruttore_risponde_a_E_le_lucine
+213.9	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			034_linterruttore_risponde_a_E_le_lucine
+216.5	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			035_linterruttore_risponde_a_E_le_lucine
+219.0	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			036_linterruttore_risponde_a_E_le_lucine
+221.5	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			037_linterruttore_risponde_a_E_le_lucine
+224.0	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			038_linterruttore_risponde_a_E_le_lucine
+226.5	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			039_linterruttore_risponde_a_E_le_lucine
+229.0	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			040_linterruttore_risponde_a_E_le_lucine
+231.6	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			041_linterruttore_risponde_a_E_le_lucine
+234.1	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			042_linterruttore_risponde_a_E_le_lucine
+236.6	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			043_linterruttore_risponde_a_E_le_lucine
+239.1	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			044_linterruttore_risponde_a_E_le_lucine
+241.6	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			045_linterruttore_risponde_a_E_le_lucine
+244.1	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			046_linterruttore_risponde_a_E_le_lucine
+246.7	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			047_linterruttore_risponde_a_E_le_lucine
+249.2	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			048_linterruttore_risponde_a_E_le_lucine
+251.7	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			049_linterruttore_risponde_a_E_le_lucine
+254.2	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			050_linterruttore_risponde_a_E_le_lucine
+256.7	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			051_linterruttore_risponde_a_E_le_lucine
+259.2	linterruttore risponde a E le lucine	(-2.0, -30.0, 60.4)	comandi		in mano			052_linterruttore_risponde_a_E_le_lucine
+260.6	lei disegna sul vetro e la porta si apre guarda	INIZIA
+261.8	lei disegna sul vetro e la porta si apre guarda	(-2.0, -30.0, 60.4)	comandi		in mano			053_lei_disegna_sul_vetro_e_la_porta_si_apre_guarda
+264.0	VICINI	lei disegna sul vetro e la porta si apre guarda	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia, PortaStazione/Anta
+264.3	lei disegna sul vetro e la porta si apre guarda	(-1.9, -30.0, 56.9)	comandi		in mano			054_lei_disegna_sul_vetro_e_la_porta_si_apre_guarda
+264.5	VICINI	lei disegna sul vetro e la porta si apre guarda	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia, Skeleton3D/Medusa
+265.1	VICINI	lei disegna sul vetro e la porta si apre guarda	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+265.2	fuori dalla porta della stazione	INIZIA
+265.2	e ti cancella cancella	INIZIA
+266.8	e ti cancella cancella	(2.2, -30.0, 54.6)	comandi		in mano			055_e_ti_cancella_cancella
+269.3	e ti cancella cancella	(-1.5, -30.0, 41.0)	comandi		in mano			056_e_ti_cancella_cancella
+271.8	e ti cancella cancella	(-2.0, -30.0, 26.4)	comandi		in mano			057_e_ti_cancella_cancella
+274.3	e ti cancella cancella	(-1.2, -30.0, 17.5)	comandi		in mano			058_e_ti_cancella_cancella
+276.9	e ti cancella cancella	(2.5, -29.9, 16.8)	comandi		in mano			059_e_ti_cancella_cancella
+279.4	e ti cancella cancella	(3.7, -29.3, 9.1)	comandi		in mano			060_e_ti_cancella_cancella
+279.58	e ti cancella cancella	SPARISCE	SalaPrincipale/SalaSottomarino/MareFuori/Riflesso_222	a 25.1 m	larga 24.37 m	in (4.6, -30.2, 42.6)	occhi (3.8, -28.6, 8.400001)
+280.0	VICINI	e ti cancella cancella	NebbiaViola/Nebbia
+281.9	e ti cancella cancella	(8.0, -30.0, 4.9)	comandi		in mano			061_e_ti_cancella_cancella
+284.4	e ti cancella cancella	(2.1, -30.0, -8.1)	comandi		in mano			062_e_ti_cancella_cancella
+285.85	e ti cancella cancella	SPARISCE	SalaPrincipale/SalaSottomarino/Miccia	a 9.2 m	larga 17.12 m	in (-20.3, -30.4, -6.7)	occhi (-4.9, -28.4, -12.7)
+286.9	e ti cancella cancella	(-5.5, -30.0, -12.8)	comandi		in mano			063_e_ti_cancella_cancella
+289.4	e ti cancella cancella	(-16.3, -30.0, -13.5)	comandi		in mano			064_e_ti_cancella_cancella
+292.0	e ti cancella cancella	(-28.2, -30.0, -5.7)	comandi		in mano			065_e_ti_cancella_cancella
+294.5	e ti cancella cancella	(-32.0, -30.0, 8.1)	comandi		in mano			066_e_ti_cancella_cancella
+297.0	e ti cancella cancella	(-32.0, -30.0, 22.7)	comandi		in mano			067_e_ti_cancella_cancella
+299.5	e ti cancella cancella	(-27.4, -29.8, 27.6)	comandi		in mano			068_e_ti_cancella_cancella
+302.0	e ti cancella cancella	(-26.3, -29.4, 36.8)	comandi		in mano			069_e_ti_cancella_cancella
+304.5	e ti cancella cancella	(-22.4, -30.0, 40.7)	comandi		in mano			070_e_ti_cancella_cancella
+307.1	e ti cancella cancella	(-26.8, -30.0, 54.6)	comandi		in mano			071_e_ti_cancella_cancella
+307.80	e ti cancella cancella	COMPARE	SalaPrincipale/SalaSottomarino/MareFuori/Riflesso_393	a 25.1 m	larga 62.18 m	in (-42.0, -30.2, 106.6)	occhi (-26.8, -28.4, 59.0)
+307.9	VICINI	e ti cancella cancella	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+309.6	e ti cancella cancella	(-23.6, -30.0, 68.7)	comandi		in mano			072_e_ti_cancella_cancella
+312.1	e ti cancella cancella	(-22.0, -30.0, 83.1)	comandi		in mano			073_e_ti_cancella_cancella
+314.6	e ti cancella cancella	(-22.0, -30.0, 97.7)	comandi		in mano			074_e_ti_cancella_cancella
+317.1	e ti cancella cancella	(-22.5, -30.0, 112.2)	comandi		in mano			075_e_ti_cancella_cancella
+318.3	VICINI	e ti cancella cancella	Galleria_425/@MeshInstance3D@3228, Galleria_425/Fascia, MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+319.6	e ti cancella cancella	(-22.4, -30.0, 117.7)	comandi		in mano			076_e_ti_cancella_cancella
+320.9	VICINI	e ti cancella cancella	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+322.2	e ti cancella cancella	(-23.7, -30.0, 121.1)	comandi		in mano			077_e_ti_cancella_cancella
+322.9	VICINI	e ti cancella cancella	MareFuori/Cupola, MareFuori/Neve
+324.0	VICINI	e ti cancella cancella	Galleria_425/@MeshInstance3D@3234, MareFuori/Cupola, MareFuori/Neve
+324.7	e ti cancella cancella	(-26.5, -30.0, 124.3)	comandi		in mano			078_e_ti_cancella_cancella
+325.0	VICINI	e ti cancella cancella	MareFuori/Cupola, MareFuori/Neve
+327.2	e ti cancella cancella	(-29.9, -30.0, 127.0)	comandi		in mano			079_e_ti_cancella_cancella
+327.6	VICINI	e ti cancella cancella	Galleria_425/@MeshInstance3D@3236, MareFuori/Cupola, MareFuori/Neve
+328.1	VICINI	e ti cancella cancella	MareFuori/Cupola, MareFuori/Neve
+329.7	e ti cancella cancella	(-33.7, -30.0, 128.9)	comandi		in mano			080_e_ti_cancella_cancella
+332.2	VICINI	e ti cancella cancella	Galleria_425/@MeshInstance3D@3230, Galleria_425/@MeshInstance3D@3231, MareFuori/Cupola, MareFuori/Neve
+332.2	e ti cancella cancella	(-37.4, -30.0, 129.3)	comandi		in mano			081_e_ti_cancella_cancella
+332.7	VICINI	e ti cancella cancella	Galleria_425/@MeshInstance3D@3230, Galleria_425/@MeshInstance3D@3231, MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+333.3	VICINI	e ti cancella cancella	MareFuori/Cupola, MareFuori/Neve, NebbiaViola/Nebbia
+334.7	e ti cancella cancella	(-47.5, -30.0, 127.2)	comandi		in mano			082_e_ti_cancella_cancella
+337.3	e ti cancella cancella	(-58.9, -30.0, 118.6)	comandi		in mano			083_e_ti_cancella_cancella
+339.8	e ti cancella cancella	(-59.4, -29.0, 107.5)	comandi		in mano			084_e_ti_cancella_cancella
+342.3	e ti cancella cancella	(-57.1, -30.2, 102.9)	comandi		in mano			085_e_ti_cancella_cancella
+343.0	e ti cancella cancella	(-57.0, -29.2, 100.5)	comandi		in mano			086_e_ti_cancella_cancella
+343.4	e ti cancella cancella	(-56.9, -29.1, 98.1)	comandi		in mano			087_e_ti_cancella_cancella
+343.9	e ti cancella cancella	(-56.8, -30.2, 96.8)	comandi		in mano			088_e_ti_cancella_cancella
+344.3	e ti cancella cancella	(-56.9, -30.2, 97.9)	comandi		in mano			089_e_ti_cancella_cancella
+344.7	e ti cancella cancella	(-56.8, -29.5, 95.9)	comandi		in mano			090_e_ti_cancella_cancella
+345.1	e ti cancella cancella	(-56.6, -28.9, 93.5)	comandi		in mano			091_e_ti_cancella_cancella
+345.5	e ti cancella cancella	(-56.5, -30.0, 91.4)	comandi		in mano			092_e_ti_cancella_cancella
+345.9	e ti cancella cancella	(-57.2, -30.0, 91.3)	comandi		in mano			093_e_ti_cancella_cancella
+348.5	e ti cancella cancella	(-52.0, -30.0, 84.6)	comandi		in mano			094_e_ti_cancella_cancella
+351.0	e ti cancella cancella	(-49.9, -30.0, 75.6)	comandi		in mano			095_e_ti_cancella_cancella
+353.27	e ti cancella cancella	COMPARE	SalaPrincipale/SalaSottomarino/MareEntra/Marea	a 2.0 m	larga 82.52 m	in (-54.5, -30.4, 62.3)	occhi (-47.2, -28.4, 62.8)
+353.5	e ti cancella cancella	(-47.4, -30.0, 61.6)	comandi		in mano			096_e_ti_cancella_cancella
+356.0	e ti cancella cancella	(-52.0, -30.0, 47.7)	comandi		in mano			097_e_ti_cancella_cancella
+357.0	VICINI	e ti cancella cancella	NebbiaViola/Nebbia
+358.0	e ti cancella cancella	(-52.0, -30.0, 35.9)	comandi		in mano			098_e_ti_cancella_cancella
+359.2	e ti cancella cancella	(-52.0, -30.0, 29.0)	comandi		in mano			099_e_ti_cancella_cancella
+359.2	in fondo al tunnel in 72 s  cariche 3 res	INIZIA
+360.4	in fondo al tunnel in 72 s  cariche 3 res	(-55.1, -30.9, 28.3)	comandi		in mano			100_in_fondo_al_tunnel_in_72_s__cariche_3_res
+361.6	in fondo al tunnel in 72 s  cariche 3 res	(-57.5, -30.9, 28.2)	comandi		in mano			101_in_fondo_al_tunnel_in_72_s__cariche_3_res
+362.8	in fondo al tunnel in 72 s  cariche 3 res	(-59.9, -30.8, 28.0)	comandi		in mano			102_in_fondo_al_tunnel_in_72_s__cariche_3_res
+363.8	a guado allaltra banchina -625 -300 279	INIZIA
+364.0	a guado allaltra banchina -625 -300 279	(-62.8, -30.0, 27.4)	comandi		in mano			103_a_guado_allaltra_banchina_-625_-300_279
+365.2	a guado allaltra banchina -625 -300 279	(-62.8, -27.7, 24.4)	comandi		in mano			104_a_guado_allaltra_banchina_-625_-300_279
+365.8	su per la scala -628 -270 228 lei a 80	INIZIA
+366.4	su per la scala -628 -270 228 lei a 80	(-61.0, -27.0, 22.4)	comandi		in mano			105_su_per_la_scala_-628_-270_228_lei_a_80
+367.1	sul pontile -587 -270 224 lei a 80 m	INIZIA
+367.3	VICINI	sul pontile -587 -270 224 lei a 80 m	NebbiaViola/Nebbia, Telaio/@MultiMeshInstance3D@2591, Telaio/Rivetti, Telaio/TelaioPortello
+367.5	sulla soglia -574 -270 224 lei a 80 m	INIZIA
+367.6	sulla soglia -574 -270 224 lei a 80 m	(-57.2, -27.0, 22.2)	comandi		in mano		[E]  Chiudi	106_sulla_soglia_-574_-270_224_lei_a_80_m
+367.9	VICINI	sulla soglia -574 -270 224 lei a 80 m	NebbiaViola/Nebbia
+367.9	nella camera stagna -570 -270 213 lei a	INIZIA
+368.0	il portello risponde a E	INIZIA
+368.8	il portello risponde a E	(-57.0, -27.0, 19.8)	fermo		in mano			107_il_portello_risponde_a_E
+368.9	VICINI	il portello risponde a E	Battente/Lastra, NebbiaViola/Nebbia, PortelloPerno/Rivetti
+370.0	il portello risponde a E	(-57.0, -27.0, 19.8)	fermo		in mano			108_il_portello_risponde_a_E
+370.4	VICINI	il portello risponde a E	NebbiaViola/Nebbia
+370.6	il volantino gira e lei sbatte sulloblo	INIZIA
+371.0	VICINI	il volantino gira e lei sbatte sulloblo	
+371.2	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		in mano			109_il_volantino_gira_e_lei_sbatte_sulloblo
+372.4	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		in mano			110_il_volantino_gira_e_lei_sbatte_sulloblo
+373.5	VICINI	il volantino gira e lei sbatte sulloblo	Skeleton3D/Medusa_Tentacoli
+373.6	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		in mano			111_il_volantino_gira_e_lei_sbatte_sulloblo
+374.6	VICINI	il volantino gira e lei sbatte sulloblo	
+374.8	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		in mano			112_il_volantino_gira_e_lei_sbatte_sulloblo
+376.0	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		in mano			113_il_volantino_gira_e_lei_sbatte_sulloblo
+377.2	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		in mano			114_il_volantino_gira_e_lei_sbatte_sulloblo
+378.4	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			115_il_volantino_gira_e_lei_sbatte_sulloblo
+379.6	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			116_il_volantino_gira_e_lei_sbatte_sulloblo
+380.8	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			117_il_volantino_gira_e_lei_sbatte_sulloblo
+382.0	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			118_il_volantino_gira_e_lei_sbatte_sulloblo
+383.2	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			119_il_volantino_gira_e_lei_sbatte_sulloblo
+384.4	VICINI	il volantino gira e lei sbatte sulloblo	Skeleton3D/cubo_calmo
+385.7	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			120_il_volantino_gira_e_lei_sbatte_sulloblo
+388.2	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			121_il_volantino_gira_e_lei_sbatte_sulloblo
+390.8	il volantino gira e lei sbatte sulloblo	(-57.0, -27.0, 19.8)	fermo		via			122_il_volantino_gira_e_lei_sbatte_sulloblo
+390.8	il finale arriva in fondo in 20 s schianto	INIZIA
+390.8	i bambini ti aspettano e quello col cubo ti dà	INIZIA
+391.1	VICINI	i bambini ti aspettano e quello col cubo ti dà	
+393.3	i bambini ti aspettano e quello col cubo ti dà	(-57.0, -27.0, 19.8)	fermo		via		FINE DEL CAPITOLO 1	123_i_bambini_ti_aspettano_e_quello_col_cubo_ti_dà
+395.8	i bambini ti aspettano e quello col cubo ti dà	(-57.0, -27.0, 19.8)	fermo		via		FINE DEL CAPITOLO 1	124_i_bambini_ti_aspettano_e_quello_col_cubo_ti_dà
+398.3	i bambini ti aspettano e quello col cubo ti dà	(-57.0, -27.0, 19.8)	fermo		via		FINE DEL CAPITOLO 1	125_i_bambini_ti_aspettano_e_quello_col_cubo_ti_dà
+400.3	dopo la scritta ce il riepilogo	INIZIA
+400.8	dopo la scritta ce il riepilogo	(-57.0, -27.0, 19.8)	fermo		via		Polaroid trovate: 0 su 16 / Tempo: 24:33 / Morti: 0	126_dopo_la_scritta_ce_il_riepilogo
+403.3	dopo la scritta ce il riepilogo	(-57.0, -27.0, 19.8)	fermo		via		Polaroid trovate: 0 su 16 / Tempo: 24:33 / Morti: 0	127_dopo_la_scritta_ce_il_riepilogo
+405.18	dopo la scritta ce il riepilogo	NERO	SalaPrincipale/SalaSottomarino/@CanvasLayer@4020/@ColorRect@4019	durato 14.3 s
+405.77	dopo la scritta ce il riepilogo	NERO	velo	durato 0.6 s
+405.9	dopo la scritta ce il riepilogo	(0.0, 0.0, 0.0)	fermo		-		Capitolo 1 · demo 0.9.0	128_dopo_la_scritta_ce_il_riepilogo
+408.4	dopo la scritta ce il riepilogo	(0.0, 0.0, 0.0)	fermo		-		Capitolo 1 · demo 0.9.0	129_dopo_la_scritta_ce_il_riepilogo
+408.4	e con un tasto si torna al titolo resscenes	INIZIA
+408.4	il titolo si vede	INIZIA
+408.4	sul disco cè il salvataggio SalaSottomarinoCh	INIZIA
+CONTO	18	COMPARE Nave/AriaVicina
+CONTO	9	COMPARE SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G1
+CONTO	3	SPARISCE SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/corpo_giocatore/ScheletroCorpo/Skeleton3D
+CONTO	6	SPARISCE SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra/SagomaLancia
+CONTO	2	COMPARE SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/AnelloMare
+CONTO	2	COMPARE SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2
+CONTO	3	SPARISCE SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G2/AnelloMare
+CONTO	4	COMPARE SalaPrincipale/SalaTorre/SalaInseguimento/Serpentone/G4
+CONTO	3	SPARISCE Nave/AriaVicina
+CONTO	1	SPARISCE SalaPrincipale/SalaTorre/SalaInseguimento/BaracchinoFoto
+CONTO	3	COMPARE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	1	SPARISCE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	1	SPARISCE SalaPrincipale/SalaSottomarino
+CONTO	1	COMPARE SalaPrincipale/SalaSottomarino/MareEntra
