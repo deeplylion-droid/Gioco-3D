@@ -3,7 +3,7 @@
 shader_type fog;
 
 uniform sampler3D rumore : filter_linear, repeat_enable;
-uniform float densita = 1.4;
+uniform float densita = 3.0;
 uniform vec3 colore : source_color = vec3(0.46, 0.50, 0.55);
 
 void fog() {

@@ -31,12 +31,13 @@ extends Node3D
 @export var portata_emergenza := 4.2
 ## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
 ## come allora (30 dicembre).
-@export var energia_emergenza_regia := 8.0
+@export var energia_emergenza_regia := 5.5
 @export var portata_emergenza_regia := 7.5
 ## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
-@export var nebbia_emergenza_regia := 1.8
-## Il neon del corridoio, fra pareti chiare: più basso ancora, che resti il rosso.
-@export var energia_neon_corridoio := 2.8
+@export var nebbia_emergenza_regia := 1.2
+## Il neon del corridoio, fra pareti chiare: la lampada tonda per i muri, bassa e corta, e il cerchio che fa a terra.
+@export var energia_neon_corridoio := 0.8
+@export var energia_cerchio_neon := 0.8
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
@@ -79,6 +80,7 @@ func _prepara() -> void:
 	RegiaLuce.attiva_cambiata.connect(_portata_rosse)
 	_portata_rosse(RegiaLuce.attiva)
 	_libera_luci_dalle_plafoniere()
+	_cerchio_del_neon()
 	_luce_dalla_porta()
 	_pozze_nello_shader()
 	for stanza in _ambienti.get_children():
@@ -104,7 +106,7 @@ func _luce_dalla_porta() -> void:
 		return
 	var box := porta.global_transform * porta.get_aabb()
 	var da := Vector3(box.get_center().x, box.position.y + 1.72, box.position.z - 0.12)
-	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 1.1,
+	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 0.75,
 			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 1.5})
 	_dalla_porta.name = "LuceDallaPorta"
 	KitInterni.ombra_da_vicino(_dalla_porta)
@@ -112,6 +114,42 @@ func _luce_dalla_porta() -> void:
 	_dalla_porta.visible = RegiaLuce.attiva
 	if int(Grafica.valori["ombre"]) <= 0:
 		_dalla_porta.light_energy *= 0.75     # (al basso va senza sbarre: passa più luce)
+
+
+## Sotto il neon del corridoio resta acceso il cerchio a terra. (Con la sola lampada tonda i muri chiari, a un metro, erano la cosa più
+## chiara di tutto l'inizio.) La tonda non fa più ombra, il cerchio sì: le ombre da rifare sono quelle di prima.
+func _cerchio_del_neon() -> void:
+	for n in _ambienti.find_children("neon_corridoio_*", "Neon", true, false):
+		var luci: Array[Light3D] = []
+		var energie: Array[float] = []
+		luci.assign(n.get(&"_luci"))
+		energie.assign(n.get(&"_energie"))
+		if luci.is_empty():
+			continue
+		var tonda := luci[0]
+		tonda.shadow_enabled = false
+		tonda.set_meta(&"grafica_ombra_originale", false)
+		if tonda is OmniLight3D:
+			(tonda as OmniLight3D).omni_range = 3.6
+		var giu := SpotLight3D.new()
+		giu.name = "CerchioATerra"
+		giu.light_color = colore_neon
+		giu.light_energy = energia_cerchio_neon
+		giu.spot_range = 5.0
+		giu.spot_angle = 42.0
+		giu.spot_attenuation = 0.8
+		giu.spot_angle_attenuation = 1.2
+		giu.light_volumetric_fog_energy = 0.8
+		giu.shadow_enabled = true
+		giu.shadow_blur = 1.5
+		RegiaLuce.ruolo(giu, &"chiave")
+		tonda.get_parent().add_child(giu)
+		giu.global_transform = Transform3D(Basis.looking_at(Vector3.DOWN, Vector3.FORWARD), tonda.global_position)
+		KitInterni.ombra_da_vicino(giu)
+		luci.append(giu)
+		energie.append(energia_cerchio_neon)
+		n.set(&"_luci", luci)
+		n.set(&"_energie", energie)
 
 
 func _nel_corridoio(n: Node) -> bool:
