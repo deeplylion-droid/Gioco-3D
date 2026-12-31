@@ -1466,3 +1466,11 @@ Alla ripartenza, nell'ordine:
 - **Da proporre all'autore**: la manopola della stazione è quasi nera, si trova solo dal «[E] Gira» (il quadro sopra invece si vede bene). Una lucina accanto?
 - **La macchina è ripartita da sola alle 11:16**: niente di perso (rimontata la copia di prova con `squadra.sh monta misto`).
 - Commit dell'unione pronto e non spinto: a5d7eacbda (albero uguale alla candidata 1fde175ccb).
+- **Puntone alla bocca del serpente** (torre_A_travi, 38,17 -17,67 -16,78): misurato, la sua punta tagliata in sbieco poggia sul fianco del tubo (scarto 0-7 mm). Non è un difetto: tolto dall'elenco.
+- **12:25 UTC**: build di main (52959890183) esportata tutta (exe 2.030.824.408 byte); fermato solo il lavoro `release` finché non finisce il primo avvio di 52953785187. Torre (3 morti), tunnel, inseguimento e fiume del gioco esportato: tutti arrivati, morti, ripartiti, 0 errori di script. Per farla uscire: `gh api -X POST .../actions/runs/52959890183/rerun-failed-jobs`.
+
+### 31 dicembre, 13:28 UTC — **Release v0.9.1 uscita** (13:27)
+- https://github.com/deeplylion-droid/Gioco-3D/releases/tag/v0.9.1 : exe unico 2.030.824.408 byte, zip Windows 1,30 GB, Linux 1,29. `main` = a5d7eacbda, run 52959890183 (secondo tentativo solo del lavoro `release`).
+- **Gioco esportato finale** (52953785187): torre con tre morti, tunnel, inseguimento, fiume tutti verdi; primo avvio arrivato (766 s), qualità automatica «medio», morto, ripartito, 263 fotogrammi su 300 quando l'ho fermato io (108 minuti: la macchina di GitHub era circa due volte più lenta di quella della 0.9.0, swap pieno a 30,7 GB in tutte e due). Nessun errore di script.
+- **Da chiudere**: al primo avvio i fotogrammi costavano quasi il doppio della 0.9.0 (3,5 s contro 1,8 su llvmpipe). Quasi di sicuro è la macchina (torre uguale, la compilazione era lenta uguale), ma lo misuro qui sulla stessa macchina: `_misura_inizio.gd` nelle copie `misto` e `v090`, esito in `/home/user/wt/note/091/misura_inizio.log`.
+- Guida aggiornata alla 0.9.1 (artefatto 6ALFXLJo5GDHikpPshp2zQ, versione 1798723730-6585).
