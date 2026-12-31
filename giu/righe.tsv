@@ -1,0 +1,53 @@
+0.0	risveglio	INIZIA
+1.5	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+2.1	VICINI	risveglio	Bava/@MeshInstance3D@1308, Skeleton3D/MostroSqualo_corpo
+2.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+3.6	VICINI	risveglio	
+4.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+5.7	VICINI	risveglio	Bava/@MeshInstance3D@1308, Skeleton3D/MostroSqualo_corpo
+6.7	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+7.2	VICINI	risveglio	Bava/@MeshInstance3D@1308, Skeleton3D/MostroSqualo_corpo
+8.3	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+9.8	VICINI	risveglio	
+17.3	corridoio	INIZIA
+20.4	spogliatoi	INIZIA
+22.7	VICINI	spogliatoi	Stanzino/porta_stanzino
+23.2	VICINI	spogliatoi	
+23.2	stanzino	INIZIA
+24.8	lavapiedi	INIZIA
+27.4	VICINI	lavapiedi	AcquaLavapiedi/Surface
+29.4	VICINI	lavapiedi	
+30.6	tornello	INIZIA
+31.0	VICINI	tornello	Spogliatoi/finestra_gabbiotto, Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+31.5	VICINI	tornello	Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+31.9	saracinesca	INIZIA
+32.0	VICINI	saracinesca	
+39.8	VICINI	saracinesca	Architettura/sala_porta_stagna, NebbiaViola/Nebbia
+41.1	sala ingresso	INIZIA
+41.8	VICINI	sala ingresso	NebbiaViola/Nebbia
+53.7	VICINI	sala ingresso	NebbiaViola/Nebbia, Piscina/sala_scaletta_e
+54.8	VICINI	sala ingresso	NebbiaViola/Nebbia
+66.4	piscina	INIZIA
+89.3	piscina vuota	INIZIA
+92.4	piscina vuota	(4.4, -2.0, 2.0)	comandi		in mano			001_piscina_vuota
+95.6	VICINI	piscina vuota	LucePortellone/Anello, NebbiaViola/Nebbia
+96.4	piscina vuota	(1.6, -1.9, 0.9)	comandi		in mano			002_piscina_vuota
+98.2	VICINI	piscina vuota	Interattivi/sala_portello_scarico, LucePortellone/Anello, NebbiaViola/Nebbia
+98.6	scala del pozzo	INIZIA
+98.7	VICINI	scala del pozzo	LucePortellone/Anello, NebbiaViola/Nebbia
+99.2	VICINI	scala del pozzo	Interattivi/sala_portello_scarico, LucePortellone/Anello, NebbiaViola/Nebbia
+100.5	scala del pozzo	(0.0, -5.1, 1.9)	comandi		in mano			003_scala_del_pozzo
+100.7	VICINI	scala del pozzo	LucePortellone/Anello, NebbiaViola/Nebbia
+101.3	VICINI	scala del pozzo	NebbiaViola/Nebbia
+102.1	camera delle onde e tunnel	INIZIA
+103.8	VICINI	camera delle onde e tunnel	
+104.5	camera delle onde e tunnel	(-0.3, -9.0, 9.400001)	comandi		in mano			004_camera_delle_onde_e_tunnel
+108.5	camera delle onde e tunnel	(-0.2, -9.0, 20.3)	comandi		in mano			005_camera_delle_onde_e_tunnel
+112.2	sala pompe	INIZIA
+112.5	sala pompe	(-0.4, -9.0, 33.0)	comandi		in mano			006_sala_pompe
+116.5	sala pompe	(0.0, -9.0, 41.9)	comandi		in mano			007_sala_pompe
+120.5	sala pompe	(-2.0, -8.900001, 35.4)	comandi		in mano			008_sala_pompe
+124.6	sala pompe	(-2.9, -9.0, 37.4)	comandi		in mano			009_sala_pompe
+126.6	VICINI	sala pompe	SalaPompe/TURBINA_1
+127.1	VICINI	sala pompe	
+128.6	sala pompe	(1.4, -9.0, 35.2)	comandi		in mano			010_sala_pompe

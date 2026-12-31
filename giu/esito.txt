@@ -1,0 +1,1 @@
+giu: esce 137 in 1048 s, 15.0 GB, 10 immagini, 0 errori di script

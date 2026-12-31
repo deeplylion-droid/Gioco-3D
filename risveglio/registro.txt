@@ -1,0 +1,2851 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+GPU PROFILE (total 563.569ms): 
+	-Frame Begin: 0.03599999845028ms
+	-Prepare Render Frame: 0.12849999964237ms
+	-Setup 3D Scene: 0.12150000035763ms
+	-Render Depth Pre-Pass: 0.08200000226498ms
+	-Process Pre Opaque Compositor Effects: 0.02150000073016ms
+	-Setup Shadows: 0.01799999922514ms
+	-Pre Opaque Render: 0.01549999974668ms
+	-Update Volumetric Fog: 0.01499999966472ms
+	-Render Opaque Pass: 0.04450000077486ms
+	-Process Post Opaque Compositor Effects: 0.01350000035018ms
+	-Process Post Sky Compositor Effects: 0.02250000089407ms
+	-Copy Depth Texture: 0.01649999991059ms
+	-Render 3D Transparent Pass: 0.0599999986589ms
+	-Resolve: 0.01850000023842ms
+	-Process Post Transparent Compositor Effects: 0.01600000075996ms
+	-TAA: 25.8859996795654ms
+	-Tonemap: 252.231994628906ms
+	-Cull 2D Lights: 0.04450000077486ms
+	-Cull CanvasItem Tree: 0.0734999999404ms
+	-Render CanvasItems: 0.14200000464916ms
+  [0.0 s] risveglio
+GPU PROFILE (total 0.209ms): 
+	-Frame Begin: 0.03624999895692ms
+	-Prepare Render Frame: 58.8863792419434ms
+	-Setup 3D Scene: 0.03037500008941ms
+	-Render Depth Pre-Pass: 0.02050000056624ms
+	-Render Opaque Pass: 0.01112500019372ms
+	-Render 3D Transparent Pass: 0.01499999966472ms
+	-TAA: 6.47149991989136ms
+	-Tonemap: 63.0579986572266ms
+	-Cull 2D Lights: 0.01112500019372ms
+	-Cull CanvasItem Tree: 0.0183749999851ms
+	-Render CanvasItems: 0.03550000116229ms
+GPU PROFILE (total 0.122ms): 
+	-Frame Begin: 0.03010869544485ms
+	-Prepare Render Frame: 0.09752173009126ms
+GPU PROFILE (total 0.12ms): 
+	-Frame Begin: 0.02769047873361ms
+	-Prepare Render Frame: 0.09354761668614ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 0.12ms): 
+	-Frame Begin: 0.02500000037253ms
+	-Prepare Render Frame: 0.08900000154972ms
+GPU PROFILE (total 97000.138ms): 
+	-Frame Begin: 0.54199999570847ms
+	-Prepare Render Frame: 36.7809982299805ms
+	-Render ReflectionProbes: 0.266999989748ms
+	-Render ReflectionProbe, Face 0: 0.08799999952316ms
+	-Update Visibility Dependencies: 0.38300001621246ms
+	-Cull 3D Scene: 0.51800000667572ms
+	-Render 3D Scene: 0.45700001716614ms
+	-Prepare 3D Scene: 0.55299997329712ms
+	-Setup 3D Scene: 1.37300002574921ms
+	-Update GPUParticles: 42.523998260498ms
+	-Render Depth Pre-Pass: 9252.505859375ms
+	-Process Pre Opaque Compositor Effects: 0.53299999237061ms
+	-Setup Shadows: 0.51899999380112ms
+	-Pre Opaque Render: 5.92400026321411ms
+	-Render 3D Cluster Elements: 25.810001373291ms
+	-Pack 3D Cluster Elements: 2.51400017738342ms
+	-Render Opaque Pass: 69937.59375ms
+	-Process Post Opaque Compositor Effects: 0.41799998283386ms
+	-Process Post Sky Compositor Effects: 0.58399999141693ms
+	-Copy Screen Texture: 0.43099996447563ms
+	-Copy Depth Texture: 0.50300002098083ms
+	-Process Pre Transparent Compositor Effects: 0.39800000190735ms
+	-Render 3D Transparent Pass: 11747.80859375ms
+	-Resolve: 0.46299999952316ms
+	-Process Post Transparent Compositor Effects: 73.0329971313477ms
+	-Render ReflectionProbe, Face 1: 0.06800000369549ms
+	-Render ReflectionProbe, Face 2: 0.02899999916553ms
+	-Render ReflectionProbe, Face 3: 0.10300000011921ms
+	-Render ReflectionProbe, Face 4: 0.08299999684095ms
+	-Render ReflectionProbe, Face 5: 0.08399999886751ms
+	-Render VoxelGI: 656.231018066406ms
+	-Setup Rendering 3D Material: 1.10000002384186ms
+	-Render 3D Material: 492.230987548828ms
+	-Update Occlusion Buffer: 0.07000000029802ms
+	-Cull DirectionalLight3D, Split 0: 0.05499999970198ms
+	-Cull DirectionalLight3D, Split 1: 0.09700000286102ms
+	-Cull DirectionalLight3D, Split 2: 0.05400000140071ms
+	-Cull DirectionalLight3D, Split 3: 0.06599999964237ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.30399999022484ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.27700001001358ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.33399999141693ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.54199999570847ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.30099999904633ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.28100001811981ms
+	-Cull SpotLight3D Shadow: 0.2790000140667ms
+	-Setup Sky: 0.42300000786781ms
+	-Render OmniLight Shadows: 2332.41796875ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 1973.57299804688ms
+	-Prepare Depth for SSAO/SSIL: 9.14299964904785ms
+	-Process SSAO: 143.753997802734ms
+	-Process SSIL: 66.0960006713867ms
+	-Process SSR: 95.6729965209961ms
+	-Update Volumetric Fog: 0.04300000146031ms
+	-Render FogVolumes: 2.53900003433228ms
+	-Render Fog: 77.5849990844727ms
+	-Filter Fog: 7.39599990844727ms
+	-Integrate Fog: 2.52999997138977ms
+SCATTO 001_risveglio in 417 s
+GPU PROFILE (total 97000.138ms): 
+	-Frame Begin: 0.54199999570847ms
+	-Prepare Render Frame: 36.7809982299805ms
+	-Render ReflectionProbes: 0.266999989748ms
+	-Render ReflectionProbe, Face 0: 0.08799999952316ms
+	-Update Visibility Dependencies: 0.38300001621246ms
+	-Cull 3D Scene: 0.51800000667572ms
+	-Render 3D Scene: 0.45700001716614ms
+	-Prepare 3D Scene: 0.55299997329712ms
+	-Setup 3D Scene: 1.37300002574921ms
+	-Update GPUParticles: 42.523998260498ms
+	-Render Depth Pre-Pass: 9252.505859375ms
+	-Process Pre Opaque Compositor Effects: 0.53299999237061ms
+	-Setup Shadows: 0.51899999380112ms
+	-Pre Opaque Render: 5.92400026321411ms
+	-Render 3D Cluster Elements: 25.810001373291ms
+	-Pack 3D Cluster Elements: 2.51400017738342ms
+	-Render Opaque Pass: 69937.59375ms
+	-Process Post Opaque Compositor Effects: 0.41799998283386ms
+	-Process Post Sky Compositor Effects: 0.58399999141693ms
+	-Copy Screen Texture: 0.43099996447563ms
+	-Copy Depth Texture: 0.50300002098083ms
+	-Process Pre Transparent Compositor Effects: 0.39800000190735ms
+	-Render 3D Transparent Pass: 11747.80859375ms
+	-Resolve: 0.46299999952316ms
+	-Process Post Transparent Compositor Effects: 73.0329971313477ms
+	-Render ReflectionProbe, Face 1: 0.06800000369549ms
+	-Render ReflectionProbe, Face 2: 0.02899999916553ms
+	-Render ReflectionProbe, Face 3: 0.10300000011921ms
+	-Render ReflectionProbe, Face 4: 0.08299999684095ms
+	-Render ReflectionProbe, Face 5: 0.08399999886751ms
+	-Render VoxelGI: 656.231018066406ms
+	-Setup Rendering 3D Material: 1.10000002384186ms
+	-Render 3D Material: 492.230987548828ms
+	-Update Occlusion Buffer: 0.07000000029802ms
+	-Cull DirectionalLight3D, Split 0: 0.05499999970198ms
+	-Cull DirectionalLight3D, Split 1: 0.09700000286102ms
+	-Cull DirectionalLight3D, Split 2: 0.05400000140071ms
+	-Cull DirectionalLight3D, Split 3: 0.06599999964237ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.30399999022484ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.27700001001358ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.33399999141693ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.54199999570847ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.30099999904633ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.28100001811981ms
+	-Cull SpotLight3D Shadow: 0.2790000140667ms
+	-Setup Sky: 0.42300000786781ms
+	-Render OmniLight Shadows: 2332.41796875ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 1973.57299804688ms
+	-Prepare Depth for SSAO/SSIL: 9.14299964904785ms
+	-Process SSAO: 143.753997802734ms
+	-Process SSIL: 66.0960006713867ms
+	-Process SSR: 95.6729965209961ms
+	-Update Volumetric Fog: 0.04300000146031ms
+	-Render FogVolumes: 2.53900003433228ms
+	-Render Fog: 77.5849990844727ms
+	-Filter Fog: 7.39599990844727ms
+	-Integrate Fog: 2.52999997138977ms
+GPU PROFILE (total 4348.33ms): 
+	-Frame Begin: 0.07500000298023ms
+	-Prepare Render Frame: 0.20900000631809ms
+	-Update GPUParticles: 0.19300000369549ms
+	-Render ReflectionProbes: 0.10100000351667ms
+	-Post-Process ReflectionProbe, Step 2: 15.9130001068115ms
+	-Render VoxelGI: 6.51700019836426ms
+	-Setup Rendering 3D Material: 0.91699999570847ms
+	-Render 3D Material: 71.2900009155273ms
+	-Update Occlusion Buffer: 0.03299999982119ms
+	-Update Visibility Dependencies: 0.06100000068545ms
+	-Cull 3D Scene: 0.07999999821186ms
+	-Cull DirectionalLight3D, Split 0: 0.05499999970198ms
+	-Cull DirectionalLight3D, Split 1: 0.04300000146031ms
+	-Cull DirectionalLight3D, Split 2: 0.05200000107288ms
+	-Cull DirectionalLight3D, Split 3: 0.03299999982119ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.21299999952316ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.19399999082088ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.16599999368191ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.1410000026226ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.15299999713898ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.22700001299381ms
+	-Cull SpotLight3D Shadow: 0.15000000596046ms
+	-Render 3D Scene: 0.06499999761581ms
+	-Prepare 3D Scene: 0.06599999964237ms
+	-Setup 3D Scene: 0.07400000095367ms
+	-Setup Sky: 0.06499999761581ms
+	-Render Depth Pre-Pass: 296.179992675781ms
+	-Process Pre Opaque Compositor Effects: 0.12399999797344ms
+	-Setup Shadows: 0.1140000000596ms
+	-Render OmniLight Shadows: 673.169982910156ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 325.625ms
+	-Prepare Depth for SSAO/SSIL: 7.0939998626709ms
+	-Process SSAO: 141.343002319336ms
+	-Process SSIL: 58.1339988708496ms
+	-Process SSR: 93.8430023193359ms
+	-Pre Opaque Render: 0.17599999904633ms
+	-Render 3D Cluster Elements: 8.55799961090088ms
+	-Pack 3D Cluster Elements: 0.30000001192093ms
+	-Update Volumetric Fog: 0.03400000184774ms
+	-Render FogVolumes: 2.3199999332428ms
+	-Render Fog: 50.5449981689453ms
+	-Filter Fog: 8.74199962615967ms
+	-Integrate Fog: 2.39299988746643ms
+	-Render Opaque Pass: 2423.40405273438ms
+	-Process Post Opaque Compositor Effects: 0.12200000137091ms
+	-Render Sky: 0.94900000095367ms
+	-Process Post Sky Compositor Effects: 0.12999999523163ms
+	-Copy Screen Texture: 0.097999997437ms
+	-Copy Depth Texture: 3.34100008010864ms
+	-Process Pre Transparent Compositor Effects: 0.12200000137091ms
+	-Render 3D Transparent Pass: 4.46600008010864ms
+	-Resolve: 0.09600000083447ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.06500005722046ms
+	-Process Post Transparent Compositor Effects: 0.10499999672174ms
+	-Tonemap: 13.1409997940063ms
+	-Depth of Field: 86.0139999389648ms
+	-SMAA: 26.0650005340576ms
+	-Cull 2D Lights: 0.10199999809265ms
+	-Cull CanvasItem Tree: 0.71799999475479ms
+	-Render CanvasItems: 13.4530000686646ms
+GPU PROFILE (total 0.7ms): 
+	-Frame Begin: 0.14420000314713ms
+	-Prepare Render Frame: 0.48819999694824ms
+	-Update GPUParticles: 0.14199999570847ms
+	-Render ReflectionProbes: 0.0727999985218ms
+	-Post-Process ReflectionProbe, Step 3: 1.30839996337891ms
+	-Render VoxelGI: 83.0640014648438ms
+	-Setup Rendering 3D Material: 0.20920000076294ms
+	-Render 3D Material: 15.7690002441406ms
+	-Post-Process ReflectionProbe, Step 4: 0.29779999256134ms
+	-Post-Process ReflectionProbe, Step 5: 0.1027999997139ms
+	-Post-Process ReflectionProbe, Step 6: 0.06200000047684ms
+	-Post-Process ReflectionProbe, Step 7: 0.04839999973774ms
+GPU PROFILE (total 0.601ms): 
+	-Frame Begin: 0.1695000231266ms
+	-Prepare Render Frame: 0.40325000882149ms
+	-Render ReflectionProbes: 0.06199999898672ms
+	-Update Visibility Dependencies: 0.04862499982119ms
+	-Cull 3D Scene: 0.04862499982119ms
+	-Render 3D Scene: 0.05562500283122ms
+	-Prepare 3D Scene: 0.05387499928474ms
+	-Setup 3D Scene: 0.06862499564886ms
+	-Render Depth Pre-Pass: 69.1653747558594ms
+	-Process Pre Opaque Compositor Effects: 0.04975000023842ms
+	-Setup Shadows: 0.04812499880791ms
+	-Pre Opaque Render: 0.0671250000596ms
+	-Render 3D Cluster Elements: 0.86512500047684ms
+	-Pack 3D Cluster Elements: 0.11812499910593ms
+	-Render Opaque Pass: 2869.06567382812ms
+	-Process Post Opaque Compositor Effects: 0.05599999800324ms
+	-Process Post Sky Compositor Effects: 0.04600000008941ms
+	-Copy Screen Texture: 0.0570000000298ms
+	-Copy Depth Texture: 0.05562500283122ms
+	-Process Pre Transparent Compositor Effects: 0.051124997437ms
+	-Render 3D Transparent Pass: 355.296478271484ms
+	-Resolve: 0.04487499967217ms
+	-Process Post Transparent Compositor Effects: 1.14687502384186ms
+	-Render ReflectionProbe, Face 1: 0.01062500011176ms
+	-Render ReflectionProbe, Face 2: 0.01112500019372ms
+	-Render ReflectionProbe, Face 3: 0.01362499967217ms
+	-Render ReflectionProbe, Face 5: 0.01212500035763ms
+	-Render VoxelGI: 32.3148765563965ms
+	-Setup Rendering 3D Material: 0.11712499707937ms
+	-Render 3D Material: 30.0631256103516ms
+	-Update GPUParticles: 0.01549999974668ms
+	-Post-Process ReflectionProbe, Step 1: 7.66662502288818ms
+	-Post-Process ReflectionProbe, Step 2: 1.62562501430511ms
+	-Post-Process ReflectionProbe, Step 3: 0.63112497329712ms
+	-Post-Process ReflectionProbe, Step 4: 0.234375ms
+	-Post-Process ReflectionProbe, Step 5: 0.07599999755621ms
+	-Post-Process ReflectionProbe, Step 6: 0.03912499919534ms
+	-Post-Process ReflectionProbe, Step 7: 0.02174999937415ms
+GPU PROFILE (total 0.682ms): 
+	-Frame Begin: 0.375ms
+	-Prepare Render Frame: 0.27562499046326ms
+	-Render ReflectionProbes: 0.05774999782443ms
+	-Update Visibility Dependencies: 0.06112500280142ms
+	-Cull 3D Scene: 5.17087507247925ms
+	-Render 3D Scene: 0.0633749961853ms
+	-Prepare 3D Scene: 0.06687499582767ms
+	-Setup 3D Scene: 0.069625005126ms
+	-Render Depth Pre-Pass: 1559.98522949219ms
+	-Process Pre Opaque Compositor Effects: 0.06650000065565ms
+	-Setup Shadows: 0.05299999937415ms
+	-Pre Opaque Render: 0.08474999666214ms
+	-Render 3D Cluster Elements: 1.97237491607666ms
+	-Pack 3D Cluster Elements: 0.1173750013113ms
+	-Render Opaque Pass: 9836.33203125ms
+	-Process Post Opaque Compositor Effects: 0.05862499773502ms
+	-Process Post Sky Compositor Effects: 0.05425000563264ms
+	-Copy Screen Texture: 0.05937499925494ms
+	-Copy Depth Texture: 0.04412500187755ms
+	-Process Pre Transparent Compositor Effects: 0.04362500458956ms
+	-Render 3D Transparent Pass: 5388.3291015625ms
+	-Resolve: 0.05099999904633ms
+	-Process Post Transparent Compositor Effects: 1.17312502861023ms
+	-Update GPUParticles: 314.836761474609ms
+	-Render VoxelGI: 79.192253112793ms
+	-Setup Rendering 3D Material: 0.10862499475479ms
+	-Render 3D Material: 7.44337511062622ms
+	-Post-Process ReflectionProbe, Step 1: 10.7465000152588ms
+	-Post-Process ReflectionProbe, Step 2: 1.97850000858307ms
+	-Post-Process ReflectionProbe, Step 3: 0.58974999189377ms
+	-Post-Process ReflectionProbe, Step 4: 0.21812500059605ms
+	-Post-Process ReflectionProbe, Step 5: 0.07549999654293ms
+	-Post-Process ReflectionProbe, Step 6: 0.04125000163913ms
+	-Post-Process ReflectionProbe, Step 7: 0.02824999950826ms
+GPU PROFILE (total 1.25ms): 
+	-Frame Begin: 0.16112500429153ms
+	-Prepare Render Frame: 0.26387500762939ms
+	-Render ReflectionProbes: 0.06962499767542ms
+	-Update Visibility Dependencies: 0.04499999806285ms
+	-Cull 3D Scene: 0.03962500020862ms
+	-Render 3D Scene: 0.04737500101328ms
+	-Prepare 3D Scene: 0.04525000229478ms
+	-Setup 3D Scene: 0.06212500110269ms
+	-Render Depth Pre-Pass: 42.8558769226074ms
+	-Process Pre Opaque Compositor Effects: 0.06774999946356ms
+	-Setup Shadows: 0.0620000064373ms
+	-Pre Opaque Render: 0.06312499940395ms
+	-Render 3D Cluster Elements: 1.43325006961823ms
+	-Pack 3D Cluster Elements: 0.14274999499321ms
+	-Render Opaque Pass: 75.6803741455078ms
+	-Process Post Opaque Compositor Effects: 0.05537499859929ms
+	-Process Post Sky Compositor Effects: 0.0536250025034ms
+	-Copy Screen Texture: 0.04512500017881ms
+	-Copy Depth Texture: 0.05062500014901ms
+	-Process Pre Transparent Compositor Effects: 0.04462499916553ms
+	-Render 3D Transparent Pass: 412.917236328125ms
+	-Resolve: 0.04574999958277ms
+	-Process Post Transparent Compositor Effects: 1.16587495803833ms
+	-Render ReflectionProbe, Face 3: 0.01250000018626ms
+	-Render VoxelGI: 58.6559982299805ms
+	-Setup Rendering 3D Material: 0.12299999594688ms
+	-Render 3D Material: 61.9312477111816ms
+	-Update GPUParticles: 0.02125000022352ms
+	-Post-Process ReflectionProbe, Step 1: 10.6674995422363ms
+	-Post-Process ReflectionProbe, Step 2: 1.91112494468689ms
+	-Post-Process ReflectionProbe, Step 3: 0.67925000190735ms
+	-Post-Process ReflectionProbe, Step 4: 0.22374999523163ms
+	-Post-Process ReflectionProbe, Step 5: 0.0869999974966ms
+	-Post-Process ReflectionProbe, Step 6: 0.03474999964237ms
+	-Post-Process ReflectionProbe, Step 7: 0.02250000089407ms
+GPU PROFILE (total 0.642ms): 
+	-Frame Begin: 0.26850000023842ms
+	-Prepare Render Frame: 0.40362501144409ms
+	-Render ReflectionProbes: 0.06550000607967ms
+	-Update Visibility Dependencies: 0.04850000143051ms
+	-Cull 3D Scene: 0.24825000762939ms
+	-Render 3D Scene: 0.04250000044703ms
+	-Prepare 3D Scene: 0.05450000241399ms
+	-Setup 3D Scene: 0.06012499704957ms
+	-Update GPUParticles: 0.03875000029802ms
+	-Render Depth Pre-Pass: 153.215881347656ms
+	-Process Pre Opaque Compositor Effects: 0.0591249987483ms
+	-Setup Shadows: 0.04949999973178ms
+	-Pre Opaque Render: 0.06587499380112ms
+	-Render 3D Cluster Elements: 1.79862499237061ms
+	-Pack 3D Cluster Elements: 0.12912499904633ms
+	-Render Opaque Pass: 1220.70959472656ms
+	-Process Post Opaque Compositor Effects: 0.05037499964237ms
+	-Process Post Sky Compositor Effects: 0.05625000223517ms
+	-Copy Screen Texture: 0.04700000211596ms
+	-Copy Depth Texture: 0.0493750013411ms
+	-Process Pre Transparent Compositor Effects: 0.04837500303984ms
+	-Render 3D Transparent Pass: 253.543014526367ms
+	-Resolve: 0.05512499809265ms
+	-Process Post Transparent Compositor Effects: 1.17225003242493ms
+	-Render VoxelGI: 36.8866233825684ms
+	-Setup Rendering 3D Material: 0.13350000977516ms
+	-Render 3D Material: 73.9056243896484ms
+	-Post-Process ReflectionProbe, Step 1: 7.57937479019165ms
+	-Post-Process ReflectionProbe, Step 2: 1.95550000667572ms
+	-Post-Process ReflectionProbe, Step 3: 0.7041249871254ms
+	-Post-Process ReflectionProbe, Step 4: 0.22937500476837ms
+	-Post-Process ReflectionProbe, Step 5: 0.08449999988079ms
+	-Post-Process ReflectionProbe, Step 6: 0.03224999830127ms
+	-Post-Process ReflectionProbe, Step 7: 0.02462499961257ms
+GPU PROFILE (total 0.649ms): 
+	-Frame Begin: 0.13749998807907ms
+	-Prepare Render Frame: 0.28562498092651ms
+	-Render ReflectionProbes: 0.05725000053644ms
+	-Update Visibility Dependencies: 0.06024999916553ms
+	-Cull 3D Scene: 0.266999989748ms
+	-Render 3D Scene: 0.04199999943376ms
+	-Prepare 3D Scene: 0.05862499773502ms
+	-Setup 3D Scene: 0.06487499922514ms
+	-Update GPUParticles: 0.05474999919534ms
+	-Render Depth Pre-Pass: 14.7936248779297ms
+	-Process Pre Opaque Compositor Effects: 0.05612499639392ms
+	-Setup Shadows: 0.04175000265241ms
+	-Pre Opaque Render: 0.07537499815226ms
+	-Render 3D Cluster Elements: 1.46675002574921ms
+	-Pack 3D Cluster Elements: 0.11925000697374ms
+	-Render Opaque Pass: 243.292999267578ms
+	-Process Post Opaque Compositor Effects: 0.05725000053644ms
+	-Process Post Sky Compositor Effects: 0.06275000423193ms
+	-Copy Screen Texture: 0.06075000017881ms
+	-Copy Depth Texture: 0.04199999943376ms
+	-Process Pre Transparent Compositor Effects: 0.04537499696016ms
+	-Render 3D Transparent Pass: 49.0018768310547ms
+	-Resolve: 0.05874999985099ms
+	-Process Post Transparent Compositor Effects: 1.16987502574921ms
+	-Render ReflectionProbe, Face 1: 0.01374999992549ms
+	-Render ReflectionProbe, Face 4: 0.01037499960512ms
+	-Render VoxelGI: 32.4547500610352ms
+	-Setup Rendering 3D Material: 0.14324998855591ms
+	-Render 3D Material: 46.3784980773926ms
+	-Post-Process ReflectionProbe, Step 1: 9.93837547302246ms
+	-Post-Process ReflectionProbe, Step 2: 2.46024990081787ms
+	-Post-Process ReflectionProbe, Step 3: 0.69875001907349ms
+	-Post-Process ReflectionProbe, Step 4: 0.22812500596046ms
+	-Post-Process ReflectionProbe, Step 5: 0.07750000059605ms
+	-Post-Process ReflectionProbe, Step 6: 0.03649999946356ms
+	-Post-Process ReflectionProbe, Step 7: 0.02412500046194ms
+GPU PROFILE (total 0.733ms): 
+	-Frame Begin: 0.211624994874ms
+	-Prepare Render Frame: 0.3754999935627ms
+	-Render ReflectionProbes: 0.18187500536442ms
+	-Update Visibility Dependencies: 0.05299999564886ms
+	-Cull 3D Scene: 0.04774999991059ms
+	-Render 3D Scene: 0.0422499999404ms
+	-Prepare 3D Scene: 0.04737499728799ms
+	-Setup 3D Scene: 0.0621249973774ms
+	-Render Depth Pre-Pass: 33.6929969787598ms
+	-Process Pre Opaque Compositor Effects: 0.0515000000596ms
+	-Setup Shadows: 0.06462500244379ms
+	-Pre Opaque Render: 0.07537499815226ms
+	-Render 3D Cluster Elements: 0.8418750166893ms
+	-Pack 3D Cluster Elements: 0.13025000691414ms
+	-Render Opaque Pass: 219.914886474609ms
+	-Process Post Opaque Compositor Effects: 0.06612499803305ms
+	-Process Post Sky Compositor Effects: 0.05925000458956ms
+	-Copy Screen Texture: 0.05087500065565ms
+	-Copy Depth Texture: 0.06525000184774ms
+	-Process Pre Transparent Compositor Effects: 0.0570000000298ms
+	-Render 3D Transparent Pass: 30.9926261901855ms
+	-Resolve: 0.04575000330806ms
+	-Process Post Transparent Compositor Effects: 1.18937504291534ms
+	-Render ReflectionProbe, Face 3: 0.01187499985099ms
+	-Render ReflectionProbe, Face 4: 0.01087499968708ms
+	-Render VoxelGI: 23.6323757171631ms
+	-Post-Process ReflectionProbe, Step 1: 9.50475025177002ms
+	-Post-Process ReflectionProbe, Step 2: 2.04162502288818ms
+	-Post-Process ReflectionProbe, Step 3: 0.73750001192093ms
+	-Post-Process ReflectionProbe, Step 4: 0.23274999856949ms
+	-Post-Process ReflectionProbe, Step 5: 0.0747499987483ms
+	-Post-Process ReflectionProbe, Step 6: 0.04287499934435ms
+	-Post-Process ReflectionProbe, Step 7: 0.02537499926984ms
+GPU PROFILE (total 0.833ms): 
+	-Frame Begin: 0.2039999961853ms
+	-Prepare Render Frame: 0.36899998784065ms
+	-Render ReflectionProbes: 0.06812500208616ms
+	-Update Visibility Dependencies: 0.05749999731779ms
+	-Cull 3D Scene: 0.05450000241399ms
+	-Render 3D Scene: 0.04700000211596ms
+	-Prepare 3D Scene: 0.05099999904633ms
+	-Setup 3D Scene: 0.05462500080466ms
+	-Update GPUParticles: 0.03725000098348ms
+	-Render Depth Pre-Pass: 14.0913743972778ms
+	-Process Pre Opaque Compositor Effects: 0.06650000065565ms
+	-Setup Shadows: 0.05887499824166ms
+	-Pre Opaque Render: 0.07124999910593ms
+	-Render 3D Cluster Elements: 1.44887495040894ms
+	-Pack 3D Cluster Elements: 0.14262500405312ms
+	-Render Opaque Pass: 137.49299621582ms
+	-Process Post Opaque Compositor Effects: 0.06462500244379ms
+	-Process Post Sky Compositor Effects: 0.05499999970198ms
+	-Copy Screen Texture: 0.051124997437ms
+	-Copy Depth Texture: 0.04762499779463ms
+	-Process Pre Transparent Compositor Effects: 0.04800000041723ms
+	-Render 3D Transparent Pass: 1.75024998188019ms
+	-Resolve: 0.04112499952316ms
+	-Process Post Transparent Compositor Effects: 1.16862499713898ms
+	-Render VoxelGI: 53.4917488098145ms
+	-Setup Rendering 3D Material: 0.23600000143051ms
+	-Render 3D Material: 65.5434951782227ms
+	-Post-Process ReflectionProbe, Step 1: 10.7417497634888ms
+	-Post-Process ReflectionProbe, Step 2: 1.96112501621246ms
+	-Post-Process ReflectionProbe, Step 3: 0.52487498521805ms
+	-Post-Process ReflectionProbe, Step 4: 0.41562500596046ms
+	-Post-Process ReflectionProbe, Step 5: 0.07374999672174ms
+	-Post-Process ReflectionProbe, Step 6: 0.03750000149012ms
+	-Post-Process ReflectionProbe, Step 7: 0.02812499925494ms
+GPU PROFILE (total 1.16ms): 
+	-Frame Begin: 0.30700001120567ms
+	-Prepare Render Frame: 0.35624998807907ms
+	-Render ReflectionProbes: 0.08074999600649ms
+	-Update Visibility Dependencies: 0.04662499949336ms
+	-Cull 3D Scene: 0.05762499943376ms
+	-Render 3D Scene: 0.05637500062585ms
+	-Prepare 3D Scene: 0.04987499862909ms
+	-Setup 3D Scene: 0.06800000369549ms
+	-Render Depth Pre-Pass: 63.6176261901855ms
+	-Process Pre Opaque Compositor Effects: 0.0557499974966ms
+	-Setup Shadows: 0.05287500098348ms
+	-Pre Opaque Render: 0.06662499904633ms
+	-Render 3D Cluster Elements: 1.6591249704361ms
+	-Pack 3D Cluster Elements: 0.14962500333786ms
+	-Render Opaque Pass: 41.5683708190918ms
+	-Process Post Opaque Compositor Effects: 0.05212500318885ms
+	-Process Post Sky Compositor Effects: 0.05212500318885ms
+	-Copy Screen Texture: 0.05012499913573ms
+	-Copy Depth Texture: 0.05175000056624ms
+	-Process Pre Transparent Compositor Effects: 0.03949999809265ms
+	-Render 3D Transparent Pass: 60.606502532959ms
+	-Resolve: 0.05224999785423ms
+	-Process Post Transparent Compositor Effects: 1.15012502670288ms
+	-Render ReflectionProbe, Face 2: 0.01312499959022ms
+	-Render ReflectionProbe, Face 5: 0.01425000000745ms
+	-Render VoxelGI: 60.5431251525879ms
+	-Setup Rendering 3D Material: 0.14150001108646ms
+	-Render 3D Material: 57.7373733520508ms
+	-Update GPUParticles: 0.04850000143051ms
+	-Post-Process ReflectionProbe, Step 1: 9.78637504577637ms
+	-Post-Process ReflectionProbe, Step 2: 2.27125000953674ms
+	-Post-Process ReflectionProbe, Step 3: 0.4839999973774ms
+	-Post-Process ReflectionProbe, Step 4: 0.22450000047684ms
+	-Post-Process ReflectionProbe, Step 5: 0.12087500095367ms
+	-Post-Process ReflectionProbe, Step 6: 0.04275000095367ms
+	-Post-Process ReflectionProbe, Step 7: 0.02912499941885ms
+GPU PROFILE (total 0.892ms): 
+	-Frame Begin: 0.08262500166893ms
+	-Prepare Render Frame: 0.28874999284744ms
+	-Render ReflectionProbes: 0.07024999707937ms
+	-Update Visibility Dependencies: 0.05824999883771ms
+	-Cull 3D Scene: 0.04862499982119ms
+	-Render 3D Scene: 0.05037499964237ms
+	-Prepare 3D Scene: 0.0603750012815ms
+	-Setup 3D Scene: 0.06462500244379ms
+	-Update GPUParticles: 0.03387499973178ms
+	-Render Depth Pre-Pass: 44.7288780212402ms
+	-Process Pre Opaque Compositor Effects: 0.06662499904633ms
+	-Setup Shadows: 0.05925000086427ms
+	-Pre Opaque Render: 0.06962499767542ms
+	-Render 3D Cluster Elements: 1.55174994468689ms
+	-Pack 3D Cluster Elements: 0.14374999701977ms
+	-Render Opaque Pass: 81.9606246948242ms
+	-Process Post Opaque Compositor Effects: 0.07887500524521ms
+	-Process Post Sky Compositor Effects: 0.06087499856949ms
+	-Copy Screen Texture: 0.0603750012815ms
+	-Copy Depth Texture: 0.06487500667572ms
+	-Process Pre Transparent Compositor Effects: 0.06262499839067ms
+	-Render 3D Transparent Pass: 30.7972526550293ms
+	-Resolve: 0.06987500190735ms
+	-Process Post Transparent Compositor Effects: 1.30824995040894ms
+	-Render ReflectionProbe, Face 4: 0.02074999921024ms
+	-Render VoxelGI: 87.083625793457ms
+	-Setup Rendering 3D Material: 0.15075001120567ms
+	-Render 3D Material: 14.8436250686646ms
+	-Post-Process ReflectionProbe, Step 1: 10.6737499237061ms
+	-Post-Process ReflectionProbe, Step 2: 1.99874997138977ms
+	-Post-Process ReflectionProbe, Step 3: 0.69599997997284ms
+	-Post-Process ReflectionProbe, Step 4: 0.22037500143051ms
+	-Post-Process ReflectionProbe, Step 5: 0.0578749999404ms
+	-Post-Process ReflectionProbe, Step 6: 0.03725000098348ms
+	-Post-Process ReflectionProbe, Step 7: 0.02587500028312ms
+GPU PROFILE (total 3.726ms): 
+	-Frame Begin: 0.07737500220537ms
+	-Prepare Render Frame: 0.56212502717972ms
+	-Render ReflectionProbes: 0.13275000452995ms
+	-Update Visibility Dependencies: 0.04887500032783ms
+	-Cull 3D Scene: 0.05150000378489ms
+	-Render 3D Scene: 0.04862499982119ms
+	-Prepare 3D Scene: 0.0464999973774ms
+	-Setup 3D Scene: 0.06199999898672ms
+	-Render Depth Pre-Pass: 26.1736259460449ms
+	-Process Pre Opaque Compositor Effects: 0.05074999853969ms
+	-Setup Shadows: 0.03837500140071ms
+	-Pre Opaque Render: 0.06800000369549ms
+	-Render 3D Cluster Elements: 0.74187499284744ms
+	-Pack 3D Cluster Elements: 0.10100000351667ms
+	-Render Opaque Pass: 39.1212501525879ms
+	-Process Post Opaque Compositor Effects: 0.05562499910593ms
+	-Process Post Sky Compositor Effects: 0.05412499606609ms
+	-Copy Screen Texture: 0.04312499985099ms
+	-Copy Depth Texture: 0.04624999687076ms
+	-Process Pre Transparent Compositor Effects: 0.05287500098348ms
+	-Render 3D Transparent Pass: 30.550500869751ms
+	-Resolve: 0.0570000000298ms
+	-Process Post Transparent Compositor Effects: 1.1828750371933ms
+	-Render ReflectionProbe, Face 2: 0.01237499993294ms
+	-Render VoxelGI: 24.2094993591309ms
+	-Post-Process ReflectionProbe, Step 1: 10.2307500839233ms
+	-Post-Process ReflectionProbe, Step 2: 1.96700000762939ms
+	-Post-Process ReflectionProbe, Step 3: 0.71275001764297ms
+	-Post-Process ReflectionProbe, Step 4: 0.22574999928474ms
+	-Post-Process ReflectionProbe, Step 5: 0.05725000053644ms
+	-Post-Process ReflectionProbe, Step 6: 0.02637499943376ms
+	-Post-Process ReflectionProbe, Step 7: 0.05412499979138ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 0.844ms): 
+	-Frame Begin: 0.09912499785423ms
+	-Prepare Render Frame: 0.31099998950958ms
+	-Render ReflectionProbes: 0.06800000369549ms
+	-Update Visibility Dependencies: 0.05412499606609ms
+	-Cull 3D Scene: 0.5322499871254ms
+	-Render 3D Scene: 0.05262500047684ms
+	-Prepare 3D Scene: 0.05749999731779ms
+	-Setup 3D Scene: 0.06224999949336ms
+	-Update GPUParticles: 335.078765869141ms
+	-Render Depth Pre-Pass: 112.848129272461ms
+	-Process Pre Opaque Compositor Effects: 0.06300000101328ms
+	-Setup Shadows: 0.05087500438094ms
+	-Pre Opaque Render: 0.07687500119209ms
+	-Render 3D Cluster Elements: 1.17800009250641ms
+	-Pack 3D Cluster Elements: 0.12062499672174ms
+	-Render Opaque Pass: 334.628387451172ms
+	-Process Post Opaque Compositor Effects: 0.05750000104308ms
+	-Process Post Sky Compositor Effects: 0.05175000056624ms
+	-Copy Screen Texture: 0.05962499976158ms
+	-Copy Depth Texture: 0.05550000071526ms
+	-Process Pre Transparent Compositor Effects: 0.04225000366569ms
+	-Render 3D Transparent Pass: 715.459533691406ms
+	-Resolve: 0.04762500151992ms
+	-Process Post Transparent Compositor Effects: 1.16337502002716ms
+	-Render ReflectionProbe, Face 3: 0.01187499985099ms
+	-Render VoxelGI: 45.1957511901855ms
+	-Setup Rendering 3D Material: 0.13574999570847ms
+	-Render 3D Material: 11.6637506484985ms
+	-Post-Process ReflectionProbe, Step 1: 9.95250034332275ms
+	-Post-Process ReflectionProbe, Step 2: 1.97475004196167ms
+	-Post-Process ReflectionProbe, Step 3: 0.64674997329712ms
+	-Post-Process ReflectionProbe, Step 4: 0.25824999809265ms
+	-Post-Process ReflectionProbe, Step 5: 0.11025000363588ms
+	-Post-Process ReflectionProbe, Step 6: 0.0392500013113ms
+	-Post-Process ReflectionProbe, Step 7: 0.02462499961257ms
+GPU PROFILE (total 8833.891ms): 
+	-Frame Begin: 0.09899999946356ms
+	-Prepare Render Frame: 0.39500001072884ms
+	-Render ReflectionProbes: 0.05099999904633ms
+	-Render ReflectionProbe, Face 0: 0.07199999690056ms
+	-Update Visibility Dependencies: 0.41999998688698ms
+	-Cull 3D Scene: 4.32200002670288ms
+	-Render 3D Scene: 0.42499998211861ms
+	-Prepare 3D Scene: 0.32499998807907ms
+	-Setup 3D Scene: 0.54699999094009ms
+	-Update GPUParticles: 0.26199999451637ms
+	-Render Depth Pre-Pass: 1805.21008300781ms
+	-Process Pre Opaque Compositor Effects: 0.46199998259544ms
+	-Setup Shadows: 0.37200000882149ms
+	-Pre Opaque Render: 0.61699998378754ms
+	-Render 3D Cluster Elements: 13.0600004196167ms
+	-Pack 3D Cluster Elements: 1.02999997138977ms
+	-Render Opaque Pass: 1150.35192871094ms
+	-Process Post Opaque Compositor Effects: 0.39900001883507ms
+	-Process Post Sky Compositor Effects: 0.46000000834465ms
+	-Copy Screen Texture: 0.49799999594688ms
+	-Copy Depth Texture: 0.47300001978874ms
+	-Process Pre Transparent Compositor Effects: 0.30500000715256ms
+	-Render 3D Transparent Pass: 5038.9423828125ms
+	-Resolve: 0.46099999547005ms
+	-Process Post Transparent Compositor Effects: 9.37800025939941ms
+	-Render ReflectionProbe, Face 1: 0.06100000068545ms
+	-Render ReflectionProbe, Face 2: 0.07800000160933ms
+	-Render ReflectionProbe, Face 3: 0.09200000017881ms
+	-Render ReflectionProbe, Face 4: 0.05499999970198ms
+	-Render ReflectionProbe, Face 5: 0.07900000363588ms
+	-Render VoxelGI: 377.140991210938ms
+	-Setup Rendering 3D Material: 1.08100008964539ms
+	-Render 3D Material: 316.110015869141ms
+	-Cull 2D Lights: 0.04699999839067ms
+	-Cull CanvasItem Tree: 0.03700000047684ms
+	-Render CanvasItems: 62.7169990539551ms
+	-Update Occlusion Buffer: 0.06100000068545ms
+	-Cull DirectionalLight3D, Split 0: 0.02600000053644ms
+	-Cull DirectionalLight3D, Split 1: 0.07500000298023ms
+	-Cull DirectionalLight3D, Split 2: 0.07900000363588ms
+	-Cull DirectionalLight3D, Split 3: 1.69799995422363ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.49399995803833ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.51700001955032ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.40999999642372ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.47100001573563ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.55500000715256ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.53700000047684ms
+	-Cull SpotLight3D Shadow: 0.31700000166893ms
+GPU PROFILE (total 5165.807ms): 
+	-Frame Begin: 0.09399999678135ms
+	-Prepare Render Frame: 0.22800000011921ms
+	-Update GPUParticles: 0.5009999871254ms
+	-Render ReflectionProbes: 0.06800000369549ms
+	-Post-Process ReflectionProbe, Step 1: 82.6500015258789ms
+	-Render VoxelGI: 29.0009994506836ms
+	-Update Occlusion Buffer: 0.08500000089407ms
+	-Update Visibility Dependencies: 0.06100000068545ms
+	-Cull 3D Scene: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 0: 0.09200000017881ms
+	-Cull DirectionalLight3D, Split 1: 0.07699999958277ms
+	-Cull DirectionalLight3D, Split 2: 0.08399999886751ms
+	-Cull DirectionalLight3D, Split 3: 0.12600000202656ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.57700002193451ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.55400002002716ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.57700002193451ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.51699995994568ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.51999998092651ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.63799995183945ms
+	-Cull SpotLight3D Shadow: 0.17599999904633ms
+	-Render 3D Scene: 0.09600000083447ms
+	-Prepare 3D Scene: 0.07100000232458ms
+	-Setup 3D Scene: 0.09200000017881ms
+	-Setup Sky: 0.10499999672174ms
+	-Render Depth Pre-Pass: 244.850997924805ms
+	-Process Pre Opaque Compositor Effects: 0.10199999809265ms
+	-Setup Shadows: 0.12200000137091ms
+	-Render OmniLight Shadows: 2097.1630859375ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 607.986999511719ms
+	-Prepare Depth for SSAO/SSIL: 8.38599967956543ms
+	-Process SSAO: 140.227996826172ms
+	-Process SSIL: 63.0629997253418ms
+	-Process SSR: 121.677001953125ms
+	-Pre Opaque Render: 1.9559999704361ms
+	-Render 3D Cluster Elements: 12.5200004577637ms
+	-Pack 3D Cluster Elements: 0.30300000309944ms
+	-Update Volumetric Fog: 0.03400000184774ms
+	-Render FogVolumes: 2.53299999237061ms
+	-Render Fog: 61.7630004882812ms
+	-Filter Fog: 8.45899963378906ms
+	-Integrate Fog: 2.38299989700317ms
+	-Render Opaque Pass: 1268.30895996094ms
+	-Process Post Opaque Compositor Effects: 0.09399999678135ms
+	-Render Sky: 1.17200005054474ms
+	-Process Post Sky Compositor Effects: 0.12700000405312ms
+	-Copy Screen Texture: 0.10400000214577ms
+	-Copy Depth Texture: 4.88199996948242ms
+	-Process Pre Transparent Compositor Effects: 0.10700000077486ms
+	-Render 3D Transparent Pass: 265.445007324219ms
+	-Resolve: 0.11900000274181ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.78000020980835ms
+	-Process Post Transparent Compositor Effects: 0.14399999380112ms
+	-Tonemap: 10.3299999237061ms
+	-Depth of Field: 70.9469985961914ms
+	-SMAA: 28.8239994049072ms
+	-Cull 2D Lights: 0.10800000280142ms
+	-Cull CanvasItem Tree: 0.78799998760223ms
+	-Render CanvasItems: 11.5520009994507ms
+SCATTO 002_risveglio in 682 s
+GPU PROFILE (total 5165.807ms): 
+	-Frame Begin: 0.09399999678135ms
+	-Prepare Render Frame: 0.22800000011921ms
+	-Update GPUParticles: 0.5009999871254ms
+	-Render ReflectionProbes: 0.06800000369549ms
+	-Post-Process ReflectionProbe, Step 1: 82.6500015258789ms
+	-Render VoxelGI: 29.0009994506836ms
+	-Update Occlusion Buffer: 0.08500000089407ms
+	-Update Visibility Dependencies: 0.06100000068545ms
+	-Cull 3D Scene: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 0: 0.09200000017881ms
+	-Cull DirectionalLight3D, Split 1: 0.07699999958277ms
+	-Cull DirectionalLight3D, Split 2: 0.08399999886751ms
+	-Cull DirectionalLight3D, Split 3: 0.12600000202656ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.57700002193451ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.55400002002716ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.57700002193451ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.51699995994568ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.51999998092651ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.63799995183945ms
+	-Cull SpotLight3D Shadow: 0.17599999904633ms
+	-Render 3D Scene: 0.09600000083447ms
+	-Prepare 3D Scene: 0.07100000232458ms
+	-Setup 3D Scene: 0.09200000017881ms
+	-Setup Sky: 0.10499999672174ms
+	-Render Depth Pre-Pass: 244.850997924805ms
+	-Process Pre Opaque Compositor Effects: 0.10199999809265ms
+	-Setup Shadows: 0.12200000137091ms
+	-Render OmniLight Shadows: 2097.1630859375ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 607.986999511719ms
+	-Prepare Depth for SSAO/SSIL: 8.38599967956543ms
+	-Process SSAO: 140.227996826172ms
+	-Process SSIL: 63.0629997253418ms
+	-Process SSR: 121.677001953125ms
+	-Pre Opaque Render: 1.9559999704361ms
+	-Render 3D Cluster Elements: 12.5200004577637ms
+	-Pack 3D Cluster Elements: 0.30300000309944ms
+	-Update Volumetric Fog: 0.03400000184774ms
+	-Render FogVolumes: 2.53299999237061ms
+	-Render Fog: 61.7630004882812ms
+	-Filter Fog: 8.45899963378906ms
+	-Integrate Fog: 2.38299989700317ms
+	-Render Opaque Pass: 1268.30895996094ms
+	-Process Post Opaque Compositor Effects: 0.09399999678135ms
+	-Render Sky: 1.17200005054474ms
+	-Process Post Sky Compositor Effects: 0.12700000405312ms
+	-Copy Screen Texture: 0.10400000214577ms
+	-Copy Depth Texture: 4.88199996948242ms
+	-Process Pre Transparent Compositor Effects: 0.10700000077486ms
+	-Render 3D Transparent Pass: 265.445007324219ms
+	-Resolve: 0.11900000274181ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.78000020980835ms
+	-Process Post Transparent Compositor Effects: 0.14399999380112ms
+	-Tonemap: 10.3299999237061ms
+	-Depth of Field: 70.9469985961914ms
+	-SMAA: 28.8239994049072ms
+	-Cull 2D Lights: 0.10800000280142ms
+	-Cull CanvasItem Tree: 0.78799998760223ms
+	-Render CanvasItems: 11.5520009994507ms
+GPU PROFILE (total 0.628ms): 
+	-Frame Begin: 0.09220000505447ms
+	-Prepare Render Frame: 0.26819999217987ms
+	-Update GPUParticles: 0.06800000071526ms
+	-Render ReflectionProbes: 0.07239999771118ms
+	-Post-Process ReflectionProbe, Step 3: 0.67420001029968ms
+	-Render VoxelGI: 5.65019989013672ms
+	-Update Occlusion Buffer: 0.01480000019073ms
+	-Update Visibility Dependencies: 0.01199999973178ms
+	-Cull 3D Scene: 0.01439999938011ms
+	-Cull DirectionalLight3D, Split 0: 0.01220000013709ms
+	-Cull DirectionalLight3D, Split 1: 0.01120000034571ms
+	-Cull DirectionalLight3D, Split 2: 0.01040000021458ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.06460000276566ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.0688000023365ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.05879999995232ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.06219999790192ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.05819999575615ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.06819999814034ms
+	-Cull SpotLight3D Shadow: 0.0136000007391ms
+	-Prepare 3D Scene: 0.01599999964237ms
+	-Setup 3D Scene: 0.01519999951124ms
+	-Setup Sky: 0.01220000013709ms
+	-Render Depth Pre-Pass: 61.5408020019531ms
+	-Process Pre Opaque Compositor Effects: 0.02840000092983ms
+	-Setup Shadows: 0.02619999945164ms
+	-Render OmniLight Shadows: 330.252197265625ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 141.515002441406ms
+	-Prepare Depth for SSAO/SSIL: 1.48219995498657ms
+	-Process SSAO: 28.7359985351562ms
+	-Process SSIL: 11.5052001953125ms
+	-Process SSR: 18.4158004760742ms
+	-Pre Opaque Render: 0.04379999935627ms
+	-Render 3D Cluster Elements: 1.3326000213623ms
+	-Pack 3D Cluster Elements: 0.10520000457764ms
+	-Render FogVolumes: 0.37720000743866ms
+	-Render Fog: 9.95339965820312ms
+	-Filter Fog: 1.078600025177ms
+	-Integrate Fog: 0.33139998912811ms
+	-Render Opaque Pass: 103.73759765625ms
+	-Process Post Opaque Compositor Effects: 0.02360000014305ms
+	-Render Sky: 0.23199999332428ms
+	-Process Post Sky Compositor Effects: 0.01899999976158ms
+	-Copy Screen Texture: 0.03339999914169ms
+	-Copy Depth Texture: 0.74340000152588ms
+	-Process Pre Transparent Compositor Effects: 0.03199999928474ms
+	-Render 3D Transparent Pass: 45.0365997314453ms
+	-Resolve: 0.01560000032187ms
+	-Copy Final Framebuffer (SSIL/SSR): 2.42439994812012ms
+	-Process Post Transparent Compositor Effects: 0.02879999876022ms
+	-Tonemap: 2.06299991607666ms
+	-Depth of Field: 14.9352005004883ms
+	-SMAA: 5.44020004272461ms
+	-Cull 2D Lights: 0.02639999985695ms
+	-Cull CanvasItem Tree: 0.15379999876022ms
+	-Render CanvasItems: 2.00520000457764ms
+	-Post-Process ReflectionProbe, Step 4: 0.41220002174377ms
+	-Post-Process ReflectionProbe, Step 5: 0.11900000572205ms
+	-Post-Process ReflectionProbe, Step 6: 0.04920000135899ms
+	-Post-Process ReflectionProbe, Step 7: 0.03199999928474ms
+GPU PROFILE (total 0.396ms): 
+	-Frame Begin: 0.21862498919169ms
+	-Prepare Render Frame: 0.30754166841507ms
+	-Render ReflectionProbes: 0.02358333269755ms
+	-Update Visibility Dependencies: 0.01341666653752ms
+	-Cull 3D Scene: 0.23554164171219ms
+	-Render 3D Scene: 0.0192916666468ms
+	-Prepare 3D Scene: 0.01691666742166ms
+	-Setup 3D Scene: 0.02041666582227ms
+	-Update GPUParticles: 0.05316666762034ms
+	-Setup Sky: 41.7579574584961ms
+	-Setup Sky Resolution Buffers: 14.8079999287923ms
+	-Render Depth Pre-Pass: 34.6694157918294ms
+	-Process Pre Opaque Compositor Effects: 0.01708333194256ms
+	-Setup Shadows: 0.0175833341976ms
+	-Pre Opaque Render: 0.0237500021855ms
+	-Render 3D Cluster Elements: 0.50908331076304ms
+	-Pack 3D Cluster Elements: 0.04458333551884ms
+	-Render Opaque Pass: 21.027416229248ms
+	-Process Post Opaque Compositor Effects: 0.01954166591167ms
+	-Render Sky: 7.88566652933757ms
+	-Process Post Sky Compositor Effects: 0.01862499987086ms
+	-Copy Screen Texture: 0.01675000041723ms
+	-Copy Depth Texture: 0.0173333324492ms
+	-Process Pre Transparent Compositor Effects: 0.01870833213131ms
+	-Render 3D Transparent Pass: 32.2079162597656ms
+	-Resolve: 0.02004166692495ms
+	-Process Post Transparent Compositor Effects: 0.38479165236155ms
+	-Render VoxelGI: 13.740416208903ms
+	-Setup Rendering 3D Material: 0.04462500413259ms
+	-Render 3D Material: 2.36508337656657ms
+	-Post-Process ReflectionProbe, Step 1: 3.32008330027262ms
+	-Post-Process ReflectionProbe, Step 2: 0.66195833683014ms
+	-Post-Process ReflectionProbe, Step 3: 0.22866666316986ms
+	-Post-Process ReflectionProbe, Step 4: 0.07499999801318ms
+	-Post-Process ReflectionProbe, Step 5: 0.0188750003775ms
+	-Post-Process ReflectionProbe, Step 6: 0.01137500007947ms
+	-Post-Process ReflectionProbe, Step 7: 0.01058333367109ms
+GPU PROFILE (total 0.451ms): 
+	-Frame Begin: 0.09086363423954ms
+	-Prepare Render Frame: 0.26963637091897ms
+GPU PROFILE (total 0.371ms): 
+	-Frame Begin: 0.11817502975464ms
+	-Prepare Render Frame: 0.27074999809265ms
+GPU PROFILE (total 0.472ms): 
+	-Frame Begin: 0.08033333222071ms
+	-Prepare Render Frame: 0.28466665744781ms
+GPU PROFILE (total 3958.996ms): 
+	-Frame Begin: 0.07100000232458ms
+	-Prepare Render Frame: 0.27700001001358ms
+	-Cull 2D Lights: 0.17700000107288ms
+	-Cull CanvasItem Tree: 0.80999994277954ms
+	-Render CanvasItems: 11.3199996948242ms
+	-Update Occlusion Buffer: 0.04100000113249ms
+	-Update Visibility Dependencies: 0.03099999949336ms
+	-Cull 3D Scene: 0.05099999904633ms
+	-Cull DirectionalLight3D, Split 0: 0.09600000083447ms
+	-Cull DirectionalLight3D, Split 1: 0.0570000000298ms
+	-Cull DirectionalLight3D, Split 2: 0.06700000166893ms
+	-Cull DirectionalLight3D, Split 3: 1.80599999427795ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.62699991464615ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.57999992370605ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.71599996089935ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.5450000166893ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.62799996137619ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.625ms
+	-Cull SpotLight3D Shadow: 0.0570000000298ms
+	-Render 3D Scene: 0.05900000035763ms
+	-Prepare 3D Scene: 0.07900000363588ms
+	-Setup 3D Scene: 0.10199999809265ms
+	-Update GPUParticles: 0.23499999940395ms
+	-Setup Sky: 0.09600000083447ms
+	-Render Depth Pre-Pass: 897.327026367188ms
+	-Process Pre Opaque Compositor Effects: 0.14900000393391ms
+	-Setup Shadows: 0.09600000083447ms
+	-Render OmniLight Shadows: 1139.68701171875ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 715.599975585938ms
+	-Prepare Depth for SSAO/SSIL: 8.72599983215332ms
+	-Process SSAO: 143.744003295898ms
+	-Process SSIL: 59.0029983520508ms
+	-Process SSR: 89.0930023193359ms
+	-Pre Opaque Render: 0.18199999630451ms
+	-Render 3D Cluster Elements: 6.99900007247925ms
+	-Pack 3D Cluster Elements: 0.25900000333786ms
+	-Update Volumetric Fog: 0.05000000074506ms
+	-Render FogVolumes: 1.48800003528595ms
+	-Render Fog: 49.3730010986328ms
+	-Filter Fog: 5.77199983596802ms
+	-Integrate Fog: 1.67700004577637ms
+	-Render Opaque Pass: 465.881988525391ms
+	-Process Post Opaque Compositor Effects: 0.09700000286102ms
+	-Render Sky: 1.11899995803833ms
+	-Process Post Sky Compositor Effects: 0.10400000214577ms
+	-Copy Screen Texture: 0.1089999973774ms
+	-Copy Depth Texture: 4.75299978256226ms
+	-Process Pre Transparent Compositor Effects: 0.09499999880791ms
+	-Render 3D Transparent Pass: 217.578994750977ms
+	-Resolve: 0.11800000071526ms
+	-Copy Final Framebuffer (SSIL/SSR): 10.9580001831055ms
+	-Process Post Transparent Compositor Effects: 0.12600000202656ms
+	-Tonemap: 10.2279996871948ms
+	-Depth of Field: 73.125ms
+	-SMAA: 31.7290000915527ms
+GPU PROFILE (total 3394.203ms): 
+	-Frame Begin: 0.08900000154972ms
+	-Prepare Render Frame: 0.19499999284744ms
+	-Render VoxelGI: 96.0500030517578ms
+	-Update Occlusion Buffer: 0.06899999827147ms
+	-Update Visibility Dependencies: 0.06899999827147ms
+	-Cull 3D Scene: 0.06700000166893ms
+	-Cull DirectionalLight3D, Split 0: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 1: 0.05200000107288ms
+	-Cull DirectionalLight3D, Split 2: 0.06700000166893ms
+	-Cull DirectionalLight3D, Split 3: 0.06700000166893ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.55099999904633ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.54799997806549ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.54000002145767ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.53799998760223ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.51700001955032ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.54899996519089ms
+	-Cull SpotLight3D Shadow: 0.06300000101328ms
+	-Render 3D Scene: 0.07400000095367ms
+	-Prepare 3D Scene: 0.06300000101328ms
+	-Setup 3D Scene: 0.08200000226498ms
+	-Update GPUParticles: 0.14399999380112ms
+	-Setup Sky: 0.08500000089407ms
+	-Render Depth Pre-Pass: 293.973999023438ms
+	-Process Pre Opaque Compositor Effects: 0.14000000059605ms
+	-Setup Shadows: 0.12700000405312ms
+	-Render OmniLight Shadows: 1628.333984375ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 378.411010742188ms
+	-Prepare Depth for SSAO/SSIL: 10.7559995651245ms
+	-Process SSAO: 180.016006469727ms
+	-Process SSIL: 59.0550003051758ms
+	-Process SSR: 88.5100021362305ms
+	-Pre Opaque Render: 0.20000000298023ms
+	-Render 3D Cluster Elements: 6.77299976348877ms
+	-Pack 3D Cluster Elements: 0.23800000548363ms
+	-Update Volumetric Fog: 0.06100000068545ms
+	-Render FogVolumes: 1.51400005817413ms
+	-Render Fog: 51.0099983215332ms
+	-Filter Fog: 5.32100009918213ms
+	-Integrate Fog: 1.70700001716614ms
+	-Render Opaque Pass: 448.535003662109ms
+	-Process Post Opaque Compositor Effects: 0.13799999654293ms
+	-Render Sky: 0.96799999475479ms
+	-Process Post Sky Compositor Effects: 0.13500000536442ms
+	-Copy Screen Texture: 0.12200000137091ms
+	-Copy Depth Texture: 3.27600002288818ms
+	-Process Pre Transparent Compositor Effects: 0.1140000000596ms
+	-Render 3D Transparent Pass: 2.99799990653992ms
+	-Resolve: 0.11200000345707ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.49900007247925ms
+	-Process Post Transparent Compositor Effects: 0.09499999880791ms
+	-Tonemap: 10.1999998092651ms
+	-Depth of Field: 64.8830032348633ms
+	-SMAA: 31.9950008392334ms
+	-Cull 2D Lights: 0.10400000214577ms
+	-Cull CanvasItem Tree: 0.76399999856949ms
+	-Render CanvasItems: 10.1029996871948ms
+SCATTO 003_risveglio in 704 s
+GPU PROFILE (total 3394.203ms): 
+	-Frame Begin: 0.08900000154972ms
+	-Prepare Render Frame: 0.19499999284744ms
+	-Render VoxelGI: 96.0500030517578ms
+	-Update Occlusion Buffer: 0.06899999827147ms
+	-Update Visibility Dependencies: 0.06899999827147ms
+	-Cull 3D Scene: 0.06700000166893ms
+	-Cull DirectionalLight3D, Split 0: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 1: 0.05200000107288ms
+	-Cull DirectionalLight3D, Split 2: 0.06700000166893ms
+	-Cull DirectionalLight3D, Split 3: 0.06700000166893ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.55099999904633ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.54799997806549ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.54000002145767ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.53799998760223ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.51700001955032ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.54899996519089ms
+	-Cull SpotLight3D Shadow: 0.06300000101328ms
+	-Render 3D Scene: 0.07400000095367ms
+	-Prepare 3D Scene: 0.06300000101328ms
+	-Setup 3D Scene: 0.08200000226498ms
+	-Update GPUParticles: 0.14399999380112ms
+	-Setup Sky: 0.08500000089407ms
+	-Render Depth Pre-Pass: 293.973999023438ms
+	-Process Pre Opaque Compositor Effects: 0.14000000059605ms
+	-Setup Shadows: 0.12700000405312ms
+	-Render OmniLight Shadows: 1628.333984375ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 378.411010742188ms
+	-Prepare Depth for SSAO/SSIL: 10.7559995651245ms
+	-Process SSAO: 180.016006469727ms
+	-Process SSIL: 59.0550003051758ms
+	-Process SSR: 88.5100021362305ms
+	-Pre Opaque Render: 0.20000000298023ms
+	-Render 3D Cluster Elements: 6.77299976348877ms
+	-Pack 3D Cluster Elements: 0.23800000548363ms
+	-Update Volumetric Fog: 0.06100000068545ms
+	-Render FogVolumes: 1.51400005817413ms
+	-Render Fog: 51.0099983215332ms
+	-Filter Fog: 5.32100009918213ms
+	-Integrate Fog: 1.70700001716614ms
+	-Render Opaque Pass: 448.535003662109ms
+	-Process Post Opaque Compositor Effects: 0.13799999654293ms
+	-Render Sky: 0.96799999475479ms
+	-Process Post Sky Compositor Effects: 0.13500000536442ms
+	-Copy Screen Texture: 0.12200000137091ms
+	-Copy Depth Texture: 3.27600002288818ms
+	-Process Pre Transparent Compositor Effects: 0.1140000000596ms
+	-Render 3D Transparent Pass: 2.99799990653992ms
+	-Resolve: 0.11200000345707ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.49900007247925ms
+	-Process Post Transparent Compositor Effects: 0.09499999880791ms
+	-Tonemap: 10.1999998092651ms
+	-Depth of Field: 64.8830032348633ms
+	-SMAA: 31.9950008392334ms
+	-Cull 2D Lights: 0.10400000214577ms
+	-Cull CanvasItem Tree: 0.76399999856949ms
+	-Render CanvasItems: 10.1029996871948ms
+GPU PROFILE (total 0.531ms): 
+	-Frame Begin: 0.29016666942173ms
+	-Prepare Render Frame: 0.40811112191942ms
+	-Update GPUParticles: 0.01427777773804ms
+	-Render VoxelGI: 5.9607777065701ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.01555555562178ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.01666666567326ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.0161666671435ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.01577777829435ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.01572222179837ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.01522222326861ms
+	-Render Depth Pre-Pass: 17.0376112196181ms
+	-Render OmniLight Shadows: 84.674553765191ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 16.8679996066623ms
+	-Prepare Depth for SSAO/SSIL: 0.59666665395101ms
+	-Process SSAO: 10.9326112535265ms
+	-Process SSIL: 4.87472237481011ms
+	-Process SSR: 5.6267221238878ms
+	-Pre Opaque Render: 0.01827777756585ms
+	-Render 3D Cluster Elements: 0.44911109076606ms
+	-Pack 3D Cluster Elements: 0.01711111101839ms
+	-Render FogVolumes: 0.10283333063126ms
+	-Render Fog: 2.62572224934896ms
+	-Filter Fog: 0.31016667683919ms
+	-Integrate Fog: 0.10961111386617ms
+	-Render Opaque Pass: 25.4942220052083ms
+	-Render Sky: 0.06311111317741ms
+	-Copy Depth Texture: 0.19055555926429ms
+	-Render 3D Transparent Pass: 0.16799999607934ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.6132222281562ms
+	-Tonemap: 0.68022224638197ms
+	-Depth of Field: 5.09588877360026ms
+	-SMAA: 2.08572218153212ms
+	-Cull CanvasItem Tree: 0.04255555735694ms
+	-Render CanvasItems: 0.77700005637275ms
+GPU PROFILE (total 0.57ms): 
+	-Frame Begin: 0.0924090905623ms
+	-Prepare Render Frame: 0.32286364381964ms
+GPU PROFILE (total 0.372ms): 
+	-Frame Begin: 0.15383332570394ms
+	-Prepare Render Frame: 0.33503328959147ms
+GPU PROFILE (total 0.449ms): 
+	-Frame Begin: 0.12083333730698ms
+	-Prepare Render Frame: 0.31912497679392ms
+GPU PROFILE (total 11479.176ms): 
+	-Frame Begin: 0.06599999964237ms
+	-Prepare Render Frame: 0.27700001001358ms
+	-Cull 2D Lights: 0.15999999642372ms
+	-Cull CanvasItem Tree: 0.79900002479553ms
+	-Render CanvasItems: 12.4190006256104ms
+	-Update Occlusion Buffer: 0.07000000029802ms
+	-Update Visibility Dependencies: 0.07599999755621ms
+	-Cull 3D Scene: 0.06199999898672ms
+	-Cull DirectionalLight3D, Split 0: 0.03099999949336ms
+	-Cull DirectionalLight3D, Split 1: 0.08100000023842ms
+	-Cull DirectionalLight3D, Split 2: 0.07500000298023ms
+	-Cull DirectionalLight3D, Split 3: 2.49600005149841ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.483000010252ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.533999979496ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.47400000691414ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.56499999761581ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.47600004076958ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.45900005102158ms
+	-Cull SpotLight3D Shadow: 0.07999999821186ms
+	-Render 3D Scene: 0.11800000071526ms
+	-Prepare 3D Scene: 0.05900000035763ms
+	-Setup 3D Scene: 0.06599999964237ms
+	-Update GPUParticles: 0.17499999701977ms
+	-Setup Sky: 0.07900000363588ms
+	-Render Depth Pre-Pass: 1445.77502441406ms
+	-Process Pre Opaque Compositor Effects: 0.09499999880791ms
+	-Setup Shadows: 0.26899999380112ms
+	-Render OmniLight Shadows: 1213.26196289062ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 376.785003662109ms
+	-Prepare Depth for SSAO/SSIL: 9.94400024414062ms
+	-Process SSAO: 197.97900390625ms
+	-Process SSIL: 57.7319984436035ms
+	-Process SSR: 82.8809967041016ms
+	-Pre Opaque Render: 0.18899999558926ms
+	-Render 3D Cluster Elements: 6.24700021743774ms
+	-Pack 3D Cluster Elements: 0.27000001072884ms
+	-Update Volumetric Fog: 0.03599999845028ms
+	-Render FogVolumes: 1.38999998569489ms
+	-Render Fog: 44.9799995422363ms
+	-Filter Fog: 5.11100006103516ms
+	-Integrate Fog: 1.56099998950958ms
+	-Render Opaque Pass: 7891.3681640625ms
+	-Process Post Opaque Compositor Effects: 0.10400000214577ms
+	-Render Sky: 0.98299998044968ms
+	-Process Post Sky Compositor Effects: 0.12399999797344ms
+	-Copy Screen Texture: 0.10400000214577ms
+	-Copy Depth Texture: 3.20199990272522ms
+	-Process Pre Transparent Compositor Effects: 0.15800000727177ms
+	-Render 3D Transparent Pass: 2.45700001716614ms
+	-Resolve: 0.10000000149012ms
+	-Copy Final Framebuffer (SSIL/SSR): 6.99499988555908ms
+	-Process Post Transparent Compositor Effects: 0.097999997437ms
+	-Tonemap: 10.2589998245239ms
+	-Depth of Field: 64.9830017089844ms
+	-SMAA: 28.9479999542236ms
+GPU PROFILE (total 3659.026ms): 
+	-Frame Begin: 0.08100000023842ms
+	-Prepare Render Frame: 0.18500000238419ms
+	-Render VoxelGI: 20.5729999542236ms
+	-Update Occlusion Buffer: 0.06899999827147ms
+	-Update Visibility Dependencies: 0.05600000172853ms
+	-Cull 3D Scene: 0.04800000041723ms
+	-Cull DirectionalLight3D, Split 0: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 1: 0.05200000107288ms
+	-Cull DirectionalLight3D, Split 2: 0.06899999827147ms
+	-Cull DirectionalLight3D, Split 3: 0.05299999937415ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.47999998927116ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.48899999260902ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.54299998283386ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.48199999332428ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.48900002241135ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.5120000243187ms
+	-Cull SpotLight3D Shadow: 0.07299999892712ms
+	-Render 3D Scene: 0.05299999937415ms
+	-Prepare 3D Scene: 0.0570000000298ms
+	-Setup 3D Scene: 0.097999997437ms
+	-Update GPUParticles: 0.11900000274181ms
+	-Setup Sky: 0.05900000035763ms
+	-Render Depth Pre-Pass: 304.529998779297ms
+	-Process Pre Opaque Compositor Effects: 0.1169999986887ms
+	-Setup Shadows: 0.10300000011921ms
+	-Render OmniLight Shadows: 1966.64697265625ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 320.394012451172ms
+	-Prepare Depth for SSAO/SSIL: 8.27200031280518ms
+	-Process SSAO: 140.335998535156ms
+	-Process SSIL: 57.7980003356934ms
+	-Process SSR: 83.9400024414062ms
+	-Pre Opaque Render: 0.18999999761581ms
+	-Render 3D Cluster Elements: 6.5939998626709ms
+	-Pack 3D Cluster Elements: 0.26100000739098ms
+	-Update Volumetric Fog: 0.03500000014901ms
+	-Render FogVolumes: 1.35899996757507ms
+	-Render Fog: 49.140998840332ms
+	-Filter Fog: 5.81899976730347ms
+	-Integrate Fog: 1.78199994564056ms
+	-Render Opaque Pass: 413.572998046875ms
+	-Process Post Opaque Compositor Effects: 0.12300000339746ms
+	-Render Sky: 1.12699997425079ms
+	-Process Post Sky Compositor Effects: 0.10000000149012ms
+	-Copy Screen Texture: 0.09499999880791ms
+	-Copy Depth Texture: 4.95100021362305ms
+	-Process Pre Transparent Compositor Effects: 0.09700000286102ms
+	-Render 3D Transparent Pass: 119.773002624512ms
+	-Resolve: 0.11999999731779ms
+	-Copy Final Framebuffer (SSIL/SSR): 11.7019996643066ms
+	-Process Post Transparent Compositor Effects: 0.08299999684095ms
+	-Tonemap: 10.7589998245239ms
+	-Depth of Field: 79.4130020141602ms
+	-SMAA: 28.753999710083ms
+	-Cull 2D Lights: 0.1169999986887ms
+	-Cull CanvasItem Tree: 0.76300001144409ms
+	-Render CanvasItems: 11.3530006408691ms
+SCATTO 004_risveglio in 730 s
+GPU PROFILE (total 3659.026ms): 
+	-Frame Begin: 0.08100000023842ms
+	-Prepare Render Frame: 0.18500000238419ms
+	-Render VoxelGI: 20.5729999542236ms
+	-Update Occlusion Buffer: 0.06899999827147ms
+	-Update Visibility Dependencies: 0.05600000172853ms
+	-Cull 3D Scene: 0.04800000041723ms
+	-Cull DirectionalLight3D, Split 0: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 1: 0.05200000107288ms
+	-Cull DirectionalLight3D, Split 2: 0.06899999827147ms
+	-Cull DirectionalLight3D, Split 3: 0.05299999937415ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.47999998927116ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.48899999260902ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.54299998283386ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.48199999332428ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.48900002241135ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.5120000243187ms
+	-Cull SpotLight3D Shadow: 0.07299999892712ms
+	-Render 3D Scene: 0.05299999937415ms
+	-Prepare 3D Scene: 0.0570000000298ms
+	-Setup 3D Scene: 0.097999997437ms
+	-Update GPUParticles: 0.11900000274181ms
+	-Setup Sky: 0.05900000035763ms
+	-Render Depth Pre-Pass: 304.529998779297ms
+	-Process Pre Opaque Compositor Effects: 0.1169999986887ms
+	-Setup Shadows: 0.10300000011921ms
+	-Render OmniLight Shadows: 1966.64697265625ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 320.394012451172ms
+	-Prepare Depth for SSAO/SSIL: 8.27200031280518ms
+	-Process SSAO: 140.335998535156ms
+	-Process SSIL: 57.7980003356934ms
+	-Process SSR: 83.9400024414062ms
+	-Pre Opaque Render: 0.18999999761581ms
+	-Render 3D Cluster Elements: 6.5939998626709ms
+	-Pack 3D Cluster Elements: 0.26100000739098ms
+	-Update Volumetric Fog: 0.03500000014901ms
+	-Render FogVolumes: 1.35899996757507ms
+	-Render Fog: 49.140998840332ms
+	-Filter Fog: 5.81899976730347ms
+	-Integrate Fog: 1.78199994564056ms
+	-Render Opaque Pass: 413.572998046875ms
+	-Process Post Opaque Compositor Effects: 0.12300000339746ms
+	-Render Sky: 1.12699997425079ms
+	-Process Post Sky Compositor Effects: 0.10000000149012ms
+	-Copy Screen Texture: 0.09499999880791ms
+	-Copy Depth Texture: 4.95100021362305ms
+	-Process Pre Transparent Compositor Effects: 0.09700000286102ms
+	-Render 3D Transparent Pass: 119.773002624512ms
+	-Resolve: 0.11999999731779ms
+	-Copy Final Framebuffer (SSIL/SSR): 11.7019996643066ms
+	-Process Post Transparent Compositor Effects: 0.08299999684095ms
+	-Tonemap: 10.7589998245239ms
+	-Depth of Field: 79.4130020141602ms
+	-SMAA: 28.753999710083ms
+	-Cull 2D Lights: 0.1169999986887ms
+	-Cull CanvasItem Tree: 0.76300001144409ms
+	-Render CanvasItems: 11.3530006408691ms
+GPU PROFILE (total 0.381ms): 
+	-Frame Begin: 0.08517856257302ms
+	-Prepare Render Frame: 0.30435715402876ms
+	-Render VoxelGI: 0.96728570120675ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.02014285751751ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.0208214287247ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.02135714249951ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.02117857124124ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.02557142930371ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.02232142857143ms
+	-Render Depth Pre-Pass: 11.3053567068917ms
+	-Render OmniLight Shadows: 61.7561427525112ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 10.7830004010882ms
+	-Prepare Depth for SSAO/SSIL: 0.36810714857919ms
+	-Process SSAO: 6.89585712977818ms
+	-Process SSIL: 3.02764293125698ms
+	-Process SSR: 3.47300011771066ms
+	-Pre Opaque Render: 0.01192857112203ms
+	-Render 3D Cluster Elements: 0.23942857129233ms
+	-Render FogVolumes: 0.04832143017224ms
+	-Render Fog: 1.71310710906982ms
+	-Filter Fog: 0.18671429157257ms
+	-Integrate Fog: 0.0617142873151ms
+	-Render Opaque Pass: 13.4622137887137ms
+	-Render Sky: 0.03489285707474ms
+	-Copy Depth Texture: 0.11321428843907ms
+	-Render 3D Transparent Pass: 0.09128571408136ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.25635714190347ms
+	-Tonemap: 0.36564285414559ms
+	-Depth of Field: 2.31021417890276ms
+	-SMAA: 1.01971428734916ms
+	-Cull CanvasItem Tree: 0.02864285664899ms
+	-Render CanvasItems: 0.35210715021406ms
+GPU PROFILE (total 0.358ms): 
+	-Frame Begin: 0.09467857224601ms
+	-Prepare Render Frame: 0.30175001280648ms
+GPU PROFILE (total 3.171ms): 
+	-Frame Begin: 0.10987097986283ms
+	-Prepare Render Frame: 0.39838704755229ms
+GPU PROFILE (total 0.426ms): 
+	-Frame Begin: 0.07257143088749ms
+	-Prepare Render Frame: 0.26471427508763ms
+GPU PROFILE (total 7122.167ms): 
+	-Frame Begin: 0.06300000101328ms
+	-Prepare Render Frame: 0.30000001192093ms
+	-Cull 2D Lights: 0.19400000572205ms
+	-Cull CanvasItem Tree: 0.90500003099442ms
+	-Render CanvasItems: 11.1319999694824ms
+	-Update Occlusion Buffer: 0.1089999973774ms
+	-Update Visibility Dependencies: 0.05200000107288ms
+	-Cull 3D Scene: 0.04600000008941ms
+	-Cull DirectionalLight3D, Split 0: 0.08399999886751ms
+	-Cull DirectionalLight3D, Split 1: 0.04500000178814ms
+	-Cull DirectionalLight3D, Split 2: 0.05900000035763ms
+	-Cull DirectionalLight3D, Split 3: 1.76199996471405ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.4990000128746ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.55099999904633ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.60000002384186ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.58499991893768ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.65599995851517ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.65100002288818ms
+	-Cull SpotLight3D Shadow: 0.08799999952316ms
+	-Render 3D Scene: 0.0869999974966ms
+	-Prepare 3D Scene: 0.07800000160933ms
+	-Setup 3D Scene: 0.125ms
+	-Update GPUParticles: 0.08500000089407ms
+	-Setup Sky: 0.07000000029802ms
+	-Render Depth Pre-Pass: 454.653015136719ms
+	-Process Pre Opaque Compositor Effects: 0.10700000077486ms
+	-Setup Shadows: 0.11900000274181ms
+	-Render OmniLight Shadows: 999.296997070312ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 341.231994628906ms
+	-Prepare Depth for SSAO/SSIL: 7.47300004959106ms
+	-Process SSAO: 141.412994384766ms
+	-Process SSIL: 56.9070014953613ms
+	-Process SSR: 79.2760009765625ms
+	-Pre Opaque Render: 0.17700000107288ms
+	-Render 3D Cluster Elements: 7.25400018692017ms
+	-Pack 3D Cluster Elements: 0.23199999332428ms
+	-Update Volumetric Fog: 0.04399999976158ms
+	-Render FogVolumes: 1.02799999713898ms
+	-Render Fog: 49.7949981689453ms
+	-Filter Fog: 8.41300010681152ms
+	-Integrate Fog: 2.12800002098083ms
+	-Render Opaque Pass: 4831.02001953125ms
+	-Process Post Opaque Compositor Effects: 0.13899999856949ms
+	-Render Sky: 0.97100001573563ms
+	-Process Post Sky Compositor Effects: 0.10300000011921ms
+	-Copy Screen Texture: 0.09399999678135ms
+	-Copy Depth Texture: 5.15799999237061ms
+	-Process Pre Transparent Compositor Effects: 0.11900000274181ms
+	-Render 3D Transparent Pass: 2.15199995040894ms
+	-Resolve: 0.10499999672174ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.76999998092651ms
+	-Process Post Transparent Compositor Effects: 0.1140000000596ms
+	-Tonemap: 10.2049999237061ms
+	-Depth of Field: 64.8320007324219ms
+	-SMAA: 26.4309997558594ms
+GPU PROFILE (total 3675.436ms): 
+	-Frame Begin: 0.06800000369549ms
+	-Prepare Render Frame: 0.17599999904633ms
+	-Render VoxelGI: 76.6039962768555ms
+	-Update Occlusion Buffer: 0.09099999815226ms
+	-Update Visibility Dependencies: 0.06899999827147ms
+	-Cull 3D Scene: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 0: 0.06899999827147ms
+	-Cull DirectionalLight3D, Split 1: 0.07000000029802ms
+	-Cull DirectionalLight3D, Split 2: 0.06899999827147ms
+	-Cull DirectionalLight3D, Split 3: 0.07400000095367ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.58100003004074ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.65299999713898ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.5799999833107ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.57300001382828ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.6129999756813ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.57599997520447ms
+	-Cull SpotLight3D Shadow: 0.06899999827147ms
+	-Render 3D Scene: 0.097999997437ms
+	-Prepare 3D Scene: 0.07299999892712ms
+	-Setup 3D Scene: 0.06499999761581ms
+	-Update GPUParticles: 0.11800000071526ms
+	-Setup Sky: 0.10300000011921ms
+	-Render Depth Pre-Pass: 245.985000610352ms
+	-Process Pre Opaque Compositor Effects: 0.1169999986887ms
+	-Setup Shadows: 0.13500000536442ms
+	-Render OmniLight Shadows: 2001.47094726562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 340.300994873047ms
+	-Prepare Depth for SSAO/SSIL: 8.59200000762939ms
+	-Process SSAO: 142.11799621582ms
+	-Process SSIL: 59.1220016479492ms
+	-Process SSR: 95.0759963989258ms
+	-Pre Opaque Render: 0.20900000631809ms
+	-Render 3D Cluster Elements: 7.94099998474121ms
+	-Pack 3D Cluster Elements: 0.266999989748ms
+	-Update Volumetric Fog: 0.0599999986589ms
+	-Render FogVolumes: 1.22800004482269ms
+	-Render Fog: 52.9580001831055ms
+	-Filter Fog: 8.25100040435791ms
+	-Integrate Fog: 2.16700005531311ms
+	-Render Opaque Pass: 489.441009521484ms
+	-Process Post Opaque Compositor Effects: 0.09600000083447ms
+	-Render Sky: 1.05200004577637ms
+	-Process Post Sky Compositor Effects: 0.097999997437ms
+	-Copy Screen Texture: 0.10000000149012ms
+	-Copy Depth Texture: 3.55299997329712ms
+	-Process Pre Transparent Compositor Effects: 0.10100000351667ms
+	-Render 3D Transparent Pass: 2.26799988746643ms
+	-Resolve: 0.10400000214577ms
+	-Copy Final Framebuffer (SSIL/SSR): 8.48099994659424ms
+	-Process Post Transparent Compositor Effects: 0.13699999451637ms
+	-Tonemap: 10.2880001068115ms
+	-Depth of Field: 70.0439987182617ms
+	-SMAA: 26.875ms
+	-Cull 2D Lights: 0.10199999809265ms
+	-Cull CanvasItem Tree: 0.72500002384186ms
+	-Render CanvasItems: 10.0430011749268ms
+SCATTO 005_risveglio in 751 s
+GPU PROFILE (total 3675.436ms): 
+	-Frame Begin: 0.06800000369549ms
+	-Prepare Render Frame: 0.17599999904633ms
+	-Render VoxelGI: 76.6039962768555ms
+	-Update Occlusion Buffer: 0.09099999815226ms
+	-Update Visibility Dependencies: 0.06899999827147ms
+	-Cull 3D Scene: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 0: 0.06899999827147ms
+	-Cull DirectionalLight3D, Split 1: 0.07000000029802ms
+	-Cull DirectionalLight3D, Split 2: 0.06899999827147ms
+	-Cull DirectionalLight3D, Split 3: 0.07400000095367ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.58100003004074ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.65299999713898ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.5799999833107ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.57300001382828ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.6129999756813ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.57599997520447ms
+	-Cull SpotLight3D Shadow: 0.06899999827147ms
+	-Render 3D Scene: 0.097999997437ms
+	-Prepare 3D Scene: 0.07299999892712ms
+	-Setup 3D Scene: 0.06499999761581ms
+	-Update GPUParticles: 0.11800000071526ms
+	-Setup Sky: 0.10300000011921ms
+	-Render Depth Pre-Pass: 245.985000610352ms
+	-Process Pre Opaque Compositor Effects: 0.1169999986887ms
+	-Setup Shadows: 0.13500000536442ms
+	-Render OmniLight Shadows: 2001.47094726562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 340.300994873047ms
+	-Prepare Depth for SSAO/SSIL: 8.59200000762939ms
+	-Process SSAO: 142.11799621582ms
+	-Process SSIL: 59.1220016479492ms
+	-Process SSR: 95.0759963989258ms
+	-Pre Opaque Render: 0.20900000631809ms
+	-Render 3D Cluster Elements: 7.94099998474121ms
+	-Pack 3D Cluster Elements: 0.266999989748ms
+	-Update Volumetric Fog: 0.0599999986589ms
+	-Render FogVolumes: 1.22800004482269ms
+	-Render Fog: 52.9580001831055ms
+	-Filter Fog: 8.25100040435791ms
+	-Integrate Fog: 2.16700005531311ms
+	-Render Opaque Pass: 489.441009521484ms
+	-Process Post Opaque Compositor Effects: 0.09600000083447ms
+	-Render Sky: 1.05200004577637ms
+	-Process Post Sky Compositor Effects: 0.097999997437ms
+	-Copy Screen Texture: 0.10000000149012ms
+	-Copy Depth Texture: 3.55299997329712ms
+	-Process Pre Transparent Compositor Effects: 0.10100000351667ms
+	-Render 3D Transparent Pass: 2.26799988746643ms
+	-Resolve: 0.10400000214577ms
+	-Copy Final Framebuffer (SSIL/SSR): 8.48099994659424ms
+	-Process Post Transparent Compositor Effects: 0.13699999451637ms
+	-Tonemap: 10.2880001068115ms
+	-Depth of Field: 70.0439987182617ms
+	-SMAA: 26.875ms
+	-Cull 2D Lights: 0.10199999809265ms
+	-Cull CanvasItem Tree: 0.72500002384186ms
+	-Render CanvasItems: 10.0430011749268ms
+GPU PROFILE (total 0.389ms): 
+	-Frame Begin: 0.07646876573563ms
+	-Prepare Render Frame: 0.25371870398521ms
+	-Render VoxelGI: 2.4925000667572ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.01356249954551ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.01296874880791ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.01340625062585ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.01390625070781ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.01315625011921ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.0112812500447ms
+	-Render Depth Pre-Pass: 7.30640602111816ms
+	-Render OmniLight Shadows: 50.7851867675781ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 9.89559364318848ms
+	-Prepare Depth for SSAO/SSIL: 0.27450001239777ms
+	-Process SSAO: 5.88749980926514ms
+	-Process SSIL: 2.61809372901917ms
+	-Process SSR: 3.4224374294281ms
+	-Pre Opaque Render: 0.01618750020862ms
+	-Render 3D Cluster Elements: 0.27043750882149ms
+	-Render FogVolumes: 0.03709375113249ms
+	-Render Fog: 1.53843748569489ms
+	-Filter Fog: 0.20703125ms
+	-Integrate Fog: 0.05590625107288ms
+	-Render Opaque Pass: 10.5863437652588ms
+	-Render Sky: 0.03068749979138ms
+	-Copy Depth Texture: 0.10100000351667ms
+	-Render 3D Transparent Pass: 0.07356250286102ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.23100000619888ms
+	-Tonemap: 0.32046875357628ms
+	-Depth of Field: 2.03278136253357ms
+	-SMAA: 0.83143752813339ms
+	-Cull CanvasItem Tree: 0.02700000070035ms
+	-Render CanvasItems: 0.31584379076958ms
+GPU PROFILE (total 1.122ms): 
+	-Frame Begin: 0.090524995327ms
+	-Prepare Render Frame: 0.24680001735687ms
+GPU PROFILE (total 0.379ms): 
+	-Frame Begin: 0.07722728360783ms
+	-Prepare Render Frame: 0.26345454562794ms
+GPU PROFILE (total 2876.458ms): 
+	-Frame Begin: 0.0570000000298ms
+	-Prepare Render Frame: 0.23800000548363ms
+	-Cull 2D Lights: 0.17800000309944ms
+	-Cull CanvasItem Tree: 0.83899998664856ms
+	-Render CanvasItems: 13.9159994125366ms
+	-Update Occlusion Buffer: 0.10300000011921ms
+	-Update Visibility Dependencies: 0.04600000008941ms
+	-Cull 3D Scene: 0.06499999761581ms
+	-Cull DirectionalLight3D, Split 0: 0.08399999886751ms
+	-Cull DirectionalLight3D, Split 1: 0.05400000140071ms
+	-Cull DirectionalLight3D, Split 2: 0.07100000232458ms
+	-Cull DirectionalLight3D, Split 3: 1.75300002098083ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.71699994802475ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.70200002193451ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.61400002241135ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.63099998235703ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.73199999332428ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.65199995040894ms
+	-Cull SpotLight3D Shadow: 0.07000000029802ms
+	-Render 3D Scene: 0.09399999678135ms
+	-Prepare 3D Scene: 0.07500000298023ms
+	-Setup 3D Scene: 0.07299999892712ms
+	-Update GPUParticles: 0.19400000572205ms
+	-Setup Sky: 0.07999999821186ms
+	-Render Depth Pre-Pass: 300.019012451172ms
+	-Process Pre Opaque Compositor Effects: 0.10300000011921ms
+	-Setup Shadows: 0.09000000357628ms
+	-Render OmniLight Shadows: 1200.17602539062ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 301.623992919922ms
+	-Prepare Depth for SSAO/SSIL: 8.55000019073486ms
+	-Process SSAO: 182.384002685547ms
+	-Process SSIL: 84.0240020751953ms
+	-Process SSR: 115.053001403809ms
+	-Pre Opaque Render: 0.18600000441074ms
+	-Render 3D Cluster Elements: 8.09799957275391ms
+	-Pack 3D Cluster Elements: 0.31400001049042ms
+	-Update Volumetric Fog: 0.03599999845028ms
+	-Render FogVolumes: 2.23499989509583ms
+	-Render Fog: 50.4370002746582ms
+	-Filter Fog: 5.2350001335144ms
+	-Integrate Fog: 1.70799994468689ms
+	-Render Opaque Pass: 474.579986572266ms
+	-Process Post Opaque Compositor Effects: 0.10199999809265ms
+	-Render Sky: 0.98299998044968ms
+	-Process Post Sky Compositor Effects: 0.11800000071526ms
+	-Copy Screen Texture: 0.11900000274181ms
+	-Copy Depth Texture: 3.28800010681152ms
+	-Process Pre Transparent Compositor Effects: 0.1089999973774ms
+	-Render 3D Transparent Pass: 2.75699996948242ms
+	-Resolve: 0.08799999952316ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.01900005340576ms
+	-Process Post Transparent Compositor Effects: 0.13400000333786ms
+	-Tonemap: 10.3020000457764ms
+	-Depth of Field: 64.5790023803711ms
+	-SMAA: 25.3840007781982ms
+GPU PROFILE (total 3891.994ms): 
+	-Frame Begin: 0.06400000303984ms
+	-Prepare Render Frame: 0.17000000178814ms
+	-Render VoxelGI: 18.6350002288818ms
+	-Update Occlusion Buffer: 0.05299999937415ms
+	-Update Visibility Dependencies: 0.04300000146031ms
+	-Cull 3D Scene: 0.05400000140071ms
+	-Cull DirectionalLight3D, Split 0: 0.05499999970198ms
+	-Cull DirectionalLight3D, Split 1: 0.05499999970198ms
+	-Cull DirectionalLight3D, Split 2: 0.04399999976158ms
+	-Cull DirectionalLight3D, Split 3: 0.03599999845028ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.46199998259544ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.4839999973774ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.46099999547005ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.42800000309944ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.45399996638298ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.42199999094009ms
+	-Cull SpotLight3D Shadow: 0.04100000113249ms
+	-Render 3D Scene: 0.03900000080466ms
+	-Prepare 3D Scene: 0.04399999976158ms
+	-Setup 3D Scene: 0.07100000232458ms
+	-Update GPUParticles: 0.0869999974966ms
+	-Setup Sky: 0.07199999690056ms
+	-Render Depth Pre-Pass: 280.296997070312ms
+	-Process Pre Opaque Compositor Effects: 0.08200000226498ms
+	-Setup Shadows: 0.1169999986887ms
+	-Render OmniLight Shadows: 2140.26000976562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 307.156005859375ms
+	-Prepare Depth for SSAO/SSIL: 7.34700012207031ms
+	-Process SSAO: 141.352996826172ms
+	-Process SSIL: 56.9970016479492ms
+	-Process SSR: 114.324996948242ms
+	-Pre Opaque Render: 0.17200000584126ms
+	-Render 3D Cluster Elements: 9.60900020599365ms
+	-Pack 3D Cluster Elements: 0.34099999070168ms
+	-Update Volumetric Fog: 0.07500000298023ms
+	-Render FogVolumes: 2.74200010299683ms
+	-Render Fog: 50.6529998779297ms
+	-Filter Fog: 9.79599952697754ms
+	-Integrate Fog: 2.33999991416931ms
+	-Render Opaque Pass: 605.471008300781ms
+	-Process Post Opaque Compositor Effects: 0.07900000363588ms
+	-Render Sky: 1.03299999237061ms
+	-Process Post Sky Compositor Effects: 0.08500000089407ms
+	-Copy Screen Texture: 0.08900000154972ms
+	-Copy Depth Texture: 4.1269998550415ms
+	-Process Pre Transparent Compositor Effects: 0.10700000077486ms
+	-Render 3D Transparent Pass: 2.82299995422363ms
+	-Resolve: 0.12800000607967ms
+	-Copy Final Framebuffer (SSIL/SSR): 8.76799964904785ms
+	-Process Post Transparent Compositor Effects: 0.07400000095367ms
+	-Tonemap: 10.2950000762939ms
+	-Depth of Field: 72.9899978637695ms
+	-SMAA: 25.5659999847412ms
+	-Cull 2D Lights: 0.1059999987483ms
+	-Cull CanvasItem Tree: 0.75399994850159ms
+	-Render CanvasItems: 9.90499973297119ms
+SCATTO 006_risveglio in 768 s
+GPU PROFILE (total 3891.994ms): 
+	-Frame Begin: 0.06400000303984ms
+	-Prepare Render Frame: 0.17000000178814ms
+	-Render VoxelGI: 18.6350002288818ms
+	-Update Occlusion Buffer: 0.05299999937415ms
+	-Update Visibility Dependencies: 0.04300000146031ms
+	-Cull 3D Scene: 0.05400000140071ms
+	-Cull DirectionalLight3D, Split 0: 0.05499999970198ms
+	-Cull DirectionalLight3D, Split 1: 0.05499999970198ms
+	-Cull DirectionalLight3D, Split 2: 0.04399999976158ms
+	-Cull DirectionalLight3D, Split 3: 0.03599999845028ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.46199998259544ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.4839999973774ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.46099999547005ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.42800000309944ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.45399996638298ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.42199999094009ms
+	-Cull SpotLight3D Shadow: 0.04100000113249ms
+	-Render 3D Scene: 0.03900000080466ms
+	-Prepare 3D Scene: 0.04399999976158ms
+	-Setup 3D Scene: 0.07100000232458ms
+	-Update GPUParticles: 0.0869999974966ms
+	-Setup Sky: 0.07199999690056ms
+	-Render Depth Pre-Pass: 280.296997070312ms
+	-Process Pre Opaque Compositor Effects: 0.08200000226498ms
+	-Setup Shadows: 0.1169999986887ms
+	-Render OmniLight Shadows: 2140.26000976562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 307.156005859375ms
+	-Prepare Depth for SSAO/SSIL: 7.34700012207031ms
+	-Process SSAO: 141.352996826172ms
+	-Process SSIL: 56.9970016479492ms
+	-Process SSR: 114.324996948242ms
+	-Pre Opaque Render: 0.17200000584126ms
+	-Render 3D Cluster Elements: 9.60900020599365ms
+	-Pack 3D Cluster Elements: 0.34099999070168ms
+	-Update Volumetric Fog: 0.07500000298023ms
+	-Render FogVolumes: 2.74200010299683ms
+	-Render Fog: 50.6529998779297ms
+	-Filter Fog: 9.79599952697754ms
+	-Integrate Fog: 2.33999991416931ms
+	-Render Opaque Pass: 605.471008300781ms
+	-Process Post Opaque Compositor Effects: 0.07900000363588ms
+	-Render Sky: 1.03299999237061ms
+	-Process Post Sky Compositor Effects: 0.08500000089407ms
+	-Copy Screen Texture: 0.08900000154972ms
+	-Copy Depth Texture: 4.1269998550415ms
+	-Process Pre Transparent Compositor Effects: 0.10700000077486ms
+	-Render 3D Transparent Pass: 2.82299995422363ms
+	-Resolve: 0.12800000607967ms
+	-Copy Final Framebuffer (SSIL/SSR): 8.76799964904785ms
+	-Process Post Transparent Compositor Effects: 0.07400000095367ms
+	-Tonemap: 10.2950000762939ms
+	-Depth of Field: 72.9899978637695ms
+	-SMAA: 25.5659999847412ms
+	-Cull 2D Lights: 0.1059999987483ms
+	-Cull CanvasItem Tree: 0.75399994850159ms
+	-Render CanvasItems: 9.90499973297119ms
+GPU PROFILE (total 0.412ms): 
+	-Frame Begin: 0.08347726951946ms
+	-Prepare Render Frame: 0.24695459279147ms
+	-Render VoxelGI: 0.45613635670055ms
+	-Render Depth Pre-Pass: 7.50802265514027ms
+	-Render OmniLight Shadows: 46.9043634588068ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 6.37495422363281ms
+	-Prepare Depth for SSAO/SSIL: 0.17281818389893ms
+	-Process SSAO: 3.18040917136452ms
+	-Process SSIL: 1.30113636363636ms
+	-Process SSR: 1.95502281188965ms
+	-Render 3D Cluster Elements: 0.14849999817935ms
+	-Render FogVolumes: 0.03945454413241ms
+	-Render Fog: 1.10131818597967ms
+	-Filter Fog: 0.13329544934359ms
+	-Integrate Fog: 0.05049999735572ms
+	-Render Opaque Pass: 10.9525451660156ms
+	-Render Sky: 0.02552272785794ms
+	-Copy Depth Texture: 0.13561363653703ms
+	-Render 3D Transparent Pass: 4.89470464533026ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.27372726527127ms
+	-Tonemap: 0.26286363601685ms
+	-Depth of Field: 1.8220908425071ms
+	-SMAA: 0.59270455620506ms
+	-Cull CanvasItem Tree: 0.01593181897293ms
+	-Render CanvasItems: 0.23345455256375ms
+GPU PROFILE (total 0.382ms): 
+	-Frame Begin: 0.07302000999451ms
+	-Prepare Render Frame: 0.24438003540039ms
+GPU PROFILE (total 2726.011ms): 
+	-Frame Begin: 0.05799999833107ms
+	-Prepare Render Frame: 0.24699999392033ms
+	-Cull 2D Lights: 0.20100000500679ms
+	-Cull CanvasItem Tree: 0.79700005054474ms
+	-Render CanvasItems: 10.7399997711182ms
+	-Update Occlusion Buffer: 0.09099999815226ms
+	-Update Visibility Dependencies: 0.06700000166893ms
+	-Cull 3D Scene: 0.09399999678135ms
+	-Cull DirectionalLight3D, Split 0: 0.07299999892712ms
+	-Cull DirectionalLight3D, Split 1: 0.07699999958277ms
+	-Cull DirectionalLight3D, Split 2: 0.05600000172853ms
+	-Cull DirectionalLight3D, Split 3: 1.68099999427795ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.59600001573563ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.48599997162819ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.57700002193451ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.4210000038147ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.62900000810623ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.63099998235703ms
+	-Cull SpotLight3D Shadow: 0.19400000572205ms
+	-Render 3D Scene: 0.07900000363588ms
+	-Prepare 3D Scene: 0.08200000226498ms
+	-Setup 3D Scene: 0.09300000220537ms
+	-Update GPUParticles: 0.19300000369549ms
+	-Setup Sky: 0.07100000232458ms
+	-Render Depth Pre-Pass: 272.352996826172ms
+	-Process Pre Opaque Compositor Effects: 0.09200000017881ms
+	-Setup Shadows: 0.10400000214577ms
+	-Render OmniLight Shadows: 1007.708984375ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 268.901000976562ms
+	-Prepare Depth for SSAO/SSIL: 10.375ms
+	-Process SSAO: 193.45100402832ms
+	-Process SSIL: 83.5270004272461ms
+	-Process SSR: 110.661003112793ms
+	-Pre Opaque Render: 0.1879999935627ms
+	-Render 3D Cluster Elements: 6.59700012207031ms
+	-Pack 3D Cluster Elements: 0.27099999785423ms
+	-Update Volumetric Fog: 0.06400000303984ms
+	-Render FogVolumes: 1.63399994373322ms
+	-Render Fog: 42.7470016479492ms
+	-Filter Fog: 6.17399978637695ms
+	-Integrate Fog: 1.59200000762939ms
+	-Render Opaque Pass: 583.927001953125ms
+	-Process Post Opaque Compositor Effects: 0.11299999803305ms
+	-Render Sky: 1.06099998950958ms
+	-Process Post Sky Compositor Effects: 0.10199999809265ms
+	-Copy Screen Texture: 0.11999999731779ms
+	-Copy Depth Texture: 3.28699994087219ms
+	-Process Pre Transparent Compositor Effects: 0.12099999934435ms
+	-Render 3D Transparent Pass: 2.13199996948242ms
+	-Resolve: 0.1330000013113ms
+	-Copy Final Framebuffer (SSIL/SSR): 6.97900009155273ms
+	-Process Post Transparent Compositor Effects: 0.07299999892712ms
+	-Tonemap: 10.2530002593994ms
+	-Depth of Field: 65.818000793457ms
+	-SMAA: 22.5200004577637ms
+GPU PROFILE (total 3800.82ms): 
+	-Frame Begin: 0.08100000023842ms
+	-Prepare Render Frame: 0.16200000047684ms
+	-Render VoxelGI: 20.8159999847412ms
+	-Update Occlusion Buffer: 0.04600000008941ms
+	-Update Visibility Dependencies: 0.08100000023842ms
+	-Cull 3D Scene: 0.097999997437ms
+	-Cull DirectionalLight3D, Split 0: 0.05000000074506ms
+	-Cull DirectionalLight3D, Split 1: 0.03400000184774ms
+	-Cull DirectionalLight3D, Split 2: 0.04500000178814ms
+	-Cull DirectionalLight3D, Split 3: 0.05200000107288ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.48999997973442ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.43999999761581ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.49099999666214ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.55900001525879ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.44999998807907ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.55899995565414ms
+	-Cull SpotLight3D Shadow: 0.20299999415874ms
+	-Render 3D Scene: 0.05000000074506ms
+	-Prepare 3D Scene: 0.06700000166893ms
+	-Setup 3D Scene: 0.12300000339746ms
+	-Update GPUParticles: 0.10999999940395ms
+	-Setup Sky: 0.08799999952316ms
+	-Render Depth Pre-Pass: 282.819000244141ms
+	-Process Pre Opaque Compositor Effects: 0.12200000137091ms
+	-Setup Shadows: 0.08200000226498ms
+	-Render OmniLight Shadows: 1905.01000976562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 263.427001953125ms
+	-Prepare Depth for SSAO/SSIL: 7.29699993133545ms
+	-Process SSAO: 140.425003051758ms
+	-Process SSIL: 57.0989990234375ms
+	-Process SSR: 90.7919998168945ms
+	-Pre Opaque Render: 0.2039999961853ms
+	-Render 3D Cluster Elements: 7.09200000762939ms
+	-Pack 3D Cluster Elements: 0.28299999237061ms
+	-Update Volumetric Fog: 0.07199999690056ms
+	-Render FogVolumes: 1.71000003814697ms
+	-Render Fog: 49.3639984130859ms
+	-Filter Fog: 8.64700031280518ms
+	-Integrate Fog: 2.21600008010864ms
+	-Render Opaque Pass: 830.35498046875ms
+	-Process Post Opaque Compositor Effects: 0.10499999672174ms
+	-Render Sky: 0.9549999833107ms
+	-Process Post Sky Compositor Effects: 0.09200000017881ms
+	-Copy Screen Texture: 0.125ms
+	-Copy Depth Texture: 3.81800007820129ms
+	-Process Pre Transparent Compositor Effects: 0.0869999974966ms
+	-Render 3D Transparent Pass: 2.15100002288818ms
+	-Resolve: 0.10000000149012ms
+	-Copy Final Framebuffer (SSIL/SSR): 8.0ms
+	-Process Post Transparent Compositor Effects: 0.07800000160933ms
+	-Tonemap: 10.1890001296997ms
+	-Depth of Field: 64.6470031738281ms
+	-SMAA: 22.4130001068115ms
+	-Cull 2D Lights: 0.10199999809265ms
+	-Cull CanvasItem Tree: 0.69400000572205ms
+	-Render CanvasItems: 10.5999994277954ms
+SCATTO 007_risveglio in 784 s
+GPU PROFILE (total 3800.82ms): 
+	-Frame Begin: 0.08100000023842ms
+	-Prepare Render Frame: 0.16200000047684ms
+	-Render VoxelGI: 20.8159999847412ms
+	-Update Occlusion Buffer: 0.04600000008941ms
+	-Update Visibility Dependencies: 0.08100000023842ms
+	-Cull 3D Scene: 0.097999997437ms
+	-Cull DirectionalLight3D, Split 0: 0.05000000074506ms
+	-Cull DirectionalLight3D, Split 1: 0.03400000184774ms
+	-Cull DirectionalLight3D, Split 2: 0.04500000178814ms
+	-Cull DirectionalLight3D, Split 3: 0.05200000107288ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.48999997973442ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.43999999761581ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.49099999666214ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.55900001525879ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.44999998807907ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.55899995565414ms
+	-Cull SpotLight3D Shadow: 0.20299999415874ms
+	-Render 3D Scene: 0.05000000074506ms
+	-Prepare 3D Scene: 0.06700000166893ms
+	-Setup 3D Scene: 0.12300000339746ms
+	-Update GPUParticles: 0.10999999940395ms
+	-Setup Sky: 0.08799999952316ms
+	-Render Depth Pre-Pass: 282.819000244141ms
+	-Process Pre Opaque Compositor Effects: 0.12200000137091ms
+	-Setup Shadows: 0.08200000226498ms
+	-Render OmniLight Shadows: 1905.01000976562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 263.427001953125ms
+	-Prepare Depth for SSAO/SSIL: 7.29699993133545ms
+	-Process SSAO: 140.425003051758ms
+	-Process SSIL: 57.0989990234375ms
+	-Process SSR: 90.7919998168945ms
+	-Pre Opaque Render: 0.2039999961853ms
+	-Render 3D Cluster Elements: 7.09200000762939ms
+	-Pack 3D Cluster Elements: 0.28299999237061ms
+	-Update Volumetric Fog: 0.07199999690056ms
+	-Render FogVolumes: 1.71000003814697ms
+	-Render Fog: 49.3639984130859ms
+	-Filter Fog: 8.64700031280518ms
+	-Integrate Fog: 2.21600008010864ms
+	-Render Opaque Pass: 830.35498046875ms
+	-Process Post Opaque Compositor Effects: 0.10499999672174ms
+	-Render Sky: 0.9549999833107ms
+	-Process Post Sky Compositor Effects: 0.09200000017881ms
+	-Copy Screen Texture: 0.125ms
+	-Copy Depth Texture: 3.81800007820129ms
+	-Process Pre Transparent Compositor Effects: 0.0869999974966ms
+	-Render 3D Transparent Pass: 2.15100002288818ms
+	-Resolve: 0.10000000149012ms
+	-Copy Final Framebuffer (SSIL/SSR): 8.0ms
+	-Process Post Transparent Compositor Effects: 0.07800000160933ms
+	-Tonemap: 10.1890001296997ms
+	-Depth of Field: 64.6470031738281ms
+	-SMAA: 22.4130001068115ms
+	-Cull 2D Lights: 0.10199999809265ms
+	-Cull CanvasItem Tree: 0.69400000572205ms
+	-Render CanvasItems: 10.5999994277954ms
+GPU PROFILE (total 0.343ms): 
+	-Frame Begin: 0.10223256709964ms
+	-Prepare Render Frame: 0.23974418640137ms
+	-Render VoxelGI: 0.4697907026424ms
+	-Render Depth Pre-Pass: 5.95267433343932ms
+	-Render OmniLight Shadows: 37.3688141578852ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 6.99702347156613ms
+	-Prepare Depth for SSAO/SSIL: 0.20390696858251ms
+	-Process SSAO: 4.45999997161156ms
+	-Process SSIL: 1.97725588776344ms
+	-Process SSR: 2.80620929806731ms
+	-Render 3D Cluster Elements: 0.15527907083201ms
+	-Render FogVolumes: 0.03965116378873ms
+	-Render Fog: 1.11332560694495ms
+	-Filter Fog: 0.12181395153667ms
+	-Integrate Fog: 0.03937209206958ms
+	-Render Opaque Pass: 13.5086513785429ms
+	-Render Sky: 0.02288372156232ms
+	-Copy Depth Texture: 0.09606976841771ms
+	-Render 3D Transparent Pass: 0.05097674214563ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.16983720868133ms
+	-Tonemap: 0.25232559026674ms
+	-Depth of Field: 1.51072089616642ms
+	-SMAA: 0.5233953609023ms
+	-Cull CanvasItem Tree: 0.01718604564667ms
+	-Render CanvasItems: 0.25816280897274ms
+GPU PROFILE (total 0.427ms): 
+	-Frame Begin: 0.07913954313411ms
+	-Prepare Render Frame: 0.25160467901895ms
+GPU PROFILE (total 0.361ms): 
+	-Frame Begin: 0.08125000447035ms
+	-Prepare Render Frame: 0.23987500369549ms
+GPU PROFILE (total 2963.091ms): 
+	-Frame Begin: 0.09499999880791ms
+	-Prepare Render Frame: 0.27399998903275ms
+	-Cull 2D Lights: 0.16799999773502ms
+	-Cull CanvasItem Tree: 0.80799996852875ms
+	-Render CanvasItems: 11.0059995651245ms
+	-Update Occlusion Buffer: 0.06599999964237ms
+	-Update Visibility Dependencies: 0.0489999987185ms
+	-Cull 3D Scene: 0.0570000000298ms
+	-Cull DirectionalLight3D, Split 0: 0.02899999916553ms
+	-Cull DirectionalLight3D, Split 1: 0.05299999937415ms
+	-Cull DirectionalLight3D, Split 2: 0.07299999892712ms
+	-Cull DirectionalLight3D, Split 3: 1.817999958992ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.72399997711182ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.54699999094009ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.73199999332428ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.591000020504ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.56300002336502ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.55099999904633ms
+	-Cull SpotLight3D Shadow: 0.2960000038147ms
+	-Render 3D Scene: 0.08900000154972ms
+	-Prepare 3D Scene: 0.12300000339746ms
+	-Setup 3D Scene: 0.15399999916553ms
+	-Update GPUParticles: 0.05799999833107ms
+	-Setup Sky: 0.06499999761581ms
+	-Render Depth Pre-Pass: 254.324005126953ms
+	-Process Pre Opaque Compositor Effects: 0.13600000739098ms
+	-Setup Shadows: 0.06300000101328ms
+	-Render OmniLight Shadows: 1151.53796386719ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 332.654998779297ms
+	-Prepare Depth for SSAO/SSIL: 7.83599996566772ms
+	-Process SSAO: 141.154998779297ms
+	-Process SSIL: 79.2210006713867ms
+	-Process SSR: 125.399002075195ms
+	-Pre Opaque Render: 0.18500000238419ms
+	-Render 3D Cluster Elements: 8.64299964904785ms
+	-Pack 3D Cluster Elements: 0.34299999475479ms
+	-Update Volumetric Fog: 0.05000000074506ms
+	-Render FogVolumes: 2.11100006103516ms
+	-Render Fog: 50.4309997558594ms
+	-Filter Fog: 8.55700016021729ms
+	-Integrate Fog: 2.17499995231628ms
+	-Render Opaque Pass: 661.439025878906ms
+	-Process Post Opaque Compositor Effects: 0.11100000143051ms
+	-Render Sky: 0.96899998188019ms
+	-Process Post Sky Compositor Effects: 0.11200000345707ms
+	-Copy Screen Texture: 0.09399999678135ms
+	-Copy Depth Texture: 4.11100006103516ms
+	-Process Pre Transparent Compositor Effects: 0.1059999987483ms
+	-Render 3D Transparent Pass: 2.02699995040894ms
+	-Resolve: 0.09300000220537ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.88299989700317ms
+	-Process Post Transparent Compositor Effects: 0.10400000214577ms
+	-Tonemap: 10.4069995880127ms
+	-Depth of Field: 64.7149963378906ms
+	-SMAA: 22.3519992828369ms
+GPU PROFILE (total 3973.24ms): 
+	-Frame Begin: 0.07900000363588ms
+	-Prepare Render Frame: 0.16200000047684ms
+	-Render VoxelGI: 19.326000213623ms
+	-Update Occlusion Buffer: 0.04399999976158ms
+	-Update Visibility Dependencies: 0.08299999684095ms
+	-Cull 3D Scene: 0.07699999958277ms
+	-Cull DirectionalLight3D, Split 0: 0.04800000041723ms
+	-Cull DirectionalLight3D, Split 1: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 2: 0.09200000017881ms
+	-Cull DirectionalLight3D, Split 3: 0.06899999827147ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.54500007629395ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.56000000238419ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.5229999423027ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.65700000524521ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.53400003910065ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.52499997615814ms
+	-Cull SpotLight3D Shadow: 0.16899999976158ms
+	-Render 3D Scene: 0.05299999937415ms
+	-Prepare 3D Scene: 0.05900000035763ms
+	-Setup 3D Scene: 0.06499999761581ms
+	-Update GPUParticles: 0.17399999499321ms
+	-Setup Sky: 0.05799999833107ms
+	-Render Depth Pre-Pass: 255.511993408203ms
+	-Process Pre Opaque Compositor Effects: 0.10400000214577ms
+	-Setup Shadows: 0.11299999803305ms
+	-Render OmniLight Shadows: 2180.79907226562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 275.217987060547ms
+	-Prepare Depth for SSAO/SSIL: 7.11700010299683ms
+	-Process SSAO: 142.695999145508ms
+	-Process SSIL: 77.4970016479492ms
+	-Process SSR: 125.182998657227ms
+	-Pre Opaque Render: 0.20200000703335ms
+	-Render 3D Cluster Elements: 8.35400009155273ms
+	-Pack 3D Cluster Elements: 0.37700000405312ms
+	-Update Volumetric Fog: 0.0570000000298ms
+	-Render FogVolumes: 2.23799991607666ms
+	-Render Fog: 50.9109992980957ms
+	-Filter Fog: 8.45600032806396ms
+	-Integrate Fog: 2.38299989700317ms
+	-Render Opaque Pass: 679.18701171875ms
+	-Process Post Opaque Compositor Effects: 0.10000000149012ms
+	-Render Sky: 0.95099997520447ms
+	-Process Post Sky Compositor Effects: 0.10800000280142ms
+	-Copy Screen Texture: 0.11999999731779ms
+	-Copy Depth Texture: 4.3730001449585ms
+	-Process Pre Transparent Compositor Effects: 0.14200000464916ms
+	-Render 3D Transparent Pass: 2.05200004577637ms
+	-Resolve: 0.12999999523163ms
+	-Copy Final Framebuffer (SSIL/SSR): 9.61100006103516ms
+	-Process Post Transparent Compositor Effects: 0.10300000011921ms
+	-Tonemap: 10.2290000915527ms
+	-Depth of Field: 67.4550018310547ms
+	-SMAA: 22.2290000915527ms
+	-Cull 2D Lights: 0.09899999946356ms
+	-Cull CanvasItem Tree: 0.73600000143051ms
+	-Render CanvasItems: 10.0410003662109ms
+SCATTO 008_risveglio in 801 s
+GPU PROFILE (total 3973.24ms): 
+	-Frame Begin: 0.07900000363588ms
+	-Prepare Render Frame: 0.16200000047684ms
+	-Render VoxelGI: 19.326000213623ms
+	-Update Occlusion Buffer: 0.04399999976158ms
+	-Update Visibility Dependencies: 0.08299999684095ms
+	-Cull 3D Scene: 0.07699999958277ms
+	-Cull DirectionalLight3D, Split 0: 0.04800000041723ms
+	-Cull DirectionalLight3D, Split 1: 0.06800000369549ms
+	-Cull DirectionalLight3D, Split 2: 0.09200000017881ms
+	-Cull DirectionalLight3D, Split 3: 0.06899999827147ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.54500007629395ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.56000000238419ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.5229999423027ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.65700000524521ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.53400003910065ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.52499997615814ms
+	-Cull SpotLight3D Shadow: 0.16899999976158ms
+	-Render 3D Scene: 0.05299999937415ms
+	-Prepare 3D Scene: 0.05900000035763ms
+	-Setup 3D Scene: 0.06499999761581ms
+	-Update GPUParticles: 0.17399999499321ms
+	-Setup Sky: 0.05799999833107ms
+	-Render Depth Pre-Pass: 255.511993408203ms
+	-Process Pre Opaque Compositor Effects: 0.10400000214577ms
+	-Setup Shadows: 0.11299999803305ms
+	-Render OmniLight Shadows: 2180.79907226562ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 275.217987060547ms
+	-Prepare Depth for SSAO/SSIL: 7.11700010299683ms
+	-Process SSAO: 142.695999145508ms
+	-Process SSIL: 77.4970016479492ms
+	-Process SSR: 125.182998657227ms
+	-Pre Opaque Render: 0.20200000703335ms
+	-Render 3D Cluster Elements: 8.35400009155273ms
+	-Pack 3D Cluster Elements: 0.37700000405312ms
+	-Update Volumetric Fog: 0.0570000000298ms
+	-Render FogVolumes: 2.23799991607666ms
+	-Render Fog: 50.9109992980957ms
+	-Filter Fog: 8.45600032806396ms
+	-Integrate Fog: 2.38299989700317ms
+	-Render Opaque Pass: 679.18701171875ms
+	-Process Post Opaque Compositor Effects: 0.10000000149012ms
+	-Render Sky: 0.95099997520447ms
+	-Process Post Sky Compositor Effects: 0.10800000280142ms
+	-Copy Screen Texture: 0.11999999731779ms
+	-Copy Depth Texture: 4.3730001449585ms
+	-Process Pre Transparent Compositor Effects: 0.14200000464916ms
+	-Render 3D Transparent Pass: 2.05200004577637ms
+	-Resolve: 0.12999999523163ms
+	-Copy Final Framebuffer (SSIL/SSR): 9.61100006103516ms
+	-Process Post Transparent Compositor Effects: 0.10300000011921ms
+	-Tonemap: 10.2290000915527ms
+	-Depth of Field: 67.4550018310547ms
+	-SMAA: 22.2290000915527ms
+	-Cull 2D Lights: 0.09899999946356ms
+	-Cull CanvasItem Tree: 0.73600000143051ms
+	-Render CanvasItems: 10.0410003662109ms
+GPU PROFILE (total 0.366ms): 
+	-Frame Begin: 0.08133999824524ms
+	-Prepare Render Frame: 0.25509994506836ms
+	-Render VoxelGI: 0.40799999237061ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.01054000020027ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.0106400001049ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.01125999927521ms
+	-Render Depth Pre-Pass: 5.08221984863281ms
+	-Render OmniLight Shadows: 34.7434008789063ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 11.2057202148437ms
+	-Prepare Depth for SSAO/SSIL: 0.16156000137329ms
+	-Process SSAO: 2.80230010986328ms
+	-Process SSIL: 1.21463996887207ms
+	-Process SSR: 1.83792007446289ms
+	-Render 3D Cluster Elements: 0.1271399974823ms
+	-Render FogVolumes: 0.03676000118256ms
+	-Render Fog: 0.96737998962402ms
+	-Filter Fog: 0.10355999946594ms
+	-Integrate Fog: 0.03121999979019ms
+	-Render Opaque Pass: 13.0439794921875ms
+	-Render Sky: 0.02256000041962ms
+	-Copy Depth Texture: 0.09105999946594ms
+	-Render 3D Transparent Pass: 1.16449996948242ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.22403999328613ms
+	-Tonemap: 0.21041999816895ms
+	-Depth of Field: 1.54397994995117ms
+	-SMAA: 0.44715999603271ms
+	-Cull CanvasItem Tree: 0.01508000016212ms
+	-Render CanvasItems: 0.20412000656128ms
+GPU PROFILE (total 0.427ms): 
+	-Frame Begin: 0.07102272727273ms
+	-Prepare Render Frame: 0.25049996376038ms
+GPU PROFILE (total 3039.245ms): 
+	-Frame Begin: 0.09600000083447ms
+	-Prepare Render Frame: 0.28200000524521ms
+	-Cull 2D Lights: 0.16500000655651ms
+	-Cull CanvasItem Tree: 0.74500000476837ms
+	-Render CanvasItems: 14.4180002212524ms
+	-Update Occlusion Buffer: 0.04399999976158ms
+	-Update Visibility Dependencies: 0.09399999678135ms
+	-Cull 3D Scene: 0.07500000298023ms
+	-Cull DirectionalLight3D, Split 0: 0.07000000029802ms
+	-Cull DirectionalLight3D, Split 1: 0.07900000363588ms
+	-Cull DirectionalLight3D, Split 2: 0.07900000363588ms
+	-Cull DirectionalLight3D, Split 3: 1.69799995422363ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.41999998688698ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.59899997711182ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.64499998092651ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.46800002455711ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.51399999856949ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.61599999666214ms
+	-Cull SpotLight3D Shadow: 0.22600001096725ms
+	-Render 3D Scene: 0.097999997437ms
+	-Prepare 3D Scene: 0.08799999952316ms
+	-Setup 3D Scene: 0.13500000536442ms
+	-Update GPUParticles: 0.08900000154972ms
+	-Setup Sky: 0.09300000220537ms
+	-Render Depth Pre-Pass: 231.444000244141ms
+	-Process Pre Opaque Compositor Effects: 0.09700000286102ms
+	-Setup Shadows: 0.10199999809265ms
+	-Render OmniLight Shadows: 1000.79699707031ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 682.411987304688ms
+	-Prepare Depth for SSAO/SSIL: 7.57800006866455ms
+	-Process SSAO: 140.675003051758ms
+	-Process SSIL: 57.173999786377ms
+	-Process SSR: 84.8600006103516ms
+	-Pre Opaque Render: 0.20299999415874ms
+	-Render 3D Cluster Elements: 7.44500017166138ms
+	-Pack 3D Cluster Elements: 0.2960000038147ms
+	-Update Volumetric Fog: 0.04100000113249ms
+	-Render FogVolumes: 1.64199995994568ms
+	-Render Fog: 42.7089996337891ms
+	-Filter Fog: 5.41800022125244ms
+	-Integrate Fog: 1.51900005340576ms
+	-Render Opaque Pass: 592.461975097656ms
+	-Process Post Opaque Compositor Effects: 0.11900000274181ms
+	-Render Sky: 0.97399997711182ms
+	-Process Post Sky Compositor Effects: 0.1059999987483ms
+	-Copy Screen Texture: 0.06599999964237ms
+	-Copy Depth Texture: 4.3439998626709ms
+	-Process Pre Transparent Compositor Effects: 0.11500000208616ms
+	-Render 3D Transparent Pass: 3.06399989128113ms
+	-Resolve: 0.09300000220537ms
+	-Copy Final Framebuffer (SSIL/SSR): 13.201000213623ms
+	-Process Post Transparent Compositor Effects: 0.06800000369549ms
+	-Tonemap: 13.2220001220703ms
+	-Depth of Field: 91.697998046875ms
+	-SMAA: 28.7999992370605ms
+GPU PROFILE (total 3453.497ms): 
+	-Frame Begin: 0.2119999974966ms
+	-Prepare Render Frame: 0.36399999260902ms
+	-Render VoxelGI: 21.5100002288818ms
+	-Update Occlusion Buffer: 0.09200000017881ms
+	-Update Visibility Dependencies: 0.08600000292063ms
+	-Cull 3D Scene: 0.06199999898672ms
+	-Cull DirectionalLight3D, Split 0: 0.02999999932945ms
+	-Cull DirectionalLight3D, Split 1: 0.09099999815226ms
+	-Cull DirectionalLight3D, Split 2: 0.07100000232458ms
+	-Cull DirectionalLight3D, Split 3: 0.08399999886751ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.61100000143051ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.82099997997284ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.73300004005432ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.70300000905991ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.62800002098083ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.70100003480911ms
+	-Cull SpotLight3D Shadow: 0.23999999463558ms
+	-Render 3D Scene: 0.06100000068545ms
+	-Prepare 3D Scene: 0.1059999987483ms
+	-Setup 3D Scene: 0.08399999886751ms
+	-Update GPUParticles: 0.125ms
+	-Setup Sky: 0.06499999761581ms
+	-Render Depth Pre-Pass: 250.300994873047ms
+	-Process Pre Opaque Compositor Effects: 0.125ms
+	-Setup Shadows: 0.12200000137091ms
+	-Render OmniLight Shadows: 1658.52502441406ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 342.753997802734ms
+	-Prepare Depth for SSAO/SSIL: 7.15500020980835ms
+	-Process SSAO: 184.419998168945ms
+	-Process SSIL: 82.0179977416992ms
+	-Process SSR: 111.361000061035ms
+	-Pre Opaque Render: 0.22900000214577ms
+	-Render 3D Cluster Elements: 8.49400043487549ms
+	-Pack 3D Cluster Elements: 0.3129999935627ms
+	-Update Volumetric Fog: 0.03599999845028ms
+	-Render FogVolumes: 2.09500002861023ms
+	-Render Fog: 48.2389984130859ms
+	-Filter Fog: 5.48999977111816ms
+	-Integrate Fog: 1.74000000953674ms
+	-Render Opaque Pass: 593.609008789062ms
+	-Process Post Opaque Compositor Effects: 0.09700000286102ms
+	-Render Sky: 0.93400001525879ms
+	-Process Post Sky Compositor Effects: 0.08500000089407ms
+	-Copy Screen Texture: 0.1089999973774ms
+	-Copy Depth Texture: 3.18400001525879ms
+	-Process Pre Transparent Compositor Effects: 0.08900000154972ms
+	-Render 3D Transparent Pass: 2.04299998283386ms
+	-Resolve: 0.10199999809265ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.51700019836426ms
+	-Process Post Transparent Compositor Effects: 0.12300000339746ms
+	-Tonemap: 10.1990003585815ms
+	-Depth of Field: 64.6910018920898ms
+	-SMAA: 23.2940006256104ms
+	-Cull 2D Lights: 0.12099999934435ms
+	-Cull CanvasItem Tree: 0.7049999833107ms
+	-Render CanvasItems: 10.3190002441406ms
+SCATTO 009_risveglio in 816 s
+GPU PROFILE (total 3453.497ms): 
+	-Frame Begin: 0.2119999974966ms
+	-Prepare Render Frame: 0.36399999260902ms
+	-Render VoxelGI: 21.5100002288818ms
+	-Update Occlusion Buffer: 0.09200000017881ms
+	-Update Visibility Dependencies: 0.08600000292063ms
+	-Cull 3D Scene: 0.06199999898672ms
+	-Cull DirectionalLight3D, Split 0: 0.02999999932945ms
+	-Cull DirectionalLight3D, Split 1: 0.09099999815226ms
+	-Cull DirectionalLight3D, Split 2: 0.07100000232458ms
+	-Cull DirectionalLight3D, Split 3: 0.08399999886751ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.61100000143051ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.82099997997284ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.73300004005432ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.70300000905991ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.62800002098083ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.70100003480911ms
+	-Cull SpotLight3D Shadow: 0.23999999463558ms
+	-Render 3D Scene: 0.06100000068545ms
+	-Prepare 3D Scene: 0.1059999987483ms
+	-Setup 3D Scene: 0.08399999886751ms
+	-Update GPUParticles: 0.125ms
+	-Setup Sky: 0.06499999761581ms
+	-Render Depth Pre-Pass: 250.300994873047ms
+	-Process Pre Opaque Compositor Effects: 0.125ms
+	-Setup Shadows: 0.12200000137091ms
+	-Render OmniLight Shadows: 1658.52502441406ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 342.753997802734ms
+	-Prepare Depth for SSAO/SSIL: 7.15500020980835ms
+	-Process SSAO: 184.419998168945ms
+	-Process SSIL: 82.0179977416992ms
+	-Process SSR: 111.361000061035ms
+	-Pre Opaque Render: 0.22900000214577ms
+	-Render 3D Cluster Elements: 8.49400043487549ms
+	-Pack 3D Cluster Elements: 0.3129999935627ms
+	-Update Volumetric Fog: 0.03599999845028ms
+	-Render FogVolumes: 2.09500002861023ms
+	-Render Fog: 48.2389984130859ms
+	-Filter Fog: 5.48999977111816ms
+	-Integrate Fog: 1.74000000953674ms
+	-Render Opaque Pass: 593.609008789062ms
+	-Process Post Opaque Compositor Effects: 0.09700000286102ms
+	-Render Sky: 0.93400001525879ms
+	-Process Post Sky Compositor Effects: 0.08500000089407ms
+	-Copy Screen Texture: 0.1089999973774ms
+	-Copy Depth Texture: 3.18400001525879ms
+	-Process Pre Transparent Compositor Effects: 0.08900000154972ms
+	-Render 3D Transparent Pass: 2.04299998283386ms
+	-Resolve: 0.10199999809265ms
+	-Copy Final Framebuffer (SSIL/SSR): 7.51700019836426ms
+	-Process Post Transparent Compositor Effects: 0.12300000339746ms
+	-Tonemap: 10.1990003585815ms
+	-Depth of Field: 64.6910018920898ms
+	-SMAA: 23.2940006256104ms
+	-Cull 2D Lights: 0.12099999934435ms
+	-Cull CanvasItem Tree: 0.7049999833107ms
+	-Render CanvasItems: 10.3190002441406ms
+GPU PROFILE (total 0.372ms): 
+	-Frame Begin: 0.07646667162577ms
+	-Prepare Render Frame: 0.25100000169542ms
+	-Render VoxelGI: 0.43624445597331ms
+	-Render Depth Pre-Pass: 5.19202236599392ms
+	-Render OmniLight Shadows: 33.1725558810764ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 8.53859998914931ms
+	-Prepare Depth for SSAO/SSIL: 0.18831111060248ms
+	-Process SSAO: 3.75566677517361ms
+	-Process SSIL: 1.81277770996094ms
+	-Process SSR: 2.49937778049045ms
+	-Render 3D Cluster Elements: 0.18088889651828ms
+	-Render FogVolumes: 0.04662222332425ms
+	-Render Fog: 1.1553333706326ms
+	-Filter Fog: 0.19082221984863ms
+	-Integrate Fog: 0.05599999957614ms
+	-Render Opaque Pass: 13.7751993815104ms
+	-Render Sky: 0.02317777739631ms
+	-Copy Depth Texture: 0.09006666607327ms
+	-Render 3D Transparent Pass: 0.04555555449592ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.22040000491672ms
+	-Tonemap: 0.22604444291857ms
+	-Depth of Field: 1.52342224121094ms
+	-SMAA: 0.51817779541016ms
+	-Cull CanvasItem Tree: 0.01686666674084ms
+	-Render CanvasItems: 0.21577777862549ms
+GPU PROFILE (total 0.468ms): 
+	-Frame Begin: 0.08258332312107ms
+	-Prepare Render Frame: 0.26549998919169ms
+GPU PROFILE (total 0.392ms): 
+	-Frame Begin: 0.07999999821186ms
+	-Prepare Render Frame: 0.27599999308586ms
+GPU PROFILE (total 2815.446ms): 
+	-Frame Begin: 0.09499999880791ms
+	-Prepare Render Frame: 0.32100000977516ms
+	-Cull 2D Lights: 0.18199999630451ms
+	-Cull CanvasItem Tree: 0.82100003957748ms
+	-Render CanvasItems: 11.4519996643066ms
+	-Update Occlusion Buffer: 0.08399999886751ms
+	-Update Visibility Dependencies: 0.09300000220537ms
+	-Cull 3D Scene: 0.07500000298023ms
+	-Cull DirectionalLight3D, Split 0: 0.06700000166893ms
+	-Cull DirectionalLight3D, Split 1: 0.07500000298023ms
+	-Cull DirectionalLight3D, Split 2: 0.09700000286102ms
+	-Cull DirectionalLight3D, Split 3: 0.07400000095367ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.72399997711182ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.62900000810623ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.7049999833107ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.6139999628067ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.53800004720688ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.53300005197525ms
+	-Cull SpotLight3D Shadow: 0.3309999704361ms
+	-Render 3D Scene: 0.08799999952316ms
+	-Prepare 3D Scene: 0.097999997437ms
+	-Setup 3D Scene: 0.09600000083447ms
+	-Setup Sky: 0.09300000220537ms
+	-Render Depth Pre-Pass: 229.466003417969ms
+	-Process Pre Opaque Compositor Effects: 0.11900000274181ms
+	-Setup Shadows: 0.07900000363588ms
+	-Render OmniLight Shadows: 1057.60498046875ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 359.858001708984ms
+	-Prepare Depth for SSAO/SSIL: 8.29800033569336ms
+	-Process SSAO: 141.679992675781ms
+	-Process SSIL: 57.5589981079102ms
+	-Process SSR: 84.0670013427734ms
+	-Pre Opaque Render: 0.16200000047684ms
+	-Render 3D Cluster Elements: 6.36999988555908ms
+	-Pack 3D Cluster Elements: 0.28299999237061ms
+	-Update Volumetric Fog: 0.03900000080466ms
+	-Render FogVolumes: 1.87800002098083ms
+	-Render Fog: 43.9189987182617ms
+	-Filter Fog: 5.1269998550415ms
+	-Integrate Fog: 1.88800001144409ms
+	-Render Opaque Pass: 676.299011230469ms
+	-Process Post Opaque Compositor Effects: 0.10999999940395ms
+	-Render Sky: 1.13900005817413ms
+	-Process Post Sky Compositor Effects: 0.0869999974966ms
+	-Copy Screen Texture: 0.12099999934435ms
+	-Copy Depth Texture: 3.25600004196167ms
+	-Process Pre Transparent Compositor Effects: 0.09600000083447ms
+	-Render 3D Transparent Pass: 2.98699998855591ms
+	-Resolve: 0.09700000286102ms
+	-Copy Final Framebuffer (SSIL/SSR): 8.6850004196167ms
+	-Process Post Transparent Compositor Effects: 0.14499999582767ms
+	-Tonemap: 11.0389995574951ms
+	-Depth of Field: 65.4049987792969ms
+	-SMAA: 24.5599994659424ms
+GPU PROFILE (total 4165.578ms): 
+	-Frame Begin: 0.07999999821186ms
+	-Prepare Render Frame: 0.18999999761581ms
+	-Render VoxelGI: 18.0550003051758ms
+	-Update Occlusion Buffer: 0.07000000029802ms
+	-Update Visibility Dependencies: 0.05600000172853ms
+	-Cull 3D Scene: 0.03299999982119ms
+	-Cull DirectionalLight3D, Split 0: 0.02400000020862ms
+	-Cull DirectionalLight3D, Split 1: 0.06300000101328ms
+	-Cull DirectionalLight3D, Split 2: 0.09300000220537ms
+	-Cull DirectionalLight3D, Split 3: 0.03299999982119ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.54800003767014ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.51700001955032ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.41700002551079ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.47500002384186ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.45900002121925ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.58499997854233ms
+	-Cull SpotLight3D Shadow: 0.22800000011921ms
+	-Render 3D Scene: 0.08399999886751ms
+	-Prepare 3D Scene: 0.06100000068545ms
+	-Setup 3D Scene: 0.08500000089407ms
+	-Setup Sky: 0.0570000000298ms
+	-Render Depth Pre-Pass: 228.755004882812ms
+	-Process Pre Opaque Compositor Effects: 0.12300000339746ms
+	-Setup Shadows: 0.10100000351667ms
+	-Render OmniLight Shadows: 1813.4169921875ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 619.716003417969ms
+	-Prepare Depth for SSAO/SSIL: 10.3680000305176ms
+	-Process SSAO: 200.47200012207ms
+	-Process SSIL: 80.5459976196289ms
+	-Process SSR: 118.996002197266ms
+	-Pre Opaque Render: 0.19699999690056ms
+	-Render 3D Cluster Elements: 7.78900003433228ms
+	-Pack 3D Cluster Elements: 0.31600001454353ms
+	-Update Volumetric Fog: 0.04699999839067ms
+	-Render FogVolumes: 2.40100002288818ms
+	-Render Fog: 51.939998626709ms
+	-Filter Fog: 7.57299995422363ms
+	-Integrate Fog: 1.64699995517731ms
+	-Render Opaque Pass: 818.554992675781ms
+	-Process Post Opaque Compositor Effects: 0.37099999189377ms
+	-Render Sky: 1.12399995326996ms
+	-Process Post Sky Compositor Effects: 0.097999997437ms
+	-Copy Screen Texture: 0.11200000345707ms
+	-Copy Depth Texture: 4.11399984359741ms
+	-Process Pre Transparent Compositor Effects: 0.1089999973774ms
+	-Render 3D Transparent Pass: 2.53900003433228ms
+	-Resolve: 0.07000000029802ms
+	-Copy Final Framebuffer (SSIL/SSR): 12.8009996414185ms
+	-Process Post Transparent Compositor Effects: 0.13099999725819ms
+	-Tonemap: 13.8100004196167ms
+	-Depth of Field: 91.1640014648438ms
+	-SMAA: 32.5699996948242ms
+	-Cull 2D Lights: 0.097999997437ms
+	-Cull CanvasItem Tree: 0.65299999713898ms
+	-Render CanvasItems: 15.3499994277954ms
+SCATTO 010_risveglio in 833 s
+GPU PROFILE (total 4165.578ms): 
+	-Frame Begin: 0.07999999821186ms
+	-Prepare Render Frame: 0.18999999761581ms
+	-Render VoxelGI: 18.0550003051758ms
+	-Update Occlusion Buffer: 0.07000000029802ms
+	-Update Visibility Dependencies: 0.05600000172853ms
+	-Cull 3D Scene: 0.03299999982119ms
+	-Cull DirectionalLight3D, Split 0: 0.02400000020862ms
+	-Cull DirectionalLight3D, Split 1: 0.06300000101328ms
+	-Cull DirectionalLight3D, Split 2: 0.09300000220537ms
+	-Cull DirectionalLight3D, Split 3: 0.03299999982119ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.54800003767014ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.51700001955032ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.41700002551079ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.47500002384186ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.45900002121925ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.58499997854233ms
+	-Cull SpotLight3D Shadow: 0.22800000011921ms
+	-Render 3D Scene: 0.08399999886751ms
+	-Prepare 3D Scene: 0.06100000068545ms
+	-Setup 3D Scene: 0.08500000089407ms
+	-Setup Sky: 0.0570000000298ms
+	-Render Depth Pre-Pass: 228.755004882812ms
+	-Process Pre Opaque Compositor Effects: 0.12300000339746ms
+	-Setup Shadows: 0.10100000351667ms
+	-Render OmniLight Shadows: 1813.4169921875ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 619.716003417969ms
+	-Prepare Depth for SSAO/SSIL: 10.3680000305176ms
+	-Process SSAO: 200.47200012207ms
+	-Process SSIL: 80.5459976196289ms
+	-Process SSR: 118.996002197266ms
+	-Pre Opaque Render: 0.19699999690056ms
+	-Render 3D Cluster Elements: 7.78900003433228ms
+	-Pack 3D Cluster Elements: 0.31600001454353ms
+	-Update Volumetric Fog: 0.04699999839067ms
+	-Render FogVolumes: 2.40100002288818ms
+	-Render Fog: 51.939998626709ms
+	-Filter Fog: 7.57299995422363ms
+	-Integrate Fog: 1.64699995517731ms
+	-Render Opaque Pass: 818.554992675781ms
+	-Process Post Opaque Compositor Effects: 0.37099999189377ms
+	-Render Sky: 1.12399995326996ms
+	-Process Post Sky Compositor Effects: 0.097999997437ms
+	-Copy Screen Texture: 0.11200000345707ms
+	-Copy Depth Texture: 4.11399984359741ms
+	-Process Pre Transparent Compositor Effects: 0.1089999973774ms
+	-Render 3D Transparent Pass: 2.53900003433228ms
+	-Resolve: 0.07000000029802ms
+	-Copy Final Framebuffer (SSIL/SSR): 12.8009996414185ms
+	-Process Post Transparent Compositor Effects: 0.13099999725819ms
+	-Tonemap: 13.8100004196167ms
+	-Depth of Field: 91.1640014648438ms
+	-SMAA: 32.5699996948242ms
+	-Cull 2D Lights: 0.097999997437ms
+	-Cull CanvasItem Tree: 0.65299999713898ms
+	-Render CanvasItems: 15.3499994277954ms
+GPU PROFILE (total 0.558ms): 
+	-Frame Begin: 0.07813635739413ms
+	-Prepare Render Frame: 0.24057574705644ms
+	-Render VoxelGI: 0.29962120634137ms
+	-Render Depth Pre-Pass: 3.48362130829782ms
+	-Render OmniLight Shadows: 25.6469245679451ms
+	-Render GI + Render Directional/SpotLight Shadows (Parallel): 10.1758034446023ms
+	-Prepare Depth for SSAO/SSIL: 0.10912121425975ms
+	-Process SSAO: 2.15430311723189ms
+	-Process SSIL: 0.86627272403601ms
+	-Process SSR: 1.26401519775391ms
+	-Render 3D Cluster Elements: 0.17389394297744ms
+	-Render FogVolumes: 0.02622727191809ms
+	-Render Fog: 0.72886362942782ms
+	-Filter Fog: 0.09490908998432ms
+	-Integrate Fog: 0.02830303076542ms
+	-Render Opaque Pass: 9.15624260179924ms
+	-Render Sky: 0.01731818191933ms
+	-Copy Depth Texture: 0.10722727486582ms
+	-Process Pre Transparent Compositor Effects: 0.01560606017257ms
+	-Render 3D Transparent Pass: 3.54280298406428ms
+	-Copy Final Framebuffer (SSIL/SSR): 0.1699848464041ms
+	-Tonemap: 0.15498484987201ms
+	-Depth of Field: 1.12281822435784ms
+	-SMAA: 0.35471211057721ms
+	-Cull CanvasItem Tree: 0.01054545424201ms
+	-Render CanvasItems: 0.17066666574189ms
+  ok    si gioca
+  [17.8 s] corridoio
+GPU PROFILE (total 0.36ms): 
+	-Frame Begin: 0.07494735717773ms
+	-Prepare Render Frame: 0.25678945842542ms
+RISULTATO: 10 scatti, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+ERROR: 45 shaders of type SceneForwardClusteredShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 1 shaders of type SkyShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 2 shaders of type CanvasShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+ERROR: 3 shaders of type ParticlesShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+
+FERMO MENTRE SI CHIUDE, processo 2597:
+   godot D folio_wait_bit_common
+   godot S futex_do_wait
+   WorkerThread 0 S futex_do_wait
+   WorkerThread 1 S futex_do_wait
+   WorkerThread 2 S futex_do_wait
+   WorkerThread 3 S futex_do_wait
+   godot S futex_do_wait
+   async-io S ep_poll
+   godot S futex_do_wait
+   llvmpipe-0 S futex_do_wait
+   llvmpipe-1 S futex_do_wait
+   llvmpipe-2 S futex_do_wait
+   llvmpipe-3 S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot:disk$0 S futex_do_wait
+   godot S hrtimer_nanosleep
+   godot S hrtimer_nanosleep
+   godot:disk$1 S futex_do_wait
+   WSI swapchain q S futex_do_wait
+   WSI swapchain e S futex_do_wait
+Killed

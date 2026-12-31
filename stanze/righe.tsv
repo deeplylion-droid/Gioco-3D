@@ -1,0 +1,34 @@
+0.0	risveglio	INIZIA
+1.5	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+2.1	VICINI	risveglio	Bava/@MeshInstance3D@1308, Skeleton3D/MostroSqualo_corpo
+2.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+3.6	VICINI	risveglio	
+4.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+5.7	VICINI	risveglio	Bava/@MeshInstance3D@1308, Skeleton3D/MostroSqualo_corpo
+6.7	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+7.2	VICINI	risveglio	Bava/@MeshInstance3D@1308, Skeleton3D/MostroSqualo_corpo
+8.3	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+9.8	VICINI	risveglio	
+17.3	corridoio	INIZIA
+17.7	corridoio	(4.2, 0.0, 39.6)	comandi		senza		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_corridoio
+20.2	corridoio	(-3.0, 0.0, 38.4)	comandi		senza		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_corridoio
+20.5	spogliatoi	INIZIA
+22.7	spogliatoi	(0.9, 0.0, 32.4)	comandi		senza		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_spogliatoi
+23.4	stanzino	INIZIA
+25.0	lavapiedi	INIZIA
+25.2	lavapiedi	(3.3, 0.0, 32.5)	comandi		in mano		Raccolto: Zaino-pompa / Tasto destro: aspira l'acqua · Tasto sinistro: spruzza	004_lavapiedi
+27.7	lavapiedi	(0.0, 0.0, 29.3)	comandi		in mano		Tasto destro: aspira l'acqua · Tasto sinistro: spruzza	005_lavapiedi
+27.9	VICINI	lavapiedi	AcquaLavapiedi/Surface
+30.0	VICINI	lavapiedi	
+30.2	lavapiedi	(0.0, -0.2, 27.5)	comandi		in mano		Tasto destro: aspira l'acqua · Tasto sinistro: spruzza	006_lavapiedi
+30.9	tornello	INIZIA
+31.0	VICINI	tornello	Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+32.2	saracinesca	INIZIA
+32.5	VICINI	saracinesca	
+32.8	saracinesca	(0.6, 0.0, 23.3)	comandi		in mano		Tasto destro: aspira l'acqua · Tasto sinistro: spruzza	007_saracinesca
+35.3	saracinesca	(0.6, 0.0, 23.3)	comandi		in mano			008_saracinesca
+37.8	saracinesca	(0.6, 0.0, 23.3)	comandi		in mano			009_saracinesca
+40.3	VICINI	saracinesca	Architettura/sala_porta_stagna, NebbiaViola/Nebbia
+40.3	saracinesca	(0.0, 0.0, 20.1)	comandi		in mano			010_saracinesca
+41.6	sala ingresso	INIZIA
+41.8	VICINI	sala ingresso	NebbiaViola/Nebbia
