@@ -1,2 +1,10 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+v-lampo || video_risveglio.gd | {} da=1.95 a=2.9
+v-morso || video_risveglio.gd | {} da=4.9 a=6.4
+v-fuga || video_risveglio.gd | {} da=12.6 a=14.0
+v-alzati || video_risveglio.gd | {} da=15.2 a=17.4 fps=15
+interni || luce/bilancio.gd | {} zona=interni varianti=com,senza_polvere disegni=8 attesa=100
+sala || luce/bilancio.gd | {} zona=sala varianti=com,senza_polvere disegni=8 attesa=100
+buia || luce/bilancio.gd | {} zona=buia varianti=com,senza_polvere disegni=8 attesa=100
+tecnici || luce/bilancio.gd | {} zona=tecnici varianti=com,senza_polvere disegni=8 attesa=100
+infermeria || luce/bilancio.gd | {} zona=infermeria varianti=com,senza_polvere disegni=8 attesa=100
+pozze || luce/bilancio.gd | {} zona=pozze varianti=com,senza_polvere disegni=8 attesa=100
