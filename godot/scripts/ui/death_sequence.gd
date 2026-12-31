@@ -143,8 +143,8 @@ const OCCHI_CADUTA := 1.05
 func _disegna_anello() -> void:
 	var c := _anello.size * 0.5
 	var r := minf(c.x, c.y) - 3.0
-	_anello.draw_arc(c, r, 0.0, TAU, 48, Color(TreMani.CREMA, 0.25), 3.0, true)
-	_anello.draw_arc(c, r, -PI * 0.5, -PI * 0.5 + TAU * clampf(hold / hold_to_skip, 0.0, 1.0), 48, Color(TreMani.CREMA, 0.9), 3.0, true)
+	_anello.draw_arc(c, r, 0.0, TAU, 48, Color(0.910, 0.875, 0.784, 0.25), 3.0, true)
+	_anello.draw_arc(c, r, -PI * 0.5, -PI * 0.5 + TAU * clampf(hold / hold_to_skip, 0.0, 1.0), 48, Color(0.910, 0.875, 0.784, 0.9), 3.0, true)
 
 
 ## La presa che dice l'errore (MorteLei): niente glitch, niente lampo. Il nero e la ninna nanna restano di questa scena.

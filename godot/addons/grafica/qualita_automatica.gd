@@ -10,7 +10,7 @@ extends Node
 ##   RisoluzioneDinamica, che parte da lì. Meglio "alto" a 0,77 che "medio" intero.
 ## - Si scende di preset solo se neanche a 0,67 si arriva a 40 fotogrammi al secondo. Mai sotto "medio": nebbia e luci restano
 ##   come sono; il "basso" resta una scelta a mano, o l'avvio sicuro.
-## - Se a chi giocava già cambia il preset, glielo dice AvvisoQualita, con un tasto per tornare com'era. Mai in silenzio.
+## - Se a chi giocava già cambia il preset, lo dicono le opzioni («scelto in automatico: …»), come sempre: niente avvisi sullo schermo.
 ## - Fluido: la mediana dei fotogrammi entro [constant SOGLIA_MS] (tempo della scheda video, se il driver lo dà, e
 ##   tempo del fotogramma intero, che con la sincronia verticale a 60 Hz sta sui 16,7 ms).
 ## - Il giocatore intanto è fermo (input spento), e alla fine lo schermo si schiarisce come sempre.
@@ -35,8 +35,8 @@ var misura_finta: Callable
 signal finita(preset: String)
 
 var _frame_assestamento := 0
-## Chi continua una partita: alla fine si sveglia (Interfaccia.svegliati), invece di schiarire lo schermo.
-var sveglia := false
+## Falso: alla fine lo schermo non lo schiarisce lei, ma chi l'ha avviata (la schermata di caricamento ancora davanti).
+var schiarisce := true
 
 
 ## La prova va fatta adesso? (primo avvio, nessuna scelta a mano; mai nei test automatici, che la avviano da soli)
@@ -110,15 +110,10 @@ func _prova() -> void:
 	Grafica.salva()
 	RenderingServer.viewport_set_measure_render_time(rid, false)
 	print("Qualità automatica: %s (%s)" % [scelto, str(esiti)])
-	if sveglia:
-		Dissolvenza.di(get_tree()).chiudi_occhi()
-		Interfaccia.svegliati(get_tree(), maxi(_frame_assestamento, 2))
-	elif giocatore_fermato and is_instance_valid(GameState.player) and not GameState.player.input_enabled:
+	if giocatore_fermato and is_instance_valid(GameState.player) and not GameState.player.input_enabled:
 		GameState.player.input_enabled = true
-	if not sveglia and Dissolvenza.presente(get_tree()):
+	if schiarisce and Dissolvenza.presente(get_tree()):
 		Dissolvenza.di(get_tree()).schiarisci(1.6, _frame_assestamento)
-	if not nuovo and prima != scelto:
-		get_tree().root.add_child(AvvisoQualita.nuovo(prima, scelto))
 	finita.emit(scelto)
 	queue_free()
 
