@@ -1,9 +1,9 @@
 class_name CorpoOmbra
 extends Node3D
 ## Il giocatore visto da fuori: giacca cerata arancione col cappuccio alzato, zaino-pompa, stivali. Senza volto: sotto il
-## cappuccio c'è solo buio. Uno per tutti: l'ombra del giocatore, i monitor, il teatro d'ombre, la foto.
+## cappuccio c'è solo buio. C'è solo dove una scena lo mette: il teatro d'ombre, la gemella con la giacca, i monitor, la torre di
+## scivoli. In prima persona il giocatore non ha corpo né ombra, come nella 0.6.1.
 ##
-## Come ombra del giocatore ci pensa Corpo (opzione [member Corpo.ombra_corpo]). Per gli altri:
 ##   var o := CorpoOmbra.new(); add_child(o); o.solo_ombra = false
 ##   o.posa(&"cammina", fase, 1.0)      # &"fermo" &"cammina" &"corre" &"chino" &"seduto" &"sdraiato" &"mira" &"mano_alzata"
 ##   o.con_lancia = true; o.tende = 1.0 (la sinistra tesa); o.solleva = 0.3; o.mano_sinistra() nel mondo

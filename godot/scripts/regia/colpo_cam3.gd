@@ -4,7 +4,7 @@ extends Colpo
 ## arancione e uno zaino. Alzi la lancia, la alza. Sei tu. Accanto a te un bambino con la testa a cubo tiene il tubo del tuo
 ## zaino. Ti volti: nessuno. Nell'angolo da cui ti riprende c'è una telecamera di carta, a pastello. Sul monitor il bambino
 ## saluta; neve.
-## La telecamera vede uno strato suo ([constant STRATO]): il corpo del giocatore (CorpoOmbra della squadra mani) e il bambino
+## La telecamera vede uno strato suo ([constant STRATO]): il corpo del giocatore (CorpoOmbra) e il bambino
 ## stanno solo lì. Il monitor si ridisegna 8 volte al secondo, solo mentre lo si può guardare.
 
 const CORPO := "res://scripts/player/mani_corpo_ombra.gd"

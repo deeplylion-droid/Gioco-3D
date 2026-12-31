@@ -44,7 +44,6 @@ func _run() -> void:
 	var base := float(Grafica.valore("fov"))
 	r.set_process(false)
 
-	# (dritta vuol dire ferma nel corpo: il respiro, ManiCamera, la muove di un paio di millimetri)
 	# i colpi
 	for c: Array in [["getto", Vector3.BACK, 0.6, 1.0], ["petto", Vector3.BACK, 0.0, 3.0], ["onda d'uscita", Vector3(1, 0, 1), 1.6, 3.0], ["presa", Vector3.FORWARD, 4.0, 9.0]]:
 		RegiaCamera.colpo(c[1], c[2], c[3])
@@ -93,7 +92,7 @@ func _run() -> void:
 		r._process(DT)
 	_controlla(is_equal_approx(p.camera.fov, base) and r._campi.is_empty(), "e torna")
 	# una scena
-	var posa := Ripresa.posa(Vector3(2, 1, 2), Vector3(5, 1, 2), 20.0)
+	var posa := Transform3D(Basis.looking_at(Vector3(3, 0, 0)) * Basis(Vector3.BACK, deg_to_rad(20.0)), Vector3(2, 1, 2))
 	var salto := 0.0
 	var dove := p.camera.global_position
 	for i in 40:
@@ -106,9 +105,6 @@ func _run() -> void:
 	for i in 30:
 		r._process(DT)
 	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY) and not RegiaCamera.occupata(), "e la ridà")
-	# la ripresa
-	var rip := Ripresa.da([{"t": 0.0, "pos": Vector3.ZERO, "guarda": Vector3.FORWARD, "campo": 62.0}, {"t": 1.0, "pos": Vector3(0, 0, -1), "campo": 46.0, "curva": &"svelta"}, {"t": 1.05, "campo": 84.0, "curva": &"cade"}])
-	_controlla(rip.a(-1.0)["campo"] == 62.0 and rip.a(2.0)["campo"] == 84.0 and (rip.a(2.0)["pos"] as Vector3).z == -1.0 and rip.a(0.3)["campo"] < 55.0, "la ripresa riempie le chiavi e segue le curve")
 	_scritture()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	p.queue_free()

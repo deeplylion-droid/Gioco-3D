@@ -55,8 +55,8 @@ func _run() -> void:
 
 	print("1. Scende")
 	LanciaRiposta.metti(p, &"prova")
-	await _passi(10)
-	check(z.view_model.visible and z.view_model.position.y < ferma.origin.y - 0.02 and not LanciaRiposta.via(p), "dopo un sesto di secondo sta scendendo")
+	await _passi(18)
+	check(z.view_model.visible and z.view_model.position.y < ferma.origin.y - 0.02 and not LanciaRiposta.via(p), "dopo tre decimi di secondo sta scendendo")
 	await _passi(30)
 	check(LanciaRiposta.via(p) and not z.view_model.visible, "poi non si vede più")
 

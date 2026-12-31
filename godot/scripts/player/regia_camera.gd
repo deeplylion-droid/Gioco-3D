@@ -11,7 +11,6 @@ extends Node
 ##   RegiaCamera.colpo(Vector3.DOWN, 0.4, 0.6)   un colpo con un verso (nello spazio della camera): gradi e centimetri. Attacca in un
 ##                                               fotogramma, torna in 0,6 s
 ##   RegiaCamera.fuoco(0.5, 1.0, 0.3)            il fuoco a mezzo metro (solo nelle scene); fuoco_via(0.3) lo toglie
-##   RegiaCamera.ferma(0.5)                      una fotografia: colpi e campo si congelano per mezzo secondo
 ##   RegiaCamera.azzera()                        tutto a posto, subito (lo fa da sé a ogni ripartenza)
 ##
 ## Chi ha spento «Oscillazione della camera» non riceve i colpi; le scene sì.
@@ -31,7 +30,6 @@ var _pos := Vector3.ZERO        # metri e velocità
 var _pos_v := Vector3.ZERO
 var _campi := {}                # nome -> [ora, vuole, gradi al secondo]
 var _scene := {}                # nome -> {posa, campo, peso, vuole, passo}
-var _congelata := 0.0
 var _fuoco := {"d": 2.0, "ora": 0.0, "vuole": 0.0, "passo": 1.0}
 var _messa := false             # abbiamo scritto noi sulla camera: quando non serve più si rimette dritta una volta
 var _scritta := Transform3D.IDENTITY
@@ -120,11 +118,6 @@ static func fuoco_via(secondi := 0.3) -> void:
 		attiva._fuoco["passo"] = 1.0 / maxf(secondi, 0.001)
 
 
-static func ferma(secondi: float) -> void:
-	if attiva:
-		attiva._congelata = maxf(attiva._congelata, secondi)
-
-
 static func azzera() -> void:
 	if attiva == null:
 		return
@@ -135,7 +128,6 @@ static func azzera() -> void:
 	a._pos_v = Vector3.ZERO
 	a._campi.clear()
 	a._scene.clear()
-	a._congelata = 0.0
 	a._fuoco["vuole"] = 0.0
 	a._fuoco["ora"] = 0.0
 
@@ -166,10 +158,7 @@ func _process(delta: float) -> void:
 		set_process(false)
 		return
 	var cam := g.camera
-	if _congelata > 0.0:
-		_congelata -= delta
-	else:
-		_avanza(delta)
+	_avanza(delta)
 	_metti(cam)
 	_metti_fuoco(cam)
 	if not _messa and not _fuoco_messo and _scene.is_empty() and _campi.is_empty() and _rot == Vector3.ZERO and _pos == Vector3.ZERO \
