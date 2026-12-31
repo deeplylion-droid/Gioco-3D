@@ -1,0 +1,228 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     1415 ms
+MISURA il titolo c'è                         2055 ms (da qui     273) fotogramma più lungo    367, nero di fila    273
+MISURA il titolo si vede tutto               4415 ms (da qui    2360) fotogramma più lungo      7, nero di fila    494
+MEMORIA al titolo            del titolo in memoria: 3 su 3 ["medusa_titolo.glb", "medusa_titolo_capelli.tres", "medusa_titolo_ruvidezza.jpg"]; texture 0 MB, vertici 0 MB
+MISURA nuova partita: lo spot parte           916 ms (da qui     916) fotogramma più lungo     78, nero di fila     37
+MISURA la schermata di caricamento           1006 ms (da qui      88) fotogramma più lungo     83, nero di fila    127
+MEMORIA al caricamento       del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA   la sala è stata chiesta              170 ms
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/rapide/giro_rapide.gd:632)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/rapide/giro_rapide.gd:883)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/rapide/guscio_rapide.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/rapide/rapide_gioco.gd:0)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/regia/regia_atto_uno.gd:95)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/regia/regia_atto_uno.gd:95)
+MISURA   gli shader sono pronti              1501 ms
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:123)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:318)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:319)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:319)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:319)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:353)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:355)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:372)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:372)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game/stazione_tunnel.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/regia/regia_zone.gd:0)
+ERROR: Failed to load script "res://scripts/regia/regia_zone.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:72)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:72)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:75)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:75)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:78)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:78)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:356)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:356)
+ERROR: Failed to load script "res://addons/grafica/nave/sala_nave.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/sala_principale.gd:129)
+ERROR: Failed to load script "res://scripts/game/sala_principale.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_sala.gd:628)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "spente" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_sala.gd:628)
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_sala.gd:632)
+ERROR: Failed to load script "res://addons/grafica/look_sala.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+          at: GDScript::reload (res://scripts/interni/cabine_a_richiesta.gd:132)
+SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+          at: GDScript::reload (res://scripts/interni/cabine_a_richiesta.gd:133)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/interni/kit_interni.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/interni/luci_di_prima.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/interni/risveglio_squalo.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/interni/interni.gd:0)
+ERROR: Failed to load script "res://scripts/interni/interni.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Constant "ARIA_CORRIDOIO" has the same name as a previously declared constant.
+          at: GDScript::reload (res://addons/grafica/look_interni.gd:68)
+ERROR: Failed to load script "res://addons/grafica/look_interni.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:78)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_aria" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:78)
+SCRIPT ERROR: Parse Error: Identifier "_zona" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:677)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "dentro" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:677)
+SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:682)
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:705)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "spente" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:705)
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:712)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/tecnici/raccordo_a_richiesta.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/tecnici/tecnici.gd:0)
+ERROR: Failed to load script "res://scripts/tecnici/tecnici.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:71)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:71)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:150)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:150)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:71)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:87)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:87)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game/arriva_dallo_scivolo.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game/lei_sala_al_buio.gd:0)
+ERROR: Failed to load script "res://scripts/game/lei_sala_al_buio.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/ninna_nanna.gd:243)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/ninna_nanna.gd:333)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/risalita/fiume_gioco.gd:0)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/turno_infermeria.gd:237)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/turno_infermeria.gd:376)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/risalita/infermeria_gioco.gd:0)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show_quinte/spettacolo.gd:105)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show_quinte/spettacolo.gd:200)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show_quinte/quinte_show.gd:0)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show/regia_show.gd:51)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show/regia_show.gd:53)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show/vasca_show.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show/uscita_show.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show/zona_vasca.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show_quinte/zona_quinte.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/risalita/risalita_gioco.gd:0)
+ERROR: Failed to load script "res://scripts/risalita/risalita_gioco.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:135)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:135)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:175)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:175)
+ERROR: Failed to load script "res://scripts/game/campana.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:101)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:102)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:102)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:102)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game/ritorni_sala.gd:0)
+ERROR: Failed to load script "res://scripts/game/ritorni_sala.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+MISURA   la sala è letta                     5396 ms
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/tavolo_torta.gd:53)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/tavolo_torta.gd:53)
+ERROR: Failed to load script "res://scripts/racconto/sala/tavolo_torta.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+MISURA   i suoi pezzi sono pronti            6793 ms
+MISURA la sala è entrata                     7243 ms (da qui    6237) fotogramma più lungo     84, nero di fila      0
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: meccanismi (res://scripts/interni/kit_interni.gd:241)
+          GDScript backtrace (most recent call first):
+              [0] meccanismi (res://scripts/interni/kit_interni.gd:241)
+              [1] svuota (res://scripts/game/coda_sala.gd:190)
+              [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: <anonymous lambda> (res://scripts/regia/regista.gd:511)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/regia/regista.gd:511)
+              [1] svuota (res://scripts/game/coda_sala.gd:190)
+              [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+MISURA il gioco si comincia a vedere         8831 ms (da qui    1587) fotogramma più lungo     57, nero di fila    146
+MISURA il gioco si vede tutto               10259 ms (da qui    1428) fotogramma più lungo      8, nero di fila      0
+MEMORIA nel gioco            del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA: finito
+WARNING: 89 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

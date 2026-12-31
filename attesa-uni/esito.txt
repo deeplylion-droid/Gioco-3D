@@ -1,0 +1,41 @@
+attesa-uni: esce 0 in 16 s
+   SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "spente" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+   SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+   SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+   SCRIPT ERROR: Parse Error: Constant "ARIA_CORRIDOIO" has the same name as a previously declared constant.
+   SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "_aria" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Identifier "_zona" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "dentro" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "spente" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+   SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.

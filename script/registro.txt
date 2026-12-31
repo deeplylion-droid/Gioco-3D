@@ -1,0 +1,1272 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:72)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:72)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:75)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:75)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:78)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:78)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:356)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/nave/sala_nave.gd:356)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://addons/grafica/nave/sala_nave.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _scan (res://tests/check_scripts.gd:21)
+       [4] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://addons/grafica/nave/sala_nave.gd
+SCRIPT ERROR: Parse Error: Constant "ARIA_CORRIDOIO" has the same name as a previously declared constant.
+          at: GDScript::reload (res://addons/grafica/look_interni.gd:68)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://addons/grafica/look_interni.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://addons/grafica/look_interni.gd
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_sala.gd:628)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "spente" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_sala.gd:628)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_sala.gd:632)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://addons/grafica/look_sala.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://addons/grafica/look_sala.gd
+SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:78)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_aria" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:78)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "_zona" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:677)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "dentro" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:677)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:682)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:705)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "spente" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:705)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://addons/grafica/look_tecnici.gd:712)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://addons/grafica/look_tecnici.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://addons/grafica/look_tecnici.gd
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/ninna_nanna.gd:243)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/ninna_nanna.gd:333)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/risalita/fiume_gioco.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/creature/zone/bagnino_in_fila.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/creature/zone/bagnino_in_fila.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:123)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:318)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:319)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:319)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:319)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:353)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:355)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:372)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/flotta.gd:372)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/racconto/sala/flotta.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/tavolo_torta.gd:53)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/racconto/sala/tavolo_torta.gd:53)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/racconto/sala/tavolo_torta.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/rapide/giro_rapide.gd:632)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/rapide/giro_rapide.gd:883)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/rapide/rapide_gioco.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/rapide/innesto_rapide.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/rapide/innesto_rapide.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+          at: GDScript::reload (res://scripts/interni/cabine_a_richiesta.gd:132)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+          at: GDScript::reload (res://scripts/interni/cabine_a_richiesta.gd:133)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/interni/kit_interni.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/interni/luci_di_prima.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/interni/risveglio_squalo.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://proposte/mascotte/sonda_camera_squalo.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://proposte/mascotte/sonda_camera_squalo.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/turno_infermeria.gd:237)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/risalita/turno_infermeria.gd:376)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/risalita/infermeria_gioco.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/risalita/infermeria_gioco.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show_quinte/spettacolo.gd:105)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show_quinte/spettacolo.gd:200)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show_quinte/quinte_show.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show/regia_show.gd:51)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://scripts/show/regia_show.gd:53)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show/vasca_show.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show/uscita_show.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show/zona_vasca.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/show_quinte/zona_quinte.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/risalita/risalita_gioco.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/risalita/risalita_gioco.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/sala_principale.gd:129)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/game/sala_principale.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:71)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:71)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:150)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/cielo_sala.gd:150)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:71)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:72)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:87)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/luce/luci_sala.gd:87)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game/arriva_dallo_scivolo.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game/lei_sala_al_buio.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/game/lei_sala_al_buio.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:135)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:135)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:175)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/campana.gd:175)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/game/campana.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:101)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:102)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:102)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/game/ordine.gd:102)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game/ritorni_sala.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/game/ritorni_sala.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://scripts/game/campana.gd
+CHECK: script non valido: res://scripts/game/cielo_sala.gd
+CHECK: script non valido: res://scripts/game/ordine.gd
+SCRIPT ERROR: Compile Error: Identifier not found: SalaDiPrima
+          at: GDScript::reload (res://scripts/game/sala_di_prima.gd:65)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/game/sala_di_prima.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://scripts/game/sala_di_prima.gd
+CHECK: script non valido: res://scripts/game/sala_principale.gd
+CHECK: script non valido: res://scripts/interni/cabine_a_richiesta.gd
+CHECK: script non valido: res://scripts/luce/luci_sala.gd
+SCRIPT ERROR: Compile Error: Identifier not found: LanciaRiposta
+          at: GDScript::reload (res://scripts/player/lancia_riposta.gd:23)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/player/lancia_riposta.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://scripts/player/lancia_riposta.gd
+CHECK: script non valido: res://scripts/racconto/sala/flotta.gd
+CHECK: script non valido: res://scripts/racconto/sala/tavolo_torta.gd
+CHECK: script non valido: res://scripts/rapide/giro_rapide.gd
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/regia/regia_atto_uno.gd:95)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://scripts/regia/regia_atto_uno.gd:95)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://scripts/regia/regia_atto_uno.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://scripts/regia/regia_atto_uno.gd
+CHECK: script non valido: res://scripts/risalita/ninna_nanna.gd
+CHECK: script non valido: res://scripts/risalita/turno_infermeria.gd
+CHECK: script non valido: res://scripts/show/regia_show.gd
+CHECK: script non valido: res://scripts/show_quinte/spettacolo.gd
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/racconto/test_flotta.gd:30)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/racconto/test_flotta.gd:36)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/squadre/racconto/test_flotta.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _scan (res://tests/check_scripts.gd:21)
+       [4] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/squadre/racconto/test_flotta.gd
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:57)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:59)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:61)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:66)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:71)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:74)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:80)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:81)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:83)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:85)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:86)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/regole/test_lancia_riposta.gd:91)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/squadre/regole/test_lancia_riposta.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _scan (res://tests/check_scripts.gd:21)
+       [4] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/squadre/regole/test_lancia_riposta.gd
+SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_dopo_il_blackout.gd:127)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "PassaggioAria" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_dopo_il_blackout.gd:147)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+          at: GDScript::reload (res://tests/squadre/sala/test_dopo_il_blackout.gd:196)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "look" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/squadre/sala/test_dopo_il_blackout.gd:196)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not parse global class "LookInterni" from "res://addons/grafica/look_interni.gd".
+          at: GDScript::reload (res://tests/squadre/sala/test_dopo_il_blackout.gd:196)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/squadre/sala/test_dopo_il_blackout.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _scan (res://tests/check_scripts.gd:21)
+       [4] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/squadre/sala/test_dopo_il_blackout.gd
+SCRIPT ERROR: Parse Error: Could not find type "SalaDiPrima" in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:79)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not find type "SalaDiPrima" in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:80)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:105)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:182)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:182)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:183)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:184)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "fogli" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:195)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:248)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:248)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:249)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:249)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:279)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:279)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:286)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:286)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:286)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:289)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:289)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:289)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:296)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:296)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:298)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:298)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:319)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/sala/test_due_eta.gd:319)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/squadre/sala/test_due_eta.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _scan (res://tests/check_scripts.gd:21)
+       [4] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/squadre/sala/test_due_eta.gd
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/squadre/show-vasca/test_show_vasca.gd:438)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _scan (res://tests/check_scripts.gd:21)
+              [3] _scan (res://tests/check_scripts.gd:21)
+              [4] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/squadre/show-vasca/test_show_vasca.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _scan (res://tests/check_scripts.gd:21)
+       [3] _scan (res://tests/check_scripts.gd:21)
+       [4] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/squadre/show-vasca/test_show_vasca.gd
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/controllo_posizionamento.gd:452)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/controllo_posizionamento.gd:452)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/controllo_posizionamento.gd:461)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/controllo_posizionamento.gd:461)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/controllo_posizionamento.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/controllo_posizionamento.gd
+SCRIPT ERROR: Parse Error: Could not resolve class "LookInterni", because of a parser error.
+          at: GDScript::reload (res://tests/screenshots_campione.gd:85)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/screenshots_campione.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/screenshots_campione.gd
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/test_colpi.gd:27)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Identifier "SalaDiPrima" not declared in the current scope.
+          at: GDScript::reload (res://tests/test_colpi.gd:27)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/test_colpi.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/test_colpi.gd
+SCRIPT ERROR: Parse Error: Identifier "LanciaRiposta" not declared in the current scope.
+          at: GDScript::reload (res://tests/test_strada_080.gd:737)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tests/test_strada_080.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tests/test_strada_080.gd
+SCRIPT ERROR: Parse Error: Class "AttoreFinale" hides a global script class.
+          at: GDScript::reload (res://tools/attore_finale.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not parse global class "AttoreFinale" from "res://scripts/racconto/finale/attore_finale.gd".
+          at: GDScript::reload (res://tools/attore_finale.gd:22)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tools/attore_finale.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tools/attore_finale.gd
+SCRIPT ERROR: Parse Error: Could not find script for class "AttoreFinale".
+          at: GDScript::reload (res://tools/cuoci_ricordo_acqua.gd:52)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "b" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tools/cuoci_ricordo_acqua.gd:52)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+SCRIPT ERROR: Parse Error: Could not parse global class "AttoreFinale" from "res://scripts/racconto/finale/attore_finale.gd".
+          at: GDScript::reload (res://tools/cuoci_ricordo_acqua.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _scan (res://tests/check_scripts.gd:36)
+              [1] _scan (res://tests/check_scripts.gd:21)
+              [2] _initialize (res://tests/check_scripts.gd:9)
+ERROR: Failed to load script "res://tools/cuoci_ricordo_acqua.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _scan (res://tests/check_scripts.gd:36)
+       [1] _scan (res://tests/check_scripts.gd:21)
+       [2] _initialize (res://tests/check_scripts.gd:9)
+CHECK: script non valido: res://tools/cuoci_ricordo_acqua.gd
+CHECK: 31 errori
+WARNING: 1124 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 296 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools11BucketSmallE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 24 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 37 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 29 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 26 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 3 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
