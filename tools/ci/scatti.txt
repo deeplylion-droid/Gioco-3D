@@ -1,2 +1,3 @@
+# riusa 52840081145
 b67 || squadre/sala/giro_sala.gd | {} buio passo=99 da=6 a=7 disegni=8 scala=0.5
 b89 || squadre/sala/giro_sala.gd | {} buio passo=99 da=8 a=9 disegni=8 scala=0.5
