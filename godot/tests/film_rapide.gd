@@ -37,7 +37,6 @@ func _run() -> void:
 	z.giro.comincia()
 	z.sole.metti(-3.4, 1.0)
 	z.sole.forza = 0.06
-	RegiaLuce.imposta_stato(&"rapide", &"morta", 0.0)
 	z.giro._notte(30.0)
 	z.giro._siedi()
 	z.giro.fase = GiroRapide.Fase.GIRO
