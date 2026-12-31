@@ -217,6 +217,13 @@ func _run() -> void:
 	var morti: Array[int] = []      # (il fotogramma in cui ognuna comincia a morire)
 	var morte_viste := []
 	var passo := 0
+	var guarda_le_lampade := func(adesso: int) -> void:
+		for n: Light3D in vive.keys():
+			if _regia_luci().morta(n):
+				vive.erase(n)
+				morti.append(adesso)
+				if Vista.vede_scatola(AABB(n.global_position - Vector3.ONE * 0.3, Vector3.ONE * 0.6), null, 0.0):
+					morte_viste.append(String(n.name))
 	for i in range(1, STRADA.size()):
 		var da: Vector3 = STRADA[i - 1][0]
 		var a: Vector3 = STRADA[i][0]
@@ -232,12 +239,7 @@ func _run() -> void:
 					if si_vede:
 						viste.append("%s da %s" % [n.name, p.global_position.snapped(Vector3.ONE * 0.1)])
 			passo += 1
-			for n: Light3D in vive.keys():
-				if _regia_luci().morta(n):
-					vive.erase(n)
-					morti.append(passo)
-					if Vista.vede_scatola(AABB(n.global_position - Vector3.ONE * 0.3, Vector3.ONE * 0.6), null, 0.0):
-						morte_viste.append(String(n.name))
+			guarda_le_lampade.call(passo)
 			var q := (f + 1.0) / quanti
 			_metti(da.lerp(a, q), (STRADA[i - 1][1] as Vector3).lerp(STRADA[i][1], smoothstep(0.0, 1.0, q)))
 			await get_tree().process_frame
@@ -255,7 +257,12 @@ func _run() -> void:
 	check(_nave().visible and _nave().can_process() and _nave().zona.pioggia > 0.9, "piove dai buchi della cupola (%.2f)" % _nave().zona.pioggia)
 	var barche := _barche().multimesh.visible_instance_count
 	check(_regola()._scambi.is_empty() and barche > 5, "e i fogli della piscina sono barche (%d; ne mancano %d)" % [barche, _regola()._scambi.size()])
-	await _passano(150)
+	# (e se ne restava qualcuna, un'occhiata attorno)
+	for f in 240:
+		passo += 1
+		guarda_le_lampade.call(passo)
+		p.set_look(TAU * f / 240.0, 0.0)
+		await get_tree().process_frame
 	l = _lampade()
 	m = _muri()
 	check(m.x == 0, "i muri sono ancora quelli di sempre (%d superfici nuove)" % m.x)

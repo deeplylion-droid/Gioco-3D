@@ -13,7 +13,14 @@ const PUNTI := {
 	"P04 (bimbi)": Vector3(-16.03, 1.25, -15.35), "P05 (fondo piscina)": Vector3(1.2, -2.15, 2.9), "P08 (fianco ovest)": Vector3(-8.9, 0.03, 6.6), "P09 (bimbi)": Vector3(-9.9, 0.02, -9.4),
 }
 
+## L'apertura della cupola: il centro, alla quota del bordo, e il raggio.
+const CUPOLA := Vector3(0.0, 12.5, -5.0)
+const CUPOLA_RAGGIO := 13.0
+
 var livello: Node3D
+
+
+var _bianche: Node
 
 
 func _ready() -> void:
@@ -28,19 +35,21 @@ func _passano(n: int) -> void:
 func _luce(p: Vector3) -> float:
 	var spazio := get_tree().root.world_3d.direct_space_state
 	var tot := 0.0
-	var bianche := get_node_or_null(^"/root/Game/VarianteLuci")
 	for l: Light3D in livello.find_children("*", "Light3D", true, false):
 		if not l.is_visible_in_tree() or l.light_energy <= 0.001:
 			continue
 		var c := l.light_color
 		var e := l.light_energy * (0.2126 * c.srgb_to_linear().r + 0.7152 * c.srgb_to_linear().g + 0.0722 * c.srgb_to_linear().b)
-		for b in get_tree().root.find_children("*", "VarianteLuci", true, false):
-			e *= b.call(&"_fattore_di", l)
+		e *= _bianche.call(&"_fattore_di", l) if _bianche else 1.0
 		var da := l.global_position
 		var verso: Vector3
 		if l is DirectionalLight3D:
+			# (entra solo dalla cupola: il tetto non ha un corpo che fermi il raggio)
 			verso = l.global_basis.z
 			da = p + verso * 60.0
+			var su := p + verso * ((CUPOLA.y - p.y) / maxf(verso.y, 0.05))
+			if verso.y < 0.05 or Vector2(su.x - CUPOLA.x, su.z - CUPOLA.z).length() > CUPOLA_RAGGIO:
+				continue
 		else:
 			verso = p.direction_to(da)
 			var d := p.distance_to(da)
@@ -77,6 +86,8 @@ func _run() -> void:
 	get_tree().root.add_child(livello)
 	get_tree().current_scene = livello
 	await _passano(200)
+	for b in get_tree().root.find_children("*", "VarianteLuci", true, false):
+		_bianche = b
 	var p := GameState.player
 	p.set_physics_process(false)
 	var lamp := livello.get_node_or_null(^"Vasca/Sfarfallio")

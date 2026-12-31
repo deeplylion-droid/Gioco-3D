@@ -133,7 +133,7 @@ func _scatta(nome: String) -> void:
 	get_viewport().get_texture().get_image().save_jpg(_dove.path_join(file), 0.92)
 	RenderingServer.render_loop_enabled = false
 	var chi := livello.get_node_or_null(^"SalaDiPrima")
-	print("%s a %s, %s%s" % [file, p.global_position.snapped(Vector3.ONE * 0.1),
+	print("%s a %s, %.0f s, %s%s" % [file, p.global_position.snapped(Vector3.ONE * 0.1), Time.get_ticks_msec() / 1000.0,
 			String(chi.call(&"racconta")) + _tubi() if chi else "0.6.1",
 			" · memoria video %d MB" % (int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20)])
 
