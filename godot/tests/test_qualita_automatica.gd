@@ -1,7 +1,9 @@
 extends Node
 ## La qualità scelta in automatico al primo avvio (QualitaAutomatica; ritocco dell'utente del 4 novembre, scelta A):
-## - profilo nuovo, da "alto": fluido -> prova "ultra"; non fluido -> "alto" a 0,77 e a 0,67, e solo poi "medio"; mai sotto;
-## - chi giocava già (25 dicembre): l'"alto" o l'"ultra" non glielo toglie se basta la risoluzione; niente avvisi sullo schermo;
+## - da "alto": fluido -> prova "ultra"; non fluido -> "medio"; mai sotto, e mai con la risoluzione ridotta (regola della 0.6.1, tornata dopo la
+##   0.8.2); chi giocava già fa la stessa prova; niente avvisi sullo schermo;
+## - fluido vuol dire che nei punti più pesanti della sala scheda e processore insieme ci mettono meno di COSTO_MS: 60 fotogrammi al secondo con
+##   la scheda al limite non bastano;
 ## - alla fine qualita_provata è vera e scelta_automatica è il preset scelto; nelle opzioni «scelto in automatico: …»;
 ## - una scelta a mano (anche prima della prova) resta del giocatore: la prova non si rifà e la scritta sparisce;
 ## - la misura vera finisce in pochi secondi; chi ha già le impostazioni (senza la chiave) non fa la prova.
@@ -25,8 +27,8 @@ func _run() -> void:
 	var casi := [
 		[{"alto": true, "ultra": true}, "ultra", ["alto", "ultra"]],
 		[{"alto": true, "ultra": false}, "alto", ["alto", "ultra"]],
-		[{"alto": false, "medio": true}, "medio", ["alto", "alto", "alto"]],
-		[{"alto": false, "medio": false}, "medio", ["alto", "alto", "alto"]],
+		[{"alto": false, "medio": true}, "medio", ["alto"]],
+		[{"alto": false, "medio": false}, "medio", ["alto"]],
 	]
 	for c in casi:
 		var esito: Dictionary = c[0]
@@ -40,33 +42,31 @@ func _run() -> void:
 		check(provati == c[2], "provati in ordine %s (%s)" % [str(provati), str(c[2])])
 		check(bool(Grafica.valore("qualita_provata")) and String(Grafica.valore("scelta_automatica")) == c[1], "la prova è segnata come fatta, col preset scelto")
 		check(int(Grafica.valore("nebbia")) >= 1, "la nebbia resta volumetrica")
-	# (preset e gradino a cui diventa fluido -> preset e scala che restano)
-	var din := Grafica.risoluzione_dinamica
-	din.set_process(false)
+	# (chi giocava già: da dove parte, che cosa è fluido, che cosa resta)
+	Grafica.risoluzione_dinamica.set_process(false)
 	for c in [
-			[true, "alto", {"alto": 2}, "alto", 0.77, "profilo nuovo: meglio l'alto a 0,77 che il medio intero"],
-			[false, "alto", {"alto": 0}, "alto", 1.0, "chi giocava sull'alto e ci sta: resta com'è, senza salire da solo"],
-			[false, "alto", {"alto": 3}, "alto", 0.67, "chi giocava sull'alto e ci sta solo a 0,67: resta sull'alto"],
-			[false, "ultra", {"ultra": 3}, "ultra", 0.67, "lo stesso con l'ultra"],
-			[false, "ultra", {"alto": 0}, "alto", 1.0, "l'ultra non ci sta neanche a 0,67: scende all'alto"],
-			[false, "alto", {}, "medio", 0.85, "l'alto non ci sta neanche a 0,67: scende al medio"]]:
-		Grafica.profilo_nuovo = c[0]
-		Grafica.applica_preset(c[1])
+			["alto", {"alto": true}, "alto", 1.0, "chi giocava sull'alto e ci sta: resta, a risoluzione piena"],
+			["alto", {}, "medio", 0.85, "chi giocava sull'alto e non ci sta: scende al medio, non a un alto ridotto"],
+			["ultra", {"alto": true}, "alto", 1.0, "chi giocava sull'ultra e ci sta solo con l'alto: alto"],
+			["ultra", {"alto": true, "ultra": true}, "ultra", 1.0, "l'ultra che ci sta resta"]]:
+		Grafica.profilo_nuovo = false
+		Grafica.applica_preset(c[0])
 		Grafica.valori["qualita_provata"] = false
 		var q := QualitaAutomatica.avvia(get_tree())
-		q.misura_finta = func(p: String, g: int) -> bool: return (c[2] as Dictionary).has(p) and g >= int(c[2][p])
+		q.misura_finta = func(p: String) -> bool: return (c[1] as Dictionary).has(p)
 		await q.finita
 		await _frames(2)
-		check(String(Grafica.valore("preset")) == c[3] and is_equal_approx(float(Grafica.in_uso("scala_rendering")), c[4]),
-				"%s (%s a %.2f, provati %s)" % [c[5], Grafica.valore("preset"), Grafica.in_uso("scala_rendering"), q.esiti if is_instance_valid(q) else ""])
-	Grafica.imposta("risoluzione_dinamica", false)
-	Grafica.applica_preset("alto")
-	Grafica.valori["qualita_provata"] = false
-	var senza := QualitaAutomatica.avvia(get_tree())
-	senza.misura_finta = func(_p: String, g: int) -> bool: return g > 0
-	await senza.finita
-	check(String(Grafica.valore("preset")) == "medio" and Grafica.riduzione.is_empty(), "con la risoluzione dinamica spenta non si riduce: si scende di preset")
-	Grafica.imposta("risoluzione_dinamica", true)
+		check(String(Grafica.valore("preset")) == c[2] and is_equal_approx(float(Grafica.in_uso("scala_rendering")), c[3]) and Grafica.riduzione.is_empty(),
+				"%s (%s a %.2f)" % [c[4], Grafica.valore("preset"), Grafica.in_uso("scala_rendering")])
+	# (la regola: ms della scheda, del processore e del fotogramma intero)
+	for c in [[11.0, 3.0, 16.7, true, "scheda 11 e processore 3: avanza qualcosa"],
+			[14.0, 2.5, 16.7, false, "60 al secondo, ma con la scheda a 14: al limite, e il primo mostro che entra lo passa"],
+			[9.0, 6.0, 16.7, false, "e nemmeno se è il processore a essere quasi al limite"],
+			[0.0, 3.0, 16.7, true, "il driver non dà il tempo della scheda: contano i fotogrammi"],
+			[0.0, 3.0, 33.3, false, "e a 30 al secondo no"]]:
+		check((QualitaAutomatica.usato_di(c[0], c[1], c[2]) <= 1.0) == c[3], c[4])
+	check(QualitaAutomatica.usato_di(9.0, 3.0, 16.7, QualitaAutomatica.COSTO_QUI_MS) > 1.0, "dove non ci sono i punti pesanti ci vuole più margine")
+	check(QualitaAutomatica.usato_di(0.0, 3.0, 16.7) > QualitaAutomatica.AVANZA, "e senza il tempo della scheda l'ultra non si prova")
 	Grafica.profilo_nuovo = true
 	Grafica.applica_preset("medio")
 	Grafica.prova_automatica = false

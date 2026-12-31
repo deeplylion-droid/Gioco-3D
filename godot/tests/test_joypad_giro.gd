@@ -91,7 +91,8 @@ func _run() -> void:
 	GameState.snapshot = {"scene": "res://finta.tscn"}
 	await _premi(JOY_BUTTON_A)
 	var spot: Node = null
-	for i in 200:
+	var ts := Time.get_ticks_msec()      # (lo spot parte quando i thread l'hanno letto: secondi veri, non fotogrammi)
+	while Time.get_ticks_msec() - ts < 20000:
 		await get_tree().process_frame
 		for n in get_tree().root.get_children():
 			if n is LettoreSpot:
