@@ -12,8 +12,8 @@ const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_CARICAMENTO := "res://scenes/ui/caricamento.tscn"
 ## Le altre schermate che si aprono dal titolo: lette prima della sala, si aprono subito anche mentre lei si carica.
 const SCHERMATE: Array[String] = ["res://addons/grafica/menu_opzioni.tscn", "res://scenes/ui/comandi.tscn"]
-## Quanto si lascia in pace il titolo che compare (s).
-const TITOLO := 3.0
+## Quanto si lascia in pace il titolo che compare (s). Poco: chi preme «Continua» appena lo vede non ha lo spot davanti.
+const TITOLO := 1.5
 ## Quanti file insieme mentre si guarda il titolo. Premuto un pulsante, tutti.
 const POCHI := 4
 ## Spento: si carica dopo lo spot, come nella 0.7.0.
