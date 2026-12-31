@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+risveglio || regole_atto1.gd | {} modo=foto veri=1 disegni=4 ogni=1.6 da=0 a=17
+stanze || regole_atto1.gd | {} modo=foto veri=1 disegni=4 ogni=2.5 da=17 a=42
+sala || regole_atto1.gd | {} modo=foto veri=1 disegni=4 ogni=5 da=42 a=92
+giu || regole_atto1.gd | {} modo=foto veri=1 disegni=4 ogni=4 da=92 a=129
+pompe || regole_atto1.gd | {} modo=foto veri=1 disegni=4 vivi=10 ogni=2 da=129 a=150
+prove || ci | check_scripts test_colpi test_regia_luce test_ninna_nanna test_mai_uno_scatto test_lingua test_inviti test_strati test_strada_080
