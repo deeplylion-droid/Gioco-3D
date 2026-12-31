@@ -30,15 +30,17 @@ const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 @export var portata_emergenza := 4.2
 ## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
 ## come allora (30 dicembre).
-@export var energia_emergenza_regia := 4.5
-@export var portata_emergenza_regia := 5.5
+@export var energia_emergenza_regia := 8.0
+@export var portata_emergenza_regia := 7.5
+## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
+@export var nebbia_emergenza_regia := 1.8
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
-## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
+## Nel corridoio dello scafo il neon è uno solo, fra pareti chiare: più basso, che resti il rosso (30 dicembre).
 ## La lampada dei tornelli a 6 bruciava le mattonelle bianche: a 1,6 si vedono il rosso e il blu dietro il tornello (25 dicembre).
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2, &"LampadaTornelli": 1.6}
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 2.8, &"LampadaTornelli": 1.6}
 @export var portata_neon := 7.5
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
@@ -97,8 +99,8 @@ func _luce_dalla_porta() -> void:
 		return
 	var box := porta.global_transform * porta.get_aabb()
 	var da := Vector3(box.get_center().x, box.position.y + 1.72, box.position.z - 0.12)
-	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 1.5,
-			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 0.5})
+	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 1.1,
+			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 1.5})
 	_dalla_porta.name = "LuceDallaPorta"
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
 	_dalla_porta.visible = RegiaLuce.attiva
@@ -130,6 +132,8 @@ func _portata_rosse(regia: bool) -> void:
 			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
 			if regia and not o.get_parent().has_meta(&"kit_energia"):
 				o.get_parent().set(&"energia", energia_emergenza_regia)
+			if regia:
+				o.light_volumetric_fog_energy = nebbia_emergenza_regia
 	if _dalla_porta:
 		_dalla_porta.visible = regia
 	if _oltre_tornello:
