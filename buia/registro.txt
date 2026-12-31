@@ -1,0 +1,460 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+WARNING: Adding 'Sala' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'LuciSala' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Vasca' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Piscina' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Vasche' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Campana' as child to 'Gioco' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Vetrate' as child to 'Gioco' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+WARNING: Adding 'Ordine' as child to 'Gioco' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _sala_leggera (res://tests/luce/bilancio.gd:413)
+         [2] _carica (res://tests/luce/bilancio.gd:344)
+         [3] _run (res://tests/luce/bilancio.gd:79)
+ERROR: Node origin and target are in the same position, look_at() failed.
+   at: look_at_from_position (scene/3d/node_3d.cpp:1260)
+   GDScript backtrace (most recent call first):
+       [0] _camera (res://scripts/game/riscaldamento_shader.gd:976)
+       [1] disegna_fuori_vista (res://scripts/game/riscaldamento_shader.gd:825)
+       [2] _appoggia (res://scripts/game/enigma_giocattoli.gd:741)
+caricata buia in 98 s
+variante com luna 0.4
+LUCI a_ingresso da (0.0, 1.7, 19.2)
+  Riordinato/FiloSulFiocco           (0.2, 2.1, 16.2)  energia 5.00 x1.0  portata 4.0  (1.00 0.66 0.34)  3 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  5 m
+  Luci/luce_emergenza_39             (5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  5 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  11 m
+  RegiaDellaSala/RossaBassa7         (17.9, 0.3, 13.6)  energia 6.00 x1.0  portata 18.0  (1.00 0.09 0.04)  19 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  25 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  28 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  31 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 5.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  39 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  40 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 4.00 x1.0  portata 18.0  (1.00 0.09 0.04)  42 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.38 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  44 m
+  con l'ombra: 4
+salvato buia_a_ingresso__com.jpg  253 s   un fotogramma 4491 ms, senza disegnarlo 1
+LUCI serranda da (-15.0, 1.7, 19.0)
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  6 m
+  Lumino30/@OmniLight3D@385          (-19.8, 0.4, 13.5)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  10 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  16 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  17 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  21 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  25 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  32 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 4.88 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 5.00 x1.0  portata 18.0  (1.00 0.09 0.04)  44 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  44 m
+  con l'ombra: 4
+salvato buia_serranda__com.jpg  302 s   un fotogramma 10239 ms, senza disegnarlo 2
+LUCI bordo da (-9.5, 1.7, 9.0)
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  8 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  11 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  12 m
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  13 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  30 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  31 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 4.98 x1.0  portata 8.0  (1.00 0.04 0.02)  33 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  33 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 5.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  35 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 4.00 x1.0  portata 18.0  (1.00 0.09 0.04)  37 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  38 m
+  con l'ombra: 4
+salvato buia_bordo__com.jpg  349 s   un fotogramma 9515 ms, senza disegnarlo 2
+LUCI bimbi da (-12.5, 1.7, -4.5)
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  8 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  10 m
+  Lumino33/@OmniLight3D@394          (-19.8, 0.4, 2.6)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  16 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  17 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  18 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 2.08 x1.0  portata 8.0  (1.00 0.04 0.02)  20 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  22 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  23 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  24 m
+  con l'ombra: 3
+salvato buia_bimbi__com.jpg  373 s   un fotogramma 4220 ms, senza disegnarlo 2
+  RossaBassa* { "light_energy": "x0.6" }: 8 nodi
+variante b6 luna 0.4
+LUCI a_ingresso da (0.0, 1.7, 19.2)
+  Riordinato/FiloSulFiocco           (0.2, 2.1, 16.2)  energia 5.00 x1.0  portata 4.0  (1.00 0.66 0.34)  3 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  5 m
+  Luci/luce_emergenza_39             (5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  5 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  11 m
+  RegiaDellaSala/RossaBassa7         (17.9, 0.3, 13.6)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  19 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  25 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  28 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  31 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 3.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  39 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  40 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 2.40 x1.0  portata 18.0  (1.00 0.09 0.04)  42 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.10 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  44 m
+  con l'ombra: 4
+salvato buia_a_ingresso__b6.jpg  402 s   un fotogramma 4636 ms, senza disegnarlo 2
+LUCI serranda da (-15.0, 1.7, 19.0)
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  6 m
+  Lumino30/@OmniLight3D@385          (-19.8, 0.4, 13.5)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  10 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  16 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  17 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  21 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  25 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  32 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.67 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 3.00 x1.0  portata 18.0  (1.00 0.09 0.04)  44 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  44 m
+  con l'ombra: 4
+salvato buia_serranda__b6.jpg  441 s   un fotogramma 6245 ms, senza disegnarlo 2
+LUCI bordo da (-9.5, 1.7, 9.0)
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  8 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  11 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  12 m
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  13 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  30 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  31 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.72 x1.0  portata 8.0  (1.00 0.04 0.02)  33 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  33 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 3.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  35 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 2.40 x1.0  portata 18.0  (1.00 0.09 0.04)  37 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  38 m
+  con l'ombra: 4
+salvato buia_bordo__b6.jpg  471 s   un fotogramma 5003 ms, senza disegnarlo 2
+LUCI bimbi da (-12.5, 1.7, -4.5)
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  8 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  10 m
+  Lumino33/@OmniLight3D@394          (-19.8, 0.4, 2.6)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  16 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  17 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  18 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.93 x1.0  portata 8.0  (1.00 0.04 0.02)  20 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  22 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  23 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  24 m
+  con l'ombra: 3
+salvato buia_bimbi__b6.jpg  495 s   un fotogramma 3422 ms, senza disegnarlo 2
+  RossaBassa* { "light_energy": "x0.4" }: 8 nodi
+variante b4 luna 0.4
+LUCI a_ingresso da (0.0, 1.7, 19.2)
+  Riordinato/FiloSulFiocco           (0.2, 2.1, 16.2)  energia 5.00 x1.0  portata 4.0  (1.00 0.66 0.34)  3 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  5 m
+  Luci/luce_emergenza_39             (5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  5 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  11 m
+  RegiaDellaSala/RossaBassa7         (17.9, 0.3, 13.6)  energia 2.40 x1.0  portata 18.0  (1.00 0.09 0.04)  19 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 8.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  25 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  28 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  31 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 2.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  39 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 4.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  40 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 1.60 x1.0  portata 18.0  (1.00 0.09 0.04)  42 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.42 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 19.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  44 m
+  con l'ombra: 4
+salvato buia_a_ingresso__b4.jpg  526 s   un fotogramma 4825 ms, senza disegnarlo 1
+LUCI serranda da (-15.0, 1.7, 19.0)
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  6 m
+  Lumino30/@OmniLight3D@385          (-19.8, 0.4, 13.5)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  10 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 8.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  16 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  17 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  21 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  25 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  32 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 4.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 19.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.30 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 2.00 x1.0  portata 18.0  (1.00 0.09 0.04)  44 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  44 m
+  con l'ombra: 4
+salvato buia_serranda__b4.jpg  560 s   un fotogramma 5622 ms, senza disegnarlo 2
+LUCI bordo da (-9.5, 1.7, 9.0)
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  8 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 8.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  11 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  12 m
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  13 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 4.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  30 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 19.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  31 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.32 x1.0  portata 8.0  (1.00 0.04 0.02)  33 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  33 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 2.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  35 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 1.60 x1.0  portata 18.0  (1.00 0.09 0.04)  37 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  38 m
+  con l'ombra: 4
+salvato buia_bordo__b4.jpg  594 s   un fotogramma 5212 ms, senza disegnarlo 2
+LUCI bimbi da (-12.5, 1.7, -4.5)
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  8 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 8.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  10 m
+  Lumino33/@OmniLight3D@394          (-19.8, 0.4, 2.6)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  16 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 4.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  17 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 19.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  18 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.46 x1.0  portata 8.0  (1.00 0.04 0.02)  20 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  22 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  23 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  24 m
+  con l'ombra: 3
+salvato buia_bimbi__b4.jpg  614 s   un fotogramma 3302 ms, senza disegnarlo 2
+  Campana { "chiama:comanda": "sotto" }: 1 nodi
+variante piena luna 0.4
+LUCI a_ingresso da (0.0, 1.7, 19.2)
+  Riordinato/FiloSulFiocco           (0.2, 2.1, 16.2)  energia 5.00 x1.0  portata 4.0  (1.00 0.66 0.34)  3 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  5 m
+  Luci/luce_emergenza_39             (5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  5 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  11 m
+  RegiaDellaSala/RossaBassa7         (17.9, 0.3, 13.6)  energia 6.00 x1.0  portata 18.0  (1.00 0.09 0.04)  19 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  25 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  28 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  31 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 5.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  39 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  40 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 4.00 x1.0  portata 18.0  (1.00 0.09 0.04)  42 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.49 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  44 m
+  con l'ombra: 4
+salvato buia_a_ingresso__piena.jpg  641 s   un fotogramma 4117 ms, senza disegnarlo 1
+LUCI serranda da (-15.0, 1.7, 19.0)
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  6 m
+  Lumino30/@OmniLight3D@385          (-19.8, 0.4, 13.5)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  10 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  16 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  17 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  21 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  25 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  32 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 2.23 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 5.00 x1.0  portata 18.0  (1.00 0.09 0.04)  44 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  44 m
+  con l'ombra: 4
+salvato buia_serranda__piena.jpg  672 s   un fotogramma 5108 ms, senza disegnarlo 2
+LUCI bordo da (-9.5, 1.7, 9.0)
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  8 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  11 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  12 m
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  13 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  30 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  31 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.50 x1.0  portata 8.0  (1.00 0.04 0.02)  33 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  33 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 5.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  35 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 4.00 x1.0  portata 18.0  (1.00 0.09 0.04)  37 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  38 m
+  con l'ombra: 4
+salvato buia_bordo__piena.jpg  700 s   un fotogramma 4722 ms, senza disegnarlo 2
+LUCI bimbi da (-12.5, 1.7, -4.5)
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  8 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 20.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  10 m
+  Lumino33/@OmniLight3D@394          (-19.8, 0.4, 2.6)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  16 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  17 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 48.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  18 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 4.72 x1.0  portata 8.0  (1.00 0.04 0.02)  20 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  22 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 9.00 x1.0  portata 18.0  (1.00 0.09 0.04)  23 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  24 m
+  con l'ombra: 3
+salvato buia_bimbi__piena.jpg  720 s   un fotogramma 3308 ms, senza disegnarlo 2
+  Campana { "chiama:comanda": "sotto", "rosa_forza": 0.4 }: 1 nodi
+  RossaBassa* { "light_energy": "x0.6" }: 8 nodi
+variante piena6 luna 0.4
+LUCI a_ingresso da (0.0, 1.7, 19.2)
+  Riordinato/FiloSulFiocco           (0.2, 2.1, 16.2)  energia 5.00 x1.0  portata 4.0  (1.00 0.66 0.34)  3 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  5 m
+  Luci/luce_emergenza_39             (5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  5 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  11 m
+  RegiaDellaSala/RossaBassa7         (17.9, 0.3, 13.6)  energia 3.60 x1.0  portata 18.0  (1.00 0.09 0.04)  19 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  25 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  28 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  31 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 3.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  39 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  40 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 2.40 x1.0  portata 18.0  (1.00 0.09 0.04)  42 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  43 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.45 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  44 m
+  con l'ombra: 4
+salvato buia_a_ingresso__piena6.jpg  745 s   un fotogramma 4064 ms, senza disegnarlo 2
+LUCI serranda da (-15.0, 1.7, 19.0)
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  6 m
+  Lumino30/@OmniLight3D@385          (-19.8, 0.4, 13.5)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  10 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  16 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  17 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  21 m
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  25 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  32 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  41 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 3.55 x1.0  portata 8.0  (1.00 0.04 0.02)  44 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 3.00 x1.0  portata 18.0  (1.00 0.09 0.04)  44 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  44 m
+  con l'ombra: 4
+salvato buia_serranda__piena6.jpg  776 s   un fotogramma 5072 ms, senza disegnarlo 1
+LUCI bordo da (-9.5, 1.7, 9.0)
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  8 m
+  Lumino31/@OmniLight3D@388          (-19.8, 0.4, 10.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  11 m
+  Luci/luce_emergenza_38             (-5.0, 2.9, 19.9)  energia 1.05 x1.0  portata 8.0  (1.00 0.04 0.02)  12 m
+  Luci/luce_emergenza_48             (-19.9, 2.9, 16.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  13 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  22 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  30 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  31 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 5.48 x1.0  portata 8.0  (1.00 0.04 0.02)  33 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  33 m
+  RegiaDellaSala/RossaBassa6         (18.6, 0.3, -9.6)  energia 3.00 x1.0  portata 18.0  (1.00 0.09 0.04)  34 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  35 m
+  RegiaDellaSala/RossaBassa5         (12.6, 0.3, -20.8)  energia 2.40 x1.0  portata 18.0  (1.00 0.09 0.04)  37 m
+  Luci/luce_emergenza_45             (19.9, 8.6, -14.0)  energia 2.10 x1.0  portata 8.0  (1.00 0.04 0.02)  38 m
+  con l'ombra: 4
+salvato buia_bordo__piena6.jpg  804 s   un fotogramma 4650 ms, senza disegnarlo 2
+LUCI bimbi da (-12.5, 1.7, -4.5)
+  Lumino35/@OmniLight3D@400          (-19.8, 0.4, -5.0)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  7 m
+  Lumino34/@OmniLight3D@397          (-19.8, 0.4, -1.2)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  8 m
+  RegiaDellaSala/RossaBassa2         (-18.4, 0.3, 3.0)  energia 12.00 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  10 m
+  Lumino33/@OmniLight3D@394          (-19.8, 0.4, 2.6)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  10 m
+  RegiaDellaSala/RossaBassa0         (-1.9, 0.3, 8.0)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  16 m
+  RegiaDellaSala/RossaBassa4         (-6.2, 0.3, -20.6)  energia 7.20 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  17 m
+  RegiaDellaSala/RossaBassa3         (-16.6, 0.3, -21.6)  energia 28.80 x1.0  portata 18.0  (1.00 0.09 0.04)  ombra  18 m
+  Luci/luce_emergenza_36             (-6.0, 2.9, -23.9)  energia 1.39 x1.0  portata 8.0  (1.00 0.04 0.02)  20 m
+  Lumino36/@OmniLight3D@403          (-3.0, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  22 m
+  RegiaDellaSala/RossaBassa1         (9.900001, 0.3, -0.6)  energia 5.40 x1.0  portata 18.0  (1.00 0.09 0.04)  23 m
+  Lumino37/@OmniLight3D@406          (1.4, 0.4, -23.8)  energia 0.55 x1.0  portata 2.4  (1.00 0.45 0.75)  24 m
+  con l'ombra: 3
+salvato buia_bimbi__piena6.jpg  825 s   un fotogramma 3295 ms, senza disegnarlo 2
+SI CHIUDE
+
+FERMO MENTRE SI CHIUDE, processo 2363:
+   godot S futex_do_wait
+   godot S futex_do_wait
+   WorkerThread 0 S futex_do_wait
+   WorkerThread 1 S futex_do_wait
+   WorkerThread 2 S futex_do_wait
+   WorkerThread 3 S futex_do_wait
+   godot S futex_do_wait
+   async-io S ep_poll
+   godot S futex_do_wait
+   llvmpipe-0 S futex_do_wait
+   llvmpipe-1 S futex_do_wait
+   llvmpipe-2 S futex_do_wait
+   llvmpipe-3 S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot:disk$0 S futex_do_wait
+   godot S poll_schedule_timeout.constprop.0
+   godot S hrtimer_nanosleep
+   godot S hrtimer_nanosleep
+   godot S hrtimer_nanosleep
+   godot S futex_do_wait
+   WSI swapchain q S futex_do_wait
+   WSI swapchain e S futex_do_wait
+   godot:disk$1 S futex_do_wait
+Killed
