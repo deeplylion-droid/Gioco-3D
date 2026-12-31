@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/interni/metallo_vissuto.gdshader" id="1_metal"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_metal")
+shader_parameter/albedo_tex = null
+shader_parameter/normal_tex = null
+shader_parameter/orm_tex = null
+shader_parameter/rumore = null
+shader_parameter/colature = null
+shader_parameter/mani = null
+shader_parameter/quanto_mani = null
+shader_parameter/calcare = null
+shader_parameter/ossido = null
