@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCENA: uscita pronta in 215 s
+STATO tappa:palco,galleria
+PUNTO u01_a, 332 s
+PUNTO u02_a, 388 s
+PUNTO u03_a, 436 s
+PUNTO u03_i, 483 s
+PUNTO u04_a, 516 s
+PUNTO u05_a, 525 s
+PUNTO u05_i, 618 s
+PUNTO u06_a, 630 s
+PUNTO u07_a, 641 s
+PUNTO u07_i, 655 s
+PUNTO u08_a, 666 s
+PUNTO u09_a, 676 s
+PUNTO u09_i, 689 s
+PUNTO u10_a, 699 s
+PUNTO u11_a, 708 s
+PUNTO u11_i, 721 s
+PUNTO u12_a, 730 s
+PUNTO u13_a, 739 s
+PUNTO u13_i, 753 s
+PUNTO u14_a, 762 s
+PUNTO u15_a, 771 s
+PUNTO u15_i, 788 s
+PUNTO u16_a, 796 s
+PUNTO u17_a, 805 s
+PUNTO u17_i, 817 s
+PUNTO u18_a, 826 s
+PUNTO u19_a, 835 s
+PUNTO u19_i, 847 s
+PUNTO u20_a, 856 s
+PUNTO u21_a, 864 s
+PUNTO u21_i, 877 s
+PUNTO u22_a, 884 s
+PUNTO u23_a, 898 s
+PUNTO u23_i, 905 s
+PUNTI: 34
+SCENA: finito
+SI CHIUDE

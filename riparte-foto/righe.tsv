@@ -1,0 +1,361 @@
+0.0	rapide continua	INIZIA
+0.00	rapide continua	ok	la partenza c'è
+865.9	VICINI	rapide continua	Guscio/PulviscoloIngresso
+868.48	rapide continua	ok	rapide_continua: la sala arriva (229 s di orologio)
+868.5	VICINI	rapide_continua	
+868.5	rapide_continua	(11.2, -5.4, 53.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_rapide_continua
+869.28	rapide_continua	NERO	schermata di caricamento	durato 869.2 s
+869.52	rapide_continua	NERO	velo	durato 0.2 s
+869.9	rapide_continua	(11.2, -5.4, 53.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_rapide_continua
+871.3	rapide_continua	(11.2, -5.4, 53.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_rapide_continua
+872.7	rapide_continua	(11.2, -5.4, 53.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_rapide_continua
+873.50	rapide_continua	ok	rapide_continua: si vede dopo 2.3 s
+873.50	rapide_continua	ok	rapide_continua: i comandi dopo 0.0 s
+873.50	rapide_continua	ok	rapide_continua: nei primi 5 s non si muore da soli
+873.50	rapide_continua	ok	rapide_continua: in piedi a (11.16, -5.43, 52.96)
+873.50	rapide_continua	ok	rapide_continua: dove dice il salvataggio ((10.9, -5.38, 52.96))
+873.5	rapide_Ripartenza81_morte	INIZIA
+873.5	rapide_Ripartenza81_morte	(11.2, -5.4, 53.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_rapide_Ripartenza81_morte
+876.3	rapide_Ripartenza81_morte	(11.2, -5.4, 53.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	006_rapide_Ripartenza81_morte
+878.53	rapide_Ripartenza81	MORTE	durata 5.0 s
+879.62	rapide_Ripartenza81_morte	ok	rapide_Ripartenza81_riparte: la sala arriva (11 s di orologio)
+879.6	rapide_Ripartenza81_riparte	(10.9, -5.4, 53.0)	comandi		in mano			007_rapide_Ripartenza81_riparte
+879.78	rapide_Ripartenza81_riparte	NERO	GameState/DeathSequence/@ColorRect@4072	durato 4.4 s
+879.82	rapide_Ripartenza81_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4321	a 1.5 m	larga 0.05 m	in (12.5, -3.8, 53.8)	occhi (11.2, -3.8, 53.0)
+879.82	rapide_Ripartenza81_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4404	a 1.7 m	larga 0.06 m	in (12.6, -3.8, 53.8)	occhi (11.2, -3.8, 53.0)
+879.82	rapide_Ripartenza81_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4405	a 1.7 m	larga 0.06 m	in (12.6, -3.8, 53.8)	occhi (11.2, -3.8, 53.0)
+879.82	rapide_Ripartenza81_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4406	a 1.7 m	larga 0.07 m	in (12.6, -3.8, 53.8)	occhi (11.2, -3.8, 53.0)
+879.9	VICINI	rapide_Ripartenza81_riparte	Guscio/PulviscoloIngresso
+881.1	rapide_Ripartenza81_riparte	(11.2, -5.4, 53.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	008_rapide_Ripartenza81_riparte
+881.4	VICINI	rapide_Ripartenza81_riparte	
+882.5	rapide_Ripartenza81_riparte	(11.2, -5.4, 53.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	009_rapide_Ripartenza81_riparte
+883.9	rapide_Ripartenza81_riparte	(11.2, -5.4, 53.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	010_rapide_Ripartenza81_riparte
+884.63	rapide_Ripartenza81_riparte	ok	rapide_Ripartenza81_riparte: si vede dopo 0.1 s
+884.63	rapide_Ripartenza81_riparte	ok	rapide_Ripartenza81_riparte: i comandi dopo 0.0 s
+884.63	rapide_Ripartenza81_riparte	ok	rapide_Ripartenza81_riparte: nei primi 5 s non si muore da soli
+884.63	rapide_Ripartenza81_riparte	ok	rapide_Ripartenza81_riparte: in piedi a (11.16, -5.43, 52.96)
+884.63	rapide_Ripartenza81_riparte	ok	rapide_Ripartenza81_riparte: dove dice il salvataggio ((10.9, -5.38, 52.96))
+884.68	rapide_Ripartenza81_riparte	ok	60_rapide_innesto/Rapide/Ripartenza82: entrando si salva (in (17.8, -4.8, 55.6), si riparte da (17.8, -4.8, 55.6))
+885.7	rapide_Ripartenza82_morte	INIZIA
+885.7	rapide_Ripartenza82_morte	(17.8, -4.8, 55.6)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	011_rapide_Ripartenza82_morte
+888.5	rapide_Ripartenza82_morte	(17.8, -4.8, 55.6)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	012_rapide_Ripartenza82_morte
+890.7	VICINI	rapide_Ripartenza82_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@4523, Muzzle/JetParticles, lancia_c1_antincendio/Lancia
+891.25	rapide_Ripartenza82	MORTE	durata 5.5 s
+891.65	rapide_Ripartenza82_morte	ok	rapide_Ripartenza82_riparte: la sala arriva (7 s di orologio)
+891.7	rapide_Ripartenza82_riparte	(17.8, -4.8, 55.6)	comandi		in mano			013_rapide_Ripartenza82_riparte
+891.8	VICINI	rapide_Ripartenza82_riparte	Guscio/PulviscoloIngresso
+891.80	rapide_Ripartenza82_riparte	NERO	GameState/DeathSequence/@ColorRect@8022	durato 4.3 s
+891.85	rapide_Ripartenza82_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@8272	a 1.5 m	larga 0.05 m	in (19.3, -3.2, 55.1)	occhi (17.8, -3.2, 55.6)
+891.85	rapide_Ripartenza82_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@8355	a 1.7 m	larga 0.06 m	in (19.5, -3.2, 55.1)	occhi (17.8, -3.2, 55.6)
+891.85	rapide_Ripartenza82_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@8356	a 1.7 m	larga 0.06 m	in (19.5, -3.2, 55.1)	occhi (17.8, -3.2, 55.6)
+891.85	rapide_Ripartenza82_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@8357	a 1.7 m	larga 0.07 m	in (19.5, -3.2, 55.1)	occhi (17.8, -3.2, 55.6)
+893.1	rapide_Ripartenza82_riparte	(17.8, -4.8, 55.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	014_rapide_Ripartenza82_riparte
+893.3	VICINI	rapide_Ripartenza82_riparte	
+894.5	rapide_Ripartenza82_riparte	(17.8, -4.8, 55.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	015_rapide_Ripartenza82_riparte
+895.9	rapide_Ripartenza82_riparte	(17.8, -4.8, 55.6)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	016_rapide_Ripartenza82_riparte
+896.67	rapide_Ripartenza82_riparte	ok	rapide_Ripartenza82_riparte: si vede dopo 0.1 s
+896.67	rapide_Ripartenza82_riparte	ok	rapide_Ripartenza82_riparte: i comandi dopo 0.0 s
+896.67	rapide_Ripartenza82_riparte	ok	rapide_Ripartenza82_riparte: nei primi 5 s non si muore da soli
+896.67	rapide_Ripartenza82_riparte	ok	rapide_Ripartenza82_riparte: in piedi a (17.8, -4.82, 55.56)
+896.67	rapide_Ripartenza82_riparte	ok	rapide_Ripartenza82_riparte: dove dice il salvataggio ((17.8, -4.78, 55.56))
+896.72	rapide_Ripartenza82_riparte	ok	60_rapide_innesto/Rapide/Ripartenza83: entrando si salva (in (31.0, -5.6, 49.4), si riparte da (31.0, -5.6, 49.4))
+897.7	rapide_Ripartenza83_morte	INIZIA
+897.8	rapide_Ripartenza83_morte	(31.0, -5.6, 49.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	017_rapide_Ripartenza83_morte
+900.6	rapide_Ripartenza83_morte	(31.0, -5.6, 49.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	018_rapide_Ripartenza83_morte
+903.1	VICINI	rapide_Ripartenza83_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@8473, Indicatore/@MeshInstance3D@8448, Indicatore/@MeshInstance3D@8449, Muzzle/JetParticles, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+903.13	rapide_Ripartenza83	MORTE	durata 5.4 s
+903.55	rapide_Ripartenza83_morte	ok	rapide_Ripartenza83_riparte: la sala arriva (7 s di orologio)
+903.6	rapide_Ripartenza83_riparte	(31.0, -5.6, 49.4)	comandi		in mano			019_rapide_Ripartenza83_riparte
+903.6	VICINI	rapide_Ripartenza83_riparte	
+903.70	rapide_Ripartenza83_riparte	NERO	GameState/DeathSequence/@ColorRect@10451	durato 4.2 s
+903.75	rapide_Ripartenza83_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@10701	a 1.5 m	larga 0.05 m	in (32.5, -4.0, 49.9)	occhi (31.0, -4.0, 49.4)
+903.75	rapide_Ripartenza83_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@10784	a 1.7 m	larga 0.06 m	in (32.6, -4.0, 49.9)	occhi (31.0, -4.0, 49.4)
+903.75	rapide_Ripartenza83_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@10785	a 1.7 m	larga 0.06 m	in (32.6, -4.0, 49.9)	occhi (31.0, -4.0, 49.4)
+903.75	rapide_Ripartenza83_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@10786	a 1.7 m	larga 0.07 m	in (32.6, -4.0, 49.9)	occhi (31.0, -4.0, 49.4)
+905.0	rapide_Ripartenza83_riparte	(31.0, -5.6, 49.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	020_rapide_Ripartenza83_riparte
+906.4	rapide_Ripartenza83_riparte	(31.0, -5.6, 49.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	021_rapide_Ripartenza83_riparte
+907.8	rapide_Ripartenza83_riparte	(31.0, -5.6, 49.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	022_rapide_Ripartenza83_riparte
+908.57	rapide_Ripartenza83_riparte	ok	rapide_Ripartenza83_riparte: si vede dopo 0.1 s
+908.57	rapide_Ripartenza83_riparte	ok	rapide_Ripartenza83_riparte: i comandi dopo 0.0 s
+908.57	rapide_Ripartenza83_riparte	ok	rapide_Ripartenza83_riparte: nei primi 5 s non si muore da soli
+908.57	rapide_Ripartenza83_riparte	ok	rapide_Ripartenza83_riparte: in piedi a (31.0, -5.63, 49.36)
+908.57	rapide_Ripartenza83_riparte	ok	rapide_Ripartenza83_riparte: dove dice il salvataggio ((31.0, -5.57, 49.36))
+908.62	rapide_Ripartenza83_riparte	ok	60_rapide_innesto/Rapide/Ripartenza84: entrando si salva (in (40.8, -5.9, 52.9), si riparte da (40.8, -5.9, 52.9))
+909.6	rapide_Ripartenza84_morte	INIZIA
+909.7	rapide_Ripartenza84_morte	(40.8, -5.9, 52.9)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	023_rapide_Ripartenza84_morte
+912.5	rapide_Ripartenza84_morte	(40.8, -5.9, 52.9)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	024_rapide_Ripartenza84_morte
+915.0	VICINI	rapide_Ripartenza84_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@10902, Indicatore/@MeshInstance3D@10877, Muzzle/JetParticles, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+915.02	rapide_Ripartenza84	MORTE	durata 5.4 s
+915.40	rapide_Ripartenza84_morte	ok	rapide_Ripartenza84_riparte: la sala arriva (6 s di orologio)
+915.4	rapide_Ripartenza84_riparte	(40.8, -5.9, 52.9)	comandi		in mano			025_rapide_Ripartenza84_riparte
+915.5	VICINI	rapide_Ripartenza84_riparte	
+915.60	rapide_Ripartenza84_riparte	NERO	GameState/DeathSequence/@ColorRect@12880	durato 4.2 s
+915.60	rapide_Ripartenza84_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@14652	a 1.5 m	larga 0.05 m	in (42.0, -4.3, 53.8)	occhi (40.8, -4.3, 52.9)
+915.60	rapide_Ripartenza84_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@14735	a 1.7 m	larga 0.06 m	in (42.2, -4.3, 53.8)	occhi (40.8, -4.3, 52.9)
+915.60	rapide_Ripartenza84_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@14736	a 1.7 m	larga 0.06 m	in (42.2, -4.3, 53.8)	occhi (40.8, -4.3, 52.9)
+915.60	rapide_Ripartenza84_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@14737	a 1.7 m	larga 0.07 m	in (42.2, -4.3, 53.8)	occhi (40.8, -4.3, 52.9)
+916.8	rapide_Ripartenza84_riparte	(40.8, -5.9, 52.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	026_rapide_Ripartenza84_riparte
+918.2	rapide_Ripartenza84_riparte	(40.8, -5.9, 52.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	027_rapide_Ripartenza84_riparte
+919.6	rapide_Ripartenza84_riparte	(40.8, -5.9, 52.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	028_rapide_Ripartenza84_riparte
+920.42	rapide_Ripartenza84_riparte	ok	rapide_Ripartenza84_riparte: si vede dopo 0.1 s
+920.42	rapide_Ripartenza84_riparte	ok	rapide_Ripartenza84_riparte: i comandi dopo 0.0 s
+920.42	rapide_Ripartenza84_riparte	ok	rapide_Ripartenza84_riparte: nei primi 5 s non si muore da soli
+920.42	rapide_Ripartenza84_riparte	ok	rapide_Ripartenza84_riparte: in piedi a (40.8, -5.93, 52.86)
+920.42	rapide_Ripartenza84_riparte	ok	rapide_Ripartenza84_riparte: dove dice il salvataggio ((40.8, -5.88, 52.86))
+920.47	rapide_Ripartenza84_riparte	ok	60_rapide_innesto/Rapide/Ripartenza85: entrando si salva (in (45.2, -6.3, 70.2), si riparte da (45.2, -6.3, 70.2))
+921.5	rapide_Ripartenza85_morte	INIZIA
+921.5	rapide_Ripartenza85_morte	(45.2, -6.3, 70.2)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	029_rapide_Ripartenza85_morte
+924.3	rapide_Ripartenza85_morte	(45.2, -6.3, 70.2)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	030_rapide_Ripartenza85_morte
+926.9	VICINI	rapide_Ripartenza85_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@14853, Muzzle/JetParticles, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+926.90	rapide_Ripartenza85	MORTE	durata 5.4 s
+927.30	rapide_Ripartenza85_morte	ok	rapide_Ripartenza85_riparte: la sala arriva (7 s di orologio)
+927.3	rapide_Ripartenza85_riparte	(45.2, -6.3, 70.2)	comandi		in mano			031_rapide_Ripartenza85_riparte
+927.4	VICINI	rapide_Ripartenza85_riparte	
+927.50	rapide_Ripartenza85_riparte	NERO	GameState/DeathSequence/@ColorRect@18353	durato 4.2 s
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18603	a 1.4 m	larga 0.05 m	in (44.4, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18617	a 1.4 m	larga 0.05 m	in (44.4, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18618	a 1.4 m	larga 0.05 m	in (44.4, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18686	a 1.4 m	larga 0.06 m	in (44.6, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18687	a 1.4 m	larga 0.06 m	in (44.6, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18688	a 1.4 m	larga 0.07 m	in (44.6, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18705	a 1.4 m	larga 0.04 m	in (44.6, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18706	a 1.3 m	larga 0.05 m	in (44.6, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18707	a 1.3 m	larga 0.05 m	in (44.6, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+927.50	rapide_Ripartenza85_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@18709	a 1.3 m	larga 0.04 m	in (44.6, -4.7, 71.4)	occhi (45.2, -4.7, 70.2)
+928.7	rapide_Ripartenza85_riparte	(45.2, -6.3, 70.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	032_rapide_Ripartenza85_riparte
+930.1	rapide_Ripartenza85_riparte	(45.2, -6.3, 70.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	033_rapide_Ripartenza85_riparte
+931.5	rapide_Ripartenza85_riparte	(45.2, -6.3, 70.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	034_rapide_Ripartenza85_riparte
+932.32	rapide_Ripartenza85_riparte	ok	rapide_Ripartenza85_riparte: si vede dopo 0.1 s
+932.32	rapide_Ripartenza85_riparte	ok	rapide_Ripartenza85_riparte: i comandi dopo 0.0 s
+932.32	rapide_Ripartenza85_riparte	ok	rapide_Ripartenza85_riparte: nei primi 5 s non si muore da soli
+932.32	rapide_Ripartenza85_riparte	ok	rapide_Ripartenza85_riparte: in piedi a (45.2, -6.32, 70.16)
+932.32	rapide_Ripartenza85_riparte	ok	rapide_Ripartenza85_riparte: dove dice il salvataggio ((45.2, -6.28, 70.16))
+932.37	rapide_Ripartenza85_riparte	ok	60_rapide_innesto/Rapide/Ripartenza86: entrando si salva (in (31.8, -8.0, 80.0), si riparte da (31.8, -8.0, 80.0))
+933.4	rapide_Ripartenza86_morte	INIZIA
+933.4	rapide_Ripartenza86_morte	(31.8, -8.1, 80.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	035_rapide_Ripartenza86_morte
+936.2	rapide_Ripartenza86_morte	(31.8, -8.1, 80.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	036_rapide_Ripartenza86_morte
+938.8	VICINI	rapide_Ripartenza86_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@18804, Indicatore/@MeshInstance3D@18779, Muzzle/JetParticles, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+938.78	rapide_Ripartenza86	MORTE	durata 5.4 s
+939.17	rapide_Ripartenza86_morte	ok	rapide_Ripartenza86_riparte: la sala arriva (7 s di orologio)
+939.2	rapide_Ripartenza86_riparte	(31.8, -8.0, 80.0)	comandi		in mano			037_rapide_Ripartenza86_riparte
+939.3	VICINI	rapide_Ripartenza86_riparte	
+939.40	rapide_Ripartenza86_riparte	NERO	GameState/DeathSequence/@ColorRect@22304	durato 4.2 s
+940.6	rapide_Ripartenza86_riparte	(31.8, -8.1, 80.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	038_rapide_Ripartenza86_riparte
+942.0	rapide_Ripartenza86_riparte	(31.8, -8.1, 80.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	039_rapide_Ripartenza86_riparte
+943.4	rapide_Ripartenza86_riparte	(31.8, -8.1, 80.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	040_rapide_Ripartenza86_riparte
+944.18	rapide_Ripartenza86_riparte	ok	rapide_Ripartenza86_riparte: si vede dopo 0.1 s
+944.18	rapide_Ripartenza86_riparte	ok	rapide_Ripartenza86_riparte: i comandi dopo 0.0 s
+944.18	rapide_Ripartenza86_riparte	ok	rapide_Ripartenza86_riparte: nei primi 5 s non si muore da soli
+944.18	rapide_Ripartenza86_riparte	ok	rapide_Ripartenza86_riparte: in piedi a (31.8, -8.05, 79.96)
+944.18	rapide_Ripartenza86_riparte	ok	rapide_Ripartenza86_riparte: dove dice il salvataggio ((31.8, -7.97, 79.96))
+944.23	rapide_Ripartenza86_riparte	ok	60_rapide_innesto/Rapide/Ripartenza87: entrando si salva (in (13.4, -1.8, 44.4), si riparte da (13.4, -1.8, 44.4))
+945.2	rapide_Ripartenza87_morte	INIZIA
+945.3	rapide_Ripartenza87_morte	(13.4, -1.8, 44.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	041_rapide_Ripartenza87_morte
+948.1	rapide_Ripartenza87_morte	(13.4, -1.8, 44.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	042_rapide_Ripartenza87_morte
+950.7	VICINI	rapide_Ripartenza87_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@22755, Muzzle/JetParticles, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+950.67	rapide_Ripartenza87	MORTE	durata 5.4 s
+951.08	rapide_Ripartenza87_morte	ok	rapide_Ripartenza87_riparte: la sala arriva (6 s di orologio)
+951.1	rapide_Ripartenza87_riparte	(13.4, -1.8, 44.4)	comandi		in mano			043_rapide_Ripartenza87_riparte
+951.2	VICINI	rapide_Ripartenza87_riparte	
+951.30	rapide_Ripartenza87_riparte	NERO	GameState/DeathSequence/@ColorRect@26255	durato 4.2 s
+952.5	rapide_Ripartenza87_riparte	(13.4, -1.8, 44.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	044_rapide_Ripartenza87_riparte
+953.9	rapide_Ripartenza87_riparte	(13.4, -1.8, 44.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	045_rapide_Ripartenza87_riparte
+955.3	rapide_Ripartenza87_riparte	(13.4, -1.8, 44.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	046_rapide_Ripartenza87_riparte
+956.10	rapide_Ripartenza87_riparte	ok	rapide_Ripartenza87_riparte: si vede dopo 0.1 s
+956.10	rapide_Ripartenza87_riparte	ok	rapide_Ripartenza87_riparte: i comandi dopo 0.0 s
+956.10	rapide_Ripartenza87_riparte	ok	rapide_Ripartenza87_riparte: nei primi 5 s non si muore da soli
+956.10	rapide_Ripartenza87_riparte	ok	rapide_Ripartenza87_riparte: in piedi a (13.4, -1.82, 44.36)
+956.10	rapide_Ripartenza87_riparte	ok	rapide_Ripartenza87_riparte: dove dice il salvataggio ((13.4, -1.76, 44.36))
+956.1	fiume continua	INIZIA
+956.10	fiume continua	ok	la partenza c'è
+1061.7	VICINI	fiume continua	transenna2/Mesh_0
+1062.32	fiume continua	ok	fiume_continua: la sala arriva (44 s di orologio)
+1062.3	fiume_continua	(-7.6, -5.4, 66.0)	comandi		in mano		CAPITOLO 1 / COMANDI / Muoversi / W / A / S / D / Guardarsi intorno / Mouse / Correre / Maiusc / tieni premuto / Abbassarsi / Ctrl / tieni premuto / Saltare / Spazio / Usare, raccogliere / E / Zaino: spruzzare / Tasto sinistro / tieni premuto / Zaino: aspirare l'acqua / Tasto destro / tieni premuto / Pausa / Esc / CONSIGLIO / Le Polaroid sparse per l'acquapark raccontano un pezzo di quello che è successo a bordo. / Pronto / 100% / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	047_fiume_continua
+1063.07	fiume_continua	NERO	schermata di caricamento	durato 106.9 s
+1063.42	fiume_continua	NERO	velo	durato 0.3 s
+1063.8	fiume_continua	(-7.6, -5.4, 66.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	048_fiume_continua
+1065.2	fiume_continua	(-7.6, -5.4, 66.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	049_fiume_continua
+1066.6	fiume_continua	(-7.6, -5.4, 66.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	050_fiume_continua
+1067.33	fiume_continua	ok	fiume_continua: si vede dopo 2.3 s
+1067.33	fiume_continua	ok	fiume_continua: i comandi dopo 0.0 s
+1067.33	fiume_continua	ok	fiume_continua: nei primi 5 s non si muore da soli
+1067.33	fiume_continua	ok	fiume_continua: in piedi a (-7.6, -5.4, 66.0)
+1067.33	fiume_continua	ok	fiume_continua: dove dice il salvataggio ((-7.6, -5.4, 66.0))
+1067.3	fiume_CheckpointIngresso_morte	INIZIA
+1067.4	fiume_CheckpointIngresso_morte	(-7.6, -5.4, 66.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	051_fiume_CheckpointIngresso_morte
+1070.2	fiume_CheckpointIngresso_morte	(-7.6, -5.4, 66.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	052_fiume_CheckpointIngresso_morte
+1072.6	VICINI	fiume_CheckpointIngresso_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@30732, Muzzle/JetParticles, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino, transenna2/Mesh_0
+1072.60	fiume_CheckpointIngresso	MORTE	durata 5.3 s
+1073.1	VICINI	fiume_CheckpointIngresso_morte	
+1073.42	fiume_CheckpointIngresso_morte	ok	fiume_CheckpointIngresso_riparte: la sala arriva (8 s di orologio)
+1073.4	fiume_CheckpointIngresso_riparte	(-7.6, -5.4, 66.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	053_fiume_CheckpointIngresso_riparte
+1073.57	fiume_CheckpointIngresso_riparte	NERO	GameState/DeathSequence/@ColorRect@33841	durato 4.4 s
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34091	a 1.4 m	larga 0.05 m	in (-9.0, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34105	a 1.4 m	larga 0.05 m	in (-9.0, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34106	a 1.4 m	larga 0.05 m	in (-9.0, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34132	a 1.4 m	larga 0.04 m	in (-9.0, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34174	a 1.3 m	larga 0.06 m	in (-8.900001, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34175	a 1.3 m	larga 0.06 m	in (-8.900001, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34176	a 1.3 m	larga 0.07 m	in (-8.900001, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34192	a 1.2 m	larga 0.04 m	in (-8.8, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34193	a 1.2 m	larga 0.04 m	in (-8.8, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34194	a 1.2 m	larga 0.05 m	in (-8.8, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34195	a 1.2 m	larga 0.05 m	in (-8.8, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34196	a 1.2 m	larga 0.04 m	in (-8.8, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.58	fiume_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@34197	a 1.2 m	larga 0.04 m	in (-8.8, -3.8, 66.0)	occhi (-7.6, -3.8, 66.0)
+1073.6	VICINI	fiume_CheckpointIngresso_riparte	transenna2/Mesh_0
+1074.9	fiume_CheckpointIngresso_riparte	(-7.6, -5.4, 66.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	054_fiume_CheckpointIngresso_riparte
+1076.3	fiume_CheckpointIngresso_riparte	(-7.6, -5.4, 66.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	055_fiume_CheckpointIngresso_riparte
+1077.7	fiume_CheckpointIngresso_riparte	(-7.6, -5.4, 66.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	056_fiume_CheckpointIngresso_riparte
+1078.43	fiume_CheckpointIngresso_riparte	ok	fiume_CheckpointIngresso_riparte: si vede dopo 0.1 s
+1078.43	fiume_CheckpointIngresso_riparte	ok	fiume_CheckpointIngresso_riparte: i comandi dopo 0.0 s
+1078.43	fiume_CheckpointIngresso_riparte	ok	fiume_CheckpointIngresso_riparte: nei primi 5 s non si muore da soli
+1078.43	fiume_CheckpointIngresso_riparte	ok	fiume_CheckpointIngresso_riparte: in piedi a (-7.6, -5.4, 66.0)
+1078.43	fiume_CheckpointIngresso_riparte	ok	fiume_CheckpointIngresso_riparte: dove dice il salvataggio ((-7.6, -5.4, 66.0))
+1078.48	fiume_CheckpointIngresso_riparte	ok	Risalita/Fiume/Checkpoint/CheckpointApprodo: entrando si salva (in (-35.6, -3.9, 53.8), si riparte da (-35.6, -5.4, 53.8))
+1078.8	VICINI	fiume_CheckpointIngresso_riparte	
+1079.5	fiume_CheckpointApprodo_morte	INIZIA
+1079.5	fiume_CheckpointApprodo_morte	(-35.6, -5.4, 53.8)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	057_fiume_CheckpointApprodo_morte
+1082.3	fiume_CheckpointApprodo_morte	(-35.6, -5.4, 53.8)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	058_fiume_CheckpointApprodo_morte
+1084.53	fiume_CheckpointApprodo	MORTE	durata 5.0 s
+1085.35	fiume_CheckpointApprodo_morte	ok	fiume_CheckpointApprodo_riparte: la sala arriva (8 s di orologio)
+1085.4	fiume_CheckpointApprodo_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	059_fiume_CheckpointApprodo_riparte
+1085.47	fiume_CheckpointApprodo_riparte	NERO	GameState/DeathSequence/@ColorRect@37399	durato 4.2 s
+1086.8	fiume_CheckpointApprodo_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	060_fiume_CheckpointApprodo_riparte
+1088.2	fiume_CheckpointApprodo_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	061_fiume_CheckpointApprodo_riparte
+1089.6	fiume_CheckpointApprodo_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	062_fiume_CheckpointApprodo_riparte
+1090.37	fiume_CheckpointApprodo_riparte	ok	fiume_CheckpointApprodo_riparte: si vede dopo 0.1 s
+1090.37	fiume_CheckpointApprodo_riparte	ok	fiume_CheckpointApprodo_riparte: i comandi dopo 0.0 s
+1090.37	fiume_CheckpointApprodo_riparte	ok	fiume_CheckpointApprodo_riparte: nei primi 5 s non si muore da soli
+1090.37	fiume_CheckpointApprodo_riparte	ok	fiume_CheckpointApprodo_riparte: in piedi a (-35.6, -5.4, 53.8)
+1090.37	fiume_CheckpointApprodo_riparte	ok	fiume_CheckpointApprodo_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+1090.7	VICINI	fiume_CheckpointApprodo_riparte	NebbiaViola/Nebbia
+1094.38	fiume_CheckpointApprodo_riparte	FALLITO	Risalita/Infermeria/Checkpoint/DopoLuce: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+1095.4	fiume_DopoLuce_morte	INIZIA
+1095.4	fiume_DopoLuce_morte	(-36.6, -5.4, 44.8)	fermo	morto	in mano			063_fiume_DopoLuce_morte
+1096.9	VICINI	fiume_DopoLuce_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@37850, Muzzle/JetParticles, NebbiaViola/Nebbia, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1096.88	fiume_DopoLuce	MORTE	durata 1.5 s
+1097.4	VICINI	fiume_DopoLuce_morte	
+1097.65	fiume_DopoLuce_morte	ok	fiume_DopoLuce_riparte: la sala arriva (8 s di orologio)
+1097.7	fiume_DopoLuce_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	064_fiume_DopoLuce_riparte
+1097.83	fiume_DopoLuce_riparte	NERO	GameState/DeathSequence/@ColorRect@40958	durato 1.4 s
+1099.1	fiume_DopoLuce_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	065_fiume_DopoLuce_riparte
+1100.5	fiume_DopoLuce_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	066_fiume_DopoLuce_riparte
+1101.9	fiume_DopoLuce_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	067_fiume_DopoLuce_riparte
+1102.67	fiume_DopoLuce_riparte	ok	fiume_DopoLuce_riparte: si vede dopo 0.1 s
+1102.67	fiume_DopoLuce_riparte	ok	fiume_DopoLuce_riparte: i comandi dopo 0.0 s
+1102.67	fiume_DopoLuce_riparte	ok	fiume_DopoLuce_riparte: nei primi 5 s non si muore da soli
+1102.67	fiume_DopoLuce_riparte	ok	fiume_DopoLuce_riparte: in piedi a (-35.6, -5.4, 53.8)
+1102.67	fiume_DopoLuce_riparte	ok	fiume_DopoLuce_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+1103.1	VICINI	fiume_DopoLuce_riparte	NebbiaViola/Nebbia
+1106.68	fiume_DopoLuce_riparte	FALLITO	Risalita/Infermeria/Checkpoint/DopoRadiografia: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+1107.7	fiume_DopoRadiografia_morte	INIZIA
+1107.7	fiume_DopoRadiografia_morte	(-36.6, -5.4, 44.8)	fermo	morto	in mano			068_fiume_DopoRadiografia_morte
+1109.3	VICINI	fiume_DopoRadiografia_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@41409, Muzzle/JetParticles, NebbiaViola/Nebbia, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1109.28	fiume_DopoRadiografia	MORTE	durata 1.6 s
+1109.8	VICINI	fiume_DopoRadiografia_morte	
+1110.08	fiume_DopoRadiografia_morte	ok	fiume_DopoRadiografia_riparte: la sala arriva (8 s di orologio)
+1110.1	fiume_DopoRadiografia_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	069_fiume_DopoRadiografia_riparte
+1110.20	fiume_DopoRadiografia_riparte	NERO	GameState/DeathSequence/@ColorRect@44517	durato 1.5 s
+1111.5	fiume_DopoRadiografia_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	070_fiume_DopoRadiografia_riparte
+1112.9	fiume_DopoRadiografia_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	071_fiume_DopoRadiografia_riparte
+1114.3	fiume_DopoRadiografia_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	072_fiume_DopoRadiografia_riparte
+1115.10	fiume_DopoRadiografia_riparte	ok	fiume_DopoRadiografia_riparte: si vede dopo 0.1 s
+1115.10	fiume_DopoRadiografia_riparte	ok	fiume_DopoRadiografia_riparte: i comandi dopo 0.0 s
+1115.10	fiume_DopoRadiografia_riparte	ok	fiume_DopoRadiografia_riparte: nei primi 5 s non si muore da soli
+1115.10	fiume_DopoRadiografia_riparte	ok	fiume_DopoRadiografia_riparte: in piedi a (-35.6, -5.4, 53.8)
+1115.10	fiume_DopoRadiografia_riparte	ok	fiume_DopoRadiografia_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+1115.5	VICINI	fiume_DopoRadiografia_riparte	NebbiaViola/Nebbia
+1119.12	fiume_DopoRadiografia_riparte	FALLITO	Risalita/Infermeria/Checkpoint/DopoNegatoscopio: entrando si salva (in (-36.6, -5.4, 44.8), si riparte da (-35.6, -5.4, 45.4))
+1120.1	fiume_DopoNegatoscopio_morte	INIZIA
+1120.2	fiume_DopoNegatoscopio_morte	(-36.6, -5.4, 44.8)	fermo	morto	in mano			073_fiume_DopoNegatoscopio_morte
+1121.7	VICINI	fiume_DopoNegatoscopio_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@44968, Muzzle/JetParticles, NebbiaViola/Nebbia, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1121.68	fiume_DopoNegatoscopio	MORTE	durata 1.5 s
+1122.2	VICINI	fiume_DopoNegatoscopio_morte	
+1122.50	fiume_DopoNegatoscopio_morte	ok	fiume_DopoNegatoscopio_riparte: la sala arriva (8 s di orologio)
+1122.5	fiume_DopoNegatoscopio_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	074_fiume_DopoNegatoscopio_riparte
+1122.68	fiume_DopoNegatoscopio_riparte	NERO	GameState/DeathSequence/@ColorRect@48076	durato 1.5 s
+1123.9	fiume_DopoNegatoscopio_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	075_fiume_DopoNegatoscopio_riparte
+1125.3	fiume_DopoNegatoscopio_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	076_fiume_DopoNegatoscopio_riparte
+1126.7	fiume_DopoNegatoscopio_riparte	(-35.6, -5.4, 53.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	077_fiume_DopoNegatoscopio_riparte
+1127.52	fiume_DopoNegatoscopio_riparte	ok	fiume_DopoNegatoscopio_riparte: si vede dopo 0.1 s
+1127.52	fiume_DopoNegatoscopio_riparte	ok	fiume_DopoNegatoscopio_riparte: i comandi dopo 0.0 s
+1127.52	fiume_DopoNegatoscopio_riparte	ok	fiume_DopoNegatoscopio_riparte: nei primi 5 s non si muore da soli
+1127.52	fiume_DopoNegatoscopio_riparte	ok	fiume_DopoNegatoscopio_riparte: in piedi a (-35.6, -5.4, 53.8)
+1127.52	fiume_DopoNegatoscopio_riparte	ok	fiume_DopoNegatoscopio_riparte: dove dice il salvataggio ((-35.6, -5.4, 53.8))
+1127.5	pozze continua	INIZIA
+1127.52	pozze continua	ok	la partenza c'è
+1166.1	VICINI	pozze continua	@Node3D@53995/@MeshInstance3D@53996
+1166.75	pozze continua	ok	pozze_continua: la sala arriva (32 s di orologio)
+1166.8	pozze_continua	(-38.8, -5.4, 40.9)	comandi		in mano		CAPITOLO 1 / COMANDI / Muoversi / W / A / S / D / Guardarsi intorno / Mouse / Correre / Maiusc / tieni premuto / Abbassarsi / Ctrl / tieni premuto / Saltare / Spazio / Usare, raccogliere / E / Zaino: spruzzare / Tasto sinistro / tieni premuto / Zaino: aspirare l'acqua / Tasto destro / tieni premuto / Pausa / Esc / CONSIGLIO / Le Polaroid sparse per l'acquapark raccontano un pezzo di quello che è successo a bordo. / Pronto / 100% / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	078_pozze_continua
+1167.1	VICINI	pozze_continua	
+1167.48	pozze_continua	NERO	schermata di caricamento	durato 39.9 s
+1167.83	pozze_continua	NERO	velo	durato 0.3 s
+1168.2	pozze_continua	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	079_pozze_continua
+1169.6	pozze_continua	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	080_pozze_continua
+1171.0	pozze_continua	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	081_pozze_continua
+1171.77	pozze_continua	ok	pozze_continua: si vede dopo 2.3 s
+1171.77	pozze_continua	ok	pozze_continua: i comandi dopo 0.0 s
+1171.77	pozze_continua	ok	pozze_continua: nei primi 5 s non si muore da soli
+1171.77	pozze_continua	ok	pozze_continua: in piedi a (-38.8, -5.4, 40.9)
+1171.77	pozze_continua	ok	pozze_continua: dove dice il salvataggio ((-38.8, -5.4, 40.9))
+1171.8	pozze_CheckpointIngresso_morte	INIZIA
+1171.8	pozze_CheckpointIngresso_morte	(-38.8, -5.4, 40.9)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	082_pozze_CheckpointIngresso_morte
+1172.8	VICINI	pozze_CheckpointIngresso_morte	Acqua/Surface
+1174.4	VICINI	pozze_CheckpointIngresso_morte	Acqua/Surface, Graybox/Superficie
+1174.6	pozze_CheckpointIngresso_morte	(-38.8, -5.4, 40.9)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	083_pozze_CheckpointIngresso_morte
+1177.0	VICINI	pozze_CheckpointIngresso_morte	Acqua/Surface, EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@52161, Graybox/Superficie, Muzzle/JetParticles, guanto_destro/GuantoDestro, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1177.48	pozze_CheckpointIngresso	MORTE	durata 5.7 s
+1178.0	VICINI	pozze_CheckpointIngresso_morte	
+1178.33	pozze_CheckpointIngresso_morte	ok	pozze_CheckpointIngresso_riparte: la sala arriva (10 s di orologio)
+1178.4	pozze_CheckpointIngresso_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	084_pozze_CheckpointIngresso_riparte
+1178.45	pozze_CheckpointIngresso_riparte	NERO	GameState/DeathSequence/@ColorRect@55797	durato 4.9 s
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56047	a 1.5 m	larga 0.05 m	in (-38.7, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56061	a 1.5 m	larga 0.05 m	in (-38.7, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56062	a 1.5 m	larga 0.05 m	in (-38.7, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56130	a 1.5 m	larga 0.06 m	in (-38.6, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56131	a 1.5 m	larga 0.06 m	in (-38.6, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56132	a 1.5 m	larga 0.07 m	in (-38.6, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56150	a 1.5 m	larga 0.05 m	in (-38.5, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.48	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@56151	a 1.5 m	larga 0.05 m	in (-38.5, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1178.50	pozze_CheckpointIngresso_riparte	COMPARE	SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42	a 13.7 m	larga 6.50 m	in (-32.7, -6.6, 27.8)	occhi (-38.8, -3.8, 40.9)
+1178.68	pozze_CheckpointIngresso_riparte	SPARISCE	SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42	a 13.7 m	larga 6.50 m	in (-32.7, -6.6, 27.8)	occhi (-38.8, -3.8, 40.9)
+1179.8	pozze_CheckpointIngresso_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	085_pozze_CheckpointIngresso_riparte
+1181.2	pozze_CheckpointIngresso_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	086_pozze_CheckpointIngresso_riparte
+1182.6	pozze_CheckpointIngresso_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	087_pozze_CheckpointIngresso_riparte
+1183.35	pozze_CheckpointIngresso_riparte	ok	pozze_CheckpointIngresso_riparte: si vede dopo 0.1 s
+1183.35	pozze_CheckpointIngresso_riparte	ok	pozze_CheckpointIngresso_riparte: i comandi dopo 0.0 s
+1183.35	pozze_CheckpointIngresso_riparte	ok	pozze_CheckpointIngresso_riparte: nei primi 5 s non si muore da soli
+1183.35	pozze_CheckpointIngresso_riparte	ok	pozze_CheckpointIngresso_riparte: in piedi a (-38.8, -5.4, 40.9)
+1183.35	pozze_CheckpointIngresso_riparte	ok	pozze_CheckpointIngresso_riparte: dove dice il salvataggio ((-38.8, -5.4, 40.9))
+1187.37	pozze_CheckpointIngresso_riparte	FALLITO	Risalita/StanzaPozze/Checkpoint/CheckpointRisolto: entrando si salva (in (-40.5, -5.4, 34.2), si riparte da (-40.5, -5.4, 34.2))
+1188.4	pozze_CheckpointRisolto_morte	INIZIA
+1188.4	pozze_CheckpointRisolto_morte	(-40.5, -5.4, 34.2)	fermo	morto	in mano			088_pozze_CheckpointRisolto_morte
+1189.4	VICINI	pozze_CheckpointRisolto_morte	Acqua/Surface, Graybox/Superficie
+1189.9	VICINI	pozze_CheckpointRisolto_morte	Acqua/Surface, EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@56248, Graybox/Superficie, Muzzle/JetParticles, lancia_c1_antincendio/Lancia
+1189.88	pozze_CheckpointRisolto	MORTE	durata 1.5 s
+1190.4	VICINI	pozze_CheckpointRisolto_morte	
+1190.77	pozze_CheckpointRisolto_morte	ok	pozze_CheckpointRisolto_riparte: la sala arriva (9 s di orologio)
+1190.8	pozze_CheckpointRisolto_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	089_pozze_CheckpointRisolto_riparte
+1190.93	pozze_CheckpointRisolto_riparte	NERO	GameState/DeathSequence/@ColorRect@59882	durato 1.5 s
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60132	a 1.5 m	larga 0.05 m	in (-38.7, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60146	a 1.5 m	larga 0.05 m	in (-38.7, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60147	a 1.5 m	larga 0.05 m	in (-38.7, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60215	a 1.5 m	larga 0.06 m	in (-38.6, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60216	a 1.5 m	larga 0.06 m	in (-38.6, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60217	a 1.5 m	larga 0.07 m	in (-38.6, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60235	a 1.5 m	larga 0.05 m	in (-38.5, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.93	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@60236	a 1.5 m	larga 0.05 m	in (-38.5, -3.8, 39.4)	occhi (-38.8, -3.8, 40.9)
+1190.95	pozze_CheckpointRisolto_riparte	COMPARE	SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42	a 13.7 m	larga 6.50 m	in (-32.7, -6.6, 27.8)	occhi (-38.8, -3.8, 40.9)
+1191.13	pozze_CheckpointRisolto_riparte	SPARISCE	SalaPrincipale/Risalita/Deposito/Zona/Stanza/vernice_rossa_42	a 13.7 m	larga 6.50 m	in (-32.7, -6.6, 27.8)	occhi (-38.8, -3.8, 40.9)
+1192.2	pozze_CheckpointRisolto_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	090_pozze_CheckpointRisolto_riparte
+1193.6	pozze_CheckpointRisolto_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	091_pozze_CheckpointRisolto_riparte
+1195.0	pozze_CheckpointRisolto_riparte	(-38.8, -5.4, 40.9)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	092_pozze_CheckpointRisolto_riparte
+1195.78	pozze_CheckpointRisolto_riparte	ok	pozze_CheckpointRisolto_riparte: si vede dopo 0.1 s
+1195.78	pozze_CheckpointRisolto_riparte	ok	pozze_CheckpointRisolto_riparte: i comandi dopo 0.0 s
+1195.78	pozze_CheckpointRisolto_riparte	ok	pozze_CheckpointRisolto_riparte: nei primi 5 s non si muore da soli
+1195.78	pozze_CheckpointRisolto_riparte	ok	pozze_CheckpointRisolto_riparte: in piedi a (-38.8, -5.4, 40.9)
+1195.78	pozze_CheckpointRisolto_riparte	ok	pozze_CheckpointRisolto_riparte: dove dice il salvataggio ((-38.8, -5.4, 40.9))
+CONTO	55	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/Gorgo
+CONTO	2	COMPARE SalaPrincipale/Risalita/Deposito/Zona/Stanza
+CONTO	2	SPARISCE SalaPrincipale/Risalita/Deposito/Zona/Stanza

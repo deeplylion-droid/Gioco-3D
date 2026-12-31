@@ -1,0 +1,273 @@
+0.0	camerini continua	INIZIA
+0.00	camerini continua	ok	la partenza c'è
+832.9	VICINI	camerini continua	AriaCorridoio/Sbuffo0
+833.4	VICINI	camerini continua	
+836.0	VICINI	camerini continua	PortaDegliArtisti/Anta_ottone, PortaDegliArtisti/Anta_porta_artisti
+836.65	camerini continua	ok	camerini_continua: la sala arriva (186 s di orologio)
+836.7	camerini_continua	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_camerini_continua
+837.43	camerini_continua	NERO	schermata di caricamento	durato 837.3 s
+837.78	camerini_continua	NERO	velo	durato 0.3 s
+838.1	camerini_continua	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_camerini_continua
+838.5	VICINI	camerini_continua	
+839.5	camerini_continua	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_camerini_continua
+840.9	camerini_continua	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_camerini_continua
+841.67	camerini_continua	ok	camerini_continua: si vede dopo 2.3 s
+841.67	camerini_continua	ok	camerini_continua: i comandi dopo 0.0 s
+841.67	camerini_continua	ok	camerini_continua: nei primi 5 s non si muore da soli
+841.67	camerini_continua	ok	camerini_continua: in piedi a (-18.6, 0.0, 40.4)
+841.67	camerini_continua	ok	camerini_continua: dove dice il salvataggio ((-18.6, 0.02, 40.4))
+841.7	camerini_CheckpointPorta_morte	INIZIA
+841.7	camerini_CheckpointPorta_morte	(-18.6, 0.0, 40.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_camerini_CheckpointPorta_morte
+844.5	camerini_CheckpointPorta_morte	(-18.6, 0.0, 40.4)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	006_camerini_CheckpointPorta_morte
+846.8	VICINI	camerini_CheckpointPorta_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@569, Muzzle/JetParticles, lancia_c1_antincendio/Lancia
+847.33	camerini_CheckpointPorta	MORTE	durata 5.7 s
+847.8	VICINI	camerini_CheckpointPorta_morte	
+848.22	camerini_CheckpointPorta_morte	ok	camerini_CheckpointPorta_riparte: la sala arriva (10 s di orologio)
+848.2	camerini_CheckpointPorta_riparte	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	007_camerini_CheckpointPorta_riparte
+848.4	VICINI	camerini_CheckpointPorta_riparte	PortaDegliArtisti/Anta_ottone, PortaDegliArtisti/Anta_porta_artisti
+848.40	camerini_CheckpointPorta_riparte	NERO	GameState/DeathSequence/@ColorRect@4211	durato 4.9 s
+849.7	camerini_CheckpointPorta_riparte	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	008_camerini_CheckpointPorta_riparte
+849.9	VICINI	camerini_CheckpointPorta_riparte	
+851.1	camerini_CheckpointPorta_riparte	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	009_camerini_CheckpointPorta_riparte
+852.5	camerini_CheckpointPorta_riparte	(-18.6, 0.0, 40.4)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	010_camerini_CheckpointPorta_riparte
+853.23	camerini_CheckpointPorta_riparte	ok	camerini_CheckpointPorta_riparte: si vede dopo 0.1 s
+853.23	camerini_CheckpointPorta_riparte	ok	camerini_CheckpointPorta_riparte: i comandi dopo 0.0 s
+853.23	camerini_CheckpointPorta_riparte	ok	camerini_CheckpointPorta_riparte: nei primi 5 s non si muore da soli
+853.23	camerini_CheckpointPorta_riparte	ok	camerini_CheckpointPorta_riparte: in piedi a (-18.6, 0.0, 40.4)
+853.23	camerini_CheckpointPorta_riparte	ok	camerini_CheckpointPorta_riparte: dove dice il salvataggio ((-18.6, 0.02, 40.4))
+853.2	passerella continua	INIZIA
+853.23	passerella continua	ok	la partenza c'è
+935.15	passerella continua	ok	passerella_continua: la sala arriva (41 s di orologio)
+935.2	passerella_continua	(-48.3, 0.0, 30.7)	comandi		in mano		CAPITOLO 1 / COMANDI / Muoversi / W / A / S / D / Guardarsi intorno / Mouse / Correre / Maiusc / tieni premuto / Abbassarsi / Ctrl / tieni premuto / Saltare / Spazio / Usare, raccogliere / E / Zaino: spruzzare / Tasto sinistro / tieni premuto / Zaino: aspirare l'acqua / Tasto destro / tieni premuto / Pausa / Esc / CONSIGLIO / Le Polaroid sparse per l'acquapark raccontano un pezzo di quello che è successo a bordo. / Pronto / 100% / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	011_passerella_continua
+935.90	passerella_continua	NERO	schermata di caricamento	durato 82.6 s
+936.25	passerella_continua	NERO	velo	durato 0.3 s
+936.6	passerella_continua	(-48.3, 0.0, 30.7)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	012_passerella_continua
+938.0	passerella_continua	(-48.3, 0.0, 30.7)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	013_passerella_continua
+939.4	passerella_continua	(-48.3, 0.0, 30.7)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	014_passerella_continua
+940.17	passerella_continua	ok	passerella_continua: si vede dopo 2.3 s
+940.17	passerella_continua	ok	passerella_continua: i comandi dopo 0.0 s
+940.17	passerella_continua	ok	passerella_continua: nei primi 5 s non si muore da soli
+940.17	passerella_continua	ok	passerella_continua: in piedi a (-48.3, 0.0, 30.75)
+940.17	passerella_continua	ok	passerella_continua: dove dice il salvataggio ((-48.3, 0.02, 30.75))
+940.2	passerella_CheckpointSegnoA_morte	INIZIA
+940.2	passerella_CheckpointSegnoA_morte	(-48.3, 0.0, 30.7)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	015_passerella_CheckpointSegnoA_morte
+943.0	passerella_CheckpointSegnoA_morte	(-48.3, 0.0, 30.7)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	016_passerella_CheckpointSegnoA_morte
+945.5	VICINI	passerella_CheckpointSegnoA_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@8817, Muzzle/JetParticles, guanto_destro/GuantoDestro, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+946.02	passerella_CheckpointSegnoA	MORTE	durata 5.8 s
+946.5	VICINI	passerella_CheckpointSegnoA_morte	AriaCorridoio/Sbuffo0
+946.55	passerella_CheckpointSegnoA_morte	ok	passerella_CheckpointSegnoA_riparte: la sala arriva (5 s di orologio)
+946.6	passerella_CheckpointSegnoA_riparte	(-48.3, 0.0, 30.7)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	017_passerella_CheckpointSegnoA_riparte
+946.75	passerella_CheckpointSegnoA_riparte	NERO	GameState/DeathSequence/@ColorRect@12460	durato 4.8 s
+947.0	VICINI	passerella_CheckpointSegnoA_riparte	
+948.0	passerella_CheckpointSegnoA_riparte	(-48.3, 0.0, 30.7)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	018_passerella_CheckpointSegnoA_riparte
+949.4	passerella_CheckpointSegnoA_riparte	(-48.3, 0.0, 30.7)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	019_passerella_CheckpointSegnoA_riparte
+950.8	passerella_CheckpointSegnoA_riparte	(-48.3, 0.0, 30.7)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	020_passerella_CheckpointSegnoA_riparte
+951.57	passerella_CheckpointSegnoA_riparte	ok	passerella_CheckpointSegnoA_riparte: si vede dopo 0.1 s
+951.57	passerella_CheckpointSegnoA_riparte	ok	passerella_CheckpointSegnoA_riparte: i comandi dopo 0.0 s
+951.57	passerella_CheckpointSegnoA_riparte	ok	passerella_CheckpointSegnoA_riparte: nei primi 5 s non si muore da soli
+951.57	passerella_CheckpointSegnoA_riparte	ok	passerella_CheckpointSegnoA_riparte: in piedi a (-48.3, 0.0, 30.75)
+951.57	passerella_CheckpointSegnoA_riparte	ok	passerella_CheckpointSegnoA_riparte: dove dice il salvataggio ((-48.3, 0.02, 30.75))
+951.62	passerella_CheckpointSegnoA_riparte	ok	Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoC: entrando si salva (in (-51.1, 1.1, 37.2), si riparte da (-51.1, 0.0, 37.2))
+952.42	passerella_CheckpointSegnoA_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Soglia	a 15.8 m	larga 1.54 m	in (-48.0, 2.5, 21.5)	occhi (-51.1, 1.6, 37.2)
+952.42	passerella_CheckpointSegnoA_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Fianco1	a 15.8 m	larga 2.32 m	in (-48.7, 3.7, 21.5)	occhi (-51.1, 1.6, 37.2)
+952.42	passerella_CheckpointSegnoA_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Fianco2	a 16.0 m	larga 2.32 m	in (-47.3, 3.7, 21.5)	occhi (-51.1, 1.6, 37.2)
+952.42	passerella_CheckpointSegnoA_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Architrave	a 16.1 m	larga 1.53 m	in (-48.0, 4.8, 21.5)	occhi (-51.1, 1.6, 37.2)
+952.6	passerella_CheckpointSegnoC_morte	INIZIA
+952.7	passerella_CheckpointSegnoC_morte	(-51.1, 0.0, 37.2)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	021_passerella_CheckpointSegnoC_morte
+955.5	passerella_CheckpointSegnoC_morte	(-51.1, 0.0, 37.2)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	022_passerella_CheckpointSegnoC_morte
+957.67	passerella_CheckpointSegnoC	MORTE	durata 5.0 s
+957.97	passerella_CheckpointSegnoC_morte	ok	passerella_CheckpointSegnoC_riparte: la sala arriva (5 s di orologio)
+958.0	passerella_CheckpointSegnoC_riparte	(-51.1, 0.0, 37.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	023_passerella_CheckpointSegnoC_riparte
+958.07	passerella_CheckpointSegnoC_riparte	NERO	GameState/DeathSequence/@ColorRect@16907	durato 3.6 s
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17228	a 1.5 m	larga 0.05 m	in (-51.0, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17242	a 1.5 m	larga 0.05 m	in (-51.0, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17243	a 1.5 m	larga 0.05 m	in (-51.0, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17311	a 1.5 m	larga 0.06 m	in (-50.8, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17312	a 1.5 m	larga 0.06 m	in (-50.8, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17313	a 1.5 m	larga 0.07 m	in (-50.8, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17331	a 1.5 m	larga 0.05 m	in (-50.8, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+958.12	passerella_CheckpointSegnoC_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@17332	a 1.5 m	larga 0.05 m	in (-50.8, 1.6, 35.7)	occhi (-51.1, 1.6, 37.2)
+959.4	passerella_CheckpointSegnoC_riparte	(-51.1, 0.0, 37.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	024_passerella_CheckpointSegnoC_riparte
+959.68	passerella_CheckpointSegnoC_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Soglia	a 15.8 m	larga 1.54 m	in (-48.0, 2.5, 21.5)	occhi (-51.1, 1.6, 37.2)
+959.68	passerella_CheckpointSegnoC_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Fianco1	a 15.8 m	larga 2.32 m	in (-48.7, 3.7, 21.5)	occhi (-51.1, 1.6, 37.2)
+959.68	passerella_CheckpointSegnoC_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Fianco2	a 16.0 m	larga 2.32 m	in (-47.3, 3.7, 21.5)	occhi (-51.1, 1.6, 37.2)
+959.68	passerella_CheckpointSegnoC_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Architrave	a 16.1 m	larga 1.53 m	in (-48.0, 4.8, 21.5)	occhi (-51.1, 1.6, 37.2)
+960.8	passerella_CheckpointSegnoC_riparte	(-51.1, 0.0, 37.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	025_passerella_CheckpointSegnoC_riparte
+962.2	passerella_CheckpointSegnoC_riparte	(-51.1, 0.0, 37.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	026_passerella_CheckpointSegnoC_riparte
+962.98	passerella_CheckpointSegnoC_riparte	ok	passerella_CheckpointSegnoC_riparte: si vede dopo 0.1 s
+962.98	passerella_CheckpointSegnoC_riparte	ok	passerella_CheckpointSegnoC_riparte: i comandi dopo 0.0 s
+962.98	passerella_CheckpointSegnoC_riparte	ok	passerella_CheckpointSegnoC_riparte: nei primi 5 s non si muore da soli
+962.98	passerella_CheckpointSegnoC_riparte	ok	passerella_CheckpointSegnoC_riparte: in piedi a (-51.06, 0.0, 37.19)
+962.98	passerella_CheckpointSegnoC_riparte	ok	passerella_CheckpointSegnoC_riparte: dove dice il salvataggio ((-51.06, 0.02, 37.19))
+963.03	passerella_CheckpointSegnoC_riparte	ok	Risalita/ZonaQuinte/QuinteShow/CheckpointPalco: entrando si salva (in (-56.5, 1.1, 28.8), si riparte da (-56.5, 0.0, 28.8))
+964.0	passerella_CheckpointPalco_morte	INIZIA
+964.1	passerella_CheckpointPalco_morte	(-56.5, 0.0, 28.8)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	027_passerella_CheckpointPalco_morte
+966.9	passerella_CheckpointPalco_morte	(-56.5, 0.0, 28.8)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	028_passerella_CheckpointPalco_morte
+969.08	passerella_CheckpointPalco	MORTE	durata 5.0 s
+969.38	passerella_CheckpointPalco_morte	ok	passerella_CheckpointPalco_riparte: la sala arriva (6 s di orologio)
+969.4	passerella_CheckpointPalco_riparte	(-56.5, 0.0, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	029_passerella_CheckpointPalco_riparte
+969.50	passerella_CheckpointPalco_riparte	NERO	GameState/DeathSequence/@ColorRect@21354	durato 3.6 s
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21651	a 1.5 m	larga 0.05 m	in (-56.4, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21665	a 1.5 m	larga 0.05 m	in (-56.4, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21666	a 1.5 m	larga 0.05 m	in (-56.4, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21734	a 1.5 m	larga 0.06 m	in (-56.3, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21735	a 1.5 m	larga 0.06 m	in (-56.3, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21736	a 1.5 m	larga 0.07 m	in (-56.3, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21754	a 1.5 m	larga 0.05 m	in (-56.2, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+969.55	passerella_CheckpointPalco_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@21755	a 1.5 m	larga 0.05 m	in (-56.2, 1.6, 27.3)	occhi (-56.5, 1.6, 28.8)
+970.8	passerella_CheckpointPalco_riparte	(-56.5, 0.0, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	030_passerella_CheckpointPalco_riparte
+970.98	passerella_CheckpointPalco_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Soglia	a 10.6 m	larga 1.54 m	in (-48.0, 2.5, 21.5)	occhi (-56.5, 1.6, 28.8)
+970.98	passerella_CheckpointPalco_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Fianco1	a 10.7 m	larga 2.32 m	in (-48.7, 3.7, 21.5)	occhi (-56.5, 1.6, 28.8)
+970.98	passerella_CheckpointPalco_riparte	COMPARE	SalaPrincipale/Risalita/ZonaVasca/Gola/Architrave	a 11.0 m	larga 1.53 m	in (-48.0, 4.8, 21.5)	occhi (-56.5, 1.6, 28.8)
+972.2	passerella_CheckpointPalco_riparte	(-56.5, 0.0, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	031_passerella_CheckpointPalco_riparte
+973.6	passerella_CheckpointPalco_riparte	(-56.5, 0.0, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	032_passerella_CheckpointPalco_riparte
+974.40	passerella_CheckpointPalco_riparte	ok	passerella_CheckpointPalco_riparte: si vede dopo 0.1 s
+974.40	passerella_CheckpointPalco_riparte	ok	passerella_CheckpointPalco_riparte: i comandi dopo 0.0 s
+974.40	passerella_CheckpointPalco_riparte	ok	passerella_CheckpointPalco_riparte: nei primi 5 s non si muore da soli
+974.40	passerella_CheckpointPalco_riparte	ok	passerella_CheckpointPalco_riparte: in piedi a (-56.5, 0.0, 28.8)
+974.40	passerella_CheckpointPalco_riparte	ok	passerella_CheckpointPalco_riparte: dove dice il salvataggio ((-56.5, 0.02, 28.8))
+974.4	vasca_show continua	INIZIA
+974.40	vasca_show continua	ok	la partenza c'è
+1007.0	VICINI	vasca_show continua	Anta/Quinta_assi, Anta/Quinta_assi_nere, NebbiaViola/Nebbia, QuintaCheSale/@MeshInstance3D@26865, QuintaCheSale/Corda
+1007.5	VICINI	vasca_show continua	Anta/Quinta_assi, Anta/Quinta_assi_nere, NebbiaViola/Nebbia
+1007.57	vasca_show continua	ok	vasca_show_continua: la sala arriva (23 s di orologio)
+1007.6	vasca_show_continua	(-48.0, 2.6, 20.2)	comandi		via		CAPITOLO 1 / COMANDI / Muoversi / W / A / S / D / Guardarsi intorno / Mouse / Correre / Maiusc / tieni premuto / Abbassarsi / Ctrl / tieni premuto / Saltare / Spazio / Usare, raccogliere / E / Zaino: spruzzare / Tasto sinistro / tieni premuto / Zaino: aspirare l'acqua / Tasto destro / tieni premuto / Pausa / Esc / CONSIGLIO / Serbatoio vuoto? Cerca una pozza o una vasca e aspira l'acqua. / Pronto / 100% / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	033_vasca_show_continua
+1008.35	vasca_show_continua	NERO	schermata di caricamento	durato 33.8 s
+1008.70	vasca_show_continua	NERO	velo	durato 0.3 s
+1009.0	vasca_show_continua	(-48.0, 2.6, 20.2)	comandi		via		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	034_vasca_show_continua
+1009.0	VICINI	vasca_show_continua	NebbiaViola/Nebbia
+1010.4	vasca_show_continua	(-48.0, 2.6, 20.2)	comandi		via		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	035_vasca_show_continua
+1011.8	vasca_show_continua	(-48.0, 2.6, 20.2)	comandi		via		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	036_vasca_show_continua
+1012.58	vasca_show_continua	ok	vasca_show_continua: si vede dopo 2.3 s
+1012.58	vasca_show_continua	ok	vasca_show_continua: i comandi dopo 0.0 s
+1012.58	vasca_show_continua	ok	vasca_show_continua: nei primi 5 s non si muore da soli
+1012.58	vasca_show_continua	ok	vasca_show_continua: in piedi a (-48.0, 2.6, 20.2)
+1012.58	vasca_show_continua	ok	vasca_show_continua: dove dice il salvataggio ((-48.0, 2.62, 20.2))
+1012.6	vasca_show_show_tribuna_morte	INIZIA
+1012.6	vasca_show_show_tribuna_morte	(-48.0, 2.6, 20.2)	fermo	morto	via		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	037_vasca_show_show_tribuna_morte
+1015.4	vasca_show_show_tribuna_morte	(-48.0, 2.6, 20.2)	fermo	morto	via		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	038_vasca_show_show_tribuna_morte
+1017.62	vasca_show_show_tribuna	MORTE	durata 5.0 s
+1017.8	VICINI	vasca_show_show_tribuna_morte	
+1017.93	vasca_show_show_tribuna_morte	ok	vasca_show_show_tribuna_riparte: la sala arriva (6 s di orologio)
+1018.0	vasca_show_show_tribuna_riparte	(-48.0, 2.6, 20.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	039_vasca_show_show_tribuna_riparte
+1018.15	vasca_show_show_tribuna_riparte	NERO	GameState/DeathSequence/@ColorRect@30339	durato 3.7 s
+1018.3	VICINI	vasca_show_show_tribuna_riparte	Anta/Quinta_assi, Anta/Quinta_assi_nere, NebbiaViola/Nebbia, QuintaCheSale/@MeshInstance3D@31288, QuintaCheSale/Corda
+1018.9	VICINI	vasca_show_show_tribuna_riparte	Anta/Quinta_assi, Anta/Quinta_assi_nere, NebbiaViola/Nebbia
+1019.4	vasca_show_show_tribuna_riparte	(-48.0, 2.6, 20.2)	comandi		via		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	040_vasca_show_show_tribuna_riparte
+1020.8	vasca_show_show_tribuna_riparte	(-48.0, 2.6, 20.2)	comandi		via		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	041_vasca_show_show_tribuna_riparte
+1020.9	VICINI	vasca_show_show_tribuna_riparte	NebbiaViola/Nebbia
+1022.2	vasca_show_show_tribuna_riparte	(-48.0, 2.6, 20.2)	comandi		via		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	042_vasca_show_show_tribuna_riparte
+1022.95	vasca_show_show_tribuna_riparte	ok	vasca_show_show_tribuna_riparte: si vede dopo 0.1 s
+1022.95	vasca_show_show_tribuna_riparte	ok	vasca_show_show_tribuna_riparte: i comandi dopo 0.0 s
+1022.95	vasca_show_show_tribuna_riparte	ok	vasca_show_show_tribuna_riparte: nei primi 5 s non si muore da soli
+1022.95	vasca_show_show_tribuna_riparte	ok	vasca_show_show_tribuna_riparte: in piedi a (-48.0, 2.6, 20.2)
+1022.95	vasca_show_show_tribuna_riparte	ok	vasca_show_show_tribuna_riparte: dove dice il salvataggio ((-48.0, 2.62, 20.2))
+1022.9	deposito continua	INIZIA
+1022.95	deposito continua	ok	la partenza c'è
+1023.0	VICINI	deposito continua	
+1054.95	deposito continua	ok	deposito_continua: la sala arriva (18 s di orologio)
+1055.0	deposito_continua	(-26.1, -4.6, 28.8)	comandi		in mano		CAPITOLO 1 / COMANDI / Muoversi / W / A / S / D / Guardarsi intorno / Mouse / Correre / Maiusc / tieni premuto / Abbassarsi / Ctrl / tieni premuto / Saltare / Spazio / Usare, raccogliere / E / Zaino: spruzzare / Tasto sinistro / tieni premuto / Zaino: aspirare l'acqua / Tasto destro / tieni premuto / Pausa / Esc / CONSIGLIO / Lo zaino-pompa aspira l'acqua con il tasto destro e la spruzza con il tasto sinistro. / Pronto / 100% / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	043_deposito_continua
+1055.72	deposito_continua	NERO	schermata di caricamento	durato 32.7 s
+1056.07	deposito_continua	NERO	velo	durato 0.3 s
+1056.4	deposito_continua	(-26.1, -4.6, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	044_deposito_continua
+1057.8	deposito_continua	(-26.1, -4.6, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	045_deposito_continua
+1059.2	deposito_continua	(-26.1, -4.6, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	046_deposito_continua
+1059.97	deposito_continua	ok	deposito_continua: si vede dopo 2.3 s
+1059.97	deposito_continua	ok	deposito_continua: i comandi dopo 0.0 s
+1059.97	deposito_continua	ok	deposito_continua: nei primi 5 s non si muore da soli
+1059.97	deposito_continua	ok	deposito_continua: in piedi a (-26.1, -4.6, 28.8)
+1059.97	deposito_continua	ok	deposito_continua: dove dice il salvataggio ((-26.1, -4.58, 28.8))
+1060.0	deposito_CheckpointCanyon_morte	INIZIA
+1060.0	deposito_CheckpointCanyon_morte	(-26.1, -4.6, 28.8)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	047_deposito_CheckpointCanyon_morte
+1062.8	deposito_CheckpointCanyon_morte	(-26.1, -4.6, 28.8)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	048_deposito_CheckpointCanyon_morte
+1065.4	VICINI	deposito_CheckpointCanyon_morte	EffettoSottacqua/Bubbles, EffettoSottacqua/UnderwaterQuad, GettoPotente/@GPUParticles3D@35311, Muzzle/JetParticles, guanto_destro/GuantoDestro, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1065.37	deposito_CheckpointCanyon	MORTE	durata 5.4 s
+1065.70	deposito_CheckpointCanyon_morte	ok	deposito_CheckpointCanyon_riparte: la sala arriva (6 s di orologio)
+1065.7	deposito_CheckpointCanyon_riparte	(-26.1, -4.6, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	049_deposito_CheckpointCanyon_riparte
+1065.87	deposito_CheckpointCanyon_riparte	NERO	GameState/DeathSequence/@ColorRect@37039	durato 4.1 s
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37336	a 1.5 m	larga 0.05 m	in (-26.0, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37350	a 1.5 m	larga 0.05 m	in (-26.0, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37351	a 1.5 m	larga 0.05 m	in (-26.0, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37419	a 1.5 m	larga 0.06 m	in (-25.9, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37420	a 1.5 m	larga 0.06 m	in (-25.9, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37421	a 1.5 m	larga 0.07 m	in (-25.9, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37439	a 1.5 m	larga 0.05 m	in (-25.8, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.87	deposito_CheckpointCanyon_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@37440	a 1.5 m	larga 0.05 m	in (-25.8, -3.0, 27.3)	occhi (-26.1, -3.0, 28.8)
+1065.9	VICINI	deposito_CheckpointCanyon_riparte	
+1067.1	deposito_CheckpointCanyon_riparte	(-26.1, -4.6, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	050_deposito_CheckpointCanyon_riparte
+1068.5	deposito_CheckpointCanyon_riparte	(-26.1, -4.6, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	051_deposito_CheckpointCanyon_riparte
+1069.9	deposito_CheckpointCanyon_riparte	(-26.1, -4.6, 28.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	052_deposito_CheckpointCanyon_riparte
+1070.72	deposito_CheckpointCanyon_riparte	ok	deposito_CheckpointCanyon_riparte: si vede dopo 0.1 s
+1070.72	deposito_CheckpointCanyon_riparte	ok	deposito_CheckpointCanyon_riparte: i comandi dopo 0.0 s
+1070.72	deposito_CheckpointCanyon_riparte	ok	deposito_CheckpointCanyon_riparte: nei primi 5 s non si muore da soli
+1070.72	deposito_CheckpointCanyon_riparte	ok	deposito_CheckpointCanyon_riparte: in piedi a (-26.1, -4.6, 28.8)
+1070.72	deposito_CheckpointCanyon_riparte	ok	deposito_CheckpointCanyon_riparte: dove dice il salvataggio ((-26.1, -4.58, 28.8))
+1070.77	deposito_CheckpointCanyon_riparte	ok	Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointPremi: entrando si salva (in (-31.2, -3.5, 29.1), si riparte da (-31.2, -4.6, 29.1))
+1071.8	deposito_CheckpointPremi_morte	INIZIA
+1071.8	deposito_CheckpointPremi_morte	(-31.2, -4.6, 29.1)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	053_deposito_CheckpointPremi_morte
+1074.6	deposito_CheckpointPremi_morte	(-31.2, -4.6, 29.1)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	054_deposito_CheckpointPremi_morte
+1077.2	VICINI	deposito_CheckpointPremi_morte	EffettoSottacqua/Bubbles, EffettoSottacqua/UnderwaterQuad, GettoPotente/@GPUParticles3D@38051, Muzzle/JetParticles, guanto_destro/GuantoDestro, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1077.25	deposito_CheckpointPremi	MORTE	durata 5.5 s
+1077.58	deposito_CheckpointPremi_morte	ok	deposito_CheckpointPremi_riparte: la sala arriva (4 s di orologio)
+1077.6	deposito_CheckpointPremi_riparte	(-31.2, -4.6, 29.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	055_deposito_CheckpointPremi_riparte
+1077.77	deposito_CheckpointPremi_riparte	NERO	GameState/DeathSequence/@ColorRect@39210	durato 4.2 s
+1077.8	VICINI	deposito_CheckpointPremi_riparte	
+1079.0	deposito_CheckpointPremi_riparte	(-31.2, -4.6, 29.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	056_deposito_CheckpointPremi_riparte
+1080.4	deposito_CheckpointPremi_riparte	(-31.2, -4.6, 29.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	057_deposito_CheckpointPremi_riparte
+1081.8	deposito_CheckpointPremi_riparte	(-31.2, -4.6, 29.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	058_deposito_CheckpointPremi_riparte
+1082.60	deposito_CheckpointPremi_riparte	ok	deposito_CheckpointPremi_riparte: si vede dopo 0.1 s
+1082.60	deposito_CheckpointPremi_riparte	ok	deposito_CheckpointPremi_riparte: i comandi dopo 0.0 s
+1082.60	deposito_CheckpointPremi_riparte	ok	deposito_CheckpointPremi_riparte: nei primi 5 s non si muore da soli
+1082.60	deposito_CheckpointPremi_riparte	ok	deposito_CheckpointPremi_riparte: in piedi a (-31.2, -4.6, 29.1)
+1082.60	deposito_CheckpointPremi_riparte	ok	deposito_CheckpointPremi_riparte: dove dice il salvataggio ((-31.2, -4.58, 29.1))
+1082.65	deposito_CheckpointPremi_riparte	ok	Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCovo: entrando si salva (in (-38.0, -3.5, 26.0), si riparte da (-38.0, -4.6, 26.0))
+1083.7	deposito_CheckpointCovo_morte	INIZIA
+1083.7	deposito_CheckpointCovo_morte	(-38.0, -4.6, 26.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	059_deposito_CheckpointCovo_morte
+1086.5	deposito_CheckpointCovo_morte	(-38.0, -4.6, 26.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	060_deposito_CheckpointCovo_morte
+1089.1	VICINI	deposito_CheckpointCovo_morte	EffettoSottacqua/Bubbles, EffettoSottacqua/UnderwaterQuad, GettoPotente/@GPUParticles3D@39652, Muzzle/JetParticles, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1089.13	deposito_CheckpointCovo	MORTE	durata 5.5 s
+1089.57	deposito_CheckpointCovo_morte	ok	deposito_CheckpointCovo_riparte: la sala arriva (4 s di orologio)
+1089.6	deposito_CheckpointCovo_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	061_deposito_CheckpointCovo_riparte
+1089.6	VICINI	deposito_CheckpointCovo_riparte	
+1089.78	deposito_CheckpointCovo_riparte	NERO	GameState/DeathSequence/@ColorRect@41381	durato 4.3 s
+1091.0	deposito_CheckpointCovo_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	062_deposito_CheckpointCovo_riparte
+1092.4	deposito_CheckpointCovo_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	063_deposito_CheckpointCovo_riparte
+1093.8	deposito_CheckpointCovo_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	064_deposito_CheckpointCovo_riparte
+1094.58	deposito_CheckpointCovo_riparte	ok	deposito_CheckpointCovo_riparte: si vede dopo 0.1 s
+1094.58	deposito_CheckpointCovo_riparte	ok	deposito_CheckpointCovo_riparte: i comandi dopo 0.0 s
+1094.58	deposito_CheckpointCovo_riparte	ok	deposito_CheckpointCovo_riparte: nei primi 5 s non si muore da soli
+1094.58	deposito_CheckpointCovo_riparte	ok	deposito_CheckpointCovo_riparte: in piedi a (-38.0, -4.6, 26.0)
+1094.58	deposito_CheckpointCovo_riparte	ok	deposito_CheckpointCovo_riparte: dove dice il salvataggio ((-38.0, -4.58, 26.0))
+1098.60	deposito_CheckpointCovo_riparte	FALLITO	Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointTessera: entrando si salva (in (-38.4, -3.5, 22.4), si riparte da (-38.4, -4.6, 22.4))
+1099.6	deposito_CheckpointTessera_morte	INIZIA
+1099.6	deposito_CheckpointTessera_morte	(-38.4, -4.6, 22.4)	fermo	morto	in mano			065_deposito_CheckpointTessera_morte
+1101.0	VICINI	deposito_CheckpointTessera_morte	EffettoSottacqua/Bubbles, EffettoSottacqua/UnderwaterQuad, GettoPotente/@GPUParticles3D@42393, Muzzle/JetParticles, lancia_c1_antincendio/Lancia
+1101.02	deposito_CheckpointTessera	MORTE	durata 1.4 s
+1101.42	deposito_CheckpointTessera_morte	ok	deposito_CheckpointTessera_riparte: la sala arriva (5 s di orologio)
+1101.4	deposito_CheckpointTessera_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	066_deposito_CheckpointTessera_riparte
+1101.5	VICINI	deposito_CheckpointTessera_riparte	Gorgo/@MeshInstance3D@43902
+1101.57	deposito_CheckpointTessera_riparte	NERO	GameState/DeathSequence/@ColorRect@43552	durato 0.9 s
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43802	a 1.4 m	larga 0.05 m	in (-39.4, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43816	a 1.4 m	larga 0.05 m	in (-39.4, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43817	a 1.4 m	larga 0.05 m	in (-39.4, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43843	a 1.4 m	larga 0.04 m	in (-39.4, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43885	a 1.3 m	larga 0.06 m	in (-39.3, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43886	a 1.3 m	larga 0.06 m	in (-39.3, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43887	a 1.3 m	larga 0.07 m	in (-39.3, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43903	a 1.2 m	larga 0.04 m	in (-39.2, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43904	a 1.2 m	larga 0.04 m	in (-39.2, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43905	a 1.2 m	larga 0.05 m	in (-39.2, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43906	a 1.2 m	larga 0.05 m	in (-39.2, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43907	a 1.2 m	larga 0.04 m	in (-39.2, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1101.58	deposito_CheckpointTessera_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@43908	a 1.2 m	larga 0.04 m	in (-39.2, -3.0, 26.0)	occhi (-38.0, -3.0, 26.0)
+1102.0	VICINI	deposito_CheckpointTessera_riparte	
+1102.9	deposito_CheckpointTessera_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	067_deposito_CheckpointTessera_riparte
+1104.3	deposito_CheckpointTessera_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	068_deposito_CheckpointTessera_riparte
+1105.7	deposito_CheckpointTessera_riparte	(-38.0, -4.6, 26.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	069_deposito_CheckpointTessera_riparte
+1106.43	deposito_CheckpointTessera_riparte	ok	deposito_CheckpointTessera_riparte: si vede dopo 0.1 s
+1106.43	deposito_CheckpointTessera_riparte	ok	deposito_CheckpointTessera_riparte: i comandi dopo 0.0 s
+1106.43	deposito_CheckpointTessera_riparte	ok	deposito_CheckpointTessera_riparte: nei primi 5 s non si muore da soli
+1106.43	deposito_CheckpointTessera_riparte	ok	deposito_CheckpointTessera_riparte: in piedi a (-38.0, -4.6, 26.0)
+1106.43	deposito_CheckpointTessera_riparte	ok	deposito_CheckpointTessera_riparte: dove dice il salvataggio ((-38.0, -4.58, 26.0))
+CONTO	11	COMPARE SalaPrincipale/Risalita/ZonaVasca/Gola
+CONTO	37	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/Gorgo
