@@ -1,0 +1,10 @@
+prove-a: esce 1 in 1158 s
+   ::group::ROSSO    30 s  Test dei tentacoli morbidi nell'inseguimento (collisioni bloccanti, costo solo stampato)
+   ::group::ROSSO    11 s  Test dell'oblò con lei nella torre (nel foro del muro, compare una volta, va via entrando nella bocca)
+   FALLITO posa occhio: la pelle di lei sempre dentro la cisterna e dietro il vetro, dalla comparsa al distacco (54 misure, peggio 0.017 m: Medusa_Ciocche, vertice 6150 in (-0.043, 0.168, -0.383), stato 3, inseguimento/oblo_occhio_stacca a 0.02 s; per stato { 1: -0.14127502441406, 2: 0.00447692871094, 
+   FALLITO posa occhio: la pelle di lei sempre dentro la cisterna e dietro il vetro, dalla comparsa al distacco (54 misure, peggio 0.017 m: Medusa_Ciocche, vertice 6150 in (-0.043, 0.168, -0.383), stato 3, inseguimento/oblo_occhio_stacca a 0.02 s; per stato { 1: -0.14127502441406, 2: 0.00447692871094,
+   ::group::ROSSO    23 s  Test della risalita caricata più tardi (memoria)
+   TEST: 30 verdi, 3 rossi, 19.3 minuti
+   ROSSO Test dei tentacoli morbidi nell'inseguimento (collisioni bloccanti, costo solo stampato)
+   ROSSO Test dell'oblò con lei nella torre (nel foro del muro, compare una volta, va via entrando nella bocca)
+   ROSSO Test della risalita caricata più tardi (memoria)

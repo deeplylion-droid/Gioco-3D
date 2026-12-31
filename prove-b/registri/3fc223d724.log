@@ -1,0 +1,1532 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Scena res://scenes/sala/torre/sala_torre.tscn
+  MultiMesh: 1115 istanze controllate come mesh
+  1649 mesh visibili
+  nascoste all'inizio (non controllate): 15 parti, 246 mesh
+    NASCOSTA BambinoBalconata0 · 5 mesh
+    NASCOSTA BambinoBalconata1 · 5 mesh
+    NASCOSTA BambinoBalconata2 · 5 mesh
+    NASCOSTA BambinoBalconata3 · 5 mesh
+    NASCOSTA ObloLei/Lei/Lei · 13 mesh
+    NASCOSTA RegiaZone/pallone · 1 mesh
+    NASCOSTA SalaInseguimento/Lei · 13 mesh
+    NASCOSTA SalaInseguimento/Serpentone/CorpoOmbra · 3 mesh
+    NASCOSTA SalaInseguimento/Serpentone/G1 · 45 mesh
+    NASCOSTA SalaInseguimento/Serpentone/G2 · 56 mesh
+    NASCOSTA SalaInseguimento/Serpentone/G3 · 30 mesh
+    NASCOSTA SalaInseguimento/Serpentone/G4 · 38 mesh
+    NASCOSTA SalaInseguimento/Serpentone/LeiNelTubo · 13 mesh
+    NASCOSTA Scarichi/LeiVasca0/LeiNellAcqua · 13 mesh
+    NASCOSTA Scarichi/LeiVasca0/LuceSottacqua/AloneDiLei · 1 mesh
+  1603 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  3977 celle raggiungibili a piedi
+  565 celle dove si sta accovacciati per forza (spazio libero fino a 1.05 m)
+  b) ingombri nello spazio di chi cammina: 11
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 7
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (12 s)
+Scena res://scenes/rapide/rapide.tscn
+  stato: rapide_dopo
+  295 mesh visibili
+  nascoste all'inizio (non controllate): 17 parti, 43 mesh
+    NASCOSTA Agnellino/BambinoAgnello · 3 mesh
+    NASCOSTA LeiRapide/@Node3D@4223 · 13 mesh
+    NASCOSTA Lei_laguna_a/LeiNellAcqua · 13 mesh
+    NASCOSTA Lei_laguna_a/LuceSottacqua/AloneDiLei · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4064 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4065 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4066 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4067 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4068 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4069 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4070 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4071 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4072 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4073 · 1 mesh
+    NASCOSTA RegiaZone/@Node3D@4074 · 1 mesh
+    NASCOSTA RegiaZone/PastelloPedana · 1 mesh
+    NASCOSTA RegiaZone/ciabatta · 1 mesh
+  258 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  0 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 3
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (9 s)
+Scena res://scenes/show/livello_show.tscn
+  stato: show_isola
+  MultiMesh: 371 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 20
+  736 mesh visibili
+  nascoste all'inizio (non controllate): 65 parti, 112 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Impugnatura · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Lancia · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/LanciaC1/Modelli/guanto_destro · 11 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel/Valvola · 1 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@5417 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@5418 · 1 mesh
+    NASCOSTA VascaShow/AcquaDiLeiShow/LeiNellAcqua · 13 mesh
+    NASCOSTA VascaShow/CassaA · 16 mesh
+    NASCOSTA VascaShow/Gommone1/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Fondo · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Maniglia · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Maniglia2 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Maniglia3 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Maniglia4 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Maniglia5 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Maniglia6 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Sedile · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Sedile2 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Sedile3 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Sedile4 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Sedile5 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Sedile6 · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Gommone/Tubolare · 1 mesh
+    NASCOSTA VascaShow/Gommone1/Matassa · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Fondo · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Maniglia · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Maniglia2 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Maniglia3 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Maniglia4 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Maniglia5 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Maniglia6 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Sedile · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Sedile2 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Sedile3 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Sedile4 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Sedile5 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Sedile6 · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Gommone/Tubolare · 1 mesh
+    NASCOSTA VascaShow/Gommone2/Matassa · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone3/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Corda · 1 mesh
+    NASCOSTA VascaShow/Gommone4/Gommone/PelleSgonfia · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola · 1 mesh
+    NASCOSTA VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA VascaShow/Presenza_cubo/Rivelato · 2 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_blu/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_rosso/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_verde/Rivelato · 3 mesh
+    NASCOSTA VascaShow/QuattroVeri/Presenza_viola/Rivelato · 3 mesh
+    NASCOSTA VascaShow/jilly_luci/Schizzi_sipario · 1 mesh
+ERROR: Failed to build Jolt Physics concave polygon shape with {vertex_count=11340}. It returned the following error: 'Need triangles to create a mesh shape!'. This shape belongs to '@StaticBody3D@5777:<StaticBody3D#40857218589531>' and 0 other object(s).
+   at: _build (modules/jolt_physics/shapes/jolt_concave_polygon_shape_3d.cpp:76)
+   GDScript backtrace (most recent call first):
+       [0] _crea_corpi (res://tests/controllo_posizionamento.gd:1025)
+       [1] _controlla_scena (res://tests/controllo_posizionamento.gd:333)
+       [2] _congela_scheletri (res://tests/controllo_posizionamento.gd:809)
+  609 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  2603 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (5 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 40 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: interni_dopo
+  MultiMesh: 822 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 7
+  3046 mesh visibili
+  nascoste all'inizio (non controllate): 118 parti, 1894 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@9763 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@9764 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@9765 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@9766 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@9767 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@9768 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@10116/@MeshInstance3D@10117 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@10116/@MeshInstance3D@10118 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@10116/@MeshInstance3D@10119 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@10116/@MeshInstance3D@10120 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@10116/@MeshInstance3D@10121 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@10116/@MeshInstance3D@10122 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@10109 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@10110 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@10111 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@10112 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@10113 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@10114 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9906/@MeshInstance3D@9908 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9906/@MeshInstance3D@9909 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9906/@MeshInstance3D@9910 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9912/@MeshInstance3D@9914 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9912/@MeshInstance3D@9915 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9912/@MeshInstance3D@9916 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9918/@MeshInstance3D@9919 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9918/@MeshInstance3D@9920 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9918/@MeshInstance3D@9921 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9918/@MeshInstance3D@9922 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9924/@MeshInstance3D@9925 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9924/@MeshInstance3D@9926 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9924/@MeshInstance3D@9927 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@9924/@MeshInstance3D@9928 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@9939 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@10277 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@10278 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 838 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 336 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 14 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 172 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  2780 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31270 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 21
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (61 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: ritorni
+  MultiMesh: 822 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 7
+  3047 mesh visibili
+  nascoste all'inizio (non controllate): 118 parti, 1894 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@19547 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@19548 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@19549 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@19550 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@19551 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@19552 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@19899/@MeshInstance3D@19900 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@19899/@MeshInstance3D@19901 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@19899/@MeshInstance3D@19902 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@19899/@MeshInstance3D@19903 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@19899/@MeshInstance3D@19904 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@19899/@MeshInstance3D@19905 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@19892 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@19893 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@19894 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@19895 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@19896 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@19897 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19689/@MeshInstance3D@19691 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19689/@MeshInstance3D@19692 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19689/@MeshInstance3D@19693 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19695/@MeshInstance3D@19697 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19695/@MeshInstance3D@19698 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19695/@MeshInstance3D@19699 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19701/@MeshInstance3D@19702 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19701/@MeshInstance3D@19703 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19701/@MeshInstance3D@19704 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19701/@MeshInstance3D@19705 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19707/@MeshInstance3D@19708 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19707/@MeshInstance3D@19709 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19707/@MeshInstance3D@19710 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@19707/@MeshInstance3D@19711 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@19722 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@20060 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@20061 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 838 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 336 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 14 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 172 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  2781 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31266 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (59 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: galleggianti_2
+  MultiMesh: 765 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 7
+  2988 mesh visibili
+  nascoste all'inizio (non controllate): 120 parti, 1896 mesh
+    NASCOSTA 30_racconto_flotta/BarchettaArancione · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@29332 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@29333 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@29334 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@29335 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@29336 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@29337 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@29684/@MeshInstance3D@29685 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@29684/@MeshInstance3D@29686 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@29684/@MeshInstance3D@29687 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@29684/@MeshInstance3D@29688 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@29684/@MeshInstance3D@29689 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@29684/@MeshInstance3D@29690 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@29677 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@29678 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@29679 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@29680 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@29681 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@29682 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29474/@MeshInstance3D@29476 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29474/@MeshInstance3D@29477 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29474/@MeshInstance3D@29478 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29480/@MeshInstance3D@29481 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29480/@MeshInstance3D@29482 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29480/@MeshInstance3D@29483 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29480/@MeshInstance3D@29484 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29486/@MeshInstance3D@29487 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29486/@MeshInstance3D@29488 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29486/@MeshInstance3D@29489 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29486/@MeshInstance3D@29490 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29492/@MeshInstance3D@29493 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29492/@MeshInstance3D@29494 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29492/@MeshInstance3D@29495 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@29492/@MeshInstance3D@29496 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@29507 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@29845 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@29846 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 838 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 336 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 14 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 172 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  2722 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31264 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (58 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: risalita_arrivo
+  MultiMesh: 5999 istanze controllate come mesh
+WARNING: controllo: lo scheletro Risalita/Fiume/40_bambini_squalo_in_fila/BagninoDiSpalle/Bagnino/SqualoFiume/MostroSqualo/Skeleton3D non si è aggiornato, posa senza modificatori
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _congela_scheletri (res://tests/controllo_posizionamento.gd:799)
+WARNING: controllo: lo scheletro Risalita/Infermeria/SalaAttesa/Posto5/Agnellino/Scheletro/Skeleton3D non si è aggiornato, posa senza modificatori
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _congela_scheletri (res://tests/controllo_posizionamento.gd:799)
+  mesh con scheletro nella posa del momento (modificatori compresi): 11
+  9567 mesh visibili
+  nascoste all'inizio (non controllate): 182 parti, 544 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@38999 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@39000 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@39001 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@39002 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@39003 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@39004 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@39351/@MeshInstance3D@39353 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@39351/@MeshInstance3D@39354 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@39351/@MeshInstance3D@39355 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@39351/@MeshInstance3D@39356 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@39351/@MeshInstance3D@39357 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@39344 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@39345 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@39346 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@39347 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@39348 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@39349 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39141/@MeshInstance3D@39143 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39141/@MeshInstance3D@39144 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39141/@MeshInstance3D@39145 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39147/@MeshInstance3D@39149 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39147/@MeshInstance3D@39150 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39147/@MeshInstance3D@39151 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39153/@MeshInstance3D@39154 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39153/@MeshInstance3D@39155 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39153/@MeshInstance3D@39156 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39153/@MeshInstance3D@39157 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39159/@MeshInstance3D@39160 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39159/@MeshInstance3D@39161 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39159/@MeshInstance3D@39162 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@39159/@MeshInstance3D@39163 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@39174 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@39512 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@39513 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona/Stanza/Covo/Cassetta/TesseraRitrovata · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona/Stanza/Sala/Parete/Presenza_agnellino · 3 mesh
+    NASCOSTA Risalita/Fiume/31_racconto_falsi/BambinoDelNo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Fiume/31_racconto_falsi/BambinoDelNo/Rivelato · 2 mesh
+    NASCOSTA Risalita/Fiume/40_bambini_squalo_in_fila/BagninoDiSpalle/Bagnino/Scia · 1 mesh
+    NASCOSTA Risalita/Fiume/Bagnetto · 32 mesh
+    NASCOSTA Risalita/Fiume/Colazione · 39 mesh
+    NASCOSTA Risalita/Fiume/Festa · 47 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Ciambella/Asciugamano · 1 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Ciambella/Gambe · 2 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Squalo/Scia · 1 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Squalo/SqualoFiume · 2 mesh
+    NASCOSTA Risalita/Fiume/liane3 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete108 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete109 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete11 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete129 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete13 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete130 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete187 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete189 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete199 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete209 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete210 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete23 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete247 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete248 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete257 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete265 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete266 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete278 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete279 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete33 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete34 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete71 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete72 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete73 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete90 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete91 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete93 · 1 mesh
+    NASCOSTA Risalita/Fiume/scaletta_banchina2 · 1 mesh
+    NASCOSTA Risalita/Fiume/transenna14 · 1 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto11/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto12/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto13/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto14/Frontale/Radiografia · 1 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto14/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto15/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto21/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto22/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto23/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto24/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto25/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Catenella · 15 mesh
+    NASCOSTA Risalita/Infermeria/Keycard · 2 mesh
+    NASCOSTA Risalita/Infermeria/Negatoscopio/Lastra · 2 mesh
+    NASCOSTA Risalita/Infermeria/Negatoscopio/Lastra_pugno · 1 mesh
+    NASCOSTA Risalita/Infermeria/Orecchio/PiastraFonendoscopio · 4 mesh
+    NASCOSTA Risalita/Infermeria/PolaroidPecora · 1 mesh
+    NASCOSTA Risalita/Infermeria/RegiaZone/CerottoOrsetto · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto1/Coniglio/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto2/Papera/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto3/Polpo/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto4/Elefante/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto5/Biglietto · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto6/Foca/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze/EnigmaPozze/Lei/AcquaDiLei/LeiNellAcqua · 13 mesh
+    NASCOSTA Risalita/StanzaPozze/EnigmaPozze/Lei/AcquaDiLei/SottoLePozze · 7 mesh
+    NASCOSTA Risalita/StanzaPozze/LampeggianteErrore/Acceso · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  8874 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31710 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 12
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 4
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (65 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: infermeria_turno
+  MultiMesh: 5999 istanze controllate come mesh
+WARNING: controllo: lo scheletro Risalita/Fiume/40_bambini_squalo_in_fila/BagninoDiSpalle/Bagnino/SqualoFiume/MostroSqualo/Skeleton3D non si è aggiornato, posa senza modificatori
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _congela_scheletri (res://tests/controllo_posizionamento.gd:799)
+  mesh con scheletro nella posa del momento (modificatori compresi): 10
+  9582 mesh visibili
+  nascoste all'inizio (non controllate): 181 parti, 529 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@61823 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@61824 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@61825 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@61826 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@61827 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@61828 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@62175/@MeshInstance3D@62176 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@62175/@MeshInstance3D@62177 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@62175/@MeshInstance3D@62178 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@62175/@MeshInstance3D@62179 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@62175/@MeshInstance3D@62180 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@62175/@MeshInstance3D@62181 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@62168 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@62169 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@62170 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@62171 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@62172 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@62173 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61965/@MeshInstance3D@61967 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61965/@MeshInstance3D@61968 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61965/@MeshInstance3D@61969 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61971/@MeshInstance3D@61973 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61971/@MeshInstance3D@61974 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61971/@MeshInstance3D@61975 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61977/@MeshInstance3D@61979 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61977/@MeshInstance3D@61980 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61977/@MeshInstance3D@61981 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61983/@MeshInstance3D@61984 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61983/@MeshInstance3D@61985 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61983/@MeshInstance3D@61986 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@61983/@MeshInstance3D@61987 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@61998 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@62336 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@62337 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona/Stanza/Covo/Cassetta/TesseraRitrovata · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona/Stanza/Sala/Parete/Presenza_agnellino · 3 mesh
+    NASCOSTA Risalita/Fiume/31_racconto_falsi/BambinoDelNo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Fiume/31_racconto_falsi/BambinoDelNo/Rivelato · 2 mesh
+    NASCOSTA Risalita/Fiume/40_bambini_squalo_in_fila/BagninoDiSpalle/Bagnino/Scia · 1 mesh
+    NASCOSTA Risalita/Fiume/Bagnetto · 32 mesh
+    NASCOSTA Risalita/Fiume/Colazione · 39 mesh
+    NASCOSTA Risalita/Fiume/Festa · 47 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Ciambella/Asciugamano · 1 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Ciambella/Gambe · 2 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Squalo/Scia · 1 mesh
+    NASCOSTA Risalita/Fiume/FiumeLento/Squalo/SqualoFiume · 2 mesh
+    NASCOSTA Risalita/Fiume/liane3 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete108 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete109 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete11 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete129 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete13 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete130 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete187 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete189 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete199 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete209 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete210 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete23 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete247 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete248 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete257 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete265 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete266 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete278 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete279 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete33 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete34 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete71 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete72 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete73 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete90 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete91 · 1 mesh
+    NASCOSTA Risalita/Fiume/roccia_parete93 · 1 mesh
+    NASCOSTA Risalita/Fiume/scaletta_banchina2 · 1 mesh
+    NASCOSTA Risalita/Fiume/transenna14 · 1 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto11/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto12/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto13/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto14/Frontale/Radiografia · 1 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto14/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto15/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto21/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto22/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto23/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto24/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Cassetto25/Frontale/Tirato · 5 mesh
+    NASCOSTA Risalita/Infermeria/Keycard · 2 mesh
+    NASCOSTA Risalita/Infermeria/Negatoscopio/Lastra · 2 mesh
+    NASCOSTA Risalita/Infermeria/Negatoscopio/Lastra_pugno · 1 mesh
+    NASCOSTA Risalita/Infermeria/Orecchio/PiastraFonendoscopio · 4 mesh
+    NASCOSTA Risalita/Infermeria/PolaroidPecora · 1 mesh
+    NASCOSTA Risalita/Infermeria/RegiaZone/CerottoOrsetto · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto1/Coniglio/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto2/Papera/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto3/Polpo/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto4/Elefante/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto5/Agnellino · 1 mesh
+    NASCOSTA Risalita/Infermeria/SalaAttesa/Posto6/Foca/CerottoPiu · 1 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze/EnigmaPozze/Lei/AcquaDiLei/LeiNellAcqua · 13 mesh
+    NASCOSTA Risalita/StanzaPozze/EnigmaPozze/Lei/AcquaDiLei/SottoLePozze · 7 mesh
+    NASCOSTA Risalita/StanzaPozze/LampeggianteErrore/Acceso · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  8876 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31705 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (64 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: tappa7
+  MultiMesh: 822 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 7
+  3046 mesh visibili
+  nascoste all'inizio (non controllate): 117 parti, 1893 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@84679 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@84680 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@84681 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@84682 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@84683 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@84684 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@85031/@MeshInstance3D@85032 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@85031/@MeshInstance3D@85033 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@85031/@MeshInstance3D@85034 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@85031/@MeshInstance3D@85035 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@85031/@MeshInstance3D@85036 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@85031/@MeshInstance3D@85037 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@85024 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@85025 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@85026 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@85027 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@85028 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@85029 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84821/@MeshInstance3D@84823 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84821/@MeshInstance3D@84824 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84821/@MeshInstance3D@84825 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84827/@MeshInstance3D@84829 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84827/@MeshInstance3D@84830 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84827/@MeshInstance3D@84831 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84833/@MeshInstance3D@84835 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84833/@MeshInstance3D@84836 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84833/@MeshInstance3D@84837 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84839/@MeshInstance3D@84840 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84839/@MeshInstance3D@84841 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84839/@MeshInstance3D@84842 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@84839/@MeshInstance3D@84843 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@84854 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@85192 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@85193 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 838 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 336 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 14 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 172 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  2780 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31352 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (57 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: piscina_vuota
+  MultiMesh: 765 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 7
+  2986 mesh visibili
+  nascoste all'inizio (non controllate): 118 parti, 1894 mesh
+    NASCOSTA 30_racconto_flotta/BarchettaArancione · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@94464 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@94466 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@94467 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@94468 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@94469 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioGiallo/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@94816/@MeshInstance3D@94817 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@94816/@MeshInstance3D@94818 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@94816/@MeshInstance3D@94819 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@94816/@MeshInstance3D@94820 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@94816/@MeshInstance3D@94821 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@94816/@MeshInstance3D@94822 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@94809 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@94810 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@94811 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@94812 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@94813 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@94814 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94606/@MeshInstance3D@94608 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94606/@MeshInstance3D@94609 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94606/@MeshInstance3D@94610 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94612/@MeshInstance3D@94613 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94612/@MeshInstance3D@94615 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94612/@MeshInstance3D@94616 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94618/@MeshInstance3D@94619 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94618/@MeshInstance3D@94621 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94618/@MeshInstance3D@94622 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94624/@MeshInstance3D@94625 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94624/@MeshInstance3D@94627 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@94624/@MeshInstance3D@94628 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@94639 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/AcquaPozza/Surface · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Piscina/Pozza/Graybox/Superficie · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@94977 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@94978 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 838 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 336 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 14 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 172 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  2722 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31269 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (59 s)
+Scena res://scenes/sala_principale.tscn
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  stato: acquari_risolti
+AttesaZone: torre non ancora pronta, si aspetta senza bloccare
+AttesaZone: torre pronta dopo 1855 ms di attesa
+  acquari comparsi: true, stato 3
+  MultiMesh: 2036 istanze controllate come mesh
+  mesh con scheletro nella posa del momento (modificatori compresi): 7
+  5879 mesh visibili
+  nascoste all'inizio (non controllate): 136 parti, 2233 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@104129 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@104130 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@104131 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@104132 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@104133 · 1 mesh
+    NASCOSTA Atmosfera/GocceNellaPozza/@MeshInstance3D@104134 · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Acqua/Surface · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Graybox/Superficie · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume · 1 mesh
+    NASCOSTA Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo · 4 mesh
+    NASCOSTA Gioco/EnigmaAcquari/Valvola/GocceValvola · 6 mesh
+    NASCOSTA Gioco/LeiSbuca/MedusaFossa · 13 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoCoda/Schiuma · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Corona · 1 mesh
+    NASCOSTA Gioco/LeiSbuca/SchizzoTesta/Schiuma · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@104481/@MeshInstance3D@104482 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@104481/@MeshInstance3D@104483 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@104481/@MeshInstance3D@104484 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@104481/@MeshInstance3D@104485 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@104481/@MeshInstance3D@104486 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/@Node3D@104481/@MeshInstance3D@104487 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@104474 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@104475 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@104476 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@104477 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@104478 · 1 mesh
+    NASCOSTA Gioco/RitornoAlBuio/Scia/Gocciolatoio/@MeshInstance3D@104479 · 1 mesh
+    NASCOSTA Interni/Ambienti/Cabine · 31 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/acqua_pozze_corridoio · 1 mesh
+    NASCOSTA Interni/Ambienti/Corridoio/cigno · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_lavapiedi · 1 mesh
+    NASCOSTA Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi · 1 mesh
+    NASCOSTA Interni/Ambienti/Stanzino/acqua_pozza_stanzino · 1 mesh
+    NASCOSTA Interni/PaperellaVelo · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104271/@MeshInstance3D@104274 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104271/@MeshInstance3D@104275 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104277/@MeshInstance3D@104278 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104277/@MeshInstance3D@104280 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104277/@MeshInstance3D@104281 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104283/@MeshInstance3D@104285 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104283/@MeshInstance3D@104286 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104283/@MeshInstance3D@104287 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104289/@MeshInstance3D@104292 · 1 mesh
+    NASCOSTA LuciSala/@Node3D@104289/@MeshInstance3D@104293 · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino30/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino31/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino32/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino33/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino34/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino35/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino36/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/RegiaDellaSala/Lumino37/lumino/Acqua · 1 mesh
+    NASCOSTA LuciSala/SalaNave/OndaSala/@MeshInstance3D@104304 · 1 mesh
+    NASCOSTA Mascotte/StatuaSqualo/statua_squalo_A · 1 mesh
+    NASCOSTA Piscina/LucePortellone/Anello · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_2 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_3 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_4 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_5 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_6 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_7 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8 · 1 mesh
+    NASCOSTA Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_8_chiuso · 1 mesh
+    NASCOSTA Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad · 1 mesh
+    NASCOSTA Player/Head/Camera3D/ViewModel · 22 mesh
+    NASCOSTA Player/WaterPack/Aspirazione · 2 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@104642 · 1 mesh
+    NASCOSTA Player/WaterPack/GettoPotente/@MeshInstance3D@104643 · 1 mesh
+    NASCOSTA Regia/Colpo3Cam3/TelecameraDiCarta · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello · 1 mesh
+    NASCOSTA Risalita/Deposito/Zona · 268 mesh
+    NASCOSTA Risalita/Fiume · 838 mesh
+    NASCOSTA Risalita/FondoVanoCapannone · 1 mesh
+    NASCOSTA Risalita/Infermeria · 336 mesh
+    NASCOSTA Risalita/ObloFiume/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/ObloPersonale/Lei/Lei · 14 mesh
+    NASCOSTA Risalita/ObloPersonale/PalmoControPalmo/Impronte · 1 mesh
+    NASCOSTA Risalita/ObloServizio/Lei/Lei · 13 mesh
+    NASCOSTA Risalita/StanzaPozze · 172 mesh
+    NASCOSTA Risalita/ZonaVasca/Gola · 4 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Barra · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga10 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga11 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga12 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga13 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga14 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga15 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga16 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga17 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga18 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga19 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga2 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga20 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga3 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga4 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga5 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga6 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga7 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga8 · 1 mesh
+    NASCOSTA Risalita/ZonaVasca/Uscita/Saracinesca/Doga9 · 1 mesh
+    NASCOSTA SalaSottomarino/AcquaPresa/Surface · 1 mesh
+    NASCOSTA SalaSottomarino/BambinoFinale0 · 4 mesh
+    NASCOSTA SalaSottomarino/BambinoFinale1 · 3 mesh
+    NASCOSTA SalaSottomarino/BambinoFinale2 · 3 mesh
+    NASCOSTA SalaSottomarino/BambinoFinale3 · 4 mesh
+    NASCOSTA SalaSottomarino/BambinoFinale4 · 3 mesh
+    NASCOSTA SalaSottomarino/BambinoFinale5 · 4 mesh
+    NASCOSTA SalaSottomarino/BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA SalaSottomarino/LeiTunnel/Lei · 13 mesh
+    NASCOSTA SalaSottomarino/MareEntra/Ancora · 1 mesh
+    NASCOSTA SalaSottomarino/MareEntra/Marea · 1 mesh
+    NASCOSTA SalaSottomarino/MareEntra/Stella · 1 mesh
+    NASCOSTA SalaSottomarino/MareEntra/Tenda · 3 mesh
+    NASCOSTA SalaSottomarino/MareFuori · 16 mesh
+    NASCOSTA SalaSottomarino/PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA SalaTorre/BambinoBalconata0 · 5 mesh
+    NASCOSTA SalaTorre/BambinoBalconata1 · 5 mesh
+    NASCOSTA SalaTorre/BambinoBalconata2 · 5 mesh
+    NASCOSTA SalaTorre/BambinoBalconata3 · 5 mesh
+    NASCOSTA SalaTorre/ObloLei/Lei/Lei · 13 mesh
+    NASCOSTA SalaTorre/RegiaZone/pallone · 1 mesh
+    NASCOSTA SalaTorre/SalaInseguimento/Lei · 13 mesh
+    NASCOSTA SalaTorre/SalaInseguimento/Serpentone/CorpoOmbra · 3 mesh
+    NASCOSTA SalaTorre/SalaInseguimento/Serpentone/G1 · 45 mesh
+    NASCOSTA SalaTorre/SalaInseguimento/Serpentone/G2 · 56 mesh
+    NASCOSTA SalaTorre/SalaInseguimento/Serpentone/G3 · 30 mesh
+    NASCOSTA SalaTorre/SalaInseguimento/Serpentone/G4 · 38 mesh
+    NASCOSTA SalaTorre/SalaInseguimento/Serpentone/LeiNelTubo · 13 mesh
+    NASCOSTA Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino00/lumino/Acqua · 1 mesh
+    NASCOSTA Tecnici/LuciTecnici/Lumino02/lumino/Acqua · 1 mesh
+    NASCOSTA Vasca/Medusa · 55 mesh
+  5394 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  31930 celle raggiungibili a piedi
+  0 celle dove si sta accovacciati per forza (spazio libero fino a 1.05 m)
+  b) ingombri nello spazio di chi cammina: 6
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (90 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: sottomarino_t1
+  MultiMesh: 99 istanze controllate come mesh
+  1183 mesh visibili
+  nascoste all'inizio (non controllate): 20 parti, 108 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0 · 4 mesh
+    NASCOSTA BambinoFinale1 · 3 mesh
+    NASCOSTA BambinoFinale2 · 3 mesh
+    NASCOSTA BambinoFinale3 · 4 mesh
+    NASCOSTA BambinoFinale4 · 3 mesh
+    NASCOSTA BambinoFinale5 · 4 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1009 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40260 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 30
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (12 s)
+Scena res://scenes/sala/sottomarino/sala_sottomarino.tscn
+  stato: stazione_finita
+  MultiMesh: 99 istanze controllate come mesh
+  1183 mesh visibili
+  nascoste all'inizio (non controllate): 20 parti, 108 mesh
+    NASCOSTA AcquaPresa/Surface · 1 mesh
+    NASCOSTA BambinoFinale0 · 4 mesh
+    NASCOSTA BambinoFinale1 · 3 mesh
+    NASCOSTA BambinoFinale2 · 3 mesh
+    NASCOSTA BambinoFinale3 · 4 mesh
+    NASCOSTA BambinoFinale4 · 3 mesh
+    NASCOSTA BambinoFinale5 · 4 mesh
+    NASCOSTA BambinoGalleria/BambinoAgnello · 3 mesh
+    NASCOSTA LeiTunnel/Lei · 13 mesh
+    NASCOSTA MareEntra/Ancora · 1 mesh
+    NASCOSTA MareEntra/Marea · 1 mesh
+    NASCOSTA MareEntra/Stella · 1 mesh
+    NASCOSTA MareEntra/Tenda · 3 mesh
+    NASCOSTA MareFuori/Sdraio · 2 mesh
+    NASCOSTA MareFuori/ciabatta · 1 mesh
+    NASCOSTA MareFuori/ciambella · 1 mesh
+    NASCOSTA MareFuori/pallone · 1 mesh
+    NASCOSTA MareFuori/paperella · 1 mesh
+    NASCOSTA PartituraFinale/FinaleCulla · 57 mesh
+    NASCOSTA Stazione/LanternaStazione/alone_acqua · 1 mesh
+  1009 oggetti di scena
+  a) sospesi: 0
+  a2) staccati (niente entro 5 mm): 0
+  40257 celle raggiungibili a piedi
+  b) ingombri nello spazio di chi cammina: 0
+  c) interattivi coperti o compenetrati: 0
+  d) compenetrazioni fra oggetti: 0
+  e) tubi e cavi con un capo libero: 0
+  f) scivoli che entrano in pedane, travi o sostegni: 0
+  g) forme sui colori (0 accese) senza superficie o sopra un interattivo: 0
+  (12 s)
+  parti nascoste all'inizio mai controllate: 109 (vedi il rapporto, "Copertura")
+  MultiMesh non controllati: 63
+rapporto: /home/runner/work/Gioco-3D/Gioco-3D/build/posizionamento/rapporto.md
+  ok    nessun caso nuovo di posizionamento (0 nuovi, 94 già noti, 80 eccezioni non più trovate)
+  casi da correggere (non "voluto"): 0
+  ok    nessun caso da correggere (0 da correggere; passano solo i casi "voluto", decisi dall'utente)
+
+RISULTATO: 2 controlli ok, 0 falliti
+PROVA FINITA: verde

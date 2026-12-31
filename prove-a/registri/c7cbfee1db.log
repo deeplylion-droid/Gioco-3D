@@ -1,0 +1,78 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La guida spenta
+  ok  al blackout la bambola si sveglia: curiosa
+  ok  dieci secondi di rumore: non viene
+  ok  la zona la chiama a mano
+  ok  l'acqua lo racconta: [&"arriva", &"specchio", &"fuori", &"calma"]
+  ok  e l'acqua lo dice: [2, 3, 4, 0]
+  ok  avviso annullato: torna calma ([2, 0])
+  ok  vicinanza fino a 1.00
+2. La guida accesa
+  ok  un rumore lungo e viene; dall'avviso all'uscita 3.52 s
+  ok  e sa dire perché: ["0:26.7  viene (rumore): passo, attenzione 0.50, verso p0, con una finta"]
+  ok  poi la tregua
+3. Il faro
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+  ok  allo scoperto, dentro il cono: ti vede e il cono si stringe (7 gradi)
+  ok  crede che tu sia dove sei
+  ok  dietro una cassa ti perde
+  ok  fuori dal cono non ti vede
+  ok  a occhio chiuso è buio e non ti vede
+5. I due modi di guardarti
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+  ok  prima dello show è curiosa: guarda dov'eri un momento fa
+  ok         e poi ti ritrova
+  ok  dopo l'ultima nota ti riconosce: è già dove sei
+  ok         e poi ti ritrova
+  ok  la bambola: finché la guardi non si muove
+RISULTATO: 20 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1005 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

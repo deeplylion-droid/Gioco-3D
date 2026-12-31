@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nel menu c'è la statua (1)
+  ok  Medusa: la morbidezza c'è, a 0
+  ok  Medusa: le ossa con la morbidezza a 0 sono quelle senza (scarto 0.000000 m)
+  ok  Medusa: ferma in 30 fotogrammi (0.000000 m)
+  ok  Medusa: il calcolo non parte (costo zero)
+RISULTATO: 5 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1067 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

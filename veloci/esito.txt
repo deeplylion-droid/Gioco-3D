@@ -1,0 +1,2 @@
+veloci: esce 0 in 35 s
+   CHECK: 0 errori

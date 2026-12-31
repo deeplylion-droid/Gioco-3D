@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  appena creata, girata di 0: l'occhio non esce dal suo angolo (al massimo 12 gradi)
+  ok  comincia a seguire con la testa: niente capriole (testa 6, occhio 12 gradi)
+  ok  dopo un salto dall'altra parte: occhio 15 gradi
+  ok  appena creata, girata di 180: l'occhio non esce dal suo angolo (al massimo 12 gradi)
+  ok  comincia a seguire con la testa: niente capriole (testa 6, occhio 12 gradi)
+  ok  dopo un salto dall'altra parte: occhio 18 gradi
+  ok  appena creata, girata di 126: l'occhio non esce dal suo angolo (al massimo 12 gradi)
+  ok  comincia a seguire con la testa: niente capriole (testa 6, occhio 12 gradi)
+  ok  dopo un salto dall'altra parte: occhio 21 gradi
+  ok  nascosta, spostata e mostrata: occhio 18, testa 36 gradi
+RISULTATO: 10 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1073 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

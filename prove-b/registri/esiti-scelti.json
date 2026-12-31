@@ -1,0 +1,114 @@
+[
+ {
+  "nome": "Test della demo (sala principale)",
+  "id": "73cd5ff8fd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 35.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della tappa 8 (lei sbuca dal bordo, la strada verso la torre)",
+  "id": "a860243c42",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 50.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Materiali campione del tunnel sottomarino (ogni shader del tunnel ha il suo, niente scatti la prima volta)",
+  "id": "9cec3f28c9",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'inseguimento (le condotte, SB1)",
+  "id": "0ba23f84f6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 15.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test di lei sotto le pozze (0.4.0, col motore vero AcquaDiLei e la mano; niente prima del primo colore, uscita dimostrativa, presa a portata, salvi a 3 m, col getto in faccia e svuotando, porte riaperte dopo lo sbaglio, enigma come prima, letale spento, mai senza scampo, punti d'uscita della mano)",
+  "id": "a3cb1cfee3",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 18.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test di lei sotto le pozze sulla strada vera (dalla partenza F9 del fiume con la sala intera, checkpoint 14, uscita dimostrativa, presa e morte vera, ripartenza con le pozze piene e lei che dorme)",
+  "id": "4fb19a48c9",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 42.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 1 di 3",
+  "id": "d3a2bc178d",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 507.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 2 di 3",
+  "id": "3fc223d724",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 569.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 3 di 3",
+  "id": "cd85082c76",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 623.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lei: il regalo alla fossa",
+  "id": "9d3dbc06ba",
+  "da": "tools/ci/elenco/jilly_mente.toml",
+  "secondi": 16.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti",
+  "id": "0ed2fa1f71",
+  "da": "godot/tests/squadre/tecnica/test_conti.gd",
+  "secondi": 14.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 13.8,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader"
+  ]
+ }
+]

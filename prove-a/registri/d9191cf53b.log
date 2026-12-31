@@ -1,0 +1,64 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+  ok  inseguimento/incombe: testa ferma il 95 % dei fotogrammi
+       nastro in moto il 100 %
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+  ok  inseguimento/oblo_schiacciata: testa ferma il 97 % dei fotogrammi
+       nastro in moto il 100 %
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+  ok  affacciata: testa ferma il 99 % dei fotogrammi
+       nastro in moto il 0 %
+  ok  con quanto = 0 non tocca niente
+  ok  gioca: la testa pende verso la sua sinistra di 14 gradi
+  ok  la palpebra lenta si chiude
+  ok  e si riapre
+RISULTATO: 7 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1073 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

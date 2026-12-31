@@ -1,0 +1,330 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Il regalo
+WARNING: Adding 'AreaBimbi' as child to 'Sala' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Adding 'VascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Adding 'VascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Adding 'AcquaVascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Adding 'AcquaVascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Adding 'AcquaFossaBimbi' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Adding 'Polaroid' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Adding 'LeiSbuca' as child to 'Gioco' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:69)
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 8: niente sotto su cui appoggiarsi ((-8.9, 0.016, 6.6))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 9: niente sotto su cui appoggiarsi ((-9.9, 0.004, -9.4))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+  ok  è affacciata, e il regalo è acceso
+  ok  canta cucù, e la foto da terra l'ha già presa lei
+  ok  ti avvicini: la porta su
+    2.35 s: distacco -0.2 mm, foto avanti 1 mm, dito a -31 mm dal centro
+    2.45 s: distacco -0.0 mm, foto avanti 23 mm, dito a -28 mm dal centro
+    2.55 s: distacco -0.0 mm, foto avanti 59 mm, dito a -27 mm dal centro
+    2.65 s: distacco -0.0 mm, foto avanti 97 mm, dito a -27 mm dal centro
+    2.75 s: distacco -0.0 mm, foto avanti 128 mm, dito a -29 mm dal centro
+    2.85 s: distacco 0.0 mm, foto avanti 140 mm, dito a -32 mm dal centro
+  ok  la spinge guardandola (38 gradi)
+  ok  poi guarda altrove, non te (62 gradi)
+  ok  mentre spinge il dito tocca la foto (al peggio 0.4 mm)
+  ok  la foto non salta (44 mm a fotogramma)
+  ok  non passa dentro il bordo (0 mm)
+  ok  arriva dalla tua parte, piatta sul bordo (0 mm)
+  ok  e nessun angolo sporge nel vuoto
+  ok  le stai a un metro: non ti prende
+  ok  la foto si può prendere
+  ok  presa: è nell'album
+  ok  e lei se ne va da sola
+Chi le spara lo stesso
+WARNING: Adding 'AreaBimbi' as child to 'Sala' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'VascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'VascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaVascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaVascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaFossaBimbi' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'Polaroid' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'LeiSbuca' as child to 'Gioco' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 8: niente sotto su cui appoggiarsi ((-8.9, 0.016, 6.6))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 9: niente sotto su cui appoggiarsi ((-9.9, 0.004, -9.4))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+  ok  a 1.2 s: se ne va offesa, e non prende
+  ok         la foto resta sul bordo, e si può prendere
+WARNING: Adding 'AreaBimbi' as child to 'Sala' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'VascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'VascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaVascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaVascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaFossaBimbi' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'Polaroid' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'LeiSbuca' as child to 'Gioco' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 8: niente sotto su cui appoggiarsi ((-8.9, 0.016, 6.6))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 9: niente sotto su cui appoggiarsi ((-9.9, 0.004, -9.4))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+  ok  a 2.5 s: se ne va offesa, e non prende
+  ok         la foto resta sul bordo, e si può prendere
+WARNING: Adding 'AreaBimbi' as child to 'Sala' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'VascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'VascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaVascaBimbi1' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaVascaBimbi2' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'AcquaFossaBimbi' as child to 'Vasche' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'Polaroid' as child to 'SalaAPezzi' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Adding 'LeiSbuca' as child to 'Gioco' will make owner 'SalaPrincipale' inconsistent. Consider unsetting the owner beforehand.
+     at: add_child (scene/main/node.cpp:1728)
+     GDScript backtrace (most recent call first):
+         [0] carica (res://tests/collaudo/parti_sala.gd:44)
+         [1] _fossa (res://tests/test_regalo.gd:33)
+         [2] _run (res://tests/test_regalo.gd:135)
+         [3] _passi (res://tests/test_regalo.gd:27)
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 8: niente sotto su cui appoggiarsi ((-8.9, 0.016, 6.6))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 9: niente sotto su cui appoggiarsi ((-9.9, 0.004, -9.4))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+  ok  a 4.5 s: se ne va offesa, e non prende
+  ok         la foto resta sul bordo, e si può prendere
+RISULTATO: 20 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1026 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

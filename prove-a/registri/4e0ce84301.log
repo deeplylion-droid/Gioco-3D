@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La statua del menu
+  ok    la Statua su un nodo senza animazioni_inseguimento parte senza errori []
+  ok    e senza la voce dell'inseguimento
+I suoni
+  ok    lei_insegue_sale c'è nel catalogo
+  ok    lei_insegue_presa c'è nel catalogo
+  ok    lei_insegue_respinta c'è nel catalogo
+  ok    lei_insegue_sb1 c'è nel catalogo
+  ok    lei_insegue_grata c'è nel catalogo
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/affiora', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/coperta', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/cucu', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/in_fila', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prende_viso', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/prova_sorriso', couldn't resolve track:  'CorpoLei:sorriso_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/scivola_sotto', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+WARNING: AnimationMixer (at: medusa.glb): 'gesti/si_copre', couldn't resolve track:  'CorpoLei:palpebra_clip'. This warning can be disabled in Project Settings.
+     at: _update_caches (scene/animation/animation_mixer.cpp:725)
+  ok    la voce viene dalla sua testa (VoceLei)
+Le animazioni
+  ok    sale_dall_acqua: lei_insegue_sale
+  ok    presa: lei_insegue_presa
+  ok    respinta: lei_insegue_respinta
+  ok    sale_dall_acqua_veloce: lei_insegue_sale
+  ok    sale_puntata: lei_insegue_sale
+  ok    sale_mano: lei_insegue_sale
+  ok    affacciata_sb1: lei_insegue_sb1
+  ok    colpo_grata per 1,5 s: tre versi di rabbia (3)
+  ok    incombe non aggiunge versi (il ringhio della salita continua)
+
+RISULTATO: 17 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1061 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

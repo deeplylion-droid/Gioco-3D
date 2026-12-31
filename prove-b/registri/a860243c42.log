@@ -1,0 +1,91 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    c'è la tappa 8 (LeiSbuca) con la medusa della fossa
+  (fossa dell'ambiente: sì)
+  ok    prima non si vede
+Niente recinto sulla spiaggia (tappa 5 rifatta, niente ruota né secchio)
+  ok    niente più ruota a pale e secchio da riempire
+  ok    niente recinto né cancello
+  ok    il portone della sala della torre è chiuso e lo aprirà l'enigma degli acquari
+Lo scivolo giallo e i tetti della struttura di gioco sono solidi (prova della v0.3.2, punto 10)
+  ok    lo scivolo ha la sua collisione (a metà, alto 1.13 m)
+  ok    camminandoci contro di lato non lo attraversi (z -17.24)
+  bloccato in (-11.68279, 0.001, -17.23943) andando verso (-11.5, 0.0, -19.6)
+  ok    salito sopra lo scivolo ci resti sopra (y minima 1.46)
+  ok    e sui tre tetti a piramide si sta sopra
+Prima del risveglio non succede niente
+  ok    davanti al portone prima della tappa 8: resta chiuso e la demo non finisce
+  ok    e il checkpoint del portone vale solo al buio (Interni/Gioco/CheckpointRisveglio)
+  ok    con le luci di prima lei non sbuca
+Al buio: lei è già affacciata alla fossa (riscontro sulla v0.3.1)
+  ok    dal blackout l'avviso e la salita, poi è sul bordo prima che tu arrivi (fase 2, dopo 5.3 s)
+  ok    e l'acqua della fossa le copre il seno (pelo 0.380)
+  ok    mentre arrivi lungo la scia lei è lì, affacciata
+  ok    checkpoint: prima della scena (Gioco/CheckpointAreaBimbi)
+  ok    le vasche basse si riempiono dalla fossa (pelo da 0.380 a 0.398)
+1. Le vai incontro seguendo la scia: ti prende
+  ok    mentre ti avvicini resta affacciata
+  ok    troppo vicino: ti prende
+  ok    e si gira verso di te (0.0 gradi)
+  ok    parte la sequenza di morte di lei
+  ok    la fauce si apre (pelle strappata, gola e denti)
+  ok    e l'occhio si riempie di vene
+  ok    si riparte dal checkpoint, al buio
+  ok    e lei è di nuovo affacciata alla fossa
+  ok    il giocatore è sulla scia ((-18.3, 0.0, -0.5))
+  ok    e la sala è ancora al buio: vasca vuota, scia di bava rosa, lampione spento
+2. Non la spruzzi: lei resta affacciata
+  ok    qualche passo avanti
+  ok    lei è lì, affacciata a pochi metri (fase 2)
+  ok    ti allontani senza guardarla
+  ok    dopo 10 s è ancora affacciata, e non l'hai vista (fase 2)
+  ok    più lontano della distanza massima non conta come vista
+  ok    con qualcosa in mezzo non conta come vista
+3. La guardi bene ma resta lì; la spruzzi e se ne va subito
+  ok    torni sulla scia, dove si vede bene
+  ok    camminando senza guardarla non conta
+  ok    lei è nell'inquadratura, vicino al centro, senza niente in mezzo
+  ok    dopo un secondo non basta ancora (1.0 s)
+  ok    dopo 2 secondi di fila l'hai vista bene
+  ok    le mani sul bordo, l'occhio fisso su di te (1.00)
+  ok    e tu sei lontano (5.5 m)
+  ok    dopo 15 s ti fissa ancora: senza spruzzarla non se ne va
+  ok    la spruzzi in faccia dalla scia: se ne va subito (0.12 s dal primo getto)
+  ok    si tuffa (niente geyser)
+  ok    la testa entra in acqua presto, con lo schizzo grande (0.70 s)
+  ok    poi entrano i tentacoli, con lo schizzo piccolo
+  ok    sparisce solo quando è tutta sotto il pelo dell'acqua: testa, mani e punte dei tentacoli (tutta)
+  ok    tuffandosi, finché si vedono (fuori dall'acqua o appena sotto), mani e tentacoli non entrano nel bordo né nel pavimento (0.00 m )
+  ok    scivola sotto e la sua luce si allontana sott'acqua (4.7 m)
+  ok    poi non c'è più, e tu sei vivo
+4. La spruzzi da altre distanze e da altri lati: se ne va subito ogni volta
+  ok    davanti a 4 m, sulla testa: se ne va subito (0.00 s)
+  ok    davanti a 9 m, sulla testa: se ne va subito (0.00 s)
+  ok    di traverso a destra, su una mano: se ne va subito (0.00 s)
+  ok    di lato a sinistra, su un tentacolo: se ne va subito (0.00 s)
+  ok    di lato a sinistra da vicino, sulla testa: se ne va subito (0.00 s)
+5. Il portone della sala della torre non si apre da solo; la strada fino a lì
+  ok    quando lei se ne va il portone resta chiuso
+AttesaZone: torre non ancora pronta, si aspetta senza bloccare
+AttesaZone: torre pronta dopo 969 ms di attesa
+  ok    tra l'area bimbi e la piscina, poi lungo il lato nord della spiaggia
+  ok    checkpoint: la spiaggia (Gioco/CheckpointSpiaggiaBuio)
+  ok    intanto il portone si è aperto
+  ok    l'anta è scorsa di 6.4 m verso sud ((19.84, 0.0, -8.6))
+  ok    aperto lascia libero tutto il varco (l'anta va da z -11.75 a -5.45, il varco finisce a -12)
+  ok    lungo la corsa l'anta non tocca nient'altro
+  ok    cornice di lampadine: a terra true, legata al muro sopra il binario true, davanti all'anta (x 19.640) true
+  ok    fino davanti al portone: checkpoint (Gioco/CheckpointTorre)
+  ok    davanti al portone aperto c'è la sala della torre (la demo finisce in fondo alla discesa)
+6. Le arrivi di lato: ti prende girandosi verso di te
+  ok    (di nuovo affacciata)
+  ok    di lato: lei guarda altrove (86 gradi)
+  bloccato in (-14.78334, 0.021, -6.062972) andando verso (-14.29979, 1.115, -6.500208)
+  ok    le vai incontro
+  ok    ti prende
+  ok    e intanto si gira verso di te: la camera la trova di fronte (0.2 gradi)
+
+RISULTATO: 69 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

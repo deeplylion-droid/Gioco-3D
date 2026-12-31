@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La conta
+  ok  è in fase CONTA
+  ok         tolta la sua zona: il corpo si ricrea
+  ok         e riaffiora, e conta da capo
+  ok  è in fase CERCA
+  ok         tolta la sua zona: il corpo si ricrea
+  ok         e riaffiora, e conta da capo
+La scena da sola
+  ok  comincia
+  ok  si chiude da sola
+La presa
+  ok  la camera resta dov'è
+La mente
+  ok  sa che quello specchio non c'è più
+  ok  gli ordini cadono nel vuoto
+RISULTATO: 11 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1019 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

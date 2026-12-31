@@ -1,0 +1,43 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    il Serpentone c'è, coi suoi quattro tubi
+  ok    ins_A_tubo_0: il binario prende il giocatore
+   23.1 s, sguardo storto al più 2 gradi, arrivo (51.70081, -22.57909, -14.63079) (fine del tubo (50.03483, -21.57043, -14.99998))
+  ok    ins_A_tubo_0: si esce in fondo, vivi
+  ok    ins_A_tubo_0: in piedi, coi comandi
+  ok    ins_A_tubo_0: lo sguardo segue il tubo
+  ok    ins_A_tubo_0: il tubo lontano si spegne
+  ok    ins_A_tubo_1: il binario prende il giocatore
+   26.4 s, sguardo storto al più 9 gradi, arrivo (64.5241, -25.57909, -27.87934) (fine del tubo (62.63716, -24.62382, -27.81152))
+  ok    ins_A_tubo_1: si esce in fondo, vivi
+  ok    ins_A_tubo_1: in piedi, coi comandi
+  ok    ins_A_tubo_1: lo sguardo segue il tubo
+  ok    ins_A_tubo_1: il tubo lontano si spegne
+  ok    ins_A_tubo_2: il binario prende il giocatore
+   15.2 s, sguardo storto al più 1 gradi, arrivo (68.79585, -28.57904, -4.976976) (fine del tubo (71.51767, -18.99054, -5.0))
+  ok    ins_A_tubo_2: si esce in fondo, vivi
+  ok    ins_A_tubo_2: in piedi, coi comandi
+  ok    ins_A_tubo_2: lo sguardo segue il tubo
+  ok    ins_A_tubo_2: il tubo lontano si spegne
+  ok    ins_A_tubo_3: il binario prende il giocatore
+   25.8 s, sguardo storto al più 5 gradi, arrivo (48.39655, -33.99902, -6.60652) (fine del tubo (51.08658, -33.02917, -6.471243))
+  ok    ins_A_tubo_3: si esce in fondo, vivi
+  ok    ins_A_tubo_3: in piedi, coi comandi
+  ok    ins_A_tubo_3: lo sguardo segue il tubo
+  ok    ins_A_tubo_3: il tubo lontano si spegne
+eventi: ["risucchio", "salto", "lei_entra", "ombra", "lei_entra", "affiancata", "buio", "anello", "davanti", "flash", "cuscino", "affondo", "affondo", "affondo", "spirale", "muore", "nero", "braccia", "botola"]
+  ok    a braccia aperte i suoi due tentacoli le si incrociano sul petto
+  ok    di spalle: il cuscino ti gira
+  ok    chi non spara mai viene preso (dopo 9.5 s)
+  ok    di spalle: il cuscino ti gira
+  ok    chi la colpisce passa (mai sotto 6.5 m)
+  ok    e cade 8.8 m nella vasca 3 ((68.76772, -28.5791, -4.961071))
+  ok    lei scende con l'ombrello (3.2 m)
+  ok    chi non spara al sole finisce fra le sue braccia, e riparte
+  ok    chi lo colpisce passa dalla botola (aperta a 1.3 m)
+  ok    presa cinque volte: si riparte in corsa ogni volta (da 64 m), senza ricaricare
+  ok    e si sta già scivolando
+RISULTATO: tutto a posto
+PROVA FINITA: verde
+WARNING: 950 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Zitto fino in fondo
+  ok  il_sorriso: affiora cantando
+  ok  dura 15 s, sorride (1.3), e se ne va da sola
+  ok  consumata: non torna
+  ok  io_e_te: affiora cantando
+  ok  dura 21 s, sorride (0.8), e se ne va da sola
+  ok  consumata: non torna
+  ok  la paperella col filo arancione resta sul bordo (1)
+2. Colta sul fatto
+  ok  venti volte da capo (20)
+  ok  colta, l'avviso resta intero (il più corto 3.52 s)
+  ok  nessun giocattolo resta in giro (0)
+RISULTATO: 10 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 984 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

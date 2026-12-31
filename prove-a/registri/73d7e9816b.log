@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  ogni superficie ha il materiale approvato (14 pezzi) []
+  ok  nessuna immagine grande dentro il modello: stanno una volta sola in memoria []
+  ok  la campana è il suo vetro
+  ok  ha chi muove il battito
+  ok  da bambola è ferma: cuore spento, pupilla e luce com'erano
+  ok  da viva il cuore batte
+  ok  e l'occhio è calmo
+  ok  furiosa: l'occhio si riempie di vene
+  ok  le scene le allargano la pupilla
+  ok  torna com'era, e la luce la stringe (0.99 -> 0.63)
+  ok  da ferma i capelli stanno come nel modello
+  ok  restano indietro quando si sposta (0.118 m)
+  ok  e poi si posano (0.0000 m)
+  ok  la manata parte e dice quando colpisce
+  ok  c'è il gesto affiora
+  ok  c'è il gesto si_copre
+  ok  c'è il gesto coperta
+  ok  c'è il gesto scivola_sotto
+  ok  c'è il gesto cucu
+  ok  c'è il gesto manata
+  ok  c'è il gesto offre
+  ok  c'è il gesto offre_attesa
+  ok  c'è il gesto prova_sorriso
+  ok  c'è il gesto nasconde_dietro
+  ok  c'è il gesto io_e_te
+  ok  c'è il gesto tocca_segno
+  ok  ogni gesto comincia coi tentacoli dove stanno: nessun salto (0.000 m)
+  ok  la fodera della campana si schiaccia con lei (0.000)
+  ok  da vicino fa ombra
+  ok  appena oltre la fa ancora: non lampeggia
+  ok  da lontano no
+  ok  e torna
+RISULTATO: 32 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1073 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  c'è la sala intera, con la sala al buio, la fossa e la Risalita
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+1. Dopo la leva, lontano dalla sala al buio
+  ok  nella sala pompe la sala al buio non tiene lei (stato 0)
+  ok  nella sala pompe uno specchio lì vicino la può chiamare
+  ok  nella sala pompe anche con la lei della fossa visibile, lontana
+  ok  nella stanza delle pozze la sala al buio non tiene lei (stato 0)
+  ok  nella stanza delle pozze uno specchio lì vicino la può chiamare
+  ok  nella stanza delle pozze anche con la lei della fossa visibile, lontana
+  ok  nell'infermeria la sala al buio non tiene lei (stato 0)
+  ok  nell'infermeria uno specchio lì vicino la può chiamare
+  ok  nell'infermeria anche con la lei della fossa visibile, lontana
+1c. Un bambino lontano, dietro i muri
+  ok  dalla sala pompe il bambino del corridoio del fiume (a 35 m, dietro i muri) è nell'inquadratura ma non conta
+  ok  un bambino davanti, a 5 m nella stessa stanza: conta
+  ok  un bambino visto di sfuggita non ancora comparso, davanti a 5 m: non conta
+  ok  lo stesso bambino comparso: conta
+1b. Dalle pozze, la lei dell'oblò di servizio dietro i muri
+  ok  guardando verso l'oblò di servizio, dietro i muri a 19 m: non conta, lei può venire nelle pozze
+  ok  una lei davanti, nella stanza a 6 m: conta
+2. La serranda e il magazzino
+  ok  usciti dalla serranda, nella sala: il giro parte
+  ok  tornati nel magazzino: il giro finisce e lei è libera
+3. La fossa
+  ok  alla fossa il giro finisce e la sala al buio tace (fase_canto ferma)
+4. Un'altra lei davvero in vista
+  ok  la lei della fossa davanti, a 6 m: conta (non se ne vedono due)
+  ok  con la scena della fossa in corso lo specchio lì vicino tace e lei non viene (fossa in fase 2)
+RISULTATO: 21 controlli ok, 0 falliti
+PROVA FINITA: verde

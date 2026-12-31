@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== SB1: se ne va alla fine di affacciata_sb1
+  radice al più +0.000 m, testa al più +0.000 m, salto di velocità della testa 0.27 m/s, inseguimento/scende_sb1, 0.67 s
+  ok    a SB1 se ne va con scende_sb1 (inseguimento/scende_sb1)
+  ok    a SB1 la radice non sale mai sopra la posa aggrappata al bordo (al più +0.000 m)
+  ok    a SB1 la testa non sale mai sopra la posa aggrappata al bordo (al più +0.000 m)
+  ok    a SB1 nessuno scatto: la velocità della testa cambia al più 0.27 m/s fra due fotogrammi
+  ok    a SB1 sparisce sotto dopo 0.67 s
+== le altre discese, che partono da più in basso della posa "su" o da lei
+  sb1, affacciata_sb1 a 5.4 s, respinta: radice al più +0.069 m, testa al più +0.140 m, salto di velocità della testa 27.38 m/s
+  ok    sb1, affacciata_sb1 a 5.4 s, respinta: la radice non sale (al più +0.069 m, ammessi 0.08)
+  ok    sb1, affacciata_sb1 a 5.4 s, respinta: la testa non sale (al più +0.140 m, ammessi 0.15)
+  sb1, affacciata_sb1 a 0.5 s, respinta: radice al più +0.069 m, testa al più +0.154 m, salto di velocità della testa 37.60 m/s
+  ok    sb1, affacciata_sb1 a 0.5 s, respinta: la radice non sale (al più +0.069 m, ammessi 0.30)
+  ok    sb1, affacciata_sb1 a 0.5 s, respinta: la testa non sale (al più +0.154 m, ammessi 0.30)
+  vasca_0, sale_dall_acqua a 0.5 s, respinta: radice al più +0.112 m, testa al più +0.113 m, salto di velocità della testa 14.60 m/s
+  ok    vasca_0, sale_dall_acqua a 0.5 s, respinta: la radice non sale (al più +0.112 m, ammessi 0.30)
+  ok    vasca_0, sale_dall_acqua a 0.5 s, respinta: la testa non sale (al più +0.113 m, ammessi 0.30)
+  vasca_0, sale_dall_acqua a 0.8 s, respinta: radice al più +0.152 m, testa al più +0.150 m, salto di velocità della testa 1.94 m/s
+  ok    vasca_0, sale_dall_acqua a 0.8 s, respinta: la radice non sale (al più +0.152 m, ammessi 0.30)
+  ok    vasca_0, sale_dall_acqua a 0.8 s, respinta: la testa non sale (al più +0.150 m, ammessi 0.30)
+  grata, sale_dall_acqua_veloce a 0.5 s, respinta: radice al più +0.191 m, testa al più +0.186 m, salto di velocità della testa 3.19 m/s
+  ok    grata, sale_dall_acqua_veloce a 0.5 s, respinta: la radice non sale (al più +0.191 m, ammessi 0.30)
+  ok    grata, sale_dall_acqua_veloce a 0.5 s, respinta: la testa non sale (al più +0.186 m, ammessi 0.30)
+  vasca_0, incombe a 0.0 s, scende: radice al più +0.007 m, testa al più +0.006 m, salto di velocità della testa 2.20 m/s
+  ok    vasca_0, incombe a 0.0 s, scende: la radice non sale (al più +0.007 m, ammessi 0.08)
+  ok    vasca_0, incombe a 0.0 s, scende: la testa non sale (al più +0.006 m, ammessi 0.15)
+  vasca_0, incombe a 0.0 s, respinta: radice al più +0.044 m, testa al più +0.111 m, salto di velocità della testa 1.61 m/s
+  ok    vasca_0, incombe a 0.0 s, respinta: la radice non sale (al più +0.044 m, ammessi 0.08)
+  ok    vasca_0, incombe a 0.0 s, respinta: la testa non sale (al più +0.111 m, ammessi 0.15)
+  grata, colpo_grata_sbieco a 0.5 s, scende: radice al più -0.013 m, testa al più -0.012 m, salto di velocità della testa 2.20 m/s
+  ok    grata, colpo_grata_sbieco a 0.5 s, scende: la radice non sale (al più -0.013 m, ammessi 0.08)
+  ok    grata, colpo_grata_sbieco a 0.5 s, scende: la testa non sale (al più -0.012 m, ammessi 0.15)
+RISULTATO: 21 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1064 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
