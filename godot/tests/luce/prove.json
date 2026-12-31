@@ -73,6 +73,27 @@
    "lei": {
     "vicina": 1.0
    }
+  },
+  "spenta": {
+   "Campana": {
+    "chiama:comanda": "fuori"
+   }
+  },
+  "b6": {
+   "RossaBassa*": {
+    "light_energy": "x0.6"
+   },
+   "Campana": {
+    "rosa_forza": 0.45
+   }
+  },
+  "b4": {
+   "RossaBassa*": {
+    "light_energy": "x0.4"
+   },
+   "Campana": {
+    "rosa_forza": 0.3
+   }
   }
  },
  "fiume": {
