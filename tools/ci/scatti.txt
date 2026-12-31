@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52873837529
+mat-piscina || confronto_materiali.gd | parti:Sala,LuciSala,Vasca,Vasche,Piscina {} res://tests/materiali_prima spiaggia=2,1.55,-11>-1,-1.6,1.5;fondo=0,-0.6,-2>0,-1,6;muro=muro:0,-0.6,-2>0,-1.2,8 --misura=960x540
+mat-fiume || confronto_materiali.gd | res://scenes/risalita/fiume.tscn {} res://tests/materiali_prima imbarco=-2.3,0.6,-2.3>0,0.9,-13;muro=muro:-2.3,1.2,-2.3>8,1.2,-13;scivolo=1.95,1.6,12>0,0.2,5 --misura=960x540
+mat-torre || confronto_materiali.gd | res://scenes/sala/torre/sala_torre.tscn {} res://tests/materiali_prima portone=22.4,1.7,-15>28,0.5,-21;se6=37,-4.3,-11>32,-6,-8.2;muro=muro:22.4,1.7,-15>28,1.7,-21 --misura=960x540
+aniso-corridoio || confronto_anisotropo.gd | {} corridoio --misura=1280x720
+aniso-tunnel || confronto_anisotropo.gd | {} tunnel --misura=1280x720
