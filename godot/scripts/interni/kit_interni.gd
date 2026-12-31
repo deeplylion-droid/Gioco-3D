@@ -5,6 +5,7 @@ extends RefCounted
 ## luci del corridoio: gli oblò sul mare e la conchiglia che muore. Le cabine arrivano quando si apre la porta stagna
 ## ([CabineARichiesta]). Spogliatoi, lava-piedi e stanzino sono quelli della 0.6.1: qui non c'è niente di loro.
 
+const MuroCorridoio := preload("res://scripts/interni/muro_corridoio.gd")
 const G := "res://addons/grafica/interni/"
 const TEXA := "res://assets/ambienti_interni/texture/"
 const SHT := "res://assets/ambienti_interni/shader_tex/"
@@ -188,6 +189,11 @@ static func accendi(interni: Node3D) -> void:
 	interni.add_child(conchiglia)
 	conchiglia.position = Vector3(12.6, 2.0, -2.40)
 	ombra_da_vicino(conchiglia)
+	# (e di là dal muro, negli spogliatoi, quelle luci non devono arrivare)
+	var muro := MuroCorridoio.new()
+	muro.name = "MuroCorridoio"
+	interni.add_child(muro)
+	muro.prepara(interni)
 
 
 ## Le lampade nuove del corridoio fanno ombra solo da vicino, la luce resta: in tutto il corridoio non se ne vedono mai più di tredici con
