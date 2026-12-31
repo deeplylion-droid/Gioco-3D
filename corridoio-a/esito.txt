@@ -1,0 +1,1 @@
+corridoio-a: esce 0 in 1171 s, 15.3 GB, 8 immagini, 0 errori di script
