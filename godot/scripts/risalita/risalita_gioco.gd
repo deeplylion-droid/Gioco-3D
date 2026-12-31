@@ -55,7 +55,7 @@ const ROSSO_CHE_PASSA := true
 ## Lo show di Jilly (0.8.0): camerini, teatro d'ombre, vasca. Vero: C3 è chiusa dalla grata verde e si passa dalla porta degli
 ## artisti, fino al vano oltre la grata. Falso: la porta degli artisti resta chiusa e C3 è aperta, com'era.
 static var show_attivo := true
-const M := MisureStanze
+const M := preload("res://scripts/risalita/misure_stanze.gd")
 
 ## La quota dei pavimenti nuovi (la sala grande è a 0).
 const Y := -5.4
