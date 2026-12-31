@@ -73,7 +73,9 @@ var _luce_monitor: OmniLight3D
 var _neve: ShaderMaterial
 var _flash_resta := 0.0
 var _dopo_flash := Stato.BLACKOUT
-var _zona := AABB()
+## Dove la camera prende [member ambiente]: una scatola per stanza. Una sola che le conteneva tutte, raccordo compreso, prendeva anche mezza sala.
+var _zone: Array[AABB] = []
+var _aria := PassaggioAria.new()
 var _dentro := false
 var _cam_env_prima: Environment
 var _sale_flash: Array = []
@@ -90,7 +92,8 @@ func _prepara() -> void:
 	if ambienti == null:
 		push_warning("LookTecnici: niente Ambienti/ in %s" % _tecnici.get_path())
 		return
-	_zona = _aabb(ambienti).grow(0.5)
+	for stanza in ambienti.get_children():
+		_aggiungi_zona(stanza as Node3D)
 	_crea_ambiente()
 	_prepara_neon(ambienti)
 	_prepara_emergenza(ambienti)
@@ -129,7 +132,7 @@ func _prepara() -> void:
 func aggiungi(parte: Node3D) -> void:
 	if ambiente == null:
 		return
-	_zona = _aabb(_tecnici.get_node(^"Ambienti") as Node3D).grow(0.5)
+	_aggiungi_zona(parte)
 	_prepara_neon(parte)
 	_prepara_emergenza(parte)
 	_prepara_emissioni(parte)
@@ -652,21 +655,33 @@ func _crea_ambiente() -> void:
 	ambiente.ambient_light_energy = ambiente_servizio
 
 
+func _aggiungi_zona(stanza: Node3D) -> void:
+	if stanza == null:
+		return
+	if String(stanza.name) == "Raccordo":
+		# (gira attorno agli interni: la sua scatola intera li prende tutti, e arriva a metà sala)
+		for t in RaccordoARichiesta.TRATTI:
+			_zone.append((_tecnici.global_transform * t).grow(0.5))
+		return
+	var box := _aabb(stanza)
+	if box.size != Vector3.ZERO:
+		_zone.append(box.grow(0.5))
+
+
 func _aggiorna_zona() -> void:
 	var cam := get_viewport().get_camera_3d()
-	if cam == null or _zona.size == Vector3.ZERO:
+	if cam == null or _zone.is_empty():
 		return
-	var dentro := _zona.has_point(cam.global_position)
+	_aria.segui(cam)
+	var dentro := false
+	for z in _zone:
+		dentro = dentro or z.has_point(cam.global_position)
 	if dentro == _dentro:
 		return
 	_dentro = dentro
 	if dentro:
-		_cam_env_prima = cam.environment
-		cam.environment = ambiente
-	else:
-		cam.environment = _cam_env_prima
-	if is_instance_valid(Grafica):
-		Grafica.aggiorna_environment()
+		_cam_env_prima = PassaggioAria.vera(cam)
+	_aria.passa(cam, ambiente if dentro else _cam_env_prima)
 
 
 # --- Illuminazione globale --------------------------------------------------------------------
@@ -698,11 +713,20 @@ func cuoci_gi() -> void:
 	LookInterni.ripristina_emissioni(spente)
 
 
+## Acceso fin su a [param radice], che può essere ancora nascosta: il raccordo si prepara così, e il suo rimbalzo finiva in mezzo alla sala.
+static func _acceso_dentro(m: Node, radice: Node) -> bool:
+	while m != radice:
+		if m is Node3D and not (m as Node3D).visible:
+			return false
+		m = m.get_parent()
+	return true
+
+
 static func _aabb(n: Node3D) -> AABB:
 	var box := AABB()
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
-		if m.mesh == null or not m.is_visible_in_tree():
+		if m.mesh == null or not _acceso_dentro(m, n):
 			continue
 		var b := m.global_transform * m.get_aabb()
 		box = b if box.size == Vector3.ZERO else box.merge(b)
