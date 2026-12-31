@@ -10,10 +10,11 @@ extends Node3D
 ## I fili sono nastri sottili girati verso la camera (ImmediateMesh), rifatti a ogni fotogramma; senza fisica.
 ## La mette risveglio_squalo.gd (prepara()); attivo = false la spegne piano.
 
-## I capi stanno sul bordo vero delle labbra (mostro_squalo_A_rig_labbra.json, scritto da mostro_rig.py: i vertici
-## del bordo della bocca nella posa di riposo; prima i capi erano stimati e restavano fino a 6 cm dalla pelle,
-## collaudo del 23 ottobre), nello spazio del modello in Blender (x di lato, -y avanti, z su).
-const LABBRA := "res://assets/models/mascotte/mostro_squalo_A_rig_labbra.json"
+## I capi stanno sul bordo vero delle labbra (mostro_squalo_A2_labbra.json, scritto da squalo2/esporta.py: i punti del
+## bordo della bocca nella posa di riposo; prima i capi erano stimati e restavano fino a 6 cm dalla pelle, collaudo del
+## 23 ottobre), nello spazio del modello in Blender (x di lato, -y avanti, z su). Dal 31 dicembre per ogni punto ci sono
+## anche le ossa che lo muovono coi loro pesi: con la mascella che esce il filo resta attaccato alla carne.
+const LABBRA := "res://assets/models/mascotte/mostro_squalo_A2_labbra.json"
 ## I fili: [x del capo sopra, x del capo sotto (sfalsati: mai paralleli), lunghezza del filo (m)].
 const FILI := [[-0.02, 0.01, 0.12], [0.31, 0.28, 0.15], [0.23, 0.25, 0.09]]
 ## La colata dal labbro di sotto: x, quanto può allungarsi (m).
@@ -23,6 +24,8 @@ const DENTRO := 0.006
 const SPESSORE := 0.0026
 const SEGMENTI := 12
 
+## Il filo che si è staccato e cade: [dove sta il capo di sopra, quanto è lungo, la sua velocità].
+var _cade: Array = []
 var attivo := true
 var _sk: Skeleton3D
 var _testa := -1
@@ -63,34 +66,53 @@ func prepara(scheletro: Skeleton3D) -> void:
 		centro += Vector3(q[0], q[1], q[2])
 	centro /= float(lab["su"].size() + lab["giu"].size())
 	for f in FILI:
-		var su := _locale(_testa, _bordo(lab["su"], f[0], centro))
-		var giu := _locale(_mascella, _bordo(lab["giu"], f[1], centro))
+		var su := _capo(lab, "su", f[0], centro)
+		var giu := _capo(lab, "giu", f[1], centro)
 		_fili.append({"su": su, "giu": giu, "lungo": float(f[2]), "intero": true, "rotto_t": 0.0,
 			"fase": _rng.randf() * TAU, "bolla": _rng.randf_range(0.25, 0.75), "lato": _rng.randf_range(-1.0, 1.0)})
-	_colata = {"da": _locale(_mascella, _bordo(lab["giu"], COLATA[0], centro)), "max": float(COLATA[1]), "l": 0.02,
+	_colata = {"da": _capo(lab, "giu", COLATA[0], centro), "max": float(COLATA[1]), "l": 0.02,
 		"fase": _rng.randf() * TAU}
 	_crea_gocce()
 
 
-## Il punto del bordo delle labbra [param punti] più vicino in x a [param x], un poco verso il centro della bocca.
-func _bordo(punti: Array, x: float, centro: Vector3) -> Vector3:
-	var migliore := Vector3.ZERO
-	var dx := INF
-	for q in punti:
-		if absf(float(q[0]) - x) < dx:
-			dx = absf(float(q[0]) - x)
-			migliore = Vector3(q[0], q[1], q[2])
-	return migliore + (centro - migliore).normalized() * DENTRO
+## Il capo di un filo: il punto del bordo [param quale] ("su" o "giu") più vicino in x a [param x], un poco verso il centro
+## della bocca, nello spazio delle ossa che lo muovono: [[osso, peso, posizione nell'osso a riposo], ...].
+func _capo(lab: Dictionary, quale: String, x: float, centro: Vector3) -> Array:
+	var punti: Array = lab[quale]
+	var k := 0
+	for i in punti.size():
+		if absf(float(punti[i][0]) - x) < absf(float(punti[k][0]) - x):
+			k = i
+	var p := Vector3(punti[k][0], punti[k][1], punti[k][2])
+	p += (centro - p).normalized() * DENTRO
+	p = Vector3(p.x, p.z, -p.y)          # da Blender al glTF
+	var out := []
+	var ossa: Dictionary = lab[quale + "_ossa"][k]
+	for nome in ossa:
+		var i := _sk.find_bone(nome)
+		if i >= 0:
+			out.append([i, float(ossa[nome]), _sk.get_bone_global_rest(i).affine_inverse() * p])
+	return out
 
 
-## Un punto del modello di Blender (posa di riposo) nello spazio dell'osso a riposo (glTF: x, z, -y).
-func _locale(osso: int, blender: Vector3) -> Vector3:
-	var p := Vector3(blender.x, blender.z, -blender.y)
-	return _sk.get_bone_global_rest(osso).affine_inverse() * p
+## Dov'è adesso (nel mondo) un capo fatto da [method _capo].
+func _dove(capo: Array) -> Vector3:
+	var q := Vector3.ZERO
+	var tot := 0.0
+	for c in capo:
+		q += (_sk.get_bone_global_pose(int(c[0])) * (c[2] as Vector3)) * float(c[1])
+		tot += float(c[1])
+	return _sk.global_transform * (q / maxf(tot, 0.001))
 
 
-func _mondo(osso: int, locale: Vector3) -> Vector3:
-	return _sk.global_transform * (_sk.get_bone_global_pose(osso) * locale)
+## (31 dicembre) La colata si allunga e a un fiuto si stacca: il filo cade intero, e la goccia con lui.
+func stacca() -> void:
+	if _colata.is_empty() or not attivo or float(_colata["l"]) < 0.03:
+		return
+	_cade = [_dove(_colata["da"]), float(_colata["l"]), 0.0]
+	_colata["l"] = 0.015
+	if _gocce:
+		_gocce.restart()
 
 
 func _crea_gocce() -> void:
@@ -144,8 +166,8 @@ func _process(delta: float) -> void:
 	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	var centro := _sk.global_transform * _sk.get_bone_global_pose(_testa).origin
 	for f in _fili:
-		var a := _mondo(_testa, f["su"])
-		var b := _mondo(_mascella, f["giu"])
+		var a := _dove(f["su"])
+		var b := _dove(f["giu"])
 		var d := a.distance_to(b)
 		var lungo: float = f["lungo"]
 		if f["intero"] and d > lungo * 1.18:
@@ -177,7 +199,7 @@ func _process(delta: float) -> void:
 				var dir2 := (Vector3.DOWN + giu_fuori * 0.5 - Vector3(oscilla, 0, 0) * 0.6).normalized()
 				_nastro(b, b + dir2 * l * 0.6, giu_fuori, l * 0.1, SPESSORE * 0.8 * _forza, 0.5, f["fase"] + 1.0, 0.8, occhio)
 	# la colata dal labbro di sotto lungo il mento: si allunga piano, poi la goccia si stacca e ricomincia
-	var da := _mondo(_mascella, _colata["da"])
+	var da := _dove(_colata["da"])
 	_colata["l"] = float(_colata["l"]) + delta * 0.06 * (1.0 + 0.5 * sin(_t * 1.7))
 	if float(_colata["l"]) > float(_colata["max"]):
 		_colata["l"] = 0.03
@@ -190,6 +212,14 @@ func _process(delta: float) -> void:
 	if _gocce:
 		_gocce.emitting = attivo
 		_gocce.global_position = punta
+	if not _cade.is_empty():
+		_cade[2] = float(_cade[2]) + 9.8 * delta
+		_cade[0] = (_cade[0] as Vector3) + Vector3.DOWN * float(_cade[2]) * delta
+		var su := _cade[0] as Vector3
+		if su.y < _sk.global_position.y:
+			_cade.clear()
+		else:
+			_nastro(su, su + Vector3.DOWN * float(_cade[1]), Vector3.FORWARD, 0.006, SPESSORE * 1.2 * _forza, 0.4, float(_colata["fase"]), 0.8, occhio)
 	_mesh.surface_end()
 
 

@@ -2,9 +2,10 @@ class_name FotoRicordo
 extends Node
 ## La foto ricordo (torre_inseguimento.md, sezione 4). Alla fine dell'anello una macchina ti ha fotografato: il flash in
 ## faccia era quello. In fondo al bacino un baracchino la stampa: sei tu, in quel secondo della tua partita, la testa dove
-## guardavi davvero, la lancia dov'era, la tua acqua. Una mano alzata contro il flash ti copre la faccia. E lei è lì, con
-## la guancia contro la tua tempia e una mano sulla tua spalla. In posa.
-## La foto è un fotogramma vero: un mondo a parte con sei metri di tubo, il corpo del giocatore, lei e un faro.
+## guardavi davvero, la lancia nello zaino. Sei sotto un impermeabile col cappuccio calato: braccia e mani non si vedono
+## e dentro il cappuccio è buio. E lei è lì, con la guancia contro la tua tempia. In posa. Nella foto non ci sono mani, né tue né sue
+## (l'autore, 31 dicembre: «Rifalla senza mani», quelle di lei entravano nella parete).
+## La foto è un fotogramma vero: un mondo a parte con sei metri di tubo, l'impermeabile, lei e un faro.
 
 signal scattata(immagine: Image)
 
@@ -12,9 +13,20 @@ const LATO := Vector2i(1024, 1024)
 const CARTELLA := "user://foto_ricordo"
 const CORPO := "res://assets/models/corpo/corpo_foto.glb"
 const DIR := "res://assets/ambiente/serpentone/"
+## L'inquadratura: da vicino, dalla vita in su.
+const DA := Vector3(0.10, 0.50, -1.35)
+const VERSO := Vector3(-0.10, 0.02, -3.0)
+const CAMPO := 40.0
+const CERATA := preload("res://shaders/serpentone/cerata_foto.gdshader")
+const CIOCCHE := preload("res://scripts/serpentone/ciocche_foto.gd")
+## La lancia nello zaino: da che parte sta la punta, quanto sporge sopra la spalla (m), dove parte dalla spalla, quanto è grande.
+const LANCIA_SU := Vector3(0.34, 0.92, -0.20)
+const LANCIA_ALTA := 0.40
+const LANCIA_DOVE := Vector3(0.07, 0.0, -0.24)
+const LANCIA_SCALA := 0.85
 
-## Quello che si salva al flash (acqua: 0-1 e il colore; sguardo: gradi rispetto al tubo; parete: rad; lancia: gradi).
-var dati := {"sguardo": 0.0, "su": 0.0, "parete": 0.0, "acqua": 0.6, "colore": Color(0.35, 0.75, 0.95), "corda": 22.0, "seme": 0}
+## Quello che si salva al flash (sguardo: gradi rispetto al tubo; parete: rad).
+var dati := {"sguardo": 0.0, "su": 0.0, "parete": 0.0, "corda": 22.0, "seme": 0}
 var texture: ImageTexture
 ## L'ultima di questa partita (per il riepilogo).
 static var ultima: ImageTexture
@@ -31,8 +43,6 @@ func ricorda(p: Player, b: BinarioTubo, corda: float) -> void:
 	dati["parete"] = b.th
 	dati["corda"] = corda
 	dati["seme"] = randi() % 1000
-	if p.water_pack:
-		dati["acqua"] = clampf(p.water_pack.tank_amount / p.water_pack.tank_capacity, 0.0, 1.0)
 
 
 ## Monta la scena, aspetta un fotogramma disegnato, e tiene la carta (il riquadro con il bordo di Polaroid).
@@ -102,14 +112,15 @@ func _monta() -> void:
 	var perno := Node3D.new()
 	_sv.add_child(perno)
 	perno.position = Vector3(0, 0, -3.0)
-	perno.rotation.z = -clampf(float(dati["parete"]), -0.7, 0.7) * 0.6
+	# (dall'altra parte non più di tanto: l'impermeabile scoprirebbe il collo di lei fin dove entra nella parete)
+	perno.rotation.z = -clampf(float(dati["parete"]), -0.25, 0.7) * 0.6
 	var corpo := (load(CORPO) as PackedScene).instantiate() as Node3D
 	perno.add_child(corpo)
 	corpo.position.y = -BinarioTubo.RAGGIO
 	vesti(corpo)
 	_posa_corpo(corpo)
 	_attrezzi(corpo)
-	# lei: la guancia contro la tua tempia, una mano sulla tua spalla. Guarda l'obiettivo
+	# lei: la guancia contro la tua tempia. Guarda l'obiettivo
 	_lei = MedusaAffacciata.new()
 	_lei.model = LeiOblo.MODELLO
 	_lei.bell_material = LeiOblo.CAMPANA
@@ -129,10 +140,13 @@ func _monta() -> void:
 		_lei._occhio.active = false
 	for g: MeshInstance3D in _lei.find_children("*", "MeshInstance3D", true, false):
 		g.extra_cull_margin = 6.0
+		# (niente mani, e niente tentacoli: di quelli si vedeva solo un pezzo tagliato dalla parete)
+		if g.name in [&"Medusa_Mani", &"Medusa_Tentacoli"]:
+			g.visible = false
 	var cam := Camera3D.new()
-	cam.fov = 47.0
+	cam.fov = CAMPO
 	_sv.add_child(cam)
-	cam.look_at_from_position(Vector3(0.10, 0.46, -0.74), Vector3(-0.06, -0.10, -3.05), Vector3.UP)
+	cam.look_at_from_position(DA, VERSO, Vector3.UP)
 	cam.rotate_object_local(Vector3.BACK, deg_to_rad(-7.0))
 	cam.current = true
 	_posa_lei(st, corpo, cam)
@@ -156,7 +170,7 @@ func _monta() -> void:
 	rosa.position = Vector3(0.0, 0.25, -4.7)
 
 
-## La testa girata da che parte guardavi, la mano contro il flash.
+## La testa girata da che parte guardavi. (Il cappuccio la segue; è calato, e il viso non si vede da nessuna parte la si giri.)
 func _posa_corpo(corpo: Node3D) -> void:
 	var sk := corpo.find_child("Skeleton3D", true, false) as Skeleton3D
 	if sk == null:
@@ -165,59 +179,35 @@ func _posa_corpo(corpo: Node3D) -> void:
 	var su := clampf(float(dati["su"]), -20.0, 25.0)
 	var t := sk.find_bone("testa")
 	if t >= 0:
-		sk.set_bone_pose_rotation(t, sk.get_bone_rest(t).basis.get_rotation_quaternion() * Quaternion(Vector3.UP, deg_to_rad(gira * 0.7)) * Quaternion(Vector3.RIGHT, deg_to_rad(-su * 0.5)))
+		sk.set_bone_pose_rotation(t, sk.get_bone_rest(t).basis.get_rotation_quaternion() * Quaternion(Vector3.UP, deg_to_rad(gira * 0.45)) * Quaternion(Vector3.RIGHT, deg_to_rad(-su * 0.3)))
 
 
-## I materiali del corpo: la cerata arancione delle maniche (squadra mani), il guanto, la pelle, il cappuccio che tiene il
-## viso in ombra.
+## La cerata dell'impermeabile, e i lacci del cappuccio col loro fermo.
 static func vesti(corpo: Node3D) -> void:
-	const C := "res://assets/models/corpo/"
-	var fatti := {}
+	var cerata := ShaderMaterial.new()
+	cerata.shader = CERATA
+	cerata.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
 	for mi: MeshInstance3D in corpo.find_children("*", "MeshInstance3D", true, false):
 		for s in mi.mesh.get_surface_count():
 			var o := mi.mesh.surface_get_material(s)
-			var nome := o.resource_name if o else ""
-			if not fatti.has(nome):
-				var m := StandardMaterial3D.new()
-				m.uv1_triplanar = true
-				m.cull_mode = BaseMaterial3D.CULL_DISABLED
-				m.roughness = 0.4
-				match nome:
-					"M_giacca":
-						m.albedo_texture = load(C + "manica_colore.jpg")
-						m.normal_enabled = true
-						m.normal_texture = load(C + "manica_normali.png")
-						m.normal_scale = 1.3
-						m.albedo_color = Color(1.0, 0.74, 0.58)
-						m.uv1_scale = Vector3.ONE * 2.6
-						m.roughness = 0.46
-					"M_guanto":
-						m.albedo_texture = load(C + "guanto_colore.jpg")
-						m.uv1_scale = Vector3.ONE * 3.0
-						m.roughness = 0.75
-					"M_pelle":
-						m.albedo_color = Color(0.74, 0.50, 0.40)
-						m.subsurf_scatter_enabled = true
-						m.subsurf_scatter_strength = 0.25
-						m.roughness = 0.38
-					"M_viso":
-						m.albedo_color = Color(0.05, 0.03, 0.03)
-						m.roughness = 0.8
-					"M_pantaloni":
-						m.albedo_color = Color(0.045, 0.055, 0.085)
-						m.normal_enabled = true
-						m.normal_texture = load(C + "manica_normali.png")
-						m.normal_scale = 1.2
-						m.uv1_scale = Vector3.ONE * 3.0
-						m.roughness = 0.62
-					_:
-						m.albedo_color = Color(0.02, 0.02, 0.022)
-						m.roughness = 0.2
-				fatti[nome] = m
-			mi.set_surface_override_material(s, fatti[nome])
+			if o and o.resource_name == "M_cerata":
+				mi.set_surface_override_material(s, cerata)
+				continue
+			var m := StandardMaterial3D.new()
+			match o.resource_name if o else "":
+				"M_laccio":
+					m.albedo_color = Color(0.62, 0.57, 0.47)
+					m.roughness = 0.8
+				"M_buio":      # (dentro il cappuccio: nero e basta)
+					m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					m.albedo_color = Color.BLACK
+				_:
+					m.albedo_color = Color(0.03, 0.03, 0.035)
+					m.roughness = 0.35
+			mi.set_surface_override_material(s, m)
 
 
-## Lo zaino sulla schiena e la lancia nella destra, quelli veri del gioco; la tanica col livello e il colore di allora.
+## Lo zaino sulla schiena e la lancia infilata lì dietro, sopra la spalla sinistra: quelli veri del gioco, senza il guanto.
 func _attrezzi(corpo: Node3D) -> void:
 	var zaino := (load("res://assets/models/zaino/zaino_opzione2/zaino_opzione2.gltf") as PackedScene).instantiate() as Node3D
 	corpo.add_child(zaino)
@@ -228,46 +218,24 @@ func _attrezzi(corpo: Node3D) -> void:
 		var y := su.y if absf(su.y.y) > absf(su.z.y) else su.z
 		y = y if y.y > 0.0 else -y
 		var z := (Vector3.BACK - y * Vector3.BACK.dot(y)).normalized()
-		zaino.global_transform = Transform3D(Basis(y.cross(z), y, z), sch.global_position - y * 0.12 - z * 0.24)
-	var presa := corpo.find_child("Presa", true, false) as Node3D
+		zaino.global_transform = Transform3D(Basis(y.cross(z), y, z), sch.global_position - y * 0.12 - z * 0.28)
 	var lancia := (load("res://scenes/player/lance/lancia_c1.tscn") as PackedScene).instantiate() as Node3D
+	lancia.set(&"right_hand_scene", null)
 	corpo.add_child(lancia)
-	if presa:
-		var g := deg_to_rad(clampf(float(dati["sguardo"]), -40.0, 40.0) * 0.4)
-		var b := Basis(Vector3.UP, PI + 0.22 + g) * Basis(Vector3.RIGHT, 0.24)
-		lancia.global_transform = Transform3D(b.scaled(Vector3.ONE * 0.75), presa.global_position - b * Vector3(0.0028, -0.235, 0.49) * 0.75)
-	# il segno di lei al polso sinistro: la frustata di puntini rosa, accesa
-	var polso := corpo.find_child("Polso", true, false) as Node3D
-	if polso:
-		var pal := SphereMesh.new()
-		pal.radius = 0.0058
-		pal.height = 0.0116
-		pal.radial_segments = 10
-		pal.rings = 5
-		var mp := StandardMaterial3D.new()
-		mp.albedo_color = Serpentone.ROSA
-		mp.emission_enabled = true
-		mp.emission = Serpentone.ROSA
-		mp.emission_energy_multiplier = 2.4
-		pal.material = mp
-		var y := polso.global_basis.y.normalized()
-		var x := y.cross(Vector3.BACK).normalized()
-		for i in 13:
-			var a := lerpf(-1.9, 1.9, i / 12.0)
-			var pt := MeshInstance3D.new()
-			pt.mesh = pal
-			corpo.add_child(pt)
-			pt.global_position = polso.global_position + (x * sin(a) + x.cross(y) * cos(a) * -1.0) * 0.035 + y * (0.004 + 0.018 * sin(i * 1.1) * 0.5 - 0.02 * absf(a) * 0.5)
-			pt.scale = Vector3.ONE * (0.7 + 0.6 * absf(sin(i * 2.3)))
-	if lancia.has_method(&"set_level"):
-		lancia.call(&"set_level", float(dati["acqua"]))
+	for nome: String in ["TuboZaino", "Indicatore"]:      # (il tubo spuntava da sotto; col livello coricato l'acqua sarebbe di traverso)
+		for n in lancia.find_children(nome, "", true, false):
+			(n as Node3D).visible = false
+	var spalla := corpo.find_child("Spalla", true, false) as Node3D
+	if spalla:
+		# la punta in su, un poco in fuori e indietro; il manometro guarda l'obiettivo
+		var su := LANCIA_SU.normalized()
+		var x := -(Vector3.BACK - su * Vector3.BACK.dot(su)).normalized()
+		lancia.global_transform = Transform3D(Basis(x, (-su).cross(x), -su).scaled(Vector3.ONE * LANCIA_SCALA), spalla.global_position + LANCIA_DOVE + su * LANCIA_ALTA)
 
 
 func _posa_lei(st: StrozzaTubo, corpo: Node3D, cam: Camera3D) -> void:
 	var viso := corpo.find_child("Tempia", true, false) as Node3D
-	var spalla := corpo.find_child("Spalla", true, false) as Node3D
 	var tempia := viso.global_position if viso else Vector3(-0.1, -0.05, -3.0)
-	var sp := spalla.global_position if spalla else Vector3(0.18, -0.25, -3.0)
 	st.modo = StrozzaTubo.Modo.APERTE
 	st.tempo = float(dati["seme"])
 	var z := (cam.global_position - tempia)
@@ -275,19 +243,23 @@ func _posa_lei(st: StrozzaTubo, corpo: Node3D, cam: Camera3D) -> void:
 	z = z.normalized()
 	var b := Basis(Vector3.UP.cross(z), Vector3.UP, z)
 	# il centro del suo viso (3,93 m sopra l'origine, 11 cm avanti) accanto e un poco dietro alla tua tempia
-	var centro := tempia + b.x * -0.33 + Vector3.UP * 0.05 - z * 0.12
+	var centro := tempia + b.x * -0.375 + Vector3.UP * 0.05 - z * 0.14
 	st.posto = Transform3D(b, Vector3.ZERO)
 	st.posto.origin = centro - b * Vector3(0.0, 3.86, 0.36)
 	st.foto = 1.0
 	st.apertura = 0.0
 	st.guida = 1.0
-	# la destra (.R sta a -x di lei) lontana, sulla parete; la sinistra (.L, +x) ti passa dietro e si posa sulla spalla
-	st.guida_polso = [sp + b.x * 0.045 + Vector3.UP * 0.165 - z * 0.03, centro + Vector3(0, -0.42, 0) - b.x * 0.30 + z * 0.25]
-	st.guida_dir = [(z * 0.86 - Vector3.UP * 0.42 + b.x * 0.16).normalized(), (z * 0.4 + Vector3.UP * 0.9).normalized()]
-	st.guida_dorso = [(Vector3.UP * 0.90 + z * 0.42).normalized(), -z]
-	st.guida_dita = [0.36, 0.12]
+	# le braccia giù e indietro, lungo il corpo: nella foto non ci sono mani, nemmeno le sue (l'autore, 31 dicembre: entravano nella parete)
+	st.guida_polso = [centro + b.x * 0.20 - Vector3.UP * 1.05 - z * 0.45, centro - b.x * 0.20 - Vector3.UP * 1.05 - z * 0.45]
+	st.guida_dir = [(-Vector3.UP * 0.8 - z * 0.6).normalized(), (-Vector3.UP * 0.8 - z * 0.6).normalized()]
+	st.guida_dorso = [-z, -z]
+	st.guida_dita = [0.2, 0.2]
 	st.bersaglio = cam.global_position
 	_lei.global_position = centro
+	# il collo entra nella parete (dritta nel tubo non ci sta): davanti le scendono le sue ciocche
+	var ciocche := CIOCCHE.crea()
+	_sv.add_child(ciocche)
+	ciocche.global_transform = Transform3D(b, centro)
 	var vivo: Object = CorpoLei.di(_lei)
 	if vivo:
 		vivo.call(&"stato", &"tenera", 0.0)

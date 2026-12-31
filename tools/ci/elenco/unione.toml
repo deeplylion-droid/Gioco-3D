@@ -56,3 +56,7 @@ file = "test_tempo_fiume.gd"
 nome = "La tempesta della torre: la paperella è già lì e scivola, i vetri già caduti non ricadono ripartendo"
 file = "serpentone/test_tempesta_torre.gd"
 limite_minuti = 8
+
+[[test]]
+nome = "La foto ricordo della torre: nessuna mano, e le ciocche davanti a dove il collo di lei tocca la parete"
+file = "serpentone/test_foto_senza_mani.gd"

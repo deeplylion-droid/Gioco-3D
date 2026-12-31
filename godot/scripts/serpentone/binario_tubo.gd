@@ -54,6 +54,8 @@ var libero := true
 var raddrizza := true
 ## Quanto forte al più si esce in fondo (la caduta dal moncone).
 var v_uscita := INF
+## Falso: una canna asciutta (lo scivolo dei pacchi del deposito), senza schizzi ai piedi (SlideFx).
+var bagnato := true
 ## Secondi dall'inizio.
 var tempo := 0.0
 

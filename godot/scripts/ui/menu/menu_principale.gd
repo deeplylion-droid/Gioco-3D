@@ -92,6 +92,7 @@ func _ready() -> void:
 ## --fotogrammi=<n> in più, sia per la morte sia per l'uscita, almeno quei fotogrammi di gioco (senza pausa) dall'arrivo:
 ##                   su llvmpipe dopo l'arrivo il gioco va a circa 1 fps e i secondi in tempo vero sarebbero pochi
 ##                   fotogrammi; le righe MUORE, RESTATO e PROVA dicono quanti ne ha fatti;
+## --lento=<ms>      finita la schermata di caricamento ogni fotogramma dura almeno tanto, come su una macchina senza scheda video;
 ## --esci-dopo=<s>   chiude il gioco dopo quei secondi comunque;
 ## --registro-prova=<file>  scrive le righe PROVA anche in quel file, aperto e chiuso a ogni riga (il registro di Godot,
 ##                   se il gioco si chiude di colpo, può restare indietro).
@@ -107,6 +108,7 @@ func _partenza_da_riga() -> void:
 	var muori := -1.0
 	var morti := 1
 	var fotogrammi := 0
+	var lento := 0
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--partenza="):
 			partenza = a.get_slice("=", 1)
@@ -122,6 +124,8 @@ func _partenza_da_riga() -> void:
 			morti = maxi(1, a.get_slice("=", 1).to_int())
 		elif a.begins_with("--fotogrammi="):
 			fotogrammi = a.get_slice("=", 1).to_int()
+		elif a.begins_with("--lento="):
+			lento = a.get_slice("=", 1).to_int()
 		elif a.begins_with("--registro-prova="):
 			_registro_prova = a.substr(17)
 	if partenza == "" and esci <= 0.0 and resta <= 0.0:
@@ -149,6 +153,8 @@ func _partenza_da_riga() -> void:
 			giocati[0] = int(giocati[0]) + 1
 			if float(stato[0]) >= 0.0:
 				giocati[1] = int(giocati[1]) + 1
+		if lento > 0 and albero.current_scene and not String(albero.current_scene.name) in ["Caricamento", "MenuPrincipale"]:
+			OS.delay_msec(lento)
 		var v := int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20
 		picco[0] = maxi(int(picco[0]), v)
 		if float(stato[0]) >= 0.0:
@@ -193,7 +199,8 @@ func _partenza_da_riga() -> void:
 				int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20,
 				int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)) >> 20,
 				int(Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED)) >> 20,
-				int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Engine.get_frames_per_second()), _pipeline()]))
+				int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Engine.get_frames_per_second()), _pipeline()]
+				+ (" carica=[%s]" % Game.chi_si_carica() if Game.caricamenti_in_corso() and String(sc.name if sc else "") != "Caricamento" else "")))
 	albero.root.add_child(conta)
 	conta.start()
 	if esci > 0.0:

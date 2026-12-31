@@ -51,7 +51,8 @@ func _ready() -> void:
 	# il vano: nord, sud, est sotto il pavimento del magazzino, ovest sopra la porta di sotto, il cielo
 	_box(corpo, Vector3(x0 - S, GIU, z0 - S), Vector3(-18.0, ALTA + 0.12, z0), muro)
 	_box(corpo, Vector3(x0 - S, GIU, z1), Vector3(-18.0, ALTA + 0.12, z1 + S), muro)
-	_box(corpo, Vector3(x1, GIU, z0), Vector3(-18.3, -0.02, z1), muro)
+	# (quello di fronte alla porta di sotto scende fino al fondo della fossa: con la cabina su restava una fessura di 14 cm)
+	_box(corpo, Vector3(x1, FONDO, z0), Vector3(-18.3, -0.02, z1), muro)
 	_box(corpo, Vector3(x1, -0.02, z0), Vector3(-17.98, 0.0, z1), ferro)
 	_box(corpo, Vector3(x0 - S, GIU + float(PORTA[2]), z0), Vector3(x0, ALTA + 0.12, z1), muro)
 	_box(corpo, Vector3(x0 - S, ALTA + 0.12, z0 - S), Vector3(-18.22, ALTA + 0.2, z1 + S), muro)

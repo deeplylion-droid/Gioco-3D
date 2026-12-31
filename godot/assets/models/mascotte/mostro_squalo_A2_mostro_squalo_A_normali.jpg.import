@@ -2,22 +2,25 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc1ut4hwovio2"
-path.bptc="res://.godot/imported/manica_normali.png-5b29264323e4ed4024570c54bfbda775.bptc.ctex"
+uid="uid://dkvsn4l0yyc50"
+path.s3tc="res://.godot/imported/mostro_squalo_A2_mostro_squalo_A_normali.jpg-751924f947ebdcecbfdff802e3f1eda2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "a62784c7d28409436fbe6b3cdef044ef"
+}
 
 [deps]
 
-source_file="res://assets/models/corpo/manica_normali.png"
-dest_files=["res://.godot/imported/manica_normali.png-5b29264323e4ed4024570c54bfbda775.bptc.ctex"]
+source_file="res://assets/models/mascotte/mostro_squalo_A2_mostro_squalo_A_normali.jpg"
+dest_files=["res://.godot/imported/mostro_squalo_A2_mostro_squalo_A_normali.jpg-751924f947ebdcecbfdff802e3f1eda2.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -38,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

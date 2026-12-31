@@ -14,6 +14,7 @@ godot/scripts/game/riscaldamento_shader.gd | _nel_thread | aspetta a fotogrammi 
 godot/scripts/game/riscaldamento_shader.gd | _run | i file dei campioni si aspettano a fotogrammi, uno dopo l'altro, finché lo stato non è più THREAD_LOAD_IN_PROGRESS; la load_threaded_get solo dopo
 godot/scripts/game/riscaldamento_shader.gd | pipeline_pronte | la wait solo dopo is_task_completed, aspettato a fotogrammi e con un tetto di tempo; il compito è vuoto (_niente)
 godot/scripts/game/riscaldamento_shader.gd | _thread_liberi | la wait solo dopo is_task_completed, aspettato a fotogrammi; il compito è vuoto (_niente): dice solo che la fila è arrivata lì
+godot/scripts/game/game.gd | _raccogli_segni | la wait solo dopo is_task_completed: un segno non ancora passato si riguarda al fotogramma dopo; il compito è vuoto (_niente)
 godot/scripts/game/riscaldamento_shader.gd | _raccogli_segni | la wait solo dopo is_task_completed: un segno non ancora passato si lascia dov'è
 godot/scripts/game/riscaldamento_dopo.gd | _libero | la wait solo dopo is_task_completed; il compito è vuoto (_niente)
 godot/scripts/ui/menu/soglia_caricamento.gd | pipeline | la wait solo dopo is_task_completed; il compito è vuoto (_niente)

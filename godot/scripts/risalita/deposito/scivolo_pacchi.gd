@@ -187,6 +187,7 @@ func _entra(b: Node3D) -> void:
 	# (lamiera asciutta, piena di polvere: tre secondi al buio, non una corsa)
 	_binario.tratti = [{"s0": 0.0, "s1": _binario.lunghezza, "attrito": 3.4, "corrente": 1.2}] as Array[Dictionary]
 	_binario.v_uscita = 2.0
+	_binario.bagnato = false
 	_binario.parti(_binario.s_vicino(p.global_position + Vector3.UP * BinarioTubo.RAGGIO), maxf(2.0, p.velocity.length()))
 	_binario.finito.connect(func() -> void: arrivato.emit(), CONNECT_ONE_SHOT)
 	p.sali_sul_binario(_binario)

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/grafica/nave/polvere_luce.gdshader" id="1_pokoo"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_pokoo")
+shader_parameter/lampada = null
+shader_parameter/luce = null
+shader_parameter/lungo = null
+shader_parameter/apre = null
+shader_parameter/quanta = null
+shader_parameter/chiara = null

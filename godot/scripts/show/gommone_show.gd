@@ -29,6 +29,10 @@ var _q := Vector3.ZERO     # (con sync_to_physics la posizione del corpo arriva 
 var _t := 0.0
 var _corda: MeshInstance3D
 var _matassa: MeshInstance3D
+var _arrotolata := true
+## Quanto pende dall'anello la corda slegata, piegata in due coi capi all'anello (m).
+const CORDA_PENDE := 0.45
+var _fuori := Vector3.BACK      # (dal muro verso l'acqua, all'anello)
 var _maniglia := Vector3.ZERO
 var _tubo: MeshInstance3D
 var _pende := 0.0
@@ -245,6 +249,7 @@ func _disegna() -> void:
 	_matassa.mesh = tm2
 	_matassa.material_override = mc
 	var fuori := Vector3(anello.x if indice in [2, 3] else 0.0, 0.0, anello.z).normalized() * (1.0 if indice in [2, 3] else -1.0)
+	_fuori = fuori
 	_matassa.transform = Transform3D(Basis(fuori.cross(Vector3.UP), fuori, Vector3.UP), anello + fuori * 0.0275)
 	add_child(_matassa)
 
@@ -283,7 +288,15 @@ func _mesh_pelle() -> ArrayMesh:
 	return st.commit()
 
 
-## La corda: dalla maniglia più vicina all'anello, quando è all'ormeggio; se no pende dritta nell'acqua dall'anello.
+## L'anello è davanti a chi guarda, abbastanza vicino da vedere che cosa c'è appeso.
+func _guardata() -> bool:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var p := to_global(anello)
+	return cam != null and cam.global_position.distance_to(p) < 22.0 and cam.is_position_in_frustum(p)
+
+
+## La corda: dalla maniglia più vicina all'anello, quando è all'ormeggio. Appena slegata pende dall'anello piegata in due, davanti alla
+## piastra; arrotolata la si ritrova quando non la si stava guardando (prima la matassa compariva davanti agli occhi, collaudo del 31 dicembre).
 func _aggiorna_corda() -> void:
 	if scoppiato:
 		return
@@ -292,9 +305,13 @@ func _aggiorna_corda() -> void:
 	var da := anello
 	var a := anello
 	var vicino := ormeggiato and Vector2(_q.x - dove.x, _q.z - dove.z).length() < 0.4
-	_corda.visible = vicino
-	_matassa.visible = not vicino
-	if not vicino:
+	if vicino:
+		_arrotolata = false
+	elif not _arrotolata:
+		_arrotolata = not _guardata()
+	_corda.visible = not _arrotolata
+	_matassa.visible = _arrotolata
+	if _arrotolata:
 		return
 	if vicino:
 		var meglio := INF
@@ -305,13 +322,17 @@ func _aggiorna_corda() -> void:
 			if q.distance_to(anello) < meglio:
 				meglio = q.distance_to(anello)
 				a = q
-	var n := 8
+	var n := 8 if vicino else 18
 	var r := 0.016
+	var punto := func(f: float) -> Vector3:
+		if vicino:
+			return da.lerp(a, f) + Vector3.DOWN * 0.10 * 4.0 * f * (1.0 - f)
+		var giu := sin(PI * f)
+		return anello + _fuori * (r + 0.001) + _fuori.cross(Vector3.UP) * -cos(PI * f) * (0.02 + 0.12 * giu) + Vector3.DOWN * CORDA_PENDE * pow(giu, 0.8)
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	var prima := da
+	var prima: Vector3 = punto.call(0.0)
 	for i in range(1, n + 1):
-		var f := float(i) / n
-		var q := da.lerp(a, f) + Vector3.DOWN * (0.10 * 4.0 * f * (1.0 - f) if vicino else 0.0)
+		var q: Vector3 = punto.call(float(i) / n)
 		var dir := (q - prima).normalized()
 		var u := dir.cross(Vector3.UP if absf(dir.y) < 0.9 else Vector3.RIGHT).normalized() * r
 		var v := dir.cross(u).normalized() * r

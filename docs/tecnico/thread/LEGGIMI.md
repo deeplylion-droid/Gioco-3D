@@ -128,7 +128,7 @@ L'ha trovato il collaudo il 25 dicembre 2026 («Continua» sulla 0.8.1; tracce i
 - dal pacchetto esportato no, perché gli shader sono già cotti (`shader_baker` nei preset, 497 file) e la compilazione non parte. Senza cottura (un'esportazione fatta con `--headless`, un driver diverso da quello del progetto) il rischio torna;
 - senza schermo non succede mai: lì gli shader non si compilano.
 
-Quindi `Game.carica_in_thread` dà al thread al più `Game.insieme` file per volta (i thread del pool meno due, almeno uno) e tiene in fila gli altri nell'ordine in cui sono stati chiesti. Finché un file è in fila, `Game.stato_thread` dice «in corso» e il `ResourceLoader` non ne sa niente. Immagini, suoni e dati della GI non passano dalla fila: non hanno shader. Lo prova `tests/test_caricamenti_insieme.gd`.
+Quindi `Game.carica_in_thread` dà al thread al più `Game.insieme` file per volta (uno in meno dei posti a bassa priorità: decima regola) e tiene in fila gli altri nell'ordine in cui sono stati chiesti. Finché un file è in fila, `Game.stato_thread` dice «in corso» e il `ResourceLoader` non ne sa niente. Immagini, suoni e dati della GI non passano dalla fila: non hanno shader. Lo prova `tests/test_caricamenti_insieme.gd`.
 
 ## Sesta regola: mentre i thread caricano, il thread principale non legge file con `load()`
 
@@ -175,3 +175,38 @@ Quindi:
 - chi carica con `load()` uno script lontano durante il gioco guarda prima `Game.script_pronti([...])`, e se non è pronto riprova al fotogramma dopo.
 
 Lo prova `test_carica_senza_fermarsi.gd`: entrati in sala, nessuna zona lontana è in memoria, e poi arrivano tutte da sole senza che il principale legga niente. Se cade dice chi è tornato.
+
+## Nona regola: il livello non si cambia mai con un caricamento ancora in corso, per quanto lento sia
+
+**Prima di liberare un livello si passa sempre da `Game.aspetta_caricamenti`, che aspetta finché la coda dei thread si muove. Un limite in secondi da quando si è cominciato ad aspettare non va bene: su un PC lento scade.**
+
+Nel pool i caricamenti stanno nella stessa coda, a bassa priorità, delle pipeline che Godot compila in sottofondo, e con 4 thread quella coda ha un posto solo. La prima volta che si vede la torre ne arrivano più di 800 insieme: i file del tunnel, chiesti subito dopo, restano in fondo alla coda anche per minuti. Il gioco intanto gira e non si nota niente.
+
+Nella 0.9.0 una morte in quel momento aspettava 60 secondi e poi ripartiva lo stesso, e il gioco si fermava per sempre. Le tracce (run 52946433009) dicono dove: il principale liberava la sala vecchia, e per liberare un materiale il renderer aspetta le sue pipeline ancora in coda; l'unico posto a bassa priorità ce l'aveva un caricamento, fermo ad aspettare il renderer. Con 8 thread non succede (due posti, e la coda finisce prima); nella prova del collaudo non si era visto perché lì, senza le prime pipeline da compilare, la coda è vuota.
+
+Adesso `aspetta_caricamenti`:
+- aspetta finché qualche file avanza, o finché la coda non è arrivata a un compito vuoto messo in fondo (`segno`): prima di allora davanti ai file c'è ancora lavoro;
+- conta il limite di chi la chiama (30 o 60 secondi) da quando non si muove più niente, e solo allora si arrende, scrivendo quale file è fermo;
+- in tutto non passa mai `ATTESA_ULTIMA` (15 minuti). Dopo un secondo e mezzo a schermo c'è la spia «Caricamento…».
+
+E un file che carica da tanto non cede più il suo posto agli altri: con la coda lenta i posti scadevano uno dopo l'altro e si arrivava a 19 caricamenti insieme.
+
+Lo prova `tests/squadre/tecnica/test_ripartenza_coda_lenta.gd`, che tiene ferma la coda con un tappo. Per vederlo col gioco vero: la «Prova su Vulkan» della CI, o un giro di scatti con la riga `torre | | gioco | --partenza=torre --preset=basso --riscaldamento-base --senza-riscaldamento --muori-dopo=5 --fotogrammi=60 --resta=20` (`tools/ci/scatti.py`): le righe PROVA dicono quali file si stanno caricando, e se il gioco resta fermo tornano le tracce di tutti i thread.
+
+## Decima regola: i caricamenti lasciano sempre un posto alle pipeline
+
+**I posti a bassa priorità del pool sono la metà dei thread (`threading/worker_pool/low_priority_thread_ratio=0.5` in `project.godot`), e i caricamenti ne usano al più uno in meno (`Game.insieme`).**
+
+Il blocco della nona regola non ha bisogno di una morte. Basta che il principale aspetti una pipeline che è in coda (perché libera un materiale o disegna una mesh appena arrivata) mentre tutti i posti a bassa priorità li tengono caricamenti di mesh, che a loro volta aspettano il renderer. Col rapporto di serie, 0,3, fino a 6 thread il posto è uno solo: un caricamento qualunque bastava a occuparlo.
+
+| Thread del pool | Posti con 0,3 | Posti con 0,5 | Caricamenti insieme |
+|---|---|---|---|
+| 4 | 1 | 2 | 1 |
+| 6 | 1 | 3 | 2 |
+| 8 | 2 | 4 | 3 |
+| 12 | 3 | 6 | 5 |
+| 16 | 4 | 8 | 7 |
+
+Con 2 o 3 thread il posto resta uno, e lì il rischio c'è ancora.
+
+`tests/squadre/tecnica/test_ripartenza_coda_lenta.gd` controlla che i posti siano almeno due e che i caricamenti ne lascino uno libero. Chi cambia il rapporto o `Game.insieme` rilancia anche `tools/ci/robustezza.sh` con 4, 12 e 16 thread.

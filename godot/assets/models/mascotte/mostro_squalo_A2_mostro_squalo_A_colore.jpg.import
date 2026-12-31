@@ -2,22 +2,25 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sd65a7f6bowh"
-path.bptc="res://.godot/imported/guanto_colore.jpg-2a852c6cd994568e18240d299530b3e4.bptc.ctex"
+uid="uid://cfl7ymu2km57"
+path.s3tc="res://.godot/imported/mostro_squalo_A2_mostro_squalo_A_colore.jpg-822cc463501df6c0d3af312664f6eedb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "0758344b5f9f55db1ad5082b295f7a2c"
+}
 
 [deps]
 
-source_file="res://assets/models/corpo/guanto_colore.jpg"
-dest_files=["res://.godot/imported/guanto_colore.jpg-2a852c6cd994568e18240d299530b3e4.bptc.ctex"]
+source_file="res://assets/models/mascotte/mostro_squalo_A2_mostro_squalo_A_colore.jpg"
+dest_files=["res://.godot/imported/mostro_squalo_A2_mostro_squalo_A_colore.jpg-822cc463501df6c0d3af312664f6eedb.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -38,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

@@ -22,6 +22,8 @@ var _in_corso := {}
 ## Quelli in mano al thread che non servono più ([method lascia]).
 var _lasciati := {}
 var _smetti := false
+## Quello che il thread sta facendo adesso, per i registri.
+var _punto := ""
 ## Gli script di ogni file guardato, coi file che usa (solo il thread).
 var _script := {}
 
@@ -100,9 +102,24 @@ func _lavora(percorsi: Array) -> void:
 			if _lasciato(p):
 				tutto = false
 				break
+			_segna(s)
 			load(s)
 		if tutto:
 			_passa(p)
+
+
+func _segna(s: String) -> void:
+	_m.lock()
+	_punto = s
+	_m.unlock()
+
+
+## Per i registri: lo script che si sta compilando.
+func a_che_punto() -> String:
+	_m.lock()
+	var s := _punto
+	_m.unlock()
+	return s.trim_prefix("res://") if _thread else "in lista"
 
 
 func _lasciato(p: String) -> bool:

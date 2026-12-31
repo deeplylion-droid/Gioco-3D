@@ -68,3 +68,7 @@ nome = "I file che leggono i campioni del riscaldamento si chiedono tutti prima 
 file = "squadre/tecnica/test_carica_senza_fermarsi.gd"
 argomenti = "--campioni"
 fps = 0
+
+[[test]]
+nome = "Una morte coi caricamenti in fondo a una coda lenta: si aspetta che finiscano (il blocco della 0.9.0 nella torre)"
+file = "squadre/tecnica/test_ripartenza_coda_lenta.gd"
