@@ -12,7 +12,8 @@ printf '[threading]\n\nworker_pool/max_threads=%s\n' "$FILI" > godot/override.cf
 male=0; arrivate=0; tempi=(); morti=(); scatti=()
 for ((k = DAL; k < DAL + QUANTE; k++)); do
   f=$R/$k.txt; dati=$(mktemp -d); t0=$(date +%s)
-  XDG_DATA_HOME=$dati godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/partita_di_fretta.gd "$COSA" "$k" > "$f" 2>&1 &
+  # (coi magazzini di malloc di serie: con uno solo, come nelle prove col renderer, chi compila e chi gioca si aspettano a vicenda)
+  XDG_DATA_HOME=$dati env -u MALLOC_ARENA_MAX godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/partita_di_fretta.gd "$COSA" "$k" > "$f" 2>&1 &
   p=$!
   while kill -0 $p 2>/dev/null && [ $(($(date +%s) - t0)) -lt "$LIMITE" ]; do sleep 1; done
   if kill -0 $p 2>/dev/null; then

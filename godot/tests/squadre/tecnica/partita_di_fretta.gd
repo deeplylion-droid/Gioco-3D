@@ -4,7 +4,8 @@ extends Node
 ## tools/ci/robustezza.sh, coi thread di chi gioca: nessuna deve restare ferma.
 ## Uso: ... run.gd -- res://tests/squadre/tecnica/partita_di_fretta.gd nuova|corsa|continua|f9 [numero del giro]
 ##   «continua» e «f9» cambiano zona a ogni giro (MenuProva.PARTENZE). Un giro su tre aspetta un po' prima di premere e prima di saltare lo spot:
-##   i thread si incrociano in momenti diversi. «corsa»: una partita nuova, e appena si vede il gioco di corsa nella sala pompe.
+##   i thread si incrociano in momenti diversi. «corsa»: una partita nuova, e appena si vede il gioco di corsa nella sala pompe; nei giri pari
+##   si parte solo quando in sottofondo non c'è più niente, e il confronto dice se è il sottofondo a rallentare.
 
 const TITOLO := "res://scenes/ui/menu_principale.tscn"
 ## Quanto si resta in gioco senza niente in corso prima di dire che ha finito (s), e quanto si aspetta al massimo.
@@ -65,7 +66,11 @@ func _run() -> void:
 			get_tree().current_scene.call(&"_parti_prova", zona)
 	await _in_gioco()
 	var visto := Time.get_ticks_msec() - t
-	var corsa := await _corsa() if cosa == "corsa" else ""
+	var corsa := ""
+	if cosa == "corsa":
+		if giro % 2 == 0:
+			await _quiete()
+		corsa = await _corsa() + (" (partito a sottofondo finito)" if giro % 2 == 0 else "")
 	var giocato := await _quiete()
 	var testo := "PARTITA %s %s: premuto dopo %d ms, si gioca dopo %d ms; in sottofondo ancora %d ms, fotogramma più lungo %d ms" % [cosa, zona if zona != "" else "-",
 			ritardi[0], visto - ritardi[1] if nuova else visto, giocato[0], giocato[1]] + corsa

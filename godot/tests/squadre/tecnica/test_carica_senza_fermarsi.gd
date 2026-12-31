@@ -155,8 +155,8 @@ func _strada() -> void:
 	check(_scena() == SALA, "si entra in sala")
 	var gia := LONTANI.filter(func(f: String) -> bool: return ResourceLoader.has_cached(f))
 	check(gia.is_empty(), "la sala non ha compilato le zone lontane prima di entrare (chi le nomina? %s)" % [gia])
-	# si gioca: le zone lontane si compilano in sottofondo, e il principale non ne compila nessuna
-	await _fino_a(func() -> bool: return not CodaSala.attiva and get_tree().root.get_node_or_null(^"SogliaCaricamento") == null, 60.0)
+	# la sala è entrata tutta: le zone lontane si compilano in sottofondo, e il principale non ne compila nessuna
+	await _fino_a(func() -> bool: return not CodaSala.attiva, 60.0)
 	_spia.letti.clear()
 	_spia.sempre = true
 	_fermo_piu_lungo = 0

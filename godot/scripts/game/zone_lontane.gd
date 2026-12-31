@@ -2,7 +2,7 @@ class_name ZoneLontane
 extends RefCounted
 ## Gli script delle zone che la sala apre dopo: torre, condotte, tunnel, Risalita, show, deposito. La sala non le nomina, e non le compila più
 ## prima di aprirsi: erano 50.000 righe su 85.000, metà dell'attesa. Le compila un thread solo ([CompilaScript]):
-## - partita nuova: appena il gioco si vede, minuti prima che la prima di queste zone serva;
+## - partita nuova: appena la sala è entrata, ancora dietro la schermata di caricamento, minuti prima che la prima di queste zone serva;
 ## - «Continua», una ripartenza, F9: prima di entrare. Lo stato salvato le rimette in piedi subito, sul thread principale: compilate lì
 ##   fermavano tutto, e se il compilatore era al lavoro si poteva restare fermi per sempre (docs/tecnico/thread/LEGGIMI.md, settima regola).
 

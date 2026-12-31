@@ -171,7 +171,7 @@ In GDScript chi nomina una classe la compila, con tutte quelle che nomina lei. I
 Quindi:
 - una misura o una costante che serve a due zone sta in un file piccolo a parte (`MisureStanze`, `CampioniTorre`, `ZonaVasca.ORDINI`);
 - un nodo di una zona lontana si riconosce da un segnale o da un metodo suo (`has_signal`), e la variabile che lo tiene è un `Node3D`;
-- gli script delle zone lontane li compila un thread solo, `ZoneLontane` (`scripts/game/zone_lontane.gd`): in una partita nuova appena il gioco si vede, per chi resta al titolo già lì, e per chi continua, usa F9 o muore **prima di entrare**. Lo stato salvato rimette in piedi quelle zone subito, sul thread principale: compilate lì fermerebbero tutto, e col compilatore al lavoro ci si potrebbe fermare per sempre;
+- gli script delle zone lontane li compila un thread solo, `ZoneLontane` (`scripts/game/zone_lontane.gd`): in una partita nuova appena la sala è entrata, dietro la schermata di caricamento, per chi resta al titolo già lì, e per chi continua, usa F9 o muore **prima di entrare**. Lo stato salvato rimette in piedi quelle zone subito, sul thread principale: compilate lì fermerebbero tutto, e col compilatore al lavoro ci si potrebbe fermare per sempre;
 - chi carica con `load()` uno script lontano durante il gioco guarda prima `Game.script_pronti([...])`, e se non è pronto riprova al fotogramma dopo.
 
 Lo prova `test_carica_senza_fermarsi.gd`: entrati in sala, nessuna zona lontana è in memoria, e poi arrivano tutte da sole senza che il principale legga niente. Se cade dice chi è tornato.

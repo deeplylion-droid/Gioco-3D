@@ -232,6 +232,10 @@ func _entra() -> void:
 			albero.current_scene = null
 			get_parent().remove_child(self)
 		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA if GameState.is_restoring() else MS_INGRESSO)
+		if not prova:
+			# (ancora dietro la schermata, mentre si preparano le pipeline e la luce si assesta: quando il gioco si vede hanno quasi finito. Non prima:
+			# finché la sala entra il thread principale legge dei file, e non deve trovare il compilatore al lavoro)
+			ZoneLontane.prepara()
 		if soglia:
 			await soglia.pipeline()
 		albero.paused = ferma
