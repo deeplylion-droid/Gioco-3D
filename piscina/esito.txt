@@ -1,0 +1,1 @@
+piscina: esce 0 in 2257 s, 15.3 GB, 1 immagini, 0 errori di script

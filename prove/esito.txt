@@ -1,0 +1,14 @@
+prove: esce 1 in 675 s
+   ::group::ROSSO     9 s  squadre/racconto/test_innesti_racconto.gd
+   ::group::ROSSO    10 s  Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una
+   FALLITO menu: monta il suo innesto (0)
+   FALLITO spot: monta il suo innesto (0)
+   FALLITO menu: monta il suo innesto (0)
+   FALLITO spot: monta il suo innesto (0)
+   ::group::ROSSO    12 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   TEST: 21 verdi, 3 rossi, 11.3 minuti
+   ROSSO squadre/racconto/test_innesti_racconto.gd
+   ROSSO Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una
+   ROSSO Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona

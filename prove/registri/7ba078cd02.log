@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  prima: tutte le cartacce, com'è sempre stato (352)
+  ok  i fogli sono fogli: nessuna barchetta
+  ok  una palma è caduta
+  ok  dopo: per terra nemmeno un foglio
+  ok  sei sdrai contro la porta (6)
+  ok  uno resta al suo posto
+  ok  la palma è in piedi
+  ok  la flotta galleggia nella piscina (28)
+  ok  nella piscina piena non si entra (y 0.00, x -8.60)
+  ok  ripartendo da prima, tutto com'era
+RISULTATO: 10 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1013 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

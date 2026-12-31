@@ -1,0 +1,848 @@
+::group::verde    27 s  Test della demo (sala principale)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_sala.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La riga dei comandi
+  ok    durante il risveglio non c'è la riga dei comandi sopra la scena
+  ok    compare quando il giocatore riprende i comandi
+La sala: architettura, collisioni e medusa
+  ok    l'architettura della sala è caricata
+  ok    i due teli di Jilly ai lati della statua sono rovinati, coi buchi (2 di 2)
+  ok    i due cartelloni del muro nord (delfino e balena) sono rovinati, il polpo e quello del muro sud no (["sala_cartellone_n0", "sala_cartellone_n1"])
+  ok    nella sala ci sono 10 Polaroid (P10 e P12 tornano con la sala della torre, P11, P13, P15 e P16 sono nella risalita): 10, in tutto 14
+  ok    nessuna Polaroid è coperta o compenetrata da un'altra mesh []
+  ok    le Polaroid sono appoggiate (da 0 a 1 cm sopra quello che hanno sotto) []
+  ok    la medusa è affacciata alla vasca
+  ok    lo strappo della fauce è nascosto, con la pelle viva della bocca
+  ok    con l'animazione affacciata in ciclo
+  ok    l'occhio è sopra il bordo, all'altezza dei tuoi occhi ((-0.057094, 1.627957, 11.73624))
+  ok    il bersaglio del getto è sulla sua faccia, anche dopo un caricamento lungo ((-0.057094, 1.477938, 11.73628))
+  ok    l'acqua della vasca è quasi al bordo e non si aspira
+  ok    i dettagli della sala sono montati (118 nodi)
+Le statue-mascotte e Jilly Jubilee
+  ok    c'è il nodo delle mascotte
+  ok    StatuaSqualo è al suo posto
+  ok    StatuaSqualo poggia sul pavimento (0.000 / 0.000)
+  ok    StatuaSqualo ha la collisione (Collisione:<StaticBody3D#962995437206>)
+  ok    StatuaPolpoA è al suo posto
+  ok    StatuaPolpoA poggia sul pavimento (0.000 / 0.000)
+  ok    StatuaPolpoA ha la collisione (Collisione:<StaticBody3D#964069179046>)
+  ok    StatuaPolpoB è al suo posto
+  ok    StatuaPolpoB poggia sul pavimento (0.000 / 0.000)
+  ok    StatuaPolpoB ha la collisione (Collisione:<StaticBody3D#965142920886>)
+  ok    TargaJilly è sul muro
+  ok    TargaJilly è a filo del muro (0.000 m)
+  ok    TargaJilly è appoggiato al muro (0.030 m)
+  ok    ManifestoJilly è sul muro
+  ok    ManifestoJilly è a filo del muro (0.000 m)
+  ok    ManifestoJilly è appoggiato al muro (0.000 m)
+  ok    InsegnaJilly è sul muro
+  ok    InsegnaJilly è a filo del muro (0.000 m)
+  ok    InsegnaJilly è appoggiato al muro (0.003 m)
+  ok    le due lampade a collo d'oca dell'insegna sono accese (2)
+  ok    camminando verso lo squalo ci si ferma davanti a lui (x 8.93)
+  ok    il muro sud ha la collisione
+  (il raggio nel vano tocca Pannello:<AnimatableBody3D#923032107578> in (0.0, 1.0, 20.25))
+  ok    il vano verso gli spogliatoi è libero
+  ok    niente muri invisibili in mezzo alla piscina
+  ok    il fondo della piscina ha la collisione
+  ok    la vasca è solida: il muro davanti ferma (z 12.25)
+Lo zaino sulla rastrelliera dei bagnini
+  ok    si parte senza zaino
+  ok    senza zaino non si spruzza
+  ok    con gli interni la rastrelliera della sala non c'è
+  ok    lo zaino è nello stanzino degli interni
+  ok    preso lo zaino: la pistola è in mano
+  ok    la pistola 3D con le mani è montata
+  ok    lo zaino sparisce dalla rastrelliera
+  ok    il serbatoio è vuoto
+Lampada della statua e sigla
+  ok    la lampada è spenta
+  ok    avvicinandosi la lampada si accende
+  ok    ripartendo oltre il lampione la lampada è già accesa
+  ok    ripartendo dall'ingresso la lampada è spenta (si accende entrando)
+Aspirare dalla vasca d'arrivo
+  ok    aspira dalla vasca d'arrivo (10.0 l)
+  ok    il livello della vasca d'arrivo scende
+  ok    il getto fa partire la sigla dal pulsante del piedistallo
+Aspirare l'acqua della piscina a onde
+  ok    il serbatoio si riempie dalla piscina (15.0 l)
+  ok    il livello della piscina scende davvero
+La piscina a onde: si svuota con lo zaino
+  ok    niente più turbina dello scarico né gonfiabile
+  ok    la turbina dello scarico non si vede più
+  ok    c'è l'acqua nella parte profonda (pelo a -1.64)
+  ok    con l'acqua il pulsante della botola è spento
+  ok    l'acqua della piscina è com'era (aspetto di serie)
+  ok    aspetto B: acqua più riflettente con la schiuma sul pelo, senza luci in più
+  ok    aspetto C: in più la lampada di servizio in alto, puntata in giù sulla parte profonda
+  ok    si torna all'aspetto di serie
+  ok    e la sua luce è spenta
+  ok    il getto sul pulsante spento non apre niente
+  ok    si sta sul bordo est della piscina ((7.35, 0.011367, 2.0))
+  ok    l'acqua sparata dentro la vasca (in (1.82095, -0.77755, -8.334698)) ci ricola (+5.5 l)
+  ok    l'acqua sparata fuori dalla vasca (in (9.476395, 1.19277, 2.0)) non torna
+  ok    taratura da 1 minuto: 180 litri
+  ok    nell'acqua nuotano le micro medusine (15)
+  (taratura da 1 minuto: 9 pieni di zaino, 54 secondi)
+  ok    la piscina si svuota tutta (fill 0.000)
+  ok    servono 9 pieni di zaino (9)
+  ok    circa 1 minuto di lavoro (54 s)
+  ok    a piscina vuota non resta nessuna medusina nell'acqua
+  ok    a piscina vuota il lampeggiante giallo del pulsante si accende; coi giocattoli fuori posto il pulsante non si preme
+  (scorciatoia: i giocattoli sui loro cerchi, i piatti scendono; lo prova test_enigma_giocattoli)
+  ok    coi tre piatti scesi il pulsante della botola si preme e il lampeggiante è verde
+  ok    checkpoint: piscina vuota
+Portello
+  ok    l'acqua sparata nella piscina vuota scola via (fill 0.0000)
+  ok    il pulsante del portello si accende
+  ok    il portello si apre
+  ok    aperto, sul buco del portellone non c'è un velo d'acqua (fill 0.0000)
+  ok    la demo non finisce al portello: sotto c'è il pozzo
+Area bimbi e spiaggia senza recinto (tappa 5 rifatta)
+  ok    il secchio gigante è solo scenografia: niente ruota a pale da far girare
+  ok    niente recinto, cancello, ruota, turbina e quadro sulla spiaggia []
+  ok    dalla sala si scende sulla spiaggia della piscina (libero)
+Dagli spogliatoi alla sala
+  ok    c'è la saracinesca tra gli spogliatoi e la sala
+  ok    la saracinesca combacia con il vano sud ((0.0, 0.0, 20.3))
+  ok    la saracinesca si alza
+  ok    dagli spogliatoi si entra nella sala (z 13.96)
+La medusa ti segue con l'occhio
+  ok    di fronte, l'occhio ti guarda (10.3 gradi)
+  ok    di lato, l'occhio si gira ma al massimo di 15 gradi (10.3)
+Easter egg: il getto in faccia le chiude l'occhio, anche da fuori dal cordone
+  ok    il muro invisibile del cordone (20 pezzi) è sul livello delle barriere: ferma il giocatore, non il getto
+  ok    il cordone ferma il giocatore (z 13.96)
+  ok    l'occhio è aperto
+  ok    dal cordone, da destra e da sinistra, il getto in faccia le chiude l'occhio (8 su 8)
+  ok    col getto in faccia l'occhio si chiude (dopo 0.00 s)
+  ok    e resta chiuso
+  ok    e si riapre da solo dopo circa 5 s, anche se intanto lo colpisci ancora
+B5: i bambini sulla balconata (spenti dal 16 ottobre), in un lampo
+  ok    nella sala i bambini sulla balconata sono spenti
+  ok    sulla torre non compare nessuno
+  ok    riacceso, sulla torre compaiono i bambini sulla balconata
+  ok    sono i bambini animati (ti seguono con la testa)
+  ok    e un lampo li illumina
+  ok    al lampo dopo non c'è più nessuno
+
+RISULTATO: 107 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 944 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    21 s  Test della sala al buio (0.4.0; la luce gira nelle vasche, lei esce dal bordo e prende, poi l'avviso e la fossa)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_sala_al_buio.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  c'è la sala al buio, col motore e la fossa
+0. I giocattoli che galleggiano si scostano senza toccarsi
+  ok  ci sono i giocattoli nella vasca grande (3)
+  ok  da tutti e quattro i punti d'uscita nessun giocattolo ne tocca un altro o il bordo
+1. Il giro
+  ok  al buio, lontano dalla fossa, la luce gira: lei è lì
+  ok  e alla fossa non c'è ancora
+1b. La luce del giro è accesa solo nell'acqua vera
+  ok  nel giro (40 s) la luce è accesa 748 fotogrammi, mai fuori da un volume d'acqua (0 fuori)
+2. Sul bordo, quando la luce passa lì, esce e prende
+  ok  la luce passa sotto il punto vicino al bordo: lei esce dalla vasca grande
+  ok  e prende il giocatore rimasto sul bordo che si fa sentire
+3. Solo paura
+  ok  con letale spento esce, incombe e torna sotto senza prendere
+4. Verso la fossa: l'avviso intero, poi sbuca in vista (il giocatore a più di 8 m)
+  ok  a 12 m dalla fossa il giro finisce
+  ok  la luce va sotto la fossa, il canto si spegne, il silenzio: sbuca 3.52 s dopo l'avviso
+  ok  e sbuca in vista, poi resta affacciata
+  ok  il motore l'ha lasciata
+  ok  nei primi 1,6 s da affacciata non prende, nemmeno addosso a lei
+5. Ripartendo dopo la fossa (CheckpointSpiaggiaBuio), con lei già andata via
+  ok  il giro non riparte: la sala al buio è finita e spenta (stato 2)
+RISULTATO: 15 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     3 s  Test delle sagome del club nelle condotte (dodici, girate verso l'acqua, appoggiate o legate, fuori dai passaggi)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_sagome_club.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    le sagome del club ci sono, nella sala dell'inseguimento
+1. Quante e quali
+  ok    dodici sagome (12)
+  ok    quattro per vasca ([4, 4, 4])
+  ok    una nuova per vasca ([1, 1, 1])
+  ok    ognuna col suo pastello e un filo di luce propria (al massimo 0,15)
+  ok    lei fra i disegni: la mascotte sulla balena vecchia (vasca 1), alta sul pesce palla (2), l'occhio sul pesce nuovo (3)
+2. Girate verso l'acqua, e si vedono dagli occhi
+  ok    tutte girate verso la loro vasca (12)
+  ok    si vedono dagli occhi in mezzo alla vasca (12 su 12)
+3. Tenute su
+  ok    il punto più basso di ognuna tocca il bordo o il grigliato, entro 5 mm (12)
+  ok    le otto sul bordo col puntello, il suo piede e il mattone (16, 8)
+  ok    le quattro della vasca 2 legate a due montanti ciascuna (8 legature)
+4. Fuori dai passaggi
+  ok    nessuna collisione
+  ok    lontane dalle bocche dei tubi (50 cm), dalle paratie (1,2 m) e da dove sale lei (2,5 m)
+
+RISULTATO: 13 controlli ok, 0 falliti
+WARNING: 1051 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     3 s  Test della luce normale (luci bianche al 40%, fisse)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_luci_bianche.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Di serie
+  ok    il fattore è 0,4 (impostazione e autoload)
+  ok    niente tasto F7 e niente scritta "Luci 40%/100%"
+  ok    con il fattore 1 non tocca il disegno
+2. Al 40%
+  ok    al 40% si applica prima di ogni disegno e si toglie dopo
+  ok    nel disegno la luce bianca scende al 40% (0.80)
+  ok    nel disegno la luce calda scende al 40% (0.80)
+  ok    nel disegno la luce lampadina scende al 40% (0.80)
+  ok    la luce rossa resta com'era (2.00)
+  ok    la luce verde resta com'era (2.00)
+  ok    la luce rosa resta com'era (2.00)
+  ok    la luce viola resta com'era (2.00)
+  ok    la luce blu resta com'era (2.00)
+  ok    dopo il disegno gli script ritrovano il valore pieno
+  ok    l'emissione bianca scende al 40%, la rossa no (1.20, 3.00)
+  ok    il VoxelGI scende al 40% (0.60)
+  ok    Jilly (la Medusa) resta com'era: il bagliore dei tentacoli e la sua luce bianca (2.00, 2.00)
+  ok    il disegno sull'acquario scende anche lui al 40% (0.24)
+  ok    un emissivo bianco che non è una lampada resta com'era (1.00)
+  ok    la luce che sfarfalla da sola tiene il fattore, e dopo il disegno ritrova il suo valore (rapporto 0.40)
+3. Al 100% (per gli strumenti)
+  ok    al 100% non tocca più il disegno
+  ok    al 100% tutto com'era
+
+RISULTATO: 21 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1073 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    18 s  Test delle luci bianche al 40% nel gioco vero (fiume e tunnel da F9, anche dopo una morte)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_luci_bianche_gioco.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok      LuciBianche è al 40%
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 20 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok      fiume, dopo la partenza: ci sono luci bianche da guardare
+  ok      fiume, dopo la partenza: nessuna luce bianca sopra il 40%
+  ok      fiume, dopo la partenza: nessuna lampada bianca sopra il 40%
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 32 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok      fiume, dopo una morte: ci sono luci bianche da guardare
+  ok      fiume, dopo una morte: nessuna luce bianca sopra il 40%
+  ok      fiume, dopo una morte: nessuna lampada bianca sopra il 40%
+  ok      tunnel, dopo la partenza: ci sono luci bianche da guardare
+  ok      tunnel, dopo la partenza: nessuna luce bianca sopra il 40%
+  ok      tunnel, dopo la partenza: nessuna lampada bianca sopra il 40%
+  ok      tunnel, dopo una morte: ci sono luci bianche da guardare
+  ok      tunnel, dopo una morte: nessuna luce bianca sopra il 40%
+  ok      tunnel, dopo una morte: nessuna lampada bianca sopra il 40%
+test_luci_bianche_gioco: 13 ok, 0 falliti
+WARNING: 47 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     4 s  Banco luci, cuore di lei, ruoli delle luci
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regia_luce.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nessuno riscrive l'ambiente: né entrando in una zona né al blackout
+  ok  l'esposizione è quella del file
+  ok  la LUT di serie è «Notte fredda», 32 per lato, a 8 bit
+  ok  il fuoco lontano comincia a 14 m
+  ok  la Lente a riposo è spenta
+  ok  e si accende quando una scena la chiede
+  ok  poi si rispegne
+  ok  la vignettatura a riposo è leggera
+  ok  lontana: 55 battiti al minuto (11 in 12 s), colmo 1.00
+  ok  addosso: 140 (14 in 6 s)
+  ok  e la vignettatura si stringe (0.97)
+  ok  trattiene il fiato: il rosa si ferma
+  ok  se nessuno la segnala se ne va
+  ok  la chiave è piena, la lampada al 40%
+  ok  la sagoma c'è
+  ok  sagoma sbarre
+  ok  sagoma croce_oblo
+  ok  sagoma costoloni
+  ok  sagoma foglie
+  ok  sagoma catene
+  ok  sagoma tenda
+  ok  sagoma dita
+  ok  sagoma gocce
+  ok  la fila muore da lontano verso di te, mai quella della strada ([&"l3", &"l2", &"l0"])
+  ok  e si riaccende
+  ok  la luce di superficie (AreaLight3D)
+  ok  nel rimbalzo al massimo 28 luci (28), fuori le altre (18)
+  ok  liberate, escono dall'elenco (0)
+REGIA LUCE: tutto bene
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    22 s  Il Regista: i colpi e gli eventi dell'atto I
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_colpi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    la regia entra da sola nella sala
+Eventi
+  ok    le stanze di prima tacciono 
+  ok    7 eventi al loro posto 
+  ok    tutti nel catalogo 
+  ok    spogliatoi_annusa parte
+  ok    sala_orsacchiotto parte
+  ok    sala_secchio parte
+  ok    sala_vasca_respira parte
+  ok    onde_pala parte
+  ok    onde_corre_nel_tubo parte
+  ok    sala_pompe_bolle parte
+Colpo 2: si è girata
+  ok    guardandola non si gira
+  ok    gli occhi in basso: si è girata
+  ok    e tutto tace
+  ok    si accende il lampeggiante (attivo true, visto true, stato 2, lei false, legge false, fill 0.0000)
+  ok    sotto i tuoi occhi non si muove più
+  ok    nel pozzo torna com'era
+Colpo 6: un passo in più
+  ok    c'è
+  ok    fermata 1: 1 passi in più
+  ok    fermata 2: 2 passi in più
+  ok    fermata 3: 0 passi in più
+  ok    poi uno da sopra
+Colpo 3: CAM 3
+  ok    c'è
+  angolo (2.729503, -5.795373, 47.657) guarda (-1.35, -9.05, 42.93)
+  ok    la telecamera di carta è lontana dalle insegne, e fra lei e te non c'è niente
+Colpo 8: sei paia di piedi
+  ok    a serranda chiusa sono già in fila
+  ok    sale piano (0.26 m)
+  ok    si inceppa a 60 cm
+  ok    poi nessuno: sei file di impronte
+  ok    e la serranda si apre come sempre
+Colpo 9: l'occhio nella lente
+  ok    c'è
+  ok    aspirando il punto diventa un occhio che riempie il vetro
+  ok    un passo di lato e non c'è più: una lucina va sotto, laggiù
+  ok    e si spegne
+  ok    sopra la soglia no
+  ok    aspirando sotto la soglia parte da solo
+  ok    chi smette di aspirare lo ferma
+L'acqua ricorda
+  ok    finché lei c'è la piscina resta vuota
+  ok    mentre la guardi non si riempie
+  ok    di spalle: è di nuovo piena
+  ok    e ci resta
+  ok    a meno di tre minuti da un'altra meraviglia no
+  ok    la guardi dalla spiaggia: comincia
+  ok    prima due secondi di niente
+  ok    l'onda passa
+  ok    intanto il Regista non concede niente
+  ok    finisce in 8.7 s
+  ok    poi si resta in silenzio
+  ok    e il gioco riprende
+  ok    una volta sola, e la grande onda aspetta tre minuti
+  ok    poi tocca all'onda
+RISULTATO: 50 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   426 s  test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_luci_accese.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+0. Il riscaldamento della schermata di caricamento
+1. Infermeria: il negatoscopio si accende
+    prima vista della stanza: surface 0, draw 0 (in sottofondo 0)
+MISURA negatoscopio acceso: surface 0, draw 8 (in sottofondo 27)
+  ok  il negatoscopio è acceso
+RISULTATO: 1 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+MEMORIA della macchina: al minimo 2593 MB liberi, swap fino a 0 MB
+::endgroup::
+::group::verde    16 s  Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_spot_si_vede.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    «Nuova partita» fa partire lo spot
+  ok    entro un secondo e mezzo il velo nero si toglie
+  ok    e sopra lo spot non resta niente di pieno []
+  ok    il video gira
+  ok    saltato lo spot, la schermata di caricamento
+  ok    anche lei si vede: il velo si toglie
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 64 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     3 s  La campana e la soglia della sala
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_campana.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+--- la luna
+  ok    la luna accende il pavimento davanti alla porta (97%, serve l'85)
+  ok    con la direzione della 0.6.1 no
+  ok    e arriva alla sua luce piena (1.50)
+  ok    prima del blackout la cupola è quella di sempre
+--- respira
+  ok    al blackout, senza lei nella sala, è spenta
+  ok    respira (7 volte), mai più di uno ogni 2,4 s (2.62)
+  ok    l'avviso: accesa, e dalla sua parte
+  ok    quando comincia il silenzio è già spenta (0.000)
+  ok    e resta spenta finché è fuori
+  ok    tornata sotto, respira ancora
+--- la fossa
+  ok    col fiato trattenuto resta a metà, ferma (0.42)
+  ok    dopo l'ultima espirazione è morta
+  ok    e non si riaccende
+--- l'occhio
+  ok    si apre e aspetta che ti volti (["apre"])
+  ok    ti trova e si chiude (["apre", "trova", "chiuso"])
+  ok    una volta sola
+  ok    e si salva
+  ok    spenta (attiva = false) tutto torna com'era
+RISULTATO: 18 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1071 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     7 s  Ha riordinato: la sala dopo il blackout
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ordine.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  prima: tutte le cartacce, com'è sempre stato (352)
+  ok  i fogli sono fogli: nessuna barchetta
+  ok  una palma è caduta
+  ok  dopo: per terra nemmeno un foglio
+  ok  sei sdrai contro la porta (6)
+  ok  uno resta al suo posto
+  ok  la palma è in piedi
+  ok  la flotta galleggia nella piscina (28)
+  ok  nella piscina piena non si entra (y 0.00, x -8.60)
+  ok  ripartendo da prima, tutto com'era
+RISULTATO: 10 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1013 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    10 s  Lei arriva dallo scivolo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_scivolo_lei.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La discesa
+  ok  entrando: nero
+  ok  nel nero le rosse sono spente (13, energia 0.00)
+  ok  e lui sa quanto erano accese (energia 121.4)
+  ok  toc, vuoto, tonfo, ride: [&"nero", &"toc", &"plastica", &"plastica", &"plastica", &"plastica", &"plastica", &"plastica", &"plastica", &"plastica", &"plastica", &"plastica", &"plastica", &"vuoto", &"tonfo", &"ride"]
+  ok  la discesa dura circa cinque secondi (5.7)
+  ok  la luce è sempre dentro il tubo (302 fotogrammi, 0 fuori, 0)
+  ok  e intanto la cupola tace (0.00)
+  ok  si sente: toc, plastica, tonfo, risata
+  ok  ride dopo il tonfo, non insieme
+  ok  caduta lei, le rosse sono tornate (energia 124.8, erano 121.4)
+  ok  caduta nella vasca, il giro comincia
+  ok  e i tubi non sono più acqua
+  ok  la cupola ha fatto il primo respiro
+  ok  una volta sola
+1b. Il tubo risponde
+  ok  sparando ad altro non risponde nessuno
+  ok  sparo al tubo: un colpo, e due risposte da dentro ([&"sparo", &"bussa", &"bussa"])
+  ok  la risposta arriva dopo due secondi (2.00)
+  ok  subito dopo non risponde più
+2. Sopra di te
+  ok  finito il nascondino, passa nel turchese
+  ok  quattro secondi (4.0)
+  ok  poi l'avviso della fossa, intero
+3. A metà
+  ok  la discesa si può rifare per interromperla (fase 0, puo_venire true)
+  ok  si interrompe mentre è nel tubo
+  ok  uscendo a metà si spegne tutto
+  ok  e le rosse tornano com'erano (energia 124.2, erano 121.4)
+RISULTATO: 25 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 965 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    12 s  Atmosfera nella sala vera: l'ombra sulla cupola e la grande onda partono quando devono, una volta sola
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/atmosfera/test_meraviglie_sala.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  la sala ha la sua parte di nave
+L'ombra sulla cupola
+  ok  fuori dalla piscina, guardando in alto: niente
+  ok  in piscina guardando avanti: niente
+  ok  in piscina, fermo, guardando in alto: passa
+  ok  e la bambola ha il punto da seguire
+  ok  poi non c'è più, e la bambola torna libera
+  ok  una volta sola
+La grande onda
+  ok  senza il portone non parte
+  ok  il verde scivola per circa un secondo (69 fotogrammi)
+  ok  da un lato all'altro della sala
+  ok  e si spegne
+  ok  dal portone aperto: una sola, tutta ([&"annuncio", &"vuoto", &"colpo", &"coda", &"fine"])
+  ok  la lama arriva (6.0 m)
+  ok  e non fa male a nessuno
+RISULTATO: 14 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 986 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     4 s  squadre/infermeria/test_sala_attesa.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/infermeria/test_sala_attesa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. I pazienti
+  ok  cinque peluche e l'agnellino
+  ok  ognuno con un occhio solo e i cerotti
+  ok  l'agnellino è seduto (anca a 0.64 m)
+  ok  guardati, stanno fermi
+   La strada della stanza: 90 cm liberi, alti 2 m
+  ok  niente a meno di 45 cm dalla linea di mezzo {  }
+2. Un peluche buttato giù
+  ok  cade dalla sedia e resta giù finché lo guardi
+  ok  alla prossima occhiata è di nuovo seduto
+  ok  con i cerotti in più
+3. Il colpo
+  ok  l'agnellino è ancora lì
+  ok  presa la keycard, finché non lo vedi non succede niente
+  ok  lo guardi: manca la luce
+  ok  e lui brilla (1.6)
+  ok  torna la luce: la sua sedia è vuota
+  ok  gli altri cinque musi sono verso di te (5)
+  ok  nel salvataggio resta così
+4. La vetrata
+  ok  ogni pozza fa la luce del suo colore (25 su 25)
+  ok  quattro neon accesi
+  ok  tolto il turchese, cinque quadrati se ne vanno (5)
+  ok  e due neon muoiono
+  ok  riempite di nuovo, i neon tornano
+RISULTATO: 20 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1022 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  La strada della sala al buio: la fila di lumini e le vetrate
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/luce/test_fila_lumini.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  otto lumini, tutti contro un muro (8)
+  ok  prima del blackout sono spenti
+  ok  al blackout la strada è accesa
+  ok  quello spento col getto non si riaccende da solo
+  ok  una lampada sola chiama: vale più del doppio della seconda
+  ok  le due vetrate ci sono
+FILA DEI LUMINI: tutto bene
+
+::endgroup::
+::group::verde     8 s  Le luci con una sagoma non spariscono al preset basso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/luce/test_sagome_al_basso.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  chi tiene l'ombra tiene la sagoma
+  ok  chi la perde va senza sagoma, accesa
+  ok  anche chi l'ombra non l'ha mai avuta
+  ok  all'alto la sagoma torna
+  ok  l'occhio di lei: fascio liscio e acceso (36.00)
+  INFO LuceDallaPorta: senza ombra, liscia
+  INFO VetrataAcquarioGiallo: senza ombra, liscia
+  INFO VetrataAcquarioBlu: senza ombra, liscia
+  INFO LuceViva: tiene l'ombra, con la sagoma
+  ok  nella sala vera nessuna ha la sagoma senza l'ombra (4 luci)
+  ok  le vetrate accese, lisce, a poco meno di metà forza
+SAGOME AL BASSO: tutto bene
+
+::endgroup::
+::group::verde     3 s  squadre/racconto/test_flotta.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/racconto/test_flotta.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+barchette: 28 per terra, 57 in tutto, e una arancione
+test_flotta: OK
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    17 s  squadre/racconto/test_flotta_a_galla.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/racconto/test_flotta_a_galla.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    flotta, piscina e acqua ci sono
+acqua: vuota true, livello -2.26, fondo -2.26, rettangolo [P: (-7.0, -4.3), S: (14.0, 9.3)]
+  ok    prima del blackout quelle della piscina sono a terra
+  ok    al buio, a piscina vuota, non si vedono
+  ok    mai sotto gli occhi
+a galla: 57 bianche, livello -1.50, scarto 0.019 m, arancione (0.95, -1.51, 4.55)
+  ok    la piscina è piena: galleggiano
+  ok    sul pelo vero
+livello da -1.50 a -1.65, scarto 0.019 m
+  ok    seguono il pelo che scende
+  ok    la riva è a (0.6, -1.4, -4.6)
+viene in 40 s, a 1.59 m da chi gioca; la più vicina delle altre a 0.27 m
+  ok    l'arancione arriva
+  ok    senza passare dentro le altre
+  ok    ripartendo da prima tornano a terra
+test_flotta_a_galla: OK
+WARNING: 1044 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::ROSSO     9 s  squadre/racconto/test_innesti_racconto.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/racconto/test_innesti_racconto.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    la torta è montata
+  ok    il muro delle notti è montato
+  ok    prima del blackout le candeline sono intere
+  NO    la prima si spegne quando ti avvicini (0)
+  NO    e restando lì non se ne spegne un'altra
+  NO    al ritorno ne manca un'altra, cinque in tutto: [0, 0, 0, 0, 0, 0]
+  NO    si salvano
+  NO    31_racconto_torta: niente ci sta dentro ["det_foglio_4 (-8.95, 0.0, 18.45)"]
+  ok    il muro è piano e libero sotto le tacche (0 punti no)
+  ok    MuroNotti: niente ci sta dentro []
+test_innesti_racconto: 5 ERRORI
+WARNING: 1050 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::squadre/racconto/test_innesti_racconto.gd: codice d'uscita 1 (godot/tests/squadre/racconto/test_innesti_racconto.gd)
+::group::verde    16 s  La sala a due età: chi entra vede quella di sempre, il nuovo arriva senza farsi vedere
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/sala/test_due_eta.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+--- chi entra
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:155)
+  ok  la sala è quella di sempre (PRIMA, 96 cose piccole da cambiare, dormono: sala_vena_rossa fino a PISCINA, sala_vena_turchese fino a PISCINA, palma_0 fino a PISCINA, palma_1 fino a PISCINA, palma_2 fino a PISCINA, palma_3 fino a PISCINA, palma_caduta fino a PISCINA, 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO, Lumino32 fino a BUIO, Lumino33 fino a BUIO, Lumino34 fino a BUIO, Lumino35 fino a BUIO, Lumino36 fino a BUIO, Lumino37 fino a BUIO)
+  ok  dormono palme e scivoli fino alla piscina (sala_vena_rossa, @StaticBody3D@341, sala_vena_turchese, @StaticBody3D@352, palma_0, palma_1, palma_2, palma_3, palma_caduta), lumini e torta fino al buio (31_racconto_torta, Lumino30, Lumino31, Lumino32, Lumino33, Lumino34, Lumino35, Lumino36, Lumino37)
+  ok  i 18 nodi che dormono non pesano []
+  ok  i 29 tubi e le 20 rosse sono accesi (29 e 20)
+  ok  e i loro vetri ([29, 20])
+  ok  muore una lampada ogni 2-5 secondi
+  ok  i muri hanno i materiali di sempre (0 superfici nuove su 129)
+  ok  non piove, e i teli non pendono
+  ok  96 cartacce della piscina e dei bimbi aspettano, e nessun foglio è una barca
+  ok  la luna è quella di sempre, ferma (0.30)
+--- camminando oltre la vasca
+  ok  prima della vasca non cambia niente
+  ok  superata la vasca comincia la piscina
+  ok  palme e scivoli hanno preso posto (palma_2, palma_3, palma_1, sala_vena_rossa, @StaticBody3D@341, sala_vena_turchese, @StaticBody3D@352, palma_0, palma_caduta; PISCINA, 0 cose piccole da cambiare, dormono: 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO,)
+  ok  niente è comparso mentre era inquadrato []
+  ok  e adesso hanno i loro corpi
+  ok  i 9 nodi che dormono non pesano []
+  ok  una nuvola ha coperto la luna, ed è tornata da un'altra parte (minimo 0.00, adesso 1.48)
+  ok  piove dai buchi della cupola (1.00)
+  ok  e i fogli della piscina sono barche (28; ne mancano 0)
+  ok  i muri sono ancora quelli di sempre (0 superfici nuove)
+  ok  restano quattro tubi e cinque rosse (4 e 5, vetri [4, 5])
+  ok  le altre 40 sono morte una alla volta (40, 0 insieme)
+  ok  nessuna mentre era inquadrata []
+--- il blackout, da sotto
+  ok  nel lampo non cambia ancora niente
+  ok  al buio non dorme più niente (BUIO, 0 cose piccole da cambiare, dormono: )
+  ok  lumini e torta sono al loro posto
+  ok  i muri sono quelli nuovi (52 superfici su 130; le altre sono vetri, insegne e oggetti)
+  ok  tubi e rosse di prima sono morti, tranne sulle uscite (0 e 5, vetri [0, 5])
+  ok  otto rosse basse fanno le sagome (8)
+  ok  piove, e dietro gli oblò c'è il mare
+--- ripartire
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:155)
+  ok  dalla statua: la sala di sempre (PRIMA, 96 cose piccole da cambiare, dormono: sala_vena_rossa fino a PISCINA, sala_vena_turchese fino a PISCINA, palma_0 fino a PISCINA, palma_1 fino a PISCINA, palma_2 fino a PISCINA, palma_3 fino a PISCINA, palma_caduta fino a PISCINA, 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO, Lumino32 fino a BUIO, Lumino33 fino a BUIO, Lumino34 fino a BUIO, Lumino35 fino a BUIO, Lumino36 fino a BUIO, Lumino37 fino a BUIO)
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:155)
+  ok  dalla spiaggia: la piscina nuova c'è già (PISCINA, 0 cose piccole da cambiare, dormono: Fascio fino a BUIO, 31_racconto_torta fino a BUIO, Lumino30 fino a BUIO, Lumino31 fino a BUIO, Lumino32 fino a BUIO, Lumino33 fino a BUIO, Lumino34 fino a BUIO, Lumino35 fino a BUIO, Lumino36 fino a BUIO, Lumino37 fino a BUIO)
+  ok  coi fogli già barche (28)
+  ok  con le lampade di troppo già spente (4 tubi e 5 rosse), i muri di sempre, e piove già
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:155)
+  ok  dal fondo della piscina: lo stesso
+  ok  dalla sala pompe, prima del blackout: lo stesso
+  ok  al buio non dorme più niente (BUIO, 0 cose piccole da cambiare, dormono: )
+  ok  lumini e torta sono al loro posto
+  ok  i muri sono quelli nuovi (52 superfici su 130; le altre sono vetri, insegne e oggetti)
+  ok  tubi e rosse di prima sono morti, tranne sulle uscite (0 e 5, vetri [0, 5])
+  ok  otto rosse basse fanno le sagome (8)
+  ok  piove, e dietro gli oblò c'è il mare
+RISULTATO: 42 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1011 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  L'ingresso nella sala: dalla schermata di caricamento, un pezzo per fotogramma
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/sala/test_ingresso.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  (caricata in 3.7 s)
+  ok  la sala entra a pezzi
+  (119 fotogrammi, i più lunghi [52, 51, 50, 34, 34, 33, 33, 28] ms)
+  ok  nessun fotogramma sopra 400 ms (52)
+  ok  la fila è finita
+  ok  il gioco non resta in pausa
+  ok  la scena è la sala
+  ok  la schermata di caricamento se n'è andata
+  ok  la regia ha trovato i suoi oggetti
+  ok  c'è l'innesto 20_atmosfera_zone.tscn
+  ok  c'è l'innesto 30_racconto_flotta.tscn
+  ok  c'è l'innesto 31_racconto_torta.tscn
+  ok  c'è l'innesto 60_rapide_innesto.tscn
+  ok  c'è l'innesto 10_materiali_pelle.tscn
+  ok  c'è l'innesto 30_racconto_notti.tscn
+  ok  ogni nodo ha il proprietario di prima (0 no: [])
+  ok  le 6 Polaroid della sala stanno al loro posto (spostate: [])
+  ok  il giocatore si sveglia e riprende i comandi
+RISULTATO: 16 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  squadre/sala/test_ritorni.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/sala/test_ritorni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+--- 2. il ritorno al buio
+  ok  due paperelle giganti e una sui fogli
+  ok  ogg_paperella_gigante_0 sta in piedi sullo scivolo della spiaggia ((-2.4, -0.383333, -10.7), { "position": (-2.4, -0.383334, -10.7), "normal": (0.0, 0.986394, 0.1644), "face_index": -1, "collider_id": 816630998703, "collider": sala_piscina_onde:<StaticBody3D#816630998703>, "shape": 0, "rid": RID(13078175416567) })
+  ok  ogg_paperella_gigante_1 sta in piedi sullo scivolo della spiaggia ((3.6, -0.416667, -10.5), { "position": (3.6, -0.416667, -10.5), "normal": (0.0, 0.986394, 0.1644), "face_index": -1, "collider_id": 816630998703, "collider": sala_piscina_onde:<StaticBody3D#816630998703>, "shape": 0, "rid": RID(13078175416567) })
+  ok  senza acqua versata non cambia niente
+--- 3. tra gli acquari
+  ok  guardando le paperelle non si girano
+  ok  guardando l'acquario, alle spalle si girano
+  ok  ogg_paperella_gigante_0 guarda chi gioca
+  ok  ogg_paperella_gigante_1 guarda chi gioca
+  ok  la barchetta non compare addosso a chi gioca
+  ok  dove era fermo c'è una barchetta, per terra
+--- 4. verso il portone
+  ok  guardando il portone la paperella non compare
+  ok  guardando l'acquario è già sulla soglia
+  ok  poggia per terra (0.000)
+--- indietro
+  ok  ripartendo da prima, tutto com'era
+RISULTATO: 14 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1002 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::ROSSO    10 s  Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_innesti.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    in ordine di nome
+  ok    uno spento non si monta
+  ok    una zona senza innesti non dà errori
+  ok    una zona che se ne va non monta niente
+  ok    una zona viva monta alla fine del fotogramma
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    sala: monta il suo innesto (1)
+  ok    interni: monta il suo innesto (1)
+  ok    tecnici: monta il suo innesto (1)
+  ok    fiume: monta il suo innesto (1)
+  ok    infermeria: monta il suo innesto (1)
+  ok    pozze: monta il suo innesto (1)
+  ok    torre: monta il suo innesto (1)
+  ok    condotte: monta il suo innesto (1)
+  FALLITO menu: monta il suo innesto (0)
+  FALLITO spot: monta il suo innesto (0)
+  ok    tunnel: monta il suo innesto (1)
+RISULTATO: 14 controlli ok, 2 falliti
+WARNING: 1046 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una: codice d'uscita 1 (godot/tests/squadre/tecnica/test_innesti.gd)
+    FALLITO menu: monta il suo innesto (0)
+    FALLITO spot: monta il suo innesto (0)
+::group::ROSSO    12 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_mai_uno_scatto.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+shader già caldi: 280
+risorse nominate negli script: 308
+  ammesso  res://assets/materials/water_placeholder.tres: solo i segnaposto delle scene di prova (graybox.gd)
+  ammesso  res://scripts/game/enigma_giocattoli_cerchio.gdshader: il segnaposto dei cerchi: nel gioco ci sono i materiali veri
+  FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+RISULTATO: 308 risorse controllate, 1 falliti
+WARNING: 1030 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona: codice d'uscita 1 (godot/tests/squadre/tecnica/test_mai_uno_scatto.gd)
+    FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+TEST: 21 verdi, 3 rossi, 11.3 minuti
+  ROSSO squadre/racconto/test_innesti_racconto.gd
+  ROSSO Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una
+  ROSSO Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona

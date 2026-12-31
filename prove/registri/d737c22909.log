@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    le sagome del club ci sono, nella sala dell'inseguimento
+1. Quante e quali
+  ok    dodici sagome (12)
+  ok    quattro per vasca ([4, 4, 4])
+  ok    una nuova per vasca ([1, 1, 1])
+  ok    ognuna col suo pastello e un filo di luce propria (al massimo 0,15)
+  ok    lei fra i disegni: la mascotte sulla balena vecchia (vasca 1), alta sul pesce palla (2), l'occhio sul pesce nuovo (3)
+2. Girate verso l'acqua, e si vedono dagli occhi
+  ok    tutte girate verso la loro vasca (12)
+  ok    si vedono dagli occhi in mezzo alla vasca (12 su 12)
+3. Tenute su
+  ok    il punto più basso di ognuna tocca il bordo o il grigliato, entro 5 mm (12)
+  ok    le otto sul bordo col puntello, il suo piede e il mattone (16, 8)
+  ok    le quattro della vasca 2 legate a due montanti ciascuna (8 legature)
+4. Fuori dai passaggi
+  ok    nessuna collisione
+  ok    lontane dalle bocche dei tubi (50 cm), dalle paratie (1,2 m) e da dove sale lei (2,5 m)
+
+RISULTATO: 13 controlli ok, 0 falliti
+WARNING: 1051 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

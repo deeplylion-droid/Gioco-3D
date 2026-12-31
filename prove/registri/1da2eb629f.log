@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+--- la luna
+  ok    la luna accende il pavimento davanti alla porta (97%, serve l'85)
+  ok    con la direzione della 0.6.1 no
+  ok    e arriva alla sua luce piena (1.50)
+  ok    prima del blackout la cupola è quella di sempre
+--- respira
+  ok    al blackout, senza lei nella sala, è spenta
+  ok    respira (7 volte), mai più di uno ogni 2,4 s (2.62)
+  ok    l'avviso: accesa, e dalla sua parte
+  ok    quando comincia il silenzio è già spenta (0.000)
+  ok    e resta spenta finché è fuori
+  ok    tornata sotto, respira ancora
+--- la fossa
+  ok    col fiato trattenuto resta a metà, ferma (0.42)
+  ok    dopo l'ultima espirazione è morta
+  ok    e non si riaccende
+--- l'occhio
+  ok    si apre e aspetta che ti volti (["apre"])
+  ok    ti trova e si chiude (["apre", "trova", "chiuso"])
+  ok    una volta sola
+  ok    e si salva
+  ok    spenta (attiva = false) tutto torna com'era
+RISULTATO: 18 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1071 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
