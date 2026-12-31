@@ -342,7 +342,11 @@ func _carica(zona: String) -> void:
 			await _giocatore(false)
 			livello = get_tree().current_scene
 			await _fotogrammi(20)
-			(livello.find_child("LuciTecnici", true, false) as LookTecnici).imposta_stato(2 if zona == "tecnici_buio" else 0)
+			if zona == "tecnici_buio":      # (dal gioco, come il risveglio: lo seguono LookTecnici e tutte le altre)
+				GameState.imposta_luci(GameState.Luci.BLACKOUT)
+				await _fotogrammi(90)
+			else:
+				(livello.find_child("LuciTecnici", true, false) as LookTecnici).imposta_stato(0)
 		"interni":
 			Engine.set_meta(&"cabine_subito", true)      # (quelle dietro la porta stagna si caricano a richiesta)
 			if o.has("da_sola"):      # (senza passare dalla sala: molta meno memoria, per gli scatti in locale)
