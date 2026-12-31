@@ -144,14 +144,6 @@ func gioca() -> bool:
 	return umore in [CervelloLei.Umore.CURIOSA, CervelloLei.Umore.COMPAGNA] and not _RICORDI.offesa(_orologio)
 
 
-## Il faro acceso adesso, o null.
-func occhio_acceso() -> LuceOcchio:
-	for o in occhi:
-		if o.acceso:
-			return o
-	return null
-
-
 ## Dove deve guardare [param m] (MedusaAffacciata). Col faro: dove lo punta, e te solo se ti vede. Se no te; dopo il blackout,
 ## finché non ti ha riconosciuto, dov'eri un attimo fa.
 func sguardo(m: MedusaAffacciata, camera: Vector3) -> Vector3:
