@@ -1,0 +1,1 @@
+vicini-camerini: esce 137 in 256 s, 6.8 GB, 10 immagini, 0 errori di script
