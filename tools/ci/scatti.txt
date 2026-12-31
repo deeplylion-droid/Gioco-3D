@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+strada-a | | scatti_veri_vero.gd | {} zona=res://scenes/interni/interni.tscn origine=-9.7,0,40.9 stati=normale attesa=20 disegni=7 viste="11.5,1.6,39.55,-0.7,1.25,39.85;-0.3,1.6,39.6,-6.7,1.4,39.6;-2,1.6,39.6,-3.1,1.35,36.9;-2.9,1.6,37.65,-3.4,1.15,28.9;-2.9,1.6,35.6,-1.5,1.3,28.9;-2.1,1.6,33.5,0.8,1.3,32.3;-2.9,1.6,34.7,-3.1,1.4,39.6;-4.1,1.6,30.3,-4.1,1.5,26.3" nomi=corr_usuale,corr_9,soglia_spo,spo_usuale,spo_5,spo_7,spo_indietro,docce
+strada-b | | scatti_veri_vero.gd | {} zona=res://scenes/interni/interni.tscn origine=-9.7,0,40.9 stati=normale attesa=20 disegni=7 viste="1.8,1.6,32.35,5.5,1,32.6;-0.3,1.6,32.45,3.9,1.2,32.45;0,1.6,29.5,0.1,1.2,22.9;0.2,1.6,25.9,3.4,1.3,24.9;0.1,1.6,26.4,-0.2,1.05,24.5;-0.1,1.6,23.5,0,1.2,29.9;-5.1,1.3,28.6,-6.7,0.27,28.6" nomi=stz_usuale,stz_porta,lav_usuale,lav_vetro,lav_tornelli,lav_indietro,grata
+inizio-b | | scatti_inizio.gd | {} t=2.7,3.3,4.3,5.3,8.7,10.4,12.0 dopo=0 disegni=7
+inizio-c | | scatti_inizio.gd | {} t=13.3,14.3,16.4 disegni=7
+stanzino | | scatti_superfici.gd | {} cosa=stanzino varianti=neon48,neon33,neon27,neon22 viste=usuale,porta,da_lontano disegni=7
+ci-interni | | ci | test_interni.gd test_passaggi_interni "tratto 1" squadre/interni test_squalo_viola test_squalo_schermo "Controllo degli script"
