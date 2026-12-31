@@ -30,8 +30,12 @@ func _run() -> void:
 	_ok(torta != null, "la torta è montata")
 	_ok(muro != null, "il muro delle notti è montato")
 	if torta:
+		# (la torta c'è dal blackout: SalaDiPrima. Per terra, lì, fino ad allora c'è un foglio)
+		var luci := GameState.luci
 		await _candeline(torta)
 		_libero(liv, torta, AABB(torta.global_position + Vector3(-0.47, 0.02, -0.47), Vector3(0.94, 0.80, 0.94)))
+		GameState.imposta_luci(luci)
+		await _fermi(5)
 	if muro:
 		var sp := muro.get_world_3d().direct_space_state
 		var storti := 0
@@ -71,14 +75,15 @@ func _candeline(tavolo: Node3D) -> void:
 		_ok(false, "candeline: manca chi gioca")
 		return
 	var prima := p.global_position
-	var luci := GameState.luci
 	var t: TortaDiSale = tavolo.get(&"torta")
 	var qui := tavolo.global_position + Vector3(0, 0.05, -1.4)
 	var via := tavolo.global_position + Vector3(0, 0.05, -9.0)
 	p.teleport(qui, PI, 0.0)
 	await _fermi(90)
-	_ok(t.spente == 0, "prima del blackout le candeline sono intere")
-	GameState.luci = GameState.Luci.BLACKOUT
+	_ok(t.spente == 0 and not tavolo.is_visible_in_tree(), "prima del blackout la torta non c'è")
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	await _fermi(5)
+	_ok(tavolo.is_visible_in_tree(), "dopo sì, con le candeline intere")
 	p.look_at_point(t.global_position)
 	await _fermi(90)
 	_ok(t.spente == 1, "la prima si spegne quando ti avvicini (%d)" % t.spente)
@@ -95,7 +100,6 @@ func _candeline(tavolo: Node3D) -> void:
 	_ok(viste == [2, 3, 4, 5, 5, 5], "al ritorno ne manca un'altra, cinque in tutto: %s" % [viste])
 	var s: Dictionary = tavolo.call(&"save_state")
 	_ok(int(s.spente) == 5 and tavolo.is_in_group(&"persist"), "si salvano")
-	GameState.luci = luci
 	p.teleport(prima)
 
 

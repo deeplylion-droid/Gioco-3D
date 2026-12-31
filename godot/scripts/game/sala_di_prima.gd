@@ -34,6 +34,9 @@ const LONTANO := 2.0
 const OGNI := 0.1
 ## Quante cose piccole si guardano per volta.
 const PICCOLE := 8
+## (process_priority) Se una cosa si vede si decide dopo RegiaCamera (900), sulla posa che si disegnerà: girandosi di scatto, quella del
+## fotogramma prima guarda altrove.
+const DOPO_LA_CAMERA := 950
 
 static var attuale: SalaDiPrima
 static var _tempo := Tempo.PRIMA
@@ -146,6 +149,7 @@ static func _sveglia(d: Dorme) -> void:
 # --- Il tempo ----------------------------------------------------------------------------------
 
 func _ready() -> void:
+	process_priority = DOPO_LA_CAMERA
 	GameState.luci_cambiate.connect(_su_luci)
 	if adesso() == Tempo.BUIO:
 		CodaSala.dopo(self, _rivesti_i_muri.bind(true))      # (quando la sala c'è tutta)

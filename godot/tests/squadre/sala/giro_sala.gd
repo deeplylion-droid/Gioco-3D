@@ -108,8 +108,8 @@ func _run() -> void:
 
 
 func _metti(dove: Vector3, mira: Vector3) -> void:
-	p.teleport(dove, 0.0, 0.0)
-	p.look_at_point(mira)
+	var d := mira - (dove + Vector3.UP * p.stand_eye_height)
+	p.teleport(dove, atan2(-d.x, -d.z), atan2(d.y, Vector2(d.x, d.z).length()))
 
 
 func _cammina(nome: String, strada: Array, a_ogni := Callable()) -> void:

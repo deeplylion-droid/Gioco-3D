@@ -39,7 +39,7 @@ func _ready() -> void:
 	add_to_group(&"persist")
 	var ferro := Superfici.materiale("metallo_grezzo", "deposito")
 	var giallo := Superfici.materiale("vernice_gialla", "deposito")
-	var muro := Superfici.materiale("lamiere_rivettate", "deposito")
+	var muro := DepositoPremi.pelle("lamiere_rivettate")
 	var x0: float = VANO[0]
 	var z0: float = VANO[1]
 	var x1: float = VANO[2]

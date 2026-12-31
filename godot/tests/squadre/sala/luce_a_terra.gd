@@ -99,6 +99,7 @@ func _run() -> void:
 		tab[nome] = [_luce(PUNTI[nome])]
 	if "muore_ogni" in LuciSalaRegia:
 		LuciSalaRegia.muore_ogni = Vector2(0.02, 0.03)
+		LuciSalaRegia.muore_in = 0.1
 	for giro in 4:
 		p.teleport(Vector3(8.2, 0, -2.0), giro * PI / 2.0, 0.0)
 		await _passano(500)

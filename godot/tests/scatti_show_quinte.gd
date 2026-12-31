@@ -419,26 +419,6 @@ func _rubata() -> void:
 			return
 
 
-## Il riflesso che alza la mano, e poi che se ne va verso i costumi.
-func _riflesso() -> void:
-	var s := zona.camerini.specchio
-	s.accendi()
-	mondo(Vector3(-37.2, 0, 41.2), Vector3(-36.4, 1.45, 39.0))
-	disegna(false)
-	await fisica(200)
-	s._giacca.fase = GemellaGiacca.Fase.COPIA
-	s._giacca._corpo.visible = true
-	while s._giacca.fase != GemellaGiacca.Fase.MANO or s._giacca._t < 1.2:
-		await get_tree().physics_frame
-	disegna(true)
-	await scatto("riflesso_mano", 3)
-	disegna(false)
-	while s._giacca.fase != GemellaGiacca.Fase.VA or s._giacca._t < 1.6:
-		await get_tree().physics_frame
-	disegna(true)
-	await scatto("riflesso_va", 3)
-
-
 ## La quinta che sale, giù e a metà, dal pianerottolo.
 func _quinta() -> void:
 	zona.sipario.gia_aperto()
@@ -452,16 +432,8 @@ func _quinta() -> void:
 	await scatto("quinta_su", 4)
 
 
-## Lo specchio la seconda volta: il riflesso di spalle. E i nastri da vicino.
-func _spalle() -> void:
-	var s := zona.camerini.specchio
-	s.accendi()
-	mondo(Vector3(-37.2, 0, 41.2), Vector3(-36.4, 1.45, 39.0))
-	await fisica(200)
-	s._giacca.fase = GemellaGiacca.Fase.ANDATA
-	s._giacca.uscito()
-	await fisica(30)
-	await scatto("riflesso_spalle", 3)
+## I nastri da vicino.
+func _nastri() -> void:
 	mondo(Vector3(-34.6, 0, 43.2), Vector3(-34.9, 1.5, 44.2))
 	await fisica(60)
 	await scatto("nastri_vicino", 3)

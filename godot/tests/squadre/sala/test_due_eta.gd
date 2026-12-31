@@ -40,8 +40,8 @@ func _passano(n: int) -> void:
 
 
 func _metti(dove: Vector3, mira: Vector3) -> void:
-	p.teleport(dove, 0.0, 0.0)
-	p.look_at_point(mira)
+	var d := mira - (dove + Vector3.UP * p.stand_eye_height)
+	p.teleport(dove, atan2(-d.x, -d.z), atan2(d.y, Vector2(d.x, d.z).length()))
 
 
 ## La sala da sola (senza gli interni e la risalita), nuova o da un salvataggio.
@@ -187,8 +187,9 @@ func _run() -> void:
 	var l := _lampade()
 	check(l[0] == 29 and l[1] == 20, "i 29 tubi e le 20 rosse sono accesi (%d e %d)" % [l[0], l[1]])
 	check(_vetri_accesi() == [29, 20], "e i loro vetri (%s)" % str(_vetri_accesi()))
-	check(LuciSalaRegia.muore_ogni == Vector2(2.0, 5.0), "muore una lampada ogni 2-5 secondi")
+	check(LuciSalaRegia.muore_ogni == Vector2(2.0, 5.0) and LuciSalaRegia.muore_in == 1.8, "muore una lampada ogni 2-5 secondi, e ci mette 1,8")
 	LuciSalaRegia.muore_ogni = Vector2(0.15, 0.3)      # (qui più in fretta: la passeggiata dura 40 secondi)
+	LuciSalaRegia.muore_in = 0.4
 	var m := _muri()
 	check(m.x == 0 and m.y > 50, "i muri hanno i materiali di sempre (%d superfici nuove su %d)" % [m.x, m.y])
 	check(_nave() != null and not _nave().visible and not _nave().can_process(), "non piove, e i teli non pendono")
@@ -217,13 +218,21 @@ func _run() -> void:
 	var morti: Array[int] = []      # (il fotogramma in cui ognuna comincia a morire)
 	var morte_viste := []
 	var passo := 0
+	var energia := {}
+	var muoiono := {}
 	var guarda_le_lampade := func(adesso: int) -> void:
 		for n: Light3D in vive.keys():
+			var ora := n.light_energy if n.visible else 0.0
 			if _regia_luci().morta(n):
-				vive.erase(n)
-				morti.append(adesso)
-				if Vista.vede_scatola(AABB(n.global_position - Vector3.ONE * 0.3, Vector3.ONE * 0.6), null, 0.0):
+				if not muoiono.has(n):
+					muoiono[n] = true
+					morti.append(adesso)
+				# (né all'inizio né a metà: si abbassa solo finché non la guardi)
+				if ora < float(energia.get(n, 0.0)) - 0.0001 and Vista.vede_scatola(AABB(n.global_position - Vector3.ONE * 0.3, Vector3.ONE * 0.6), null, 0.0, false):
 					morte_viste.append(String(n.name))
+				if not n.visible:
+					vive.erase(n)
+			energia[n] = ora
 	for i in range(1, STRADA.size()):
 		var da: Vector3 = STRADA[i - 1][0]
 		var a: Vector3 = STRADA[i][0]
@@ -258,7 +267,9 @@ func _run() -> void:
 	var barche := _barche().multimesh.visible_instance_count
 	check(_regola()._scambi.is_empty() and barche > 5, "e i fogli della piscina sono barche (%d; ne mancano %d)" % [barche, _regola()._scambi.size()])
 	# (e se ne restava qualcuna, un'occhiata attorno)
-	for f in 240:
+	for f in 960:
+		if vive.size() <= 9 and f >= 240:
+			break
 		passo += 1
 		guarda_le_lampade.call(passo)
 		p.set_look(TAU * f / 240.0, 0.0)

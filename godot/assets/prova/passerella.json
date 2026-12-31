@@ -249,8 +249,7 @@
   },
   "Interni/Meccanismi/Saracinesca": {
    "latched": true,
-   "open": 1.0,
-   "fase": 0.0
+   "open": 1.0
   },
   "Interni/Pastello_bianco_otto": {
    "stato": 0.0,
@@ -260,8 +259,7 @@
    "fatti": []
   },
   "Interni/PortaStagnaOvest": {
-   "aperta": false,
-   "mare": false
+   "aperta": false
   },
   "Interni/PorteMare": {
    "stato": 0.0,
