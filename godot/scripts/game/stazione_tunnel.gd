@@ -341,9 +341,9 @@ func _colli() -> void:
 	_luce_collo = OmniLight3D.new()
 	_luce_collo.name = "LuceCollo"
 	_luce_collo.light_color = Color(1.0, 0.80, 0.55)
-	_luce_collo.light_energy = 1.2
-	_luce_collo.omni_range = 3.5
-	_luce_collo.set_meta(&"risveglio_ignora", true)
+	# (la si vede solo da fuori, inseguiti: accende la bocca e i gradini dove si sale. Dentro è già morta)
+	_luce_collo.light_energy = 2.2
+	_luce_collo.omni_range = 5.0
 	_luce_collo.shadow_enabled = false
 	_luce_collo.light_volumetric_fog_energy = 0.25
 	add_child(_luce_collo)
@@ -901,8 +901,10 @@ func _segnaposti() -> void:
 	z.quota = Y
 	z.aria = 0.10
 	z.alone = 0.2
+	# (la campana e i due colli, fino al muro del tunnel e non oltre: di là l'aria è la sua, e l'inseguimento resta com'era)
 	for q: AABB in [AABB(Vector3(MX - FONDA - 0.2, Y - 0.4, CZ - LUNGA - 0.2), Vector3(FONDA + 0.5, CIMA + 0.6, LUNGA * 2.0 + 0.4)),
-			AABB(Vector3(MX, Y - 0.4, 54.2), Vector3(5.0, 2.8, 12.6))]:
+			AABB(Vector3(MX, Y - 0.4, ENTRA_Z.x - 0.1), Vector3(2.1, 2.8, ENTRA_Z.y - ENTRA_Z.x + 0.2)),
+			AABB(Vector3(MX, Y - 0.4, ESCE_Z.x - 0.1), Vector3(4.1, 2.8, ESCE_Z.y - ESCE_Z.x + 0.2))]:
 		var cs := CollisionShape3D.new()
 		var b := BoxShape3D.new()
 		b.size = q.size
