@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCENA: deposito pronta in 96 s
+SCATTO 01_arrivo  occhi (-25.2, -3.0, 28.8)  disegni 72 + 184 ombre (totale 257)  triangoli 380 k + 371 k ombre (totale 751 k)  luci 12, con ombra 4  151 s
+SCATTO 02_canyon  occhi (-26.1, -3.0, 27.4)  disegni 46 + 147 ombre (totale 194)  triangoli 356 k + 330 k ombre (totale 687 k)  luci 12, con ombra 4  160 s
+SCATTO 03_svolta  occhi (-25.9, -3.0, 26.0)  disegni 199 + 243 ombre (totale 443)  triangoli 431 k + 468 k ombre (totale 899 k)  luci 12, con ombra 4  187 s
+SCATTO 04_canyon_c  occhi (-28.8, -3.0, 26.4)  disegni 24 + 193 ombre (totale 218)  triangoli 394 k + 492 k ombre (totale 886 k)  luci 12, con ombra 4  197 s
+SCATTO 05_entrata  occhi (-29.6, -3.0, 29.1)  disegni 187 + 230 ombre (totale 418)  triangoli 421 k + 478 k ombre (totale 900 k)  luci 12, con ombra 4  208 s
+SCATTO 06_sala  occhi (-30.6, -3.0, 29.3)  disegni 194 + 457 ombre (totale 652)  triangoli 422 k + 791 k ombre (totale 1213 k)  luci 13, con ombra 5  224 s
+SCATTO 07_fronte  occhi (-34.6, -3.0, 28.8)  disegni 143 + 299 ombre (totale 443)  triangoli 383 k + 616 k ombre (totale 1000 k)  luci 13, con ombra 5  232 s
+SCATTO 08_covo  occhi (-37.6, -3.0, 26.4)  disegni 51 + 95 ombre (totale 147)  triangoli 180 k + 390 k ombre (totale 571 k)  luci 13, con ombra 5  240 s
+SCATTO 09_tessere  occhi (-40.9, -3.0, 26.4)  disegni 11 + 0 ombre (totale 12)  triangoli 174 k + 0 k ombre (totale 174 k)  luci 12, con ombra 4  245 s
+SCATTO 10_nord  occhi (-36.1, -3.0, 21.4)  disegni 108 + 245 ombre (totale 354)  triangoli 400 k + 475 k ombre (totale 876 k)  luci 12, con ombra 4  257 s
+SCATTO 11_canyon_nord  occhi (-30.0, -3.0, 21.5)  disegni 67 + 174 ombre (totale 242)  triangoli 187 k + 385 k ombre (totale 572 k)  luci 12, con ombra 4  262 s
+SCATTO 12_montacarichi  occhi (-23.6, -3.0, 23.2)  disegni 22 + 60 ombre (totale 83)  triangoli 171 k + 266 k ombre (totale 438 k)  luci 12, con ombra 4  268 s
+SCATTO 13_buio_nord  occhi (-36.1, -3.0, 21.4)  disegni 108 + 41 ombre (totale 150)  triangoli 400 k + 63 k ombre (totale 464 k)  luci 4, con ombra 1  273 s
+VICINO NeonNord, 277 s
+VICINO RossaCanyon, 281 s
+VICINO LampadaStorta, 285 s
+VICINO Pacco, 297 s
+VICINO Coperta, 302 s
+SCENA: finito
+SI CHIUDE

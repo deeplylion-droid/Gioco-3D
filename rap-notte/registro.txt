@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTI RAPIDE: pronti in 162 s
+PESO nero         visibile 134 disegni 655k, ombre 0 disegni 0k, luci 1, con ombra 0  2037 ms
+PESO not_1        visibile 155 disegni 798k, ombre 0 disegni 0k, luci 8, con ombra 0  1742 ms
+PESO not_2        visibile 79 disegni 451k, ombre 0 disegni 0k, luci 8, con ombra 0  1812 ms
+PESO giro_2       visibile 217 disegni 1094k, ombre 0 disegni 0k, luci 9, con ombra 0  1879 ms
+PESO giro_7       visibile 158 disegni 882k, ombre 0 disegni 0k, luci 8, con ombra 0  1704 ms
+PESO giro_14      visibile 69 disegni 485k, ombre 0 disegni 0k, luci 8, con ombra 0  1492 ms
+PESO giro_19      visibile 100 disegni 671k, ombre 71 disegni 675k, luci 18, con ombra 1  2496 ms
+PESO giro_22_p    visibile 25 disegni 184k, ombre 0 disegni 0k, luci 18, con ombra 1  1956 ms
+PESO giro_24      visibile 30 disegni 103k, ombre 0 disegni 0k, luci 15, con ombra 0  1004 ms
+PESO nastro_a     visibile 138 disegni 653k, ombre 0 disegni 0k, luci 16, con ombra 0  1284 ms
+PESO nastro_b     visibile 52 disegni 111k, ombre 0 disegni 0k, luci 9, con ombra 0  1021 ms
+PESO terr_giu     visibile 230 disegni 1167k, ombre 0 disegni 0k, luci 9, con ombra 0  1761 ms
+PESO terr_giu_p   visibile 247 disegni 1239k, ombre 0 disegni 0k, luci 11, con ombra 1  1988 ms
+PESO balcone      visibile 217 disegni 1175k, ombre 0 disegni 0k, luci 9, con ombra 0  1758 ms
+PESO balcone_p    visibile 234 disegni 1248k, ombre 0 disegni 0k, luci 11, con ombra 1  1865 ms
+PESO terr_porta   visibile 49 disegni 97k, ombre 0 disegni 0k, luci 9, con ombra 0  1146 ms
+PESO not_0        visibile 164 disegni 798k, ombre 0 disegni 0k, luci 6, con ombra 1  1628 ms
+PESO lap          visibile 225 disegni 1088k, ombre 0 disegni 0k, luci 8, con ombra 0  1521 ms
+PESO giro_12      visibile 68 disegni 485k, ombre 0 disegni 0k, luci 8, con ombra 0  1487 ms
+PESO giro_13      visibile 67 disegni 485k, ombre 0 disegni 0k, luci 8, con ombra 0  1490 ms
+PESO giro_14b     visibile 69 disegni 485k, ombre 0 disegni 0k, luci 8, con ombra 0  1483 ms
+PESO giro_15      visibile 69 disegni 485k, ombre 0 disegni 0k, luci 8, con ombra 0  1473 ms
+PESO giro_19      visibile 100 disegni 671k, ombre 0 disegni 0k, luci 17, con ombra 0  1719 ms
+PESO giro_30      visibile 122 disegni 490k, ombre 0 disegni 0k, luci 8, con ombra 0  1238 ms
+PESO balcone_p2   visibile 238 disegni 1229k, ombre 0 disegni 0k, luci 11, con ombra 1  1882 ms
+PESO terr         visibile 49 disegni 97k, ombre 0 disegni 0k, luci 9, con ombra 0  1149 ms
+PESO terr_su      visibile 174 disegni 833k, ombre 0 disegni 0k, luci 9, con ombra 0  1318 ms
+PESO bello_b      visibile 81 disegni 470k, ombre 0 disegni 0k, luci 14, con ombra 1  1399 ms
+PESO corri        visibile 70 disegni 401k, ombre 0 disegni 0k, luci 8, con ombra 0  1465 ms
+PESO corri_b      visibile 70 disegni 401k, ombre 0 disegni 0k, luci 8, con ombra 0  1498 ms
+SCATTI RAPIDE: finito
+Killed
