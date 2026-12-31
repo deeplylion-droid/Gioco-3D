@@ -3,6 +3,7 @@ extends Node3D
 ## corridoio nuovo sono spente, tutte: la conchiglia, gli oblò, il neon in fondo, il freddo dalla porta e le sue tre rosse. Al loro posto ci
 ## sono le otto rosse di allora, con le energie e le portate di allora. Quando ti rialzi e lui se n'è andato calano, e insieme sale la
 ## luce del corridoio nuovo, senza salto; poi si tolgono. Restano appesi, spenti, i due corpi lampada che nella scena si vedono.
+## Anche la nebbia bassa e il vapore del corridoio nuovo (AriaCorridoio, di LookInterni) arrivano solo dopo.
 ## La accende e la guida [RisveglioSqualo]; dal passaggio in poi va da sola, anche a scena finita. Le coordinate sono quelle degli interni.
 
 const ROSSA := preload("res://addons/grafica/luce_emergenza.gd")
@@ -30,6 +31,9 @@ var _spente: Array = []      # le lampade del corridoio nuovo: [nodo, era visibi
 var _porta: Light3D
 var _porta_piena := 0.0
 var _neon: Array = []        # [il neon, le sue energie, le sue emissioni, la sua modalità]
+var _aria: Node3D
+var _fumo: ShaderMaterial    # la nebbia a terra, e quanto è densa di suo
+var _denso := 0.0
 var _livello := 1.0
 var _t := -1.0               # da quanto è cominciato il passaggio; -1: non è cominciato
 
@@ -82,6 +86,8 @@ func accendi() -> void:
 		for o in r.find_children("*", "OmniLight3D", false, false):
 			(o as OmniLight3D).omni_attenuation = 1.8
 			(o as OmniLight3D).light_specular = 0.5
+			# (quelle in fondo, a più di dieci metri da chi guarda, fanno luce ma non ombra: nel passaggio ci sono anche le lampade nuove)
+			KitInterni.ombra_da_vicino(o as OmniLight3D)
 		_rosse.append(r)
 	for n in _interni.find_children("*", "Node3D", true, false):
 		if n in _rosse or not _del_corridoio(n as Node3D):
@@ -97,6 +103,16 @@ func accendi() -> void:
 	if _porta:
 		_porta_piena = _porta.light_energy
 		_porta.visible = false
+	_aria = _interni.find_child("AriaCorridoio", true, false) as Node3D
+	if _aria:
+		_aria.visible = false
+		for f in _aria.find_children("*", "FogVolume", true, false):
+			_fumo = (f as FogVolume).material as ShaderMaterial
+		if _fumo:
+			var d: Variant = _fumo.get_shader_parameter(&"densita")
+			if d == null:
+				d = RenderingServer.shader_get_parameter_default(_fumo.shader.get_rid(), &"densita")
+			_denso = float(d) if d != null else 0.0     # (senza schermo il valore di serie non si legge, e non serve)
 
 
 ## Le lampade che sanno farsi più deboli, nel corridoio (le stanze accanto restano accese: da lì non si vedono).
@@ -125,6 +141,8 @@ func passa() -> void:
 			(s[0] as Node3D).visible = s[1]
 	if is_instance_valid(_porta):
 		_porta.visible = true
+	if is_instance_valid(_aria):
+		_aria.visible = true
 	for n in _neon:
 		if is_instance_valid(n[0]):
 			n[0].set(&"modalita", Neon.Modalita.STABILE)
@@ -160,6 +178,8 @@ func _aggiorna() -> void:
 			s[0].set(&"fattore", k)
 	if is_instance_valid(_porta):
 		_porta.light_energy = _porta_piena * k
+	if _fumo and _denso > 0.0:
+		_fumo.set_shader_parameter(&"densita", _denso * k)
 	_neon_a(k)
 
 
@@ -194,6 +214,12 @@ func basta() -> void:
 		_porta.visible = true
 		_porta.light_energy = _porta_piena
 	_porta = null
+	if is_instance_valid(_aria):
+		_aria.visible = true
+	_aria = null
+	if _fumo and _denso > 0.0:
+		_fumo.set_shader_parameter(&"densita", _denso)
+	_fumo = null
 	_neon_a(1.0)
 	for n in _neon:
 		if is_instance_valid(n[0]):
