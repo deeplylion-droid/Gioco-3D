@@ -1,0 +1,48 @@
+[
+ {
+  "nome": "Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo",
+  "id": "40ba060c6c",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 13.8,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "SCRIPT ERROR: Parse Error: Assigned value for constant \"M\" isn't a constant expression.",
+   "FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? [\"res://scripts/game/sala_inseguimento.gd\", \"res://scripts/serpentone/serpentone.gd\", \"res://scripts/game/sala_sottomarino.gd\"])"
+  ]
+ },
+ {
+  "nome": "Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)",
+  "id": "b8b1616a9e",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 13.2,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "SCRIPT ERROR: Parse Error: Assigned value for constant \"M\" isn't a constant expression.",
+   "FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? [\"res://scripts/game/sala_inseguimento.gd\", \"res://scripts/serpentone/serpentone.gd\", \"res://scripts/game/sala_sottomarino.gd\"])"
+  ]
+ },
+ {
+  "nome": "I file che leggono i campioni del riscaldamento si chiedono tutti prima ai thread",
+  "id": "acd3c44a81",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 4.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Script e scene chiesti insieme ai thread non si fermano a vicenda (12 thread nel pool)",
+  "id": "c3a795f292",
+  "da": "godot/tests/squadre/tecnica/test_script_nei_thread.gd",
+  "secondi": 3.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

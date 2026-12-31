@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Dal titolo alla sala: «Nuova partita» premuta subito, spot saltato
+  ok  lo spot è partito
+  ok  saltato lo spot, si apre la schermata di caricamento
+SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+          at: GDScript::reload (res://scripts/risalita/risalita_gioco.gd:58)
+          GDScript backtrace (most recent call first):
+              [0] _lavora (res://scripts/game/compila_script.gd:85)
+ERROR: Failed to load script "res://scripts/risalita/risalita_gioco.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _lavora (res://scripts/game/compila_script.gd:85)
+  ok  la sala e gli shader sono pronti
+  ok  mentre i thread leggevano, il principale non ha letto niente da solo
+
+  ok  nel pool non si è compilato nessuno script (settima regola) []
+  ok  si entra in sala
+  FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+  ok  poi le zone lontane si compilano da sole (2.2 s, fotogramma più lungo 17 ms)
+  ok  e intanto il principale non ha letto né script né scene da solo
+
+  ok  né li ha compilati il pool []
+RISULTATO: 9 controlli ok, 1 falliti
+SI CHIUDE
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

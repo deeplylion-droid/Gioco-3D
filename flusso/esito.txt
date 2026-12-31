@@ -1,0 +1,14 @@
+flusso: esce 1 in 34 s
+   ::group::ROSSO    14 s  Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo
+   SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+   FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+   SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+   FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+   ::group::ROSSO    13 s  Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)
+   SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+   FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+   SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+   FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+   TEST: 2 verdi, 2 rossi, 0.6 minuti
+   ROSSO Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo
+   ROSSO Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)

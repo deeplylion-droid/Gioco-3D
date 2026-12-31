@@ -1,0 +1,22 @@
+script: esce 1 in 18 s
+   SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+   CHECK: script non valido: res://scripts/risalita/risalita_gioco.gd
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "parete" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "lui" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "covo" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Could not resolve class "res://tests/tecnici/scatti_deposito.gd".
+   CHECK: script non valido: res://tests/collaudo/scatti_argano.gd
+   SCRIPT ERROR: Parse Error: Could not resolve class "res://tests/tecnici/scatti_deposito.gd".
+   CHECK: script non valido: res://tests/collaudo/scatti_conta_deposito.gd
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "g" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "sp" variable because the value doesn't have a set type.
+   CHECK: script non valido: res://tests/squadre/show_quinte/test_giro_show.gd
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "sala" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "w" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "qv" variable because the value doesn't have a set type.
+   CHECK: script non valido: res://tests/squadre/tecnici/test_deposito.gd
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "w" variable because the value doesn't have a set type.
+   SCRIPT ERROR: Parse Error: Cannot infer the type of "io" variable because the value doesn't have a set type.
+   CHECK: script non valido: res://tests/tecnici/scatti_deposito.gd
+   CHECK: script non valido: res://tests/strada_passi.gd
+   CHECK: 7 errori

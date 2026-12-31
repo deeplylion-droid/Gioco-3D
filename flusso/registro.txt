@@ -1,0 +1,109 @@
+::group::ROSSO    14 s  Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Dal titolo alla sala: «Nuova partita» premuta subito, spot saltato
+ERROR: Unrecognized binary resource file: 'res://audio/giocatore/fibbia_03.ogg'.
+   at: open (core/io/resource_format_binary.cpp:943)
+  ok  lo spot è partito
+  ok  saltato lo spot, si apre la schermata di caricamento
+SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+          at: GDScript::reload (res://scripts/risalita/risalita_gioco.gd:58)
+          GDScript backtrace (most recent call first):
+              [0] _lavora (res://scripts/game/compila_script.gd:85)
+ERROR: Failed to load script "res://scripts/risalita/risalita_gioco.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _lavora (res://scripts/game/compila_script.gd:85)
+  ok  la sala e gli shader sono pronti
+  ok  mentre i thread leggevano, il principale non ha letto niente da solo
+
+  ok  nel pool non si è compilato nessuno script (settima regola) []
+  ok  si entra in sala
+  FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+  ok  poi le zone lontane si compilano da sole (2.3 s, fotogramma più lungo 15 ms)
+  ok  e intanto il principale non ha letto né script né scene da solo
+
+  ok  né li ha compilati il pool []
+RISULTATO: 9 controlli ok, 1 falliti
+SI CHIUDE
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente : codice d'uscita 1 (tools/ci/elenco/tecnica.toml)
+    SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+    FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+::group::ROSSO    13 s  Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Dal titolo alla sala: «Nuova partita» premuta subito, spot saltato
+  ok  lo spot è partito
+  ok  saltato lo spot, si apre la schermata di caricamento
+SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+          at: GDScript::reload (res://scripts/risalita/risalita_gioco.gd:58)
+          GDScript backtrace (most recent call first):
+              [0] _lavora (res://scripts/game/compila_script.gd:85)
+ERROR: Failed to load script "res://scripts/risalita/risalita_gioco.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _lavora (res://scripts/game/compila_script.gd:85)
+  ok  la sala e gli shader sono pronti
+  ok  mentre i thread leggevano, il principale non ha letto niente da solo
+
+  ok  nel pool non si è compilato nessuno script (settima regola) []
+  ok  si entra in sala
+  FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+  ok  poi le zone lontane si compilano da sole (2.2 s, fotogramma più lungo 17 ms)
+  ok  e intanto il principale non ha letto né script né scene da solo
+
+  ok  né li ha compilati il pool []
+RISULTATO: 9 controlli ok, 1 falliti
+SI CHIUDE
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca): codice d'uscita 1 (tools/ci/elenco/tecnica.toml)
+    SCRIPT ERROR: Parse Error: Assigned value for constant "M" isn't a constant expression.
+    FALLITO la sala non ha compilato le zone lontane prima di entrare (chi le nomina? ["res://scripts/game/sala_inseguimento.gd", "res://scripts/serpentone/serpentone.gd", "res://scripts/game/sala_sottomarino.gd"])
+::group::verde     4 s  I file che leggono i campioni del riscaldamento si chiedono tutti prima ai thread
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd --campioni
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+I file dei campioni si sanno tutti prima
+  ok  le funzioni dei campioni non leggono altro (se no va aggiunto a RiscaldamentoShader.ALTRI)
+
+RISULTATO: 1 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     3 s  Script e scene chiesti insieme ai thread non si fermano a vicenda (12 thread nel pool)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_script_nei_thread.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+12 thread nel pool, due caricamenti insieme: sì
+  ok  una scena e lo script che la precarica, chiesti insieme: arrivano (0.2 s)
+  ok  uno script che precarica 200 scene con uno script: arrivano (0.1 s)
+RISULTATO: 2 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+TEST: 2 verdi, 2 rossi, 0.6 minuti
+  ROSSO Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo
+  ROSSO Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)
