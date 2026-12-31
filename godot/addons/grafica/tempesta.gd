@@ -84,7 +84,7 @@ func _process(_delta: float) -> void:
 			cielo = env.sky.sky_material
 	var t: TempestaNave = RegiaLuce.tempesta
 	intensita = t.intensita
-	var chiara := energia_luna * lerpf(luna_ferma, 1.0, t.respiro) if RegiaLuce.attiva else 0.0
+	var chiara := energia_luna * lerpf(luna_ferma, 1.0, t.respiro)
 	var luna_da := t.luna
 	var tinta := colore_luna
 	if not _luna_di_scena.is_empty() and Engine.get_process_frames() - int(_luna_di_scena[3]) <= 2:
@@ -100,7 +100,7 @@ func _process(_delta: float) -> void:
 	var si := chiara + del_lampo > 0.003
 	if luce.visible != si:
 		luce.visible = si
-	_imposta_parametri(intensita + (0.10 * t.respiro if energia_luna > 0.0 and RegiaLuce.attiva else 0.0), t.fulmine, t.direzione, t.seme)
+	_imposta_parametri(intensita + (0.10 * t.respiro if energia_luna > 0.0 else 0.0), t.fulmine, t.direzione, t.seme)
 
 
 ## Fa partire subito un lampo. "forza" scala l'intensità (es. 1.5 per un colpo vicino).

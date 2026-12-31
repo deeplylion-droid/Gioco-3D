@@ -823,6 +823,18 @@
 "res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_orm.jpg",
 "5c89bdc5ebab6af5ac235acec61fa72e"
 ],
+"res://assets/ambienti_interni/texture/meshy_asciugamano_2_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_asciugamano_0.jpg",
+"0f26d76cec223c2834ef065e01a6259e"
+],
+"res://assets/ambienti_interni/texture/meshy_asciugamano_2_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_asciugamano_1.jpg",
+"12546d31ba1406d618d981713e398814"
+],
+"res://assets/ambienti_interni/texture/meshy_asciugamano_2_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_asciugamano_2.jpg",
+"94090901bc80124f17658f00068cebc3"
+],
 "res://assets/ambienti_interni/texture/meshy_braccioli_stanzino_0.jpg": [
 "res://assets/ambienti_interni/texture/meshy_braccioli_0.jpg",
 "0ee9d4da65c08634f33040efa3846ccd"
