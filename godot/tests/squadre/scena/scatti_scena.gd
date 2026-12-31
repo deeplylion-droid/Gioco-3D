@@ -92,7 +92,7 @@ const VICINI := {
 			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9],
 			[Vector3(-36.45, 2.80, 42.0), Vector3(0.7, -0.15, 0.7), 0.8], [Vector3(-40.7, 1.2, 47.3), Vector3(1.0, 0.45, -0.7), 1.5],
 			[Vector3(-37.9, 0.85, 39.2), Vector3(0.35, 0.8, 1.0), 1.1],
-			[Vector3(-39.85, 1.22, 41.6), Vector3(1.0, 0.45, 0.12), 1.25], [Vector3(-39.93, 1.10, 41.77), Vector3(1.0, 0.45, -0.15), 0.62]],
+			[Vector3(-39.85, 1.22, 41.6), Vector3(1.0, 0.45, 0.12), 1.25], [Vector3(-39.9, 1.20, 41.5), Vector3(1.0, 0.40, -0.1), 0.85]],
 	"teatro": [["NylonDavanti", Vector3(0.3, 0.6, -1.0), 2.3], ["NylonDietro", Vector3(-0.4, 0.5, 1.0), 2.0], ["NylonDietro", Vector3(1.0, 0.25, -0.35), 2.0],
 			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(0.5, -0.2, -1.0), 0.8],
 			[Vector3(-53.757, 0.97, 22.505), Vector3(0.6, 0.45, 1.0), 1.0], [Vector3(-53.48, 0.45, 33.55), Vector3(0.9, 0.25, -0.6), 1.1],
@@ -115,13 +115,19 @@ func _occhio_di_confronto() -> void:
 	var suo := (load("res://assets/models/medusa/medusa.glb") as PackedScene).instantiate()
 	var mi := MeshInstance3D.new()
 	mi.name = "OcchioDiLei"
-	mi.mesh = (suo.find_child("Medusa_Occhio", true, false) as MeshInstance3D).mesh
+	# (senza lo scheletro la sua mesh non si disegna: gli stessi vertici e lo stesso disegno, in una mesh ferma)
+	var pezzi := (suo.find_child("Medusa_Occhio", true, false) as MeshInstance3D).mesh.surface_get_arrays(0)
+	for k in [Mesh.ARRAY_TANGENT, Mesh.ARRAY_BONES, Mesh.ARRAY_WEIGHTS]:
+		pezzi[k] = null
+	var ferma := ArrayMesh.new()
+	ferma.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, pezzi)
+	mi.mesh = ferma
 	mi.material_override = load(OcchiRicambio.SUO)
 	suo.free()
 	(zona.find_child("OcchiRicambio", true, false) as Node3D).add_child(mi)
 	# (nel modello il centro del bulbo sta in (-0,006, 3,930, 0,114), il raggio è 0,2677 e guarda verso +Z)
 	var b := Basis(Vector3.RIGHT, -atan2(0.42, 1.0)).scaled(Vector3.ONE * OcchiRicambio.RAGGIO / 0.2677)
-	mi.transform = Transform3D(b, Vector3(0, 0.47, -0.05)) * Transform3D(Basis(), Vector3(0.0059, -3.9302, -0.1137))
+	mi.transform = Transform3D(b, Vector3(0.17, 0.46, -0.02)) * Transform3D(Basis(), Vector3(0.0059, -3.9302, -0.1137))
 
 
 func _vicini(nome: String) -> void:

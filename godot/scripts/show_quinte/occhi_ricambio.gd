@@ -75,7 +75,7 @@ static func _vinile() -> ShaderMaterial:
 ## Una palla in [param c] che guarda verso [param v]: gli anelli sono attorno allo sguardo, fitti davanti dove c'è il disegno.
 static func _bulbo(st: SurfaceTool, c: Vector3, v: Vector3) -> void:
 	const SPICCHI := 36
-	const ANELLI := [0, 5, 10, 15, 20, 25, 30, 35, 40, 50, 65, 80, 95, 110, 125, 140, 155, 168, 180]
+	const ANELLI := [0, 5, 10, 15, 20, 25, 30, 35, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 130, 140, 150, 160, 170, 180]
 	var destra := Vector3.UP.cross(v).normalized()
 	var su := v.cross(destra)
 	for i in ANELLI.size() - 1:
