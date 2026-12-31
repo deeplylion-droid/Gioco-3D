@@ -11,11 +11,15 @@
 	"res://addons/grafica/lente/alone_di_lei.gdshader",
 	"res://addons/grafica/lente/sporco_lente.png",
 	"res://addons/superfici/cera.gdshader",
+	"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
+	"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+	"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
 	"res://assets/ambiente/sala/sala_interattivi_acciaio_inox_col.jpg",
 	"res://assets/ambiente/sala/sala_interattivi_acciaio_inox_nrm.jpg",
 	"res://assets/ambiente/sala/sala_interattivi_acciaio_inox_orm.jpg",
 	"res://assets/ambiente/torre/torre_scivoli_vetroresina_nrm.jpg",
 	"res://assets/ambiente/torre/torre_scivoli_vetroresina_orm.jpg",
+	"res://assets/ambienti_interni/shader_tex/rumore.png",
 	"res://assets/ambienti_interni/texture/cartellone_medusa_infermeria.png",
 	"res://assets/ambienti_interni/texture/lamiera_grata_col.jpg",
 	"res://assets/ambienti_interni/texture/lamiera_grata_met-lamiera_grata_rgh.jpg",
@@ -507,5 +511,6 @@
 	"res://shaders/pozze/pozze_parete.gdshader",
 	"res://shaders/pozze/pozze_velo.gdshader",
 	"res://shaders/pozze/sotto_fascio.gdshader",
-	"res://shaders/pozze/sotto_griglia.gdshader"
+	"res://shaders/pozze/sotto_griglia.gdshader",
+	"res://shaders/scena/bagnato.gdshader"
 ]
