@@ -164,7 +164,7 @@ func _corridoio() -> void:
 			l.append(x)
 			_lampade.append(l)
 	# si entra col rosso della scala di servizio, di fronte alla porta; in fondo, prima del camerino, il neon che chiama
-	PezziShow.rossa(self, "RossaVestibolo", Vector3(PORTA_ARTISTI_X - 0.55, 2.25, v.end.y), Vector3.FORWARD, 3.6, 5.4)
+	PezziShow.rossa(self, "RossaVestibolo", Vector3(PORTA_ARTISTI_X - 0.55, 2.25, v.end.y), Vector3.FORWARD, 5.0, 5.8)
 	PezziShow.neon(self, "NeonCorridoio", Vector3(c.position.x + 1.25, ALTO_CORR, c.get_center().y), PI * 0.5)
 	_pioggia = SuoniShow.continuo(self, "pioggia_scafo_loop")
 	_applauso = SuoniShow.continuo(self, "applauso_loop")
@@ -287,7 +287,7 @@ func _camerino() -> void:
 	# appesa resta una sagoma
 	PezziShow.rossa(stanza, "RossaCamerino", Vector3(r.position.x, 0.52, 41.6), Vector3.RIGHT, 3.4, 6.5)
 	# una lampadina davanti ai costumi, appesa alla trave: è lì che si passa
-	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 2.8, 3.8, 0.837)
+	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 3.8, 4.2, 0.837)
 	# i costumi che nascondono il vano
 	var c := CostumiAppesi.new()
 	c.name = "CostumiCamerino"
@@ -470,7 +470,7 @@ func _guardaroba() -> void:
 		costumi.append(c)
 	# una sola viva, dove si entra: se ne vedono due file, e dal camerino la luce passa fra i nastri. Le altre sono sagome contro la rossa in
 	# fondo, di fianco al vano della tana
-	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 3.6, 4.0, 0.375, true)
+	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 4.2, 4.0, 0.375, true)
 	PezziShow.rossa(self, "RossaForesta", Vector3(r.position.x, 2.35, 46.05), Vector3.RIGHT, 3.4, 6.5, 1.6)
 
 
@@ -562,8 +562,8 @@ func _tana() -> void:
 	# la tana ha la sua lampadina, stretta sui lettini; dietro la rete una rossa, e la macchina del sole in sagoma. E una sopra il vano della
 	# platea: da lontano è un puntino, e dice dove si va
 	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 7.0, 5.4, 0.455, true)
-	PezziShow.rossa(self, "RossaCabina", Vector3(b.position.x, 2.15, 47.4), Vector3.RIGHT, 2.4, 4.2)
-	PezziShow.rossa(self, "RossaPlatea", Vector3(-46.9, 2.48, 45.8), Vector3.BACK, 2.6, 4.2)
+	PezziShow.rossa(self, "RossaCabina", Vector3(b.position.x, 2.15, 47.4), Vector3.RIGHT, 3.4, 4.6)
+	PezziShow.rossa(self, "RossaPlatea", Vector3(-46.9, 2.48, 45.8), Vector3.BACK, 3.8, 4.8)
 
 
 ## Gli spilli del cartamodello (m, dal centro del foglio; li stampa assets_src/show_quinte/cartamodello.py).

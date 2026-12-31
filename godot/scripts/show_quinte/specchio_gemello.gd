@@ -84,7 +84,7 @@ func prepara(c: CameriniShow, stanza: Node3D, costumi: CostumiAppesi) -> void:
 
 
 ## L'energia delle due lampade che fanno la luce dello specchio, e quanta ce n'è prima che si prema il bottone.
-const LUCE := 1.7
+const LUCE := 2.3
 const A_RIPOSO := 0.45
 
 
