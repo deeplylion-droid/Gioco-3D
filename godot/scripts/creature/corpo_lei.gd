@@ -40,7 +40,8 @@ const CAPELLI: Array[StringName] = [&"capelli_x", &"capelli_y", &"capelli_z"]
 
 ## Quello che chiede il viso (VoltoLei): si somma allo stato.
 var volto := {&"pupilla": 1.0, &"vene": 0.0, &"sorriso": 0.0}
-## Quello che muovono i gesti (medusa_gesti.res): la palpebra (0 aperta, 1 chiusa) e l'occhio a mezzaluna.
+## Quello che muovono i gesti (medusa_gesti.res): la palpebra (0 aperta, 1 chiusa) e l'occhio a mezzaluna. Se la clip dopo non li muove
+## tornano a zero da soli: chi scivola sotto a occhio chiuso, quando riesce lo riapre.
 var palpebra_clip := 0.0:
 	set(v):
 		if v != palpebra_clip and is_instance_valid(_medusa):
@@ -55,6 +56,9 @@ var segue_umore := true
 const DI_UMORE := {CervelloLei.Umore.BAMBOLA: &"bambola", CervelloLei.Umore.CURIOSA: &"curiosa", CervelloLei.Umore.COMPAGNA: &"tenera",
 	CervelloLei.Umore.SOLA: &"tenera", CervelloLei.Umore.DELUSA: &"affamata", CervelloLei.Umore.CACCIATRICE: &"affamata"}
 
+var _ap: AnimationPlayer
+var _clip := ""
+var _clip_muove := {}         # palpebra_clip, sorriso_clip -> la clip di adesso li muove?
 var _campana: MeshInstance3D
 var _occhio: MeshInstance3D
 var _ora := {}
@@ -90,6 +94,7 @@ static func su(istanza: Node3D) -> CorpoLei:
 	c.name = "CorpoLei"
 	c._campana = corpo
 	c._occhio = istanza.find_child("Medusa_Occhio", true, false) as MeshInstance3D
+	c._ap = istanza.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	for nome in ["Medusa_Capelli", "Medusa_Ciocche"]:
 		var m := istanza.find_child(nome, true, false) as MeshInstance3D
 		var forme := CAPELLI.map(func(f: StringName) -> int: return m.find_blend_shape_by_name(f)) if m else []
@@ -161,6 +166,25 @@ func _process(delta: float) -> void:
 	_metti(&"sorriso", maxf(volto.sorriso, sorriso_clip))
 	if capelli_molli and not _chiome.is_empty():
 		_capelli(delta, viva)
+	if palpebra_clip > 0.0 or sorriso_clip > 0.0:
+		_riapri(delta)
+
+
+## La palpebra e il sorriso lasciati a metà da un gesto, se la clip che suona adesso non li muove.
+func _riapri(delta: float) -> void:
+	if _ap == null or not _ap.is_playing():
+		return
+	if _ap.current_animation != _clip:
+		_clip = _ap.current_animation
+		var a := _ap.get_animation(_clip)
+		_clip_muove = {&"palpebra_clip": false, &"sorriso_clip": false}
+		for i in a.get_track_count():
+			var cosa := a.track_get_path(i).get_concatenated_subnames()
+			if _clip_muove.has(cosa):
+				_clip_muove[cosa] = true
+	for cosa: StringName in _clip_muove:
+		if not _clip_muove[cosa]:
+			set(cosa, move_toward(float(get(cosa)), 0.0, delta / 0.3))
 
 
 ## I capelli: la testa parte e loro restano; si ferma e loro arrivano, passano e tornano (mezzo secondo).
