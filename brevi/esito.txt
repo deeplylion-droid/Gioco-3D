@@ -1,0 +1,8 @@
+brevi: esce 1 in 1285 s
+   ::group::ROSSO   600 s  Test del menu (titolo, caricamento, pausa)
+   ::group::ROSSO    19 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   TEST: 27 verdi, 2 rossi, 21.4 minuti
+   ROSSO Test del menu (titolo, caricamento, pausa)
+   ROSSO Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona

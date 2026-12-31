@@ -1,0 +1,151 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+GPU PROFILE (total 31.938ms): 
+	-Frame Begin: 0.03249999880791ms
+	-Prepare Render Frame: 0.09049999713898ms
+	-Cull 3D Scene: 0.01899999938905ms
+	-Setup 3D Scene: 0.07500000298023ms
+	-Render Depth Pre-Pass: 4.02199983596802ms
+	-Process Pre Opaque Compositor Effects: 0.01649999991059ms
+	-Setup Shadows: 0.02150000073016ms
+	-Pre Opaque Render: 0.01649999991059ms
+	-Update Volumetric Fog: 0.02250000089407ms
+	-Render Opaque Pass: 5.81899976730347ms
+	-Process Post Opaque Compositor Effects: 0.02549999952316ms
+	-Process Post Sky Compositor Effects: 0.01400000043213ms
+	-Sub-Surface Scattering: 1.23450005054474ms
+	-Merge Specular: 2.72250008583069ms
+	-Copy Depth Texture: 0.01649999991059ms
+	-Process Pre Transparent Compositor Effects: 0.02600000053644ms
+	-Render 3D Transparent Pass: 0.06949999928474ms
+	-Resolve: 0.02349999919534ms
+	-Process Post Transparent Compositor Effects: 0.01150000002235ms
+	-Tonemap: 0.78299999237061ms
+	-Cull 2D Lights: 0.05400000140071ms
+	-Cull CanvasItem Tree: 0.13150000572205ms
+	-Render CanvasItems: 0.17700000107288ms
+  ok   prima si vede dagli occhi del giocatore
+GPU PROFILE (total 19.825ms): 
+	-Frame Begin: 0.03360376717909ms
+	-Prepare Render Frame: 0.09466035411043ms
+	-Update Visibility Dependencies: 0.01192452997532ms
+	-Cull 3D Scene: 0.0252452706391ms
+	-Setup 3D Scene: 0.2755848326773ms
+	-Render Depth Pre-Pass: 2.25041515422317ms
+	-Process Pre Opaque Compositor Effects: 0.04379245920001ms
+	-Setup Shadows: 0.04299999183079ms
+	-Pre Opaque Render: 0.03986790944945ms
+	-Update Volumetric Fog: 0.03715091381433ms
+	-Render Opaque Pass: 2.09649096794848ms
+	-Process Post Opaque Compositor Effects: 0.04020752996769ms
+	-Process Post Sky Compositor Effects: 0.04467924136036ms
+	-Sub-Surface Scattering: 0.04658490756773ms
+	-Merge Specular: 0.1027358522955ms
+	-Copy Depth Texture: 0.05262261966489ms
+	-Process Pre Transparent Compositor Effects: 0.04218870738767ms
+	-Render 3D Transparent Pass: 0.12624523774633ms
+	-Resolve: 0.03816980235981ms
+	-Process Post Transparent Compositor Effects: 0.0279056576063ms
+	-Tonemap: 0.71732092803379ms
+	-Cull 2D Lights: 0.05011322363368ms
+	-Cull CanvasItem Tree: 0.25907548868431ms
+	-Render CanvasItems: 4.0459911418411ms
+	-Depth of Field: 6.91502063679245ms
+	-SMAA: 1.68656705460458ms
+GPU PROFILE (total 19.825ms): 
+	-Frame Begin: 0.03299999554952ms
+	-Prepare Render Frame: 0.09299996058146ms
+	-Update Visibility Dependencies: 0.01200000842412ms
+	-Cull 3D Scene: 0.02499998410543ms
+	-Setup 3D Scene: 0.27799992879232ms
+	-Render Depth Pre-Pass: 2.13900146484375ms
+	-Process Pre Opaque Compositor Effects: 0.04399997711182ms
+	-Setup Shadows: 0.04299998919169ms
+	-Pre Opaque Render: 0.0399999777476ms
+	-Update Volumetric Fog: 0.03699996312459ms
+	-Render Opaque Pass: 1.91299987792969ms
+	-Process Post Opaque Compositor Effects: 0.0399999777476ms
+	-Process Post Sky Compositor Effects: 0.04500001907349ms
+	-Copy Depth Texture: 0.05299997647603ms
+	-Process Pre Transparent Compositor Effects: 0.04200003623962ms
+	-Render 3D Transparent Pass: 0.12600002288818ms
+	-Resolve: 0.03800002415975ms
+	-Process Post Transparent Compositor Effects: 0.02800000508626ms
+	-Tonemap: 0.70100016276042ms
+	-Depth of Field: 7.04800130208333ms
+	-SMAA: 1.71900126139323ms
+	-Cull 2D Lights: 0.0490000184377ms
+	-Cull CanvasItem Tree: 0.25899981180827ms
+	-Render CanvasItems: 4.11699584960938ms
+GPU PROFILE (total 19.825ms): 
+	-Frame Begin: 0.03299999554952ms
+	-Prepare Render Frame: 0.09299996058146ms
+	-Update Visibility Dependencies: 0.01200000842412ms
+	-Cull 3D Scene: 0.02499998410543ms
+	-Setup 3D Scene: 0.27799992879232ms
+	-Render Depth Pre-Pass: 2.13900146484375ms
+	-Process Pre Opaque Compositor Effects: 0.04399997711182ms
+	-Setup Shadows: 0.04299998919169ms
+	-Pre Opaque Render: 0.0399999777476ms
+	-Update Volumetric Fog: 0.03699996312459ms
+	-Render Opaque Pass: 1.91299987792969ms
+	-Process Post Opaque Compositor Effects: 0.0399999777476ms
+	-Process Post Sky Compositor Effects: 0.04500001907349ms
+	-Copy Depth Texture: 0.05299997647603ms
+	-Process Pre Transparent Compositor Effects: 0.04200003623962ms
+	-Render 3D Transparent Pass: 0.12600002288818ms
+	-Resolve: 0.03800002415975ms
+	-Process Post Transparent Compositor Effects: 0.02800000508626ms
+	-Tonemap: 0.70100016276042ms
+	-Depth of Field: 7.04800130208333ms
+	-SMAA: 1.71900126139323ms
+	-Cull 2D Lights: 0.0490000184377ms
+	-Cull CanvasItem Tree: 0.25899981180827ms
+	-Render CanvasItems: 4.11699584960938ms
+GPU PROFILE (total 19.825ms): 
+	-Frame Begin: 0.03299999554952ms
+	-Prepare Render Frame: 0.09299996058146ms
+	-Update Visibility Dependencies: 0.01200000842412ms
+	-Cull 3D Scene: 0.02499998410543ms
+	-Setup 3D Scene: 0.27799992879232ms
+	-Render Depth Pre-Pass: 2.13900146484375ms
+	-Process Pre Opaque Compositor Effects: 0.04399997711182ms
+	-Setup Shadows: 0.04299998919169ms
+	-Pre Opaque Render: 0.0399999777476ms
+	-Update Volumetric Fog: 0.03699996312459ms
+	-Render Opaque Pass: 1.91299987792969ms
+	-Process Post Opaque Compositor Effects: 0.0399999777476ms
+	-Process Post Sky Compositor Effects: 0.04500001907349ms
+	-Copy Depth Texture: 0.05299997647603ms
+	-Process Pre Transparent Compositor Effects: 0.04200003623962ms
+	-Render 3D Transparent Pass: 0.12600002288818ms
+	-Resolve: 0.03800002415975ms
+	-Process Post Transparent Compositor Effects: 0.02800000508626ms
+	-Tonemap: 0.70100016276042ms
+	-Depth of Field: 7.04800130208333ms
+	-SMAA: 1.71900126139323ms
+	-Cull 2D Lights: 0.0490000184377ms
+	-Cull CanvasItem Tree: 0.25899981180827ms
+	-Render CanvasItems: 4.11699584960938ms
+Qualità automatica: alto ([["alto", 0.0, 0.0, 13.3, true], ["alto", 0.0, 0.0, 13.3, true], ["alto", 0.0, 0.0, 13.3, true]])
+  ok   durante la prova si guardano i punti pesanti ["blu", "rosso"]
+  ok   e per gli script la camera è sempre quella del giocatore
+  ok   finita la prova si torna ai suoi occhi
+RISULTATO: tutto bene
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

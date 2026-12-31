@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    200 avvisi: nessun rumore della nave dalla luce all'uscita (0)
+  ok    nel silenzio la nave tace sempre entro 0,2 s (0 fotogrammi forti)
+  ok    fra un avviso e l'altro la nave parla ancora (8)
+  ok    alla fine il volume torna quello di prima (-0.0 dB dopo 2.7 s)
+La nave col rollio, dieci minuti
+  ok    22 rumori in 10 minuti (erano un centinaio), mai a meno di 16.5 s
+  ok    in attesa: un minuto senza un rumore, i fondi 6 dB sotto
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 998 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,104 @@
+[
+ {
+  "nome": "Test della carica di lei nel tunnel (a 8 m dopo circa 15 s, il canto tace, la finestra di 3 s e poi di 2, la respinta a 18 m, la presa, circa tre respinte per serbatoio, la ricarica dal canale in 2 s)",
+  "id": "0423e3f233",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 48.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle lampade della torre dal portone (torre nascosta) e da F9 (stessi posti, a filo del muro, niente dentro)",
+  "id": "7149cdcb65",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 12.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della risalita caricata più tardi (memoria)",
+  "id": "f5905139bf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 24.7,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FAIL gli shader delle stanze ci sono già dall'avvio (nuovi 1: [\"\"]; rifai i campioni con tests/aggiorna_risorse_risalita.gd)"
+  ]
+ },
+ {
+  "nome": "Test del menu di prova nascosto (partenze da F9 nel titolo)",
+  "id": "7e8ec52253",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 139.3,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "KO  sala_pompe: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"",
+   "KO  risalita: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"])",
+   "KO  rapide: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"])",
+   "KO  fiume: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"])",
+   "KO  pozze: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"])",
+   "KO  camerini: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"])",
+   "KO  passerella: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"",
+   "KO  vasca_show: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"",
+   "KO  deposito: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"])",
+   "KO  sala_buio: gli oggetti persist come nell'istantanea (diversi: [\"Interni/Meccanismi/Saracinesca: { \\\"latched\\\": true, \\\"open\\\": 1.0 } invece di { \\\"latched\\\": true, \\\"open\\\": 1.0, \\\"fase\\\": 0.0 }\", \"Interni/PortaStagnaOvest: { \\\"aperta\\\": false } invece di { \\\"aperta\\\": false, \\\"mare\\\": false }\"]"
+  ]
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 139.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (1): la sala che entra a pezzi ripartendo e' la stessa di quella intera",
+  "id": "eb3247d023",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 125.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (2): camerini, show, deposito, sala al buio, torre, tunnel",
+  "id": "d4ca25eafb",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 154.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: i colpi e gli eventi dell'atto I",
+  "id": "3da48d8219",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 600.0,
+  "ok": false,
+  "motivi": [
+   "fermato dopo 10 minuti"
+  ],
+  "righe": [
+   "SCRIPT ERROR: Invalid assignment of property or key 'acceso' with value of type 'bool' on a base object of type 'Nil'."
+  ]
+ },
+ {
+  "nome": "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di",
+  "id": "7dd66c0193",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 84.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MORTE 1: 1490.42 MB, 18786 oggetti, 6100 nodi, 0 orfani, 6128 risorse
+MORTE 2: 1490.45 MB, 18784 oggetti, 6100 nodi, 0 orfani, 6128 risorse (+0.03 MB, -2 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: Audio.conteggio +1, Audio._stream_cache +1, Audio._limite_tempo +3, Audio._precaricati -3, LuciBianche._noti +4, RegiaLuce._rimbalzi +3, RegiaLuce._sfoltite +12
+MORTE 3: 1490.48 MB, 18784 oggetti, 6100 nodi, 0 orfani, 6128 risorse (+0.03 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: LuciBianche._noti +4, RegiaLuce._rimbalzi +1
+MORTE 4: 1490.50 MB, 18784 oggetti, 6100 nodi, 0 orfani, 6128 risorse (+0.02 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: Audio._limite_tempo +3, LuciBianche._noti +4, RegiaLuce._sfoltite -6
+MORTE 5: 1490.28 MB, 18784 oggetti, 6100 nodi, 0 orfani, 6128 risorse (-0.22 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: LuciBianche._noti +4
+MORTE 6: 1490.55 MB, 18784 oggetti, 6100 nodi, 0 orfani, 6128 risorse (+0.27 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: LuciBianche._noti +4
+  ok  memoria statica per morte, dalla seconda alla 6: +0.03 MB (soglia 0.5)
+  ok  oggetti per morte: -0.4 (soglia 10)
+RISULTATO: 2 controlli ok, 0 falliti
+PROVA FINITA: verde

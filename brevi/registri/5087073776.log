@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Scende
+  ok  dall'alto: 0,85 e 0,77, e basta (2 gradini)
+  ok  sopra i 19 ms da meno di 4 s: resta
+  ok  poi scende a 0,85 (a [[1, 5.0]] s)
+  ok  con FSR 1
+  ok  mai due cambi in 15 s
+  ok  se non basta mai si ferma a 0,77: nebbia, riflessi e luce rimbalzata restano
+  ok  fra un cambio e l'altro almeno 15 s ([[1, 5.0], [2, 20.0]])
+  ok  le scelte del giocatore restano le sue
+Risale
+  ok  un fotogramma da 10 ms al gradino sopra ne costerebbe 12.2
+  ok  ci starebbe da meno di 12 s: resta
+  ok  poi risale di un gradino
+  ok  e torna a quello che aveva scelto il giocatore
+Non balla
+  ok  a 17 ms non succede niente
+  ok  ci sta solo a 0,85: scende una volta e resta lì (1 cambi in dieci minuti)
+  ok  dove il conto sbaglia, in dieci minuti 7 cambi (al più 8)
+  ok  qualche fotogramma lungo ogni tanto non conta
+Il momento
+  ok  senza un buon momento aspetta
+  ok  ma al più 6 s
+Quando non si misura
+  ok  se il driver non dà il tempo non fa niente
+  ok  un caricamento in mezzo non conta, e dopo si ricomincia da zero
+  ok  poi, se è lenta davvero, scende
+  ok  cambiare il mouse non c'entra
+  ok  il giocatore cambia la qualità: si riparte dalla sua scelta
+  ok  nel basso non c'è più niente da abbassare
+  ok  nel medio, che è già a 0,85, resta solo lo 0,77
+  ok  spenta dalle opzioni, torna subito com'era
+RISULTATO: 26 controlli ok, 0 falliti
+Uscita: aspettati 137 caricamenti nel thread (1.2 s)
+PROVA FINITA: verde

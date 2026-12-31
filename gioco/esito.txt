@@ -1,0 +1,8 @@
+gioco: esce 1 in 1328 s
+   ::group::ROSSO    25 s  Test della risalita caricata più tardi (memoria)
+   ::group::ROSSO   139 s  Test del menu di prova nascosto (partenze da F9 nel titolo)
+   ::group::ROSSO   600 s  Il Regista: i colpi e gli eventi dell'atto I
+   TEST: 6 verdi, 3 rossi, 22.1 minuti
+   ROSSO Test della risalita caricata più tardi (memoria)
+   ROSSO Test del menu di prova nascosto (partenze da F9 nel titolo)
+   ROSSO Il Regista: i colpi e gli eventi dell'atto I

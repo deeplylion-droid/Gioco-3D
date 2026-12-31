@@ -1,0 +1,269 @@
+[
+ {
+  "nome": "Test del menu (titolo, caricamento, pausa)",
+  "id": "696dfae73b",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 600.0,
+  "ok": false,
+  "motivi": [
+   "fermato dopo 10 minuti"
+  ],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista (vista, silenzio, permessi, zone, punti, pose, memoria) e gli ordini dei checkpoint coi salvataggi della 0.6.1 — test_regista_api",
+  "id": "22ba1a7282",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)",
+  "id": "fb266444c4",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)",
+  "id": "80ec27d609",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'avvio sicuro (dopo una chiusura di colpo il titolo propone qualità bassa e l'altro driver; senza, niente)",
+  "id": "5cd7976990",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle schede delle opzioni (tastiera e joypad fino ad Audio, cursori dei volumi, menu riaperto)",
+  "id": "9343bcd419",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 7.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle opzioni dalla pausa nel gioco (sala principale e torre; tutte le schede, appena arrivati e dopo una morte) — test_menu_pausa_zone --partenza=inizio",
+  "id": "2bc342ecbe",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 65.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle opzioni dalla pausa nel gioco (sala principale e torre; tutte le schede, appena arrivati e dopo una morte) — test_menu_pausa_zone --partenza=torre",
+  "id": "c112036dfd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 27.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della qualità automatica (al primo avvio sceglie il preset più alto che resta fluido; una scelta a mano resta del giocatore)",
+  "id": "f26505bffc",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del primo ingresso nella sala col profilo nuovo (dalla schermata di caricamento vera la qualità automatica parte e lo schermo si schiarisce)",
+  "id": "77e487efa6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 14.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo nuovo",
+  "id": "79ecdc76f7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 15.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo provato",
+  "id": "05546b71b5",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 15.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei passi dei bambini (piedi a terra, niente scivolate) e dei bambini visti di sfuggita — test_bambini_sfuggita",
+  "id": "10d1009290",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 25.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli oblò con lei dietro il vetro (compare fuori vista, ti segue con l'occhio, se ne va se guardi via o ti avvicini, una volta sola, resta nella vasca)",
+  "id": "01431ad14b",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 10.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'oblò con lei nella torre (nel foro del muro, compare una volta, va via entrando nella bocca)",
+  "id": "d85fc33f4a",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 10.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La chiusura di netto del gioco esportato: tutto già sul disco, e all'avvio dopo non risulta chiuso male",
+  "id": "48797801f8",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 17.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'uscita dal gioco con un caricamento nel thread in corso",
+  "id": "528da10eab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 52.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo",
+  "id": "fcab70ff37",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)",
+  "id": "c88146b433",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 19.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della memoria a ogni morte (6 ripartenze di fila, niente che cresce)",
+  "id": "10339eebd6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 46.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle ripartenze dal primo checkpoint del tunnel (F9 Tunnel, due morti, Continua; niente fotogrammi sopra 150 ms a schermo chiaro, stampati i tre più lunghi, lei al timer di 2 s, le forme tenute uguali a quelle da capo)",
+  "id": "f8fb55fe95",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 70.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: il silenzio",
+  "id": "36466be81c",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 62.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: gli eventi delle altre zone",
+  "id": "062fdf941c",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 17.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)",
+  "id": "5087073776",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)",
+  "id": "54d2a2433d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 29.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Dal caricamento alla sala mai uno schermo nero e fermo: la schermata resta davanti, la sala entra col 3D spento",
+  "id": "1aef0e047d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 12.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 18.7,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader"
+  ]
+ },
+ {
+  "nome": "Le ombre ferme non si rifanno (Vulkan software)",
+  "id": "0187e9a3bf",
+  "da": "godot/tests/squadre/tecnica/test_ombre_a_riposo.gd",
+  "secondi": 89.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tecnica/test_punti_qualita.gd",
+  "id": "5fd86199e7",
+  "da": "godot/tests/squadre/tecnica/test_punti_qualita.gd",
+  "secondi": 17.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
