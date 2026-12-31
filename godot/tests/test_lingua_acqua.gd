@@ -25,8 +25,29 @@ func _run() -> void:
 	await _disco()
 	_luce_media()
 	await _masse()
+	await _gocce()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
+
+
+## Lo shader dei pavimenti bagnati legge solo le gocce vive (erano ventiquattro letture per punto anche all'asciutto).
+func _gocce() -> void:
+	print("Le gocce")
+	for i in 90:
+		await get_tree().process_frame
+	check(WaterManager._gocce.is_empty(), "se non cade niente non ce n'è da guardare (%d)" % WaterManager._gocce.size())
+	for i in 3:
+		WaterManager.add_drop_ring(Vector3(i, 0, 5), 1.0 + i)
+	await get_tree().process_frame
+	var c: Color = WaterManager._drop_img.get_pixel(2, 0)
+	check(WaterManager._gocce.size() == 3 and is_equal_approx(c.r, 2.0) and is_equal_approx(c.g, 5.0) and is_equal_approx(c.a, 3.0), "tre cadute, tre in testa alla tabella")
+	for i in WaterManager.MAX_DROPS + 5:
+		WaterManager.add_drop_ring(Vector3(i, 0, 0))
+	await get_tree().process_frame
+	check(WaterManager._gocce.size() == WaterManager.MAX_DROPS, "mai più di %d: escono le più vecchie" % WaterManager.MAX_DROPS)
+	for i in ceili(WaterManager.GOCCIA_VIVA * 60.0) + 5:
+		await get_tree().process_frame
+	check(WaterManager._gocce.is_empty(), "dopo %.1f s non ce n'è più nessuna" % WaterManager.GOCCIA_VIVA)
 
 
 func _passa(s: float) -> void:

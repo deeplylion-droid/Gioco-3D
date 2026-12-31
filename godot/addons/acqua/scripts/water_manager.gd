@@ -43,7 +43,11 @@ var _bodies_dirty := true
 
 var _drop_img: Image
 var _drop_tex: ImageTexture
-var _drop_next := 0
+## Le gocce ancora vive, la più vecchia per prima. Lo shader ne guarda solo tante quante sono: prima erano sempre ventiquattro letture per ogni punto di
+## pavimento o muro bagnato, anche quando non cadeva niente (ne erano vive una o due).
+var _gocce: Array[Color] = []
+## Quanto dura il cerchio di una goccia (s): lo stesso numero di water_drop_rings in water_common.gdshaderinc.
+const GOCCIA_VIVA := 1.4
 var _drops_dirty := false
 
 var _glows: Array[Node] = []
@@ -116,7 +120,7 @@ func _enter_tree() -> void:
 	RenderingServer.global_shader_parameter_set("water_glow_count", 0)
 	RenderingServer.global_shader_parameter_set("water_bodies_tex", _body_tex)
 	RenderingServer.global_shader_parameter_set("water_drops_tex", _drop_tex)
-	RenderingServer.global_shader_parameter_set("water_drop_count", MAX_DROPS)
+	RenderingServer.global_shader_parameter_set("water_drop_count", 0)
 	RenderingServer.global_shader_parameter_set("water_body_count", 0)
 	RenderingServer.global_shader_parameter_set("water_quality", quality)
 
@@ -154,8 +158,16 @@ func _process(delta: float) -> void:
 	if _bodies_dirty:
 		_update_body_table()
 	_aggiorna_mappa()
+	# (chi è caduto dopo l'ora di adesso è di prima che l'orologio ricominciasse da capo)
+	while not _gocce.is_empty() and (time - _gocce[0].b > GOCCIA_VIVA or time < _gocce[0].b):
+		_gocce.pop_front()
+		_drops_dirty = true
 	if _drops_dirty:
-		_drop_tex.update(_drop_img)
+		for i in _gocce.size():
+			_drop_img.set_pixel(i, 0, _gocce[i])
+		if not _gocce.is_empty():
+			_drop_tex.update(_drop_img)
+		RenderingServer.global_shader_parameter_set("water_drop_count", _gocce.size())
 		_drops_dirty = false
 	_update_glow_table()
 	_update_active_ripples()
@@ -350,8 +362,9 @@ func acque_della_mappa(p: Vector3) -> Array[Node]:
 ## Registra l'impatto di una goccia: lo shader delle superfici bagnate disegna un cerchio
 ## che si allarga dal punto (solo dove c'e' una pozzanghera o il pavimento e' bagnato).
 func add_drop_ring(world_pos: Vector3, strength := 1.0) -> void:
-	_drop_img.set_pixel(_drop_next, 0, Color(world_pos.x, world_pos.z, time, strength))
-	_drop_next = (_drop_next + 1) % MAX_DROPS
+	if _gocce.size() >= MAX_DROPS:
+		_gocce.pop_front()
+	_gocce.append(Color(world_pos.x, world_pos.z, time, strength))
 	_drops_dirty = true
 
 
