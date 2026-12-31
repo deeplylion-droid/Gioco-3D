@@ -34,7 +34,7 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	Engine.set_meta(&"precarica_torre_spento", true)
 	Grafica.applica_preset(o.get("preset", "alto"))
-	RenderingServer.render_loop_enabled = false
+	_disegna(false)
 	var radice := Node3D.new()
 	radice.name = "InterniSoli"
 	get_tree().root.add_child(radice)
@@ -61,6 +61,11 @@ func _run() -> void:
 	if o.has("ambiente"):
 		_ambiente = (load(o["ambiente"]) as Environment).duplicate()
 	n.call(&"fai_risveglio", p, true)
+	# (i rossi che pulsano fermi alla loro media: se no due versioni si guardano in due momenti diversi del battito)
+	for x in n.find_children("*", "LuceEmergenza", true, false):
+		if int(x.get(&"modalita")) == 1:
+			x.set(&"modalita", 0)
+			x.set(&"energia", float(x.get(&"energia")) * 0.425)
 	var s := n.get_node(^"Gioco/RisveglioSqualo")
 	var t := TEMPI
 	if o.has("t"):
@@ -103,6 +108,12 @@ func _avanza(s: Node, finche: Callable) -> void:
 				n.call(&"_process", 1.0 / 60.0)
 
 
+## Spegnere solo il ciclo del disegno non basta: ogni fotogramma d'attesa costava come uno disegnato. Si spegne anche la vista.
+func _disegna(si: bool) -> void:
+	RenderingServer.render_loop_enabled = si
+	RenderingServer.viewport_set_active(get_tree().root.get_viewport_rid(), si)
+
+
 func _aspetta(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
@@ -114,11 +125,11 @@ func _scatta(cartella: String, nome: String, s: Node) -> void:
 		p.camera.environment = _ambiente
 	Grafica.aggiorna_environment()
 	get_tree().paused = true
-	RenderingServer.render_loop_enabled = true
+	_disegna(true)
 	for i in int(o.get("disegni", "10")):
 		await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.92)
-	RenderingServer.render_loop_enabled = false
+	_disegna(false)
 	get_tree().paused = false
 	var cam := get_viewport().get_camera_3d()
 	printerr("SCATTO %s  t %.2f  occhi %s  sguardo %s  rollio %.1f  campo %.0f  %.0f s" % [nome, float(s.get(&"_t")), cam.global_position.snappedf(0.001),
