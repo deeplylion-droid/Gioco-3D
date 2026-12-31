@@ -22,6 +22,21 @@
     "sonde": false,
     "bagnato": false
    }
+  },
+  "r_vene": {
+   "*": {
+    "rimbalzo": 0.0
+   }
+  },
+  "r_tutto": {
+   "*": {
+    "rimbalzo": 0.0
+   },
+   "riflessi": {
+    "schermo": false,
+    "sonde": false,
+    "bagnato": false
+   }
   }
  },
  "interni": {
