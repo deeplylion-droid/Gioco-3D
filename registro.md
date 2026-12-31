@@ -1354,3 +1354,12 @@ Alla ripartenza, nell'ordine:
 - Approvati da me: torre, tunnel, fiume, rapide di giorno, stazione, corridoio dei camerini, deposito. Da finire: sala pompe, camera delle onde, corridoio del risveglio, camerini, notte delle rapide.
 - Da chiedere all'autore in una pagina sola: infermeria e pozze (nuove o com'erano), polvere nella luce e ombre più vere, video dello squalo.
 
+### 31 dicembre, 00:30 UTC — la causa vera del «mi hai schiarito tutto» negli interni
+
+- Provato camminando nella 0.6.1 (`wt/note/luce/aria061.txt`): dal risveglio alla sala la camera vedeva l'ambiente dei **locali tecnici** (cielo nero, luce ambiente × 0,10, esposizione 1,40, nebbia 0,020), perché la scatola di LookTecnici copriva tutto. Dalla 0.8, col raccordo a richiesta, la scatola è piccola e comandava l'ambiente degli interni, più chiaro. Rimesso in `lavoro/misto` (c3fbb4788). Gli scatti «com-era» degli interni erano più chiari del gioco vero: i riferimenti nuovi si chiamano com-era-vero.
+- Difetto della 0.8.2 trovato: giocando di fila il raccordo resta senza ambiente dei tecnici e senza rimbalzo. Lo corregge la squadra sala, una scatola per stanza.
+- Sala: foglio approvato (ingresso com'era, piscina e bimbi col buio di prima e le cose nuove). Mandato all'autore.
+- Getto della lancia: aspetto della 0.6.1, mira che va dove guardi. Ombre più vere: provate e tolte (non si notano, bordi seghettati). Polvere: rifatta, prima e dopo in arrivo.
+- Squalo: bozza della recitazione approvata con note (fiuto di tre quarti, denti di sotto fuori dal labbro); poi rifinitura e video dal motore.
+- Strumento nuovo: `classi.py`, chiamato da `squadra.sh monta`: i class_name si rileggono senza importare.
+
