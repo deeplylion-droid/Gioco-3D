@@ -1,0 +1,74 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+caricata tunnel in 175 s
+variante com luna 0.4
+LUCI 02_partenza da (38.0, -28.4, -3.0)
+  Luci/@OmniLight3D@278              (38.9, -27.0, -9.2)  energia 0.60 x0.4  portata 10.0  (1.00 0.76 0.50)  6 m
+  Luci/@OmniLight3D@284              (38.9, -27.0, 5.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  8 m
+  Luci/@OmniLight3D@280              (27.1, -27.0, -4.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  11 m
+  Luci/@OmniLight3D@289              (27.1, -27.0, 14.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  20 m
+  Luci/@OmniLight3D@294              (38.9, -27.0, 23.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  26 m
+  faretto_pesce_13/@SpotLight3D@733  (8.900001, -27.4, 14.5)  energia 3.00 x0.4  portata 3.0  (1.00 0.85 0.65)  34 m
+  Luci/@OmniLight3D@296              (26.8, -27.0, 30.9)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  36 m
+  Luci/@OmniLight3D@377              (8.900001, -27.0, 17.9)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  36 m
+  faretto_pesce_12/@SpotLight3D@728  (8.900001, -27.4, 20.5)  energia 3.00 x0.4  portata 3.0  (1.00 0.85 0.65)  37 m
+  faretto_pesce_11/@SpotLight3D@723  (8.900001, -27.4, 27.0)  energia 3.00 x0.4  portata 3.0  (1.00 0.85 0.65)  42 m
+  con l'ombra: 0
+salvato tunnel_02_partenza__com.jpg  232 s
+LUCI 30_palombaro da (8.0, -28.4, 87.4)
+  Luci/@OmniLight3D@355              (8.8, -27.0, 88.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  2 m
+  SalaPalombaro/LuceFaretto          (8.3, -27.7, 81.4)  energia 2.60 x0.4  portata 3.0  (1.00 0.86 0.66)  6 m
+  Luci/@OmniLight3D@357              (-2.8, -27.0, 79.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  14 m
+  Luci/@OmniLight3D@353              (-2.8, -27.0, 97.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  15 m
+  Luci/@OmniLight3D@359              (9.900001, -27.0, 72.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  15 m
+  Luci/@OmniLight3D@351              (8.900001, -27.0, 106.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  19 m
+  Luci/@OmniLight3D@314              (27.1, -27.0, 84.7)  energia 0.80 x1.0  portata 12.0  (0.55 0.95 0.85)  19 m
+  Stazione/LuceCollo                 (-0.4, -29.0, 65.6)  energia 2.20 x0.4  portata 5.0  (1.00 0.80 0.55)  23 m
+  Ostacolo_crollo_203/@OmniLight3D@845 (13.3, -26.9, 62.4)  energia 0.80 x0.4  portata 10.0  (1.00 0.76 0.50)  26 m
+  Luci/@OmniLight3D@307              (26.3, -27.0, 68.3)  energia 0.80 x1.0  portata 12.0  (0.55 0.95 0.85)  27 m
+  Luci/@OmniLight3D@361              (1.6, -27.0, 60.6)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  28 m
+  LanternaStazione/Luce              (-4.0, -28.2, 60.5)  energia 3.60 x0.4  portata 10.0  (1.00 0.70 0.36)  ombra  29 m
+  Stazione/@OmniLight3D@828          (2.0, -27.4, 55.3)  energia 1.80 x0.4  portata 10.0  (1.00 0.76 0.50)  33 m
+  Luci/@OmniLight3D@830              (1.4, -27.1, 52.9)  energia 2.80 x0.4  portata 10.0  (1.00 0.76 0.50)  35 m
+  Luci/@OmniLight3D@363              (13.3, -27.0, 52.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  36 m
+  Luci/@OmniLight3D@300              (22.2, -27.0, 49.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  41 m
+  Luci/@OmniLight3D@302              (34.9, -27.0, 56.5)  energia 0.80 x1.0  portata 12.0  (0.55 0.95 0.85)  41 m
+  Luci/@OmniLight3D@365              (-0.8, -27.0, 46.7)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  42 m
+  con l'ombra: 1
+salvato tunnel_30_palombaro__com.jpg  276 s
+LUCI 08_volta da (4.0, -28.4, 71.5)
+  Luci/@OmniLight3D@359              (9.900001, -27.0, 72.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  6 m
+  Stazione/LuceCollo                 (-0.4, -29.0, 65.6)  energia 2.20 x0.4  portata 5.0  (1.00 0.80 0.55)  7 m
+  Luci/@OmniLight3D@357              (-2.8, -27.0, 79.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  11 m
+  SalaPalombaro/LuceFaretto          (8.3, -27.7, 81.4)  energia 2.60 x0.4  portata 3.0  (1.00 0.86 0.66)  11 m
+  Luci/@OmniLight3D@361              (1.6, -27.0, 60.6)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  11 m
+  Ostacolo_crollo_203/@OmniLight3D@845 (13.3, -26.9, 62.4)  energia 0.80 x0.4  portata 10.0  (1.00 0.76 0.50)  13 m
+  LanternaStazione/Luce              (-4.0, -28.2, 60.5)  energia 3.60 x0.4  portata 10.0  (1.00 0.70 0.36)  ombra  14 m
+  Stazione/@OmniLight3D@828          (2.0, -27.4, 55.3)  energia 1.80 x0.4  portata 10.0  (1.00 0.76 0.50)  16 m
+  Luci/@OmniLight3D@355              (8.8, -27.0, 88.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  18 m
+  Luci/@OmniLight3D@830              (1.4, -27.1, 52.9)  energia 2.80 x0.4  portata 10.0  (1.00 0.76 0.50)  19 m
+  Luci/@OmniLight3D@363              (13.3, -27.0, 52.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  22 m
+  Luci/@OmniLight3D@365              (-0.8, -27.0, 46.7)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  25 m
+  Luci/@OmniLight3D@300              (22.2, -27.0, 49.0)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  29 m
+  Luci/@OmniLight3D@302              (34.9, -27.0, 56.5)  energia 0.80 x1.0  portata 12.0  (0.55 0.95 0.85)  34 m
+  Luci/@OmniLight3D@367              (8.8, -27.0, 35.9)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  36 m
+  Luci/@OmniLight3D@298              (35.5, -27.0, 42.4)  energia 0.80 x0.4  portata 12.0  (1.00 0.76 0.50)  43 m
+  con l'ombra: 1
+salvato tunnel_08_volta__com.jpg  302 s
+WARNING: 1072 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

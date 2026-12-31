@@ -1,0 +1,487 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+caricata torre in 201 s
+variante com luna 0.4
+LUCI p0_portone da (22.4, 1.7, -15.0)
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  5 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  6 m
+  Luci/@OmniLight3D@95               (20.7, 6.0, -20.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  7 m
+  Luci/@OmniLight3D@297              (27.2, 2.2, -21.6)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@113              (22.5, 1.1, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  8 m
+  Luci/@SpotLight3D@296              (27.5, 3.1, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  8 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@295              (27.7, 3.3, -21.7)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  10 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  11 m
+  Luci/@OmniLight3D@330              (25.6, 8.6, -23.0)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  11 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  12 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@SpotLight3D@320              (27.4, -8.900001, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@107              (27.0, 9.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@155              (31.0, 0.8, -25.6)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  14 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  15 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  15 m
+  Luci/@OmniLight3D@137              (22.5, -10.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  15 m
+  Luci/@OmniLight3D@301              (37.7, 0.3, -18.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  16 m
+  Luci/@SpotLight3D@302              (37.6, 0.1, -18.5)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  16 m
+  Luci/@OmniLight3D@303              (37.6, -0.8, -18.8)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  16 m
+  Luci/@OmniLight3D@101              (31.0, -8.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  17 m
+  Luci/@OmniLight3D@97               (39.5, 1.5, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  17 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  19 m
+  Luci/@OmniLight3D@119              (39.5, -1.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  19 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  21 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  25 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  26 m
+  Luci/@OmniLight3D@400              (40.5, -16.1, -25.0)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  27 m
+  Luci/@OmniLight3D@462              (43.8, -17.3, -28.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  32 m
+  Luci/@OmniLight3D@458              (45.0, -19.3, -22.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  32 m
+  @Node3D@475/@OmniLight3D@476       (51.9, -21.2, -18.0)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  38 m
+  Luci/@SpotLight3D@424              (54.5, -18.2, -13.6)  energia 2.50 x1.0  portata 6.0  (1.00 0.04 0.02)  ombra  38 m
+  Luci/@SpotLight3D@419              (54.5, -18.2, -16.4)  energia 14.00 x1.0  portata 6.0  (0.25 1.00 0.45)  ombra  38 m
+  Luci/@OmniLight3D@423              (54.5, -18.4, -13.6)  energia 1.00 x1.0  portata 4.5  (1.00 0.04 0.02)  38 m
+  Luci/@OmniLight3D@418              (54.5, -18.4, -16.4)  energia 2.00 x1.0  portata 4.5  (0.25 1.00 0.45)  38 m
+  ins_paratia_0/@OmniLight3D@421     (54.0, -21.4, -16.4)  energia 1.50 x1.0  portata 3.0  (0.25 1.00 0.45)  39 m
+  Luci/@OmniLight3D@450              (61.5, -17.8, -17.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  44 m
+  con l'ombra: 16
+salvato torre_p0_portone__com.jpg  272 s
+LUCI p2_se6 da (37.0, -4.3, -11.0)
+  Luci/@OmniLight3D@309              (34.8, -3.8, -8.400001)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  3 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  4 m
+  Luci/@OmniLight3D@307              (34.3, -2.7, -8.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  4 m
+  Luci/@OmniLight3D@125              (39.5, -4.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  5 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  6 m
+  Luci/@OmniLight3D@97               (39.5, 1.5, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  7 m
+  Luci/@OmniLight3D@303              (37.6, -0.8, -18.8)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@301              (37.7, 0.3, -18.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@SpotLight3D@302              (37.6, 0.1, -18.5)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  9 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  11 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  11 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  12 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  12 m
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  12 m
+  Luci/@OmniLight3D@345              (27.5, -12.4, -9.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  13 m
+  Luci/@OmniLight3D@105              (39.5, -16.0, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  13 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@119              (39.5, -1.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  14 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  15 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  15 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  18 m
+  Luci/@SpotLight3D@474              (43.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  19 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  20 m
+  Luci/@SpotLight3D@471              (48.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  21 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  22 m
+  con l'ombra: 13
+salvato torre_p2_se6__com.jpg  292 s
+LUCI vista_giu da (22.5, 1.7, -15.0)
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  5 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  6 m
+  Luci/@OmniLight3D@95               (20.7, 6.0, -20.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  7 m
+  Luci/@OmniLight3D@297              (27.2, 2.2, -21.6)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  8 m
+  Luci/@SpotLight3D@296              (27.5, 3.1, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@113              (22.5, 1.1, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  8 m
+  Luci/@OmniLight3D@295              (27.7, 3.3, -21.7)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  10 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  11 m
+  Luci/@OmniLight3D@330              (25.6, 8.6, -23.0)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  11 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  12 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@OmniLight3D@319              (27.6, -8.7, -21.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  13 m
+  Luci/@SpotLight3D@320              (27.4, -8.900001, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@107              (27.0, 9.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@155              (31.0, 0.8, -25.6)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  14 m
+  Luci/@OmniLight3D@321              (27.1, -9.8, -21.5)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  14 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@307              (34.3, -2.7, -8.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  14 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  14 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  15 m
+  Luci/@OmniLight3D@309              (34.8, -3.8, -8.400001)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  15 m
+  Luci/@OmniLight3D@137              (22.5, -10.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  15 m
+  Luci/@OmniLight3D@345              (27.5, -12.4, -9.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  16 m
+  Luci/@OmniLight3D@101              (31.0, -8.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  17 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  19 m
+  Luci/@OmniLight3D@125              (39.5, -4.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  20 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  21 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  21 m
+  SalaTorre/@OmniLight3D@351         (31.0, -20.8, -15.0)  energia 1.00 x1.0  portata 10.0  (1.00 0.45 0.75)  24 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  25 m
+  Luci/@OmniLight3D@105              (39.5, -16.0, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  25 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  26 m
+  ObloLei/RossoFaccia                (39.8, -18.0, -13.7)  energia 2.50 x1.0  portata 1.8  (1.00 0.04 0.02)  ombra  26 m
+  SalaTorre/@OmniLight3D@352         (31.0, -23.5, -15.0)  energia 1.00 x1.0  portata 4.0  (1.00 0.45 0.75)  27 m
+  Luci/@OmniLight3D@400              (40.5, -16.1, -25.0)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  27 m
+  Luci/@OmniLight3D@462              (43.8, -17.3, -28.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  32 m
+  Luci/@OmniLight3D@458              (45.0, -19.3, -22.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  32 m
+  Luci/@SpotLight3D@474              (43.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  32 m
+  Luci/@OmniLight3D@446              (51.5, -16.8, -7.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  35 m
+  Luci/@OmniLight3D@470              (49.0, -17.2, -0.6)  energia 3.00 x0.4  portata 9.0  (0.85 0.95 1.00)  ombra  36 m
+  Luci/@SpotLight3D@471              (48.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  36 m
+  Luci/@OmniLight3D@442              (40.6, -27.5, -5.0)  energia 3.00 x1.0  portata 7.0  (0.25 1.00 0.45)  36 m
+  @Node3D@475/@OmniLight3D@477       (49.9, -21.2, -16.9)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  36 m
+  Luci/@OmniLight3D@410              (50.8, -20.5, -12.8)  energia 6.50 x0.4  portata 10.0  (1.00 0.66 0.36)  ombra  36 m
+  @Node3D@475/@OmniLight3D@476       (51.9, -21.2, -18.0)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  37 m
+  Luci/@SpotLight3D@424              (54.5, -18.2, -13.6)  energia 0.00 x1.0  portata 6.0  (1.00 0.04 0.02)  ombra  38 m
+  Luci/@SpotLight3D@419              (54.5, -18.2, -16.4)  energia 14.00 x1.0  portata 6.0  (0.25 1.00 0.45)  ombra  38 m
+  Luci/@OmniLight3D@423              (54.5, -18.4, -13.6)  energia 0.00 x1.0  portata 4.5  (1.00 0.04 0.02)  38 m
+  Luci/@OmniLight3D@418              (54.5, -18.4, -16.4)  energia 2.00 x1.0  portata 4.5  (0.25 1.00 0.45)  38 m
+  ins_paratia_0/@OmniLight3D@421     (54.0, -21.4, -16.4)  energia 1.50 x1.0  portata 3.0  (0.25 1.00 0.45)  39 m
+  BaracchinoFoto/LuceBaracchino      (43.1, -32.3, -5.1)  energia 0.00 x0.4  portata 2.6  (1.00 0.72 0.42)  41 m
+  Luci/@OmniLight3D@416              (43.6, -31.3, -2.1)  energia 6.50 x0.4  portata 10.0  (1.00 0.66 0.36)  ombra  41 m
+  Luci/@OmniLight3D@406              (50.0, -26.1, 1.9)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  43 m
+  Luci/@OmniLight3D@450              (61.5, -17.8, -17.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  44 m
+  con l'ombra: 24
+salvato torre_vista_giu__com.jpg  337 s
+  polvere_luce.gd accesa = true
+variante polvere luna 0.4
+LUCI p0_portone da (22.4, 1.7, -15.0)
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  5 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  6 m
+  Luci/@OmniLight3D@95               (20.7, 6.0, -20.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  7 m
+  Luci/@OmniLight3D@297              (27.2, 2.2, -21.6)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@113              (22.5, 1.1, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  8 m
+  Luci/@SpotLight3D@296              (27.5, 3.1, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  8 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@295              (27.7, 3.3, -21.7)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  10 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  11 m
+  Luci/@OmniLight3D@330              (25.6, 8.6, -23.0)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  11 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  12 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@SpotLight3D@320              (27.4, -8.900001, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@107              (27.0, 9.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@155              (31.0, 0.8, -25.6)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  14 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  15 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  15 m
+  Luci/@OmniLight3D@137              (22.5, -10.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  15 m
+  Luci/@OmniLight3D@301              (37.7, 0.3, -18.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  16 m
+  Luci/@SpotLight3D@302              (37.6, 0.1, -18.5)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  16 m
+  Luci/@OmniLight3D@303              (37.6, -0.8, -18.8)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  16 m
+  Luci/@OmniLight3D@101              (31.0, -8.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  17 m
+  Luci/@OmniLight3D@97               (39.5, 1.5, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  17 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  19 m
+  Luci/@OmniLight3D@119              (39.5, -1.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  19 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  21 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  25 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  26 m
+  Luci/@OmniLight3D@400              (40.5, -16.1, -25.0)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  27 m
+  Luci/@OmniLight3D@462              (43.8, -17.3, -28.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  32 m
+  Luci/@OmniLight3D@458              (45.0, -19.3, -22.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  32 m
+  @Node3D@475/@OmniLight3D@476       (51.9, -21.2, -18.0)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  38 m
+  Luci/@SpotLight3D@424              (54.5, -18.2, -13.6)  energia 0.00 x1.0  portata 6.0  (1.00 0.04 0.02)  ombra  38 m
+  Luci/@SpotLight3D@419              (54.5, -18.2, -16.4)  energia 14.00 x1.0  portata 6.0  (0.25 1.00 0.45)  ombra  38 m
+  Luci/@OmniLight3D@423              (54.5, -18.4, -13.6)  energia 0.00 x1.0  portata 4.5  (1.00 0.04 0.02)  38 m
+  Luci/@OmniLight3D@418              (54.5, -18.4, -16.4)  energia 2.00 x1.0  portata 4.5  (0.25 1.00 0.45)  38 m
+  ins_paratia_0/@OmniLight3D@421     (54.0, -21.4, -16.4)  energia 1.50 x1.0  portata 3.0  (0.25 1.00 0.45)  39 m
+  Luci/@OmniLight3D@450              (61.5, -17.8, -17.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  44 m
+  con l'ombra: 16
+salvato torre_p0_portone__polvere.jpg  372 s
+LUCI p2_se6 da (37.0, -4.3, -11.0)
+  Luci/@OmniLight3D@309              (34.8, -3.8, -8.400001)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  3 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  4 m
+  Luci/@OmniLight3D@307              (34.3, -2.7, -8.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  4 m
+  Luci/@OmniLight3D@125              (39.5, -4.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  5 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  6 m
+  Luci/@OmniLight3D@97               (39.5, 1.5, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  7 m
+  Luci/@OmniLight3D@303              (37.6, -0.8, -18.8)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@301              (37.7, 0.3, -18.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@SpotLight3D@302              (37.6, 0.1, -18.5)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  9 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  11 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  11 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  12 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  12 m
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  12 m
+  Luci/@OmniLight3D@345              (27.5, -12.4, -9.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  13 m
+  Luci/@OmniLight3D@105              (39.5, -16.0, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  13 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@119              (39.5, -1.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  14 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  15 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  15 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  18 m
+  Luci/@SpotLight3D@474              (43.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  19 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  20 m
+  Luci/@SpotLight3D@471              (48.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  21 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  22 m
+  con l'ombra: 13
+salvato torre_p2_se6__polvere.jpg  388 s
+LUCI vista_giu da (22.5, 1.7, -15.0)
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  5 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  6 m
+  Luci/@OmniLight3D@95               (20.7, 6.0, -20.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  7 m
+  Luci/@OmniLight3D@297              (27.2, 2.2, -21.6)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  8 m
+  Luci/@SpotLight3D@296              (27.5, 3.1, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@113              (22.5, 1.1, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  8 m
+  Luci/@OmniLight3D@295              (27.7, 3.3, -21.7)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  10 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  11 m
+  Luci/@OmniLight3D@330              (25.6, 8.6, -23.0)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  11 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  12 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@OmniLight3D@319              (27.6, -8.7, -21.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  13 m
+  Luci/@SpotLight3D@320              (27.4, -8.900001, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@107              (27.0, 9.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@155              (31.0, 0.8, -25.6)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  14 m
+  Luci/@OmniLight3D@321              (27.1, -9.8, -21.5)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  14 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@307              (34.3, -2.7, -8.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  14 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  14 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  15 m
+  Luci/@OmniLight3D@309              (34.8, -3.8, -8.400001)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  15 m
+  Luci/@OmniLight3D@137              (22.5, -10.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  15 m
+  Luci/@OmniLight3D@345              (27.5, -12.4, -9.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  16 m
+  Luci/@OmniLight3D@101              (31.0, -8.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  17 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  19 m
+  Luci/@OmniLight3D@125              (39.5, -4.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  20 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  21 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  21 m
+  SalaTorre/@OmniLight3D@351         (31.0, -20.8, -15.0)  energia 1.00 x1.0  portata 10.0  (1.00 0.45 0.75)  24 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  25 m
+  Luci/@OmniLight3D@105              (39.5, -16.0, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  25 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  26 m
+  ObloLei/RossoFaccia                (39.8, -18.0, -13.7)  energia 2.50 x1.0  portata 1.8  (1.00 0.04 0.02)  ombra  26 m
+  SalaTorre/@OmniLight3D@352         (31.0, -23.5, -15.0)  energia 1.00 x1.0  portata 4.0  (1.00 0.45 0.75)  27 m
+  Luci/@OmniLight3D@400              (40.5, -16.1, -25.0)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  27 m
+  Luci/@OmniLight3D@462              (43.8, -17.3, -28.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  32 m
+  Luci/@OmniLight3D@458              (45.0, -19.3, -22.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  32 m
+  Luci/@SpotLight3D@474              (43.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  32 m
+  Luci/@OmniLight3D@446              (51.5, -16.8, -7.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  35 m
+  Luci/@OmniLight3D@470              (49.0, -17.2, -0.6)  energia 3.00 x0.4  portata 9.0  (0.85 0.95 1.00)  ombra  36 m
+  Luci/@SpotLight3D@471              (48.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  36 m
+  Luci/@OmniLight3D@442              (40.6, -27.5, -5.0)  energia 3.00 x1.0  portata 7.0  (0.25 1.00 0.45)  36 m
+  @Node3D@475/@OmniLight3D@477       (49.9, -21.2, -16.9)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  36 m
+  Luci/@OmniLight3D@410              (50.8, -20.5, -12.8)  energia 6.50 x0.4  portata 10.0  (1.00 0.66 0.36)  ombra  36 m
+  @Node3D@475/@OmniLight3D@476       (51.9, -21.2, -18.0)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  37 m
+  Luci/@SpotLight3D@424              (54.5, -18.2, -13.6)  energia 0.00 x1.0  portata 6.0  (1.00 0.04 0.02)  ombra  38 m
+  Luci/@SpotLight3D@419              (54.5, -18.2, -16.4)  energia 14.00 x1.0  portata 6.0  (0.25 1.00 0.45)  ombra  38 m
+  Luci/@OmniLight3D@423              (54.5, -18.4, -13.6)  energia 0.00 x1.0  portata 4.5  (1.00 0.04 0.02)  38 m
+  Luci/@OmniLight3D@418              (54.5, -18.4, -16.4)  energia 2.00 x1.0  portata 4.5  (0.25 1.00 0.45)  38 m
+  ins_paratia_0/@OmniLight3D@421     (54.0, -21.4, -16.4)  energia 1.50 x1.0  portata 3.0  (0.25 1.00 0.45)  39 m
+  BaracchinoFoto/LuceBaracchino      (43.1, -32.3, -5.1)  energia 0.00 x0.4  portata 2.6  (1.00 0.72 0.42)  41 m
+  Luci/@OmniLight3D@416              (43.6, -31.3, -2.1)  energia 6.50 x0.4  portata 10.0  (1.00 0.66 0.36)  ombra  41 m
+  Luci/@OmniLight3D@406              (50.0, -26.1, 1.9)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  43 m
+  Luci/@OmniLight3D@450              (61.5, -17.8, -17.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  44 m
+  con l'ombra: 24
+salvato torre_vista_giu__polvere.jpg  419 s
+  ombre_vere.gd accesa = true
+variante ombre luna 0.4
+LUCI p0_portone da (22.4, 1.7, -15.0)
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  5 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  6 m
+  Luci/@OmniLight3D@95               (20.7, 6.0, -20.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  7 m
+  Luci/@OmniLight3D@297              (27.2, 2.2, -21.6)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@113              (22.5, 1.1, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  8 m
+  Luci/@SpotLight3D@296              (27.5, 3.1, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  8 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@295              (27.7, 3.3, -21.7)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  10 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  11 m
+  Luci/@OmniLight3D@330              (25.6, 8.6, -23.0)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  11 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  12 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@SpotLight3D@320              (27.4, -8.900001, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@107              (27.0, 9.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@155              (31.0, 0.8, -25.6)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  14 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  15 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  15 m
+  Luci/@OmniLight3D@137              (22.5, -10.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  15 m
+  Luci/@OmniLight3D@301              (37.7, 0.3, -18.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  16 m
+  Luci/@SpotLight3D@302              (37.6, 0.1, -18.5)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  16 m
+  Luci/@OmniLight3D@303              (37.6, -0.8, -18.8)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  16 m
+  Luci/@OmniLight3D@101              (31.0, -8.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  17 m
+  Luci/@OmniLight3D@97               (39.5, 1.5, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  17 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  19 m
+  Luci/@OmniLight3D@119              (39.5, -1.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  19 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  21 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  25 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  26 m
+  Luci/@OmniLight3D@400              (40.5, -16.1, -25.0)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  27 m
+  Luci/@OmniLight3D@462              (43.8, -17.3, -28.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  32 m
+  Luci/@OmniLight3D@458              (45.0, -19.3, -22.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  32 m
+  @Node3D@475/@OmniLight3D@476       (51.9, -21.2, -18.0)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  38 m
+  Luci/@SpotLight3D@424              (54.5, -18.2, -13.6)  energia 0.00 x1.0  portata 6.0  (1.00 0.04 0.02)  ombra  38 m
+  Luci/@SpotLight3D@419              (54.5, -18.2, -16.4)  energia 14.00 x1.0  portata 6.0  (0.25 1.00 0.45)  ombra  38 m
+  Luci/@OmniLight3D@423              (54.5, -18.4, -13.6)  energia 0.00 x1.0  portata 4.5  (1.00 0.04 0.02)  38 m
+  Luci/@OmniLight3D@418              (54.5, -18.4, -16.4)  energia 2.00 x1.0  portata 4.5  (0.25 1.00 0.45)  38 m
+  ins_paratia_0/@OmniLight3D@421     (54.0, -21.4, -16.4)  energia 1.50 x1.0  portata 3.0  (0.25 1.00 0.45)  39 m
+  Luci/@OmniLight3D@450              (61.5, -17.8, -17.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  44 m
+  con l'ombra: 16
+salvato torre_p0_portone__ombre.jpg  449 s
+LUCI p2_se6 da (37.0, -4.3, -11.0)
+  Luci/@OmniLight3D@309              (34.8, -3.8, -8.400001)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  3 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  4 m
+  Luci/@OmniLight3D@307              (34.3, -2.7, -8.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  4 m
+  Luci/@OmniLight3D@125              (39.5, -4.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  5 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  6 m
+  Luci/@OmniLight3D@97               (39.5, 1.5, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  7 m
+  Luci/@OmniLight3D@303              (37.6, -0.8, -18.8)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@301              (37.7, 0.3, -18.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@SpotLight3D@302              (37.6, 0.1, -18.5)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  9 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  11 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  11 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  12 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  12 m
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 1.60 x1.0  portata 3.5  (1.00 0.04 0.02)  12 m
+  Luci/@OmniLight3D@345              (27.5, -12.4, -9.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  13 m
+  Luci/@OmniLight3D@105              (39.5, -16.0, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  13 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@119              (39.5, -1.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  14 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  15 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  15 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  16 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  18 m
+  Luci/@SpotLight3D@474              (43.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  19 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  20 m
+  Luci/@SpotLight3D@471              (48.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  21 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  22 m
+  con l'ombra: 13
+salvato torre_p2_se6__ombre.jpg  473 s
+LUCI vista_giu da (22.5, 1.7, -15.0)
+  Luci/@OmniLight3D@340              (25.5, -0.3, -11.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  5 m
+  Luci/@SpotLight3D@254              (27.0, 2.3, -10.6)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  6 m
+  Luci/@OmniLight3D@95               (20.7, 6.0, -20.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  7 m
+  Luci/@OmniLight3D@297              (27.2, 2.2, -21.6)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@313              (24.4, -5.7, -11.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  8 m
+  Luci/@SpotLight3D@296              (27.5, 3.1, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  8 m
+  Luci/@OmniLight3D@113              (22.5, 1.1, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  8 m
+  Luci/@OmniLight3D@295              (27.7, 3.3, -21.7)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  9 m
+  Luci/@SpotLight3D@314              (24.4, -5.9, -11.4)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  9 m
+  Luci/@OmniLight3D@315              (24.5, -6.8, -11.1)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  10 m
+  Luci/@OmniLight3D@285              (32.2, -3.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  11 m
+  Luci/@OmniLight3D@330              (25.6, 8.6, -23.0)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  11 m
+  Luci/@OmniLight3D@278              (32.2, 8.8, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  12 m
+  SalaTorre/LuceLampo                (31.0, 1.1, -24.0)  energia 0.00 x0.4  portata 9.0  (0.85 0.90 1.00)  ombra  12 m
+  Luci/@SpotLight3D@188              (26.7, -9.7, -19.1)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@OmniLight3D@149              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@OmniLight3D@131              (22.5, -7.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  13 m
+  Luci/@SpotLight3D@166              (27.0, 13.4, -19.4)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  13 m
+  Luci/@OmniLight3D@319              (27.6, -8.7, -21.6)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  13 m
+  Luci/@SpotLight3D@320              (27.4, -8.900001, -21.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  13 m
+  Luci/@OmniLight3D@107              (27.0, 9.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@155              (31.0, 0.8, -25.6)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  14 m
+  Luci/@OmniLight3D@321              (27.1, -9.8, -21.5)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  14 m
+  Luci/@OmniLight3D@99               (31.0, -2.5, -4.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  14 m
+  Luci/@OmniLight3D@307              (34.3, -2.7, -8.3)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  14 m
+  Luci/@SpotLight3D@308              (34.5, -2.9, -8.400001)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  14 m
+  Luci/@OmniLight3D@103              (20.7, -12.0, -10.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  15 m
+  Luci/@OmniLight3D@309              (34.8, -3.8, -8.400001)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  15 m
+  Luci/@OmniLight3D@137              (22.5, -10.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  15 m
+  Luci/@OmniLight3D@345              (27.5, -12.4, -9.5)  energia 0.00 x1.0  portata 3.5  (1.00 0.04 0.02)  16 m
+  Luci/@OmniLight3D@101              (31.0, -8.0, -25.5)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  17 m
+  Luci/@SpotLight3D@221              (35.3, 13.4, -11.0)  energia 16.00 x0.4  portata 30.0  (1.00 0.88 0.72)  ombra  18 m
+  Luci/@OmniLight3D@292              (32.2, -14.2, -15.0)  energia 6.00 x0.4  portata 15.0  (1.00 0.82 0.62)  ombra  19 m
+  Luci/@OmniLight3D@125              (39.5, -4.9, -6.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  20 m
+  Luci/@OmniLight3D@325              (37.6, -11.7, -18.4)  energia 1.60 x1.0  portata 3.5  (0.10 1.00 0.30)  21 m
+  Luci/@SpotLight3D@326              (37.6, -11.9, -18.6)  energia 9.00 x1.0  portata 7.0  (0.10 1.00 0.30)  21 m
+  Luci/@OmniLight3D@327              (37.5, -12.8, -18.9)  energia 1.20 x1.0  portata 4.0  (0.10 1.00 0.30)  21 m
+  SalaTorre/@OmniLight3D@351         (31.0, -20.8, -15.0)  energia 1.00 x1.0  portata 10.0  (1.00 0.45 0.75)  24 m
+  Luci/@OmniLight3D@143              (39.5, -13.9, -23.5)  energia 4.00 x0.4  portata 8.0  (1.00 0.66 0.36)  25 m
+  Luci/@OmniLight3D@105              (39.5, -16.0, -15.0)  energia 3.50 x1.0  portata 7.5  (1.00 0.04 0.02)  ombra  25 m
+  SalaTorre/@SpotLight3D@353         (31.0, -22.5, -15.0)  energia 1.00 x1.0  portata 30.0  (1.00 0.45 0.75)  ombra  26 m
+  ObloLei/RossoFaccia                (39.8, -18.0, -13.7)  energia 2.50 x1.0  portata 1.8  (1.00 0.04 0.02)  ombra  26 m
+  SalaTorre/@OmniLight3D@352         (31.0, -23.5, -15.0)  energia 1.00 x1.0  portata 4.0  (1.00 0.45 0.75)  27 m
+  Luci/@OmniLight3D@400              (40.5, -16.1, -25.0)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  27 m
+  Luci/@OmniLight3D@462              (43.8, -17.3, -28.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  32 m
+  Luci/@OmniLight3D@458              (45.0, -19.3, -22.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  32 m
+  Luci/@SpotLight3D@474              (43.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  32 m
+  Luci/@OmniLight3D@446              (51.5, -16.8, -7.5)  energia 4.00 x0.4  portata 11.0  (1.00 0.66 0.36)  ombra  35 m
+  Luci/@OmniLight3D@470              (49.0, -17.2, -0.6)  energia 3.00 x0.4  portata 9.0  (0.85 0.95 1.00)  ombra  36 m
+  Luci/@SpotLight3D@471              (48.0, -18.8, -0.7)  energia 18.00 x0.4  portata 22.0  (1.00 0.88 0.72)  ombra  36 m
+  Luci/@OmniLight3D@442              (40.6, -27.5, -5.0)  energia 3.00 x1.0  portata 7.0  (0.25 1.00 0.45)  36 m
+  @Node3D@475/@OmniLight3D@477       (49.9, -21.2, -16.9)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  36 m
+  Luci/@OmniLight3D@410              (50.8, -20.5, -12.8)  energia 6.50 x0.4  portata 10.0  (1.00 0.66 0.36)  ombra  36 m
+  @Node3D@475/@OmniLight3D@476       (51.9, -21.2, -18.0)  energia 0.45 x1.0  portata 2.2  (1.00 0.16 0.68)  37 m
+  Luci/@SpotLight3D@424              (54.5, -18.2, -13.6)  energia 2.50 x1.0  portata 6.0  (1.00 0.04 0.02)  ombra  38 m
+  Luci/@SpotLight3D@419              (54.5, -18.2, -16.4)  energia 14.00 x1.0  portata 6.0  (0.25 1.00 0.45)  ombra  38 m
+  Luci/@OmniLight3D@423              (54.5, -18.4, -13.6)  energia 1.00 x1.0  portata 4.5  (1.00 0.04 0.02)  38 m
+  Luci/@OmniLight3D@418              (54.5, -18.4, -16.4)  energia 2.00 x1.0  portata 4.5  (0.25 1.00 0.45)  38 m
+  ins_paratia_0/@OmniLight3D@421     (54.0, -21.4, -16.4)  energia 1.50 x1.0  portata 3.0  (0.25 1.00 0.45)  39 m
+  BaracchinoFoto/LuceBaracchino      (43.1, -32.3, -5.1)  energia 0.00 x0.4  portata 2.6  (1.00 0.72 0.42)  41 m
+  Luci/@OmniLight3D@416              (43.6, -31.3, -2.1)  energia 6.50 x0.4  portata 10.0  (1.00 0.66 0.36)  ombra  41 m
+  Luci/@OmniLight3D@406              (50.0, -26.1, 1.9)  energia 3.50 x1.0  portata 8.0  (1.00 0.04 0.02)  ombra  43 m
+  Luci/@OmniLight3D@450              (61.5, -17.8, -17.5)  energia 4.00 x0.4  portata 11.0  (0.80 1.00 0.92)  ombra  44 m
+  con l'ombra: 24
+salvato torre_vista_giu__ombre.jpg  509 s
+WARNING: 1072 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
