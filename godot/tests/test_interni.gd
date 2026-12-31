@@ -176,12 +176,18 @@ func _luci_nuove_accese() -> PackedStringArray:
 		var padre := String(l.get_parent().name)
 		if not padre.begins_with("RossaDiPrima") and not padre.begins_with("Atmosfera") and not padre.begins_with("MostroSqualo") and l.name != &"LuceViola":
 			out.append(padre + "/" + String(l.name))
+	var aria := level.find_child("AriaCorridoio", true, false) as Node3D
+	if aria and aria.is_visible_in_tree():
+		out.append("AriaCorridoio")
 	return out
 
 
 ## Ogni lampada con l'ombra in più si paga in tutto il corridoio: la 0.6.1 ne mostrava tredici, la 0.8.2 venti.
 func _ombre_nel_corridoio() -> void:
 	print("Le lampade con l'ombra che si vedono dal corridoio")
+	var luci: Node = (level.find_children("*", "RisveglioSqualo", true, false)[0] as RisveglioSqualo).luci
+	while luci.call(&"in_passaggio"):
+		await get_tree().process_frame
 	var peggio := 0
 	var dove := ""
 	for x: float in [21.2, 18.5, 15.6, 13.0, 10.0, 7.0, 4.0, 1.5]:
@@ -517,23 +523,31 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(s.find_children("*", "CanvasLayer", true, false).is_empty(), "niente sullo schermo: né gocce né fiato (l'autore, 26 dicembre)")
 	check(pausa_ferma < 0.04, "nella pausa la testa resta ferma (al più %.3f m/s)" % pausa_ferma)
 	check(ultimo_chiusa >= 15, "l'ultimo morso resta chiuso (%d fotogrammi a 60 fps)" % ultimo_chiusa)
-	# il passaggio: il rosso cala mentre sale la luce del corridoio nuovo, e nessuna delle due fa un salto
+	# (subito: più tardi chi sta in piedi respira, e la camera con lui)
+	var ripreso := p.input_enabled and p.camera.position.is_zero_approx() and is_zero_approx(p.camera.rotation.z)
+	# il passaggio: il rosso cala mentre sale la luce del corridoio nuovo, e nessuna delle due fa un salto (si guarda quanto è accesa ogni
+	# lampada, non la sua energia: la conchiglia e gli oblò tremano da soli)
 	var in_passaggio: bool = s.luci.in_passaggio()
-	var prima := -1.0
+	var conchiglia := level.find_child("LuceConchiglia*", true, false)
+	var porta_fredda := level.find_child("LuceDallaPorta", true, false) as Light3D
+	var fredda_piena := float(s.luci.get(&"_porta_piena"))
+	var prima := []
 	var salto := 0.0
 	var secondi := 0.0
 	while s.luci.in_passaggio() and secondi < 6.0:
 		await get_tree().process_frame
 		secondi += 1.0 / 60.0
-		var somma := 0.0
-		for l in level.find_children("*", "OmniLight3D", true, false) + level.find_children("*", "SpotLight3D", true, false):
-			var q := (l as Node3D).global_position
-			if (l as Light3D).is_visible_in_tree() and q.z > -2.7 and q.x > 9.0 and not String(l.get_parent().name).begins_with("Atmosfera") and int(l.get_parent().get(&"modalita") if l.get_parent().get(&"modalita") != null else 0) == 0:
-				somma += (l as Light3D).light_energy
-		if prima > 0.0:
-			salto = maxf(salto, absf(somma - prima) / prima)
-		prima = somma
-	check(in_passaggio and salto < 0.10, "quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più %.0f%% in un fotogramma)" % (salto * 100.0))
+		if not s.luci.in_passaggio():
+			break
+		var ora := [float(rosse[2].get(&"fattore")), float(conchiglia.get(&"fattore")), porta_fredda.light_energy / fredda_piena]
+		for i in prima.size():
+			salto = maxf(salto, absf(float(ora[i]) - float(prima[i])))
+		if prima.is_empty():
+			# (la scena finisce a passaggio già cominciato: lì il rosso e la luce nuova si pareggiano)
+			salto = absf(float(ora[0]) + float(ora[1]) - 1.0)
+		prima = ora
+	salto = maxf(salto, maxf(float(prima[0]), 1.0 - float(prima[1])))
+	check(in_passaggio and salto < 0.02, "quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più %.1f%% in un fotogramma)" % (salto * 100.0))
 	check(level.find_children("RossaDiPrima*", "", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).is_empty(), "e le rosse di allora non ci sono più")
 	var lampade_ok := true
 	for le in lampade:
@@ -556,8 +570,7 @@ func _scena_squalo(start: Marker3D) -> void:
 		check(int(c.get(&"squalo_passo", 0)) >= 8, "e i passi pesanti (%d)" % int(c.get(&"squalo_passo", 0)))
 		check(int(c.get(&"squalo_denti", 0)) == 3 and int(c.get(&"squalo_ringhio", 0)) == 1,
 			"i denti ai tre morsi e il ringhio quando si gira")
-	check(p.input_enabled and p.camera.position.is_zero_approx() and is_zero_approx(p.camera.rotation.z),
-		"il giocatore riprende il controllo, la camera torna normale")
+	check(ripreso, "il giocatore riprende il controllo, la camera torna normale")
 	check(p.global_position.distance_to(pos0) < 0.05, "ed è ancora dove si è svegliato")
 	check(s.squalo == null, "lo squalo non c'è più")
 	check(perno != null and is_zero_approx(perno.rotation.y), "la porta tagliafuoco è chiusa")
