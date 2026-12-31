@@ -24,6 +24,8 @@ const DENTRO := 0.006
 const SPESSORE := 0.0026
 const SEGMENTI := 12
 
+## Il filo che si è staccato e cade: [dove sta il capo di sopra, quanto è lungo, la sua velocità].
+var _cade: Array = []
 var attivo := true
 var _sk: Skeleton3D
 var _testa := -1
@@ -101,6 +103,16 @@ func _dove(capo: Array) -> Vector3:
 		q += (_sk.get_bone_global_pose(int(c[0])) * (c[2] as Vector3)) * float(c[1])
 		tot += float(c[1])
 	return _sk.global_transform * (q / maxf(tot, 0.001))
+
+
+## (31 dicembre) La colata si allunga e a un fiuto si stacca: il filo cade intero, e la goccia con lui.
+func stacca() -> void:
+	if _colata.is_empty() or not attivo or float(_colata["l"]) < 0.03:
+		return
+	_cade = [_dove(_colata["da"]), float(_colata["l"]), 0.0]
+	_colata["l"] = 0.015
+	if _gocce:
+		_gocce.restart()
 
 
 func _crea_gocce() -> void:
@@ -200,6 +212,14 @@ func _process(delta: float) -> void:
 	if _gocce:
 		_gocce.emitting = attivo
 		_gocce.global_position = punta
+	if not _cade.is_empty():
+		_cade[2] = float(_cade[2]) + 9.8 * delta
+		_cade[0] = (_cade[0] as Vector3) + Vector3.DOWN * float(_cade[2]) * delta
+		var su := _cade[0] as Vector3
+		if su.y < _sk.global_position.y:
+			_cade.clear()
+		else:
+			_nastro(su, su + Vector3.DOWN * float(_cade[1]), Vector3.FORWARD, 0.006, SPESSORE * 1.2 * _forza, 0.4, float(_colata["fase"]), 0.8, occhio)
 	_mesh.surface_end()
 
 
