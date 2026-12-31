@@ -6,7 +6,7 @@ extends Node
 ##   ... --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/scatti_scena.gd <cartella> zona=camerini [viste=a,b]
 ## preset=alto, disegni=12, lancia=1, elenco=1 (le luci accese a ogni vista). I file: <vista>.jpg
 ## vicino=1: al posto delle viste, da un metro e con una luce in mano, le cose piccole appese o appoggiate messe dalla squadra (collaudo).
-## costo=1: per ogni vista, quanto dura un fotogramma senza un pezzo per volta (sul renderer software: vale il confronto, non il valore).
+## costo=1 (o costo=<vista>): quanto dura un fotogramma senza un pezzo per volta (sul renderer software: vale il confronto, non il valore).
 
 const OCCHI := 1.6
 
@@ -166,7 +166,7 @@ func _scatta(nome: String, v: Array) -> void:
 		await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.93)
 	_peso(nome)
-	if o.get("costo", "0") == "1":
+	if o.get("costo", "0") in ["1", nome]:
 		await _costo(nome)
 	RenderingServer.render_loop_enabled = false
 
