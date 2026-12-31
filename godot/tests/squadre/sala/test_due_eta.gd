@@ -1,7 +1,8 @@
 extends Node
 ## CI: {"nome": "La sala a due età: chi entra vede quella di sempre, il nuovo arriva senza farsi vedere", "limite_minuti": 9}
 ## SalaDiPrima. All'ingresso: tutte le lampade accese, i muri e la luna di sempre, e chi dorme non si disegna, non pensa e non ha corpi.
-## Superata la vasca: piscina e area bimbi prendono le cose nuove, e niente compare mentre è inquadrato. Al blackout tutto il resto.
+## Superata la vasca: piscina e area bimbi prendono le cose nuove, e niente compare mentre è inquadrato; i tubi e le rosse di troppo muoiono uno
+## alla volta, mai inquadrati, finché restano quattro tubi e cinque rosse. Al blackout tutto il resto.
 ## I salvataggi fatti in sala (anche con la 0.8) ripartono nell'età giusta, già a posto.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/sala/test_due_eta.gd
 
@@ -111,6 +112,31 @@ func _muri() -> Vector2i:
 	return r
 
 
+func _regia_luci() -> LuciSalaRegia:
+	return livello.find_child("RegiaDellaSala", true, false) as LuciSalaRegia
+
+
+## Quante lampade hanno il vetro acceso: [tubi, rosse], dai triangoli della mesh.
+func _vetri_accesi() -> Array[int]:
+	var r: Array[int] = [0, 0]
+	var m := livello.find_child("sala_lampade", true, false) as MeshInstance3D
+	var regia := _regia_luci()
+	for s in m.mesh.get_surface_count():
+		var b := m.get_active_material(s) as BaseMaterial3D
+		if b == null or not b.emission_enabled:
+			continue
+		var accesi: PackedInt32Array = m.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX]
+		var primo := {}
+		for i in range(0, accesi.size(), 3):
+			primo[accesi[i]] = true
+		for v: Array in regia._vetri:
+			if v[1] == b:
+				for nome: String in v[4]:
+					var suoi: PackedInt32Array = v[4][nome]
+					r[1 if v[3] else 0] += int(not suoi.is_empty() and primo.has(suoi[0]))
+	return r
+
+
 ## Le lampade accese: [tubi, rosse, in tutto quelle appese].
 func _lampade() -> Array[int]:
 	var r: Array[int] = [0, 0, 0]
@@ -160,6 +186,9 @@ func _run() -> void:
 	_controlla_sonno(piscina + buio)
 	var l := _lampade()
 	check(l[0] == 29 and l[1] == 20, "i 29 tubi e le 20 rosse sono accesi (%d e %d)" % [l[0], l[1]])
+	check(_vetri_accesi() == [29, 20], "e i loro vetri (%s)" % str(_vetri_accesi()))
+	check(LuciSalaRegia.muore_ogni == Vector2(2.0, 5.0), "muore una lampada ogni 2-5 secondi")
+	LuciSalaRegia.muore_ogni = Vector2(0.15, 0.3)      # (qui più in fretta: la passeggiata dura 40 secondi)
 	var m := _muri()
 	check(m.x == 0 and m.y > 50, "i muri hanno i materiali di sempre (%d superfici nuove su %d)" % [m.x, m.y])
 	check(_nave() != null and not _nave().visible and not _nave().can_process(), "non piove, e i teli non pendono")
@@ -181,6 +210,20 @@ func _run() -> void:
 			if not d.punti.is_empty():
 				lunghe[n] = Array(d.punti).map(func(q: Vector3) -> AABB: return AABB(q - Vector3.ONE * d.raggio, Vector3.ONE * d.raggio * 2.0))
 	var luna_min := 9.0
+	var vive := {}
+	for n: Light3D in livello.get_node(^"Sala/Luci").find_children("luce_*", "Light3D", true, false):
+		if String(n.name).begins_with("luce_neon") or String(n.name).begins_with("luce_emergenza"):
+			vive[n] = true
+	var morti: Array[int] = []      # (il fotogramma in cui ognuna comincia a morire)
+	var morte_viste := []
+	var passo := 0
+	var guarda_le_lampade := func(adesso: int) -> void:
+		for n: Light3D in vive.keys():
+			if _regia_luci().morta(n):
+				vive.erase(n)
+				morti.append(adesso)
+				if Vista.vede_scatola(AABB(n.global_position - Vector3.ONE * 0.3, Vector3.ONE * 0.6), null, 0.0):
+					morte_viste.append(String(n.name))
 	for i in range(1, STRADA.size()):
 		var da: Vector3 = STRADA[i - 1][0]
 		var a: Vector3 = STRADA[i][0]
@@ -195,12 +238,14 @@ func _run() -> void:
 							else n is VisualInstance3D and Vista.vede(n as Node3D, 0.0)
 					if si_vede:
 						viste.append("%s da %s" % [n.name, p.global_position.snapped(Vector3.ONE * 0.1)])
+			passo += 1
+			guarda_le_lampade.call(passo)
 			var q := (f + 1.0) / quanti
 			_metti(da.lerp(a, q), (STRADA[i - 1][1] as Vector3).lerp(STRADA[i][1], smoothstep(0.0, 1.0, q)))
 			await get_tree().process_frame
 			luna_min = minf(luna_min, luna.light_energy)
 		if i == 3:
-			check(SalaDiPrima.adesso() == SalaDiPrima.Tempo.PRIMA and comparse.is_empty(), "prima della vasca non cambia niente")
+			check(SalaDiPrima.adesso() == SalaDiPrima.Tempo.PRIMA and comparse.is_empty() and morti.is_empty(), "prima della vasca non cambia niente")
 	check(SalaDiPrima.adesso() == SalaDiPrima.Tempo.PISCINA, "superata la vasca comincia la piscina")
 	check(piscina.all(func(n: Node) -> bool: return not n is Node3D or (n as Node3D).visible),
 			"palme e scivoli hanno preso posto (%s; %s)" % [_nomi(comparse), _regola().racconta().left(120)])
@@ -212,9 +257,19 @@ func _run() -> void:
 	check(_nave().visible and _nave().can_process() and _nave().zona.pioggia > 0.9, "piove dai buchi della cupola (%.2f)" % _nave().zona.pioggia)
 	var barche := _barche().multimesh.visible_instance_count
 	check(_regola()._scambi.is_empty() and barche > 5, "e i fogli della piscina sono barche (%d; ne mancano %d)" % [barche, _regola()._scambi.size()])
+	# (e se ne restava qualcuna, un'occhiata attorno)
+	for f in 240:
+		passo += 1
+		guarda_le_lampade.call(passo)
+		p.set_look(TAU * f / 240.0, 0.0)
+		await get_tree().process_frame
 	l = _lampade()
 	m = _muri()
-	check(l[0] >= 28 and l[1] == 20 and m.x == 0, "lampade e muri sono ancora quelli di sempre (%d tubi, %d rosse, %d superfici nuove)" % [l[0], l[1], m.x])
+	check(m.x == 0, "i muri sono ancora quelli di sempre (%d superfici nuove)" % m.x)
+	check(l[0] == 4 and l[1] == 5 and _vetri_accesi() == [4, 5], "restano quattro tubi e cinque rosse (%d e %d, vetri %s)" % [l[0], l[1], str(_vetri_accesi())])
+	var insieme := range(1, morti.size()).filter(func(k: int) -> bool: return morti[k] - morti[k - 1] < 8).size()
+	check(morti.size() == 40 and insieme == 0, "le altre 40 sono morte una alla volta (%d, %d insieme)" % [morti.size(), insieme])
+	check(morte_viste.is_empty(), "nessuna mentre era inquadrata %s" % str(morte_viste))
 
 	print("--- il blackout, da sotto")
 	_metti(Vector3(1.0, -9.0, 32.0), Vector3(1.0, -8.0, 40.0))
@@ -235,9 +290,12 @@ func _run() -> void:
 			"dalla spiaggia: la piscina nuova c'è già (%s)" % _regola().racconta())
 	check(_barche().visible and _barche().multimesh.visible_instance_count == barche and _regola()._scambi.is_empty(), "coi fogli già barche (%d)" % _barche().multimesh.visible_instance_count)
 	l = _lampade()
-	check(l[0] >= 28 and l[1] == 20 and _muri().x == 0 and _nave().visible and _nave().zona.pioggia > 0.9, "con le lampade e i muri di sempre, e piove già")
+	check(l[0] == 4 and l[1] == 5 and _vetri_accesi() == [4, 5] and _muri().x == 0 and _nave().visible and _nave().zona.pioggia > 0.9,
+			"con le lampade di troppo già spente (%d tubi e %d rosse), i muri di sempre, e piove già" % [l[0], l[1]])
 	await _apri(_salvato("Piscina/CheckpointPozzaVuota", 40, Vector3(0, -2.0, -1.0), 0))
 	check(SalaDiPrima.adesso() == SalaDiPrima.Tempo.PISCINA, "dal fondo della piscina: lo stesso")
+	await _apri(_salvato("Tecnici/Logica/Checkpoint/CheckpointSalaPompe", 60, Vector3(0, -9.05, 31.76), 0))
+	check(SalaDiPrima.adesso() == SalaDiPrima.Tempo.PISCINA, "dalla sala pompe, prima del blackout: lo stesso")
 	await _apri(_salvato("Tecnici/Logica/Checkpoint/CheckpointSerranda", 169, Vector3(-15.0, 0, 19.3), 2))
 	_controlla_buio([])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
@@ -263,7 +321,7 @@ func _controlla_buio(prima: Array[Node]) -> void:
 	var m := _muri()
 	check(m.x >= 50, "i muri sono quelli nuovi (%d superfici su %d; le altre sono vetri, insegne e oggetti)" % [m.x, m.y])
 	var l := _lampade()
-	check(l[0] <= 4 and l[1] <= 5, "tubi e rosse di prima sono morti, tranne sulle uscite (%d e %d)" % [l[0], l[1]])
+	check(l[0] == 0 and l[1] == 5 and _vetri_accesi() == [0, 5], "tubi e rosse di prima sono morti, tranne sulle uscite (%d e %d, vetri %s)" % [l[0], l[1], str(_vetri_accesi())])
 	var basse := livello.find_children("RossaBassa*", "Light3D", true, false).filter(func(n: Light3D) -> bool: return n.is_visible_in_tree())
 	check(basse.size() == 8, "otto rosse basse fanno le sagome (%d)" % basse.size())
 	check(_nave().visible and _nave().vetri != null, "piove, e dietro gli oblò c'è il mare")

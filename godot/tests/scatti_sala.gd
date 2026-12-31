@@ -114,6 +114,9 @@ func _run() -> void:
 	var wm := get_node_or_null(^"/root/WaterManager")
 	if wm:
 		wm.set(&"quality", 1)
+	# SCATTI_SVELTO=1: finché la camera non è al suo posto non si disegna (sul renderer software un fotogramma della sala dura decine di secondi)
+	if OS.get_environment("SCATTI_SVELTO") == "1":
+		RenderingServer.render_loop_enabled = false
 	# La scena si istanzia a mano per togliere gli interni prima che entrino nell'albero.
 	level = (load(LEVEL) as PackedScene).instantiate()
 	var togli := PackedStringArray(["Interni"])
@@ -286,6 +289,9 @@ func _girati(da: Vector3, verso: Vector3) -> void:
 	RenderingServer.render_loop_enabled = false
 	p.look_at_point(da * 2.0 - verso + Vector3.UP * 3.0)
 	await _frames(240)
+	var luci := level.find_child("RegiaDellaSala", true, false)
+	if luci and luci.has_method(&"spegni_subito"):
+		luci.call(&"spegni_subito")      # (superata la vasca i tubi di troppo muoiono in un paio di minuti: qui sono già passati)
 	RenderingServer.render_loop_enabled = true
 
 

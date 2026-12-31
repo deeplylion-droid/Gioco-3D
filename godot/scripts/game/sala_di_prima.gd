@@ -2,9 +2,10 @@ class_name SalaDiPrima
 extends Node
 ## La sala ha due età. Chi entra vede quella di sempre (la 0.6.1); quello che è arrivato dopo c'è già, ma dorme: non si disegna, non ha
 ## corpi, non fa ombra, non pensa. Si sveglia in due tempi, e mai davanti agli occhi:
-##   PISCINA   superata la vasca di lei: la nuvola si apre (Campana), comincia a piovere dai buchi della cupola (SalaNave), e le cose della
-##             piscina e dell'area bimbi prendono posto una alla volta, quando nessuno le inquadra (palme e scivoli, CieloSala)
-##   BUIO      al blackout, mentre chi gioca è di sotto: lampade, muri, oblò, ordine, torta
+##   PISCINA   superata la vasca di lei: la nuvola si apre (Campana), comincia a piovere dai buchi della cupola (SalaNave), le cose della
+##             piscina e dell'area bimbi prendono posto una alla volta, quando nessuno le inquadra (palme e scivoli, CieloSala; i fogli
+##             che diventano barche), e i tubi di troppo muoiono alle spalle di chi gioca (LuciSalaRegia)
+##   BUIO      al blackout, mentre chi gioca è di sotto: le lampade basse, i muri, gli oblò, l'ordine, la torta
 ## Ripartendo da dopo, subito. Lo mette la sala appena entra in scena (sala_principale.gd), prima di tutti gli altri.
 ##
 ##   SalaDiPrima.adesso() >= SalaDiPrima.Tempo.BUIO
@@ -18,10 +19,12 @@ signal cambiato(tempo: Tempo)
 
 enum Tempo { PRIMA, PISCINA, BUIO }
 
-## La sala, le stanze sotto comprese, e la linea oltre la quale comincia la piscina (z), o quanto più in basso (y).
+## La sala; la linea oltre la quale comincia la piscina (z), o quanto più in basso (y); e da quale quota si è nelle stanze di sotto, che
+## stanno anche fuori dalla sala.
 const SALA := AABB(Vector3(-20.5, -14.0, -24.5), Vector3(41.0, 40.0, 44.6))
 const OLTRE := 4.0
 const SOTTO := -0.6
+const STANZE_SOTTO := -3.0
 ## I muri che al blackout diventano quelli nuovi (Superfici). La cupola per prima: Campana la riveste subito dopo. Piscina e area bimbi
 ## li hanno da sempre: dall'ingresso non si vedono.
 const MURI: Array[NodePath] = [^"Sala/Cupola", ^"Sala/Architettura", ^"Sala/VascaCentrale", ^"Sala/TorreScivoli", ^"Sala/Interattivi"]
@@ -80,7 +83,7 @@ static func adesso() -> Tempo:
 
 ## Oltre la vasca di lei, o già in basso.
 static func oltre(p: Vector3) -> bool:
-	return SALA.has_point(p) and (p.z < OLTRE or p.y < SOTTO)
+	return p.y < STANZE_SOTTO or SALA.has_point(p) and (p.z < OLTRE or p.y < SOTTO)
 
 
 # --- Chi la usa --------------------------------------------------------------------------------
@@ -170,13 +173,25 @@ func _vai(a: Tempo) -> void:
 			if is_instance_valid(e[0]):
 				(e[2] as Callable).call()
 	if _tempo == Tempo.BUIO:
-		# (chi gioca è di sotto: qui non c'è nessuno che guarda)
-		for d in _dormono:
-			_sveglia(d)
-		_dormono.clear()
-		for e: Array in _scambi:
-			(e[2] as Callable).call()
-		_scambi.clear()
+		_tutto_adesso()      # (chi gioca è di sotto: qui non c'è nessuno che guarda)
+
+
+## Quello che aspettava questo tempo, senza guardare se qualcuno lo vede.
+func _tutto_adesso() -> void:
+	for d in _dormono.filter(func(d: Dorme) -> bool: return d.fino_a <= _tempo):
+		_sveglia(d)
+		_dormono.erase(d)
+	var pronti := _scambi.filter(func(e: Array) -> bool: return e[1] <= _tempo)
+	_scambi = _scambi.filter(func(e: Array) -> bool: return e[1] > _tempo)
+	for e: Array in pronti:
+		(e[2] as Callable).call()
+
+
+## A [param tempo] in un colpo solo, tutto al suo posto: per le prove e gli scatti.
+static func vai_subito(tempo: Tempo) -> void:
+	if is_instance_valid(attuale):
+		attuale._vai(tempo)
+		attuale._tutto_adesso()
 
 
 func _process(delta: float) -> void:
