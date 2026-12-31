@@ -30,9 +30,9 @@ const BASSE := [
 	[Vector3(18.6, 0.3, -9.6), Vector3(12.0, 0.8, -8.0)],     # accanto al portone
 	[Vector3(17.9, 0.3, 13.6), Vector3(9.0, 0.6, 12.0)],      # gli sdrai a est
 ]
-## Quanto valgono le basse, nello stesso ordine (0.8.0). Erano tutte uguali e l'occhio non sapeva dove andare: ne chiama una
+## Quanto valgono le basse, nello stesso ordine (un quarto meno che nella 0.8.2). Erano tutte uguali e l'occhio non sapeva dove andare: ne chiama una
 ## sola, quella sotto la struttura dei bimbi, in fondo alla strada che parte dalla serranda; le altre fanno appena la sagoma.
-const BASSE_ENERGIE := [9.0, 9.0, 20.0, 48.0, 12.0, 4.0, 5.0, 6.0]
+const BASSE_ENERGIE := [7.0, 7.0, 15.0, 36.0, 9.0, 3.0, 4.0, 5.0]
 ## Chi fa ombra: le tre sulla strada. (Le due tolte alla piscina e allo squalo sono andate alle vetrate.)
 const BASSE_OMBRE := [2, 3, 4]
 ## Le rosse sopra le uscite, dopo il blackout, valgono tanto così.
@@ -65,11 +65,10 @@ func prepara(sala: Node3D, tempesta: Tempesta) -> void:
 	_tempesta = tempesta
 	_costruisci()
 	_prepara_vetri()
-	RegiaLuce.attiva_cambiata.connect(func(_si: bool) -> void: _applica())
 	GameState.luci_cambiate.connect(func(_f) -> void: _applica())
 	_applica()
 	_metti_fila()
-	if RegiaLuce.attiva and is_instance_valid(SalaDiPrima.attuale):      # (nello spot no: lì la sala è quella di vent'anni prima)
+	if is_instance_valid(SalaDiPrima.attuale):      # (nello spot no: lì la sala è quella di vent'anni prima)
 		SalaDiPrima.aspetta(self, SalaDiPrima.Tempo.PISCINA, _comincia_a_spegnere.bind(SalaDiPrima.adesso() >= SalaDiPrima.Tempo.PISCINA))
 
 
@@ -100,7 +99,7 @@ func _costruisci() -> void:
 
 
 func _applica() -> void:
-	var si: bool = RegiaLuce.attiva and GameState.luci == GameState.Luci.BLACKOUT
+	var si := GameState.luci == GameState.Luci.BLACKOUT
 	for l in _basse:
 		l.visible = si
 	for l in _fila:

@@ -12,7 +12,7 @@ const POSTI := 2
 const OGNI := 0.3
 const LONTANO := 13.0
 ## Quanto sfuma quando una lampada prende il posto di un'altra (al secondo).
-const SFUMA := 0.9
+const SFUMA := 1.5
 ## Un fascio conta così tanto più di una lampada tonda: la polvere si vede dove la luce ha un bordo.
 const FASCI := 2.5
 ## Fuori, sotto la pioggia, la polvere non c'è.

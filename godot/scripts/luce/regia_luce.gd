@@ -12,9 +12,6 @@ extends Node
 ## Una lampada è morta o si è riaccesa (spegni_fila, riaccendi_fila): l'audio ci mette il relè.
 signal lampada_spenta(luce: Node3D, dove: Vector3)
 signal lampada_accesa(luce: Node3D, dove: Vector3)
-## (non parte più: la guarda ancora LuciSala)
-@warning_ignore("unused_signal")
-signal attiva_cambiata(si: bool)
 
 const RUOLO := &"ruolo_luce"
 const RUOLI: Array[StringName] = [&"chiave", &"contro", &"accento", &"pratica"]
@@ -297,8 +294,3 @@ func _conta_luci(delta: float, pos: Vector3) -> void:
 		_rimbalzi.remove_at(_prossimo_rimbalzo)
 	elif (gi as VoxelGI).is_visible_in_tree() and ((gi as VoxelGI).to_local(pos).abs() - (gi as VoxelGI).size * 0.5).clamp(Vector3.ZERO, Vector3.INF).length() < 20.0:
 		sfoltisci(gi)
-
-
-# --- Finché la sala non toglie le sue chiamate ----------------------------------------------------
-
-var attiva := true
