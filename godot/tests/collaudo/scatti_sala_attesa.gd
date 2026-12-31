@@ -20,6 +20,9 @@ const VISTE := {
 	"grata": [Vector3(0.75, 0, 0.55), Vector3(0.9, -0.1, 1.35)],
 	"bambola": [Vector3(0.45, 0, -1.15), Vector3(0.12, 0.72, -2.1)],
 	"tacche": [Vector3(-1.45, 0, 1.75), Vector3(-1.4, 1.42, 3.2)],
+	"lavandino": [Vector3(-0.15, -0.35, 2.55), Vector3(-0.6, 0.84, 3.2)],
+	"lavandino_lato": [Vector3(0.05, -0.62, 2.95), Vector3(-0.6, 0.88, 3.17)],
+	"lavandino_fronte": [Vector3(-0.6, -0.1, 2.35), Vector3(-0.6, 0.7, 3.2)],
 	"occhio": [Vector3(-0.2, -0.75, -1.05), Vector3(-0.16, 0.56, -0.42)],
 }
 
