@@ -17,7 +17,7 @@ const FORME := {"sala_struttura_gioco": true, "QUADRO_elettrico": false, "QUADRO
 const SAGOME: Array[StringName] = [&"sbarre"]
 ## Le mesh che Posa e LookInterni interrogano coi raggi appena la sala entra.
 const TRIANGOLI := ["sala_struttura_gioco", "sala_pareti_basse", "sala_pareti_alte", "sala_pavimento", "sala_obloi", "sala_lampade",
-		"arrivo_bordi", "corridoio_statico", "scafo_ferro", "spogliatoi_statico", "spogliatoi_pelle", "stanzino_statico", "stanzino_pelle", "TURBINA_1",
+		"arrivo_bordi", "corridoio_statico", "scafo_ferro", "spogliatoi_statico", "stanzino_statico", "TURBINA_1",
 		"FILTRO_1"]
 
 var finito := false

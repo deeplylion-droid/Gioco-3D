@@ -14,15 +14,12 @@ const CARTELLA := "res://assets/prova/"
 ## partenza ha fatto le parti fino alla sua.
 const FATTI := {
 	"interni": {
-		"SogliaApertura": {"fatta": true},
 		"Interni": {"armadietto": true, "docce": true, "tornello": true},
-		"Interni/DocceNote": {"fatto": true},
 		"Interni/CorridoioVivo": {"fatte": 1},
 		"Interni/Meccanismi/PulsanteTornello": {"powered": true},
 		"Interni/Meccanismi/Saracinesca": {"latched": true, "open": 1.0},
 	},
 	"piscina": {
-		"Gioco/SogliaSala": {"fatta": true},
 		"Piscina/Pozza": {"fill": 0.0, "mix": {}},
 		"Piscina/PulsantePortello": {"powered": true},
 		"Piscina/SvuotaPiscina": {"attivo": true},

@@ -100,7 +100,6 @@
 [ext_resource type="Script" path="res://scripts/game/ombre_ferme.gd" id="ombre_ferme"]
 [ext_resource type="Script" path="res://scripts/game/ritorni_sala.gd" id="ritorni_sala"]
 [ext_resource type="Script" path="res://scripts/game/muri_che_coprono.gd" id="muri_che_coprono"]
-[ext_resource type="Script" path="res://scripts/game/soglia_sala.gd" id="sala_soglia"]
 [ext_resource type="Script" path="res://scripts/game/cielo_sala.gd" id="sala_cielo"]
 [ext_resource type="Script" path="res://scripts/game/ordine.gd" id="sala_ordine"]
 [ext_resource type="Script" path="res://scripts/game/vetrate.gd" id="sala_vetrate"]
@@ -1057,10 +1056,6 @@ script = ExtResource("ombre_ferme")
 
 [node name="Campana" type="Node3D" parent="Gioco"]
 script = ExtResource("sala_campana")
-
-[node name="SogliaSala" type="Node3D" parent="Gioco" node_paths=PackedStringArray("lampione")]
-script = ExtResource("sala_soglia")
-lampione = NodePath("../../Vasca/Sfarfallio")
 
 [node name="CieloSala" type="Node3D" parent="."]
 script = ExtResource("sala_cielo")
