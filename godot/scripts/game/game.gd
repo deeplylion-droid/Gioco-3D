@@ -240,6 +240,19 @@ func caricamenti_in_corso() -> bool:
 	return _compila.occupato() or _si_carica()
 
 
+## Chi si sta caricando adesso, per i registri: i file in mano ai thread, quelli in fila, e se si compilano script.
+func chi_si_carica() -> String:
+	var out: PackedStringArray = []
+	for percorso in _caricamenti:
+		if ResourceLoader.load_threaded_get_status(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			out.append(percorso.trim_prefix("res://"))
+	for e: Array in _in_fila:
+		out.append("in fila: " + String(e[0]).trim_prefix("res://"))
+	if _compila.occupato():
+		out.append("script: " + _compila.a_che_punto())
+	return ", ".join(out)
+
+
 func _si_carica() -> bool:
 	if not _in_fila.is_empty():
 		return true

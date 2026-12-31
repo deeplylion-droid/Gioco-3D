@@ -193,7 +193,8 @@ func _partenza_da_riga() -> void:
 				int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20,
 				int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)) >> 20,
 				int(Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED)) >> 20,
-				int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Engine.get_frames_per_second()), _pipeline()]))
+				int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Engine.get_frames_per_second()), _pipeline()]
+				+ (" carica=[%s]" % Game.chi_si_carica() if Game.caricamenti_in_corso() and String(sc.name if sc else "") != "Caricamento" else "")))
 	albero.root.add_child(conta)
 	conta.start()
 	if esci > 0.0:

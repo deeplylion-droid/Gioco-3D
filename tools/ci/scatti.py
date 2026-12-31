@@ -7,12 +7,14 @@ Una riga per lavoro, quattro campi separati da |:
 Al posto del test si può scrivere:
     ci        esegue i test dell'elenco della CI che contengono una delle parole (gli argomenti), come farebbe la build
     script    esegue uno script di godot/tests senza schermo, per esempio check_scripts.gd (il primo argomento)
-In questi due casi non servono immagini: conta il codice d'uscita, e i registri tornano con gli scatti.
+    gioco     il gioco vero, dal titolo, coi suoi argomenti (--partenza=torre --preset=basso ...: menu_principale.gd), come la prova su
+              Vulkan ma dal progetto. Se resta fermo ad aspettare un caricamento, le tracce di tutti i thread (tracce_*.txt)
+In questi casi non servono immagini: conta il codice d'uscita, e i registri tornano con gli scatti.
 
 Uso: scatti.py nomi | elenco | esegui <nome>
 Le immagini finiscono in build/scatti/<nome>/, col registro e una riga di tempi e memoria.
 """
-import json, os, re, resource, shlex, subprocess, sys, time
+import json, os, re, resource, shlex, shutil, subprocess, sys, time
 
 RADICE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ELENCO = os.path.join(RADICE, "tools", "ci", "scatti.txt")
@@ -27,7 +29,7 @@ def lavori():
         campi = [c.strip() for c in riga.split("|")]
         if len(campi) != 4 or not re.fullmatch(r"[a-z0-9_-]+", campi[0]) or campi[0] in fuori:
             sys.exit(f"::error::scatti.txt, riga {n}: servono 4 campi e un nome nuovo ({riga})")
-        if campi[2] not in ("ci", "script") and not os.path.exists(os.path.join(RADICE, "godot", "tests", campi[2])):
+        if campi[2] not in ("ci", "script", "gioco") and not os.path.exists(os.path.join(RADICE, "godot", "tests", campi[2])):
             sys.exit(f"::error::scatti.txt, riga {n}: godot/tests/{campi[2]} non c'è")
         fuori[campi[0]] = campi[1:]
     return fuori
@@ -81,6 +83,53 @@ def corri(comando, amb, registro):
         return p.wait()
 
 
+def gioco(dove, amb, arg):
+    """Il gioco vero con gli argomenti della prova. THREAD=8 nelle variabili: tanti thread nel pool, come su un PC normale."""
+    prova = os.path.join(dove, "prova.log")
+    open(prova, "w").close()
+    if amb.get("THREAD"):
+        with open(os.path.join(RADICE, "godot", "override.cfg"), "a", encoding="utf-8") as f:
+            f.write("\n[threading]\nworker_pool/max_threads=%s\n" % amb["THREAD"])
+    if not shutil.which("gdb"):
+        subprocess.run("sudo apt-get install -y -qq gdb > /dev/null", shell=True)
+    comando = ["xvfb-run", "-a", "-s", "-screen 0 640x360x24", "godot", "--path", "godot", "--rendering-driver", "vulkan", "--resolution", "640x360", "--",
+               *arg, "--registro-prova=" + prova]
+    limite, fermo, tracce, da = float(amb.get("LIMITE", 3000)), float(amb.get("FERMO", 240)), 0, 0.0
+    inizio = time.time()
+    with open(os.path.join(dove, "registro.txt"), "w", encoding="utf-8") as r:
+        p = subprocess.Popen(comando, cwd=RADICE, env=amb, stdout=r, stderr=subprocess.STDOUT)
+        while p.poll() is None and time.time() - inizio < limite:
+            time.sleep(10)
+            righe = open(prova, encoding="utf-8", errors="replace").read().splitlines()
+            ultima = next((x for x in reversed(righe) if "PROVA t=" in x), "")
+            muta = time.time() - os.path.getmtime(prova) > fermo and "Caricamento" not in ultima
+            if muta or "carica=[" in ultima:
+                da = da or time.time()
+            else:
+                da = 0.0
+            if da and time.time() - da > fermo and tracce < 3:
+                tracce += 1
+                da = time.time() - fermo / 2
+                for pid in figli(p.pid):
+                    with open(os.path.join(dove, "tracce_%d.txt" % tracce), "w", encoding="utf-8") as f:
+                        f.write(ultima + "\n")
+                        f.flush()
+                        subprocess.run(["sudo", "timeout", "120", "gdb", "-p", str(pid), "-batch", "-nx", "-ex", "set pagination off", "-ex", "info threads",
+                                        "-ex", "thread apply all bt 40"], stdout=f, stderr=subprocess.STDOUT)
+            if muta and tracce >= 3:
+                break
+        if p.poll() is None:
+            for pid in figli(p.pid):
+                os.kill(pid, 9)
+            p.wait()
+    righe = open(prova, encoding="utf-8", errors="replace").read()
+    eventi = [x for x in righe.splitlines() if "PROVA: " in x]
+    riga = "esce %s in %d s, %d tracce\n%s" % (p.returncode, time.time() - inizio, tracce, "\n".join("   " + x[:300] for x in eventi[-12:]))
+    open(os.path.join(dove, "esito.txt"), "w", encoding="utf-8").write(riga + "\n")
+    print(riga + "\n" + righe[-6000:])
+    return 0 if "PROVA: RESTATO" in righe else 1
+
+
 def esegui(nome):
     variabili, test, argomenti = lavori()[nome]
     dove = os.path.join(RADICE, "build", "scatti", nome)
@@ -91,6 +140,8 @@ def esegui(nome):
         k, _, x = v.partition("=")
         amb[k] = x
     arg = [a.replace("{}", dove) for a in shlex.split(argomenti)]
+    if test == "gioco":
+        return gioco(dove, amb, arg)
     if test in ("ci", "script"):
         amb["REGISTRI"] = os.path.join(dove, "registri")
         comando = (["python3", "tools/ci/test.py", "esegui", *arg] if test == "ci" else
