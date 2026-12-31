@@ -107,6 +107,7 @@ func _run() -> void:
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
 			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms, senza disegnarlo %.0f" % [ms, fermi])
+	_disegna(true)      # (con la vista spenta gli interni non uscivano più)
 	get_tree().quit()
 
 

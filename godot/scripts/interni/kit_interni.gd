@@ -205,7 +205,7 @@ static func ombra_da_vicino(l: Light3D, metri := 7.5) -> void:
 static func accendi_cabine(casa: Node3D) -> void:
 	# (30 dicembre: al buio del corridoio, un terzo di prima; fra pareti chiare e strette sono la sola luce, e lo stesso bastano)
 	for l in [["LuceCabineA", Vector3(-1.40, 1.98, -4.2), 1.35, 6.0], ["LuceCabineB", Vector3(-0.50, 1.98, -11.05), 0.9, 5.0],
-			["LuceCabinaGrandi", Vector3(0.24, 1.96, -8.75), 0.75, 4.5]]:
+			["LuceCabinaGrandi", Vector3(0.24, 1.96, -8.75), 0.5, 4.5]]:
 		var c := LuceConchiglia.new()
 		c.name = l[0]
 		c.piena = l[2]
@@ -215,7 +215,7 @@ static func accendi_cabine(casa: Node3D) -> void:
 	var comodino := OmniLight3D.new()
 	comodino.name = "LuceComodino"
 	comodino.light_color = Color(1.0, 0.62, 0.30)
-	comodino.light_energy = 1.2
+	comodino.light_energy = 0.9
 	comodino.omni_range = 5.0
 	comodino.omni_attenuation = 1.2
 	comodino.light_size = 0.09
