@@ -426,6 +426,8 @@ func _apri(scena: String, controllo: NodePath, voce: Button) -> void:
 	# (se la sta leggendo un thread si aspetta a fotogrammi: con load() ci si può fermare per sempre)
 	while Game.stato_thread(scena) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	if _avviato or is_instance_valid(_sottomenu):
 		return
 	_sottomenu = load(scena).instantiate()
