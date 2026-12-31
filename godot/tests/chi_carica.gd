@@ -63,3 +63,18 @@ func _memoria(quando: String) -> void:
 				" ".join((_spia.chi[k] as Array).slice(0, 40).map(func(p: String) -> String: return p.trim_prefix("res://")))])
 	_spia.chi = {}
 	_spia.durante = {}
+	if quando != "nel gioco":
+		return
+	# (chi non è ancora in memoria a gioco cominciato: se poi lo legge il principale, si compila lì)
+	var fuori := PackedStringArray()
+	_senza_memoria("res://scripts", fuori)
+	_senza_memoria("res://addons", fuori)
+	print("CARICA — script non ancora compilati a gioco cominciato: %d\n  %s" % [fuori.size(), "\n  ".join(fuori)])
+
+
+func _senza_memoria(dove: String, out: PackedStringArray) -> void:
+	for f in ResourceLoader.list_directory(dove):
+		if f.ends_with("/"):
+			_senza_memoria(dove.path_join(f), out)
+		elif f.ends_with(".gd") and not ResourceLoader.has_cached(dove.path_join(f)):
+			out.append(dove.path_join(f).trim_prefix("res://"))
