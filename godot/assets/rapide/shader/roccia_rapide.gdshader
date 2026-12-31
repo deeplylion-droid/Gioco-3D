@@ -71,10 +71,11 @@ void fragment() {
 	float grana = vn(v_r.xz * 22.0);
 	for (int i = 0; i < n_pozze; i++) {
 		float d = dal_bordo(v_r.xz, i) + mosso;
-		if (d > bagnato_fin + 0.4) continue;
-		float vale = pozze_dati[i].z * smoothstep(0.02, -0.03, v_r.y - pozze_dati[i].x - 1.0 + mosso);
-		bagn = max(bagn, vale * smoothstep(bagnato_fin + 0.02, bagnato_fin - 0.05, d));
-		sale = max(sale, vale * exp(-pow((d - bagnato_fin - 0.035) / 0.028, 2.0)) + 0.35 * vale * exp(-pow((d - bagnato_fin - 0.13) / 0.05, 2.0)) * grana);
+		if (d <= bagnato_fin + 0.4) {
+			float vale = pozze_dati[i].z * smoothstep(0.02, -0.03, v_r.y - pozze_dati[i].x - 1.0 + mosso);
+			bagn = max(bagn, vale * smoothstep(bagnato_fin + 0.02, bagnato_fin - 0.05, d));
+			sale = max(sale, vale * exp(-pow((d - bagnato_fin - 0.035) / 0.028, 2.0)) + 0.35 * vale * exp(-pow((d - bagnato_fin - 0.13) / 0.05, 2.0)) * grana);
+		}
 	}
 	bagn *= anello; sale *= anello * smoothstep(0.25, 0.7, n.y) * (0.65 + 0.5 * vn(v_r.xz * 17.0));
 	// la laguna: la sua mano arriva a mezzo metro sopra il pelo, tutto attorno a ogni scoglio (PiantaRapide.bagnato)
