@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AttesaZone: show_quinte non ancora pronta, si aspetta senza bloccare
+AttesaZone: show_quinte pronta dopo 457 ms di attesa
+  OK  la zona è pronta
+  OK  il checkpoint del segno A (153)
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+  OK  la sala è tornata
+  OK  le quinte ci sono già
+  OK  in piedi sul segno A ((5.2, 0.0, 0.75))
+  OK  si riparte dal faro, senza lo spettacolo (SEGNO)
+RISULTATO: 0 no
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 626 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

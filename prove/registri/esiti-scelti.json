@@ -1,0 +1,218 @@
+[
+ {
+  "nome": "Test del fiume lento del gioco",
+  "id": "0472387633",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 19.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 125.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_labirinto_cieli: Il labirinto dei cieli dipinti a piedi: la strada giusta, i quattro anelli sbagliati, la grata, i posti dei fogli",
+  "id": "5d171832ff",
+  "da": "tools/ci/elenco/fiume.toml",
+  "secondi": 9.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lei: la conta montata nel deposito dei premi",
+  "id": "fe9d913ea1",
+  "da": "tools/ci/elenco/jilly_mente.toml",
+  "secondi": 3.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/jilly_corpo/test_petto_coperto.gd",
+  "id": "217c53162c",
+  "da": "godot/tests/squadre/jilly_corpo/test_petto_coperto.gd",
+  "secondi": 1.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_disegni_falsi.gd",
+  "id": "257a9f3565",
+  "da": "godot/tests/squadre/racconto/test_disegni_falsi.gd",
+  "secondi": 1.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_incroci_labirinto.gd",
+  "id": "fab6399f65",
+  "da": "godot/tests/squadre/racconto/test_incroci_labirinto.gd",
+  "secondi": 9.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_segni_sui_muri.gd",
+  "id": "d32aefe1f2",
+  "da": "godot/tests/squadre/racconto/test_segni_sui_muri.gd",
+  "secondi": 1.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Camerini, teatro, deposito, vasca dello show, retro della giostra: le lampade seguono le regole del gioco di prima",
+  "id": "13a2643d38",
+  "da": "godot/tests/squadre/scena/test_luci_scena.gd",
+  "secondi": 3.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_rete_show.gd",
+  "id": "56e97cff51",
+  "da": "godot/tests/squadre/show-vasca/test_rete_show.gd",
+  "secondi": 26.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_montato.gd",
+  "id": "54b95820a3",
+  "da": "godot/tests/squadre/show-vasca/test_show_montato.gd",
+  "secondi": 24.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_vasca.gd",
+  "id": "9ee6d3031f",
+  "da": "godot/tests/squadre/show-vasca/test_show_vasca.gd",
+  "secondi": 50.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lo show a piedi, dalla porta degli artisti al magazzino",
+  "id": "3bb9ca967d",
+  "da": "godot/tests/squadre/show_quinte/test_giro_show.gd",
+  "secondi": 69.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_costruzione.gd",
+  "id": "7e11ae9546",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_costruzione.gd",
+  "secondi": 3.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_ripartenza.gd",
+  "id": "f349e9b585",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_ripartenza.gd",
+  "secondi": 12.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_fossa.gd",
+  "id": "41ae36e467",
+  "da": "godot/tests/squadre/show_quinte/test_show_fossa.gd",
+  "secondi": 13.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_paure.gd",
+  "id": "f3c5538cba",
+  "da": "godot/tests/squadre/show_quinte/test_show_paure.gd",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_traversate.gd",
+  "id": "9c37482c23",
+  "da": "godot/tests/squadre/show_quinte/test_show_traversate.gd",
+  "secondi": 15.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_zona_quinte.gd",
+  "id": "ad600dc9a9",
+  "da": "godot/tests/squadre/show_quinte/test_zona_quinte.gd",
+  "secondi": 9.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti",
+  "id": "0ed2fa1f71",
+  "da": "godot/tests/squadre/tecnica/test_conti.gd",
+  "secondi": 14.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 14.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il deposito dei premi a piedi: furto, scivolo, anello, montacarichi, ripartenze",
+  "id": "b650ea64c7",
+  "da": "godot/tests/squadre/tecnici/test_deposito.gd",
+  "secondi": 33.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Nessuno resta chiuso alla serranda: salvataggi di prima, partenze di prova, deposito che non arriva; la presa nel deposito",
+  "id": "8c459b3bf4",
+  "da": "godot/tests/squadre/tecnici/test_serranda_mai_chiusa.gd",
+  "secondi": 34.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I due vani del deposito: chiusi quando di là non c'è niente, aperti quando il deposito c'è",
+  "id": "25c195000a",
+  "da": "godot/tests/squadre/tecnici/test_vani_chiusi.gd",
+  "secondi": 10.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

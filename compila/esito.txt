@@ -1,0 +1,2 @@
+compila: esce 0 in 22 s
+   CHECK: 0 errori
