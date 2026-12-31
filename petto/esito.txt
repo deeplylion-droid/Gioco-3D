@@ -1,0 +1,1 @@
+petto: esce 0 in 598 s, 3.0 GB, 8 immagini, 0 errori di script

@@ -1,0 +1,1 @@
+torre: esce 0 in 258 s, 7.3 GB, 3 immagini, 0 errori di script

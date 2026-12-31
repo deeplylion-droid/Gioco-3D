@@ -1,0 +1,1 @@
+titolo: esce 0 in 400 s, 4.7 GB, 16 immagini, 0 errori di script

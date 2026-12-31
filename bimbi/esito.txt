@@ -1,0 +1,1 @@
+bimbi: esce 137 in 2815 s, 15.3 GB, 4 immagini, 621 errori di script
