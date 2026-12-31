@@ -1,0 +1,20 @@
+[
+ {
+  "nome": "test_ripartenza_identica (1): la sala che entra a pezzi ripartendo e' la stessa di quella intera",
+  "id": "eb3247d023",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 120.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (2): camerini, show, deposito, sala al buio, torre, tunnel",
+  "id": "d4ca25eafb",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 150.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
