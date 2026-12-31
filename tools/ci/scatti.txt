@@ -1,0 +1,5 @@
+# riusa 52838082110
+# La 0.8.2 com'era, dalle camere di sempre: infermeria e pozze senza la mano davanti (per i fogli a tre colonne).
+infermeria || luce/bilancio.gd | {} zona=infermeria varianti=com
+pozze || luce/bilancio.gd | {} zona=pozze varianti=com
+corridoio || luce/bilancio.gd | {} zona=interni viste="5.9,1.6,39.6,-0.7,1.4,39.6;2.9,1.6,39.6,-3.7,1.4,39.6;-0.3,1.6,39.6,-6.7,1.4,39.6" varianti=com
