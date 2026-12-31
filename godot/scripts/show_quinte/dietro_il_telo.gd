@@ -18,12 +18,13 @@ func costruisci() -> void:
 	lav.rotation.y = PI * 0.12
 	add_child(lav)
 	var p := PezziShow.new()
-	# la teglia da forno coi bordi, sul piano di vetro
-	var c := Vector3(-0.25, 1.075, -7.50)
+	# la teglia da forno coi bordi, posata in mezzo al piano di vetro e girata come lui. (Il vetro del modello sta a 0,957-0,958 da terra, e va
+	# da -0,308 a 0,254 in x e da -0,249 a 0,344 in z)
+	var c := lav.transform * Transform3D(Basis.IDENTITY, Vector3(-0.027, 0.962, 0.048))
 	p.box(Vector3(0.44, 0.008, 0.34), c, PezziShow.ferro(), &"")
 	for s: float in [-1.0, 1.0]:
-		p.box(Vector3(0.008, 0.045, 0.34), c + Vector3(s * 0.22, 0.02, 0), PezziShow.ferro(), &"")
-		p.box(Vector3(0.44, 0.045, 0.008), c + Vector3(0, 0.02, s * 0.17), PezziShow.ferro(), &"")
+		p.box(Vector3(0.008, 0.045, 0.34), c.translated_local(Vector3(s * 0.22, 0.02, 0)), PezziShow.ferro(), &"")
+		p.box(Vector3(0.44, 0.045, 0.008), c.translated_local(Vector3(0, 0.02, s * 0.17)), PezziShow.ferro(), &"")
 	# il pannello degli attrezzi e i chiodi
 	var pan := Vector3(-4.0, 1.42, TeatroOmbre.Z0 + 0.02)
 	p.box(Vector3(5.4, 1.75, 0.03), pan, PezziShow.materiale("pannello", PezziShow.TI + "legno_panca", Color(0.46, 0.38, 0.30), 1.3, 0.9), &"")
@@ -64,7 +65,7 @@ func costruisci() -> void:
 	am.emission_energy_multiplier = 1.6
 	_acqua = am
 	a.material_override = am
-	a.position = c + Vector3(0, 0.028, 0)
+	a.transform = c.translated_local(Vector3(0, 0.028, 0))
 	g.add_child(a)
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceTeglia"
@@ -73,7 +74,7 @@ func costruisci() -> void:
 	_luce.omni_range = 5.5
 	_luce.omni_attenuation = 1.4
 	_luce.shadow_enabled = false
-	_luce.position = c + Vector3(0.0, 0.45, 0.15)
+	_luce.position = Vector3(-0.25, 1.525, -7.35)
 	_luce.set_meta(&"risveglio_ignora", true)
 	g.add_child(_luce)
 	_orme()

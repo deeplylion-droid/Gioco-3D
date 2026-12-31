@@ -60,12 +60,29 @@ func _sedili() -> void:
 				var d: Vector3 = punto.call(i + 1, k, g)
 				for v: Vector3 in ([a, c, b, a, d, c] if faccia == 0 else [a, b, c, a, c, d]):
 					st.add_vertex(v)
+	# il bordo del guscio, tutto attorno (se no sopra e sotto sono due pelli con l'aria in mezzo)
+	var giro: Array[Vector2i] = []
+	for k in fette + 1:
+		giro.append(Vector2i(0, k))
+	for i in range(1, prof.size()):
+		giro.append(Vector2i(i, fette))
+	for k in range(fette - 1, -1, -1):
+		giro.append(Vector2i(prof.size() - 1, k))
+	for i in range(prof.size() - 2, -1, -1):
+		giro.append(Vector2i(i, 0))
+	for j in giro.size() - 1:
+		var a: Vector3 = punto.call(giro[j].x, giro[j].y, 0.0)
+		var b: Vector3 = punto.call(giro[j + 1].x, giro[j + 1].y, 0.0)
+		var c: Vector3 = punto.call(giro[j + 1].x, giro[j + 1].y, 0.018)
+		var d: Vector3 = punto.call(giro[j].x, giro[j].y, 0.018)
+		for v: Vector3 in [a, c, b, a, d, c]:
+			st.add_vertex(v)
 	st.generate_normals()
 	st.set_material(plastica)
 	var mesh := st.commit()
 	var gambe := SurfaceTool.new()
 	gambe.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.055, 0.02)]]:
+	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.039, 0.05), Vector3(0, -0.0505, 0.02)]]:      # (la traversa tocca il guscio)
 		var bm := BoxMesh.new()
 		bm.size = b[0]
 		gambe.append_from(bm, 0, Transform3D(Basis(), b[1]))

@@ -70,7 +70,7 @@ func _run() -> void:
 	if o.get("vicino", "0") == "1":
 		await _vicini(nome)
 		print("SCENA: finito")
-		get_tree().quit()
+		Game.esci()
 		return
 	var tutte: Dictionary = call(&"_viste_" + nome)
 	var chieste := String(o.get("viste", "")).split(",", false)
@@ -82,21 +82,27 @@ func _run() -> void:
 	if o.get("vicino", "0") == "anche":
 		await _vicini(nome)
 	print("SCENA: finito")
-	get_tree().quit()
+	Game.esci()
 
 
 ## Da vicino: [nodo (o un punto del mondo), da che parte si guarda, a che distanza]. La luce in mano è della prova: deve far vedere gli stacchi.
 const VICINI := {
 	"camerini": [["RossaVestibolo", Vector3(0.6, -0.25, -1.0), 0.8], ["NeonCorridoio", Vector3(0.9, -0.55, 0.5), 1.3], ["RossaCamerino", Vector3(1.0, 0.25, 0.7), 0.8],
 			["RossaForesta", Vector3(1.0, -0.2, 0.4), 0.8], ["RossaPlatea", Vector3(0.5, -0.2, 1.0), 0.8], ["RossaCabina", Vector3(1.0, -0.2, 0.5), 0.8],
-			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9]],
+			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9],
+			[Vector3(-36.45, 2.80, 42.0), Vector3(0.7, -0.15, 0.7), 0.8]],
 	"teatro": [["NylonDavanti", Vector3(0.3, 0.6, -1.0), 2.3], ["NylonDietro", Vector3(-0.4, 0.5, 1.0), 2.0], ["NylonDietro", Vector3(1.0, 0.25, -0.35), 2.0],
-			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(1.0, -0.2, -0.5), 0.8]],
+			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(0.5, -0.2, -1.0), 0.8],
+			[Vector3(-53.757, 0.97, 22.505), Vector3(0.6, 0.45, 1.0), 1.0], [Vector3(-53.48, 0.45, 33.55), Vector3(0.9, 0.25, -0.6), 1.1],
+			[Vector3(-58.06, 0.0, 36.45), Vector3(0.8, 0.7, 0.4), 0.8]],
 	"deposito": [["NeonNord", Vector3(-0.5, -0.5, 1.0), 1.5], ["RossaCanyon", Vector3(0.5, -0.2, -1.0), 0.8], ["LampadaStorta", Vector3(0.12, -0.35, 1.0), 1.9],
-			["Pacco", Vector3(0.7, 0.35, 1.0), 2.0], ["Coperta", Vector3(0.6, 0.6, -0.8), 1.9]],
+			["Pacco", Vector3(0.7, 0.35, 1.0), 2.0], ["Coperta", Vector3(0.6, 0.6, -0.8), 1.9],
+			[Vector3(-33.9, -0.68, 28.95), Vector3(0.7, -0.45, -0.8), 0.9], [Vector3(-36.3, -4.5, 26.0), Vector3(1.0, 0.12, 0.25), 1.2],
+			[Vector3(-32.95, -2.95, 29.78), Vector3(0.1, -0.1, -1.0), 0.8]],
 	"labirinto": [["RossaCieli", Vector3(0.6, -0.2, 1.0), 0.8], ["LampadaCielo1", Vector3(0.6, -0.5, 1.0), 1.6]],
 	"vasca": [["RossaOvest", Vector3(1.0, -0.2, 0.5), 0.8], ["RossaEst", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaNicchia", Vector3(1.0, -0.2, 0.5), 0.8],
-			["Quinta", Vector3(0.6, 0.0, 1.0), 4.5], ["Mantovana", Vector3(0.1, -0.2, 1.0), 6.0]],
+			["Quinta", Vector3(0.6, 0.0, 1.0), 4.5], ["Mantovana", Vector3(0.1, -0.2, 1.0), 6.0],
+			[Vector3(-46.85, 1.0, 13.14), Vector3(0.9, 0.05, -0.7), 1.0], [Vector3(-46.85, 1.0, 13.14), Vector3(-0.8, 0.5, -0.8), 1.0]],
 }
 
 
@@ -344,7 +350,9 @@ func _viste_teatro() -> Dictionary:
 		"06_recita_87": [_t(f), _t(telo), "_recita", 87.4, 6],
 		"07_segno_a": [_t(TeatroOmbre.passerella(OmbraEsca.SEGNI[0])), _t(Vector3(2.2, 1.6, TeatroOmbre.TELO_Z)), "_segno", 0, 110],
 		"08_segno_c": [_t(TeatroOmbre.passerella(OmbraEsca.SEGNI[2])), _t(Vector3(1.0, 1.6, TeatroOmbre.TELO_Z)), "_segno", 2, 110],
-		"09_buio": [_t(TeatroOmbre.passerella(6.4)), _t(Vector3(0.5, 1.4, TeatroOmbre.TELO_Z)), "_buio", null, 60],
+		"09_buio": [_t(TeatroOmbre.passerella(6.4)), _t(TeatroOmbre.passerella(OmbraEsca.SEGNI[2]) + Vector3(-1.2, 0.9, -1.2)), "_buio", 2, 60],
+		"13_tradita": [_t(TeatroOmbre.passerella(OmbraEsca.SFILATA_FINE)), _t(TeatroOmbre.passerella(TeatroOmbre.LUNGA) + Vector3(0, 0.7, 0)), "_buio", 3, 60],
+		"14_platea_indietro": [_t(TeatroOmbre.passerella(11.0)), _t(Vector3(-0.8, 0.3, 12.0)), "_buio", 3, 60],
 		"10_palco": [_t(SiparioBagnato.POSTO), _t(Vector3(0, 1.72, TeatroOmbre.TELO_Z)), "_sul_palco", null, 200],
 		"11_dietro_scala": [_t(Vector3(-0.6, 0, -5.6)), _t(Vector3(2.4, 0.8, -8.0)), "_dietro", null, 60],
 		"12_dietro_muro": [_t(Vector3(-0.6, 0, -5.6)), _t(Vector3(-3.4, 1.4, -8.2)), "_dietro", null, 30],
@@ -385,8 +393,10 @@ func _segno(i: int) -> void:
 	await _passi(6)
 
 
-func _buio(_a: Variant) -> void:
+## Il faro è spento e lei è sotto: resta quello che dice dove andare (il segno [param i], o 3: il palco).
+func _buio(i: int) -> void:
 	var g := (zona as QuinteShow).regola
+	g._segna(i)
 	g.faro.spegni(false)
 	g.lei.vattene(0.05)
 	g.letale = false
