@@ -133,12 +133,13 @@ func prepara(z: RapideGioco) -> void:
 		_cinture.append(c)
 	_slacci = Interactable.new()
 	_slacci.name = "Slaccia"
-	_slacci.add_to_group(Interactor.LARGHE)
 	_slacci.prompt = "Slaccia"
 	_slacci.enabled = false
+	# (in grembo, dove sta la fibbia: lo sguardo scende al più di 57 gradi, e sotto il sedile non ci arrivava)
+	_slacci.position = Vector3(0.0, 0.5, 0.55)
 	var f := CollisionShape3D.new()
 	var b := SphereShape3D.new()
-	b.radius = 0.35
+	b.radius = 0.5
 	f.shape = b
 	_slacci.add_child(f)
 	gommone.add_child(_slacci)

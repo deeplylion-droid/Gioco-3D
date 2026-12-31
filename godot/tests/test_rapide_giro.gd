@@ -149,6 +149,14 @@ func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 		check(presa_l < 0.08 and presa_r < 0.08, "al clic le punte delle dita sono sulle fibbie (%.2f e %.2f m)" % [presa_l, presa_r])
 		check(z.giro._slacci.enabled, "in cima si puo' slacciare")
 		check(LanciaRiposta.via(p), "seduti sul gommone la lancia non sta in mezzo")
+		p.look_at_point(z.giro._slacci.global_position)
+		for i in 12:
+			await get_tree().physics_frame
+		check(p.interactor.current == z.giro._slacci, "guardando in grembo c'è «Slaccia» (lo sguardo sta a %.0f gradi)" % rad_to_deg(p.pitch))
+		p.set_look(p.yaw, -0.45)
+		for i in 12:
+			await get_tree().physics_frame
+		check(p.interactor.current == z.giro._slacci, "e basta abbassare un poco gli occhi (%.0f gradi)" % rad_to_deg(p.pitch))
 		z.giro.slaccia()
 		check(z.giro.seduto, "un clic non basta")
 		z.giro.slaccia()
