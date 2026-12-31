@@ -1,8 +1,10 @@
 extends Node
-## Il corridoio delle cabine e la stoffa (docs/visione/reparti/interni.md, interventi 4, 5 e sezione 4), senza schermo:
+## Le cabine dietro la porta stagna e la stoffa (docs/visione/reparti/interni.md, interventi 4, 5 e sezione 4), senza schermo:
+## - prima di aprire la porta stagna non c'è niente: né modello, né porte, né lampade;
+## - la porta si apre col volantino e resta aperta; a piedi si va fino in biancheria, che è in fondo, e si torna nel corridoio;
 ## - le porte seguono il mare e nessuna va contro il rollio prima del secondo respiro; la storta si apre anche a chi corre;
-## - la porta stagna si apre col volantino, il giocatore ci passa a piedi, il mare la richiude;
-## - gli scambi della stoffa: il mucchio e il cigno, la testa girata, la mano; mai mentre li si vede; si salvano.
+## - gli scambi della stoffa: il mucchio e il cigno, la testa girata, la mano; mai mentre li si vede; si salvano;
+## - una partita salvata con la porta aperta (anche della 0.8, dove il mare la richiudeva) le ritrova.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_cabine.gd
 
 var level: Node3D
@@ -40,12 +42,33 @@ func _run() -> void:
 	await _frames(5)
 	level = get_tree().current_scene as Node3D
 	p = GameState.player
-	_porte()
+	_niente()
 	await _stagna()
+	_porte()
 	await _strada()
 	await _stoffa()
+	await _ripresa()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	Game.esci(1 if _no > 0 else 0)
+
+
+## Le lampade accese dentro la scatola delle cabine (tolta la punta del corridoio, che ci entra).
+func _lampade() -> int:
+	var n := 0
+	for l in level.find_children("*", "Light3D", true, false):
+		var q := level.to_local((l as Node3D).global_position)
+		if (l as Light3D).is_visible_in_tree() and CabineARichiesta.DOVE.has_point(q) and (q.x < -0.1 or q.z < -2.7):
+			n += 1
+	return n
+
+
+func _niente() -> void:
+	print("Prima di aprire")
+	var c := level.get_node_or_null(^"CabineARichiesta") as CabineARichiesta
+	check(c != null and c.stato == CabineARichiesta.Stato.VIA, "le cabine non sono caricate")
+	check(level.get_node_or_null(^"Ambienti/Cabine") == null and level.get_node_or_null(^"PorteMare") == null, "né modello né porte")
+	check(_lampade() == 0, "né lampade (%d)" % _lampade())
+	check(not ResourceLoader.has_cached(CabineARichiesta.SCENA), "il modello non è in memoria")
 
 
 func _porte() -> void:
@@ -120,32 +143,38 @@ func _stagna() -> void:
 		if n == &"cigno":
 			visto[0] = VistaInterni.vede(p, (level.find_child("cigno", true, false) as Node3D).global_position))
 	ps.interact(p)
-	await _frames(60 * 4)
+	for i in 60 * 40:
+		await get_tree().physics_frame
+		if ps.is_open:
+			break
 	check(ps.is_open, "tre quarti di giro e il battente è aperto")
+	var c := level.get_node(^"CabineARichiesta") as CabineARichiesta
+	check(c.ci_sono() and level.get_node_or_null(^"Ambienti/Cabine") != null and _lampade() == 4, "e dietro ci sono le cabine, con le loro lampade (%d)" % _lampade())
 	check(stoffa.fatti.has(&"cigno") and not visto[0], "alle spalle il mucchio è diventato un cigno, senza farsi vedere")
 	check(not (level.find_child("asciugamano_corridoio", true, false) as Node3D).visible, "il mucchio non c'è più")
 	check(p.input_enabled and p.global_position.x > 1.3, "il giocatore ha fatto un passo indietro e ha i comandi (x %.2f)" % p.global_position.x)
 
 
-## A piedi dal corridoio dello scafo alle docce: il corpo vero del giocatore, coi comandi.
+## A piedi dal corridoio dello scafo alla biancheria e ritorno: il corpo vero del giocatore, coi comandi.
 func _strada() -> void:
-	print("La strada nuova")
-	var tappe := [Vector3(0.6, 0, -1.3), Vector3(-0.95, 0, -1.3), Vector3(-0.95, 0, -5.0), Vector3(-0.95, 0, -9.0), Vector3(-0.95, 0, -11.95), Vector3(0.6, 0, -11.95),
-		Vector3(2.4, 0, -12.1), Vector3(3.8, 0, -12.1), Vector3(6.0, 0, -11.8), Vector3(6.0, 0, -9.6)]
-	for i in tappe.size():
-		var m: Vector3 = tappe[i]
+	print("Fino in biancheria, e ritorno")
+	var andata := [Vector3(0.6, 0, -1.3), Vector3(-0.95, 0, -1.3), Vector3(-0.95, 0, -5.0), Vector3(-0.95, 0, -9.0), Vector3(-0.95, 0, -11.95), Vector3(0.6, 0, -11.95),
+		Vector3(1.7, 0, -11.95)]
+	var ritorno := andata.duplicate()
+	ritorno.reverse()
+	for m: Vector3 in andata + ritorno.slice(1) + [Vector3(3.0, 0, -1.3)]:
 		var arrivato := await _vai(m, 5.0)
 		check(arrivato, "si arriva a (%.1f; %.1f)%s" % [m.x, -m.z, "" if arrivato else ", fermo a %s" % p.global_position])
 		if not arrivato:
 			p.teleport(m, 0.0, 0.0)
 			await _frames(3)
-		if i == 2:
-			await _frames(120)
-			RollioInterni.fermo = -1.0
-			await _frames(90)
-			var ps := level.get_node(^"PortaStagnaOvest") as PortaStagnaInterni
-			check(not ps.is_open and ps.chiusa_dal_mare, "passati di là il mare richiude la porta stagna")
-			RollioInterni.fermo = 0.0
+	RollioInterni.fermo = -1.0
+	await _frames(90)
+	check((level.get_node(^"PortaStagnaOvest") as PortaStagnaInterni).is_open, "la porta stagna è rimasta aperta")
+	RollioInterni.fermo = 0.0
+	# in fondo alla biancheria non si passa: gli spogliatoi sono di là dal muro
+	var q := PhysicsRayQueryParameters3D.create(level.to_global(Vector3(1.9, 1.2, -12.1)), level.to_global(Vector3(3.6, 1.2, -12.1)), Layers.WORLD)
+	check(not level.get_world_3d().direct_space_state.intersect_ray(q).is_empty(), "la biancheria è in fondo: niente varco verso le docce")
 
 
 func _vai(m: Vector3, tempo: float) -> bool:
@@ -191,3 +220,16 @@ func _stoffa() -> void:
 	s.fatti = {}
 	s.load_state(stato)
 	check(s.fatti.has(&"testa") and s.fatti.has(&"cigno"), "e si salva")
+
+
+## Una partita salvata con la porta aperta: le cabine tornano subito, e la porta è aperta anche se nella 0.8 il mare l'aveva richiusa.
+func _ripresa() -> void:
+	print("Una partita ripresa")
+	for stato: Dictionary in [{"aperta": true}, {"aperta": false, "mare": true}]:
+		get_tree().change_scene_to_file("res://scenes/interni/interni.tscn")
+		await _frames(20)
+		level = get_tree().current_scene as Node3D
+		var ps := level.get_node(^"PortaStagnaOvest") as PortaStagnaInterni
+		ps.load_state(stato)
+		await _frames(3)
+		check(ps.is_open and (level.get_node(^"CabineARichiesta") as CabineARichiesta).ci_sono(), "salvata %s: porta aperta e cabine al loro posto" % stato)

@@ -87,21 +87,9 @@ func _monta_interni() -> void:
 			await rs.finito
 		print("GIRO: riscaldamento intero fatto, pipeline 2D compilate %d" % (int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_CANVAS)) - c0))
 		rs.queue_free()
-		# (i materiali delle zone tenuti dal riscaldamento non servono qui e con gli interni non ci starebbero in memoria;
-		# lo shader della goccia resta, è un preload di RisveglioSqualo)
+		# (i materiali delle zone tenuti dal riscaldamento non servono qui e con gli interni non ci starebbero in memoria)
 		RiscaldamentoShader._tenuti.clear()
 		Grafica.post_processing_visibile(true)
-	if OS.get_environment("GIRO_RISCALDA") == "goccia":
-		var sv := SubViewport.new()
-		sv.size = Vector2i(64, 64)
-		sv.own_world_3d = true
-		sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-		RiscaldamentoShader.copia_viewport(sv, get_viewport())
-		get_tree().root.add_child(sv)
-		var c0 := int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_CANVAS))
-		await RiscaldamentoShader.riscalda_goccia(sv, 3)
-		print("GIRO: riscaldamento della goccia fatto, pipeline 2D compilate %d" % (int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_CANVAS)) - c0))
-		sv.queue_free()
 	var radice := Node3D.new()
 	radice.name = "SalaSoloInterni"
 	var look := LookSala.new()

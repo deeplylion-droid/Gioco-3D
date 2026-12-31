@@ -1,37 +1,33 @@
 class_name ToccaInterni
 extends Node3D
-## Le cose da toccare degli interni, prima metà (docs/visione/reparti/interni.md, intervento 11): una striscia di carta che viene
-## via, la maniglia di una cabina chiusa che qualcuno gira dall'altra parte, il fischietto a cui risponde un altro,
-## lontanissimo, dalla sala. (Volantino, paperella e specchio hanno il loro script.) Ognuna risponde subito, col suono.
+## Le cose da toccare del corridoio e delle cabine (docs/visione/reparti/interni.md, intervento 11): una striscia di carta che
+## viene via, la maniglia di una cabina chiusa che qualcuno gira dall'altra parte. (Il volantino ha il suo script.) Ognuna
+## risponde subito, col suono.
 
 signal toccato(nome: StringName)
 
 var usate := {}
-var _interni: Node3D
 var _maniglia: Node3D
-var _maniglia_porta: Node3D
 var _striscia: MeshInstance3D
 var _striscia_mat: ShaderMaterial
 
 
-func prepara(interni: Node3D, ambienti: Node3D) -> void:
-	_interni = interni
+func prepara(ambienti: Node3D) -> void:
 	# la carta: il telo già aperto a x 11,52, la striscia che pende
 	_striscia = ambienti.find_child("striscia_viva", true, false) as MeshInstance3D
 	if _striscia:
-		_punto(&"carta", "Tira la carta", _striscia.global_transform * _striscia.get_aabb().get_center(), Vector3(0.45, 0.9, 0.35), _strappa, _striscia)
-	# la maniglia della cabina del gabbiano (ovest, y 9,6): è chiusa; da dentro la girano
-	_maniglia_porta = ambienti.find_child("porta_cabina_W096", true, false) as Node3D
-	_maniglia = ambienti.find_child("maniglia_W096", true, false) as Node3D
-	if _maniglia:
-		_punto(&"maniglia", "Prova la maniglia", _maniglia.global_position, Vector3(0.45, 0.4, 0.45), _prova_maniglia, _maniglia)
-	var f := ambienti.find_child("fischietto_1", true, false) as Node3D
-	if f:
-		_punto(&"fischietto", "Suona il fischietto", f.global_position, Vector3(0.22, 0.4, 0.25), _fischia, f)
+		_punto(&"carta", "Tira la carta", _striscia.global_transform * _striscia.get_aabb().get_center(), Vector3(0.45, 0.9, 0.35), _strappa)
 	add_to_group(&"persist")
 
 
-func _punto(nome: StringName, testo: String, dove: Vector3, misura: Vector3, fai: Callable, su: Node3D = null) -> void:
+## La maniglia della cabina del gabbiano (ovest, y 9,6): è chiusa; da dentro la girano.
+func aggiungi_cabine(cabine: Node3D) -> void:
+	_maniglia = cabine.find_child("maniglia_W096", true, false) as Node3D
+	if _maniglia:
+		_punto(&"maniglia", "Prova la maniglia", _maniglia.global_position, Vector3(0.45, 0.4, 0.45), _prova_maniglia)
+
+
+func _punto(nome: StringName, testo: String, dove: Vector3, misura: Vector3, fai: Callable) -> void:
 	var a := Interactable.new()
 	a.name = String(nome).capitalize()
 	a.prompt = testo
@@ -77,16 +73,6 @@ func _prova_maniglia(a: Interactable) -> void:
 			t.tween_property(_maniglia, "rotation:x", r.x, 0.35).set_trans(Tween.TRANS_SINE)
 			t.tween_interval(0.35)
 	t.tween_callback(func() -> void: a.enabled = true)
-
-
-## Lo suoni, e dalla sala, lontanissimo, un altro risponde.
-func _fischia(a: Interactable) -> void:
-	a.enabled = false
-	Audio.suona(&"fischietto", a.global_position, -4.0)
-	await get_tree().create_timer(2.3).timeout
-	if is_inside_tree():
-		Audio.suona(&"fischietto_risposta", _interni.to_global(Vector3(9.7, 2.0, -26.0)), 6.0, 0.97)
-		a.enabled = true
 
 
 func save_state() -> Dictionary:

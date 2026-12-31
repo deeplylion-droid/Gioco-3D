@@ -11,9 +11,10 @@ extends Node3D
 ## - crea un VoxelGI per stanza, con i dati cotti in [member cartella_gi] se ci sono;
 ## - quando la camera è dentro gli interni le dà [member ambiente] e [member attributi]
 ##   (in gioco gli interni stanno dentro la sala, che ha un Environment diverso).
+## L'ambiente è quello della parte tecnica (AmbienteHorror, luce ambiente fredda e bassa, esposizione 1,4, nebbia 0,02): nella 0.6.1 la
+## scatola di LookTecnici copriva anche gli interni e la camera vedeva quello, dal risveglio fino alla sala. Il file di allora
+## (esposizione 1, più luce ambiente) giocando non si vedeva mai, solo negli scatti con la stanza da sola.
 
-## Dove stanno gli interni in sala_principale.tscn.
-const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 @export var ambiente: Environment = preload("res://addons/grafica/interni/ambiente_interni.tres")
 @export var attributi: CameraAttributesPractical = preload("res://addons/grafica/interni/attributi_interni.tres")
 ## Nodo con i modelli delle stanze (figli diretti = stanze), relativo al genitore.
@@ -35,19 +36,19 @@ const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
 ## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
-## La lampada dei tornelli a 6 bruciava le mattonelle bianche: a 1,6 si vedono il rosso e il blu dietro il tornello (25 dicembre).
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2, &"LampadaTornelli": 1.6}
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2}
 @export var portata_neon := 7.5
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
+
+## La scatola con cui è stato cotto il rimbalzo di una stanza, quando il modello non la dice più da solo (nello spazio degli ambienti): il
+## condotto in fondo alle docce arrivava a x 0,55, adesso è più corto (tools/interni/accorcia_condotto.py).
+const SCATOLE_GI := {&"Spogliatoi": AABB(Vector3(0.55, -0.4, -20.74), Vector3(12.85, 3.5, 17.94))}
 
 var _ambienti: Node3D
 var _zona := AABB()
 var _dentro := false
 var _dalla_porta: SpotLight3D
-var _oltre_tornello: SpotLight3D
-var _neon_tornelli: Node
-var _vaschetta: Node
 var _rosse: Array[OmniLight3D] = []
 var _cam_env_prima: Environment
 var _cam_attr_prima: CameraAttributes
@@ -55,6 +56,8 @@ var _cam_attr_prima: CameraAttributes
 
 func _ready() -> void:
 	_ambienti = get_parent().get_node_or_null(percorso_ambienti) as Node3D
+	GameState.luci_cambiate.connect(_su_luci)
+	_su_luci(GameState.luci)
 	# Le luci le crea interni.gd nel suo _ready, che arriva dopo quello dei figli.
 	CodaSala.dopo(self, _prepara)
 
@@ -68,14 +71,14 @@ func _prepara() -> void:
 	_portata_rosse(RegiaLuce.attiva)
 	_libera_luci_dalle_plafoniere()
 	_luce_dalla_porta()
-	_lavapiedi()
 	_pozze_nello_shader()
 	for stanza in _ambienti.get_children():
 		if stanza is Node3D:
 			var box := _aabb(stanza)
+			if SCATOLE_GI.has(stanza.name):
+				box = _ambienti.global_transform * (SCATOLE_GI[stanza.name] as AABB)
 			_zona = box if _zona.size == Vector3.ZERO else _zona.merge(box)
-			# le cabine non hanno la loro griglia (31 MB): le luci sono poche, calde e vicine, e gli scatti senza vanno bene
-			if crea_gi and String(stanza.name) != "Cabine":
+			if crea_gi:
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
 
@@ -91,28 +94,21 @@ func _luce_dalla_porta() -> void:
 	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 5.0,
 			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 0.5})
 	_dalla_porta.name = "LuceDallaPorta"
+	KitInterni.ombra_da_vicino(_dalla_porta)
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
 	_dalla_porta.visible = RegiaLuce.attiva
 	if int(Grafica.valori["ombre"]) <= 0:
 		_dalla_porta.light_energy *= 0.75     # (al basso va senza sbarre: passa più luce)
 
 
-## Il lavapiedi: una luce sola, dietro il tornello. Il neon al centro è morto (il tubo resta appeso); da oltre le sbarre la
-## luce striscia sulle mattonelle e sull'acqua, e l'ombra del tornello ti viene incontro. Il bianco si vede solo lì.
-func _lavapiedi() -> void:
-	var interni := get_parent() as Node3D
-	var tr := interni.global_transform * NELLA_NAVE.affine_inverse()
-	_oltre_tornello = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 8.0,
-			{"cono": 50.0, "portata": 11.0, "attenuazione": 0.8, "nebbia": 1.2, "morbida": 0.03, "priorita": 0})
-	_oltre_tornello.name = "OltreIlTornello"
-	_oltre_tornello.look_at_from_position(tr * Vector3(0.25, 2.3, 22.9), tr * Vector3(-0.1, 0.2, 28.6))
-	_oltre_tornello.visible = RegiaLuce.attiva
-	var z := ZonaLuce.nuova(&"lavapiedi", AABB(Vector3(-1.4, -0.8, 20.6), Vector3(3.0, 3.6, 8.7)), 1)
-	add_child(z)
-	z.global_transform = tr
-	_neon_tornelli = interni.get_node_or_null(^"LampadaTornelli")
-	if _neon_tornelli and RegiaLuce.attiva:
-		_neon_tornelli.call(&"spegni", false)
+func _nel_corridoio(n: Node) -> bool:
+	var c := _ambienti.get_node_or_null(^"Corridoio")
+	return c != null and c.is_ancestor_of(n)
+
+
+## Una stanza arrivata dopo ([CabineARichiesta]): lì dentro la camera ha l'ambiente degli interni.
+func aggiungi_stanza(stanza: Node3D) -> void:
+	_zona = _zona.merge(_aabb(stanza).grow(0.3))
 
 
 func _portata_rosse(regia: bool) -> void:
@@ -121,10 +117,6 @@ func _portata_rosse(regia: bool) -> void:
 			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
 	if _dalla_porta:
 		_dalla_porta.visible = regia
-	if _oltre_tornello:
-		_oltre_tornello.visible = regia
-	if _neon_tornelli:
-		_neon_tornelli.call(&"spegni", false) if regia else _neon_tornelli.call(&"accendi")
 
 
 func _regola_luci() -> void:
@@ -147,8 +139,10 @@ func _regola_luci() -> void:
 				o.omni_range = po
 				o.omni_attenuation = 1.8
 				o.light_specular = 0.5
-				RegiaLuce.ruolo(o, &"contro")
-				_rosse.append(o)
+				# (la regia della luce tocca solo il corridoio: le altre stanze hanno le lampade della 0.6.1)
+				if _nel_corridoio(n):
+					RegiaLuce.ruolo(o, &"contro")
+					_rosse.append(o)
 		elif cls == "Neon":
 			# I neon fanno la luce "di lavoro": freddi, morbidi, con ombre.
 			for l in n.find_children("*", "Light3D", true, false):
@@ -158,7 +152,8 @@ func _regola_luci() -> void:
 				luce.light_volumetric_fog_energy = 0.25
 				# la luce del neon è la chiave della stanza, piena come nel corridoio approvato il 15 ottobre; il tubo che
 				# si vede resta al 40% (il suo materiale, VarianteLuci)
-				RegiaLuce.ruolo(luce, &"chiave")
+				if _nel_corridoio(n):
+					RegiaLuce.ruolo(luce, &"chiave")
 				luce.shadow_enabled = true
 				luce.shadow_blur = 1.5
 				if luce is OmniLight3D:
@@ -195,8 +190,6 @@ func _libera_luci_dalle_plafoniere() -> void:
 			if mi.mesh == null:
 				continue
 			var b := mi.global_transform * mi.get_aabb()
-			if luce.has_meta(&"kit_ombre"):
-				continue      # la lanterna dei pesci: è la latta bucata a fare le ombre
 			if b.size.length() < 4.0 and b.grow(0.12).has_point(p):
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				fondo = minf(fondo, b.position.y)
@@ -360,22 +353,7 @@ static func ripristina_emissioni(fatte: Array) -> void:
 		(f[0] as MeshInstance3D).set_surface_override_material(f[1], f[2])
 
 
-## Quando torni con la pompa la lampada muore e resta solo la medusina nella vaschetta (VaschettaLuce, squadra interni): la
-## lampada adesso è questa, e muore con lo stesso tic.
-func _segui_vaschetta() -> void:
-	if _oltre_tornello == null or not RegiaLuce.attiva:
-		return
-	if _vaschetta == null:
-		if Engine.get_process_frames() % 30 == 0:
-			var v := get_parent().find_children("*", "VaschettaLuce", true, false)
-			_vaschetta = v[0] if not v.is_empty() else null
-		return
-	if is_instance_valid(_vaschetta) and _oltre_tornello.visible == bool(_vaschetta.get(&"spenta")):
-		_oltre_tornello.visible = not _oltre_tornello.visible
-
-
 func _process(_delta: float) -> void:
-	_segui_vaschetta()
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or _zona.size == Vector3.ZERO:
 		return
@@ -393,6 +371,13 @@ func _process(_delta: float) -> void:
 		cam.attributes = _cam_attr_prima
 	if is_instance_valid(Grafica):
 		Grafica.aggiorna_environment()
+
+
+## Dopo il blackout, come nella parte tecnica: niente luce ambiente, nebbia più fitta.
+func _su_luci(fase: int) -> void:
+	var buio := fase == GameState.Luci.BLACKOUT
+	ambiente.ambient_light_energy = 0.0 if buio else 0.1
+	ambiente.volumetric_fog_density = 0.03 if buio else 0.02
 
 
 static func _aabb(n: Node3D) -> AABB:
