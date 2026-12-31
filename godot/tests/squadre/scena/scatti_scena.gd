@@ -565,6 +565,33 @@ func _tappa(a: Array) -> void:
 	_ogni = func() -> void: v._tieni_la_luce()
 
 
+# --- la scala d'uscita dello show -------------------------------------------------------------------------------------
+
+func _carica_uscita() -> void:
+	# (con la vasca di là dal muro, com'è quando ci si volta salendo)
+	await _vasca(&"palco")
+	var m := RisalitaGioco.new()
+	var u := UscitaShow.new()
+	u.name = "Uscita"
+	u.cemento = m._materiale("Concrete042C", 2.5)
+	u.lamiere = m._materiale("MetalPlates013", 2.0)
+	u.pericolo = m._materiale("PaintedMetal016", 0.6)
+	u.giallo = m._materiale("PaintedMetal006", 1.0)
+	u.pavimento = load("res://assets/fiume_lento/mat_cemento.tres")
+	m.free()
+	radice.add_child(u)
+	u.costruisci()
+
+
+func _viste_uscita() -> Dictionary:
+	return {
+		"01_voltato": [Vector3(-35.9, -1.4, 8.2), Vector3(-35.9, -1.85, 5.2)],
+		"02_fianco_ovest": [Vector3(-35.5, -2.0, 7.0), Vector3(-36.75, 0.5, 5.7)],
+		"03_pianerottolo": [Vector3(-35.9, -2.1, 7.0), Vector3(-35.85, -2.3, 4.0)],
+		"04_dalla_cima": [Vector3(-36.0, 0.0, 12.8), Vector3(-36.0, 1.2, 5.6)],
+	}
+
+
 # --- il retro della giostra -------------------------------------------------------------------------------------------
 
 func _carica_labirinto() -> void:
