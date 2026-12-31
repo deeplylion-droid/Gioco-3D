@@ -49,7 +49,8 @@ func _veste(m: MeshInstance3D) -> void:
 	secchio.mesh = m.mesh
 	for s in m.get_surface_override_material_count():
 		secchio.set_surface_override_material(s, m.get_surface_override_material(s))
-	secchio.transform = Transform3D(Basis(Vector3.UP, 0.7).scaled(Vector3.ONE * SCALA), Vector3.ZERO)
+	# (il grigliato che si vede sta un centimetro sotto quello che regge)
+	secchio.transform = Transform3D(Basis(Vector3.UP, 0.7).scaled(Vector3.ONE * SCALA), Vector3.DOWN * 0.01)
 	add_child(secchio)
 	var pelo := MeshInstance3D.new()
 	pelo.name = "Pelo"
