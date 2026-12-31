@@ -1,19 +1,4 @@
-interni | MISURA=screenshots_interni.gd | misura_costo.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
-sala-ingresso | MISURA=scatti_sala.gd | misura_costo.gd | {} sala a_ingresso,b_vasca_3m alto_smaa 30
-sala-piscina | MISURA=scatti_sala.gd | misura_costo.gd | {} sala c_piscina_spiaggia,e_base_torre alto_smaa 30
-sala-bimbi | MISURA=scatti_sala.gd | misura_costo.gd | {} sala d_area_bimbi,g_fossa_bimbi alto_smaa 30
-sala-buia | MISURA=scatti_sala.gd SCATTI_LUCI=BLACKOUT | misura_costo.gd | {} buia a_ingresso,n_scia_serranda alto_smaa 30
-tecnici | MISURA=scatti_tecnici_luci.gd | misura_costo.gd | {} prima,blackout camera,pompe,vasca,raccordo,rampa alto 30
-infermeria | MISURA=scatti_infermeria_gioco.gd | misura_costo.gd | {} luce stanza
-fiume | MISURA=scatti_fiume_gioco.gd SCATTI_SALA=1 | misura_costo.gd | {} imbarco,ramo,bivio3,approdo
-torre | MISURA=scatti_torre.gd | misura_costo.gd | {} p0_portone,p2_se6,vista_giu,o1_muro_est
-condotte | MISURA=scatti_inseguimento.gd | misura_costo.gd | {} 1_primo_bivio,3_secondo_bivio,4_grata,6_sala_dall_alto
-tunnel | MISURA=scatti_sottomarino.gd | misura_costo.gd | {} 02_partenza,06_curva_u,08_volta,19_lei_di_lato,30_palombaro
-pozze | MISURA=collaudo/pozze_giro.gd | misura_costo.gd | {} giro
-an-interni || analisi_costo.gd | interni {} 40
-an-sala || analisi_costo.gd | sala {} 60
-an-tecnici || analisi_costo.gd | tecnici {} 40
-an-fiume || analisi_costo.gd | fiume {} 40
-an-torre || analisi_costo.gd | torre {} 40
-an-condotte || analisi_costo.gd | condotte {} 40
-an-tunnel || analisi_costo.gd | tunnel {} 40
+# riusa 52840081145
+lava-foto || regole_lavafoto.gd | {} vivo=0 attesa=600 varianti=0
+acque-foto || regole_atto1.gd | {} modo=foto veri=1 disegni=4 vivi=10 prepara=24.6,66 acque=1,2 da=9999 a=72
+pompe-foto || regole_atto1.gd | {} modo=foto veri=1 disegni=4 vivi=0 prepara=114.6 acque=4 da=9999 a=119
