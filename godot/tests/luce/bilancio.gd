@@ -393,6 +393,7 @@ func _vai(v: Array) -> void:
 	else:
 		p.teleport(v[0], 0.0, 0.0)
 		p.look_at_point(v[1])
+		p.teleport(v[0], p.yaw, p.pitch)      # (corpo e testa già girati: se no la camera, messa qui sotto, girava due volte)
 		if p.has_method(&"get_aim_transform"):
 			p.camera.global_transform = p.get_aim_transform()
 
