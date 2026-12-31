@@ -118,6 +118,8 @@ func _run() -> void:
 	Engine.time_scale = 1.0
 	check(schianto > 0.0 and schianto < 11.0, "il portello si chiude da solo se non tocchi niente (schianto dopo %.1f s)" % schianto)
 	check(finita[0], "senza toccare niente si arriva al titolo (%.0f s dal portello)" % tf)
+	# (il tempo qui va a 6x: con passi così lunghi la molla dell'atterraggio portava la testa all'infinito)
+	check(pl.camera.global_transform.is_finite(), "la testa e la camera restano al loro posto fino alla fine")
 	print("  fasi (s, circa): ", fasi)
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)

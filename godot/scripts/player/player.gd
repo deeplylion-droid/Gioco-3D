@@ -709,9 +709,13 @@ func _after_move(delta: float, pre_vy: float) -> void:
 			landed.emit(s[0], s[1], fall)
 			_land_vel -= minf((fall - 1.0) * 0.25, land_dip_max * 29.8)
 	_was_on_floor = on_floor
+	# (passi da un sessantesimo al massimo: con passi da 0,1 s, il tempo a 6x delle prove, la molla raddoppiava a ogni
+	# passo e la testa, la camera e la lancia finivano all'infinito. A 60 al secondo il conto è quello di sempre.)
 	var k := 120.0
-	_land_vel += (-k * _land_offset - 2.0 * sqrt(k) * _land_vel) * delta
-	_land_offset += _land_vel * delta
+	var passi := maxi(ceili(delta * 60.0 - 0.01), 1)
+	for i in passi:
+		_land_vel += (-k * _land_offset - 2.0 * sqrt(k) * _land_vel) * delta / passi
+		_land_offset += _land_vel * delta / passi
 	# La camera recupera il gradino: esponenziale, più un minimo perché arrivi davvero a zero.
 	_step_offset *= exp(-step_camera_speed * delta)
 	_step_offset = clampf(move_toward(_step_offset, 0.0, 0.15 * delta), -step_height * 1.5, step_height * 1.5)
