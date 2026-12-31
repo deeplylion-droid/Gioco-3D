@@ -1,2 +1,4 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+strada || ci | "Controllo degli script" test_strada_080.gd
+rossi || ci | test_risalita_tardi.gd squadre/tecnica/test_innesti.gd squadre/regole/ squadre/show-vasca/ test_ninna_nanna.gd squadre/infermeria/test_turno.gd test_rapide_giro.gd squadre/show_quinte/test_giro_show.gd squadre/show_quinte/test_show_fossa.gd test_lei_api.gd test_continua.gd test_regia_camera.gd squadre/sala/test_ingresso.gd "L'officina dei suoni" "parte 2 di 3" squadre/tecnici/test_deposito.gd squadre/torre/test_serpentone_gioco.gd squadre/tecnica/test_dieta.gd squadre/tunnel/test_ancora.gd
+interni || ci | test_interni.gd test_presa_vera.gd test_passaggi_interni.gd test_squalo_strada.gd test_squalo_schermo.gd test_colpi.gd test_ripartenza_identica.gd test_regista_api.gd test_regista_mente.gd test_regia_zone.gd test_joypad.gd test_joypad_giro.gd squadre/interni/ test_silenzio.gd test_audio.gd test_scivoli.gd "Tutti i test" "rimasto fuori"
+schermo || ci | "Primo uso degli effetti" "Effetti al primo uso" "I campioni delle squadre"
