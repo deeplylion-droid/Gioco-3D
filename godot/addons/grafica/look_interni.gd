@@ -43,9 +43,8 @@ extends Node3D
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
-## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
 ## Lo stanzino è più buio che nella 0.6.1, dov'era a 4,8 (l'autore, 30 dicembre): lo zaino ha la sua lampada calda, e nel buio chiama di più.
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 2.7, &"neon_corridoio_2_neon": 4.2}
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 2.7}
 ## E il tubo che si vede, in proporzione.
 @export var tubo_neon_per_nome := {&"neon_stanzino_neon": 0.56}
 @export var portata_neon := 7.5
