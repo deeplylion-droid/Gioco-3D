@@ -1,2 +1,3 @@
+# riusa 52882355891
 indietro | | scatti_veri_vero.gd | {} zona=res://scenes/interni/interni.tscn origine=-9.7,0,40.9 stati=normale attesa=20 disegni=7 viste="-2.9,1.6,34.7,-3.1,1.4,39.6;-2,1.6,39.6,-3.1,1.35,36.9;11.5,1.6,39.55,-0.7,1.25,39.85;-0.3,1.6,39.6,-6.7,1.4,39.6" nomi=spo_indietro,soglia_spo,corr_usuale,corr_9
 ci-interni | | ci | test_interni.gd test_passaggi_interni "tratto 1" squadre/interni test_squalo_viola test_squalo_schermo "Controllo degli script" "Controllo dei varchi"
