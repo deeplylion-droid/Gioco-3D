@@ -1,2 +1,5 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52933813710
+sala-a || luce/bilancio.gd | {} zona=sala da_sola=1 viste="5.5,1.7,5.9,7.0,-0.7,0.5;-8.0,1.7,3.2,-9.2,-0.5,-0.5;-8.2,1.7,2.0,-16.2,0.6,2.0" varianti=com,r_vene,r_tutto disegni=6 attesa=30
+sala-b || luce/bilancio.gd | {} zona=sala da_sola=1 viste="0.9,1.7,13.9,0.2,0.9,12.0;-9.4,1.7,-9.2,-12.8,0.2,-9.2;-8.6,1.7,-13.4,-10.5,0.8,-17.5" varianti=com,r_vene,r_tutto disegni=6 attesa=30
+buia-a || luce/bilancio.gd | {} zona=buia da_sola=1 viste="5.5,1.7,5.9,7.0,-0.7,0.5;-8.0,1.7,3.2,-9.2,-0.5,-0.5;-8.2,1.7,2.0,-16.2,0.6,2.0" varianti=com,r_vene,r_tutto disegni=6 attesa=30
+buia-b || luce/bilancio.gd | {} zona=buia da_sola=1 viste="0.9,1.7,13.9,0.2,0.9,12.0;-9.4,1.7,-9.2,-12.8,0.2,-9.2;-8.6,1.7,-13.4,-10.5,0.8,-17.5" varianti=com,r_vene,r_tutto disegni=6 attesa=30
