@@ -4,6 +4,7 @@ extends Node
 ## (lì SalaDiPrima non c'è): stesse camere, per metterle accanto.
 ## Uso, su GitHub (tools/ci/scatti.txt): giro || squadre/sala/giro_sala.gd | {} luce,buio
 ## Opzioni: preset=alto_smaa · passo=2.5 · da=0 a=99 (quali scatti) · disegni=14 (fotogrammi disegnati per scatto) · scala=1 (quella del 3D)
+## · respiro=no (al buio la cupola resta fra un respiro e l'altro: per misurare quanto è buia la stanza)
 ## Una macchina di GitHub fa una decina di scatti nella sua ora: la passeggiata si divide in più righe con da= e a=.
 
 ## [dove (piedi), che cosa guarda]: la strada di chi entra, gira attorno alla vasca, costeggia la piscina, scende, va dai bimbi.
@@ -65,6 +66,11 @@ func _run() -> void:
 	get_tree().current_scene = livello
 	await _passano(20)
 	get_tree().paused = false
+	if livello.get_node_or_null(^"SalaDiPrima") == null:
+		# (la 0.6.1 giocata: a nord della vasca la camera restava con l'aria degli interni, da cui si arriva; qui gli interni non ci sono)
+		var tecnici := livello.find_child("LuciTecnici", true, false)
+		if tecnici:
+			tecnici.set(&"_cam_env_prima", load("res://addons/grafica/interni/ambiente_interni.tres"))
 	p = GameState.player
 	for i in 400:
 		if p.input_enabled:
@@ -90,6 +96,9 @@ func _run() -> void:
 		await _passano(60)
 		GameState.imposta_luci(GameState.Luci.BLACKOUT)
 		await _passano(240)
+		var campana := livello.get_node_or_null(^"Gioco/Campana")
+		if campana and _opz("respiro", "si") == "no":
+			campana.call(&"comanda", &"fuori")
 		await _cammina("buio", BUIO)
 	print("GIRO: %d scatti in %s" % [_n, _dove])
 	get_tree().quit()
@@ -135,7 +144,27 @@ func _scatta(nome: String) -> void:
 	var chi := livello.get_node_or_null(^"SalaDiPrima")
 	print("%s a %s, %.0f s, %s%s" % [file, p.global_position.snapped(Vector3.ONE * 0.1), Time.get_ticks_msec() / 1000.0,
 			String(chi.call(&"racconta")) + _tubi() if chi else "0.6.1",
-			" · memoria video %d MB" % (int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20)])
+			_peso()])
+
+
+## Quanto costa questa vista: disegni e triangoli, quelli delle ombre rifatte in questo fotogramma, le lampade con l'ombra in vista, la memoria.
+func _peso() -> String:
+	var v := get_viewport().get_viewport_rid()
+	var n: Array = []
+	for tipo in [RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW]:
+		n.append(RenderingServer.viewport_get_render_info(v, tipo, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME))
+		n.append(RenderingServer.viewport_get_render_info(v, tipo, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1000)
+	var piani := get_viewport().get_camera_3d().get_frustum()
+	var lampade := [0, 0]
+	for l: Light3D in livello.find_children("*", "Light3D", true, false):
+		if not (l is OmniLight3D or l is SpotLight3D) or not l.is_visible_in_tree() or l.light_energy <= 0.0:
+			continue
+		var raggio := (l as OmniLight3D).omni_range if l is OmniLight3D else (l as SpotLight3D).spot_range
+		if piani.all(func(q: Plane) -> bool: return q.distance_to(l.global_position) < raggio):
+			lampade[0] += 1
+			lampade[1] += int(l.shadow_enabled)
+	return " · %d disegni, %d mila triangoli · ombre rifatte: %d disegni, %d mila · %d lampade in vista, %d con l'ombra · memoria video %d MB" \
+			% (n + lampade + [int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20])
 
 
 ## Quante lampade di troppo devono ancora morire.

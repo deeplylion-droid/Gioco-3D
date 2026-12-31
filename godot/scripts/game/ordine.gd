@@ -69,6 +69,7 @@ func _ready() -> void:
 		return
 	_dimezza()
 	GameState.luci_cambiate.connect(_su_luci)
+	GameState.player_respawned.connect(_fuori_di_li)
 	CodaSala.dopo(self, _su_luci.bind(GameState.luci))
 
 
@@ -173,6 +174,14 @@ func riordina() -> void:
 	if piena:
 		_riempi()
 	_papere()
+	_fuori_di_li()
+
+
+## Gli sdraio sono vuoti dentro: chi stesse proprio lì mentre arrivano ci resterebbe chiuso (giocando non può: è di sotto). Un passo verso la sala.
+func _fuori_di_li() -> void:
+	var p := GameState.player as Player if GameState.player and is_instance_valid(GameState.player) else null
+	if p and fatto and absf(p.global_position.y) < 2.0 and Rect2(CATASTA.x - 1.4, CATASTA.z - 1.4, 2.8, 2.8).has_point(Vector2(p.global_position.x, p.global_position.z)):
+		p.teleport(Vector3(CATASTA.x, 0.0, CATASTA.z - 2.0), p.yaw, p.pitch)
 
 
 func _sposta(n: Node3D, dove: Transform3D) -> void:
