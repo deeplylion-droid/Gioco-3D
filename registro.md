@@ -1455,3 +1455,14 @@ Alla ripartenza, nell'ordine:
 - Il «lampione» spento in f1_07 non è un difetto: è il filo di lampadine che corre.
 - Le classi nuove (`class_name`) non vanno nei giri che riusano un'importazione vecchia: fermo-4 e col-2/tunnel avevano `CioccheFoto` sconosciuta. Tolta la classe, basta un `preload`.
 - **Candidata finale `lavoro/candidata-091c`**: CI 52953785311, Vulkan 52953785187.
+
+### 31 dicembre, 11:55 UTC: 0.9.1, prove finali
+- **Blocco dopo la morte, chiuso**: fermo-5 torre a 4 thread con la correzione completa (attesa 265,6 s su llvmpipe, poi riparte e resta); gioco esportato con la sola attesa (52949517062): inseguimento una morte, torre tre morti di fila, sempre ripartito. Il verdetto rosso di quel giro è solo perché avevo chiesto due partenze su sette.
+- **Robustezza**: 60 partite su 60 arrivate (4, 12, 16 thread; nuova e continua).
+- **Candidata 091b** (52949601040): 12 gruppi verdi su 12, exe unico 2.030.821.512 byte (limite 2.147.483.648). La 091c cambia solo la polvere nei fasci stretti e le note.
+- **Scatti col-3** (run 52955608920): teatro col grappolo di granelli diradato; vasca coi materiali veri senza cerchi netti (li faceva `svelto=1`: scritto in COLLAUDO.md).
+- **Gomito dello squalo**: non è una zampa che buca il braccio (piede dietro a 40 cm e più dal gomito): è la pelle chiara dell'incavo. Niente da fare.
+- **Già su `lavoro/misto` per la prossima**: scia rosa della vasca 1 che resta sul bordo (BavaRosa.spezzata), tubo dell'interruttore del bacino che entra nel muro (482ae97cdd). Posizionamento torre e condotte: 2 ok, 0 falliti.
+- **Da proporre all'autore**: la manopola della stazione è quasi nera, si trova solo dal «[E] Gira» (il quadro sopra invece si vede bene). Una lucina accanto?
+- **La macchina è ripartita da sola alle 11:16**: niente di perso (rimontata la copia di prova con `squadra.sh monta misto`).
+- Commit dell'unione pronto e non spinto: a5d7eacbda (albero uguale alla candidata 1fde175ccb).
