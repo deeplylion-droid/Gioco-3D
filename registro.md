@@ -1370,3 +1370,12 @@ Alla ripartenza, nell'ordine:
 - Approvati: rapide di notte col sole che prova a ripartire, sala pompe, camera delle onde, corridoio rosso (da rifinire con l'ambiente vero).
 - Mancano: regole (la prossima unione), sala, luce, scena, rapide, lei, caricamento; poi squalo in video.
 
+### 31 dicembre, 02:25 UTC — dieci squadre unite, primo controllo completo
+
+- `lavoro/misto` = 34b2305e2. Dopo le 00:50 sono entrate: rapide con la stazione, regole (morti, suoni, lancia, checkpoint; via F e Q e 24 prove che le guardavano), luce approvata (pompe, camera delle onde, fiume, tunnel, pozze, nave ferma), scena (camerini, teatro, spettacolo, deposito, retro giostra), versione 0.9.0, bozza delle note, GDD («Il ritorno e il gioco misto», «Come sono venute le stanze»), la molla dell'atterraggio stabile anche col tempo accelerato.
+- **Primo giro intero** (run 52878364254 su da71370bc): 1, 2 e 4 verdi; il 7 ancora in corso. Dei dieci rossi sei sono corretti nel ramo comune, tre li ha corretti stanze (cielo e varchi delle cabine, asciugamani doppi: 1095f0a5d, da unire), uno è di regole (campioni delle stanze alte, si rigenerano per ultimi).
+- Strada intera verde dal risveglio al titolo in cinque tratti (run 52875438839).
+- **Trappola**: col renderer vero Godot a volte resta fermo mentre si chiude, a immagini fatte. Nel gioco no (`Game.esci()` chiude da sé). Il lanciatore dei giri ora lo termina dopo 30 s e scrive dove sono fermi i thread (`note/strumenti/ci/scatti.py`, `ramo.py`).
+- **Trappola**: le copie locali non avevano le luci cotte nuove degli interni e gli scatti uscivano 0,3 stop più scuri: ora stanno in `corse/misto/su` per tutti.
+- Mancano: sala in due età, stanze (seconda consegna), luce (corridoio, cabine, infermeria, polvere), Jilly, titolo e caricamenti, materiali leggeri, scena (secondo commit). Poi CI intera, candidata con Vulkan, collaudo con `note/COLLAUDO.md`, Release 0.9.0.
+
