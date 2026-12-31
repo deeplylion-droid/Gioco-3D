@@ -264,8 +264,8 @@ func _acqua() -> void:
 	await _nuova(&"isola")
 	v.rete.pos = ReteShow.NODI["B"]
 	v.rete._cambia(ReteShow.Fase.CHIUSA)
-	# (un passo più in là della scala: cadendoci sopra ci si aggrappa subito, e in acqua non si va)
-	p.teleport(v.to_global(Vector3(3.7, 0.4, 0.0)), PI * 0.5)
+	# (fra la scala, che a caderci sopra ci si aggrappa subito, e il gommone in culla)
+	p.teleport(v.to_global(Vector3(3.25, 0.4, 0.0)), PI * 0.5)
 	prova("cade in acqua", await finche(func(): return p.is_in_water(0.9), 2.0))
 	# (non si nuota: si va a fondo, e dal fondo si risale con la scala a pioli, come nelle piscine della 0.6.1)
 	p.set_look(PI * 0.5, 0.0)
