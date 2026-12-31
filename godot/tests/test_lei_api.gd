@@ -180,14 +180,9 @@ func _run() -> void:
 		await _fisica(50)
 		check(Lei.sguardo(medusa, _p.camera.global_position).distance_to(ora) < 0.3, "       e poi ti ritrova")
 	Lei.umore = CervelloLei.Umore.BAMBOLA
-	_p.teleport(Vector3(30, 0.05, -12))
-	_p.look_at_point(medusa.get_eye_position() + Vector3(0, 0, 40))
-	await _fisica(150)
-	Lei.sguardo(medusa, _p.camera.global_position)
 	_p.teleport(Vector3(33, 0.05, -12))
-	_p.look_at_point(medusa.get_eye_position())
-	await _fisica(150)
-	check(Lei.sguardo(medusa, _p.camera.global_position).x < 30.5, "la bambola: finché la guardi non si muove")
+	await _fisica(12)
+	check(Lei.sguardo(medusa, _p.camera.global_position).distance_to(_p.camera.global_position) < 0.01, "la bambola della vasca guarda te, come nella 0.6.1")
 
 	print("6. Le tre sagome della minaccia")
 	var ap := medusa.find_child("AnimationPlayer", true, false) as AnimationPlayer
