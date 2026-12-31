@@ -1,0 +1,366 @@
+::group::verde    21 s  Controllo degli script
+godot --headless --path godot --script res://tests/check_scripts.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CHECK: 0 errori
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo nuovo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_schermo.gd nuovo
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Profilo: nuovo (con la prova della qualità)
+  ok  nella sala la scena dello squalo è avviata
+  ok  nessuna goccia sullo schermo
+Qualità automatica: alto ([["alto", 0.0, 0.0, true, 0], ["ultra", 0.0, 0.0, false, 0]])
+  ok  profilo nuovo: la prova della qualità c'è stata ed è finita
+  ok  a schermo nero la scena aspetta: il suo tempo è fermo e non suona niente
+  ok  la scena parte solo a schermo chiaro (velo 0.000, prova della qualità finita)
+  ok  il primo lampo cade con lo schermo chiaro (velo 0.000)
+RISULTATO: 6 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 71 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo provato
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_schermo.gd provato
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Profilo: qualità già provata
+  ok  nella sala la scena dello squalo è avviata
+  ok  nessuna goccia sullo schermo
+  ok  a schermo nero la scena aspetta: il suo tempo è fermo e non suona niente
+  ok  la scena parte solo a schermo chiaro (velo 0.000, prova della qualità finita)
+  ok  il primo lampo cade con lo schermo chiaro (velo 0.000)
+RISULTATO: 5 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 71 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    18 s  Test degli interni (corridoio, spogliatoi, stanzino)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_interni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La scena e il risveglio
+  ok    la scena degli interni è caricata
+  ok    il giocatore è stato creato
+  ok    il giocatore parte dal marker del risveglio
+  ok    e guarda verso est, verso la porta tagliafuoco (inizio con il mostro-squalo)
+  ok    il pavimento del corridoio ha la collisione
+  ok    il muro sud del corridoio ha la collisione
+  ok    il passaggio verso gli spogliatoi è libero
+  ok    i neon che sfarfallano sono nodi Neon
+  ok    le luci rosse sono LuceEmergenza (11)
+Si cammina
+L'inizio con il mostro-squalo
+  ok    c'è la scena dello squalo, con i tempi dell'animazione
+  ok    il giocatore non ha la torcia, e niente tasto F
+  ok    il giocatore non si muove: la camera è guidata
+  ok    la porta tagliafuoco è aperta (120 gradi)
+  ok    nella scena il corridoio ha le otto rosse della 0.6.1 (8) e nessuna delle luci nuove
+  ok    la bocca arriva addosso alla camera (0.46 m)
+  ok    ed è spalancata (0.43 m tra il labbro e il mento)
+  ok    la camera la guarda in faccia (al massimo 13° di lato)
+  ok    lo squalo resta dentro il corridoio (niente muri attraversati)
+  ok    anche le mani, fino alla porta: nel giro non entrano nei muri (polsi fra z -2.33 e -0.31, i muri a -2,5 e -0,1; la più a nord: mano.L a 11.98 s)
+  ok    polsi, mani e artigli non entrano mai negli oggetti del corridoio, cartello compreso (3 cm di margine)
+  ok    le braccia restano accanto al muso: gomiti, polsi e artigli ad almeno 26 cm da bocca, mascella e mento (al più vicino 0.27 m, artigli.L da mento_punta a 11.57 s)
+  ok    mani e gomiti si muovono lisci: la velocità rispetto al petto non cambia più che nella 0.3.16 in un fotogramma (polso.L a 12.83 s, 1.49 m/s su 2.70)
+  ok    con la porta chiusa la coda è tutta oltre il battente (il punto più indietro a x 22.12, il battente fino a 22,00; a 14.47 s, (22.12, 1.33, -1.85), porta a 0.0 gradi)
+  ok    la pelle non entra nei muri, neanche oltre la porta (al più 0.000 m)
+  ok    la camera non entra mai nello squalo (al più vicino 0.284 m dalla sua pelle)
+  ok    e non salta mai: al più 0.039 m in un fotogramma a 60 fps (a 2.15 s)
+  ok    la camera non trema: niente rollio dopo che la testa si è raddrizzata (0.0000 rad), niente scosse ai passi
+  ok    lo sguardo gira senza scatti (la sua velocità cambia al più di 32 °/s in un fotogramma, a 6.23 s)
+  ok    la camera, un filo più indietro (0.10 m), non entra nei muri: 12 cm liberi tutto intorno
+  ok    all'inizio il corridoio è al buio (luce al più 0.03) e la luce sfarfalla tre volte (3 lampi)
+  ok    a ogni lampo lui è più vicino (la testa a [2.77, 1.72, 1.11] m)
+  ok    e nei lampi la camera lo guarda (al più 5° di lato)
+  ok    nei lampi le rosse riempiono il corridoio, dopo stanno attorno alle lampade (la portata va da 4.2 a 2.0 m)
+  ok    e una luce lo illumina davanti (forza 7.0, nel primo lampo)
+  ok    annusando la bocca è chiusa (labbro-mento al più 0.090 m)
+  ok    il muso (e il fiuto) passa dalla sinistra alla destra della camera ([-0.13, 0.35] m)
+  ok    niente sullo schermo: né gocce né fiato (l'autore, 26 dicembre)
+  ok    nella pausa la testa resta ferma (al più 0.023 m/s)
+  ok    l'ultimo morso resta chiuso (24 fotogrammi a 60 fps)
+  ok    quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più 0.7% in un fotogramma)
+  ok    nella nebbia della scena il fascio dell'oblò non fa una nuvola (al più 0.10, di solito 0,10), poi torna com'è
+  ok    e le rosse di allora non ci sono più
+  ok    finito il passaggio le lampade del corridoio sono accese come prima (9)
+  ok    nei morsi la bocca si chiude del tutto, più del sorriso scolpito che lascia una fessura (labbro-mento al minimo 0.077 m, nella posa del modello 0.104)
+  ok    corre fino oltre la porta tagliafuoco (x 23.46)
+  ok    alla porta si abbassa per passare (schiena a 1.12 m)
+  ok    la scena finisce (17.3 s)
+  ok    si sentono il fiato, il richiamo di Jilly, lo sbuffo e la porta che sbatte
+  ok    e i passi pesanti (15)
+  ok    i denti ai tre morsi e il ringhio quando si gira
+  ok    il giocatore riprende il controllo, la camera torna normale
+  ok    ed è ancora dove si è svegliato
+  ok    lo squalo non c'è più
+  ok    la porta tagliafuoco è chiusa
+  ok    e da lì non si passa
+  ok    a 30 fps la camera non salta (al più 0.077 m in un fotogramma, a 2.17 s) e non entra nello squalo (al più vicino 0.282 m)
+  ok    il giocatore cammina lungo il corridoio
+Le lampade con l'ombra che si vedono dal corridoio
+  ok    sono al più tredici (11, a x 21.2, verso ovest)
+  ok    nel corridoio la rossa che filtrava negli spogliatoi non c'è
+  ok    negli spogliatoi gli oblò tengono l'ombra, e la rossa filtra come allora
+  ok    e di lampade con l'ombra se ne vedono al più quindici (12, a (9.7, 0.0, -11.6), girato di 180 gradi)
+Lo zaino sulla rastrelliera dello stanzino
+  ok    si parte senza zaino
+  ok    il raggio trova lo zaino
+  ok    preso lo zaino: la pistola è in mano
+  ok    lo zaino sparisce dalla rastrelliera
+La vasca lava-piedi riempie il serbatoio
+  ok    il serbatoio si riempie dalla vasca (15.0 l)
+  ok    il livello della vasca lava-piedi scende
+  ok    la vasca lava-piedi si riempie di nuovo fino al livello di partenza (22.5 l)
+  ok    appena smetti di aspirare l'acqua non risale subito
+  ok    poi risale piano (da 7.5 a 10.2 l in 4 s)
+  ok    e torna com'era (22.5 l)
+Il pulsante del tornello dietro il vetro rotto
+  ok    il tornello chiuso blocca il passaggio
+  ok    il getto passa dal vetro rotto e preme il pulsante
+  ok    il tornello si sblocca
+  ok    si passa dal tornello
+La turbina alza la saracinesca
+  ok    la saracinesca è chiusa
+  ok    la saracinesca è su (turbina 1.00)
+  ok    l'uscita verso la sala principale è libera
+La Polaroid sullo sportello dell'armadietto rosso
+  ok    la P2 poggia sulle alette fuori dallo sportello e guarda il corridoio (x 3.4737)
+  ok    sulle feritoie, dritta ((3.473667, 1.65, -7.08))
+  ok    con due pezzetti di scotch
+  ok    il raggio trova la Polaroid P2 sullo sportello
+
+RISULTATO: 82 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 610 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  Test della luce viola e della nebbia della scena dello squalo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_viola.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  la luce viola e la nebbia ci sono già col livello (pronte prima della scena)
+  ok  prima della scena sono spente
+  ok  nel buio dell'inizio il viola è spento (0.8)
+  ok  durante la scena la luce viola è accesa, fortissima e con l'ombra (28)
+  ok  la luce sta dietro la porta, più in là dello squalo
+  ok  la luce punta verso il giocatore (lo squalo in controluce)
+  ok  la nebbia del corridoio è densa (0.30)
+  ok  la nebbia è più fitta verso la porta
+  ok  la controluce dietro lo squalo è accesa e illumina solo lui
+  ok  a porta chiusa la luce viola è spenta
+  ok  la nebbia resta finché il giocatore non riprende il controllo
+  ok  il giocatore riprende il controllo
+  ok  a metà la nebbia si sta diradando (0.15)
+  ok  dopo 4 s la nebbia non c'è più (resta quella normale del gioco)
+  ok  e il volume della nebbia è nascosto (a densità zero costava lo stesso, per tutto il gioco)
+RISULTATO: 15 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 631 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     6 s  Test dei passaggi degli interni (il giocatore entra ed esce da ogni porta e varco)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_passaggi_interni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  il giocatore è stato creato
+Le ripartenze dei checkpoint sono libere (la capsula del giocatore non tocca niente)
+  ok  il giocatore ha la capsula
+  ok  ci sono le ripartenze degli interni (6)
+  ok  CheckpointRisveglio libera
+  ok  CheckpointIngressoSpogliatoi libera
+  ok  CheckpointStanzino libera
+  ok  CheckpointLavapiedi libera
+  ok  CheckpointTornello libera
+  ok  CheckpointSaracinesca libera
+Si passa da ogni porta e varco, col giocatore vero
+  ok  corridoio, dalla porta tagliafuoco al passaggio verso gli spogliatoi
+  ok  passaggio corridoio -> spogliatoi
+  ok  passaggio spogliatoi -> corridoio
+  ok  corridoio, dal passaggio fino in fondo a ovest
+  ok  corridoio, dal fondo alla porta della sala pompe
+  ok  spogliatoi verso la porta dello stanzino
+  ok  porta spogliatoi -> stanzino
+  ok  dentro lo stanzino, fino allo zaino
+  ok  porta stanzino -> spogliatoi
+  ok  spogliatoi -> corridoio della vasca lava-piedi
+  ok  lungo la vasca lava-piedi fino al tornello
+  ok  dal tornello (sbloccato)
+  ok  alla saracinesca (su) e fuori
+  ok  e di nuovo dentro dalla saracinesca
+  ok  indietro dal tornello
+  ok  dalla vasca lava-piedi agli spogliatoi
+L'armadietto che sbatte resta fuori dal suo armadietto
+  ok  ci sono l'anta che sbatte e il suo cardine
+  ok  l'anta aperta è davanti al fronte, fuori dall'armadietto (x fino a 10.505, fronte 10.500)
+  ok  l'anta è attaccata al cardine (0.000 m)
+  ok  l'anta aperta ha la collisione
+RISULTATO: 29 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 628 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    48 s  test_strada_080, tratto 1: dal risveglio alla sala pompe, col giocatore vero e tutto acceso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd tratto=1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 1: dal risveglio alla sala pompe
+  · checkpoint Interni/Gioco/CheckpointRisveglio, a 0:17
+  ok    si gioca, in (4.8, 0.0, 39.6) (10 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+Gli interni
+  · checkpoint Interni/Gioco/CheckpointIngressoSpogliatoi, a 0:20
+  ok    dal corridoio del risveglio agli spogliatoi
+  · checkpoint Interni/Gioco/CheckpointStanzino, a 0:22
+  ok    dentro lo stanzino
+  ok    nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in (3.61, 0.0, 32.47), la mano su <null>)
+  · checkpoint Interni/Gioco/CheckpointLavapiedi, a 0:26
+  ok    al lavapiedi
+  ok    la tanica si riempie dal lavapiedi (20.0 l)
+  · checkpoint Interni/Gioco/CheckpointTornello, a 0:29
+  ok    davanti al tornello
+  ok    il getto dal vetro rotto preme il pulsante del tornello
+  ok    oltre il tornello
+  · checkpoint Interni/Gioco/CheckpointSaracinesca, a 0:30
+  ok    la turbina alza la saracinesca
+  · checkpoint Gioco/CheckpointIngresso, a 0:38
+  ok    accovacciati sotto la saracinesca che si è inceppata
+  · checkpoint Gioco/CheckpointStatua, a 0:41
+  ok    nella sala, fino alla statua
+La sala: la piscina a onde
+  ok    al bordo della piscina
+  · checkpoint Piscina/CheckpointPozzaVuota, a 1:12
+  ok    la piscina si svuota aspirando dal bordo e buttando fuori (4 pieni, restano 16.3 l nella tanica)
+  ok    giù nella piscina vuota
+  (scorciatoia: i tre giocattoli sui loro cerchi: test_enigma_giocattoli)
+  ok    coi piatti scesi il pulsante della botola si accende
+  ok    davanti al pulsante
+  ok    il getto preme il pulsante
+  ok    e il portello si apre
+  ok    intorno al buco, dal lato della scala
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointPozzo, a 1:23
+  ok    giù per la scala del pozzo (y -9.05)
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointSalaPompe, a 1:34
+  ok    la camera delle onde e il tunnel fino alla sala pompe
+La sala pompe
+  ok    alla vasca di raccolta, 1
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 1
+  ok    la turbina 1 avvia la sua pompa
+  ok    alla vasca di raccolta, 2
+  ok    la tanica si riempie (18.1 l)
+  ok    alla turbina 2
+  ok    la turbina 2 avvia la sua pompa
+  ok    alla vasca di raccolta, 3
+  ok    la tanica si riempie (18.0 l)
+  ok    alla turbina 3
+  ok    la turbina 3 avvia la sua pompa
+  ok    alla vasca di raccolta, 4
+  ok    la tanica si riempie (18.1 l)
+  ok    davanti alla leva dietro la grata
+  ok    il getto tira giù la leva grande
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] prendi (res://addons/grafica/fosfene.gd:67)
+  ok    il risveglio: il lampo, il buio, la porta si sblocca
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointRisveglio, a 2:25
+  ok    e il gioco salva
+  ok    sul disco c'è il salvataggio (Tecnici/Logica/Checkpoint/CheckpointRisveglio, ordine 70.0)
+
+Checkpoint: CheckpointRisveglio, CheckpointIngressoSpogliatoi, CheckpointStanzino, CheckpointLavapiedi, CheckpointTornello, CheckpointSaracinesca, CheckpointIngresso, CheckpointStatua, CheckpointPozzaVuota, CheckpointPozzo, CheckpointSalaPompe, CheckpointRisveglio
+Scorciatoie: 1. Morti: 0. Tempo di gioco: 2:25
+RISULTATO: 42 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     7 s  squadre/interni/test_cabine.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_cabine.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Prima di aprire
+  ok    le cabine non sono caricate
+  ok    né modello né porte
+  ok    né lampade (0)
+  ok    il modello non è in memoria
+La porta stagna
+  ok    c'è la porta stagna
+  ok    il raggio trova il volantino
+  ok    tre quarti di giro e il battente è aperto
+  ok    e dietro ci sono le cabine, con le loro lampade (4)
+  ok    alle spalle il mucchio è diventato un cigno, senza farsi vedere
+  ok    il mucchio non c'è più
+  ok    il giocatore ha fatto un passo indietro e ha i comandi (x 1.71)
+Le porte seguono il mare
+  ok    le sei porte ci sono
+  ok    in 200 respiri nessuna porta va contro il rollio (0 casi)
+  ok    si aprono di un palmo (25 gradi al più)
+  ok    la storta si apre dal secondo respiro (a 14 s)
+  ok    e le altre si fermano
+  ok    lei resta aperta di 40 gradi
+  ok    chi corre e la supera se la sente aprire alle spalle
+Fino in biancheria, e ritorno
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (1.7; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (3.0; 1.3)
+  ok    la porta stagna è rimasta aperta
+  ok    la biancheria è in fondo: niente varco verso le docce
+I grandi di asciugamano
+  ok    i grandi sono a letto
+  ok    dalla porta spalancata si entra nella cabina
+  ok    finché lo guardi non si muove
+  ok    quando te ne vai ha girato la testa
+  ok    verso la porta ((0.0, 0.438371, 0.898794))
+  ok    e si salva
+Una partita ripresa
+  ok    salvata { "aperta": true }: porta aperta e cabine al loro posto
+  ok    salvata { "aperta": false, "mare": true }: porta aperta e cabine al loro posto
+RISULTATO: 42 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    10 s  squadre/interni/test_squalo_corridoio.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_squalo_corridoio.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mesh del corridoio: 38
+141 momenti; lui sta fra (14.41, -0.12, -2.6) e (24.39, 2.18, 0.09)
+  sfiora corridoio_statico da chino: 11.3 cm a 3.3 s, in (16.94, 1.55, 0.07)
+  sfiora scafo_ferro da chino: 10.5 cm a 3.4 s, in (16.89, 1.56, 0.09)
+  sfiora scafo_carta: 2.7 cm a 3.4 s, in (15.78, 0.56, -2.6)
+  sfiora scafo_ferro: 0.3 cm a 3.4 s, in (15.78, 0.56, -2.6)
+RISULTATO: 38 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+TEST: 9 verdi, 0 rossi, 2.4 minuti

@@ -1,0 +1,1 @@
+inizio-c: esce 137 in 642 s, 10.0 GB, 5 immagini, 0 errori di script
