@@ -1,0 +1,531 @@
+::group::verde     5 s  La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_nave.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nei test parte spenta e a piombo
+La formula
+  ok  due ore: mai oltre 1 (massimo 1.000)
+  ok  stesso tempo, stesso angolo
+  ok  a tempesta piena 3.41 gradi
+  ok  e dall'altra parte
+Le cose appese
+  ok  pende con la nave, anche in un genitore girato
+  ok  la distanza dal perno non cambia
+  ok  mai oltre il limite in 25 secondi
+  ok  sfasata «ferma»: a piombo con la stanza (0.000)
+  ok  staccata: com'era
+  ok  il nodo morto si dimentica
+I fine corsa
+  ok  in un minuto 11 fine corsa, dal lato giusto
+Le zone
+  ok  il giocatore c'è già: vale subito
+  ok  di due vale la più piccola
+  ok  tolta, torna l'altra
+  ok  e poi nessuna
+Il fulmine
+  ok  quello che si svela prima è nascosto
+  ok  nel primo impulso si vede
+  ok  il radente viene basso da ovest
+  ok  si accende (0.78)
+  ok  al più tre impulsi in un secondo (3)
+  ok  dopo, niente
+  ok  il tuono non è ancora arrivato
+  ok  arriva dopo 2,9 s per km (km 1.0, lampo 0.007)
+La grande onda
+  ok  sulla scala no
+  ok  adesso sì
+  ok  due insieme no
+  ok  le fasi, in ordine
+  ok  da una parte e poi dall'altra (5.5, -7.4)
+  ok  sopra la cupola passa e se ne va, circa un secondo (69 fotogrammi su 60)
+  ok  senza scatti (0.36 gradi in un fotogramma)
+  ok  poi torna in fase
+  ok  non due in sei minuti
+Il mare trattiene il fiato
+  ok  tutto fermo, anche l'acqua
+  ok  e poi riparte da dov'era
+  ok  la scena parte
+  ok  e non due volte
+  ok  tutto fermo, il rosa viene da lei
+  ok  si libera da sé
+  ok  una volta sola per partita
+La culla e la quiete
+  ok  un battito ogni 10,7 s (6, scarto 0.35 s)
+  ok  in quattro decimi tutto a piombo
+  ok  anche le cose appese, ferme
+  ok  niente fulmini, e ci resta
+  ok  il colpo si sente (1.5 gradi)
+  ok  e finisce
+RISULTATO: 46 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    18 s  Test degli interni (corridoio, spogliatoi, stanzino)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_interni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La scena e il risveglio
+  ok    la scena degli interni è caricata
+  ok    il giocatore è stato creato
+  ok    il giocatore parte dal marker del risveglio
+  ok    e guarda verso est, verso la porta tagliafuoco (inizio con il mostro-squalo)
+  ok    il pavimento del corridoio ha la collisione
+  ok    il muro sud del corridoio ha la collisione
+  ok    il passaggio verso gli spogliatoi è libero
+  ok    i neon che sfarfallano sono nodi Neon
+  ok    le luci rosse sono LuceEmergenza (11)
+Si cammina
+L'inizio con il mostro-squalo
+  ok    c'è la scena dello squalo, con i tempi dell'animazione
+  ok    il giocatore non ha la torcia, e niente tasto F
+  ok    il giocatore non si muove: la camera è guidata
+  ok    la porta tagliafuoco è aperta (120 gradi)
+  ok    nella scena il corridoio ha le otto rosse della 0.6.1 (8) e nessuna delle luci nuove
+  ok    la bocca arriva addosso alla camera (0.46 m)
+  ok    ed è spalancata (0.43 m tra il labbro e il mento)
+  ok    la camera la guarda in faccia (al massimo 13° di lato)
+  ok    lo squalo resta dentro il corridoio (niente muri attraversati)
+  ok    anche le mani, fino alla porta: nel giro non entrano nei muri (polsi fra z -2.33 e -0.31, i muri a -2,5 e -0,1; la più a nord: mano.L a 11.98 s)
+  ok    polsi, mani e artigli non entrano mai negli oggetti del corridoio, cartello compreso (3 cm di margine)
+  ok    le braccia restano accanto al muso: gomiti, polsi e artigli ad almeno 26 cm da bocca, mascella e mento (al più vicino 0.27 m, artigli.L da mento_punta a 11.57 s)
+  ok    mani e gomiti si muovono lisci: la velocità rispetto al petto non cambia più che nella 0.3.16 in un fotogramma (polso.L a 12.83 s, 1.49 m/s su 2.70)
+  ok    con la porta chiusa la coda è tutta oltre il battente (il punto più indietro a x 22.12, il battente fino a 22,00; a 14.47 s, (22.12, 1.33, -1.85), porta a 0.0 gradi)
+  ok    la pelle non entra nei muri, neanche oltre la porta (al più 0.000 m)
+  ok    la camera non entra mai nello squalo (al più vicino 0.284 m dalla sua pelle)
+  ok    e non salta mai: al più 0.039 m in un fotogramma a 60 fps (a 2.15 s)
+  ok    la camera non trema: niente rollio dopo che la testa si è raddrizzata (0.0000 rad), niente scosse ai passi
+  ok    lo sguardo gira senza scatti (la sua velocità cambia al più di 32 °/s in un fotogramma, a 6.23 s)
+  ok    la camera, un filo più indietro (0.10 m), non entra nei muri: 12 cm liberi tutto intorno
+  ok    all'inizio il corridoio è al buio (luce al più 0.03) e la luce sfarfalla tre volte (3 lampi)
+  ok    a ogni lampo lui è più vicino (la testa a [2.77, 1.72, 1.11] m)
+  ok    e nei lampi la camera lo guarda (al più 5° di lato)
+  ok    nei lampi le rosse riempiono il corridoio, dopo stanno attorno alle lampade (la portata va da 4.2 a 2.0 m)
+  ok    e una luce lo illumina davanti (forza 7.0, nel primo lampo)
+  ok    annusando la bocca è chiusa (labbro-mento al più 0.090 m)
+  ok    il muso (e il fiuto) passa dalla sinistra alla destra della camera ([-0.13, 0.35] m)
+  ok    niente sullo schermo: né gocce né fiato (l'autore, 26 dicembre)
+  ok    nella pausa la testa resta ferma (al più 0.023 m/s)
+  ok    l'ultimo morso resta chiuso (24 fotogrammi a 60 fps)
+  ok    quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più 0.7% in un fotogramma)
+  ok    nella nebbia della scena il fascio dell'oblò non fa una nuvola (al più 0.10, di solito 0,10), poi torna com'è
+  ok    e le rosse di allora non ci sono più
+  ok    finito il passaggio le lampade del corridoio sono accese come prima (11)
+  ok    nei morsi la bocca si chiude del tutto, più del sorriso scolpito che lascia una fessura (labbro-mento al minimo 0.077 m, nella posa del modello 0.104)
+  ok    corre fino oltre la porta tagliafuoco (x 23.46)
+  ok    alla porta si abbassa per passare (schiena a 1.12 m)
+  ok    la scena finisce (17.3 s)
+  ok    si sentono il fiato, il richiamo di Jilly, lo sbuffo e la porta che sbatte
+  ok    e i passi pesanti (15)
+  ok    i denti ai tre morsi e il ringhio quando si gira
+  ok    il giocatore riprende il controllo, la camera torna normale
+  ok    ed è ancora dove si è svegliato
+  ok    lo squalo non c'è più
+  ok    la porta tagliafuoco è chiusa
+  ok    e da lì non si passa
+  ok    a 30 fps la camera non salta (al più 0.077 m in un fotogramma, a 2.17 s) e non entra nello squalo (al più vicino 0.282 m)
+  ok    il giocatore cammina lungo il corridoio
+Le lampade con l'ombra che si vedono dal corridoio
+  ok    sono al più tredici (12, a x 21.2, verso ovest)
+  ok    nel corridoio la rossa che filtrava negli spogliatoi non c'è
+  ok    negli spogliatoi gli oblò tengono l'ombra e non rimbalzano, e la rossa filtra come allora
+  ok    e di lampade con l'ombra se ne vedono al più quindici (12, a (6.8, 0.0, -3.6), girato di 270 gradi)
+Lo zaino sulla rastrelliera dello stanzino
+  ok    si parte senza zaino
+  ok    il raggio trova lo zaino
+  ok    preso lo zaino: la pistola è in mano
+  ok    lo zaino sparisce dalla rastrelliera
+La vasca lava-piedi riempie il serbatoio
+  ok    il serbatoio si riempie dalla vasca (15.0 l)
+  ok    il livello della vasca lava-piedi scende
+  ok    la vasca lava-piedi si riempie di nuovo fino al livello di partenza (22.5 l)
+  ok    appena smetti di aspirare l'acqua non risale subito
+  ok    poi risale piano (da 7.5 a 10.2 l in 4 s)
+  ok    e torna com'era (22.5 l)
+Il pulsante del tornello dietro il vetro rotto
+  ok    il tornello chiuso blocca il passaggio
+  ok    il getto passa dal vetro rotto e preme il pulsante
+  ok    il tornello si sblocca
+  ok    si passa dal tornello
+La turbina alza la saracinesca
+  ok    la saracinesca è chiusa
+  ok    la saracinesca è su (turbina 1.00)
+  ok    l'uscita verso la sala principale è libera
+La Polaroid sullo sportello dell'armadietto rosso
+  ok    la P2 poggia sulle alette fuori dallo sportello e guarda il corridoio (x 3.4737)
+  ok    sulle feritoie, dritta ((3.473667, 1.65, -7.08))
+  ok    con due pezzetti di scotch
+  ok    il raggio trova la Polaroid P2 sullo sportello
+
+RISULTATO: 82 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 610 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     6 s  Test dei passaggi degli interni (il giocatore entra ed esce da ogni porta e varco)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_passaggi_interni.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  il giocatore è stato creato
+Le ripartenze dei checkpoint sono libere (la capsula del giocatore non tocca niente)
+  ok  il giocatore ha la capsula
+  ok  ci sono le ripartenze degli interni (6)
+  ok  CheckpointRisveglio libera
+  ok  CheckpointIngressoSpogliatoi libera
+  ok  CheckpointStanzino libera
+  ok  CheckpointLavapiedi libera
+  ok  CheckpointTornello libera
+  ok  CheckpointSaracinesca libera
+Si passa da ogni porta e varco, col giocatore vero
+  ok  corridoio, dalla porta tagliafuoco al passaggio verso gli spogliatoi
+  ok  passaggio corridoio -> spogliatoi
+  ok  passaggio spogliatoi -> corridoio
+  ok  corridoio, dal passaggio fino in fondo a ovest
+  ok  corridoio, dal fondo alla porta della sala pompe
+  ok  spogliatoi verso la porta dello stanzino
+  ok  porta spogliatoi -> stanzino
+  ok  dentro lo stanzino, fino allo zaino
+  ok  porta stanzino -> spogliatoi
+  ok  spogliatoi -> corridoio della vasca lava-piedi
+  ok  lungo la vasca lava-piedi fino al tornello
+  ok  dal tornello (sbloccato)
+  ok  alla saracinesca (su) e fuori
+  ok  e di nuovo dentro dalla saracinesca
+  ok  indietro dal tornello
+  ok  dalla vasca lava-piedi agli spogliatoi
+L'armadietto che sbatte resta fuori dal suo armadietto
+  ok  ci sono l'anta che sbatte e il suo cardine
+  ok  l'anta aperta è davanti al fronte, fuori dall'armadietto (x fino a 10.505, fronte 10.500)
+  ok  l'anta è attaccata al cardine (0.000 m)
+  ok  l'anta aperta ha la collisione
+RISULTATO: 29 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 628 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  Test dell'infermeria del gioco
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_infermeria_gioco.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   ci sono negatoscopio, cassaforte e interruttore
+1. All'inizio
+  ok   il negatoscopio sfarfalla (senza corrente)
+  ok   la cassaforte è chiusa e la keycard non si prende
+  ok   la porta nord è chiusa (anta a 0.0 gradi)
+  ok   e non si passa (il giocatore si ferma a z -2.77)
+  ok   nell'infermeria non c'è più il cartello delle pozze, né il suo faretto
+2. Il getto sull'interruttore
+  ok   colpito l'interruttore, il negatoscopio si accende
+  ok   e la porta nord comincia ad aprirsi da sola (anta a 4 gradi)
+  ok   col suono della porta del ponte
+  ok   e si ferma di un palmo, sulla catenella (anta a 14.0 gradi)
+  ok   la catenella si vede
+  ok   e non si passa ancora (il giocatore si ferma a z -2.65)
+  ok   senza radiografia non si vedono puntini
+  ok   checkpoint dopo la luce
+3. Lo schedario
+  ok   un solo cassetto ha l'adesivo rosa (su 10)
+  ok   a cassetto chiuso la radiografia non si prende
+  ok   guardando un altro cassetto si apre con E
+  ok   è vuoto
+  ok   senza radiografia sul negatoscopio non si appoggia niente
+  ok   guardando il cassetto con l'adesivo si apre con E
+  ok   dentro la radiografia
+  ok   guardandola la si prende con E
+  ok   presa la radiografia
+  ok   checkpoint dopo la radiografia
+4. La radiografia sul negatoscopio
+  ok   il negatoscopio chiede di appoggiarla
+  ok   guardando il negatoscopio la si appoggia con E
+  ok   appoggiata
+  ok   checkpoint dopo il negatoscopio
+  ok   si vedono i puntini: testa, corpo, coda = [4, 1, 7]
+5. La cassaforte
+  ok   davanti a chi guarda c'è la cifra della rotella, dritta e non specchiata (tutte le cifre, tre rotelle)
+  ok   i tappi delle rotelle sono di metallo liscio, senza cifre
+  ok   con le rotelle su 4-1-7 nelle finestrelle si legge 4-1-7 ([4, 1, 7])
+  ok   guardando una rotella la si gira con E
+  ok   4-1-6 non la apre
+  ok   un clic a ogni cifra, col suono della sua rotella ([4, 0, 6])
+  ok   col codice sbagliato nessun altro suono
+  ok   4-1-7 la apre
+  ok   col codice giusto il "fatto giusto" degli enigmi
+  ok   lo sportello non scatta aperto: si apre col suono
+  ok   dentro ci sono la keycard e la Polaroid
+  ok   aperta, le rotelle non girano più
+  ok   poi il chiavistello e il cigolio dello sportello
+  ok   lo sportello arriva aperto con la fine del cigolio (-1.90 rad)
+  ok   guardando la keycard la si prende con E
+  ok   presa la keycard la porta nord si spalanca (anta a 180.0 gradi)
+  ok   col suo suono
+  ok   e l'ultimo posto sullo schermo non è più vuoto
+  ok   è la Polaroid vera della pecora (P11)
+  ok   appoggiata sul fondo della cassaforte (0.1 cm)
+  ok   prese la keycard e la Polaroid, che va nella collezione
+6. Checkpoint
+  ok   il negatoscopio è acceso con la radiografia
+  ok   la cassaforte è aperta
+  ok   la porta nord è già aperta, senza riaprirsi (anta a 180.0 gradi)
+  ok   e senza suono
+  ok   e si passa (il giocatore arriva a z -3.67)
+  ok   la keycard è nell'inventario e non più nella cassaforte
+7. Il giocatore fermo dove gira l'anta della porta nord quando colpisce il pulsantone (collaudo di ambienti-1)
+  ok   (-2.20, -2.75): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 0 gradi)
+  ok   (-2.20, -2.75): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.76, -2.55): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 45 gradi)
+  ok   (-1.76, -2.55): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.30, -2.75): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 99 gradi)
+  ok   (-1.30, -2.75): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.20, -2.85): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 113 gradi)
+  ok   (-1.20, -2.85): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-2.45, -2.60): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 9 gradi)
+  ok   (-2.45, -2.60): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+  ok   (-1.76, -2.85): l'anta non spinge il giocatore (0.000 m) e non lo attraversa (0 fotogrammi; ferma a 0 gradi)
+  ok   (-1.76, -2.85): andato via il giocatore, l'anta finisce aperta contro il muro (179.5 gradi)
+8. La porta nord che si apre senza il colpo, col giocatore fermo davanti o dietro l'anta
+  dentro, appoggiato all'anta chiusa: il giocatore a (-2.2, 0.0, -2.772177)
+  ok   dentro, appoggiato all'anta chiusa: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 0 gradi)
+  ok   dentro, appoggiato all'anta chiusa: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dentro, fermo contro l'anta come nel test della risalita: il giocatore a (-2.117, 0.0, -2.773)
+  ok   dentro, fermo contro l'anta come nel test della risalita: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 0 gradi)
+  ok   dentro, fermo contro l'anta come nel test della risalita: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dentro, nell'arco vicino al cardine: il giocatore a (-1.76, 0.0, -2.55)
+  ok   dentro, nell'arco vicino al cardine: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 45 gradi)
+  ok   dentro, nell'arco vicino al cardine: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dentro, nell'arco in fondo all'anta: il giocatore a (-2.45, 0.0, -2.6)
+  ok   dentro, nell'arco in fondo all'anta: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 9 gradi)
+  ok   dentro, nell'arco in fondo all'anta: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dietro, appoggiato all'anta chiusa: il giocatore a (-2.2, 0.0, -3.522944)
+  ok   dietro, appoggiato all'anta chiusa: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 0 gradi)
+  ok   dietro, appoggiato all'anta chiusa: poi l'anta finisce aperta contro il muro (179.5 gradi)
+  dietro, a mezzo metro: il giocatore a (-2.2, 0.0, -4.0)
+  ok   dietro, a mezzo metro: l'anta non lo sposta (0.000 m, velocità al più 0.00 m/s, 0 fotogrammi dentro l'anta; anta a 180 gradi)
+  ok   dietro, a mezzo metro: poi l'anta finisce aperta contro il muro (180.0 gradi)
+
+RISULTATO: 80 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 624 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     3 s  Test della luce normale (luci bianche al 40%, fisse)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_luci_bianche.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Di serie
+  ok    il fattore è 0,4 (impostazione e autoload)
+  ok    niente tasto F7 e niente scritta "Luci 40%/100%"
+  ok    con il fattore 1 non tocca il disegno
+2. Al 40%
+  ok    al 40% si applica prima di ogni disegno e si toglie dopo
+  ok    nel disegno la luce bianca scende al 40% (0.80)
+  ok    nel disegno la luce calda scende al 40% (0.80)
+  ok    nel disegno la luce lampadina scende al 40% (0.80)
+  ok    la luce rossa resta com'era (2.00)
+  ok    la luce verde resta com'era (2.00)
+  ok    la luce rosa resta com'era (2.00)
+  ok    la luce viola resta com'era (2.00)
+  ok    la luce blu resta com'era (2.00)
+  ok    dopo il disegno gli script ritrovano il valore pieno
+  ok    l'emissione bianca scende al 40%, la rossa no (1.20, 3.00)
+  ok    il VoxelGI scende al 40% (0.60)
+  ok    Jilly (la Medusa) resta com'era: il bagliore dei tentacoli e la sua luce bianca (2.00, 2.00)
+  ok    il disegno sull'acquario scende anche lui al 40% (0.24)
+  ok    un emissivo bianco che non è una lampada resta com'era (1.00)
+  ok    la luce che sfarfalla da sola tiene il fattore, e dopo il disegno ritrova il suo valore (rapporto 0.40)
+3. Al 100% (per gli strumenti)
+  ok    al 100% non tocca più il disegno
+  ok    al 100% tutto com'era
+
+RISULTATO: 21 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 678 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    28 s  Test delle luci bianche al 40% nel gioco vero (fiume e tunnel da F9, anche dopo una morte)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_luci_bianche_gioco.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok      LuciBianche è al 40%
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 30 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok      fiume, dopo la partenza: ci sono luci bianche da guardare
+  ok      fiume, dopo la partenza: nessuna luce bianca sopra il 40%
+  ok      fiume, dopo la partenza: nessuna lampada bianca sopra il 40%
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 52 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok      fiume, dopo una morte: ci sono luci bianche da guardare
+  ok      fiume, dopo una morte: nessuna luce bianca sopra il 40%
+  ok      fiume, dopo una morte: nessuna lampada bianca sopra il 40%
+  ok      tunnel, dopo la partenza: ci sono luci bianche da guardare
+  ok      tunnel, dopo la partenza: nessuna luce bianca sopra il 40%
+  ok      tunnel, dopo la partenza: nessuna lampada bianca sopra il 40%
+  ok      tunnel, dopo una morte: ci sono luci bianche da guardare
+  ok      tunnel, dopo una morte: nessuna luce bianca sopra il 40%
+  ok      tunnel, dopo una morte: nessuna lampada bianca sopra il 40%
+test_luci_bianche_gioco: 13 ok, 0 falliti
+SI CHIUDE
+WARNING: 52 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     6 s  Banco luci, cuore di lei, ruoli delle luci
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regia_luce.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nessuno riscrive l'ambiente: né entrando in una zona né al blackout
+  ok  l'esposizione è quella del file
+  ok  la LUT di serie è «Notte fredda», 32 per lato, a 8 bit
+  ok  il fuoco lontano comincia a 14 m
+  ok  la Lente a riposo è spenta
+  ok  e si accende quando una scena la chiede
+  ok  poi si rispegne
+  ok  la vignettatura a riposo è leggera
+  ok  lontana: 55 battiti al minuto (11 in 12 s), colmo 1.00
+  ok  addosso: 140 (14 in 6 s)
+  ok  e la vignettatura si stringe (0.97)
+  ok  trattiene il fiato: il rosa si ferma
+  ok  se nessuno la segnala se ne va
+  ok  la chiave è piena, la lampada al 40%
+  ok  la sagoma c'è
+  ok  sagoma sbarre
+  ok  sagoma croce_oblo
+  ok  sagoma costoloni
+  ok  sagoma foglie
+  ok  sagoma catene
+  ok  sagoma tenda
+  ok  sagoma dita
+  ok  sagoma gocce
+  ok  la fila muore da lontano verso di te, mai quella della strada ([&"l3", &"l2", &"l0"])
+  ok  e si riaccende
+  ok  la luce di superficie (AreaLight3D)
+  ok  nel rimbalzo al massimo 28 luci (28), fuori le altre (18)
+  ok  liberate, escono dall'elenco (0)
+REGIA LUCE: tutto bene
+SI CHIUDE
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   583 s  test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_luci_accese.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+0. Il riscaldamento della schermata di caricamento
+1. Infermeria: il negatoscopio si accende
+    prima vista della stanza: surface 0, draw 0 (in sottofondo 0)
+MISURA negatoscopio acceso: surface 0, draw 8 (in sottofondo 25)
+  ok  il negatoscopio è acceso
+RISULTATO: 1 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+MEMORIA della macchina: al minimo 3415 MB liberi, swap fino a 0 MB
+::endgroup::
+::group::verde     8 s  squadre/interni/test_cabine.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_cabine.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Prima di aprire
+  ok    le cabine non sono caricate
+  ok    né modello né porte
+  ok    né lampade (0)
+  ok    il modello non è in memoria
+La porta stagna
+  ok    c'è la porta stagna
+  ok    il raggio trova il volantino
+  ok    tre quarti di giro e il battente è aperto
+  ok    e dietro ci sono le cabine, con le loro lampade (4)
+  ok    alle spalle il mucchio è diventato un cigno, senza farsi vedere
+  ok    il mucchio non c'è più
+  ok    il giocatore ha fatto un passo indietro e ha i comandi (x 1.71)
+Le porte seguono il mare
+  ok    le sei porte ci sono
+  ok    in 200 respiri nessuna porta va contro il rollio (0 casi)
+  ok    si aprono di un palmo (25 gradi al più)
+  ok    la storta si apre dal secondo respiro (a 14 s)
+  ok    e le altre si fermano
+  ok    lei resta aperta di 40 gradi
+  ok    chi corre e la supera se la sente aprire alle spalle
+Fino in biancheria, e ritorno
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (1.7; 11.9)
+  ok    si arriva a (0.6; 11.9)
+  ok    si arriva a (-0.9; 11.9)
+  ok    si arriva a (-0.9; 9.0)
+  ok    si arriva a (-0.9; 5.0)
+  ok    si arriva a (-0.9; 1.3)
+  ok    si arriva a (0.6; 1.3)
+  ok    si arriva a (3.0; 1.3)
+  ok    la porta stagna è rimasta aperta
+  ok    la biancheria è in fondo: niente varco verso le docce
+I grandi di asciugamano
+  ok    i grandi sono a letto
+  ok    dalla porta spalancata si entra nella cabina
+  ok    finché lo guardi non si muove
+  ok    quando te ne vai ha girato la testa
+  ok    verso la porta ((0.0, 0.438371, 0.898794))
+  ok    e si salva
+Una partita ripresa
+  ok    salvata { "aperta": true }: porta aperta e cabine al loro posto
+  ok    salvata { "aperta": false, "mare": true }: porta aperta e cabine al loro posto
+RISULTATO: 42 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    10 s  squadre/interni/test_squalo_corridoio.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_squalo_corridoio.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+mesh del corridoio: 38
+141 momenti; lui sta fra (14.41, -0.12, -2.6) e (24.39, 2.18, 0.09)
+  sfiora corridoio_statico da chino: 11.3 cm a 3.3 s, in (16.94, 1.55, 0.07)
+  sfiora scafo_ferro da chino: 10.5 cm a 3.4 s, in (16.89, 1.56, 0.09)
+  sfiora scafo_carta: 2.7 cm a 3.4 s, in (15.78, 0.56, -2.6)
+  sfiora scafo_ferro: 0.3 cm a 3.4 s, in (15.78, 0.56, -2.6)
+RISULTATO: 38 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+TEST: 10 verdi, 0 rossi, 11.3 minuti

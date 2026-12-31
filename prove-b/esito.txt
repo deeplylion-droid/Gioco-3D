@@ -1,0 +1,2 @@
+prove-b: esce 0 in 97 s
+   TEST: 9 verdi, 0 rossi, 1.6 minuti
