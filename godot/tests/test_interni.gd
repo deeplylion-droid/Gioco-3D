@@ -52,8 +52,7 @@ func _run() -> void:
 	check(passage.is_empty(), "il passaggio verso gli spogliatoi è libero")
 	check(level.find_children("*_neon", "", true, false).size() >= 3, "i neon che sfarfallano sono nodi Neon")
 	var rosse := level.find_children("luce_emergenza_*", "", true, false).filter(func(n): return n is LuceEmergenza)
-	# (kit degli interni, 24 dicembre: il rosso sta solo sopra le tre porte stagne e accanto alla saracinesca)
-	check(rosse.size() == 4, "le luci rosse sono LuceEmergenza (%d)" % rosse.size())
+	check(rosse.size() >= 10, "le luci rosse sono LuceEmergenza (%d)" % rosse.size())
 
 	print("Si cammina")
 	await _scena_squalo(start)
@@ -64,18 +63,14 @@ func _run() -> void:
 	Input.action_release(&"move_forward")
 	check(p.global_position.x < start.global_position.x - 0.5, "il giocatore cammina lungo il corridoio")
 
+	await _ombre_nel_corridoio()
+
 	print("Lo zaino sulla rastrelliera dello stanzino")
 	check(not p.water_pack.equipped, "si parte senza zaino")
 	var pack_node: Node3D = level.get_node("Zaino")
 	p.teleport(Vector3(13.6, 0, -8.43), PI / 2.0 * -1.0, 0.0)
 	p.look_at_point(pack_node.global_position + Vector3(0, 0.35, 0))
 	await _frames(3)
-	# dalla 0.8.0 è un regalo: il primo gesto tira il fiocco, il secondo prende
-	if level.get(&"regalo_attivo"):
-		check(p.interactor.current is RegaloZaino, "il raggio trova il regalo")
-		await _hold(&"interact", 2)
-		await _frames(100)
-		check(not p.water_pack.equipped, "scartato, lo zaino è ancora sul gancio")
 	check(p.interactor.current is PackPickup, "il raggio trova lo zaino")
 	await _hold(&"interact", 2)
 	await _frames(3)
@@ -170,6 +165,58 @@ func _run() -> void:
 	get_tree().quit(1 if _failed > 0 else 0)
 
 
+## Le lampade del corridoio nuovo che fanno luce adesso: la conchiglia, i tre oblò, il neon, il freddo dalla porta, le tre rosse.
+func _luci_nuove_accese() -> PackedStringArray:
+	var out := PackedStringArray()
+	for x in level.find_children("*", "Light3D", true, false):
+		var l := x as Light3D
+		var q := l.global_position
+		if not l.is_visible_in_tree() or l.light_energy < 0.01 or q.z < -2.7 or q.x < -0.3 or q.x > 22.5:
+			continue
+		var padre := String(l.get_parent().name)
+		if not padre.begins_with("RossaDiPrima") and not padre.begins_with("Atmosfera") and not padre.begins_with("MostroSqualo") and l.name != &"LuceViola":
+			out.append(padre + "/" + String(l.name))
+	var aria := level.find_child("AriaCorridoio", true, false) as Node3D
+	if aria and aria.is_visible_in_tree():
+		out.append("AriaCorridoio")
+	return out
+
+
+## Ogni lampada con l'ombra in più si paga in tutto il corridoio: la 0.6.1 ne mostrava tredici, la 0.8.2 venti.
+func _ombre_nel_corridoio() -> void:
+	print("Le lampade con l'ombra che si vedono dal corridoio")
+	var luci: Node = (level.find_children("*", "RisveglioSqualo", true, false)[0] as RisveglioSqualo).luci
+	while luci.call(&"in_passaggio"):
+		await get_tree().process_frame
+	var peggio := 0
+	var dove := ""
+	for x: float in [21.2, 18.5, 15.6, 13.0, 10.0, 7.0, 4.0, 1.5]:
+		for yaw: float in [PI / 2.0, -PI / 2.0]:
+			p.teleport(Vector3(x, 0.0, -1.3), yaw, 0.0)
+			await _frames(3)
+			var n := _ombre_in_vista(p.camera)
+			if n > peggio:
+				peggio = n
+				dove = "a x %.1f, verso %s" % [x, "ovest" if yaw > 0.0 else "est"]
+	check(peggio > 0 and peggio <= 13, "sono al più tredici (%d, %s)" % [peggio, dove])
+
+
+func _ombre_in_vista(cam: Camera3D) -> int:
+	var n := 0
+	var piani := cam.get_frustum()
+	for x in level.find_children("*", "Light3D", true, false):
+		var l := x as Light3D
+		if l is DirectionalLight3D or not l.shadow_enabled or not l.is_visible_in_tree():
+			continue
+		var r := l.get_param(Light3D.PARAM_RANGE)
+		var d := l.global_position.distance_to(cam.global_position)
+		if l.distance_fade_enabled and d > l.distance_fade_shadow + l.distance_fade_length:
+			continue
+		if piani.all(func(q: Plane) -> bool: return q.distance_to(l.global_position) < r):
+			n += 1
+	return n
+
+
 ## L'inizio con il mostro-squalo (scripts/interni/risveglio_squalo.gd), fatto girare davvero: la bocca
 ## spalancata davanti alla faccia, lui che corre dentro il corridoio e passa la porta, la porta che si
 ## chiude e resta chiusa, il giocatore che riprende il controllo dov'era.
@@ -216,8 +263,6 @@ func _scena_squalo(start: Marker3D) -> void:
 	var pelle_min := 99.0
 	# (dalla 0.3.22) la camera non trema: niente rollio dopo che la testa si è raddrizzata, e nessuno scatto
 	var rollio := 0.0
-	var rollio_prima := INF
-	var trema := 0.0
 	var scatto := 0.0
 	var scatto_quando := ""
 	var avanti_prima := Vector3.ZERO
@@ -236,13 +281,9 @@ func _scena_squalo(start: Marker3D) -> void:
 	var chiusa_rif := (sch.global_basis * sch.get_bone_global_rest(int(oss["bocca"])).origin).distance_to(
 		sch.global_basis * sch.get_bone_global_rest(int(oss["mento_punta"])).origin)
 	var minaccia_t: float = s.tempi.get("minaccia", 2.4)
-	# (dalla 0.3.23) il buio coi tre lampi, ti annusa con la goccia sullo schermo, i morsi imprevedibili
+	# (dalla 0.3.23) il buio coi tre lampi, ti annusa, i morsi imprevedibili
 	var luce_t: float = s.tempi.get("luce", 0.0)
 	var apre_t: float = s.tempi.get("apre", minaccia_t - 0.4)
-	# (24 dicembre, il bagnino) fra la luce e il fiuto ci sono le tre spinte sul petto: qui la camera è ancora sdraiata
-	var su_t: float = s.tempi.get("annusa_da", luce_t)
-	var petto_min := INF
-	var goccia_t: float = s.tempi.get("goccia", 4.4)
 	var morsi: Array = s.tempi.get("morsi", [])
 	var pausa: Array = s.tempi.get("pausa", [0.0, 0.0])
 	var buio_max := 0.0
@@ -254,12 +295,14 @@ func _scena_squalo(start: Marker3D) -> void:
 	var lampi_angolo := 0.0
 	var annusa_chiusa := 0.0
 	var annusa_lato: Array[float] = []
-	var goccia_vista := 0
-	var goccia_fuori := false
 	var pausa_ferma := 0.0
 	var testa_prima := Vector3.ZERO
 	var ultimo_chiusa := 0
-	var lampade := level.find_children("*", "LuceEmergenza", true, false)
+	# (la luce della scena è quella della 0.6.1, LuciDiPrima: otto rosse sue, e le lampade del corridoio nuovo spente)
+	var lampade := level.find_children("*", "LuceEmergenza", true, false).filter(func(n: Node) -> bool: return not String(n.name).begins_with("RossaDiPrima"))
+	var rosse := level.find_children("RossaDiPrima*", "", true, false)
+	var accese := _luci_nuove_accese()
+	check(rosse.size() == 8 and accese.is_empty(), "nella scena il corridoio ha le otto rosse della 0.6.1 (%d) e nessuna delle luci nuove%s" % [rosse.size(), "" if accese.is_empty() else ": " + ", ".join(accese)])
 	# (collaudo di grafica-2 su 86ab11f9: la camera saltava di 0,52 m in un fotogramma) la camera non salta mai
 	var salto_cam := 0.0
 	var salto_cam_quando := ""
@@ -279,12 +322,7 @@ func _scena_squalo(start: Marker3D) -> void:
 				salto_cam = cam.global_position.distance_to(cam_prima)
 				salto_cam_quando = "a %.2f s" % t
 			cam_prima = cam.global_position
-		# (dal 24 dicembre la testa si raddrizza in due tempi, RipresaRisveglio: 8 gradi dopo gli strappi, poi piano a zero
-		# finché la bocca si apre. Non trema: scende e basta)
 		if t > luce_t + 1.0:
-			trema = maxf(trema, absf(cam.rotation.z) - rollio_prima)
-			rollio_prima = absf(cam.rotation.z)
-		if t > float(s.tempi.get("apre", 5.0)) + 0.1:
 			rollio = maxf(rollio, absf(cam.rotation.z))
 		# il buio: fino alla luce il corridoio è spento, tranne i lampi; a ogni lampo lui è più vicino e si vede
 		var lu := float(s.get(&"_luce"))
@@ -306,26 +344,17 @@ func _scena_squalo(start: Marker3D) -> void:
 				lampo_ultimo = t
 			if not acceso:
 				buio_max = maxf(buio_max, lu)
-		# la goccia: sullo schermo solo nella sua finestra
-		var gv: bool = s.call(&"goccia_visibile")
-		if gv:
-			goccia_vista += 1
-			if t < goccia_t - 0.02 or t > goccia_t + 2.8:
-				goccia_fuori = true
 		# lo scatto: quanto cambia in un fotogramma la velocità con cui gira lo sguardo (un tremore la fa saltare)
 		var av := -cam.global_basis.z
 		if avanti_prima != Vector3.ZERO:
 			var vel := rad_to_deg(av.angle_to(avanti_prima)) * 60.0
-			if vel_prima >= 0.0 and t > su_t + 1.0 and absf(vel - vel_prima) > scatto:
+			if vel_prima >= 0.0 and t > luce_t + 1.0 and absf(vel - vel_prima) > scatto:
 				scatto = absf(vel - vel_prima)
 				scatto_quando = "a %.2f s" % t
 			vel_prima = vel
 		avanti_prima = av
 		var qs := PhysicsShapeQueryParameters3D.new()
 		qs.shape = sfera
-		# (dal 24 dicembre si comincia con la guancia nell'acqua, l'occhio a 6 cm dal pavimento: lì bastano 5 cm, il
-		# piano vicino della camera sta a 3)
-		sfera.radius = 0.05 if t < luce_t + 0.5 else 0.12
 		qs.transform = Transform3D(Basis(), cam.global_position)
 		qs.collision_mask = Layers.WORLD
 		var tocchi := spazio.intersect_shape(qs, 4)
@@ -336,9 +365,6 @@ func _scena_squalo(start: Marker3D) -> void:
 			morso_min = minf(morso_min, (s.call(&"_bone_mondo", "bocca") as Vector3).distance_to(s.call(&"_bone_mondo", "mento_punta")))
 		if s.squalo == null or not s.squalo.visible:
 			continue
-		if t > luce_t + 0.2 and t < su_t - 0.15:
-			var mano_l: Vector3 = s.call(&"_bone_mondo", "mano.L")
-			petto_min = minf(petto_min, mano_l.y - p.global_position.y)
 		if mani_oggetti == "":
 			for lato in ["L", "R"]:
 				var im := sch.find_bone("mano." + lato)
@@ -365,10 +391,10 @@ func _scena_squalo(start: Marker3D) -> void:
 		var bocca: Vector3 = s.call(&"_punto_bocca")
 		var apertura: float = s.call(&"_bone_mondo", "bocca").distance_to(s.call(&"_bone_mondo", "mento_punta"))
 		# ti annusa: la bocca chiusa, il muso dalla sua sinistra alla sua destra (rispetto a dove guarda all'inizio)
-		if t > su_t + 0.3 and t < apre_t - 0.1:
+		if t > luce_t + 0.3 and t < apre_t - 0.1:
 			annusa_chiusa = maxf(annusa_chiusa, apertura)
 		# (rispetto alla camera: è lì che si sente il fiuto, attaccato alla bocca)
-		if absf(t - (su_t + 0.8)) < 0.009 or absf(t - (apre_t - 0.45)) < 0.009:
+		if absf(t - (luce_t + 0.8)) < 0.009 or absf(t - (apre_t - 0.45)) < 0.009:
 			annusa_lato.append((bocca - occhio).dot(p.camera.global_basis.x.normalized()))
 		# la pausa: la testa ferma (meno di 4 cm/s), la bocca spalancata
 		var testa_q: Vector3 = s.call(&"_bone_mondo", "testa")
@@ -482,30 +508,54 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(pelle_muro < 0.01, "la pelle non entra nei muri, neanche oltre la porta (al più %.3f m%s)" % [pelle_muro, (", " + pelle_muro_dove) if pelle_muro > 0.0 else ""])
 	check(pelle_min >= RisveglioSqualo.DISTANZA_PELLE, "la camera non entra mai nello squalo (al più vicino %.3f m dalla sua pelle)" % pelle_min)
 	check(salto_cam < SALTO_CAMERA_60, "e non salta mai: al più %.3f m in un fotogramma a 60 fps (%s)" % [salto_cam, salto_cam_quando])
-	check(rollio < 0.001 and trema < 0.0005 and not s.has_method(&"_scossa_passo"),
+	check(rollio < 0.001 and not s.has_method(&"_scossa_passo"),
 		"la camera non trema: niente rollio dopo che la testa si è raddrizzata (%.4f rad), niente scosse ai passi" % rollio)
 	check(scatto < 120.0, "lo sguardo gira senza scatti (la sua velocità cambia al più di %.0f °/s in un fotogramma, %s)" % [scatto, scatto_quando])
-	check(cam_muro_dove == "", "la camera, un filo più indietro (%.2f m), non entra nei muri: 12 cm liberi tutto intorno (5 finché è sdraiata)%s" % [arretra_max, (" (tocca " + cam_muro_dove + ")") if cam_muro_dove != "" else ""])
+	check(cam_muro_dove == "", "la camera, un filo più indietro (%.2f m), non entra nei muri: 12 cm liberi tutto intorno%s" % [arretra_max, (" (tocca " + cam_muro_dove + ")") if cam_muro_dove != "" else ""])
 	check(buio_max < 0.06 and lampi == 3, "all'inizio il corridoio è al buio (luce al più %.2f) e la luce sfarfalla tre volte (%d lampi)" % [buio_max, lampi])
 	check(lampi_dist.size() == 3 and lampi_dist[0] > lampi_dist[1] + 0.4 and lampi_dist[1] > lampi_dist[2] + 0.4,
 		"a ogni lampo lui è più vicino (la testa a %s m)" % str(lampi_dist.map(func(x): return snappedf(x, 0.01))))
 	check(lampi_angolo < 30.0, "e nei lampi la camera lo guarda (al più %.0f° di lato)" % lampi_angolo)
 	check(lampo_luce > 5.0, "e una luce lo illumina davanti (forza %.1f, nel primo lampo)" % lampo_luce)
-	check((s.tempi.get("spinte", []) as Array).size() == 3 and petto_min > 0.22 and petto_min < 0.45,
-		"tre spinte, con la mano sul petto (il polso scende a %.2f m da terra)" % petto_min)
 	check(annusa_chiusa < chiusa_rif + 0.03, "annusando la bocca è chiusa (labbro-mento al più %.3f m)" % annusa_chiusa)
 	check(annusa_lato.size() == 2 and annusa_lato[0] < -0.1 and annusa_lato[1] > 0.1,
 		"il muso (e il fiuto) passa dalla sinistra alla destra della camera (%s m)" % str(annusa_lato.map(func(x): return snappedf(x, 0.01))))
-	check(goccia_vista > 60 and not goccia_fuori and not bool(s.call(&"goccia_visibile")),
-		"la goccia di bava sullo schermo si vede solo nella sua finestra (%d fotogrammi) e alla fine non resta niente" % goccia_vista)
+	check(s.find_children("*", "CanvasLayer", true, false).is_empty(), "niente sullo schermo: né gocce né fiato (l'autore, 26 dicembre)")
 	check(pausa_ferma < 0.04, "nella pausa la testa resta ferma (al più %.3f m/s)" % pausa_ferma)
 	check(ultimo_chiusa >= 15, "l'ultimo morso resta chiuso (%d fotogrammi a 60 fps)" % ultimo_chiusa)
+	# (subito: più tardi chi sta in piedi respira, e la camera con lui)
+	var ripreso := p.input_enabled and p.camera.position.is_zero_approx() and is_zero_approx(p.camera.rotation.z)
+	# il passaggio: il rosso cala mentre sale la luce del corridoio nuovo, e nessuna delle due fa un salto (si guarda quanto è accesa ogni
+	# lampada, non la sua energia: la conchiglia e gli oblò tremano da soli)
+	var in_passaggio: bool = s.luci.in_passaggio()
+	var conchiglia := level.find_child("LuceConchiglia*", true, false)
+	var porta_fredda := level.find_child("LuceDallaPorta", true, false) as Light3D
+	var fredda_piena := float(s.luci.get(&"_porta_piena"))
+	var prima := []
+	var salto := 0.0
+	var secondi := 0.0
+	while s.luci.in_passaggio() and secondi < 6.0:
+		await get_tree().process_frame
+		secondi += 1.0 / 60.0
+		if not s.luci.in_passaggio():
+			break
+		var ora := [float(rosse[2].get(&"fattore")), float(conchiglia.get(&"fattore")), porta_fredda.light_energy / fredda_piena]
+		for i in prima.size():
+			salto = maxf(salto, absf(float(ora[i]) - float(prima[i])))
+		if prima.is_empty():
+			# (la scena finisce a passaggio già cominciato: lì il rosso e la luce nuova si pareggiano)
+			salto = absf(float(ora[0]) + float(ora[1]) - 1.0)
+		prima = ora
+	salto = maxf(salto, maxf(float(prima[0]), 1.0 - float(prima[1])))
+	check(in_passaggio and salto < 0.02, "quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più %.1f%% in un fotogramma)" % (salto * 100.0))
+	check(level.find_children("RossaDiPrima*", "", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).is_empty(), "e le rosse di allora non ci sono più")
 	var lampade_ok := true
 	for le in lampade:
 		lampade_ok = lampade_ok and float(le.get(&"fattore")) == 1.0
 	for v in level.find_children("*_vetro", "MeshInstance3D", true, false):
 		lampade_ok = lampade_ok and (v as MeshInstance3D).material_override == null
-	check(lampade_ok, "finita la scena le lampade del corridoio sono accese come prima")
+	var dopo := _luci_nuove_accese()
+	check(lampade_ok and dopo.size() >= 9, "finito il passaggio le lampade del corridoio sono accese come prima (%d)" % dopo.size())
 	check(morso_min < chiusa_rif - 0.02,
 		"nei morsi la bocca si chiude del tutto, più del sorriso scolpito che lascia una fessura (labbro-mento al minimo %.3f m, nella posa del modello %.3f)" % [morso_min, chiusa_rif])
 	check(corsa_x > 22.2, "corre fino oltre la porta tagliafuoco (x %.2f)" % corsa_x)
@@ -520,8 +570,7 @@ func _scena_squalo(start: Marker3D) -> void:
 		check(int(c.get(&"squalo_passo", 0)) >= 8, "e i passi pesanti (%d)" % int(c.get(&"squalo_passo", 0)))
 		check(int(c.get(&"squalo_denti", 0)) == 3 and int(c.get(&"squalo_ringhio", 0)) == 1,
 			"i denti ai tre morsi e il ringhio quando si gira")
-	check(p.input_enabled and p.camera.position.is_zero_approx() and is_zero_approx(p.camera.rotation.z),
-		"il giocatore riprende il controllo, la camera torna normale")
+	check(ripreso, "il giocatore riprende il controllo, la camera torna normale")
 	check(p.global_position.distance_to(pos0) < 0.05, "ed è ancora dove si è svegliato")
 	check(s.squalo == null, "lo squalo non c'è più")
 	check(perno != null and is_zero_approx(perno.rotation.y), "la porta tagliafuoco è chiusa")

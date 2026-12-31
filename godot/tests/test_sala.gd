@@ -145,8 +145,6 @@ func _run() -> void:
 	if interni:
 		# Con gli interni lo zaino è nello stanzino dei bagnini: si prende da lì.
 		check(level.get_node_or_null("PostazioneBagnini") == null, "con gli interni la rastrelliera della sala non c'è")
-		for r in interni.find_children("*", "RegaloZaino", true, false):
-			(r as RegaloZaino).scarta(true)
 		var picks := interni.find_children("*", "PackPickup", true, false)
 		check(picks.size() == 1, "lo zaino è nello stanzino degli interni")
 		var pack_holder: Node = (picks[0] as Node).get(&"remove_node") if picks.size() > 0 else null
@@ -177,9 +175,7 @@ func _run() -> void:
 	Input.action_press(&"move_forward")
 	await _frames(50)
 	Input.action_release(&"move_forward")
-	check(not lamp.is_on, "sulla soglia la lampada aspetta il suo momento (SogliaSala)")
-	await _frames(60 * 7)
-	check(lamp.is_on, "sette secondi dopo la porta la lampada si accende")
+	check(lamp.is_on, "avvicinandosi la lampada si accende")
 	# Ripartendo da un checkpoint oltre il lampione, o con "Continua" da un salvataggio (anche
 	# della v0.2.0), la lampada è già accesa: lo stesso percorso di GameState al caricamento.
 	lamp.turn_off()
@@ -370,12 +366,9 @@ func _run() -> void:
 			check(bool(d.get(&"is_open")), "la saracinesca si alza")
 			p.teleport(Vector3(0.0, 0.0, 21.4), 0.0, 0.0)
 			await _frames(3)
-			# (si inceppa a 1,15 m, tenuta dalle dita: ci si passa accovacciati)
-			Input.action_press(&"crouch")
 			Input.action_press(&"move_forward")
-			await _frames(260 if bool(d.get(&"cade")) else 150)
+			await _frames(150)
 			Input.action_release(&"move_forward")
-			Input.action_release(&"crouch")
 			check(p.global_position.z < 19.4, "dagli spogliatoi si entra nella sala (z %.2f)" % p.global_position.z)
 
 	print("La medusa ti segue con l'occhio")

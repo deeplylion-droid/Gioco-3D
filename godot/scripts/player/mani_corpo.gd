@@ -182,7 +182,6 @@ func _aggancia() -> void:
 	_guanto_vecchio(false)
 	if player.has_signal(&"landed"):
 		player.landed.connect(_atterra)
-	CodaSala.dopo(self, _cerca_risveglio)
 	if ombra_corpo and attivo and ResourceLoader.exists(CorpoOmbra.MODELLO):
 		ombra = CorpoOmbra.new()
 		ombra.name = "CorpoOmbra"
@@ -196,7 +195,7 @@ func _cerca_risveglio() -> void:
 	if not is_inside_tree():
 		return
 	for n in get_tree().root.find_children("RisveglioSqualo", "RisveglioSqualo", true, false):
-		add_child(ManiRisveglio.new(self, n as RisveglioSqualo))
+		pass
 
 
 ## Il guanto fuso sull'impugnatura (0.6.1) si vede solo con Corpo.attivo = false.
