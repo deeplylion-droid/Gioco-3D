@@ -1,0 +1,137 @@
+[
+ {
+  "nome": "La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)",
+  "id": "fb266444c4",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della sala al buio (0.4.0; la luce gira nelle vasche, lei esce dal bordo e prende, poi l'avviso e la fossa)",
+  "id": "8675561133",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 32.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della tappa 7 (il ritorno al buio)",
+  "id": "fe5694acb7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 27.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Effetti al primo uso (Vulkan software)",
+  "id": "c08ff1417c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 748.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 169.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano",
+  "id": "029b7ff35c",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 313.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La campana e la soglia della sala",
+  "id": "1da2eb629f",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 4.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lei arriva dallo scivolo",
+  "id": "d8437e5886",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 15.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Atmosfera nella sala vera: l'ombra sulla cupola e la grande onda partono quando devono, una volta sola",
+  "id": "916fefe33f",
+  "da": "godot/tests/squadre/atmosfera/test_meraviglie_sala.gd",
+  "secondi": 19.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La strada della sala al buio: la fila di lumini e le vetrate",
+  "id": "1028eab5c1",
+  "da": "godot/tests/squadre/luce/test_fila_lumini.gd",
+  "secondi": 11.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_flotta.gd",
+  "id": "83e315bcb9",
+  "da": "godot/tests/squadre/racconto/test_flotta.gd",
+  "secondi": 3.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_flotta_a_galla.gd",
+  "id": "2028686300",
+  "da": "godot/tests/squadre/racconto/test_flotta_a_galla.gd",
+  "secondi": 29.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/sala/test_ritorni.gd",
+  "id": "ea2455b5a9",
+  "da": "godot/tests/squadre/sala/test_ritorni.gd",
+  "secondi": 12.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il deposito dei premi a piedi: furto, scivolo, anello, montacarichi, ripartenze",
+  "id": "b650ea64c7",
+  "da": "godot/tests/squadre/tecnici/test_deposito.gd",
+  "secondi": 45.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Nessuno resta chiuso alla serranda: salvataggi di prima, partenze di prova, deposito che non arriva; la presa nel deposito",
+  "id": "8c459b3bf4",
+  "da": "godot/tests/squadre/tecnici/test_serranda_mai_chiusa.gd",
+  "secondi": 47.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

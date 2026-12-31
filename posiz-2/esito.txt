@@ -1,0 +1,2 @@
+posiz-2: esce 0 in 585 s
+   TEST: 1 verdi, 0 rossi, 9.8 minuti

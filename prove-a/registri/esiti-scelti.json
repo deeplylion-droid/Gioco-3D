@@ -1,0 +1,155 @@
+[
+ {
+  "nome": "Test della demo (sala principale)",
+  "id": "73cd5ff8fd",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 31.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli interni (corridoio, spogliatoi, stanzino)",
+  "id": "f24ec92cab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 13.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della sala al buio (0.4.0; la luce gira nelle vasche, lei esce dal bordo e prende, poi l'avviso e la fossa)",
+  "id": "8675561133",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 23.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli ambienti tecnici (camera delle onde, sala pompe)",
+  "id": "986545b727",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Banco luci, cuore di lei, ruoli delle luci",
+  "id": "758ec22a14",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: i colpi e gli eventi dell'atto I",
+  "id": "3da48d8219",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 24.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La stiva leggera (il raccordo a richiesta, la porta che lo aspetta, ogni ripartenza)",
+  "id": "b3f58a7050",
+  "da": "tools/ci/elenco/tecnici.toml",
+  "secondi": 33.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La regia del risveglio (sala pompe, secondo per secondo, e il fosfene)",
+  "id": "277a09b0bc",
+  "da": "tools/ci/elenco/tecnici.toml",
+  "secondi": 9.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Ha riordinato: la sala dopo il blackout",
+  "id": "7ba078cd02",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 8.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/infermeria/test_sala_attesa.gd",
+  "id": "63f13c53fa",
+  "da": "godot/tests/squadre/infermeria/test_sala_attesa.gd",
+  "secondi": 3.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_innesti_racconto.gd",
+  "id": "eba13cf9c0",
+  "da": "godot/tests/squadre/racconto/test_innesti_racconto.gd",
+  "secondi": 10.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La sala dopo il blackout: ha la sua aria e nessun'altra, e dalla catasta di sdraio si esce sempre",
+  "id": "810c4328e9",
+  "da": "godot/tests/squadre/sala/test_dopo_il_blackout.gd",
+  "secondi": 18.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La sala a due età: chi entra vede quella di sempre, il nuovo arriva senza farsi vedere",
+  "id": "2448a80028",
+  "da": "godot/tests/squadre/sala/test_due_eta.gd",
+  "secondi": 19.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "L'ingresso nella sala: dalla schermata di caricamento, un pezzo per fotogramma",
+  "id": "11d8ba78af",
+  "da": "godot/tests/squadre/sala/test_ingresso.gd",
+  "secondi": 9.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una",
+  "id": "3db18b26c2",
+  "da": "godot/tests/squadre/tecnica/test_innesti.gd",
+  "secondi": 12.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 13.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La strada della sala pompe a piedi, con la regia nuova",
+  "id": "9b2fc46d69",
+  "da": "godot/tests/squadre/tecnici/test_strada_pompe.gd",
+  "secondi": 23.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
