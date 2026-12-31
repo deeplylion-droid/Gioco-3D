@@ -1,0 +1,38 @@
+[
+ {
+  "nome": "Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo",
+  "id": "40ba060c6c",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 11.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)",
+  "id": "b8b1616a9e",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 11.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I file che leggono i campioni del riscaldamento si chiedono tutti prima ai thread",
+  "id": "acd3c44a81",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 3.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Script e scene chiesti insieme ai thread non si fermano a vicenda (12 thread nel pool)",
+  "id": "c3a795f292",
+  "da": "godot/tests/squadre/tecnica/test_script_nei_thread.gd",
+  "secondi": 2.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

@@ -1,0 +1,2 @@
+flusso: esce 0 in 28 s
+   TEST: 4 verdi, 0 rossi, 0.5 minuti

@@ -1,0 +1,73 @@
+::group::verde    12 s  Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Dal titolo alla sala: «Nuova partita» premuta subito, spot saltato
+  ok  lo spot è partito
+  ok  saltato lo spot, si apre la schermata di caricamento
+  ok  la sala e gli shader sono pronti
+  ok  mentre i thread leggevano, il principale non ha letto niente da solo
+
+  ok  nel pool non si è compilato nessuno script (settima regola) []
+  ok  si entra in sala
+  ok  la sala non ha compilato le zone lontane prima di entrare (chi le nomina? [])
+  ok  poi le zone lontane si compilano da sole (2.1 s, fotogramma più lungo 14 ms)
+  ok  e intanto il principale non ha letto né script né scene da solo
+
+  ok  né li ha compilati il pool []
+RISULTATO: 10 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    11 s  Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Dal titolo alla sala: «Nuova partita» premuta subito, spot saltato
+  ok  lo spot è partito
+  ok  saltato lo spot, si apre la schermata di caricamento
+  ok  la sala e gli shader sono pronti
+  ok  mentre i thread leggevano, il principale non ha letto niente da solo
+
+  ok  nel pool non si è compilato nessuno script (settima regola) []
+  ok  si entra in sala
+  ok  la sala non ha compilato le zone lontane prima di entrare (chi le nomina? [])
+  ok  poi le zone lontane si compilano da sole (2.1 s, fotogramma più lungo 15 ms)
+  ok  e intanto il principale non ha letto né script né scene da solo
+
+  ok  né li ha compilati il pool []
+RISULTATO: 10 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     3 s  I file che leggono i campioni del riscaldamento si chiedono tutti prima ai thread
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd --campioni
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+I file dei campioni si sanno tutti prima
+  ok  le funzioni dei campioni non leggono altro (se no va aggiunto a RiscaldamentoShader.ALTRI)
+
+RISULTATO: 1 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     3 s  Script e scene chiesti insieme ai thread non si fermano a vicenda (12 thread nel pool)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_script_nei_thread.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+12 thread nel pool, due caricamenti insieme: sì
+  ok  una scena e lo script che la precarica, chiesti insieme: arrivano (0.1 s)
+  ok  uno script che precarica 200 scene con uno script: arrivano (0.1 s)
+RISULTATO: 2 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+TEST: 4 verdi, 0 rossi, 0.5 minuti
