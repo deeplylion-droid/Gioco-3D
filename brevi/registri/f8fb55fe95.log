@@ -1,0 +1,180 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  con una partita nuova nessuna forma tenuta
+  corallo: modello 3, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 3, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 2, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 3, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 4, sporgenza 0, posa 2, collisione 0 ms
+  ok  F9 Tunnel: nei 5 s dopo lo schermo libero il fotogramma più lungo è 7.0 ms (al più 150; i tre più lunghi 7.0, 7.0, 7.0 ms)
+  ok  F9 Tunnel: è la prima entrata, lei aspetta fuori dal vetro
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  F9 Tunnel: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.3 MB
+  ok  F9 Tunnel: le forme tenute per le ripartenze
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 1: nei 5 s dopo lo schermo libero il fotogramma più lungo è 14.2 ms (al più 150; i tre più lunghi 14.2, 10.2, 7.6 ms)
+  ok  morte 1: lei riemerge 2.01 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 1: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.4 MB
+  ok  morte 1: le forme sono quelle tenute, non ricalcolate
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 2: nei 5 s dopo lo schermo libero il fotogramma più lungo è 14.6 ms (al più 150; i tre più lunghi 14.6, 10.3, 7.0 ms)
+  ok  morte 2: lei riemerge 2.02 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 2: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.3 MB
+  ok  morte 2: le forme sono quelle tenute, non ricalcolate
+  ok  chiusura: le forme tenute lasciate
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  Continua: nei 5 s dopo lo schermo libero il fotogramma più lungo è 7.0 ms (al più 150; i tre più lunghi 7.0, 7.0, 7.0 ms)
+  ok  Continua: è la prima entrata, lei aspetta fuori dal vetro
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  Continua: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.3 MB
+  ok  Continua: le forme di nuovo tenute, ricalcolate
+RISULTATO: 18 controlli ok, 0 falliti
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+PROVA FINITA: verde
+WARNING: 120 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 20 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 20 RID allocations of type 'P10JoltArea3D' were leaked at exit.

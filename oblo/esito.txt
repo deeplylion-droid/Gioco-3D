@@ -1,0 +1,2 @@
+oblo: esce 0 in 891 s
+   TEST: 1 verdi, 0 rossi, 14.9 minuti

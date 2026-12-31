@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  dal titolo si aprono le opzioni
+  ok  l'ultima scheda è Audio
+  ok  con la freccia destra si arriva alla scheda Audio (scheda 6 di 6)
+  ok  il focus resta sulla barra delle schede
+  ok  oltre l'ultima scheda non si va
+  ok  con la croce a sinistra si torna alla prima scheda
+  ok  con la croce a destra si arriva ad Audio
+  ok  joypad: il primo giù dalla barra va sul volume generale (Cursore_generale:<HSlider#526871698890>)
+  ok  joypad: la croce a sinistra abbassa il volume generale (0.70 -> 0.67)
+  ok  joypad: il secondo giù va sulla musica
+  ok  nella scheda Luminosità c'è «Calibra la luminosità…»
+  ok  A del joypad apre la calibrazione
+  ok  B chiude la calibrazione e le opzioni restano aperte
+  ok  chiusa con B, il fuoco torna su «Calibra la luminosità…» (CalibraLuminosita:<Button#524942319012>)
+  ok  poi la croce in su sposta il fuoco (@HSlider@457:<HSlider#524858432927>)
+  ok  nella scheda Luminosità c'è «Calibra la luminosità…»
+  ok  A del joypad apre la calibrazione
+  ok  Esc chiude la calibrazione e le opzioni restano aperte
+  ok  chiusa con Esc, il fuoco torna su «Calibra la luminosità…» (CalibraLuminosita:<Button#524942319012>)
+  ok  poi la croce in su sposta il fuoco (@HSlider@457:<HSlider#524858432927>)
+  ok  il titolo del menu è «Opzioni»
+  ok  nella scheda Audio ci sono i 4 cursori dei volumi (4)
+  ok  freccia sinistra sul volume generale: si abbassa (70 -> 68)
+  ok  il volume dell'Audio segue il cursore
+  ok  chiusi i menu, nessun pannello resta collegato all'Audio (0 prima, 0 dopo)
+  ok  nel menu c'è il pannello dell'audio
+  ok  il pannello aperto è collegato all'Audio
+  ok  il pannello tolto dall'albero (non liberato) non è più collegato all'Audio
+  ok  Audio collega i pulsanti aggiunti insieme a un nodo liberato subito (prima true, dopo true)
+RISULTATO: 29 controlli ok, 0 falliti
+PROVA FINITA: verde

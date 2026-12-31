@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   all'avvio il segno si scrive, e senza quello di prima niente chiusura di colpo
+  ok   senza chiusura di colpo il titolo non chiede niente
+  ok   col segno rimasto dalla volta prima: chiusura di colpo
+  ok   dopo una chiusura di colpo il titolo chiede l'avvio sicuro
+  ok   le voci sono Avvio sicuro e Avvio normale
+  ok   il focus parte su Avvio sicuro
+  ok   Avvio normale: la qualità resta com'era
+  ok   Avvio normale: non chiede più in questa sessione
+  ok   Avvio sicuro: qualità bassa
+  ok   fuori da Windows niente file del driver (c'è solo Vulkan)
+  ok   fuori da Windows niente riavvio
+  ok   la domanda si chiude
+  ok   la prima volta la domanda non parla dell'altro driver
+  ok   la prima volta: qualità bassa, stesso driver, niente riavvio
+  ok   se si chiude di colpo ancora, la domanda propone DirectX 12
+  ok   dopo una partita chiusa bene si ricomincia dalla sola qualità
+  ok   chi era con DirectX 12 torna a Vulkan da solo
+  ok   e la qualità la rimisura la prova automatica
+  ok   una volta sola: se ci torna, ci resta
+  ok   calibrato falso: nessuna calibrazione sopra il titolo
+  ok   calibrato falso e chiusura di colpo: la domanda dell'avvio sicuro compare subito
+  ok   calibrato falso: il focus è su Avvio sicuro
+  ok   Avvio normale: la qualità resta alta
+  ok   all'uscita normale il segno si cancella
+  ok   testo in inglese per "Avvio sicuro?"
+  ok   testo in inglese per "Avvio sicuro"
+  ok   testo in inglese per "Avvio normale"
+  ok   la nota in inglese (Last time the game closed unexpectedly. Safe start sets low graphics quality.)
+RISULTATO: 28 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1071 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

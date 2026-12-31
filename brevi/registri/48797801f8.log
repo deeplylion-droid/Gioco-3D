@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nei test si esce come sempre
+netta
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 137
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+normale
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 0
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+riavvio
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 0
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+RISULTATO: 22 controlli ok, 0 falliti
+PROVA FINITA: verde

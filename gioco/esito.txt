@@ -1,0 +1,6 @@
+gioco: esce 1 in 3061 s
+   ::group::ROSSO  1800 s  Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)
+   ::group::ROSSO   178 s  Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)
+   TEST: 16 verdi, 2 rossi, 51.0 minuti
+   ROSSO Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)
+   ROSSO Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)

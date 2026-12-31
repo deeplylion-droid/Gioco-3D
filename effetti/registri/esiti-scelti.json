@@ -1,0 +1,29 @@
+[
+ {
+  "nome": "Effetti al primo uso (Vulkan software)",
+  "id": "c08ff1417c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 384.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I campioni delle squadre compilano, una cartella per volta (Vulkan software)",
+  "id": "508558c1c2",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 534.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano",
+  "id": "029b7ff35c",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 210.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

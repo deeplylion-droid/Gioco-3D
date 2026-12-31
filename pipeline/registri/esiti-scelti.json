@@ -1,0 +1,38 @@
+[
+ {
+  "nome": "Pipeline del riscaldamento (Vulkan software)",
+  "id": "557f00b1e6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 1124.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La risoluzione dinamica cambia senza compilare pipeline e senza scatti (Vulkan software)",
+  "id": "2f102e6dd4",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 36.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il riscaldamento prepara nei thread e non ferma la schermata; il motore prepara per l'antialiasing che si usa davvero (Vulkan software)",
+  "id": "80c8a8039d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 47.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La camera nascosta che fa preparare le pipeline fra il caricamento e la sala: nessun errore del motore, con ogni preset (Vulkan software)",
+  "id": "eded9440d2",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 29.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

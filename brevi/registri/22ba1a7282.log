@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Vista
+  ok    davanti: lo vede
+  ok    e lo guarda
+  ok    alle spalle: no
+  ok    360 sguardi: mai inquadrato mentre risponde no (57 inquadrati, 0 sbagli)
+  ok    dietro un muro: no
+  ok    senza contare i muri: sì
+  ok    dietro un vetro: sì
+  ok    dietro una rete nel gruppo: sì
+  ok    conta da quanto è fuori vista
+Silenzio
+  ok    in 0,2 s tace: Nave (-60.0 dB)
+  ok    in 0,2 s tace: Fondo (-60.0 dB)
+  ok    in 0,2 s tace: Effetti (-60.0 dB)
+  ok    in 0,2 s tace: Lei (-60.0 dB)
+  ok    in 0,2 s tace: Corpo (-60.0 dB)
+  ok    il cuore no
+  ok    dura mezzo secondo
+  ok    poi finisce
+  ok    il colpo arriva intero, la nave torna piano
+  ok    e torna com'era
+Regista
+  ok    nei test è spento e dice sempre di sì
+  ok    acceso, in quiete: sì
+  ok    dopo uno spavento: no
+  ok    si ricorda cosa è successo
+  ok    in una scena scritta risponde sì solo a lei
+  ok    la chiude solo chi l'ha aperta
+  ok    finita
+  ok    sa in che zona siamo
+  ok    l'angolo di riposo vince e lì non succede niente
+  ok    la cartolina: silenzio alla prima entrata
+  ok    e solo alla prima
+Pose e punti
+  ok    guardandola la sedia non si sposta
+  ok    di spalle sì
+  ok    e resta dopo un checkpoint
+  ok    il punto è pronto a 6 m
+  ok    prova() lo fa partire
+  ok    e ci porta il giocatore
+  ok    un evento che non c'è: falso
+Memoria
+  ok    morire non fa dimenticare
+  ok    una partita nuova sì
+  ok    Continua ritrova la memoria e il seme
+  ok    si salva coi checkpoint
+Smarrimento
+  ok    a 75 s il primo aiuto, uno solo
+  ok    un progresso lo azzera
+RISULTATO: 43 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1040 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

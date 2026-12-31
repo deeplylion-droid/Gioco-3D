@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROVA: parto da inizio (nuova partita)
+PROVA t=8 scena=MenuPrincipale caricamenti=true pos=- fotogrammi=688 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=10903 fps=145 pipeline=0/0/0/0/0
+PROVA t=13 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=1413 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11180 fps=145 pipeline=0/0/0/0/0
+PROVA t=18 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=2138 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11180 fps=145 pipeline=0/0/0/0/0
+PROVA t=23 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=2863 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11180 fps=145 pipeline=0/0/0/0/0
+PROVA t=28 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=3587 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11179 fps=145 pipeline=0/0/0/0/0
+PROVA t=33 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=4312 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11180 fps=145 pipeline=0/0/0/0/0
+PROVA t=38 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=5036 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11180 fps=145 pipeline=0/0/0/0/0
+PROVA t=43 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=5761 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11181 fps=144 pipeline=0/0/0/0/0
+PROVA t=48 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=6485 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=11186 fps=145 pipeline=0/0/0/0/0
+  ok  arrivati nel gioco (inizio)
+--- giro: appena arrivati
+  ok  appena arrivati: dalla pausa si aprono le opzioni
+  ok  appena arrivati: tastiera e joypad arrivano ad Audio
+  ok  appena arrivati: Esc chiude le opzioni
+--- giro: a gioco fermo 0
+PROVA: ARRIVATO a 53 s, giocatore a (4.8, 0.0, 39.6)
+PROVA t=53 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=7002 dall_arrivo=0 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=20616 fps=79 pipeline=0/0/0/0/0
+  ok  a gioco fermo 0: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 0: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 0: Esc chiude le opzioni
+--- giro: a gioco fermo 1
+  ok  a gioco fermo 1: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 1: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 1: Esc chiude le opzioni
+--- giro: a gioco fermo 2
+  ok  a gioco fermo 2: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 2: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 2: Esc chiude le opzioni
+--- giro: a gioco fermo 3
+  ok  a gioco fermo 3: dalla pausa si aprono le opzioni
+  ok  a gioco fermo 3: tastiera e joypad arrivano ad Audio
+  ok  a gioco fermo 3: Esc chiude le opzioni
+--- giro: durante la morte
+  ok  durante la morte: dalla pausa si aprono le opzioni
+  ok  durante la morte: tastiera e joypad arrivano ad Audio
+  ok  durante la morte: Esc chiude le opzioni
+PROVA t=58 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=7032 dall_arrivo=30 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=19545 fps=142 pipeline=0/0/0/0/0
+  ok  dopo la morte si riparte
+--- giro: appena ripartiti
+  ok  appena ripartiti: dalla pausa si aprono le opzioni
+  ok  appena ripartiti: tastiera e joypad arrivano ad Audio
+  ok  appena ripartiti: Esc chiude le opzioni
+--- giro: dopo la ripartenza
+  ok  dopo la ripartenza: dalla pausa si aprono le opzioni
+PROVA t=63 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=7543 dall_arrivo=541 picco_video=0 MB video=0 MB texture=0 MB buffer=0 MB oggetti=20606 fps=116 pipeline=0/0/0/0/0
+  ok  dopo la ripartenza: tastiera e joypad arrivano ad Audio
+  ok  dopo la ripartenza: Esc chiude le opzioni
+RISULTATO: 26 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 55 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

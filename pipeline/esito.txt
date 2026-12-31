@@ -1,0 +1,2 @@
+pipeline: esce 0 in 1237 s
+   TEST: 4 verdi, 0 rossi, 20.6 minuti

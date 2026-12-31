@@ -1,0 +1,10 @@
+brevi: esce 1 in 411 s
+   ::group::ROSSO     4 s  La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)
+   FALLITO dove il conto sbaglia, in dieci minuti 11 cambi (al più 10)
+   FALLITO dove il conto sbaglia, in dieci minuti 11 cambi (al più 10)
+   ::group::ROSSO    16 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+   TEST: 18 verdi, 2 rossi, 6.9 minuti
+   ROSSO La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)
+   ROSSO Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona

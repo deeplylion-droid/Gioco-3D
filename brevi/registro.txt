@@ -1,0 +1,1697 @@
+::group::verde     4 s  Il Regista (vista, silenzio, permessi, zone, punti, pose, memoria) e gli ordini dei checkpoint coi salvataggi della 0.6.1 — test_regista_api
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regista_api.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Vista
+  ok    davanti: lo vede
+  ok    e lo guarda
+  ok    alle spalle: no
+  ok    360 sguardi: mai inquadrato mentre risponde no (57 inquadrati, 0 sbagli)
+  ok    dietro un muro: no
+  ok    senza contare i muri: sì
+  ok    dietro un vetro: sì
+  ok    dietro una rete nel gruppo: sì
+  ok    conta da quanto è fuori vista
+Silenzio
+  ok    in 0,2 s tace: Nave (-60.0 dB)
+  ok    in 0,2 s tace: Fondo (-60.0 dB)
+  ok    in 0,2 s tace: Effetti (-60.0 dB)
+  ok    in 0,2 s tace: Lei (-60.0 dB)
+  ok    in 0,2 s tace: Corpo (-60.0 dB)
+  ok    il cuore no
+  ok    dura mezzo secondo
+  ok    poi finisce
+  ok    il colpo arriva intero, la nave torna piano
+  ok    e torna com'era
+Regista
+  ok    nei test è spento e dice sempre di sì
+  ok    acceso, in quiete: sì
+  ok    dopo uno spavento: no
+  ok    si ricorda cosa è successo
+  ok    in una scena scritta risponde sì solo a lei
+  ok    la chiude solo chi l'ha aperta
+  ok    finita
+  ok    sa in che zona siamo
+  ok    l'angolo di riposo vince e lì non succede niente
+  ok    la cartolina: silenzio alla prima entrata
+  ok    e solo alla prima
+Pose e punti
+  ok    guardandola la sedia non si sposta
+  ok    di spalle sì
+  ok    e resta dopo un checkpoint
+  ok    il punto è pronto a 6 m
+  ok    prova() lo fa partire
+  ok    e ci porta il giocatore
+  ok    un evento che non c'è: falso
+Memoria
+  ok    morire non fa dimenticare
+  ok    una partita nuova sì
+  ok    Continua ritrova la memoria e il seme
+  ok    si salva coi checkpoint
+Smarrimento
+  ok    a 75 s il primo aiuto, uno solo
+  ok    un progresso lo azzera
+RISULTATO: 43 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1040 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     4 s  Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_caricamento_jilly.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   il video di Jilly c'è (res://assets/ui/caricamento/jilly_caricamento.ogv)
+  ok   il video è piccolo: 1.76 MB (al massimo 8)
+  ok   il video è Theora (Godot lo legge da solo)
+  ok   Continua e le ripartenze da disco passano dalla schermata
+  ok   le partenze F9 passano dalla schermata
+  ok   Nuova partita (dopo lo spot) passa dalla schermata
+  ok   nella schermata c'è il video di Jilly
+  ok   il video va, in ciclo
+  ok   il video dura un ciclo: 8.00 s
+  ok   il video avanza (0.48 -> 1.48 s)
+  ok   il consiglio sta a sinistra (finisce a 563 su 1280)
+  ok   ogni consiglio, in italiano e in inglese, sta sopra lo stato, a sinistra, e la barra si vede
+  ok   la destra è libera per Jilly
+  ok   finito il video ricomincia (1 volte)
+  ok   mentre gira la memoria non cresce (-0.01 MB in 10 s)
+  (memoria: prima di aprire la schermata 364.8 MB, chiusa 368.0 MB: la prima volta restano le cache di font, tema e scena)
+  ok   riaperta e richiusa la schermata la memoria non cresce (+0.00 MB)
+  ok   nessun nodo orfano
+
+RISULTATO: 17 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1075 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     5 s  Test dell'avvio sicuro (dopo una chiusura di colpo il titolo propone qualità bassa e l'altro driver; senza, niente)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_avvio_sicuro.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   all'avvio il segno si scrive, e senza quello di prima niente chiusura di colpo
+  ok   senza chiusura di colpo il titolo non chiede niente
+  ok   col segno rimasto dalla volta prima: chiusura di colpo
+  ok   dopo una chiusura di colpo il titolo chiede l'avvio sicuro
+  ok   le voci sono Avvio sicuro e Avvio normale
+  ok   il focus parte su Avvio sicuro
+  ok   Avvio normale: la qualità resta com'era
+  ok   Avvio normale: non chiede più in questa sessione
+  ok   Avvio sicuro: qualità bassa
+  ok   fuori da Windows niente file del driver (c'è solo Vulkan)
+  ok   fuori da Windows niente riavvio
+  ok   la domanda si chiude
+  ok   la prima volta la domanda non parla dell'altro driver
+  ok   la prima volta: qualità bassa, stesso driver, niente riavvio
+  ok   se si chiude di colpo ancora, la domanda propone DirectX 12
+  ok   dopo una partita chiusa bene si ricomincia dalla sola qualità
+  ok   chi era con DirectX 12 torna a Vulkan da solo
+  ok   e la qualità la rimisura la prova automatica
+  ok   una volta sola: se ci torna, ci resta
+  ok   calibrato falso: nessuna calibrazione sopra il titolo
+  ok   calibrato falso e chiusura di colpo: la domanda dell'avvio sicuro compare subito
+  ok   calibrato falso: il focus è su Avvio sicuro
+  ok   Avvio normale: la qualità resta alta
+  ok   all'uscita normale il segno si cancella
+  ok   testo in inglese per "Avvio sicuro?"
+  ok   testo in inglese per "Avvio sicuro"
+  ok   testo in inglese per "Avvio normale"
+  ok   la nota in inglese (Last time the game closed unexpectedly. Safe start sets low graphics quality.)
+RISULTATO: 28 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1071 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     6 s  Test della qualità automatica (al primo avvio sceglie il preset più alto che resta fluido; una scelta a mano resta del giocatore)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_qualita_automatica.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   chi ha già le impostazioni (senza la chiave) non rifà la prova
+Qualità automatica: ultra ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, true]])
+  ok   fluidi { "alto": true, "ultra": true }: scelto ultra (ultra)
+  ok   provati in ordine ["alto", "ultra"] (["alto", "ultra"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": true, "ultra": false }: scelto alto (alto)
+  ok   provati in ordine ["alto", "ultra"] (["alto", "ultra"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": false, "medio": true }: scelto medio (medio)
+  ok   provati in ordine ["alto"] (["alto"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": false, "medio": false }: scelto medio (medio)
+  ok   provati in ordine ["alto"] (["alto"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'alto e ci sta: resta, a risoluzione piena (alto a 1.00)
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'alto e non ci sta: scende al medio, non a un alto ridotto (medio a 0.85)
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'ultra e ci sta solo con l'alto: alto (alto a 1.00)
+Qualità automatica: ultra ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, true]])
+  ok   l'ultra che ci sta resta (ultra a 1.00)
+  ok   scheda 11 e processore 3: avanza qualcosa
+  ok   60 al secondo, ma con la scheda a 14: al limite, e il primo mostro che entra lo passa
+  ok   e nemmeno se è il processore a essere quasi al limite
+  ok   il driver non dà il tempo della scheda: contano i fotogrammi
+  ok   e a 30 al secondo no
+  ok   dove non ci sono i punti pesanti ci vuole più margine
+  ok   e senza il tempo della scheda l'ultra non si prova
+  ok   finita la prova i cambi tornano del giocatore
+  ok   nelle opzioni: scelto in automatico: Medio
+  ok   cambiato a mano: la scritta sparisce
+  ok   cambiato a mano: la scelta è del giocatore
+  ok   in inglese: chosen automatically: High
+  ok   un'opzione della qualità cambiata a mano prima della prova: la prova non si fa
+  ok   un preset scelto a mano prima della prova: resta quello
+Qualità automatica: alto ([["alto", 0.0, 0.0, 6.9, true]])
+  ok   misura vera: alto in 1.3 s [["alto", 0.0, 0.0, 6.9, true]]
+  ok   nei test automatici la prova non parte da sola
+RISULTATO: 37 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    12 s  Test del primo ingresso nella sala col profilo nuovo (dalla schermata di caricamento vera la qualità automatica parte e lo schermo si schiarisce)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_primo_ingresso.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  profilo nuovo: la prova della qualità è da fare
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok  entrando nella sala la prova della qualità parte
+  ok  la prova finisce: qualità segnata come provata
+  ok  il preset scelto dalla prova è applicato (alto)
+  ok  siamo nella sala (SalaPrincipale)
+  ok  alla fine lo schermo si schiarisce (velo 0.01)
+  ok  finita la prova, il suo nodo se ne va
+RISULTATO: 7 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 55 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo nuovo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_schermo.gd nuovo
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Profilo: nuovo (con la prova della qualità)
+  ok  nella sala la scena dello squalo è avviata
+  ok  la goccia si disegna trasparente all'inizio della scena per 10 fotogrammi (pipeline pronta), senza vedersi
+  ok  poi la goccia resta nascosta fino al suo momento
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok  profilo nuovo: la prova della qualità c'è stata ed è finita
+  ok  a schermo nero la scena aspetta: il suo tempo è fermo e non suona niente
+  ok  la scena parte solo a schermo chiaro (velo 0.000, prova della qualità finita)
+  ok  il primo lampo cade con lo schermo chiaro (velo 0.000)
+RISULTATO: 7 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 55 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo provato
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_schermo.gd provato
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Profilo: qualità già provata
+  ok  nella sala la scena dello squalo è avviata
+  ok  la goccia si disegna trasparente all'inizio della scena per 10 fotogrammi (pipeline pronta), senza vedersi
+  ok  poi la goccia resta nascosta fino al suo momento
+  ok  a schermo nero la scena aspetta: il suo tempo è fermo e non suona niente
+  ok  la scena parte solo a schermo chiaro (velo 0.000, prova della qualità finita)
+  ok  il primo lampo cade con lo schermo chiaro (velo 0.000)
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 55 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    15 s  La chiusura di netto del gioco esportato: tutto già sul disco, e all'avvio dopo non risulta chiuso male
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_uscita_netta.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nei test si esce come sempre
+netta
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 137
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+normale
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 0
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+riavvio
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 0
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+RISULTATO: 22 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    46 s  Test dell'uscita dal gioco con un caricamento nel thread in corso
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_uscita.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Uscita: torre 0.3
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  (la torre aveva già finito di caricare: niente da aspettare)
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+Uscita: riparti 0
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  (la torre aveva già finito di caricare: niente da aspettare)
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+Uscita: livello 1
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  ok    all'uscita ha aspettato il caricamento
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+Uscita: riparti_dopo
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  ok    mentre si esce il respawn non ricarica la sala
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+
+RISULTATO: 18 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     5 s  Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_riscaldamento_gruppi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  60 materiali su 60, una volta sola
+  ok  alla fine non resta niente
+  ok  a sala pronta 24 per volta (24)
+  ok  60 materiali in 9 fotogrammi (al più 30; fino alla 0.8.2 almeno 48, disegnandoli)
+  ok  60 materiali su 60, una volta sola
+  ok  alla fine non resta niente
+  ok  finché si legge la sala 1 per volta: non le passa davanti nei thread
+RISULTATO: 7 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    18 s  Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_attesa_zone.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  Posa: la TriangleMesh di sala_architettura_sala_pareti_basse (6 superfici) in 14.5 ms
+  Posa: la TriangleMesh di sala_architettura_sala_obloi (2 superfici) in 27.6 ms
+  Posa: la TriangleMesh di sala_architettura_sala_lampade (5 superfici) in 9.2 ms
+  Posa: la TriangleMesh di sala_architettura_sala_pareti_alte (2 superfici) in 6.8 ms
+  Posa: la TriangleMesh di corridoio_corridoio_statico (14 superfici) in 21.6 ms
+  Posa: la TriangleMesh di corridoio_scafo_ferro (10 superfici) in 41.0 ms
+  Posa: la TriangleMesh di spogliatoi_spogliatoi_statico (17 superfici) in 6.1 ms
+  Posa: la TriangleMesh di stanzino_stanzino_statico (15 superfici) in 6.2 ms
+  Posa: la TriangleMesh di spogliatoi_spogliatoi_pelle (4 superfici) in 8.8 ms
+  Posa: la TriangleMesh di sala_architettura_sala_pavimento (1 superfici) in 21.3 ms
+  Posa: la TriangleMesh di sala_area_bimbi_sala_struttura_gioco (1 superfici) in 137.0 ms
+  Posa: la TriangleMesh di sala_pompe_Mesh_0_011 (1 superfici) in 8.9 ms
+  Posa: la TriangleMesh di sala_pompe_Mesh_0_012 (1 superfici) in 8.9 ms
+  Posa: la TriangleMesh di sala_torre_scivoli_arrivo_bordi (4 superfici) in 5.9 ms
+  ok  la scelta dell'utente: la porta aspetta la zona (MODO PORTA)
+Torre: il portone aspetta la sala della torre
+AttesaZone: torre non ancora pronta, si aspetta senza bloccare
+  ok  subito dopo l'enigma il portone resta chiuso, in attesa della torre
+passo 0 (<anonymous lambda>): 1.5 ms
+passo 1 (<anonymous lambda>): 0.0 ms
+passo 2 (<anonymous lambda>): 0.0 ms
+passo 3 (<anonymous lambda>): 0.0 ms
+passo 4 (<anonymous lambda>): 0.0 ms
+passo 5 (<anonymous lambda>): 0.0 ms
+passo 6 (<anonymous lambda>): 0.0 ms
+passo 7 (<anonymous lambda>): 0.0 ms
+passo 8 (<anonymous lambda>): 0.0 ms
+passo 9 (<anonymous lambda>): 0.0 ms
+passo 10 (<anonymous lambda>): 0.0 ms
+passo 11 (<anonymous lambda>): 0.0 ms
+passo 12 (<anonymous lambda>): 0.0 ms
+passo 13 (<anonymous lambda>): 0.0 ms
+passo 14 (<anonymous lambda>): 0.0 ms
+passo 15 (<anonymous lambda>): 0.0 ms
+passo 16 (<anonymous lambda>): 0.0 ms
+passo 17 (<anonymous lambda>): 0.0 ms
+passo 18 (<anonymous lambda>): 0.0 ms
+passo 19 (<anonymous lambda>): 0.0 ms
+passo 20 (<anonymous lambda>): 0.0 ms
+passo 21 (<anonymous lambda>): 0.0 ms
+passo 22 (<anonymous lambda>): 0.0 ms
+passo 23 (<anonymous lambda>): 0.0 ms
+passo 24 (<anonymous lambda>): 0.0 ms
+passo 25 (<anonymous lambda>): 0.0 ms
+passo 26 (<anonymous lambda>): 0.0 ms
+passo 27 (<anonymous lambda>): 0.0 ms
+passo 28 (<anonymous lambda>): 0.0 ms
+passo 29 (<anonymous lambda>): 0.0 ms
+passo 30 (<anonymous lambda>): 0.0 ms
+passo 31 (<anonymous lambda>): 1.0 ms
+passo 32 (<anonymous lambda>): 0.0 ms
+passo 33 (<anonymous lambda>): 0.0 ms
+passo 34 (<anonymous lambda>): 0.0 ms
+passo 35 (<anonymous lambda>): 0.0 ms
+passo 36 (<anonymous lambda>): 0.0 ms
+passo 37 (<anonymous lambda>): 0.0 ms
+passo 38 (<anonymous lambda>): 0.0 ms
+passo 39 (<anonymous lambda>): 0.0 ms
+passo 40 (<anonymous lambda>): 0.0 ms
+passo 41 (<anonymous lambda>): 0.0 ms
+passo 42 (<anonymous lambda>): 0.0 ms
+passo 43 (<anonymous lambda>): 0.0 ms
+passo 44 (<anonymous lambda>): 0.0 ms
+passo 45 (<anonymous lambda>): 0.0 ms
+passo 46 (<anonymous lambda>): 0.0 ms
+passo 47 (<anonymous lambda>): 0.0 ms
+passo 48 (<anonymous lambda>): 0.0 ms
+passo 49 (<anonymous lambda>): 0.0 ms
+passo 50 (<anonymous lambda>): 0.0 ms
+passo 51 (<anonymous lambda>): 0.0 ms
+passo 52 (<anonymous lambda>): 0.0 ms
+passo 53 (<anonymous lambda>): 0.0 ms
+passo 54 (<anonymous lambda>): 0.0 ms
+passo 55 (<anonymous lambda>): 0.0 ms
+passo 56 (<anonymous lambda>): 0.0 ms
+passo 57 (<anonymous lambda>): 0.0 ms
+passo 58 (<anonymous lambda>): 0.0 ms
+passo 59 (<anonymous lambda>): 0.0 ms
+passo 60 (<anonymous lambda>): 0.0 ms
+passo 61 (<anonymous lambda>): 0.0 ms
+passo 62 (<anonymous lambda>): 0.0 ms
+passo 63 (<anonymous lambda>): 0.0 ms
+passo 64 (<anonymous lambda>): 0.0 ms
+passo 65 (<anonymous lambda>): 0.0 ms
+passo 66 (<anonymous lambda>): 0.0 ms
+passo 67 (<anonymous lambda>): 0.0 ms
+passo 68 (<anonymous lambda>): 0.0 ms
+passo 69 (<anonymous lambda>): 0.0 ms
+passo 70 (<anonymous lambda>): 0.0 ms
+passo 71 (<anonymous lambda>): 0.0 ms
+passo 72 (<anonymous lambda>): 0.0 ms
+passo 73 (<anonymous lambda>): 0.0 ms
+passo 74 (<anonymous lambda>): 0.5 ms
+passo 75 (<anonymous lambda>): 0.0 ms
+passo 76 (<anonymous lambda>): 0.0 ms
+passo 77 (<anonymous lambda>): 0.0 ms
+passo 78 (<anonymous lambda>): 0.0 ms
+passo 79 (<anonymous lambda>): 0.0 ms
+passo 80 (<anonymous lambda>): 0.0 ms
+passo 81 (<anonymous lambda>): 0.0 ms
+passo 82 (<anonymous lambda>): 0.0 ms
+passo 83 (<anonymous lambda>): 0.0 ms
+passo 84 (<anonymous lambda>): 0.0 ms
+passo 85 (<anonymous lambda>): 0.0 ms
+passo 86 (<anonymous lambda>): 0.0 ms
+passo 87 (<anonymous lambda>): 0.0 ms
+passo 88 (<anonymous lambda>): 0.0 ms
+passo 89 (<anonymous lambda>): 0.0 ms
+passo 90 (<anonymous lambda>): 0.0 ms
+passo 91 (<anonymous lambda>): 0.0 ms
+passo 92 (<anonymous lambda>): 0.0 ms
+passo 93 (<anonymous lambda>): 0.0 ms
+passo 94 (<anonymous lambda>): 0.0 ms
+passo 95 (<anonymous lambda>): 0.0 ms
+passo 96 (<anonymous lambda>): 0.0 ms
+passo 97 (<anonymous lambda>): 0.0 ms
+passo 98 (<anonymous lambda>): 0.0 ms
+passo 99 (<anonymous lambda>): 0.0 ms
+passo 100 (<anonymous lambda>): 0.0 ms
+passo 101 (<anonymous lambda>): 0.0 ms
+passo 102 (<anonymous lambda>): 0.0 ms
+passo 103 (<anonymous lambda>): 0.0 ms
+passo 104 (<anonymous lambda>): 0.0 ms
+passo 105 (<anonymous lambda>): 0.0 ms
+passo 106 (<anonymous lambda>): 0.0 ms
+passo 107 (<anonymous lambda>): 0.0 ms
+passo 108 (<anonymous lambda>): 0.0 ms
+passo 109 (<anonymous lambda>): 0.0 ms
+passo 110 (<anonymous lambda>): 0.0 ms
+passo 111 (<anonymous lambda>): 0.0 ms
+passo 112 (<anonymous lambda>): 0.0 ms
+passo 113 (<anonymous lambda>): 0.0 ms
+passo 114 (<anonymous lambda>): 0.0 ms
+passo 115 (<anonymous lambda>): 0.0 ms
+passo 116 (<anonymous lambda>): 0.0 ms
+passo 117 (<anonymous lambda>): 0.0 ms
+passo 118 (<anonymous lambda>): 0.0 ms
+passo 119 (<anonymous lambda>): 0.0 ms
+passo 120 (<anonymous lambda>): 0.0 ms
+passo 121 (<anonymous lambda>): 0.0 ms
+passo 122 (<anonymous lambda>): 0.0 ms
+passo 123 (<anonymous lambda>): 0.0 ms
+passo 124 (<anonymous lambda>): 0.0 ms
+passo 125 (<anonymous lambda>): 0.0 ms
+passo 126 (<anonymous lambda>): 0.0 ms
+passo 127 (<anonymous lambda>): 0.0 ms
+passo 128 (<anonymous lambda>): 0.0 ms
+passo 129 (<anonymous lambda>): 0.0 ms
+passo 130 (<anonymous lambda>): 0.0 ms
+passo 131 (<anonymous lambda>): 0.0 ms
+passo 132 (<anonymous lambda>): 0.0 ms
+passo 133 (<anonymous lambda>): 0.0 ms
+passo 134 (<anonymous lambda>): 0.0 ms
+passo 135 (<anonymous lambda>): 0.0 ms
+passo 136 (<anonymous lambda>): 0.0 ms
+passo 137 (<anonymous lambda>): 0.0 ms
+passo 138 (<anonymous lambda>): 0.0 ms
+passo 139 (_cartelloni_rovinati): 0.3 ms
+passo 140 (_toppe_torre_A): 0.6 ms
+passo 141 (<anonymous lambda>): 0.7 ms
+passo 142 (_prepara_dati): 0.3 ms
+passo 143 (<anonymous lambda>): 0.1 ms
+passo 144 (<anonymous lambda>): 0.0 ms
+passo 145 (<anonymous lambda>): 0.0 ms
+passo 146 (<anonymous lambda>): 0.0 ms
+passo 147 (<anonymous lambda>): 0.0 ms
+passo 148 (<anonymous lambda>): 0.0 ms
+passo 149 (<anonymous lambda>): 0.0 ms
+passo 150 (<anonymous lambda>): 0.0 ms
+passo 151 (<anonymous lambda>): 0.0 ms
+passo 152 (<anonymous lambda>): 0.0 ms
+passo 153 (<anonymous lambda>): 0.0 ms
+passo 154 (<anonymous lambda>): 0.0 ms
+passo 155 (<anonymous lambda>): 0.0 ms
+passo 156 (<anonymous lambda>): 0.0 ms
+passo 157 (<anonymous lambda>): 0.0 ms
+passo 158 (<anonymous lambda>): 0.0 ms
+passo 159 (<anonymous lambda>): 0.0 ms
+passo 160 (<anonymous lambda>): 0.0 ms
+passo 161 (<anonymous lambda>): 0.0 ms
+passo 162 (<anonymous lambda>): 0.0 ms
+passo 163 (<anonymous lambda>): 0.0 ms
+passo 164 (<anonymous lambda>): 0.0 ms
+passo 165 (<anonymous lambda>): 0.0 ms
+passo 166 (<anonymous lambda>): 0.0 ms
+passo 167 (<anonymous lambda>): 0.0 ms
+passo 168 (<anonymous lambda>): 0.0 ms
+passo 169 (<anonymous lambda>): 0.0 ms
+passo 170 (<anonymous lambda>): 0.0 ms
+passo 171 (<anonymous lambda>): 0.0 ms
+passo 172 (<anonymous lambda>): 0.0 ms
+passo 173 (<anonymous lambda>): 0.0 ms
+passo 174 (<anonymous lambda>): 0.0 ms
+passo 175 (<anonymous lambda>): 0.0 ms
+passo 176 (<anonymous lambda>): 0.0 ms
+passo 177 (<anonymous lambda>): 0.0 ms
+passo 178 (<anonymous lambda>): 0.0 ms
+passo 179 (<anonymous lambda>): 0.0 ms
+passo 180 (<anonymous lambda>): 0.0 ms
+passo 181 (<anonymous lambda>): 0.0 ms
+passo 182 (<anonymous lambda>): 0.0 ms
+passo 183 (<anonymous lambda>): 0.0 ms
+passo 184 (<anonymous lambda>): 0.0 ms
+passo 185 (<anonymous lambda>): 0.0 ms
+passo 186 (<anonymous lambda>): 0.0 ms
+passo 187 (<anonymous lambda>): 0.0 ms
+passo 188 (<anonymous lambda>): 0.0 ms
+passo 189 (<anonymous lambda>): 0.0 ms
+passo 190 (<anonymous lambda>): 0.0 ms
+passo 191 (<anonymous lambda>): 0.0 ms
+passo 192 (<anonymous lambda>): 0.0 ms
+passo 193 (<anonymous lambda>): 0.0 ms
+passo 194 (<anonymous lambda>): 0.0 ms
+passo 195 (<anonymous lambda>): 0.0 ms
+passo 196 (<anonymous lambda>): 0.0 ms
+passo 197 (<anonymous lambda>): 0.0 ms
+passo 198 (<anonymous lambda>): 0.0 ms
+passo 199 (<anonymous lambda>): 0.0 ms
+passo 200 (<anonymous lambda>): 0.0 ms
+passo 201 (<anonymous lambda>): 0.0 ms
+passo 202 (<anonymous lambda>): 0.0 ms
+passo 203 (<anonymous lambda>): 0.0 ms
+passo 204 (<anonymous lambda>): 0.0 ms
+passo 205 (<anonymous lambda>): 0.0 ms
+passo 206 (<anonymous lambda>): 0.0 ms
+passo 207 (<anonymous lambda>): 0.0 ms
+passo 208 (<anonymous lambda>): 0.0 ms
+passo 209 (<anonymous lambda>): 0.0 ms
+passo 210 (<anonymous lambda>): 0.0 ms
+passo 211 (<anonymous lambda>): 0.0 ms
+passo 212 (<anonymous lambda>): 0.0 ms
+passo 213 (<anonymous lambda>): 0.0 ms
+passo 214 (<anonymous lambda>): 0.0 ms
+passo 215 (<anonymous lambda>): 0.0 ms
+passo 216 (<anonymous lambda>): 0.0 ms
+passo 217 (<anonymous lambda>): 0.0 ms
+passo 218 (<anonymous lambda>): 0.0 ms
+passo 219 (<anonymous lambda>): 0.0 ms
+passo 220 (<anonymous lambda>): 0.0 ms
+passo 221 (<anonymous lambda>): 0.0 ms
+passo 222 (<anonymous lambda>): 0.0 ms
+passo 223 (<anonymous lambda>): 0.0 ms
+passo 224 (<anonymous lambda>): 0.0 ms
+passo 225 (<anonymous lambda>): 0.0 ms
+passo 226 (<anonymous lambda>): 0.0 ms
+passo 227 (<anonymous lambda>): 0.0 ms
+passo 228 (<anonymous lambda>): 0.0 ms
+passo 229 (<anonymous lambda>): 0.0 ms
+passo 230 (<anonymous lambda>): 0.0 ms
+passo 231 (<anonymous lambda>): 0.0 ms
+passo 232 (<anonymous lambda>): 0.0 ms
+passo 233 (<anonymous lambda>): 0.0 ms
+passo 234 (<anonymous lambda>): 0.0 ms
+passo 235 (<anonymous lambda>): 0.0 ms
+passo 236 (<anonymous lambda>): 0.0 ms
+passo 237 (<anonymous lambda>): 0.0 ms
+passo 238 (<anonymous lambda>): 0.0 ms
+passo 239 (<anonymous lambda>): 0.0 ms
+passo 240 (<anonymous lambda>): 0.0 ms
+passo 241 (<anonymous lambda>): 0.0 ms
+passo 242 (<anonymous lambda>): 0.0 ms
+passo 243 (<anonymous lambda>): 0.0 ms
+passo 244 (<anonymous lambda>): 0.0 ms
+passo 245 (<anonymous lambda>): 0.0 ms
+passo 246 (<anonymous lambda>): 0.0 ms
+passo 247 (<anonymous lambda>): 0.0 ms
+passo 248 (<anonymous lambda>): 0.0 ms
+passo 249 (<anonymous lambda>): 0.0 ms
+passo 250 (<anonymous lambda>): 0.0 ms
+passo 251 (<anonymous lambda>): 0.0 ms
+passo 252 (<anonymous lambda>): 0.0 ms
+passo 253 (<anonymous lambda>): 0.0 ms
+passo 254 (<anonymous lambda>): 0.0 ms
+passo 255 (<anonymous lambda>): 0.0 ms
+passo 256 (<anonymous lambda>): 0.0 ms
+passo 257 (<anonymous lambda>): 0.0 ms
+passo 258 (<anonymous lambda>): 0.0 ms
+passo 259 (<anonymous lambda>): 0.0 ms
+passo 260 (<anonymous lambda>): 0.0 ms
+passo 261 (<anonymous lambda>): 0.0 ms
+passo 262 (<anonymous lambda>): 0.0 ms
+passo 263 (<anonymous lambda>): 0.0 ms
+passo 264 (<anonymous lambda>): 0.0 ms
+passo 265 (<anonymous lambda>): 0.0 ms
+passo 266 (<anonymous lambda>): 0.0 ms
+passo 267 (<anonymous lambda>): 0.0 ms
+passo 268 (<anonymous lambda>): 0.0 ms
+passo 269 (<anonymous lambda>): 0.0 ms
+passo 270 (<anonymous lambda>): 0.0 ms
+passo 271 (<anonymous lambda>): 0.0 ms
+passo 272 (<anonymous lambda>): 0.0 ms
+passo 273 (<anonymous lambda>): 0.0 ms
+passo 274 (<anonymous lambda>): 0.0 ms
+passo 275 (<anonymous lambda>): 0.0 ms
+passo 276 (<anonymous lambda>): 0.0 ms
+passo 277 (<anonymous lambda>): 0.0 ms
+passo 278 (<anonymous lambda>): 0.0 ms
+passo 279 (<anonymous lambda>): 0.0 ms
+passo 280 (<anonymous lambda>): 0.0 ms
+passo 281 (<anonymous lambda>): 0.0 ms
+passo 282 (<anonymous lambda>): 0.0 ms
+passo 283 (<anonymous lambda>): 0.0 ms
+passo 284 (<anonymous lambda>): 0.0 ms
+passo 285 (<anonymous lambda>): 0.0 ms
+passo 286 (<anonymous lambda>): 0.0 ms
+passo 287 (<anonymous lambda>): 0.0 ms
+passo 288 (<anonymous lambda>): 0.0 ms
+passo 289 (<anonymous lambda>): 0.0 ms
+passo 290 (<anonymous lambda>): 0.0 ms
+passo 291 (<anonymous lambda>): 0.0 ms
+passo 292 (<anonymous lambda>): 0.0 ms
+passo 293 (<anonymous lambda>): 0.0 ms
+passo 294 (<anonymous lambda>): 0.0 ms
+passo 295 (<anonymous lambda>): 0.0 ms
+passo 296 (<anonymous lambda>): 0.0 ms
+passo 297 (<anonymous lambda>): 0.0 ms
+passo 298 (<anonymous lambda>): 0.0 ms
+passo 299 (<anonymous lambda>): 0.0 ms
+passo 300 (<anonymous lambda>): 0.0 ms
+passo 301 (<anonymous lambda>): 0.0 ms
+passo 302 (<anonymous lambda>): 0.0 ms
+passo 303 (<anonymous lambda>): 0.0 ms
+passo 304 (<anonymous lambda>): 0.0 ms
+passo 305 (<anonymous lambda>): 0.0 ms
+passo 306 (<anonymous lambda>): 0.0 ms
+passo 307 (<anonymous lambda>): 0.0 ms
+passo 308 (<anonymous lambda>): 0.0 ms
+passo 309 (<anonymous lambda>): 0.0 ms
+passo 310 (<anonymous lambda>): 0.0 ms
+passo 311 (<anonymous lambda>): 0.0 ms
+passo 312 (<anonymous lambda>): 0.0 ms
+passo 313 (<anonymous lambda>): 0.0 ms
+passo 314 (<anonymous lambda>): 0.0 ms
+passo 315 (<anonymous lambda>): 0.0 ms
+passo 316 (<anonymous lambda>): 0.0 ms
+passo 317 (<anonymous lambda>): 0.0 ms
+passo 318 (<anonymous lambda>): 0.0 ms
+passo 319 (<anonymous lambda>): 0.0 ms
+passo 320 (<anonymous lambda>): 0.0 ms
+passo 321 (<anonymous lambda>): 0.0 ms
+passo 322 (<anonymous lambda>): 0.0 ms
+passo 323 (<anonymous lambda>): 0.0 ms
+passo 324 (<anonymous lambda>): 0.0 ms
+passo 325 (<anonymous lambda>): 0.0 ms
+passo 326 (<anonymous lambda>): 0.0 ms
+passo 327 (<anonymous lambda>): 0.0 ms
+passo 328 (<anonymous lambda>): 0.0 ms
+passo 329 (<anonymous lambda>): 0.0 ms
+passo 330 (<anonymous lambda>): 0.0 ms
+passo 331 (<anonymous lambda>): 0.0 ms
+passo 332 (<anonymous lambda>): 0.0 ms
+passo 333 (<anonymous lambda>): 0.0 ms
+passo 334 (<anonymous lambda>): 0.0 ms
+passo 335 (<anonymous lambda>): 0.0 ms
+passo 336 (<anonymous lambda>): 0.0 ms
+passo 337 (<anonymous lambda>): 0.0 ms
+passo 338 (<anonymous lambda>): 0.0 ms
+passo 339 (<anonymous lambda>): 0.0 ms
+passo 340 (<anonymous lambda>): 0.0 ms
+passo 341 (<anonymous lambda>): 0.0 ms
+passo 342 (<anonymous lambda>): 0.0 ms
+passo 343 (<anonymous lambda>): 0.0 ms
+passo 344 (<anonymous lambda>): 0.0 ms
+passo 345 (<anonymous lambda>): 0.0 ms
+passo 346 (<anonymous lambda>): 0.0 ms
+passo 347 (<anonymous lambda>): 0.0 ms
+passo 348 (<anonymous lambda>): 0.0 ms
+passo 349 (<anonymous lambda>): 0.0 ms
+passo 350 (<anonymous lambda>): 0.0 ms
+passo 351 (<anonymous lambda>): 0.0 ms
+passo 352 (<anonymous lambda>): 0.0 ms
+passo 353 (<anonymous lambda>): 0.0 ms
+passo 354 (<anonymous lambda>): 0.0 ms
+passo 355 (<anonymous lambda>): 0.0 ms
+passo 356 (<anonymous lambda>): 0.0 ms
+passo 357 (<anonymous lambda>): 0.0 ms
+passo 358 (<anonymous lambda>): 0.0 ms
+passo 359 (<anonymous lambda>): 0.0 ms
+passo 360 (<anonymous lambda>): 0.0 ms
+passo 361 (<anonymous lambda>): 0.0 ms
+passo 362 (<anonymous lambda>): 0.0 ms
+passo 363 (<anonymous lambda>): 0.0 ms
+passo 364 (<anonymous lambda>): 0.0 ms
+passo 365 (<anonymous lambda>): 0.0 ms
+passo 366 (<anonymous lambda>): 0.0 ms
+passo 367 (<anonymous lambda>): 0.0 ms
+passo 368 (<anonymous lambda>): 0.0 ms
+passo 369 (<anonymous lambda>): 0.0 ms
+passo 370 (<anonymous lambda>): 0.0 ms
+passo 371 (<anonymous lambda>): 0.0 ms
+passo 372 (<anonymous lambda>): 0.0 ms
+passo 373 (<anonymous lambda>): 0.0 ms
+passo 374 (<anonymous lambda>): 0.0 ms
+passo 375 (<anonymous lambda>): 0.0 ms
+passo 376 (<anonymous lambda>): 0.0 ms
+passo 377 (<anonymous lambda>): 0.0 ms
+passo 378 (<anonymous lambda>): 0.0 ms
+passo 379 (<anonymous lambda>): 0.0 ms
+passo 380 (<anonymous lambda>): 0.0 ms
+passo 381 (<anonymous lambda>): 0.0 ms
+passo 382 (<anonymous lambda>): 0.0 ms
+passo 383 (<anonymous lambda>): 0.0 ms
+passo 384 (<anonymous lambda>): 0.0 ms
+passo 385 (<anonymous lambda>): 0.0 ms
+passo 386 (<anonymous lambda>): 0.0 ms
+passo 387 (<anonymous lambda>): 0.0 ms
+passo 388 (<anonymous lambda>): 0.0 ms
+passo 389 (<anonymous lambda>): 0.0 ms
+passo 390 (<anonymous lambda>): 0.0 ms
+passo 391 (<anonymous lambda>): 0.0 ms
+passo 392 (<anonymous lambda>): 0.0 ms
+passo 393 (<anonymous lambda>): 0.0 ms
+passo 394 (<anonymous lambda>): 0.0 ms
+passo 395 (<anonymous lambda>): 0.0 ms
+passo 396 (<anonymous lambda>): 0.0 ms
+passo 397 (<anonymous lambda>): 0.0 ms
+passo 398 (<anonymous lambda>): 0.0 ms
+passo 399 (<anonymous lambda>): 0.0 ms
+passo 400 (<anonymous lambda>): 0.0 ms
+passo 401 (<anonymous lambda>): 0.0 ms
+passo 402 (<anonymous lambda>): 0.0 ms
+passo 403 (<anonymous lambda>): 0.0 ms
+passo 404 (<anonymous lambda>): 0.0 ms
+passo 405 (<anonymous lambda>): 0.0 ms
+passo 406 (<anonymous lambda>): 0.0 ms
+passo 407 (<anonymous lambda>): 0.0 ms
+passo 408 (<anonymous lambda>): 0.0 ms
+passo 409 (<anonymous lambda>): 0.0 ms
+passo 410 (<anonymous lambda>): 0.0 ms
+passo 411 (<anonymous lambda>): 0.0 ms
+passo 412 (<anonymous lambda>): 0.0 ms
+passo 413 (<anonymous lambda>): 0.0 ms
+passo 414 (<anonymous lambda>): 0.0 ms
+passo 415 (<anonymous lambda>): 0.0 ms
+passo 416 (<anonymous lambda>): 0.0 ms
+passo 417 (<anonymous lambda>): 0.0 ms
+passo 418 (<anonymous lambda>): 0.0 ms
+passo 419 (<anonymous lambda>): 0.0 ms
+passo 420 (<anonymous lambda>): 0.0 ms
+passo 421 (<anonymous lambda>): 0.0 ms
+passo 422 (<anonymous lambda>): 0.0 ms
+passo 423 (<anonymous lambda>): 0.0 ms
+passo 424 (<anonymous lambda>): 0.0 ms
+passo 425 (<anonymous lambda>): 0.0 ms
+passo 426 (<anonymous lambda>): 0.0 ms
+passo 427 (<anonymous lambda>): 0.0 ms
+passo 428 (<anonymous lambda>): 0.0 ms
+passo 429 (<anonymous lambda>): 0.0 ms
+passo 430 (<anonymous lambda>): 0.0 ms
+passo 431 (<anonymous lambda>): 0.0 ms
+passo 432 (<anonymous lambda>): 0.0 ms
+passo 433 (<anonymous lambda>): 0.0 ms
+passo 434 (<anonymous lambda>): 0.0 ms
+passo 435 (<anonymous lambda>): 0.0 ms
+passo 436 (<anonymous lambda>): 0.0 ms
+passo 437 (<anonymous lambda>): 0.0 ms
+passo 438 (<anonymous lambda>): 0.0 ms
+passo 439 (<anonymous lambda>): 0.0 ms
+passo 440 (<anonymous lambda>): 0.0 ms
+passo 441 (<anonymous lambda>): 0.0 ms
+passo 442 (<anonymous lambda>): 0.0 ms
+passo 443 (<anonymous lambda>): 0.0 ms
+passo 444 (<anonymous lambda>): 0.0 ms
+passo 445 (<anonymous lambda>): 0.0 ms
+passo 446 (<anonymous lambda>): 0.0 ms
+passo 447 (<anonymous lambda>): 0.0 ms
+passo 448 (<anonymous lambda>): 0.0 ms
+passo 449 (<anonymous lambda>): 0.0 ms
+passo 450 (<anonymous lambda>): 0.0 ms
+passo 451 (<anonymous lambda>): 0.0 ms
+passo 452 (<anonymous lambda>): 0.0 ms
+passo 453 (<anonymous lambda>): 0.0 ms
+passo 454 (<anonymous lambda>): 0.0 ms
+passo 455 (<anonymous lambda>): 0.0 ms
+passo 456 (<anonymous lambda>): 0.0 ms
+passo 457 (<anonymous lambda>): 0.0 ms
+passo 458 (<anonymous lambda>): 0.0 ms
+passo 459 (<anonymous lambda>): 0.0 ms
+passo 460 (<anonymous lambda>): 0.0 ms
+passo 461 (<anonymous lambda>): 0.0 ms
+passo 462 (<anonymous lambda>): 0.0 ms
+passo 463 (<anonymous lambda>): 0.0 ms
+passo 464 (<anonymous lambda>): 0.0 ms
+passo 465 (<anonymous lambda>): 0.0 ms
+passo 466 (<anonymous lambda>): 0.0 ms
+passo 467 (<anonymous lambda>): 0.0 ms
+passo 468 (<anonymous lambda>): 0.0 ms
+passo 469 (<anonymous lambda>): 0.0 ms
+passo 470 (<anonymous lambda>): 0.0 ms
+passo 471 (<anonymous lambda>): 0.0 ms
+passo 472 (<anonymous lambda>): 0.0 ms
+passo 473 (<anonymous lambda>): 0.0 ms
+passo 474 (<anonymous lambda>): 0.0 ms
+passo 475 (<anonymous lambda>): 0.0 ms
+passo 476 (<anonymous lambda>): 0.0 ms
+passo 477 (<anonymous lambda>): 0.0 ms
+passo 478 (<anonymous lambda>): 0.0 ms
+passo 479 (<anonymous lambda>): 0.0 ms
+passo 480 (<anonymous lambda>): 0.0 ms
+passo 481 (<anonymous lambda>): 0.0 ms
+passo 482 (<anonymous lambda>): 0.0 ms
+passo 483 (<anonymous lambda>): 0.0 ms
+passo 484 (<anonymous lambda>): 0.0 ms
+passo 485 (<anonymous lambda>): 0.0 ms
+passo 486 (<anonymous lambda>): 0.0 ms
+passo 487 (<anonymous lambda>): 0.0 ms
+passo 488 (<anonymous lambda>): 0.0 ms
+passo 489 (<anonymous lambda>): 0.0 ms
+passo 490 (<anonymous lambda>): 0.0 ms
+passo 491 (<anonymous lambda>): 0.0 ms
+passo 492 (<anonymous lambda>): 0.0 ms
+passo 493 (<anonymous lambda>): 0.0 ms
+passo 494 (<anonymous lambda>): 0.0 ms
+passo 495 (<anonymous lambda>): 0.0 ms
+passo 496 (<anonymous lambda>): 0.0 ms
+passo 497 (<anonymous lambda>): 0.0 ms
+passo 498 (<anonymous lambda>): 0.0 ms
+passo 499 (<anonymous lambda>): 0.0 ms
+passo 500 (<anonymous lambda>): 0.0 ms
+passo 501 (<anonymous lambda>): 0.0 ms
+passo 502 (<anonymous lambda>): 0.0 ms
+passo 503 (<anonymous lambda>): 0.0 ms
+passo 504 (<anonymous lambda>): 0.0 ms
+passo 505 (<anonymous lambda>): 0.0 ms
+passo 506 (<anonymous lambda>): 0.0 ms
+passo 507 (<anonymous lambda>): 0.0 ms
+passo 508 (<anonymous lambda>): 0.0 ms
+passo 509 (<anonymous lambda>): 0.0 ms
+passo 510 (<anonymous lambda>): 0.0 ms
+passo 511 (<anonymous lambda>): 0.0 ms
+passo 512 (<anonymous lambda>): 0.0 ms
+passo 513 (<anonymous lambda>): 0.0 ms
+passo 514 (<anonymous lambda>): 0.0 ms
+passo 515 (<anonymous lambda>): 0.0 ms
+passo 516 (<anonymous lambda>): 0.0 ms
+passo 517 (<anonymous lambda>): 0.0 ms
+passo 518 (<anonymous lambda>): 0.0 ms
+passo 519 (<anonymous lambda>): 0.0 ms
+passo 520 (<anonymous lambda>): 0.0 ms
+passo 521 (<anonymous lambda>): 0.0 ms
+passo 522 (<anonymous lambda>): 0.0 ms
+passo 523 (<anonymous lambda>): 0.0 ms
+passo 524 (<anonymous lambda>): 0.0 ms
+passo 525 (<anonymous lambda>): 0.0 ms
+passo 526 (<anonymous lambda>): 0.0 ms
+passo 527 (<anonymous lambda>): 0.0 ms
+passo 528 (<anonymous lambda>): 0.0 ms
+passo 529 (<anonymous lambda>): 0.0 ms
+passo 530 (<anonymous lambda>): 0.0 ms
+passo 531 (<anonymous lambda>): 0.0 ms
+passo 532 (<anonymous lambda>): 0.0 ms
+passo 533 (<anonymous lambda>): 0.0 ms
+passo 534 (<anonymous lambda>): 0.0 ms
+passo 535 (<anonymous lambda>): 0.0 ms
+passo 536 (<anonymous lambda>): 0.0 ms
+passo 537 (<anonymous lambda>): 0.0 ms
+passo 538 (<anonymous lambda>): 0.0 ms
+passo 539 (<anonymous lambda>): 0.0 ms
+passo 540 (<anonymous lambda>): 0.0 ms
+passo 541 (<anonymous lambda>): 0.0 ms
+passo 542 (<anonymous lambda>): 0.0 ms
+passo 543 (<anonymous lambda>): 0.0 ms
+passo 544 (<anonymous lambda>): 0.0 ms
+passo 545 (<anonymous lambda>): 0.4 ms
+passo 546 (<anonymous lambda>): 0.3 ms
+passo 547 (<anonymous lambda>): 0.3 ms
+passo 548 (<anonymous lambda>): 0.2 ms
+passo 549 (<anonymous lambda>): 0.2 ms
+passo 550 (<anonymous lambda>): 0.2 ms
+passo 551 (<anonymous lambda>): 0.0 ms
+passo 552 (<anonymous lambda>): 0.0 ms
+passo 553 (<anonymous lambda>): 0.0 ms
+passo 554 (<anonymous lambda>): 0.0 ms
+passo 555 (<anonymous lambda>): 0.0 ms
+passo 556 (<anonymous lambda>): 0.0 ms
+passo 557 (<anonymous lambda>): 0.0 ms
+passo 558 (<anonymous lambda>): 0.0 ms
+passo 559 (<anonymous lambda>): 0.0 ms
+passo 560 (<anonymous lambda>): 0.0 ms
+passo 561 (<anonymous lambda>): 0.0 ms
+passo 562 (<anonymous lambda>): 0.0 ms
+passo 563 (<anonymous lambda>): 0.0 ms
+passo 564 (<anonymous lambda>): 0.0 ms
+passo 565 (<anonymous lambda>): 0.0 ms
+passo 566 (<anonymous lambda>): 0.0 ms
+passo 567 (<anonymous lambda>): 0.0 ms
+passo 568 (<anonymous lambda>): 0.0 ms
+passo 569 (<anonymous lambda>): 0.0 ms
+passo 570 (<anonymous lambda>): 0.0 ms
+passo 571 (<anonymous lambda>): 0.0 ms
+passo 572 (<anonymous lambda>): 0.0 ms
+passo 573 (<anonymous lambda>): 0.0 ms
+passo 574 (<anonymous lambda>): 0.0 ms
+passo 575 (<anonymous lambda>): 0.0 ms
+passo 576 (<anonymous lambda>): 0.0 ms
+passo 577 (<anonymous lambda>): 0.0 ms
+passo 578 (<anonymous lambda>): 0.0 ms
+passo 579 (<anonymous lambda>): 0.0 ms
+passo 580 (<anonymous lambda>): 0.0 ms
+passo 581 (<anonymous lambda>): 0.0 ms
+passo 582 (<anonymous lambda>): 0.0 ms
+passo 583 (<anonymous lambda>): 0.0 ms
+passo 584 (<anonymous lambda>): 0.0 ms
+passo 585 (<anonymous lambda>): 0.0 ms
+passo 586 (<anonymous lambda>): 0.0 ms
+passo 587 (<anonymous lambda>): 0.0 ms
+passo 588 (<anonymous lambda>): 0.0 ms
+passo 589 (<anonymous lambda>): 0.0 ms
+passo 590 (<anonymous lambda>): 0.0 ms
+passo 591 (<anonymous lambda>): 0.0 ms
+passo 592 (<anonymous lambda>): 0.0 ms
+passo 593 (<anonymous lambda>): 0.0 ms
+passo 594 (<anonymous lambda>): 0.0 ms
+passo 595 (<anonymous lambda>): 0.0 ms
+passo 596 (<anonymous lambda>): 0.0 ms
+passo 597 (<anonymous lambda>): 0.0 ms
+passo 598 (<anonymous lambda>): 0.0 ms
+passo 599 (<anonymous lambda>): 0.0 ms
+passo 600 (<anonymous lambda>): 0.0 ms
+passo 601 (<anonymous lambda>): 0.0 ms
+passo 602 (<anonymous lambda>): 0.0 ms
+passo 603 (<anonymous lambda>): 0.0 ms
+passo 604 (<anonymous lambda>): 0.0 ms
+passo 605 (<anonymous lambda>): 0.0 ms
+passo 606 (<anonymous lambda>): 0.0 ms
+passo 607 (<anonymous lambda>): 0.0 ms
+passo 608 (<anonymous lambda>): 0.0 ms
+passo 609 (_prepara_imbocchi): 0.0 ms
+passo 610 (_checkpoint): 0.3 ms
+passo 611 (_raccolta): 0.3 ms
+passo 612 (_polaroid): 0.2 ms
+passo 613 (<anonymous lambda>): 1.2 ms
+passo 614 (<anonymous lambda>): 1.0 ms
+passo 615 (<anonymous lambda>): 0.9 ms
+passo 616 (<anonymous lambda>): 0.9 ms
+passo 617 (_lampo_balconata): 0.1 ms
+passo 618 (_vasca_fondo): 0.0 ms
+passo 619 (_oblo_lei): 1.9 ms
+passo 620 (<anonymous lambda>): 0.0 ms
+passo 621 (<anonymous lambda>): 0.4 ms
+passo 622 (<anonymous lambda>): 0.8 ms
+-- fine fotogramma dopo il passo 622 (20 ms di passi)
+passo 623 (<anonymous lambda>): 0.1 ms
+passo 624 (<anonymous lambda>): 0.8 ms
+triangoli delle luci: 88 mesh e forme nei thread, pronte in 248 ms e 30 fotogrammi (rimesse in 0.1 ms)
+passo 625 (<anonymous lambda>): 0.0 ms
+  emergenza: fissa_al_muro 6.3 ms, 9 raggi 0.4 ms
+passo 626 (<anonymous lambda>): 7.4 ms
+  emergenza: fissa_al_muro 5.0 ms, 9 raggi 0.2 ms
+passo 627 (<anonymous lambda>): 5.4 ms
+  emergenza: fissa_al_muro 4.0 ms, 9 raggi 0.1 ms
+passo 628 (<anonymous lambda>): 4.3 ms
+  emergenza: fissa_al_muro 4.0 ms, 9 raggi 0.1 ms
+passo 629 (<anonymous lambda>): 4.3 ms
+-- fine fotogramma dopo il passo 629 (22 ms di passi)
+  emergenza: fissa_al_muro 4.4 ms, 9 raggi 0.2 ms
+passo 630 (<anonymous lambda>): 4.7 ms
+  emergenza: fissa_al_muro 4.1 ms, 9 raggi 0.2 ms
+passo 631 (<anonymous lambda>): 4.4 ms
+  emergenza: fissa_al_muro 4.1 ms, 9 raggi 0.3 ms
+passo 632 (<anonymous lambda>): 4.5 ms
+passo 633 (<anonymous lambda>): 0.6 ms
+passo 634 (<anonymous lambda>): 0.4 ms
+passo 635 (<anonymous lambda>): 0.3 ms
+passo 636 (<anonymous lambda>): 0.4 ms
+passo 637 (<anonymous lambda>): 0.4 ms
+passo 638 (<anonymous lambda>): 0.3 ms
+passo 639 (<anonymous lambda>): 0.4 ms
+passo 640 (<anonymous lambda>): 0.3 ms
+passo 641 (<anonymous lambda>): 0.4 ms
+passo 642 (<anonymous lambda>): 0.4 ms
+passo 643 (<anonymous lambda>): 0.4 ms
+passo 644 (<anonymous lambda>): 0.4 ms
+passo 645 (<anonymous lambda>): 0.4 ms
+passo 646 (<anonymous lambda>): 0.4 ms
+passo 647 (<anonymous lambda>): 0.4 ms
+passo 648 (<anonymous lambda>): 0.4 ms
+-- fine fotogramma dopo il passo 648 (20 ms di passi)
+passo 649 (<anonymous lambda>): 0.6 ms
+passo 650 (<anonymous lambda>): 0.5 ms
+passo 651 (<anonymous lambda>): 0.2 ms
+passo 652 (<anonymous lambda>): 0.1 ms
+passo 653 (<anonymous lambda>): 0.1 ms
+passo 654 (<anonymous lambda>): 0.1 ms
+passo 655 (<anonymous lambda>): 0.1 ms
+passo 656 (<anonymous lambda>): 1.4 ms
+passo 657 (<anonymous lambda>): 2.2 ms
+passo 658 (<anonymous lambda>): 2.1 ms
+passo 659 (<anonymous lambda>): 2.1 ms
+passo 660 (<anonymous lambda>): 2.0 ms
+passo 661 (<anonymous lambda>): 2.1 ms
+passo 662 (<anonymous lambda>): 2.0 ms
+passo 663 (<anonymous lambda>): 0.0 ms
+passo 664 (<anonymous lambda>): 0.0 ms
+passo 665 (<anonymous lambda>): 0.8 ms
+passo 666 (_uno): 13.9 ms
+-- fine fotogramma dopo il passo 666 (31 ms di passi)
+passo 667 (_uno): 0.5 ms
+passo 668 (_uno): 11.4 ms
+passo 669 (_uno): 0.7 ms
+passo 670 (_luce_lei): 0.1 ms
+passo 671 (<anonymous lambda>): 0.3 ms
+passo 672 (<anonymous lambda>): 0.0 ms
+passo 673 (<anonymous lambda>): 0.0 ms
+passo 674 (<anonymous lambda>): 12.4 ms
+-- fine fotogramma dopo il passo 674 (26 ms di passi)
+passo 675 (<anonymous lambda>): 0.2 ms
+passo 676 (<anonymous lambda>): 9.9 ms
+passo 677 (<anonymous lambda>): 0.1 ms
+passo 678 (<anonymous lambda>): 7.5 ms
+passo 679 (<anonymous lambda>): 0.1 ms
+passo 680 (<anonymous lambda>): 6.5 ms
+-- fine fotogramma dopo il passo 680 (25 ms di passi)
+passo 681 (<anonymous lambda>): 0.1 ms
+passo 682 (<anonymous lambda>): 2.4 ms
+passo 683 (<anonymous lambda>): 0.1 ms
+passo 684 (_ferramenta): 0.1 ms
+passo 685 (<anonymous lambda>): 0.0 ms
+passo 686 (_togli_soffitto): 0.2 ms
+passo 687 (_ferri): 0.2 ms
+passo 688 (_vetri): 0.6 ms
+passo 689 (_pioggia_crea): 2.9 ms
+passo 690 (_spruzzi_crea): 0.1 ms
+passo 691 (_spegni_fari): 0.0 ms
+passo 692 (_conta_crea): 0.0 ms
+passo 693 (_aggiungi_inseguimento): 0.5 ms
+passo 694 (<anonymous lambda>): 0.3 ms
+passo 695 (_fuori_dal_blackout): 0.3 ms
+  _modello(struttura): load 0.0 ms, instantiate 1.0 ms (23 nodi)
+  _modello(struttura): acque 0.0 ms, varchi 0.1 ms (29 passi a parte)
+inseguimento passo 0 (_modello(struttura)): 1.2 ms
+inseguimento passo 1 (_varco_scalette): 0.1 ms
+inseguimento passo 2 (_varco_scalette): 0.0 ms
+inseguimento passo 3 (_varco_scalette): 4.6 ms
+inseguimento passo 4 (_varco_scalette): 5.8 ms
+inseguimento passo 5 (_varco_scalette): 0.2 ms
+inseguimento passo 6 (_varco_scalette): 4.6 ms
+inseguimento passo 7 (_varco_scalette): 4.3 ms
+inseguimento passo 8 (_varco_scalette): 0.0 ms
+inseguimento passo 9 (_varco_scalette): 4.6 ms
+inseguimento passo 10 (_varco_scalette): 4.3 ms
+inseguimento passo 11 (_varco_scalette): 0.0 ms
+inseguimento passo 12 (_varco_scalette): 4.6 ms
+inseguimento passo 13 (_varco_scalette): 4.3 ms
+inseguimento passo 14 (_varco_scalette): 0.0 ms
+inseguimento passo 15 (_varco_scalette): 4.7 ms
+inseguimento passo 16 (_varco_scalette): 4.3 ms
+inseguimento passo 17 (_varco_scalette): 0.0 ms
+inseguimento passo 18 (_varco_scalette): 4.6 ms
+inseguimento passo 19 (_varco_scalette): 4.3 ms
+inseguimento passo 20 (_varco_scalette): 0.0 ms
+inseguimento passo 21 (_varco_scalette): 4.7 ms
+inseguimento passo 22 (_varco_scalette): 4.3 ms
+inseguimento passo 23 (_varco_scalette): 0.0 ms
+inseguimento passo 24 (_varco_scalette): 4.7 ms
+inseguimento passo 25 (_varco_scalette): 4.4 ms
+inseguimento passo 26 (_varco_scalette): 0.0 ms
+inseguimento passo 27 (_varco_scalette): 4.6 ms
+inseguimento passo 28 (_varco_scalette): 4.3 ms
+inseguimento passo 29 (_varco_scalette): 0.0 ms
+inseguimento passo 30 (<anonymous lambda>): 0.0 ms
+inseguimento passo 31 (<anonymous lambda>): 0.0 ms
+inseguimento passo 32 (<anonymous lambda>): 0.0 ms
+inseguimento passo 33 (<anonymous lambda>): 0.0 ms
+inseguimento passo 34 (<anonymous lambda>): 0.0 ms
+inseguimento passo 35 (<anonymous lambda>): 0.0 ms
+inseguimento passo 36 (<anonymous lambda>): 0.0 ms
+inseguimento passo 37 (<anonymous lambda>): 0.0 ms
+inseguimento passo 38 (<anonymous lambda>): 0.0 ms
+inseguimento passo 39 (<anonymous lambda>): 0.0 ms
+inseguimento passo 40 (<anonymous lambda>): 0.1 ms
+  _modello(tubi): load 0.0 ms, instantiate 0.0 ms (7 nodi)
+  _modello(tubi): acque 0.0 ms, varchi 0.0 ms (0 passi a parte)
+inseguimento passo 41 (_modello(tubi)): 0.1 ms
+inseguimento passo 42 (<anonymous lambda>): 0.0 ms
+inseguimento passo 43 (<anonymous lambda>): 0.0 ms
+inseguimento passo 44 (<anonymous lambda>): 0.0 ms
+inseguimento passo 45 (<anonymous lambda>): 0.0 ms
+inseguimento passo 46 (<anonymous lambda>): 0.0 ms
+inseguimento passo 47 (<anonymous lambda>): 0.0 ms
+inseguimento passo 48 (<anonymous lambda>): 0.0 ms
+  _modello(prop): load 0.0 ms, instantiate 0.0 ms (15 nodi)
+  _modello(prop): acque 0.0 ms, varchi 0.0 ms (0 passi a parte)
+inseguimento passo 49 (_modello(prop)): 0.1 ms
+inseguimento passo 50 (<anonymous lambda>): 0.0 ms
+inseguimento passo 51 (<anonymous lambda>): 0.0 ms
+inseguimento passo 52 (<anonymous lambda>): 0.0 ms
+inseguimento passo 53 (<anonymous lambda>): 0.0 ms
+inseguimento passo 54 (<anonymous lambda>): 0.0 ms
+  _modello(mobili): load 0.0 ms, instantiate 0.0 ms (21 nodi)
+  _modello(mobili): acque 0.0 ms, varchi 0.0 ms (0 passi a parte)
+inseguimento passo 55 (_modello(mobili)): 0.1 ms
+inseguimento passo 56 (<anonymous lambda>): 0.0 ms
+inseguimento passo 57 (<anonymous lambda>): 0.0 ms
+inseguimento passo 58 (<anonymous lambda>): 0.0 ms
+inseguimento passo 59 (<anonymous lambda>): 0.0 ms
+inseguimento passo 60 (<anonymous lambda>): 0.0 ms
+inseguimento passo 61 (<anonymous lambda>): 0.0 ms
+inseguimento passo 62 (<anonymous lambda>): 0.0 ms
+inseguimento passo 63 (_tubi): 4.4 ms
+inseguimento passo 64 (_acque): 0.3 ms
+inseguimento passo 65 (_veli_bocche): 1.0 ms
+inseguimento passo 66 (_paratie): 0.3 ms
+inseguimento passo 67 (_grata): 0.0 ms
+inseguimento passo 68 (_scala): 0.1 ms
+inseguimento passo 69 (_fondo_porta): 0.1 ms
+inseguimento passo 70 (_checkpoint): 0.1 ms
+inseguimento passo 71 (_scolo_zone): 0.1 ms
+inseguimento passo 72 (_bacino): 0.0 ms
+inseguimento passo 73 (_lei_crea): 1.2 ms
+inseguimento passo 74 (_lei_parti): 0.1 ms
+inseguimento passo 75 (_lei_morbida): 4.1 ms
+inseguimento passo 76 (<anonymous lambda>): 2.7 ms
+inseguimento passo 77 (<anonymous lambda>): 1.0 ms
+inseguimento passo 78 (<anonymous lambda>): 0.9 ms
+inseguimento passo 79 (<anonymous lambda>): 0.7 ms
+inseguimento passo 80 (<anonymous lambda>): 0.7 ms
+inseguimento passo 81 (<anonymous lambda>): 0.9 ms
+inseguimento passo 82 (<anonymous lambda>): 0.9 ms
+inseguimento passo 83 (<anonymous lambda>): 0.8 ms
+inseguimento passo 84 (<anonymous lambda>): 0.9 ms
+inseguimento passo 85 (<anonymous lambda>): 0.9 ms
+inseguimento passo 86 (<anonymous lambda>): 1.1 ms
+inseguimento passo 87 (<anonymous lambda>): 0.9 ms
+inseguimento passo 88 (<anonymous lambda>): 1.0 ms
+inseguimento passo 89 (<anonymous lambda>): 5.2 ms
+inseguimento passo 90 (<anonymous lambda>): 0.6 ms
+inseguimento passo 91 (<anonymous lambda>): 0.1 ms
+inseguimento passo 92 (<anonymous lambda>): 0.1 ms
+inseguimento passo 93 (<anonymous lambda>): 0.1 ms
+inseguimento passo 94 (<anonymous lambda>): 0.1 ms
+inseguimento passo 95 (_luci): 7.9 ms
+inseguimento passo 96 (<anonymous lambda>): 1.9 ms
+inseguimento passo 97 (<anonymous lambda>): 0.2 ms
+inseguimento passo 98 (<anonymous lambda>): 0.3 ms
+inseguimento passo 99 (<anonymous lambda>): 0.3 ms
+inseguimento passo 100 (<anonymous lambda>): 0.1 ms
+inseguimento passo 101 (<anonymous lambda>): 0.1 ms
+inseguimento passo 102 (<anonymous lambda>): 0.2 ms
+inseguimento passo 103 (<anonymous lambda>): 0.1 ms
+inseguimento passo 104 (<anonymous lambda>): 0.1 ms
+inseguimento passo 105 (<anonymous lambda>): 0.1 ms
+inseguimento passo 106 (<anonymous lambda>): 0.1 ms
+inseguimento passo 107 (<anonymous lambda>): 0.1 ms
+inseguimento passo 108 (<anonymous lambda>): 0.1 ms
+inseguimento passo 109 (<anonymous lambda>): 0.1 ms
+inseguimento passo 110 (<anonymous lambda>): 0.1 ms
+inseguimento passo 111 (<anonymous lambda>): 0.1 ms
+inseguimento passo 112 (<anonymous lambda>): 0.1 ms
+inseguimento passo 113 (<anonymous lambda>): 0.1 ms
+inseguimento passo 114 (<anonymous lambda>): 0.1 ms
+inseguimento passo 115 (<anonymous lambda>): 0.1 ms
+inseguimento passo 116 (<anonymous lambda>): 0.1 ms
+inseguimento passo 117 (<anonymous lambda>): 0.1 ms
+inseguimento passo 118 (<anonymous lambda>): 0.1 ms
+inseguimento passo 119 (<anonymous lambda>): 0.1 ms
+inseguimento passo 120 (<anonymous lambda>): 0.1 ms
+inseguimento passo 121 (<anonymous lambda>): 0.1 ms
+inseguimento passo 122 (<anonymous lambda>): 0.1 ms
+inseguimento passo 123 (<anonymous lambda>): 0.1 ms
+inseguimento passo 124 (<anonymous lambda>): 0.1 ms
+inseguimento passo 125 (<anonymous lambda>): 0.1 ms
+inseguimento passo 126 (<anonymous lambda>): 0.1 ms
+inseguimento passo 127 (<anonymous lambda>): 0.1 ms
+inseguimento passo 128 (<anonymous lambda>): 0.1 ms
+inseguimento passo 129 (_serpentone_crea): 0.0 ms
+inseguimento passo 130 (_leggi): 0.3 ms
+inseguimento passo 131 (<anonymous lambda>): 6.6 ms
+inseguimento passo 132 (<anonymous lambda>): 5.1 ms
+inseguimento passo 133 (<anonymous lambda>): 3.8 ms
+inseguimento passo 134 (<anonymous lambda>): 2.7 ms
+inseguimento passo 135 (<anonymous lambda>): 0.8 ms
+inseguimento passo 136 (<anonymous lambda>): 13.0 ms
+inseguimento passo 137 (_corpo_ombra): 0.6 ms
+inseguimento passo 138 (_lei_crea): 3.8 ms
+inseguimento passo 139 (_lei_luci): 0.1 ms
+inseguimento passo 140 (<anonymous lambda>): 0.9 ms
+inseguimento passo 141 (_baracchino): 0.7 ms
+torre prepara_materiali: 41 ms in 5 fotogrammi
+AttesaZone: torre pronta dopo 6711 ms di attesa
+  completa torre, AttesaZone.pronta: 0.0 ms
+  completa torre, guscio: 0.1 ms
+  completa torre, soglia: 0.4 ms
+  completa torre, precarica tunnel: 1.1 ms
+mostra torre: process 6.0 ms, visible 0.1 ms, completa 1.7 ms
+  ok  poi il portone si apre da solo (dopo 6.7 s)
+  ok  e non prima che il thread (rallentato a 6 s) abbia finito (6.7 s)
+  ok  quando si apre, dietro c'è la sala della torre costruita e visibile
+  ok  mentre aspetta nessun fotogramma sopra 100 ms oltre i casi noti (0 sopra, 0 noti; il peggiore 43 ms su 917)
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    45 s  Test della memoria a ogni morte (6 ripartenze di fila, niente che cresce)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_memoria_morti.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MORTE 1: 1498.00 MB, 19187 oggetti, 6234 nodi, 0 orfani, 6312 risorse
+MORTE 2: 1497.73 MB, 19182 oggetti, 6233 nodi, 0 orfani, 6311 risorse (-0.27 MB, -5 oggetti, -1 nodi, +0 orfani, -1 risorse) cambiati: GameState._parcheggiati +1, LuciBianche._visti -1, LuciBianche._geometrie -1, LuciBianche._noti +4, LuciBianche._id_geometrie -1, LuciBianche._esclusi_cache -1, RegiaLuce._rimbalzi +3, RegiaLuce._sfoltite +14
+MORTE 3: 1497.83 MB, 19182 oggetti, 6233 nodi, 0 orfani, 6311 risorse (+0.10 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: Audio._limite_tempo +2, LuciBianche._noti +4, RegiaLuce._rimbalzi +1
+MORTE 4: 1497.85 MB, 19182 oggetti, 6233 nodi, 0 orfani, 6311 risorse (+0.02 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: LuciBianche._noti +4, RegiaLuce._sfoltite -4
+MORTE 5: 1497.87 MB, 19182 oggetti, 6233 nodi, 0 orfani, 6311 risorse (+0.02 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: Audio._limite_tempo +2, LuciBianche._noti +4
+MORTE 6: 1497.90 MB, 19182 oggetti, 6233 nodi, 0 orfani, 6311 risorse (+0.03 MB, +0 oggetti, +0 nodi, +0 orfani, +0 risorse) cambiati: LuciBianche._noti +4
+  ok  memoria statica per morte, dalla seconda alla 6: -0.02 MB (soglia 0.5)
+  ok  oggetti per morte: -1.0 (soglia 10)
+RISULTATO: 2 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    65 s  Test delle ripartenze dal primo checkpoint del tunnel (F9 Tunnel, due morti, Continua; niente fotogrammi sopra 150 ms a schermo chiaro, stampati i tre più lunghi, lei al timer di 2 s, le forme tenute uguali a quelle da capo)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_forme_tenute.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  con una partita nuova nessuna forma tenuta
+  corallo: modello 3, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 3, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 2, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 3, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 4, sporgenza 0, posa 2, collisione 0 ms
+  ok  F9 Tunnel: nei 5 s dopo lo schermo libero il fotogramma più lungo è 7.0 ms (al più 150; i tre più lunghi 7.0, 7.0, 7.0 ms)
+  ok  F9 Tunnel: è la prima entrata, lei aspetta fuori dal vetro
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  F9 Tunnel: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.3 MB
+  ok  F9 Tunnel: le forme tenute per le ripartenze
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 1: nei 5 s dopo lo schermo libero il fotogramma più lungo è 14.2 ms (al più 150; i tre più lunghi 14.2, 10.2, 7.6 ms)
+  ok  morte 1: lei riemerge 2.01 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 1: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.4 MB
+  ok  morte 1: le forme sono quelle tenute, non ricalcolate
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 2: nei 5 s dopo lo schermo libero il fotogramma più lungo è 14.6 ms (al più 150; i tre più lunghi 14.6, 10.3, 7.0 ms)
+  ok  morte 2: lei riemerge 2.02 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  morte 2: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.3 MB
+  ok  morte 2: le forme sono quelle tenute, non ricalcolate
+  ok  chiusura: le forme tenute lasciate
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  Continua: nei 5 s dopo lo schermo libero il fotogramma più lungo è 7.0 ms (al più 150; i tre più lunghi 7.0, 7.0, 7.0 ms)
+  ok  Continua: è la prima entrata, lei aspetta fuori dal vetro
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  corallo: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  ancora: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  salvagente: modello 0, sporgenza 0, posa 1, collisione 0 ms
+  forziere: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  palombaro: modello 0, sporgenza 0, posa 2, collisione 0 ms
+  ok  Continua: le forme del tunnel (653) uguali a quelle calcolate da capo (653), le forme calcolate 0.3 MB
+  ok  Continua: le forme di nuovo tenute, ricalcolate
+RISULTATO: 18 controlli ok, 0 falliti
+ERROR: Error calling deferred method: 'GDScript::segui': Cannot convert argument 1 from Object to Object.
+   at: _call_function (core/object/message_queue.cpp:220)
+PROVA FINITA: verde
+WARNING: 120 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 20 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 20 RID allocations of type 'P10JoltArea3D' were leaked at exit.
+
+::endgroup::
+::group::verde    54 s  Il Regista: il silenzio
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_silenzio.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    200 avvisi: nessun rumore della nave dalla luce all'uscita (0)
+  ok    nel silenzio la nave tace sempre entro 0,2 s (0 fotogrammi forti)
+  ok    fra un avviso e l'altro la nave parla ancora (11)
+  ok    alla fine il volume torna quello di prima (-0.0 dB dopo 2.3 s)
+La nave col rollio, dieci minuti
+  ok    23 rumori in 10 minuti (erano un centinaio), mai a meno di 16.5 s
+  ok    in attesa: un minuto senza un rumore, i fondi 6 dB sotto
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1001 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    15 s  Il Regista: gli eventi delle altre zone
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regia_zone.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+fiume
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 48 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    fiume_teste c'è
+  ok    fiume_teste parte
+  ok    fiume_festa c'è
+  ok    fiume_festa parte
+  ok    fiume_scatolone c'è
+  ok    fiume_scatolone parte
+  ok    fiume_teste: guardandoli no
+  ok    fiume_teste: di spalle sì
+  ok    fiume_teste: guardano dalla tua parte (mancano 1 gradi)
+infermeria
+  ok    infermeria_attesa c'è
+  ok    infermeria_attesa parte
+  ok    infermeria_giostrina c'è
+  ok    infermeria_giostrina parte
+  ok    infermeria_cavallo c'è
+  ok    infermeria_cavallo parte
+  ok    infermeria_tenda c'è
+  ok    infermeria_tenda parte
+  ok    infermeria_attesa: guardandoli no
+  ok    infermeria_attesa: di spalle sì
+  ok    infermeria_attesa: guardano dalla tua parte (mancano 52 gradi)
+  ok    il cerotto è sull'orsetto
+  ok    dopo la tenda ce l'ha
+  ok    e la tenda è com'era
+pozze
+  ok    pozze_cerchi c'è
+  ok    pozze_cerchi parte
+rapide
+  ok    rapide_ciabattine c'è
+  ok    rapide_ciabattine parte
+  ok    rapide_pastello c'è
+  ok    rapide_pastello parte
+torre
+  ok    torre_pallone c'è
+  ok    torre_pallone parte
+RISULTATO: 31 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::ROSSO     4 s  La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_risoluzione_dinamica.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Scende
+  ok  dall'alto: 0,85 e 0,77, e basta (2 gradini)
+  ok  sopra i 19 ms da meno di 4 s: resta
+  ok  poi scende a 0,85 (a [[1, 5.0]] s)
+  ok  con FSR 1
+  ok  mai due cambi in 15 s
+  ok  se non basta mai si ferma a 0,77: nebbia, riflessi e luce rimbalzata restano
+  ok  fra un cambio e l'altro almeno 15 s ([[1, 5.0], [2, 20.0]])
+  ok  le scelte del giocatore restano le sue
+Risale
+  ok  un fotogramma da 10 ms al gradino sopra ne costerebbe 12.2
+  ok  ci starebbe da meno di 12 s: resta
+  ok  poi risale di un gradino
+  ok  e torna a quello che aveva scelto il giocatore
+Non balla
+  ok  a 17 ms non succede niente
+  ok  ci sta solo a 0,85: scende una volta e resta lì (1 cambi in dieci minuti)
+  FALLITO dove il conto sbaglia, in dieci minuti 11 cambi (al più 10)
+  ok  qualche fotogramma lungo ogni tanto non conta
+Il momento
+  ok  senza un buon momento aspetta
+  ok  ma al più 6 s
+Quando non si misura
+  ok  se il driver non dà il tempo non fa niente
+  ok  un caricamento in mezzo non conta, e dopo si ricomincia da zero
+  ok  poi, se è lenta davvero, scende
+  ok  cambiare il mouse non c'entra
+  ok  il giocatore cambia la qualità: si riparte dalla sua scelta
+  ok  nel basso non c'è più niente da abbassare
+  ok  nel medio, che è già a 0,85, resta solo lo 0,77
+  ok  spenta dalle opzioni, torna subito com'era
+RISULTATO: 25 controlli ok, 1 falliti
+Uscita: aspettati 184 caricamenti nel thread (1.1 s)
+
+::endgroup::
+::error::La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti): codice d'uscita 1 (tools/ci/elenco/tecnica.toml)
+    FALLITO dove il conto sbaglia, in dieci minuti 11 cambi (al più 10)
+::group::verde    17 s  Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_spot_si_vede.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    «Nuova partita» fa partire lo spot
+  ok    entro un secondo e mezzo il velo nero si toglie
+  ok    e sopra lo spot non resta niente di pieno []
+  ok    il video gira
+  ok    saltato lo spot, la schermata di caricamento
+  ok    anche lei si vede: il velo si toglie
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 55 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    12 s  Dal caricamento alla sala mai uno schermo nero e fermo: la schermata resta davanti, la sala entra col 3D spento
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_soglia_caricamento.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    nuova partita: si arriva, e si vede (4.0 s)
+  ok    nuova partita: fra la schermata e la sala il nero dura 0.68 s (al più 1,2)
+  ok    nuova partita: la barra arriva al 100% senza tornare indietro (1.00)
+  ok    nuova partita: la sala entra col 3D spento
+  ok    nuova partita: e poi il 3D si accende
+  ok    nuova partita: finché c'è la schermata lo schermo non risulta libero
+  ok    nuova partita: finché è davanti, Esc non arriva alla sala (0)
+  ok    nuova partita: quando se ne va, Esc è di chi sta sotto (1)
+  ok    nuova partita: della schermata non resta niente
+  ok    un'altra volta: si arriva, e si vede (3.8 s)
+  ok    un'altra volta: fra la schermata e la sala il nero dura 0.68 s (al più 1,2)
+  ok    un'altra volta: la barra arriva al 100% senza tornare indietro (1.00)
+  ok    un'altra volta: la sala entra col 3D spento
+  ok    un'altra volta: e poi il 3D si accende
+  ok    un'altra volta: finché c'è la schermata lo schermo non risulta libero
+  ok    un'altra volta: finché è davanti, Esc non arriva alla sala (0)
+  ok    un'altra volta: quando se ne va, Esc è di chi sta sotto (1)
+  ok    un'altra volta: della schermata non resta niente
+RISULTATO: 18 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::ROSSO    16 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_mai_uno_scatto.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 45 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+shader già caldi: 295
+risorse nominate negli script: 322
+  ammesso  res://assets/materials/water_placeholder.tres: solo i segnaposto delle scene di prova (graybox.gd)
+  ammesso  res://scripts/game/enigma_giocattoli_cerchio.gdshader: il segnaposto dei cerchi: nel gioco ci sono i materiali veri
+  ammesso  res://shaders/interni/piastrelle.gdshader: solo la riserva di interni e tecnici con Superfici.NUOVE spento: nel gioco le piastrelle hanno la pelle
+  FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+RISULTATO: 322 risorse controllate, 1 falliti
+WARNING: 1034 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona: codice d'uscita 1 (godot/tests/squadre/tecnica/test_mai_uno_scatto.gd)
+    FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader
+::group::verde    40 s  squadre/tecnica/test_punti_qualita.gd
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_punti_qualita.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+GPU PROFILE (total 3007.4ms): 
+	-Frame Begin: 0.01600000075996ms
+	-Prepare Render Frame: 0.1140000000596ms
+	-Update Visibility Dependencies: 0.01999999955297ms
+	-Render 3D Scene: 0.0109999999404ms
+	-Setup 3D Scene: 0.12899999320507ms
+	-Render Depth Pre-Pass: 65.1340026855469ms
+	-Render Opaque Pass: 1224.2685546875ms
+	-Process Post Opaque Compositor Effects: 0.02050000056624ms
+	-Process Post Sky Compositor Effects: 0.01700000092387ms
+	-Sub-Surface Scattering: 20.1695003509521ms
+	-Merge Specular: 14.4755001068115ms
+	-Copy Depth Texture: 0.02150000073016ms
+	-Process Pre Transparent Compositor Effects: 0.01700000092387ms
+	-Render 3D Transparent Pass: 0.05750000104308ms
+	-Resolve: 0.01899999938905ms
+	-Process Post Transparent Compositor Effects: 0.01750000007451ms
+	-Tonemap: 178.375ms
+	-Cull 2D Lights: 0.03600000217557ms
+	-Cull CanvasItem Tree: 0.1059999987483ms
+	-Render CanvasItems: 0.15749999880791ms
+  ok   prima si vede dagli occhi del giocatore
+GPU PROFILE (total 37.495ms): 
+	-Frame Begin: 0.02116924799406ms
+	-Prepare Render Frame: 0.13446150559645ms
+	-Update Occlusion Buffer: 0.01592306540563ms
+	-Setup 3D Scene: 0.34070742680476ms
+	-Render Depth Pre-Pass: 26.2345289963942ms
+	-Process Pre Opaque Compositor Effects: 0.05441539837764ms
+	-Setup Shadows: 0.26413829510029ms
+	-Pre Opaque Render: 0.0327692251939ms
+	-Update Volumetric Fog: 0.02486152465527ms
+	-Render Opaque Pass: 38.9794170673077ms
+	-Process Post Opaque Compositor Effects: 0.03706150421729ms
+	-Process Post Sky Compositor Effects: 0.04679998984704ms
+	-Sub-Surface Scattering: 0.62060001079853ms
+	-Merge Specular: 0.44540000328651ms
+	-Copy Depth Texture: 0.02527690850771ms
+	-Process Pre Transparent Compositor Effects: 0.0310461631188ms
+	-Render 3D Transparent Pass: 0.11795386534471ms
+	-Resolve: 0.02323077091804ms
+	-Process Post Transparent Compositor Effects: 0.03992305902334ms
+	-Tonemap: 5.95516826923077ms
+	-Cull 2D Lights: 0.03064613342285ms
+	-Cull CanvasItem Tree: 0.20707729046161ms
+	-Render CanvasItems: 2.86908757136418ms
+	-Depth of Field: 4.56467613807091ms
+	-SMAA: 1.32036989652194ms
+GPU PROFILE (total 37.495ms): 
+	-Frame Begin: 0.02100001943522ms
+	-Prepare Render Frame: 0.13300006691067ms
+	-Update Occlusion Buffer: 0.01599999953961ms
+	-Setup 3D Scene: 0.34199955819667ms
+	-Render Depth Pre-Pass: 24.6090017735273ms
+	-Process Pre Opaque Compositor Effects: 0.05499998728434ms
+	-Setup Shadows: 0.26799978058914ms
+	-Pre Opaque Render: 0.03299999511105ms
+	-Update Volumetric Fog: 0.02499999123058ms
+	-Render Opaque Pass: 1.33000130488955ms
+	-Process Post Opaque Compositor Effects: 0.0369999600553ms
+	-Process Post Sky Compositor Effects: 0.04699997518254ms
+	-Copy Depth Texture: 0.02499999123058ms
+	-Process Pre Transparent Compositor Effects: 0.03099998386427ms
+	-Render 3D Transparent Pass: 0.1180000195558ms
+	-Resolve: 0.02299999916691ms
+	-Process Post Transparent Compositor Effects: 0.03999997555524ms
+	-Tonemap: 0.47400011961488ms
+	-Depth of Field: 4.63599579909752ms
+	-SMAA: 1.34100140100238ms
+	-Cull 2D Lights: 0.02999997687066ms
+	-Cull CanvasItem Tree: 0.20700044741576ms
+	-Render CanvasItems: 2.90899149576823ms
+Qualità automatica: alto ([["alto", 0.0, 0.0, 11.4, true], ["alto", 0.0, 0.0, 11.4, true]])
+  ok   durante la prova si guardano i punti pesanti ["blu", "rosso"]
+  ok   e per gli script la camera è sempre quella del giocatore
+  ok   finita la prova si torna ai suoi occhi
+RISULTATO: tutto bene
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+MEMORIA della macchina: al minimo 12802 MB liberi, swap fino a 0 MB
+::endgroup::
+TEST: 18 verdi, 2 rossi, 6.9 minuti
+  ROSSO La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)
+  ROSSO Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona

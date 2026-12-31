@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Il cucù a distanze
+  ok    a 40 m sta fermo (fermo)
+  ok    a 30 m saluta (saluta)
+  ok    a 24 m si è coperto e ride (coperto)
+  ok    e resta coperto finché non arrivi
+  ok    si apre una volta sola, a muso coperto ([[&"coperto", -0.04713726043701]])
+  ok    con le zampe all'altezza degli occhi (-0.05 m dalla base della testa)
+  ok    l'occhio si vede per 0.95 s, poi scappa
+  ok    ripartendo è di nuovo travestito, in attesa
+Mezzo cucù
+  ok    guardato, si copre, ride, si scopre
+  ok    e sotto ci sono i due bottoni
+L'ombra vera
+  ok    il travestito si vede e non fa ombra
+  ok    l'aperto fa solo ombra
+  ok    nel lampo si vede l'aperto
+  ok    poi torna travestito
+RISULTATO: 14 controlli ok, 0 falliti
+PROVA FINITA: verde

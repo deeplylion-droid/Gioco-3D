@@ -1,0 +1,190 @@
+[
+ {
+  "nome": "Il Regista (vista, silenzio, permessi, zone, punti, pose, memoria) e gli ordini dei checkpoint coi salvataggi della 0.6.1 — test_regista_api",
+  "id": "22ba1a7282",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)",
+  "id": "80ec27d609",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'avvio sicuro (dopo una chiusura di colpo il titolo propone qualità bassa e l'altro driver; senza, niente)",
+  "id": "5cd7976990",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della qualità automatica (al primo avvio sceglie il preset più alto che resta fluido; una scelta a mano resta del giocatore)",
+  "id": "f26505bffc",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del primo ingresso nella sala col profilo nuovo (dalla schermata di caricamento vera la qualità automatica parte e lo schermo si schiarisce)",
+  "id": "77e487efa6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 12.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo nuovo",
+  "id": "79ecdc76f7",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 13.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della scena dello squalo a schermo chiaro (dalla schermata di caricamento vera, col profilo nuovo e con la qualità già provata, la scena aspetta la prova della qualità e la dissolvenza; il primo lampo cade con lo schermo chiaro) — test_squalo_schermo provato",
+  "id": "05546b71b5",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 13.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La chiusura di netto del gioco esportato: tutto già sul disco, e all'avvio dopo non risulta chiuso male",
+  "id": "48797801f8",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 15.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'uscita dal gioco con un caricamento nel thread in corso",
+  "id": "528da10eab",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 46.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo",
+  "id": "fcab70ff37",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)",
+  "id": "c88146b433",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 17.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della memoria a ogni morte (6 ripartenze di fila, niente che cresce)",
+  "id": "10339eebd6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 45.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle ripartenze dal primo checkpoint del tunnel (F9 Tunnel, due morti, Continua; niente fotogrammi sopra 150 ms a schermo chiaro, stampati i tre più lunghi, lei al timer di 2 s, le forme tenute uguali a quelle da capo)",
+  "id": "f8fb55fe95",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 64.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: il silenzio",
+  "id": "36466be81c",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 54.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: gli eventi delle altre zone",
+  "id": "062fdf941c",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 15.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)",
+  "id": "5087073776",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 4.2,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO dove il conto sbaglia, in dieci minuti 11 cambi (al più 10)"
+  ]
+ },
+ {
+  "nome": "Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)",
+  "id": "54d2a2433d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 16.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Dal caricamento alla sala mai uno schermo nero e fermo: la schermata resta davanti, la sala entra col 3D spento",
+  "id": "1aef0e047d",
+  "da": "tools/ci/elenco/tecnica.toml",
+  "secondi": 12.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 15.7,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FALLITO res://shaders/ui/palpebre.gdshader (sh:res://shaders/ui/palpebre.gdshader) non è nel riscaldamento; lo usa scripts/regia/palpebre.gd:9. Rimedio: godot --headless --path godot --script res://tests/run.gd -- res://tests/aggiorna_campioni.gd <squadra> res://shaders/ui/palpebre.gdshader"
+  ]
+ },
+ {
+  "nome": "squadre/tecnica/test_punti_qualita.gd",
+  "id": "5fd86199e7",
+  "da": "godot/tests/squadre/tecnica/test_punti_qualita.gd",
+  "secondi": 40.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
