@@ -193,13 +193,6 @@ func _fiume() -> void:
 
 func _infermeria() -> void:
 	_area(&"infermeria", AABB(Vector3(-3.4, -0.5, -3.4), Vector3(6.8, 3.6, 6.8)))
-	if _nuovo(&"foglio") and _n("scrivania_B"):
-		# accanto alla scatola dei cerotti, sul piano della scrivania, fra le cartelle e il vassoio
-		_fatti[&"foglio"] = true
-		var f := FoglioCerotti.new()
-		add_child(f)
-		f.position = Vector3(0.36, Vista.ingombro(_n("scrivania_B")).end.y - casa.global_position.y + 0.0008, -2.88)
-		f.rotation.y = 0.22
 	var seduti: Array[Node3D] = []
 	for x in ["Posto1/Coniglio", "Posto2/Papera", "Posto3/Polpo", "Posto4/Elefante", "Posto6/Foca"]:
 		var n := _n("SalaAttesa/" + x)
@@ -290,9 +283,14 @@ func _cerotto_in_fronte(orso: Node3D) -> MeshInstance3D:
 	var c := MeshInstance3D.new()
 	c.name = "CerottoOrsetto"
 	c.mesh = q
-	var mat := Cerotti.materiale().duplicate() as StandardMaterial3D
-	mat.uv1_scale = Vector3(Cerotti.PEZZO.x / 1024.0, Cerotti.PEZZO.y / 1020.0, 1.0)
-	mat.uv1_offset = Vector3(0.0, 3.0 * Cerotti.PEZZO.y / 1020.0, 0.0)      # (il cuore)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = load("res://assets/regia/cerotti.png")
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	mat.alpha_scissor_threshold = 0.5
+	mat.roughness = 0.62
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.uv1_scale = Vector3(512.0 / 1024.0, 204.0 / 1020.0, 1.0)
+	mat.uv1_offset = Vector3(0.0, 3.0 * 204.0 / 1020.0, 0.0)      # (il cuore, sul foglio dei cerotti)
 	c.material_override = mat
 	c.visible = false
 	add_child(c)

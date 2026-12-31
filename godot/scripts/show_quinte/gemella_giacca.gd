@@ -116,7 +116,7 @@ func _meta() -> Vector3:
 
 func _copia(p: Player, suo: Vector3, delta: float) -> void:
 	_corpo.position = suo
-	_corpo.rotation.y = PI - p.yaw_corpo
+	_corpo.rotation.y = PI - p.yaw
 	var v := Vector2(p.velocity.x, p.velocity.z).length()
 	_passo += delta * v * 0.75
 	_posa(_passo, clampf(v / 3.4, 0.0, 1.0))

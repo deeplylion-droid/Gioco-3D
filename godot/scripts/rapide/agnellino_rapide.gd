@@ -120,7 +120,6 @@ func _process(delta: float) -> void:
 			_guarda(p)
 			_suona_anim(&"inclina_testa")
 			if fmod(_t, 1.7) < delta and _t < 6.0:
-				SensoDiLei.rumore(bambino.global_position, 0.6, &"zoccolo", 0.4)
 				Audio.suona(&"passo_acqua", bambino, -2.0, 1.4)
 				zona.chiama_a(bambino.position)
 			if Vector2(p.x - bambino.position.x, p.z - bambino.position.z).length() < 6.5 or _t > 25.0:

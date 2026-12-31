@@ -101,11 +101,6 @@ func prepara(t: TeatroOmbre) -> void:
 	acqua.add_child(da)
 	acqua.partenza_luce = da
 	add_child(acqua)
-	var pr := PresaInOmbra.new()
-	pr.name = "PresaInOmbra"
-	pr.regola = self
-	add_child(pr)
-	acqua.scena = pr
 	_fai_segni()
 
 
