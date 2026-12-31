@@ -1219,7 +1219,7 @@ func _bambini() -> void:
 		luna.rotation_degrees.y = 180.0
 		# (larga e piana: arriva fino al lettino, che adesso è dall'altra parte della stanza. Nella 0.6.1 il lumino gli stava accanto;
 		# senza, l'orsacchiotto spariva nel nero)
-		var lume := _luce(Vector3(-1.22, 1.40, L - 0.60), Color(1.0, 0.75, 0.62), 2.0, 8.0, false)
+		var lume := _luce(Vector3(-1.22, 1.40, L - 0.60), Color(1.0, 0.75, 0.62), 1.5, 8.0, false)
 		lume.omni_attenuation = 0.7
 		lume.name = "LuceLumino"
 	else:

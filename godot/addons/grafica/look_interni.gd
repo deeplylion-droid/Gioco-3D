@@ -28,8 +28,12 @@ extends Node3D
 @export var portata_emergenza := 4.2
 ## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
 ## come allora (30 dicembre).
-@export var energia_emergenza_regia := 4.5
-@export var portata_emergenza_regia := 5.5
+@export var energia_emergenza_regia := 8.0
+@export var portata_emergenza_regia := 7.5
+## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
+@export var nebbia_emergenza_regia := 1.8
+## Il neon del corridoio, fra pareti chiare: più basso ancora, che resti il rosso.
+@export var energia_neon_corridoio := 2.8
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
@@ -95,8 +99,8 @@ func _luce_dalla_porta() -> void:
 		return
 	var box := porta.global_transform * porta.get_aabb()
 	var da := Vector3(box.get_center().x, box.position.y + 1.72, box.position.z - 0.12)
-	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 1.5,
-			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 0.5})
+	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 1.1,
+			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 1.5})
 	_dalla_porta.name = "LuceDallaPorta"
 	KitInterni.ombra_da_vicino(_dalla_porta)
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
@@ -121,6 +125,8 @@ func _portata_rosse(regia: bool) -> void:
 			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
 			if regia and not o.get_parent().has_meta(&"kit_energia"):
 				o.get_parent().set(&"energia", energia_emergenza_regia)
+			if regia:
+				o.light_volumetric_fog_energy = nebbia_emergenza_regia
 	if _dalla_porta:
 		_dalla_porta.visible = regia
 
@@ -154,7 +160,7 @@ func _regola_luci() -> void:
 			for l in n.find_children("*", "Light3D", true, false):
 				var luce := l as Light3D
 				luce.light_color = colore_neon
-				luce.light_energy = energia_neon_per_nome.get(n.name, energia_neon)
+				luce.light_energy = energia_neon_corridoio if nome.begins_with("neon_corridoio") else float(energia_neon_per_nome.get(n.name, energia_neon))
 				luce.light_volumetric_fog_energy = 0.25
 				# la luce del neon è la chiave della stanza, piena come nel corridoio approvato il 15 ottobre; il tubo che
 				# si vede resta al 40% (il suo materiale, VarianteLuci)

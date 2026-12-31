@@ -19,6 +19,25 @@
    "AriaCorridoio": {
     "visible": false
    }
+  },
+  "rosso": {
+   "luce_emergenza_04_rossa": {
+    "energia": 12.0
+   },
+   "luce_emergenza_05_rossa": {
+    "energia": 12.0
+   },
+   "luce_emergenza_0*_rossa/luci": {
+    "omni_range": 9.0
+   }
+  },
+  "nebbia": {
+   "NebbiaATerra": {
+    "shader:densita": 3.0
+   },
+   "luce_emergenza_0*_rossa/luci": {
+    "light_volumetric_fog_energy": 4.0
+   }
   }
  },
  "tecnici": {

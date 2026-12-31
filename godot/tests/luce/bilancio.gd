@@ -13,7 +13,7 @@ extends Node
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
-##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh).
+##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh). scala=0.5: disegna a metà risoluzione, per tarare in fretta.
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -67,6 +67,10 @@ func _run() -> void:
 		Engine.set_meta(m, true)
 	Grafica.applica_preset("alto")
 	Grafica.imposta("antialiasing", 2)
+	if Grafica.valori.has("risoluzione_dinamica"):      # (sul renderer software scenderebbe di qualità da sola)
+		Grafica.imposta("risoluzione_dinamica", false)
+	if o.has("scala"):
+		Grafica.imposta("scala_rendering", float(o["scala"]))
 	RenderingServer.render_loop_enabled = false      # finché si carica non si disegna
 	var zona: String = o.get("zona", "")
 	await _carica(zona)
