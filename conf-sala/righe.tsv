@@ -1,0 +1,52 @@
+0.0	sala_buio continua	INIZIA
+0.00	sala_buio continua	ok	la partenza c'è
+999.7	VICINI	sala_buio continua	LuciSala/@GPUParticles3D@1706, NebbiaViola/Nebbia
+1001.00	sala_buio continua	ok	sala_buio_continua: la sala arriva (299 s di orologio)
+1001.00	sala_buio continua	ok	sala_buio_continua (appena arrivati): la stessa aria di prima
+1001.1	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_sala_buio_continua
+1001.3	VICINI	sala_buio_continua	NebbiaViola/Nebbia
+1001.70	sala_buio_continua	NERO	schermata di caricamento	durato 1001.6 s
+1002.05	sala_buio_continua	NERO	velo	durato 0.3 s
+1002.1	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_sala_buio_continua
+1003.1	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_sala_buio_continua
+1003.78	sala_buio_continua	SPARISCE	OcchioVuoto/@MeshInstance3D@113	a 25.4 m	larga 1.68 m	in (0.0, 0.0, -2.0)	occhi (-15.0, 1.6, 19.3)
+1004.1	sala_buio_continua	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_sala_buio_continua
+1005.02	sala_buio_continua	ok	sala_buio_continua: si vede dopo 2.3 s
+1005.02	sala_buio_continua	ok	sala_buio_continua: i comandi dopo 0.0 s
+1005.02	sala_buio_continua	ok	sala_buio_continua: nei primi 4 s non si muore da soli
+1005.02	sala_buio_continua	ok	sala_buio_continua: in piedi a (-15.0, 0.0, 19.3)
+1005.02	sala_buio_continua	ok	sala_buio_continua: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+1005.02	sala_buio_continua	ok	sala_buio_continua: la stessa aria di prima
+1005.02	sala_buio_continua	ok	sala_buio_continua: il mondo ha un ambiente (cielo, nebbia, esposizione)
+1005.0	sala_buio_CheckpointSerranda_morte	INIZIA
+1005.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_sala_buio_CheckpointSerranda_morte
+1007.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	006_sala_buio_CheckpointSerranda_morte
+1009.1	sala_buio_CheckpointSerranda_morte	(-15.0, 0.0, 19.3)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	007_sala_buio_CheckpointSerranda_morte
+1010.1	VICINI	sala_buio_CheckpointSerranda_morte	EffettoSottacqua/Bubbles, GettoPotente/@GPUParticles3D@558, GettoPotente/@GPUParticles3D@560, GettoPotente/@GPUParticles3D@562, GettoPotente/@GPUParticles3D@564, GettoPotente/@GPUParticles3D@565, GettoPotente/@GPUParticles3D@566, GettoPotente/@GPUParticles3D@567, GettoPotente/@GPUParticles3D@569, Muzzle/JetParticles, NebbiaViola/Nebbia, WaterPack/Getto, lancia_c1_antincendio/Lancia, lancia_c1_antincendio/TuboZaino
+1010.60	sala_buio_CheckpointSerranda	MORTE	durata 5.6 s
+1011.1	VICINI	sala_buio_CheckpointSerranda_morte	AriaCorridoio/Sbuffo0
+1011.13	sala_buio_CheckpointSerranda_morte	ok	sala_buio_CheckpointSerranda_riparte: la sala arriva (16 s di orologio)
+1011.13	sala_buio_CheckpointSerranda_morte	ok	sala_buio_CheckpointSerranda_riparte (appena arrivati): la stessa aria di prima
+1011.2	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	008_sala_buio_CheckpointSerranda_riparte
+1011.27	sala_buio_CheckpointSerranda_riparte	NERO	GameState/DeathSequence/@ColorRect@2222	durato 4.4 s
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3074	a 1.5 m	larga 0.05 m	in (-14.9, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3088	a 1.5 m	larga 0.05 m	in (-14.9, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3089	a 1.5 m	larga 0.05 m	in (-14.9, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3157	a 1.5 m	larga 0.06 m	in (-14.8, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3158	a 1.5 m	larga 0.06 m	in (-14.8, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3159	a 1.5 m	larga 0.07 m	in (-14.8, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3177	a 1.5 m	larga 0.05 m	in (-14.7, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.32	sala_buio_CheckpointSerranda_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@3178	a 1.5 m	larga 0.05 m	in (-14.7, 1.6, 17.8)	occhi (-15.0, 1.6, 19.3)
+1011.6	VICINI	sala_buio_CheckpointSerranda_riparte	NebbiaViola/Nebbia
+1012.2	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	009_sala_buio_CheckpointSerranda_riparte
+1013.2	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	010_sala_buio_CheckpointSerranda_riparte
+1014.2	sala_buio_CheckpointSerranda_riparte	(-15.0, 0.0, 19.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	011_sala_buio_CheckpointSerranda_riparte
+1015.15	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: si vede dopo 0.1 s
+1015.15	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: i comandi dopo 0.0 s
+1015.15	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: nei primi 4 s non si muore da soli
+1015.15	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: in piedi a (-15.0, 0.0, 19.3)
+1015.15	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: dove dice il salvataggio ((-15.0, 0.0, 19.3))
+1015.15	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: la stessa aria di prima
+1015.15	sala_buio_CheckpointSerranda_riparte	ok	sala_buio_CheckpointSerranda_riparte: il mondo ha un ambiente (cielo, nebbia, esposizione)
+CONTO	1	SPARISCE OcchioVuoto
+CONTO	8	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/Gorgo

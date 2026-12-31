@@ -1,0 +1,50 @@
+0.0	torre continua	INIZIA
+0.00	torre continua	ok	la partenza c'è
+909.8	VICINI	torre continua	Luci/@CPUParticles3D@1601, Luci/@CPUParticles3D@1603
+916.0	VICINI	torre continua	Luci/@CPUParticles3D@1601, Luci/@CPUParticles3D@1602, Luci/@CPUParticles3D@1603
+916.52	torre continua	ok	torre_continua: la sala arriva (304 s di orologio)
+916.52	torre continua	ok	torre_continua (appena arrivati): la stessa aria di prima
+916.6	VICINI	torre_continua	
+916.6	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_torre_continua
+917.1	VICINI	torre_continua	AriaVicina/@MultiMeshInstance3D@13
+917.23	torre_continua	NERO	schermata di caricamento	durato 917.1 s
+917.58	torre_continua	NERO	velo	durato 0.3 s
+917.6	VICINI	torre_continua	
+917.6	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_torre_continua
+918.22	torre_continua	SPARISCE	SalaPrincipale/SalaSottomarino/MareFuori/Scafo	a 0.0 m	larga 344.36 m	in (0.0, -3.0, 40.0)	occhi (21.4, 1.6, -15.0)
+918.6	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_torre_continua
+919.17	torre_continua	SPARISCE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (21.5, 1.5, -15.0)	occhi (21.4, 1.6, -15.0)
+919.6	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_torre_continua
+920.08	torre_continua	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (21.5, 1.5, -15.0)	occhi (21.4, 1.6, -15.0)
+920.2	VICINI	torre_continua	AriaVicina/@MultiMeshInstance3D@13
+920.53	torre_continua	ok	torre_continua: si vede dopo 2.3 s
+920.53	torre_continua	ok	torre_continua: i comandi dopo 0.0 s
+920.53	torre_continua	ok	torre_continua: nei primi 4 s non si muore da soli
+920.53	torre_continua	ok	torre_continua: in piedi a (21.4, -0.01, -15.0)
+920.53	torre_continua	ok	torre_continua: dove dice il salvataggio ((21.4, 0.0, -15.0))
+920.53	torre_continua	ok	torre_continua: la stessa aria di prima
+920.53	torre_continua	ok	torre_continua: il mondo ha un ambiente (cielo, nebbia, esposizione)
+920.5	torre_Checkpoint_portone_morte	INIZIA
+920.6	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_torre_Checkpoint_portone_morte
+920.7	VICINI	torre_Checkpoint_portone_morte	
+922.6	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	006_torre_Checkpoint_portone_morte
+923.8	VICINI	torre_Checkpoint_portone_morte	AriaVicina/@MultiMeshInstance3D@13
+924.6	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Tieni premuto Spazio per saltare / WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	007_torre_Checkpoint_portone_morte
+924.8	VICINI	torre_Checkpoint_portone_morte	
+925.57	torre_Checkpoint_portone	MORTE	durata 5.0 s
+926.02	torre_Checkpoint_portone_morte	ok	torre_Checkpoint_portone_riparte: la sala arriva (7 s di orologio)
+926.02	torre_Checkpoint_portone_morte	ok	torre_Checkpoint_portone_riparte (appena arrivati): la stessa aria di prima
+926.1	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	008_torre_Checkpoint_portone_riparte
+927.1	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	009_torre_Checkpoint_portone_riparte
+928.1	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	010_torre_Checkpoint_portone_riparte
+929.1	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	011_torre_Checkpoint_portone_riparte
+930.03	torre_Checkpoint_portone_riparte	FALLITO	torre_Checkpoint_portone_riparte: si vede dopo -1.0 s
+930.03	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: i comandi dopo 0.0 s
+930.03	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: nei primi 4 s non si muore da soli
+930.03	torre_Checkpoint_portone_riparte	FALLITO	torre_Checkpoint_portone_riparte: in piedi a (21.4, 0.0, -15.0)
+930.03	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: dove dice il salvataggio ((21.4, 0.0, -15.0))
+930.03	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: la stessa aria di prima
+930.03	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: il mondo ha un ambiente (cielo, nebbia, esposizione)
+CONTO	1	SPARISCE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	1	SPARISCE Nave/AriaVicina
+CONTO	1	COMPARE Nave/AriaVicina

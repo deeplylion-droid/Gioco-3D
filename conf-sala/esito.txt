@@ -1,0 +1,1 @@
+conf-sala: esce 137 in 929 s, 15.3 GB, 11 immagini, 0 errori di script

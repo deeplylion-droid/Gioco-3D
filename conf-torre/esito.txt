@@ -1,0 +1,1 @@
+conf-torre: esce 137 in 701 s, 15.3 GB, 11 immagini, 0 errori di script
