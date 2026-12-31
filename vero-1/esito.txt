@@ -1,0 +1,1 @@
+vero-1: esce 137 in 1344 s, 15.4 GB, 5 immagini, 0 errori di script

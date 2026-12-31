@@ -1,0 +1,13 @@
+0.0	risveglio	INIZIA
+17.3	corridoio	INIZIA
+20.1	corridoio	(-3.0, 0.0, 38.5)	comandi		senza		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_corridoio
+20.5	spogliatoi	INIZIA
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+25.1	lavapiedi	(3.3, 0.0, 32.5)	comandi		in mano		Raccolto: Zaino-pompa / Tasto destro: aspira l'acqua · Tasto sinistro: spruzza	002_lavapiedi
+30.1	lavapiedi	(0.0, -0.2, 27.4)	comandi		in mano		Tasto destro: aspira l'acqua · Tasto sinistro: spruzza	003_lavapiedi
+30.8	tornello	INIZIA
+32.1	saracinesca	INIZIA
+35.2	saracinesca	(0.6, 0.0, 23.3)	comandi		in mano			004_saracinesca
+40.2	saracinesca	(0.0, 0.0, 19.9)	comandi		in mano			005_saracinesca
+41.3	sala ingresso	INIZIA

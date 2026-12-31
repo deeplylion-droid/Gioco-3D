@@ -1,0 +1,17 @@
+0.0	risveglio	INIZIA
+17.3	corridoio	INIZIA
+20.4	spogliatoi	INIZIA
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+30.7	tornello	INIZIA
+31.9	saracinesca	INIZIA
+41.1	sala ingresso	INIZIA
+68.8	piscina	INIZIA
+88.2	piscina	(7.3, 0.0, 2.0)	comandi		in mano			001_piscina
+91.7	piscina vuota	INIZIA
+96.2	piscina vuota	(4.4, -2.0, 2.0)	comandi		in mano			002_piscina_vuota
+100.9	scala del pozzo	INIZIA
+104.3	scala del pozzo	(0.0, -8.5, 1.9)	comandi		in mano			003_scala_del_pozzo
+104.5	camera delle onde e tunnel	INIZIA
+112.3	camera delle onde e tunnel	(0.0, -9.0, 24.6)	comandi		in mano			004_camera_delle_onde_e_tunnel
+114.5	sala pompe	INIZIA

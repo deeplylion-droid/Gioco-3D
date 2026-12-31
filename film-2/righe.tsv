@@ -1,0 +1,55 @@
+0.0	risveglio	INIZIA
+17.3	corridoio	INIZIA
+20.4	spogliatoi	INIZIA
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+30.7	tornello	INIZIA
+31.9	saracinesca	INIZIA
+41.1	sala ingresso	INIZIA
+50.3	sala ingresso	(7.5, 0.0, 9.7)	comandi		in mano			001_sala_ingresso
+52.9	sala ingresso	(7.4, 0.0, 2.8)	comandi		in mano			002_sala_ingresso
+55.4	sala ingresso	(6.6, -2.0, 2.0)	comandi		in mano			003_sala_ingresso
+57.9	sala ingresso	(6.6, -2.0, 2.0)	comandi		in mano			004_sala_ingresso
+60.4	sala ingresso	(6.2, -1.4, -4.4)	comandi		in mano			005_sala_ingresso
+62.9	sala ingresso	(5.1, -0.2, -11.9)	comandi		in mano			006_sala_ingresso
+65.4	sala ingresso	(10.7, 0.0, -8.900001)	comandi		in mano			007_sala_ingresso
+68.0	sala ingresso	(9.1, 0.0, -0.7)	comandi		in mano			008_sala_ingresso
+68.8	piscina	INIZIA
+70.5	piscina	(7.3, 0.0, 2.0)	comandi		in mano			009_piscina
+73.0	piscina	(7.3, 0.0, 2.0)	comandi		in mano			010_piscina
+75.5	piscina	(7.3, 0.0, 2.0)	comandi		in mano			011_piscina
+78.0	piscina	(7.3, 0.0, 2.0)	comandi		in mano			012_piscina
+80.5	piscina	(7.3, 0.0, 2.0)	comandi		in mano			013_piscina
+83.1	piscina	(7.3, 0.0, 2.0)	comandi		in mano			014_piscina
+85.6	piscina	(7.3, 0.0, 2.0)	comandi		in mano			015_piscina
+88.1	piscina	(7.3, 0.0, 2.0)	comandi		in mano			016_piscina
+90.6	piscina	(7.3, 0.0, 2.0)	comandi		in mano			017_piscina
+91.6	piscina vuota	INIZIA
+93.1	piscina vuota	(4.4, -2.0, 2.0)	comandi		in mano			018_piscina_vuota
+95.6	piscina vuota	(4.4, -2.0, 2.0)	comandi		in mano			019_piscina_vuota
+98.2	piscina vuota	(2.8, -1.8, 1.3)	comandi		in mano			020_piscina_vuota
+100.7	piscina vuota	(0.5, -2.1, 2.6)	comandi		in mano			021_piscina_vuota
+100.9	scala del pozzo	INIZIA
+103.2	scala del pozzo	(0.0, -6.2, 1.9)	comandi		in mano			022_scala_del_pozzo
+104.4	camera delle onde e tunnel	INIZIA
+105.7	camera delle onde e tunnel	(-0.3, -9.0, 6.0)	comandi		in mano			023_camera_delle_onde_e_tunnel
+108.2	camera delle onde e tunnel	(-0.3, -9.0, 14.6)	comandi		in mano			024_camera_delle_onde_e_tunnel
+110.7	camera delle onde e tunnel	(-0.2, -9.0, 20.6)	comandi		in mano			025_camera_delle_onde_e_tunnel
+113.3	camera delle onde e tunnel	(0.0, -9.0, 28.4)	comandi		in mano			026_camera_delle_onde_e_tunnel
+114.3	sala pompe	INIZIA
+115.8	sala pompe	(-2.4, -8.900001, 35.8)	comandi		in mano			027_sala_pompe
+118.3	sala pompe	(-1.0, -9.0, 41.6)	comandi		in mano			028_sala_pompe
+120.8	sala pompe	(-3.1, -9.0, 40.3)	comandi		in mano			029_sala_pompe
+123.3	sala pompe	(0.1, -9.0, 33.8)	comandi		in mano			030_sala_pompe
+125.8	sala pompe	(-2.6, -8.900001, 36.7)	comandi		in mano			031_sala_pompe
+128.4	sala pompe	(1.3, -9.0, 35.2)	comandi		in mano			032_sala_pompe
+130.9	sala pompe	(0.4, -9.0, 34.6)	comandi		in mano			033_sala_pompe
+133.4	sala pompe	(-3.1, -9.0, 40.2)	comandi		in mano			034_sala_pompe
+135.9	sala pompe	(3.9, -9.0, 44.7)	comandi		in mano			035_sala_pompe
+136.6	il lampo e il blackout	INIZIA
+138.4	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			036_il_lampo_e_il_blackout
+141.0	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			037_il_lampo_e_il_blackout
+143.5	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			038_il_lampo_e_il_blackout
+146.0	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			039_il_lampo_e_il_blackout
+147.6	fine	INIZIA
+148.5	fine	(4.4, -9.0, 45.0)	comandi		in mano			040_fine

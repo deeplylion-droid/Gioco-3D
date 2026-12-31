@@ -1,0 +1,21 @@
+0.0	risveglio	INIZIA
+17.3	corridoio	INIZIA
+20.4	spogliatoi	INIZIA
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+30.7	tornello	INIZIA
+31.9	saracinesca	INIZIA
+41.1	sala ingresso	INIZIA
+68.8	piscina	INIZIA
+91.6	piscina vuota	INIZIA
+100.9	scala del pozzo	INIZIA
+104.4	camera delle onde e tunnel	INIZIA
+114.3	sala pompe	INIZIA
+128.6	sala pompe	(1.6, -9.0, 35.6)	comandi		in mano			001_sala_pompe
+132.6	sala pompe	(-3.1, -9.0, 37.7)	comandi		in mano			002_sala_pompe
+136.6	sala pompe	(4.4, -9.0, 45.0)	comandi		in mano			003_sala_pompe
+136.8	il lampo e il blackout	INIZIA
+140.6	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			004_il_lampo_e_il_blackout
+144.7	il lampo e il blackout	(4.4, -9.0, 45.0)	comandi		in mano			005_il_lampo_e_il_blackout
+147.8	fine	INIZIA
+148.7	fine	(4.4, -9.0, 45.0)	comandi		in mano			006_fine

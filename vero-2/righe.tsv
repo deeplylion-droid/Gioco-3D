@@ -1,0 +1,13 @@
+0.0	risveglio	INIZIA
+17.3	corridoio	INIZIA
+20.4	spogliatoi	INIZIA
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+30.7	tornello	INIZIA
+31.9	saracinesca	INIZIA
+40.1	saracinesca	(0.0, 0.0, 19.6)	comandi		in mano			001_saracinesca
+41.1	sala ingresso	INIZIA
+48.1	sala ingresso	(2.0, 0.0, 14.2)	comandi		in mano			002_sala_ingresso
+56.2	sala ingresso	(6.6, -2.0, 2.0)	comandi		in mano			003_sala_ingresso
+64.2	sala ingresso	(8.7, 0.0, -11.9)	comandi		in mano			004_sala_ingresso
+69.0	piscina	INIZIA
