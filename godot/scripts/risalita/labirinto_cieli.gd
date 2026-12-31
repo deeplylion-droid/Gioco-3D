@@ -540,6 +540,8 @@ func _luci() -> void:
 		l.distance_fade_length = 5.0
 		l.set_meta(&"risveglio_ignora", true)      # (si tara com'è, comunque si carichi la stanza)
 		add_child(l)
+		if i == 3:
+			_solo_dal_palco.append(l)
 		var lamp := (load("res://assets/fiume_lento/lampada_capannone.glb") as PackedScene).instantiate() as Node3D
 		lamp.name = "LampadaCielo%d" % i
 		lamp.position = l.position + Vector3.UP * 0.3
@@ -548,14 +550,16 @@ func _luci() -> void:
 
 
 ## In fondo alla colonna D una rossa d'emergenza avvitata al telaio: da J3 è il punto da raggiungere, e lì davanti si gira per J4.
-## Dalle scale non si vede: fa luce solo col giocatore sul palco (il fiume ha già tutte le luci che può avere).
-var _luce_rossa: OmniLight3D
-
-
 func _rossa() -> void:
 	# (di fianco alla luna dipinta, dalla parte dove si gira: la luna diventa rossa e resta intera)
-	_luce_rossa = PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(-0.44, 2.36, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK)
-	_luce_rossa.visible = false
+	_solo_dal_palco.append(PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(-0.44, 2.36, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK))
+	for l in _solo_dal_palco:
+		l.visible = false
+
+
+## La notte e la rossa stanno in fondo: dalle scale non si vedono, e fanno luce solo per chi è sul palco (il fiume ha già tutte le luci che
+## può avere).
+var _solo_dal_palco: Array[Light3D] = []
 
 
 ## Lo sciacquio sotto la griglia, e ogni tanto una quinta che respira, vicino ma mai davanti a te.
@@ -589,8 +593,9 @@ func _process(delta: float) -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p):
 		return
-	if _luce_rossa:
-		_luce_rossa.visible = sul_palco(p)
+	var su := sul_palco(p)
+	for l in _solo_dal_palco:
+		l.visible = su
 	_ascolta(p, delta)
 	if lei == null:
 		for a in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):

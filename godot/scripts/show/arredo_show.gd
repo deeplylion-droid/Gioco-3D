@@ -58,14 +58,32 @@ func _sedili() -> void:
 				var b: Vector3 = punto.call(i, k + 1, g)
 				var c: Vector3 = punto.call(i + 1, k + 1, g)
 				var d: Vector3 = punto.call(i + 1, k, g)
-				for v: Vector3 in ([a, c, b, a, d, c] if faccia == 0 else [a, b, c, a, c, d]):
+				# (la pelle di sopra si vede da sopra, quella di sotto da sotto: erano girate, e il sedile sembrava due centimetri più basso)
+				for v: Vector3 in ([a, b, c, a, c, d] if faccia == 0 else [a, c, b, a, d, c]):
 					st.add_vertex(v)
+	# il bordo del guscio, tutto attorno (se no sopra e sotto sono due pelli con l'aria in mezzo)
+	var giro: Array[Vector2i] = []
+	for k in fette + 1:
+		giro.append(Vector2i(0, k))
+	for i in range(1, prof.size()):
+		giro.append(Vector2i(i, fette))
+	for k in range(fette - 1, -1, -1):
+		giro.append(Vector2i(prof.size() - 1, k))
+	for i in range(prof.size() - 2, -1, -1):
+		giro.append(Vector2i(i, 0))
+	for j in giro.size() - 1:
+		var a: Vector3 = punto.call(giro[j].x, giro[j].y, 0.0)
+		var b: Vector3 = punto.call(giro[j + 1].x, giro[j + 1].y, 0.0)
+		var c: Vector3 = punto.call(giro[j + 1].x, giro[j + 1].y, 0.018)
+		var d: Vector3 = punto.call(giro[j].x, giro[j].y, 0.018)
+		for v: Vector3 in [a, c, b, a, d, c]:
+			st.add_vertex(v)
 	st.generate_normals()
 	st.set_material(plastica)
 	var mesh := st.commit()
 	var gambe := SurfaceTool.new()
 	gambe.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.055, 0.02)]]:
+	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.039, 0.05), Vector3(0, -0.0505, 0.02)]]:      # (la traversa tocca il guscio)
 		var bm := BoxMesh.new()
 		bm.size = b[0]
 		gambe.append_from(bm, 0, Transform3D(Basis(), b[1]))
@@ -399,13 +417,14 @@ func _castello() -> void:
 
 
 func _ringhiere() -> void:
-	# il parapetto fra il grigliato e il bacino di A, e quello del bordo verso ovest
-	for r: Array in [[Vector3(-15.1, 0, 13.0), Vector3(-9.65, 0, 13.0)]]:
+	# il parapetto fra il grigliato e il bacino di A: i montanti stanno sulla prima traversa del grigliato (dieci centimetri più in là finivano
+	# sopra l'acqua, senza niente sotto)
+	for r: Array in [[Vector3(-15.1, 0, 13.12), Vector3(-9.65, 0, 13.12)]]:
 		var a: Vector3 = r[0]
 		var b: Vector3 = r[1]
 		var n := int(a.distance_to(b) / 1.3) + 1
 		for i in n + 1:
-			PezziVasca.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
+			PezziVasca.cylinder(self, 0.022, 1.08, a.lerp(b, float(i) / n) + Vector3.UP * 0.51, _ferro, "Montante")
 		for y: float in [0.5, 1.05]:
 			var t := PezziVasca.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
 			t.rotation_degrees.z = 90

@@ -6,7 +6,8 @@ extends Node
 ## 3. niente luce larga: portata fino a 12 m (14 il lucernario della vasca, che è alta 12), attenuazione da 1 in su. I fasci stretti (il
 ##    seguipersona, la lavagna luminosa, i fari del palco: fino a 40 gradi) non contano: sono macchie, non riempimento;
 ## 4. niente rosa acceso senza di lei;
-## 5. i neon restano accesi anche se il blackout della sala passa da loro.
+## 5. i neon restano accesi anche se il blackout della sala passa da loro;
+## 6. la foresta dei costumi è accesa dovunque la si veda dal suo vano: non compare davanti agli occhi di chi entra.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/test_luci_scena.gd
 
 ## Le luci di lei, coi loro nodi. (I fari colorati del palco si accendono solo nello spettacolo, con lei sotto; il lumino da notte lo
@@ -50,6 +51,9 @@ func _run() -> void:
 	var q := (load("res://scenes/show_quinte/quinte_show.tscn") as PackedScene).instantiate() as Node3D
 	q.position = QuinteShow.ORIGINE
 	await _zona("camerini e teatro", q, 12.0)
+	for d: Array in [[Vector3(-32.4, 0, 42.1), true], [Vector3(-33.0, 0, 42.2), true], [Vector3(-34.1, 0, 43.2), true], [Vector3(-35.0, 0, 41.4), true],
+			[Vector3(-42.0, 0, 47.0), true], [Vector3(-30.0, 0, 42.1), false], [Vector3(-36.65, 0, 40.6), false], [Vector3(-38.5, 0, 42.5), false]]:
+		check(QuinteShow.si_vede_la_foresta(d[0]) == d[1], "da %s la foresta dei costumi %s" % [d[0], "si vede, ed è accesa" if d[1] else "non si vede, ed è spenta"])
 	var v := VascaShow.new()
 	v.set(&"spettacolo", false)
 	v.position = VascaShow.POSTO_NEL_MONDO
