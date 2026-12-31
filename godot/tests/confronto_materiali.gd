@@ -51,6 +51,12 @@ func _run() -> void:
 		get_tree().root.add_child((load(a[1]) as PackedScene).instantiate())
 	if a.has("--buio"):
 		GameState.imposta_luci(GameState.Luci.BLACKOUT)
+		if _parti:
+			# (dopo il blackout i muri della sala sono quelli nuovi: SalaDiPrima)
+			for via: NodePath in SalaDiPrima.MURI:
+				var muro: Node = (_parti.get(&"radice") as Node).get_node_or_null(via)
+				if muro:
+					print("MATERIALI   rivesto %s: %d superfici" % [via, Superfici.applica(muro, "sala")])
 	for i in 60:
 		await get_tree().process_frame
 	get_window().size = misura
@@ -70,6 +76,12 @@ func _run() -> void:
 			viste.merge(_dal_muro(nome, da, verso))
 		else:
 			viste[nome] = [da, verso]
+	if _parti:
+		# (le mesh della sala partono spente: si accendono quelle vicine alla prima e all'ultima vista)
+		_parti.set(&"raggio", 14.0)
+		print("MATERIALI   mesh accese: %d" % _parti.call(&"accendi", viste.values()[0][0], viste.values()[-1][0]))
+		for i in 20:
+			await get_tree().process_frame
 	Engine.time_scale = 0.0
 	get_tree().paused = true
 	if not a.has("--comprese"):
