@@ -1,0 +1,166 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: Posa: nessun muro dietro Lumino00 ((-0.950002, -8.58, 53.55), verso (0.0, 0.0, -1.0))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] fissa_al_muro (res://scripts/posizionamento/posa.gd:74)
+         [1] metti (res://scripts/luce/lumino_notte.gd:56)
+         [2] _metti_lumini (res://addons/grafica/look_tecnici.gd:158)
+CAMERA 1: superfici 0.0114, aria 0.0075, 128 lampade
+    25.3%  sup 0.00381 aria 0.00100  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+    19.8%  sup 0.00159 aria 0.00217  Gioco/LeiSalaAlBuio/AcquaDiLei/LuceSottacqua  a (-14.1, -0.8, -1.8)  energia 5.00 nebbia 3.00 colore ff73bf portata 7.0 ombra
+    15.2%  sup 0.00141 aria 0.00146  LuciSala/RegiaDellaSala/RossaBassa2  a (-18.4, 0.3, 3.0)  energia 20.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     8.0%  sup 0.00149 aria 0.00004  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1018  a (-16.9, 0.2, 12.0)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     7.3%  sup 0.00059 aria 0.00080  Sala/Luci/luce_emergenza_48  a (-19.9, 2.9, 16.0)  energia 2.10 nebbia 2.50 colore ff0905 portata 8.0 ombra
+     6.5%  sup 0.00034 aria 0.00090  LuciSala/RegiaDellaSala/RossaBassa3  a (-16.6, 0.3, -21.6)  energia 48.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     4.3%  sup 0.00082 aria 0.00000  LuciSala/RegiaDellaSala/Lumino31/@OmniLight3D@785  a (-19.8, 0.4, 10.0)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     3.0%  sup 0.00000 aria 0.00056  Tecnici/Ambienti/Raccordo/emergenza_t7_serranda/@OmniLight3D@970  a (-13.5, 2.4, 20.7)  energia 2.40 nebbia 2.00 colore ff0d08 portata 7.0 ombra
+     2.2%  sup 0.00041 aria 0.00001  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1020  a (-18.3, 0.2, 6.7)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.8%  sup 0.00026 aria 0.00009  Sala/Luci/luce_emergenza_36  a (-6.0, 2.9, -23.9)  energia 3.52 nebbia 2.50 colore ff0905 portata 8.0
+     1.4%  sup 0.00021 aria 0.00006  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1017  a (-13.9, 0.2, 12.4)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.3%  sup 0.00024 aria 0.00000  LuciSala/RegiaDellaSala/Lumino32/@OmniLight3D@788  a (-19.8, 0.4, 6.4)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     1.1%  sup 0.00000 aria 0.00020  Tecnici/Ambienti/Raccordo/emergenza_t7_serranda/@Node3D@971/@SpotLight3D@972  a (-13.5, 2.3, 20.7)  energia 2.40 nebbia 2.00 colore ff0d08 portata 12.8 ombra
+     0.7%  sup 0.00006 aria 0.00006  Tecnici/Ambienti/Raccordo/emergenza_t7_mag_b/@Node3D@965/@SpotLight3D@966  a (-12.3, 2.7, 24.2)  energia 2.40 nebbia 2.00 colore ff0d08 portata 12.8
+     0.5%  sup 0.00008 aria 0.00002  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1019  a (-18.3, 0.2, 9.6)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.3%  sup 0.00000 aria 0.00006  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+CAMERA 2: superfici 0.0173, aria 0.0136, 128 lampade
+    47.0%  sup 0.00846 aria 0.00605  LuciSala/RegiaDellaSala/RossaBassa2  a (-18.4, 0.3, 3.0)  energia 20.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+    22.8%  sup 0.00502 aria 0.00202  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+    16.9%  sup 0.00232 aria 0.00291  Gioco/LeiSalaAlBuio/AcquaDiLei/LuceSottacqua  a (-13.1, -0.8, -1.8)  energia 5.00 nebbia 3.00 colore ff73bf portata 7.0 ombra
+     3.7%  sup 0.00047 aria 0.00066  LuciSala/RegiaDellaSala/RossaBassa0  a (-1.9, 0.3, 8.0)  energia 9.00 nebbia 0.60 colore ff170a portata 18.0
+     1.9%  sup 0.00050 aria 0.00008  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1017  a (-13.9, 0.2, 12.4)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.4%  sup 0.00022 aria 0.00020  LuciSala/RegiaDellaSala/RossaBassa1  a (9.900001, 0.3, -0.6)  energia 9.00 nebbia 0.60 colore ff170a portata 18.0
+     1.1%  sup 0.00005 aria 0.00031  LuciSala/RegiaDellaSala/RossaBassa3  a (-16.6, 0.3, -21.6)  energia 48.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     1.1%  sup 0.00000 aria 0.00034  Sala/Luci/luce_emergenza_48  a (-19.9, 2.9, 16.0)  energia 2.10 nebbia 2.50 colore ff0905 portata 8.0 ombra
+     1.0%  sup 0.00000 aria 0.00032  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     0.7%  sup 0.00000 aria 0.00022  Tecnici/Ambienti/Raccordo/emergenza_t7_serranda/@Node3D@971/@SpotLight3D@972  a (-13.5, 2.3, 20.7)  energia 2.40 nebbia 2.00 colore ff0d08 portata 12.8 ombra
+     0.5%  sup 0.00005 aria 0.00012  LuciSala/RegiaDellaSala/RossaBassa6  a (18.6, 0.3, -9.6)  energia 5.00 nebbia 0.60 colore ff170a portata 18.0
+     0.5%  sup 0.00000 aria 0.00016  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1018  a (-16.9, 0.2, 12.0)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.3%  sup 0.00002 aria 0.00008  LuciSala/RegiaDellaSala/RossaBassa5  a (12.6, 0.3, -20.8)  energia 4.00 nebbia 0.60 colore ff170a portata 18.0
+     0.3%  sup 0.00004 aria 0.00004  Sala/Luci/luce_emergenza_36  a (-6.0, 2.9, -23.9)  energia 1.42 nebbia 2.50 colore ff0905 portata 8.0
+     0.2%  sup 0.00005 aria 0.00001  Gioco/RitornoAlBuio/Scia/BavaIntornoFossa/@OmniLight3D@1028  a (-11.5, 0.2, -6.3)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.1%  sup 0.00003 aria 0.00001  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1016  a (-10.9, 0.2, 12.5)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+CAMERA 3: superfici 0.0340, aria 0.0175, 90 lampade
+    42.2%  sup 0.01611 aria 0.00561  LuciSala/RegiaDellaSala/RossaBassa2  a (-18.4, 0.3, 3.0)  energia 20.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+    28.8%  sup 0.00756 aria 0.00729  Gioco/LeiSalaAlBuio/AcquaDiLei/LuceSottacqua  a (-12.1, -0.8, -1.8)  energia 5.00 nebbia 3.00 colore ff73bf portata 7.0 ombra
+     9.7%  sup 0.00365 aria 0.00132  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+     8.0%  sup 0.00399 aria 0.00015  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1021  a (-18.3, 0.2, 3.7)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     5.1%  sup 0.00043 aria 0.00219  LuciSala/RegiaDellaSala/RossaBassa3  a (-16.6, 0.3, -21.6)  energia 48.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     1.6%  sup 0.00081 aria 0.00000  LuciSala/RegiaDellaSala/Lumino34/@OmniLight3D@794  a (-19.8, 0.4, -1.2)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     1.1%  sup 0.00053 aria 0.00006  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1022  a (-18.3, 0.2, 0.7)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.0%  sup 0.00027 aria 0.00024  Sala/Luci/luce_emergenza_36  a (-6.0, 2.9, -23.9)  energia 5.34 nebbia 2.50 colore ff0905 portata 8.0
+     0.9%  sup 0.00000 aria 0.00044  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     0.7%  sup 0.00038 aria 0.00000  LuciSala/RegiaDellaSala/Lumino33/@OmniLight3D@791  a (-19.8, 0.4, 2.6)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     0.4%  sup 0.00021 aria 0.00000  LuciSala/RegiaDellaSala/Lumino35/@OmniLight3D@797  a (-19.8, 0.4, -5.0)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     0.2%  sup 0.00008 aria 0.00003  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1023  a (-18.3, 0.2, -2.3)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.1%  sup 0.00000 aria 0.00004  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1020  a (-18.3, 0.2, 6.7)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.1%  sup 0.00002 aria 0.00001  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1024  a (-17.4, 0.2, -4.8)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.0%  sup 0.00000 aria 0.00002  Gioco/RitornoAlBuio/Scia/BavaBordoFossa/@OmniLight3D@1026  a (-12.0, 0.7, -6.1)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.0%  sup 0.00000 aria 0.00002  Gioco/RitornoAlBuio/Scia/BavaBordoFossa/@OmniLight3D@1027  a (-14.5, 0.7, -6.5)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+CAMERA 4: superfici 0.0142, aria 0.0189, 90 lampade
+    47.7%  sup 0.00442 aria 0.01137  Gioco/LeiSalaAlBuio/AcquaDiLei/LuceSottacqua  a (-12.5, -0.7, -2.7)  energia 3.33 nebbia 3.00 colore ff73bf portata 7.0 ombra
+    17.1%  sup 0.00455 aria 0.00111  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+    15.5%  sup 0.00001 aria 0.00512  LuciSala/RegiaDellaSala/RossaBassa3  a (-16.6, 0.3, -21.6)  energia 48.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     4.2%  sup 0.00130 aria 0.00009  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1024  a (-17.4, 0.2, -4.8)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     3.5%  sup 0.00112 aria 0.00004  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1025  a (-14.7, 0.2, -6.1)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     2.6%  sup 0.00079 aria 0.00006  Gioco/RitornoAlBuio/Scia/BavaIntornoFossa/@OmniLight3D@1029  a (-13.7, 0.2, -5.3)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     2.5%  sup 0.00003 aria 0.00080  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     2.3%  sup 0.00072 aria 0.00004  Gioco/RitornoAlBuio/Scia/BavaBordoFossa/@OmniLight3D@1026  a (-12.0, 0.7, -6.1)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.6%  sup 0.00047 aria 0.00005  Gioco/RitornoAlBuio/Scia/BavaBordoFossa/@OmniLight3D@1027  a (-14.5, 0.7, -6.5)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.1%  sup 0.00034 aria 0.00003  Gioco/RitornoAlBuio/Scia/BavaIntornoFossa/@OmniLight3D@1030  a (-15.5, 0.2, -7.6)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.0%  sup 0.00030 aria 0.00004  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1023  a (-18.3, 0.2, -2.3)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.6%  sup 0.00010 aria 0.00010  Sala/Luci/luce_emergenza_36  a (-6.0, 2.9, -23.9)  energia 1.39 nebbia 2.50 colore ff0905 portata 8.0
+     0.3%  sup 0.00005 aria 0.00003  Gioco/RitornoAlBuio/Scia/BavaIntornoFossa/@OmniLight3D@1028  a (-11.5, 0.2, -6.3)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.1%  sup 0.00002 aria 0.00000  LuciSala/RegiaDellaSala/Lumino35/@OmniLight3D@797  a (-19.8, 0.4, -5.0)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     0.0%  sup 0.00001 aria 0.00000  LuciSala/RegiaDellaSala/Lumino37/@OmniLight3D@803  a (1.4, 0.4, -23.8)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     0.0%  sup 0.00000 aria 0.00000  LuciSala/RegiaDellaSala/Lumino36/@OmniLight3D@800  a (-3.0, 0.4, -23.8)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+CAMERA 5: superfici 0.0595, aria 0.0058, 89 lampade
+    37.7%  sup 0.02414 aria 0.00048  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1025  a (-14.7, 0.2, -6.1)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+    19.9%  sup 0.01268 aria 0.00033  Gioco/RitornoAlBuio/Scia/BavaIntornoFossa/@OmniLight3D@1030  a (-15.5, 0.2, -7.6)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+    17.9%  sup 0.01113 aria 0.00058  Gioco/RitornoAlBuio/Scia/BavaBordoFossa/@OmniLight3D@1027  a (-14.5, 0.7, -6.5)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+    15.3%  sup 0.00961 aria 0.00040  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+     5.2%  sup 0.00006 aria 0.00332  LuciSala/RegiaDellaSala/RossaBassa3  a (-16.6, 0.3, -21.6)  energia 48.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     1.8%  sup 0.00110 aria 0.00006  Gioco/RitornoAlBuio/Scia/BavaIntornoFossa/@OmniLight3D@1029  a (-13.7, 0.2, -5.3)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     1.0%  sup 0.00059 aria 0.00005  Gioco/RitornoAlBuio/Scia/BavaBordoFossa/@OmniLight3D@1026  a (-12.0, 0.7, -6.1)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.7%  sup 0.00000 aria 0.00046  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     0.3%  sup 0.00014 aria 0.00003  Gioco/RitornoAlBuio/Scia/BavaIntornoFossa/@OmniLight3D@1028  a (-11.5, 0.2, -6.3)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.1%  sup 0.00005 aria 0.00000  LuciSala/RegiaDellaSala/Lumino36/@OmniLight3D@800  a (-3.0, 0.4, -23.8)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     0.1%  sup 0.00001 aria 0.00003  Sala/Luci/luce_emergenza_36  a (-6.0, 2.9, -23.9)  energia 4.65 nebbia 2.50 colore ff0905 portata 8.0
+     0.0%  sup 0.00002 aria 0.00001  LuciSala/RegiaDellaSala/RossaBassa5  a (12.6, 0.3, -20.8)  energia 4.00 nebbia 0.60 colore ff170a portata 18.0
+     0.0%  sup 0.00001 aria 0.00001  LuciSala/RegiaDellaSala/RossaBassa6  a (18.6, 0.3, -9.6)  energia 5.00 nebbia 0.60 colore ff170a portata 18.0
+     0.0%  sup 0.00001 aria 0.00000  LuciSala/RegiaDellaSala/Lumino37/@OmniLight3D@803  a (1.4, 0.4, -23.8)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     0.0%  sup 0.00000 aria 0.00001  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1024  a (-17.4, 0.2, -4.8)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.0%  sup 0.00000 aria 0.00000  LuciSala/RegiaDellaSala/RossaBassa0  a (-1.9, 0.3, 8.0)  energia 9.00 nebbia 0.60 colore ff170a portata 18.0
+CAMERA 6: superfici 0.0106, aria 0.0117, 90 lampade
+    38.0%  sup 0.00633 aria 0.00214  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+    17.7%  sup 0.00228 aria 0.00166  LuciSala/RegiaDellaSala/RossaBassa0  a (-1.9, 0.3, 8.0)  energia 9.00 nebbia 0.60 colore ff170a portata 18.0
+    16.5%  sup 0.00000 aria 0.00368  LuciSala/RegiaDellaSala/RossaBassa3  a (-16.6, 0.3, -21.6)  energia 48.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+    13.3%  sup 0.00000 aria 0.00296  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     8.5%  sup 0.00148 aria 0.00042  LuciSala/RegiaDellaSala/RossaBassa1  a (9.900001, 0.3, -0.6)  energia 9.00 nebbia 0.60 colore ff170a portata 18.0
+     1.8%  sup 0.00003 aria 0.00036  LuciSala/RegiaDellaSala/RossaBassa2  a (-18.4, 0.3, 3.0)  energia 20.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     1.5%  sup 0.00013 aria 0.00021  LuciSala/RegiaDellaSala/RossaBassa6  a (18.6, 0.3, -9.6)  energia 5.00 nebbia 0.60 colore ff170a portata 18.0
+     1.3%  sup 0.00024 aria 0.00006  Sala/Luci/luce_emergenza_39  a (5.0, 2.9, 19.9)  energia 1.05 nebbia 2.50 colore ff0905 portata 8.0 ombra
+     1.1%  sup 0.00008 aria 0.00016  LuciSala/RegiaDellaSala/RossaBassa7  a (17.9, 0.3, 13.6)  energia 6.00 nebbia 0.60 colore ff170a portata 18.0
+     0.1%  sup 0.00001 aria 0.00002  LuciSala/RegiaDellaSala/RossaBassa5  a (12.6, 0.3, -20.8)  energia 4.00 nebbia 0.60 colore ff170a portata 18.0
+     0.1%  sup 0.00000 aria 0.00002  Sala/Luci/luce_emergenza_38  a (-5.0, 2.9, 19.9)  energia 1.05 nebbia 2.50 colore ff0905 portata 8.0
+     0.1%  sup 0.00000 aria 0.00001  Tecnici/Ambienti/CameraOnde/emergenza_l1/@OmniLight3D@201  a (-1.9, -5.9, 4.4)  energia 2.40 nebbia 2.00 colore ff0d08 portata 7.0 ombra
+     0.0%  sup 0.00000 aria 0.00000  Gioco/LeiSalaAlBuio/AcquaDiLei/LuceSottacqua  a (-13.8, -0.3, -6.3)  energia 5.00 nebbia 3.00 colore ff73bf portata 7.0 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Ambienti/CameraOnde/LUCE_nicchia_1  a (4.6, -5.5, 8.400001)  energia 2.40 nebbia 2.00 colore ff0d08 portata 7.0 ombra
+     0.0%  sup 0.00000 aria 0.00000  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1014  a (-5.0, 0.2, 12.5)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Ambienti/CameraOnde/emergenza_l3/@OmniLight3D@207  a (-2.0, -5.9, 13.4)  energia 2.40 nebbia 2.00 colore ff0d08 portata 7.0
+CAMERA 7: superfici 0.0026, aria 0.0024, 90 lampade
+    32.8%  sup 0.00019 aria 0.00143  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+    26.0%  sup 0.00057 aria 0.00072  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+    23.2%  sup 0.00115 aria 0.00000  LuciSala/RegiaDellaSala/Lumino37/@OmniLight3D@803  a (1.4, 0.4, -23.8)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     9.1%  sup 0.00042 aria 0.00003  Gioco/EnigmaAcquari/LampadaValvola/Luce  a (6.9, 2.2, -21.3)  energia 6.00 nebbia 0.60 colore ffdba8 portata 5.0
+     7.7%  sup 0.00024 aria 0.00014  LuciSala/RegiaDellaSala/RossaBassa5  a (12.6, 0.3, -20.8)  energia 4.00 nebbia 0.60 colore ff170a portata 18.0
+     1.0%  sup 0.00001 aria 0.00004  LuciSala/RegiaDellaSala/RossaBassa6  a (18.6, 0.3, -9.6)  energia 5.00 nebbia 0.60 colore ff170a portata 18.0
+     0.1%  sup 0.00000 aria 0.00000  Sala/Luci/luce_emergenza_36  a (-6.0, 2.9, -23.9)  energia 3.56 nebbia 2.50 colore ff0905 portata 8.0
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_sopra_porta  a (-1.4, -6.1, 47.1)  energia 10.00 nebbia 1.20 colore ffa857 portata 6.0 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_4  a (1.2, -8.7, 47.3)  energia 2.60 nebbia 1.50 colore ff170a portata 5.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_3  a (-3.5, -8.7, 35.0)  energia 2.20 nebbia 1.50 colore ff170a portata 5.5
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_2  a (7.7, -8.7, 32.4)  energia 2.60 nebbia 1.50 colore ff170a portata 5.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_1  a (7.7, -8.7, 41.4)  energia 2.60 nebbia 1.50 colore ff170a portata 5.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_stivali  a (3.0, -8.400001, 39.8)  energia 12.50 nebbia 0.30 colore fadbb3 portata 6.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Logica/LettoreTessera/Aspetto/Luce  a (-16.3, 1.3, 20.9)  energia 0.60 nebbia 1.00 colore ff140d portata 1.8
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Logica/SalaPompe/Monitor/LuceMonitor  a (-2.9, -8.0, 42.9)  energia 0.63 nebbia 0.30 colore 9edbf2 portata 2.6
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/LampeggianteParatia1/@Node3D@162/@SpotLight3D@164  a (2.1, -6.1, 17.8)  energia 7.50 nebbia 3.00 colore ff1208 portata 14.4 ombra
+CAMERA 8: superfici 0.0037, aria 0.0028, 89 lampade
+    59.3%  sup 0.00318 aria 0.00067  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+    25.2%  sup 0.00033 aria 0.00130  LuciSala/RegiaDellaSala/RossaBassa5  a (12.6, 0.3, -20.8)  energia 4.00 nebbia 0.60 colore ff170a portata 18.0
+     9.2%  sup 0.00021 aria 0.00039  Sala/Luci/luce_emergenza_45  a (19.9, 8.6, -14.0)  energia 2.10 nebbia 2.50 colore ff0905 portata 8.0
+     6.3%  sup 0.00000 aria 0.00041  LuciSala/RegiaDellaSala/RossaBassa6  a (18.6, 0.3, -9.6)  energia 5.00 nebbia 0.60 colore ff170a portata 18.0
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_sopra_porta  a (-1.4, -6.1, 47.1)  energia 10.00 nebbia 1.20 colore ffa857 portata 6.0 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_4  a (1.2, -8.7, 47.3)  energia 2.60 nebbia 1.50 colore ff170a portata 5.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_3  a (-3.5, -8.7, 35.0)  energia 2.20 nebbia 1.50 colore ff170a portata 5.5
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_2  a (7.7, -8.7, 32.4)  energia 2.60 nebbia 1.50 colore ff170a portata 5.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_bassa_1  a (7.7, -8.7, 41.4)  energia 2.60 nebbia 1.50 colore ff170a portata 5.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Buio/Buio_stivali  a (3.0, -8.400001, 39.8)  energia 12.50 nebbia 0.30 colore fadbb3 portata 6.5 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Logica/LettoreTessera/Aspetto/Luce  a (-16.3, 1.3, 20.9)  energia 0.60 nebbia 1.00 colore ff140d portata 1.8
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Logica/SalaPompe/Monitor/LuceMonitor  a (-2.9, -8.0, 42.9)  energia 0.62 nebbia 0.30 colore 9edbf2 portata 2.6
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/LampeggianteParatia1/@Node3D@162/@SpotLight3D@164  a (2.1, -6.1, 17.8)  energia 7.50 nebbia 3.00 colore ff1208 portata 14.4 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/LampeggianteParatia1/@Node3D@162/@SpotLight3D@163  a (2.1, -6.1, 17.8)  energia 7.50 nebbia 3.00 colore ff1208 portata 14.4 ombra
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/LampeggianteParatia1/@OmniLight3D@161  a (2.0, -6.1, 17.8)  energia 0.45 nebbia 2.00 colore ff1208 portata 9.0
+     0.0%  sup 0.00000 aria 0.00000  Tecnici/Ambienti/SalaPompe/emergenza_l7/@Node3D@256/@SpotLight3D@258  a (6.2, -4.2, 47.4)  energia 0.72 nebbia 2.00 colore ff0d08 portata 12.8
+CAMERA 9: superfici 0.0074, aria 0.0060, 89 lampade
+    31.8%  sup 0.00230 aria 0.00196  Sala/Luci/luce_luna  a (0.0, 0.0, 0.0)  energia 0.12 nebbia 0.40 colore 8cb3ff portata 0.0 ombra
+    28.7%  sup 0.00372 aria 0.00012  Gioco/RitornoAlBuio/Scia/BavaScia/@OmniLight3D@1013  a (-1.9, 0.2, 13.0)  energia 0.45 nebbia 0.60 colore ff29ad portata 2.2
+     8.1%  sup 0.00034 aria 0.00074  LuciSala/RegiaDellaSala/RossaBassa0  a (-1.9, 0.3, 8.0)  energia 9.00 nebbia 0.60 colore ff170a portata 18.0
+     7.2%  sup 0.00032 aria 0.00065  LuciSala/RegiaDellaSala/RossaBassa2  a (-18.4, 0.3, 3.0)  energia 20.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     6.8%  sup 0.00002 aria 0.00088  LuciSala/RegiaDellaSala/RossaBassa3  a (-16.6, 0.3, -21.6)  energia 48.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     4.5%  sup 0.00002 aria 0.00058  LuciSala/RegiaDellaSala/RossaBassa1  a (9.900001, 0.3, -0.6)  energia 9.00 nebbia 0.60 colore ff170a portata 18.0
+     2.7%  sup 0.00016 aria 0.00019  LuciSala/RegiaDellaSala/RossaBassa6  a (18.6, 0.3, -9.6)  energia 5.00 nebbia 0.60 colore ff170a portata 18.0
+     2.6%  sup 0.00000 aria 0.00034  LuciSala/RegiaDellaSala/RossaBassa4  a (-6.2, 0.3, -20.6)  energia 12.00 nebbia 0.60 colore ff170a portata 18.0 ombra
+     2.0%  sup 0.00027 aria 0.00000  Gioco/EnigmaAcquari/LampadaValvola/Luce  a (6.9, 2.2, -21.3)  energia 6.00 nebbia 0.60 colore ffdba8 portata 5.0
+     1.8%  sup 0.00011 aria 0.00013  LuciSala/RegiaDellaSala/RossaBassa7  a (17.9, 0.3, 13.6)  energia 6.00 nebbia 0.60 colore ff170a portata 18.0
+     0.8%  sup 0.00000 aria 0.00011  LuciSala/RegiaDellaSala/RossaBassa5  a (12.6, 0.3, -20.8)  energia 4.00 nebbia 0.60 colore ff170a portata 18.0
+     0.7%  sup 0.00003 aria 0.00006  Sala/Luci/luce_emergenza_36  a (-6.0, 2.9, -23.9)  energia 2.35 nebbia 2.50 colore ff0905 portata 8.0
+     0.5%  sup 0.00000 aria 0.00006  Sala/Luci/luce_emergenza_38  a (-5.0, 2.9, 19.9)  energia 1.05 nebbia 2.50 colore ff0905 portata 8.0
+     0.5%  sup 0.00000 aria 0.00006  Sala/Luci/luce_emergenza_39  a (5.0, 2.9, 19.9)  energia 1.05 nebbia 2.50 colore ff0905 portata 8.0 ombra
+     0.4%  sup 0.00005 aria 0.00000  LuciSala/RegiaDellaSala/Lumino36/@OmniLight3D@800  a (-3.0, 0.4, -23.8)  energia 0.55 nebbia 0.00 colore ff73bf portata 2.4
+     0.3%  sup 0.00000 aria 0.00004  Sala/Luci/luce_emergenza_45  a (19.9, 8.6, -14.0)  energia 2.10 nebbia 2.50 colore ff0905 portata 8.0
+RISULTATO: fatto, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 625 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
