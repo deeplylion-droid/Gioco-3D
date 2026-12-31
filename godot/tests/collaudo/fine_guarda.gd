@@ -28,6 +28,7 @@ func _enter_tree() -> void:
 	super._enter_tree()
 	if modo == "foto":
 		get_viewport().scaling_3d_scale = scala
+	get_tree().node_added.connect(_foto_vera)
 	if spia:
 		get_tree().node_added.connect(_spia_nodo)
 		for n in get_tree().root.find_children("*", "GeometryInstance3D", true, false):
@@ -44,6 +45,32 @@ func _si_gioca() -> bool:
 			and get_tree().root.get_node_or_null(^"SogliaCaricamento") == null
 
 
+## La foto ricordo si scatta in un mondo suo: finché c'è, il disegno resta acceso (lo schermo no), se no viene fuori della spazzatura.
+func _foto_vera(n: Node) -> void:
+	if modo == "foto" and n is SubViewport and String(n.name).begins_with("FotoRicordo"):
+		print("  [%.1f s] la foto ricordo si scatta: disegno acceso" % _tempo)
+		RenderingServer.render_loop_enabled = true
+		n.tree_exiting.connect(func() -> void:
+			if not _occupato:
+				RenderingServer.render_loop_enabled = false)
+
+
+var _t_visore := 0.0
+
+
+## Le foto a schermo mettono in pausa finché non si preme un tasto: la strada automatica non lo preme, qui si chiudono dopo tre secondi.
+func _chiudi_il_visore(delta: float) -> void:
+	for n in get_tree().root.get_children():
+		if n is CanvasLayer and n.get_script() and String((n.get_script() as Script).resource_path).ends_with("photo_viewer.gd"):
+			_t_visore += delta
+			if _t_visore > 3.0:
+				_t_visore = 0.0
+				print("  [%.1f s] la foto a schermo si chiude" % _tempo)
+				n.call(&"chiudi")
+			return
+	_t_visore = 0.0
+
+
 func _process(delta: float) -> void:
 	if not _via:
 		_via = da_subito or _si_gioca()
@@ -53,6 +80,7 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	_t += delta
 	_t_nero += delta
+	_chiudi_il_visore(delta)
 	if _t_nero >= 0.1:
 		_t_nero = 0.0
 		_guarda_il_nero()
