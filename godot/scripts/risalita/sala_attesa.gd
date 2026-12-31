@@ -114,6 +114,7 @@ func _posto(i: int) -> void:
 	var paz := {"nodo": p, "posa": p.transform, "occhio": m, "giu": false, "colpi": 0.0, "piu": piu, "da": 0.0}
 	pazienti.append(paz)
 	var hb := WaterHitbox.new()
+	hb.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	hb.name = "Bersaglio"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()
@@ -177,6 +178,7 @@ func _metti_agnello(perno: Node3D) -> void:
 			mi.set_surface_override_material(k, m)
 			_mat_agnello.append(m)
 	var hb := WaterHitbox.new()
+	hb.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	hb.name = "BersaglioAgnellino"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()
@@ -280,24 +282,6 @@ func _vassoio() -> void:
 	# l'iride in su e verso chi guarda la scrivania
 	o.transform = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-62.0)).scaled(Vector3(0.034, 0.034, 0.026)), Vector3(0.062, 0.026, 0.0))
 	v.add_child(o)
-
-
-# --- Per il ricovero (RicoveroInfermeria) -------------------------------------------------------------------------
-
-## Sulla sedia dell'agnello, che è vuota, [param n] (l'orsetto: guarda -Z). Se l'agnello c'era ancora, se n'è andato.
-func siedi_al_suo_posto(n: Node3D) -> void:
-	if not partito:
-		_vai_via()
-	n.reparent(_sedia_agnello.get_parent(), false)
-	n.transform = Transform3D(Basis(Vector3.UP, PI), Vector3(0.0, SEDUTA, 0.02))
-
-
-## Le seggioline tutte intorno al letto: [param posti] = [x, z, gradi] per ognuna, nell'ordine di [constant POSTI].
-func in_cerchio(posti: Array) -> void:
-	for i in mini(posti.size(), _perni.size()):
-		var t := Transform3D(Basis(Vector3.UP, deg_to_rad(float(posti[i][2]))), Vector3(posti[i][0], 0.0, posti[i][1]))
-		_perni[i].transform = t
-		_forme[i].transform = Transform3D(t.basis, t.origin + Vector3(0.0, 0.31, 0.0))
 
 
 # --- Le regole ------------------------------------------------------------------------------------------------------

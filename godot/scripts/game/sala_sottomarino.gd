@@ -495,7 +495,6 @@ func _passi() -> Array:
 	out.append(_nebbia_viola)
 	for i in bambini_finale.size():
 		out.append(_bambino_finale.bind(i))
-	out.append(_partitura_crea)
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"tunnel"))
 	return out
@@ -1738,82 +1737,8 @@ func chiudi_portello() -> void:
 	tw.tween_callback(func(): Audio.suona(&"cancello_fine", _volantino.global_position, 0.0, 0.7))
 	# il volantino: tre quarti di giro in senso orario visto da chi lo gira (dalla camera, che guarda lungo il +z del
 	# perno: lì una rotazione positiva attorno a z si vede oraria)
-	if not volantino_a_mano or not is_instance_valid(pl) or not _in_camera(pl.global_position):
-		tw.tween_property(_volantino, "rotation:z", TAU * 0.75, 1.3).set_trans(Tween.TRANS_SINE)
-		tw.tween_callback(_finale)
-		return
-	await tw.finished
-	await _tre_tirate()
-	if is_inside_tree():
-		_finale()
-
-
-## Il portello lo chiudi tu: tre tirate di volantino tenendo il tasto. A ogni giro lei è più vicina: otto metri, quattro, il
-## vetro. Se molli il volantino torna indietro; a [constant TIRATE_TETTO] secondi si chiude comunque, e lei non può prendere.
-## Falso: gira da solo, come nella 0.6.1.
-static var volantino_a_mano := true
-const TIRATA := 0.6
-## Le mani vere sulla ruota (squadra mani, 0.8.0): il giocatore ci si avvicina a tanti metri. Falso: gira guardando da lontano.
-static var mani_sul_volantino := true
-var _sguardo_giu := 0.0          # (mentre tira, gli occhi stanno fra l'oblò e le mani)
-const MANI_DA := 0.55
-const TIRATE_TETTO := 6.0
-signal tirata(n: int)
-
-
-func _tre_tirate() -> void:
-	var t := 0.0
-	var k := 0.0
-	var fatte := 0
-	var L := lunghezza()
-	var c_e := lei_tunnel != null and lei_tunnel.stato != LeiTunnel.Stato.VIA
-	var da_lei := lei_s
-	# le due mani sul volantino: un passo avanti fino alla ruota, e dopo l'ultima tirata si torna dove si guarda l'oblò
-	var pl := GameState.player
-	var corpo := Corpo.di(pl) if is_instance_valid(pl) else null
-	var dietro := pl.global_position if is_instance_valid(pl) else Vector3.ZERO
-	if corpo and mani_sul_volantino:
-		var davanti := _volantino.global_position + direzione(L) * MANI_DA
-		davanti.y = dietro.y
-		create_tween().tween_method(func(q: float) -> void:
-			if is_instance_valid(pl):
-				_sguardo_giu = 0.24 * q
-				pl.global_position = dietro.lerp(davanti, q), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		corpo.scala.su_volantino(_volantino, 0.245, Vector3.BACK, false)
-	while fatte < 3:
-		await get_tree().process_frame
-		if not is_inside_tree():
-			return
-		var d := get_process_delta_time()
-		t += d
-		# (tenuto, o a colpi; dopo i primi secondi gira comunque, piano: non ci si resta bloccati)
-		var tira := Input.is_action_pressed(&"interact")
-		if tira or t > TIRATE_TETTO - (3 - fatte) * TIRATA:
-			k += d / TIRATA
-		else:
-			k = maxf(k - d * 0.4, 0.0)
-		var giro := smoothstep(0.0, 1.0, minf(k, 1.0))
-		_volantino.rotation.z = TAU * 0.5 * (fatte + giro)
-		if c_e and not (_abisso_occupa()):
-			var mete := [L - 8.0, L - 4.0, L - 2.5]
-			var prima: float = da_lei if fatte == 0 else mete[fatte - 1]
-			lei_s = maxf(lei_s, lerpf(minf(prima, mete[fatte]), mete[fatte], giro))
-			_metti_lei(d)
-		if k >= 1.0:
-			fatte += 1
-			k = 0.0
-			tirata.emit(fatte)
-			Audio.suona(&"catena_tirata", _volantino.global_position, -4.0, 0.62 + 0.05 * fatte)
-			RegiaCamera.colpo(Vector3(0.3, -1, 0), 0.4, 0.5)
-	if corpo and mani_sul_volantino and is_instance_valid(pl):
-		corpo.scala.lascia_volantino()
-		var qui := pl.global_position
-		var tp := create_tween()
-		tp.tween_method(func(q: float) -> void:
-			if is_instance_valid(pl):
-				_sguardo_giu = 0.24 * (1.0 - q)
-				pl.global_position = qui.lerp(dietro, q), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		await tp.finished
+	tw.tween_property(_volantino, "rotation:z", TAU * 0.75, 1.3).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(_finale)
 
 
 func _abisso_occupa() -> bool:
@@ -1843,7 +1768,7 @@ func _process_oblo() -> void:
 		return
 	var pl := GameState.player
 	if pl and is_instance_valid(pl) and not pl.input_enabled:
-		pl.look_at_point(_oblo_chiuso() + Vector3.DOWN * _sguardo_giu)
+		pl.look_at_point(_oblo_chiuso())
 
 
 ## Lei sbatte contro il portello: arriva dal fondo della vasca dell'approdo e ci schiaccia la faccia sull'oblò. Poi il
@@ -1864,47 +1789,11 @@ func _finale() -> void:
 				_metti_lei(get_process_delta_time()), lei_s, arrivo, (arrivo - lei_s) / velocita_rincorsa)
 			await tw.finished
 		_fase("schianto")
-		_avvia_partitura()
 		lei_tunnel.schianto(oblo, -direzione(lunghezza()))
 		lei_tunnel.schianto_contro.connect(func(): Audio.suona(&"cancello_fine", oblo, 2.0, 0.6), CONNECT_ONE_SHOT)
 		get_tree().create_timer(2.6, false).timeout.connect(_dopo_lo_schianto)
 	else:
-		_avvia_partitura()
 		_dopo_lo_schianto()
-
-
-## La partitura del finale (squadra tunnel, build di stupore), al posto di quello che seguiva lo schianto. Vero: il finale
-## del 15 novembre, come nella 0.6.1.
-static var finale_050 := false
-var partitura: PartituraFinale
-
-
-func _avvia_partitura() -> void:
-	var pl := GameState.player
-	if finale_050 or partitura == null or not finale_bambini or _bambini_finale.is_empty() or pl == null \
-			or not is_instance_valid(pl) or not _in_camera(pl.global_position):
-		return
-	partitura.finita.connect(func(): _fine_partitura(), CONNECT_ONE_SHOT)
-	partitura.comincia()
-
-
-func _partitura_crea() -> void:
-	partitura = PartituraFinale.new()
-	partitura.name = "PartituraFinale"
-	partitura.sala = self
-	add_child(partitura)
-	if not finale_050 and not PartituraFinale.stanza_mia:
-		aggiungi_passi([partitura.crea_culla])
-
-
-## Sotto il nero della partitura la camera torna al giocatore, e il capitolo è finito.
-func _fine_partitura() -> void:
-	if is_instance_valid(_cam_finale):
-		var pl := GameState.player
-		if pl and is_instance_valid(pl) and pl.camera:
-			pl.camera.make_current()
-		_cam_finale.queue_free()
-	fine_demo.emit()
 
 
 @export_group("Finale")
@@ -2062,8 +1951,6 @@ func _fase(f: String) -> void:
 ## quando lei è già sparita e il canto è spento.
 func _dopo_lo_schianto() -> void:
 	var pl := GameState.player
-	if not finale_050 and partitura and partitura.in_corso:
-		return                     # (tutto il resto è la partitura: PartituraFinale)
 	if not finale_bambini or _bambini_finale.is_empty() or pl == null or not is_instance_valid(pl) \
 			or not _in_camera(pl.global_position):
 		_nero()
@@ -2083,9 +1970,6 @@ func _dopo_lo_schianto() -> void:
 		_tiene_il_foglio(_bambini_finale[0])
 	await get_tree().create_timer(finale_silenzio, false).timeout
 	if not is_inside_tree() or not is_instance_valid(pl):
-		return
-	if finale_culla:
-		await _finale_culla()
 		return
 	# la girata: 180 gradi attorno a sé, lo sguardo dall'oblò ai visi dei due davanti
 	_fase("girata")
@@ -2233,28 +2117,6 @@ func _crea_foglio() -> Node3D:
 	if ResourceLoader.exists(DISEGNO_FINALE):
 		f.disegno = load(DISEGNO_FINALE)
 	return f
-
-
-## Il finale «Tutti giù per terra» (0.7.0, squadra racconto: scripts/game/finale_culla.gd). Spento: quello della 0.6.1.
-@export var finale_culla := true
-var _culla: FinaleCulla
-
-
-func _finale_culla() -> void:
-	_fase("culla")
-	var L := lunghezza()
-	_culla = FinaleCulla.nuovo()
-	var o := _al(punto(L), destra(L), Vector2(0.0, piano + SOGLIA))
-	_culla.transform = Transform3D(Basis(destra(L), Vector3.UP, -direzione(L)), o)
-	for b in _bambini_finale:
-		b.visible = false
-		b.process_mode = Node.PROCESS_MODE_DISABLED
-	add_child(_culla)
-	for l in find_children("LuceStanza", "Light3D", true, false):
-		(l as Light3D).visible = false
-	await _culla.parti()
-	_fase("nero")
-	fine_demo.emit()
 
 
 func _nero() -> void:

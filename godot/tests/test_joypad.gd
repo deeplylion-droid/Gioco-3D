@@ -256,20 +256,12 @@ func _run() -> void:
 			"a metà levetta molto più piano che in fondo (%.3f contro %.3f: risposta non lineare)" % [piano, tutto])
 	p.set_look(0.0, 0.0)
 	_asse(JOY_AXIS_RIGHT_X, 1.0)
-	await _secondi(0.2)
+	await _secondi(1.0)
 	_asse(JOY_AXIS_RIGHT_X, 0.0)
 	await _fisica(2)
 	var gradi := rad_to_deg(-p.yaw)
-	check(absf(gradi - 0.2 * p.velocita_levetta * p._sensibilita_levetta) < 6.0,
-			"tutta a destra per 0,2 s: si gira a destra di circa 30 gradi (%.0f)" % gradi)
-	# (tenuta in fondo accelera, dal 24 dicembre: 180 gradi in meno di 0,9 s; prima 1,2)
-	p.set_look(0.0, 0.0)
-	_asse(JOY_AXIS_RIGHT_X, 1.0)
-	await _secondi(0.7)
-	_asse(JOY_AXIS_RIGHT_X, 0.0)
-	await _fisica(2)
-	gradi = rad_to_deg(-p.yaw)
-	check(gradi > 130.0 and gradi < 175.0, "tenuta 0,7 s accelera: %.0f gradi (senza: 105)" % gradi)
+	check(absf(gradi - p.velocita_levetta * p._sensibilita_levetta) < 15.0,
+			"tutta a destra per 1 s: si gira a destra di circa %.0f gradi (%.0f)" % [p.velocita_levetta * p._sensibilita_levetta, gradi])
 	p.set_look(0.0, 0.0)
 	_asse(JOY_AXIS_RIGHT_Y, -1.0)
 	await _secondi(0.3)
@@ -301,6 +293,8 @@ func _run() -> void:
 	ds.connect(&"finished", func(s: bool): saltata[0] = s)
 	add_child(ds)
 	await get_tree().process_frame
+	var invito := ds.get(&"_hint") as Label
+	var testo := invito.text if invito else ""
 	_bottone(JOY_BUTTON_A, true)
 	for i in 60 * 3:
 		await get_tree().process_frame
@@ -308,7 +302,7 @@ func _run() -> void:
 			break
 	_bottone(JOY_BUTTON_A, false)
 	check(saltata[0], "tenendo A la scena di morte si salta")
-	check(ds.find_children("*", "Label", true, false).is_empty(), "e senza nessuna scritta: solo l'anello mentre si tiene")
+	check(testo == Lingua.t("Tieni premuto %s per saltare") % "A", "e l'invito dice A («%s»)" % testo)
 	if is_instance_valid(ds):
 		ds.queue_free()
 

@@ -106,8 +106,6 @@ static func _fonti() -> Array[Callable]:
 		out.append(func() -> Array:
 			var m := load(p) as Material
 			return [m] if m and _modo(m) == Shader.MODE_SPATIAL else [])
-	# le mani del giocatore (pelle, guanto, manica) e la lancia, che ha la profondità schiacciata come loro
-	out.append(func() -> Array: return Corpo.materiali_campione())
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	out.append(func() -> Array: return _nebbia_viola().materiali() if _nebbia_viola() else [])
 	return out

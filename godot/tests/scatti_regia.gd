@@ -19,7 +19,6 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Engine.set_meta(&"precarica_torre_spento", true)
-	Regista.colpi_in_prova = true
 	var a := OS.get_cmdline_user_args()
 	cartella = a[1]
 	Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "alto")
@@ -117,7 +116,6 @@ func _piedi() -> void:
 	c.scena_di_prova(g)
 	g.set_physics_process(false)
 	c.serranda.set_physics_process(false)
-	c._lancia(Corpo.Lancia.UNA_MANO)
 	ps.accendi(g.global_position, c.serranda.global_position)
 	for k in 3:
 		c._apri_a([0.22, 0.60, 0.60][k])
@@ -227,15 +225,6 @@ func _infermeria() -> void:
 		if n is RegiaZone:
 			regia = n
 	print("SCATTO regia ", regia, " ", z)
-	var f := regia.get_node(^"FoglioCerotti") as FoglioCerotti
-	f.aggiorna(3)
-	_da(Vector3(0.62, 0.0, -2.1), f.global_position)
-	g.water_pack.view_model.visible = false
-	Corpo.di(g).visible = false
-	g.camera.fov = 26.0
-	await _scatta("foglio_3", 20)
-	if OS.get_environment("SOLO") != "":
-		return
 	g.camera.fov = 70.0
 	_da(Vector3(1.2, 0.0, -1.6), Vector3(-1.0, 0.5, 0.0))
 	await _scatta("attesa_0", 10)
@@ -253,7 +242,6 @@ func _tenda() -> void:
 	await _scatta("tenda_1", 27)
 	RegiaCamera.scena(&"scatto", Transform3D(Basis.looking_at(Vector3(0.1, -0.35, 1.0), Vector3.UP), c.global_position + Vector3(-0.08, 0.22, -0.6)), 34.0)
 	g.water_pack.view_model.visible = false
-	Corpo.di(g).visible = false
 	await _scatta("tenda_2_orsetto", 12)
 
 
@@ -276,49 +264,4 @@ func _ciabatte() -> void:
 	await _scatta("ciabatte_lontano", 12)
 	_da(casa.to_global(RegiaZone.CIABATTE + Vector3(-2.6, 0.0, -1.5)), p.global_position + Vector3(0, -0.1, 0))
 	g.water_pack.view_model.visible = false
-	Corpo.di(g).visible = false
 	await _scatta("ciabatte_vicino", 10)
-
-
-func _lente() -> void:
-	var r: Node3D = await _carica(["Sala/Architettura", "Gioco/EnigmaAcquari/AcquarioGiallo"], 8.0)
-	GameState.imposta_luci(GameState.Luci.BLACKOUT)
-	var c := r.get_node(^"Regia/Colpo9Lente") as ColpoLente
-	c.scena_di_prova(g)
-	g.set_physics_process(false)
-	if g.water_pack.view_model and OS.get_environment("SENZA") != "":
-		g.water_pack.view_model.visible = false
-		Corpo.di(g).visible = false
-	ps.accendi(g.global_position, c.acquario.global_position)
-	c.prova()
-	for k in 4:
-		c._cresce = [0.12, 0.45, 1.0, 1.0][k]
-		if k == 3:
-			c._batte = 1.0
-		await _scatta("lente_%d" % (k + 1), 12 if k == 0 else (1 if k == 3 else 6))
-		print("SCATTO occhio visibile %s in_corso %s cresce %.2f ing %s pelo %s da %s cam %s" % [c._occhio.visible, c.in_corso, c._cresce, Vista.ingombro(c._occhio), c._mat.get_shader_parameter(&"pelo"), c._da, g.camera.global_position])
-
-
-func _sonno() -> void:
-	var r: Node3D = await _carica(["Interni"], 11.0)
-	var c := r.get_node(^"Regia/ColpoSonno") as ColpoSonno
-	g.teleport(Vector3(-2.7, 0.02, 31.5), 0.0)
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	ps.accendi(g.global_position, g.global_position)
-	c.prova()
-	c._t = 4.0
-	c._dorme(g)
-	ps.sempre.append(c)
-	await _scatta("sonno_0_chiusi", 4)
-	c._t = 3.0
-	c._apre(g)
-	c._palpebre.visible = false
-	c.fase = ColpoSonno.Fase.DORME
-	c._t = -100.0
-	await _scatta("sonno_1_apre", 16)
-	if OS.get_environment("CONFRONTO") != "":
-		# (i preset basso e medio non hanno il VoxelGI, e le sonde degli interni spengono la luce d'ambiente: la stessa cosa col cielo)
-		for n in r.find_children("*", "ReflectionProbe", true, false):
-			(n as ReflectionProbe).ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
-		await _scatta("sonno_2_ambiente", 16)
