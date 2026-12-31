@@ -1429,3 +1429,11 @@ Alla ripartenza, nell'ordine:
 - `main` 2012f4a644, run 52920724266: **12 gruppi verdi su 12**, posizionamento compreso. L'avevo fermata dopo il verdetto, per prudenza; alle 07:53 ho fatto ripartire solo esportazione e Release.
 - **Per la prossima build, già su `lavoro/misto`** (non in `main`): scivolo dei pacchi asciutto senza schizzi (8c10a04158), secchio della torre poggiato. In arrivo da regole: il valore non valido si ferma dentro `env_lookup`.
 - Per i film: non spegnere la vista principale finché ogni acqua non ha `env_cubemap_valid`.
+
+### 31 dicembre, 08:15 UTC — **Release v0.9.0 uscita** (08:12)
+
+- https://github.com/deeplylion-droid/Gioco-3D/releases/tag/v0.9.0 : exe unico 2,03 GB, zip Windows e Linux 1,29. (GitHub accetta file fino a 2,147 GB: l'exe è al 94%.)
+- Guida aggiornata alla 0.9.0 (artefatto 6ALFXLJo5GDHikpPshp2zQ), copia in `guida/`.
+- `lavoro/misto` = d0314cd8d8, pronto per la prossima: acqua protetta dalle fotografie guaste (regole, prova sul renderer vero 12 su 12), scivolo dei pacchi asciutto, secchio della torre poggiato.
+- Regole sta ancora confrontando l'acqua con la fotografia vera, 0.6.1 accanto: esito nel suo rapporto finale.
+- In attesa dell'autore: pagina «Le ultime scelte» (squalo in video, Jilly, polvere, infermeria, pozze, foto ricordo).
