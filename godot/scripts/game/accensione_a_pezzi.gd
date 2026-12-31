@@ -126,6 +126,9 @@ static func libera(radice: Node, ms := 6.0) -> void:
 			continue
 		var figli := n.get_child_count()
 		if figli > 0:
+			# (chi perde i figli resta nell'albero ancora qualche fotogramma: smette di comandarli)
+			n.set_process(false)
+			n.set_physics_process(false)
 			pila.append(n.get_child(figli - 1))
 			continue
 		pila.pop_back()
