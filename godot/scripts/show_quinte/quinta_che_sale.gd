@@ -72,7 +72,7 @@ func costruisci(soffitto: float) -> void:
 ## La lampadina di servizio accanto al vano, nella sua gabbietta: dal buio dietro il telo si vede dove si va.
 func _lampada() -> void:
 	var n := Node3D.new()
-	n.name = "jilly_luci"
+	n.name = "LampadaServizio"
 	n.position = Vector3(-1.06, 2.02, 0.0)
 	add_child(n)
 	var p := PezziShow.new()

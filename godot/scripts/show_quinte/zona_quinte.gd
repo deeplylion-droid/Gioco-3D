@@ -70,7 +70,7 @@ func _fai_porta() -> void:
 	c.free()
 	st.chiudi(_porta, "Stella", false)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "SottoLaPorta"
 	add_child(g)
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.62, 0.28)

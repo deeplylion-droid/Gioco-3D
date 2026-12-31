@@ -75,7 +75,7 @@ func salta(w: Vector3, stacca: Callable) -> bool:
 		if saltato and d.length() < 0.9 and p.is_on_floor():
 			r = true
 			break
-		if p.nuoto.attivo():
+		if p.is_in_water(0.9):
 			break
 	Input.action_release(&"move_forward")
 	Input.action_release(&"jump")
@@ -159,7 +159,7 @@ func _spinge(w: Vector3, s: float, corri := false) -> bool:
 	return fuori
 
 
-## La banchina delle quinte: non ci si entra a piedi, di corsa, saltando o a nuoto, e non ci si incastra provandoci.
+## La banchina delle quinte: non ci si entra a piedi, di corsa, saltando o dal fondo della vasca, e non ci si incastra provandoci.
 func _banchina() -> void:
 	for q: Array in [["dritto", Vector3(9.9, 0.05, 15.8), Vector3(9.95, 0, 6.0)], ["contro il muro", Vector3(10.1, 0.05, 14.6), Vector3(10.4, 0, 6.0)],
 			["dallo spigolo", Vector3(8.4, 0.05, 14.8), Vector3(9.6, 0, 11.8)], ["rasente al bordo", Vector3(9.35, 0.05, 15.0), Vector3(9.3, 0, 8.0)]]:
@@ -173,11 +173,11 @@ func _banchina() -> void:
 			var fin := qui()
 			prova("%s, %s: resta fuori (%s)" % [q[0], "di corsa saltando" if corri else "a piedi saltando", fin.snappedf(0.01)], fuori)
 			if q[0] == "dallo spigolo":
-				await finche(func(): return p.nuoto.attivo(), 1.0)
-			if p.nuoto.attivo():
+				await finche(func(): return p.is_in_water(0.9), 1.0)
+			if p.is_in_water(0.9):
 				# (dallo spigolo si finisce in vasca: ci si deve staccare)
 				await _spinge(Vector3(4.0, 0, 9.0), 4.0)
-				prova("%s: caduto in acqua, nuota via (%s)" % [q[0], qui().snappedf(0.01)], qui().distance_to(fin) > 1.5)
+				prova("%s: caduto in acqua, cammina via (%s)" % [q[0], qui().snappedf(0.01)], qui().distance_to(fin) > 1.5)
 			else:
 				prova("%s: torna indietro, non è incastrato" % q[0], await cammina(Vector3(6.0, 0, 15.6), 0.5, false, 5.0))
 	# sul filo del muretto non si cammina: sarebbe una strada che salta la vasca
@@ -192,22 +192,22 @@ func _banchina() -> void:
 			var d := Vector3(q[2], 0, -12.0) - qui()
 			p.set_look(atan2(-d.x, -d.z), 0.0)
 			await get_tree().physics_frame
-			if p.is_on_floor() and not p.nuoto.attivo():
+			if p.is_on_floor() and not p.is_in_water(0.9):
 				lontano = minf(lontano, qui().z)
 		Input.action_release(&"move_forward")
 		prova("sul filo del muretto %s non si cammina (in piedi fino a z %.1f)" % [q[0], lontano], lontano > (12.4 if q[2] > 0 else 5.0))
-	# a nuoto, sotto il muretto: al centro della parete, nell'angolo col bordo, vicino al palco
-	for q: Array in [["a nuoto sotto le quinte", Vector3(7.8, -0.5, 10.5), Vector3(10.0, 0, 10.5)], ["a nuoto nell'angolo", Vector3(8.0, -0.5, 12.0), Vector3(9.9, 0, 13.6)],
-			["a nuoto sotto le corde", Vector3(7.8, -0.5, 1.2), Vector3(10.0, 0, 1.2)], ["a nuoto verso il palco", Vector3(7.8, -0.5, -11.5), Vector3(10.0, 0, -12.6)]]:
+	# dal fondo, sotto il muretto: al centro della parete, nell'angolo col bordo, vicino al palco
+	for q: Array in [["dal fondo sotto le quinte", Vector3(7.8, -0.5, 10.5), Vector3(10.0, 0, 10.5)], ["dal fondo nell'angolo", Vector3(8.0, -0.5, 12.0), Vector3(9.9, 0, 13.6)],
+			["dal fondo sotto le corde", Vector3(7.8, -0.5, 1.2), Vector3(10.0, 0, 1.2)], ["dal fondo verso il palco", Vector3(7.8, -0.5, -11.5), Vector3(10.0, 0, -12.6)]]:
 		await _nuova(&"bordo")
 		v.rete.pos = ReteShow.NODI["B"]
 		v.rete._cambia(ReteShow.Fase.CHIUSA)
 		p.teleport(v.to_global(q[1]), 0.0)
-		await finche(func(): return p.nuoto.attivo(), 2.0)
+		await finche(func(): return p.is_in_water(0.9), 2.0)
 		await attendi(1.0)
 		var fuori := await _spinge(q[2], 6.0)
 		var fin := qui()
-		prova("%s: non sale dietro (%s)" % [q[0], fin.snappedf(0.01)], fuori and p.nuoto.attivo())
+		prova("%s: non sale dietro (%s)" % [q[0], fin.snappedf(0.01)], fuori and p.is_in_water(0.9))
 		await _spinge(Vector3(3.5, 0, fin.z * 0.7), 4.0)
 		prova("%s: si stacca (%s)" % [q[0], qui().snappedf(0.01)], Vector2(qui().x - fin.x, qui().z - fin.z).length() > 1.5)
 	# dal palco, lungo il labbro davanti al boccascena
@@ -215,7 +215,7 @@ func _banchina() -> void:
 	p.teleport(v.to_global(Vector3(8.4, 0.5, -13.15)), 0.0)
 	await attendi(0.4)
 	prova("dal palco, lungo il labbro: resta fuori", await _spinge(Vector3(10.0, 0, -12.9), 4.0))
-	prova("dal palco: non è incastrato (%s)" % qui().snappedf(0.01), await cammina(Vector3(6.0, 0, -14.5), 0.6, false, 5.0) or p.nuoto.attivo())
+	prova("dal palco: non è incastrato (%s)" % qui().snappedf(0.01), await cammina(Vector3(6.0, 0, -14.5), 0.6, false, 5.0) or p.is_in_water(0.9))
 	if GameState.is_dying:
 		_basta_morte()
 
@@ -265,18 +265,17 @@ func _acqua() -> void:
 	v.rete.pos = ReteShow.NODI["B"]
 	v.rete._cambia(ReteShow.Fase.CHIUSA)
 	p.teleport(v.to_global(Vector3(0.0, 0.4, -2.75)), PI)
-	prova("cade in acqua", await finche(func(): return p.nuoto.attivo(), 2.0))
-	await attendi(1.3)
-	prova("torna a galla (occhi a %.2f)" % (qui().y + 1.6), qui().y + 1.6 > ReteShow.PELO)
-	Input.action_press(&"move_forward")
+	prova("cade in acqua", await finche(func(): return p.is_in_water(0.9), 2.0))
+	# (non si nuota: si va a fondo, e dal fondo si risale con la scala a pioli, come nelle piscine della 0.6.1)
 	p.set_look(PI, 0.0)
-	var su := await finche(func(): return not p.nuoto.attivo() and p.is_on_floor(), 4.0)
+	Input.action_press(&"move_forward")
+	var su := await finche(func(): return not p.is_in_water(0.2) and p.is_on_floor(), 9.0)
 	Input.action_release(&"move_forward")
 	prova("risale dalla scaletta dietro l'isola (%s)" % qui(), su and Vector2(qui().x, qui().z).length() < 2.1)
 	# con lei in vasca: tre secondi
 	await _nuova(&"isola")
 	p.teleport(v.to_global(Vector3(2.9, 0.4, 0.0)), PI)
-	await finche(func(): return p.nuoto.attivo(), 2.0)
+	await finche(func(): return p.is_in_water(0.9), 2.0)
 	var t := 0.0
 	while t < 6.0 and not GameState.is_dying:
 		await get_tree().physics_frame
@@ -293,7 +292,7 @@ func _basta_morte() -> void:
 	RegiaCamera.azzera()
 
 
-## Il salto più lungo che si riesce a fare: di corsa, con la spinta del getto verso il basso, e poi a nuoto. Dal bordo
+## Il salto più lungo che si riesce a fare: di corsa, con la spinta del getto verso il basso, e poi sul fondo. Dal bordo
 ## all'isola con lei in vasca deve fallire sempre.
 func _acrobata() -> void:
 	for prova_n in 3:
@@ -313,14 +312,14 @@ func _acrobata() -> void:
 				Input.action_press(&"jump")
 				in_aria = true
 				stacco = l.z
-			elif in_aria and not p.nuoto.attivo() and not p.is_on_floor():
+			elif in_aria and not p.is_in_water(0.9) and not p.is_on_floor():
 				Input.action_release(&"jump")
 				lungo = stacco - l.z
 				# la spinta, appena comincia a scendere
 				if p.velocity.y < [0.5, -1.0, -2.5][prova_n]:
 					p.set_look(0.0, deg_to_rad(-80.0))
 					Input.action_press(&"spray")
-			elif p.nuoto.attivo():
+			elif p.is_in_water(0.9):
 				Input.action_release(&"spray")
 				p.set_look(0.0, 0.0)
 			if p.water_pack:
@@ -331,7 +330,7 @@ func _acrobata() -> void:
 			t += 1.0 / 60.0
 		for k in [&"sprint", &"move_forward", &"jump", &"spray"]:
 			Input.action_release(k)
-		prova("acrobata %d: vola %.1f m, poi nuota, e non arriva sull'isola (%s)" % [prova_n + 1, lungo, qui()], GameState.is_dying)
+		prova("acrobata %d: vola %.1f m, poi va a fondo, e non arriva sull'isola (%s)" % [prova_n + 1, lungo, qui()], GameState.is_dying)
 		_basta_morte()
 
 
@@ -435,8 +434,8 @@ func _spettacolo() -> void:
 	prova("ti siedi e lo spettacolo comincia", v.regia.scena == "spettacolo" and v.regia.seduto)
 	prova("seduto al posto vuoto (%s)" % qui(), Vector2(p.global_position.x - v.to_global(v.pubblico.vuoto).x, p.global_position.z - v.to_global(v.pubblico.vuoto).z).length() < 0.8)
 	prova("il giocatore ha i comandi", p.input_enabled)
-	var c := Corpo.di(p)
-	prova("la lancia pende mentre guarda", c != null and c._forza_lancia == Corpo.Lancia.APPESA)
+	await attendi(0.6)
+	prova("la lancia sta giù mentre guarda", LanciaRiposta.via(p) and not p.water_pack.view_model.visible)
 	var t := await _segui(100.0, func(): return v.regia.scena == "")
 	print("       lei in vista: %s" % v.in_vista)
 	_vista += _somma(v.in_vista)
@@ -493,11 +492,12 @@ func _attacco() -> void:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 	prova("lo prende dopo l'avviso intero (%.1f s)" % t, GameState.is_dying and t > 5.5 and t < 8.5)
-	prova("la morte è quella in scena", v.morte.attiva)
-	await attendi(1.6)
+	var chi := get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
+	prova("la presa è quella di sempre", GameState.last_death_cause == &"medusa" and chi != null and chi.has_method(&"get_eye_position"))
+	await attendi(0.8)
 	var dir := -p.camera.global_basis.z
-	var verso := (v.to_global(Vector3(0, 1.6, 19.5)) - p.camera.global_position).normalized()
-	prova("la camera guarda la platea (%.2f)" % dir.dot(verso), dir.dot(verso) > 0.95)
+	var verso: Vector3 = (Vector3(chi.call(&"get_eye_position")) - p.camera.global_position).normalized() if chi else -dir
+	prova("la camera va davanti al suo viso (%.2f)" % dir.dot(verso), dir.dot(verso) > 0.8)
 	_basta_morte()
 
 

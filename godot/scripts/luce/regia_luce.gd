@@ -50,6 +50,9 @@ func _enter_tree() -> void:
 	lumini = GuidaLumini.new()
 	lumini.name = "Lumini"
 	add_child(lumini)
+	var ombre := preload("res://addons/grafica/ombre_vere.gd").new()
+	ombre.name = "OmbreVere"
+	add_child(ombre)
 
 
 func _ready() -> void:

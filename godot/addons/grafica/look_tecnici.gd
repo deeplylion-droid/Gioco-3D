@@ -23,6 +23,8 @@ const NEON_SCRIPT := preload("res://addons/grafica/neon.gd")
 
 ## Vero: le luci della 0.6.1 (neon fiochi, flash bianco, rosse alte), per tornare indietro.
 static var piano_061 := false
+## Scatole del mondo dove la camera non è nei tecnici anche se cade nella loro (il retro della giostra ci passa sotto).
+static var esclusi: Array[AABB] = []
 
 ## La radice di tecnici.tscn (con Ambienti/ dentro). Vuoto: il genitore.
 @export var percorso_tecnici := NodePath()
@@ -176,7 +178,7 @@ func _controluce_stivaletti() -> void:
 		dietro = -dietro
 	var mezzo := (da + a) * 0.5
 	var l := RegiaLuce.chiave(_tecnici, mezzo + dietro * 1.9 - fila * 0.9 + Vector3.UP * 0.75, mezzo + fila * 0.3 + Vector3.UP * 0.12,
-			ColoriLuce.TEMPESTA, 9.0, {"ruolo": &"contro", "cono": 40.0, "portata": 6.0, "attenuazione": 0.7})
+			ColoriLuce.TEMPESTA, 2.2, {"ruolo": &"contro", "cono": 40.0, "portata": 6.0, "attenuazione": 0.7})
 	l.name = "ControluceStivaletti"
 	_altre.append(l)
 
@@ -266,10 +268,10 @@ func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
 		m.emission_energy_multiplier = m.get_meta(&"piena", 14.0) if muore else 0.0
 	for q in _quadri:
 		q.visible = festa or nuova == &"nave"
-		q.light_energy = energia_quadri * (2.0 if festa else 0.5)
+		q.light_energy = energia_quadri * (2.0 if festa else 0.4)
 	if _portello:
 		_portello.visible = nuova == &"nave"
-		_portello.light_energy = LuciBuio.finale(_portello.light_color, 3.6)
+		_portello.light_energy = LuciBuio.finale(_portello.light_color, 1.2)
 	for l in _altre:
 		l.visible = festa or nuova == &"nave"
 	for e in _emissioni_servizio:
@@ -657,6 +659,8 @@ func _aggiorna_zona() -> void:
 	if cam == null or _zona.size == Vector3.ZERO:
 		return
 	var dentro := _zona.has_point(cam.global_position)
+	for e in esclusi:
+		dentro = dentro and not e.has_point(cam.global_position)
 	if dentro == _dentro:
 		return
 	_dentro = dentro

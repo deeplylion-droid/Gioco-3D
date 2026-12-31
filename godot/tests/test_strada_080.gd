@@ -35,24 +35,6 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
-## Chi gioca tocca sempre qualcosa. La prova preme le azioni, che non mandano eventi: senza questo, dopo 65 secondi il gioco
-## crede che il mouse sia posato e il giocatore si addormenta (ColpoSonno), e resta seduto finche' non arriva un tasto.
-var _tocca := 0.0
-
-
-func _process(delta: float) -> void:
-	_tocca += delta
-	if _tocca < 5.0:
-		return
-	_tocca = 0.0
-	for giu in [true, false]:
-		var e := InputEventKey.new()
-		e.keycode = KEY_F20
-		e.physical_keycode = KEY_F20
-		e.pressed = giu
-		Input.parse_input_event(e)
-
-
 func check(c: bool, cosa: String) -> void:
 	if c:
 		_ok += 1
@@ -712,7 +694,7 @@ func _salto(v: VascaShow, w: Vector3, stacca: Callable) -> bool:
 	var saltato := false
 	var r := false
 	for i in 60 * 5:
-		if p == null or GameState.is_dying or p.nuoto.attivo():
+		if p == null or GameState.is_dying or p.is_in_water(0.9):
 			break
 		var d := (w - _qui(v)) * Vector3(1, 0, 1)
 		p.set_look(atan2(-d.x, -d.z), 0.0)
@@ -728,7 +710,7 @@ func _salto(v: VascaShow, w: Vector3, stacca: Callable) -> bool:
 	Input.action_release(&"move_forward")
 	Input.action_release(&"jump")
 	if not r and p:
-		print("  (salto verso %s: sei a %s, in acqua %s, comandi %s, scena %s, scaletta %s, velocita' %s%s)" % [w, _qui(v).snapped(Vector3.ONE * 0.1), p.nuoto.attivo(), p.input_enabled,
+		print("  (salto verso %s: sei a %s, in acqua %s, comandi %s, scena %s, scaletta %s, velocita' %s%s)" % [w, _qui(v).snapped(Vector3.ONE * 0.1), p.is_in_water(0.9), p.input_enabled,
 				v.regia.scena, p.is_on_ladder(), p.velocity.snapped(Vector3.ONE * 0.1), s.contro_chi()])
 	return r
 
@@ -751,8 +733,8 @@ func _spara_alto(v: VascaShow, q: Vector3, f: Callable, max_s := 9.0) -> bool:
 			fatto = true
 			break
 	if not fatto and p:
-		print("  (getto a vuoto: da %s, tanica %.1f l, spruzza %s, comandi %s, colpisce %s in %s, scena %s, %s)" % [_qui(v).snapped(Vector3.ONE * 0.1), _acqua(), p.water_pack.is_spraying,
-				p.input_enabled, p.water_pack.hit_collider, v.to_local(p.water_pack.hit_point).snapped(Vector3.ONE * 0.1), v.regia.scena, Corpo.Lancia.keys()[Corpo.di(p)._forza_lancia]])
+		print("  (getto a vuoto: da %s, tanica %.1f l, spruzza %s, comandi %s, colpisce %s in %s, scena %s, lancia %s)" % [_qui(v).snapped(Vector3.ONE * 0.1), _acqua(), p.water_pack.is_spraying,
+				p.input_enabled, p.water_pack.hit_collider, v.to_local(p.water_pack.hit_point).snapped(Vector3.ONE * 0.1), v.regia.scena, "giù" if LanciaRiposta.via(p) else "in mano"])
 	Input.action_release(&"spray")
 	await s.passi(18)
 	return fatto
@@ -1549,21 +1531,11 @@ func _finale() -> void:
 	Input.action_release(&"interact")
 	check(not fasi.is_empty(), "il volantino gira e lei sbatte sull'oblo'")
 	var t0 := 0.0
-	var sdraiato := false
-	while not bool(level.get(&"demo_finished")) and t0 < 400.0:
+	while not bool(level.get(&"demo_finished")) and t0 < 120.0:
 		await get_tree().physics_frame
 		t0 += 1.0 / 60.0
-		var c: Variant = t._culla if &"_culla" in t else null
-		if c == null and t.partitura:
-			c = t.partitura.culla
-		if c and is_instance_valid(c) and not sdraiato and c._uso and c._uso.enabled and p and p.input_enabled:
-			sdraiato = true
-			await s.passi(60)
-			var uso: Node3D = c._uso
-			await s.cammina(uso.global_position, 8.0, 1.2)
-			check(await s.usa(uso, func() -> bool: return c == null or not is_instance_valid(c) or c._usato, 4), "ci si sdraia nella barca con E")
 	check(bool(level.get(&"demo_finished")), "il finale arriva in fondo in %.0f s %s" % [t0, fasi])
-	check(sdraiato, "il giocatore si sdraia lui")
+	check("porge" in fasi and "foglio" in fasi, "i bambini ti aspettano, e quello col cubo ti dà il foglio")
 	check(await s.finche(func() -> bool: return level.get(&"riepilogo") != null, 20.0), "dopo la scritta c'e' il riepilogo")
 	for i in 8:
 		await s.passi(90)

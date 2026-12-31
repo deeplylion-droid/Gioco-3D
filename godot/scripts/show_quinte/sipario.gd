@@ -24,7 +24,7 @@ const BIANCO_CHIAMA := 0.30
 const BIANCO_BUIO := 0.03
 const BIANCO_FARO := 0.75
 const SPILLO := 9.0
-const RIMBALZO := 13.0
+const RIMBALZO := 2.6
 
 @export var bagnato_trasparente := true
 @export var sorriso := true
@@ -172,7 +172,7 @@ func _fai_boa() -> void:
 	_tendi()
 	# prima dello spettacolo, un filo di luce solo su di lei: dalla porta della platea è l'unica cosa che chiama
 	var gs := Node3D.new()
-	gs.name = "jilly_luci"
+	gs.name = "LuceSpillo"
 	add_child(gs)
 	_spillo = SpotLight3D.new()
 	_spillo.name = "SpilloSullaBoa"
@@ -188,9 +188,10 @@ func _fai_boa() -> void:
 	gs.add_child(_spillo)
 	_spillo.look_at_from_position(_spillo.position, BOA, Vector3.UP) if not is_inside_tree() else _spillo.look_at(to_global(BOA), Vector3.UP)
 	teatro.telo.rimanda(&"spillo", _spillo.light_color, RIMBALZO)
-	teatro.telo.rimbalzo.omni_range = 20.0
-	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.14)
+	teatro.telo.rimbalzo.omni_range = 11.0
+	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.07)
 	bersaglio = WaterHitbox.new()
+	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "BersaglioBoa"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()
@@ -220,8 +221,7 @@ func chiama(si: bool) -> void:
 	tw.parallel().tween_property(_bianco, "emission_energy_multiplier", BIANCO_CHIAMA if si else BIANCO_BUIO, 1.2)
 	# (la stoffa accesa rimanda un filo di luce in platea: si vede dove si cammina, e niente di più)
 	teatro.telo.rimanda(&"spillo", _spillo.light_color, RIMBALZO if si else 0.0)
-	teatro.telo.rimbalzo.omni_range = 20.0 if si else 11.0
-	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.14 if si else 0.0)
+	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.07 if si else 0.0)
 	if not si:
 		tw.tween_callback(func(): _spillo.visible = false)
 

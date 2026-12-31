@@ -1142,7 +1142,7 @@ func _lampada_calda(pos: Vector3, rot_y: float, energia := 3.0, roccia: Node3D =
 
 ## Lampada d'emergenza rossa (modello Meshy + luce), che guarda verso [param verso]: [param pos] è sulla faccia
 ## del muro (o della roccia), dove la staffa si appoggia con la sua piastra.
-func _lampada_rossa(pos: Vector3, verso: Vector3, roccia: Node3D = null) -> void:
+func _lampada_rossa(pos: Vector3, verso: Vector3, roccia: Node3D = null, ombra := false) -> void:
 	var l := LampadaMuro.monta(self, pos, verso)
 	if roccia:
 		# sulla roccia la piastra non sta dove [param pos] (il centro della staffa è più su o più giù): si misura la
@@ -1154,7 +1154,10 @@ func _lampada_rossa(pos: Vector3, verso: Vector3, roccia: Node3D = null) -> void
 		var punto: Vector3 = await _su_roccia(roccia, dietro, n, LampadaMuro.PIASTRA.x * 0.5 - 0.01, LampadaMuro.PIASTRA.y * 0.5 - 0.01)
 		# (la roccia leggera ha facce grandi: fra un punto e l'altro della griglia la piastra restava a più di 5 mm, qui entra di 6)
 		l.position += n * ((punto - dietro).dot(n) + (-0.006 if ROCCIA_LEGGERA else 0.001))
-	_luce(l.position + verso.normalized() * 0.3, Color(1.0, 0.18, 0.12), 2.6, 9.0)
+	_luce(l.position + verso.normalized() * 0.3, Color(1.0, 0.18, 0.12), 2.6, 9.0, ombra)
+	if ombra:      # (la lampada non fa ombra alla sua luce: sul muro resterebbe una macchia nera)
+		for g in l.find_children("*", "GeometryInstance3D", true, false):
+			(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Porta [param l] contro la faccia vera di [param roccia], guardando lungo [param davanti]: dai vertici veri del suo retro
@@ -1535,8 +1538,6 @@ func _logica() -> void:
 	fiume.discesa = global_basis * (Vector3(0.0, 0.0, -1.4) if NANNA else Vector3(-2.6, 0.0, 0.0)) + Vector3(0.0, -GALLA + 0.05, 0.0)
 	fiume.modello_ciambella = load(DIR + "ciambella.glb")
 	fiume.seduto = LUCI_GIOSTRA
-	if LUCI_GIOSTRA:
-		fiume.modello_gambe = load("res://assets/fiume_stupore/gambe.glb")
 	# (il fiume entra coi suoi tratti, poi le paratie una per pezzo, al loro posto fra i figli: dopo i tratti, prima
 	# della ciambella. Tutto insieme era il pezzo più lungo della costruzione a pezzi, 70 ms)
 	add_child(fiume)
@@ -3314,8 +3315,9 @@ func _approdo() -> void:
 		# il muro, accanto alla porta del personale: dal fiume si esce a piedi di qui
 		PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, APPRODO.y + 2.55), 140.0)
 	_lampada_calda(Vector3(X0, 3.0, PORTA_Z - 1.6), 90.0, 3.0)
-	if not NANNA:      # (il rosso entrava dal portale e spegneva il blu della Galleria: in fondo si vede solo la calda)
-		_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0))
+	# la rossa accanto alla porta: accende i muri e dice «si va lì». Con la Galleria fa ombra: se no attraversa il muro e ne
+	# spegne il blu
+	_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0), null, NANNA)
 	for z in ([] if LabirintoCieli.attivo else [-14.0] if NANNA else [-14.0, 14.0]):      # (il palco la porterebbe ad altezza testa)
 		_lampada_calda(Vector3(xm - 0.15, 3.0, z), -90.0, 2.5 if z < 0.0 else 0.0)
 

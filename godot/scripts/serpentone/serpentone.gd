@@ -583,6 +583,7 @@ func _lei_luci() -> void:
 	viso.visible = false
 	add_child(viso)
 	hitbox = WaterHitbox.new()
+	hitbox.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	hitbox.name = "VisoNelTubo"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()

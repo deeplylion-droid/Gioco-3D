@@ -202,6 +202,7 @@ func _lampada(z: float) -> void:
 	guardia.omni_range = 6.5
 	guardia.omni_attenuation = 1.0
 	guardia.shadow_enabled = false
+	guardia.set_meta(&"risveglio_ignora", true)
 	guardia.light_volumetric_fog_energy = 0.4
 	guardia.distance_fade_enabled = true
 	guardia.distance_fade_begin = 34.0

@@ -1,0 +1,129 @@
+{
+ "interni": {
+  "z": {
+   "LampadaCantiere": {
+    "visible": false
+   }
+  },
+  "a": {
+   "LampadaCantiere": {
+    "visible": false
+   },
+   "luce_emergenza_04_rossa": {
+    "energia": 6.5
+   },
+   "luce_emergenza_05_rossa": {
+    "energia": 6.5
+   },
+   "luce_emergenza_0*_rossa/luci": {
+    "omni_range": 6.5
+   }
+  },
+  "b": {
+   "LampadaCantiere": {
+    "visible": false
+   },
+   "luce_emergenza_04_rossa": {
+    "energia": 9.0
+   },
+   "luce_emergenza_05_rossa": {
+    "energia": 9.0
+   },
+   "luce_emergenza_0*_rossa/luci": {
+    "omni_range": 8.0
+   },
+   "LuceDallaPorta": {
+    "light_energy": "x0.7"
+   }
+  },
+  "senza_aria": {
+   "LampadaCantiere": {
+    "visible": false
+   },
+   "AriaCorridoio": {
+    "visible": false
+   }
+  },
+  "polvere": {
+   "LampadaCantiere": {
+    "visible": false
+   },
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": true
+   }
+  },
+  "ombre": {
+   "LampadaCantiere": {
+    "visible": false
+   },
+   "res://addons/grafica/ombre_vere.gd": {
+    "accesa": true
+   }
+  },
+  "lei_vicina": {
+   "LampadaCantiere": {
+    "visible": false
+   },
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ },
+ "tecnici": {
+  "a": {
+   "Buio_terra_*": {
+    "light_energy": "x0.7"
+   },
+   "Buio_pala_*": {
+    "light_energy": "x0.6"
+   },
+   "Buio_faro_cavedio": {
+    "light_energy": "x0.6"
+   },
+   "LuceDiTaglio": {
+    "light_energy": "x0.5"
+   }
+  }
+ },
+ "tecnici_buio": {},
+ "fiume": {
+  "stelle": {
+   "Galleria": {
+    "chiama:accendi": 1.0
+   }
+  }
+ },
+ "infermeria": {
+  "a": {
+   "LuceLumino": {
+    "light_energy": 0.7,
+    "omni_range": 7.0,
+    "omni_attenuation": 0.8
+   }
+  },
+  "b": {
+   "LuceLumino": {
+    "light_energy": 1.1,
+    "omni_range": 8.0,
+    "omni_attenuation": 0.7
+   }
+  }
+ },
+ "torre": {
+  "polvere": {
+   "res://addons/grafica/nave/polvere_luce.gd": {
+    "accesa": true
+   }
+  },
+  "ombre": {
+   "res://addons/grafica/ombre_vere.gd": {
+    "accesa": true
+   }
+  },
+  "lei_vicina": {
+   "lei": {
+    "vicina": 1.0
+   }
+  }
+ }
+}

@@ -79,8 +79,6 @@ var _death_sequence: Node = null
 ## presa dura 1 s (ripartenze, parte B: scelta C = A+B dell'utente, GDD "Dopo la 0.3.20").
 var morti_al_checkpoint := 0
 var _morti_dove := ""
-## «Ti rimette a posto» (reparto regista): morire non è mai due volte uguale, il nero canta, ti svegli da terra.
-var morte_varia := true
 var _ripartenza_in_corso := false
 ## Secondi che l'ultima ripartenza ha aspettato i caricamenti nel thread (Game.aspetta_caricamenti).
 var attesa_ripartenza := 0.0
@@ -328,12 +326,6 @@ func kill_player(cause: StringName = &"generico") -> void:
 	seq.connect(&"finished", _on_death_sequence_finished, CONNECT_ONE_SHOT)
 
 
-## Dalla terza volta di fila allo stesso checkpoint lei non urla più: ti stringe e canta. Falso anche con
-## [member morte_varia] spento (le morti della 0.6.1: intera la prima, breve dalla seconda in poi).
-func presa_dolce() -> bool:
-	return is_dying and morte_varia and last_death_cause in [&"medusa", &"medusa_sotto"] and morti_al_checkpoint >= 3
-
-
 func _on_death_sequence_finished(_skipped: bool) -> void:
 	respawn()
 
@@ -545,6 +537,7 @@ func _leggi_salvataggio(percorso: String) -> Dictionary:
 ## Un'istantanea di una versione vecchia portata a [constant SAVE_VERSION] (una copia: l'originale non cambia). Quelle già
 ## a posto, più nuove o senza versione tornano com'erano. Dalla 1 (0.6.1 e prima): gli ordini dei checkpoint per 10.
 static func converti(data: Dictionary) -> Dictionary:
+	data = _senza_acqua_viva(data)
 	if int(data.get("version", 0)) != 1:
 		return data
 	var d := data.duplicate()
@@ -554,6 +547,22 @@ static func converti(data: Dictionary) -> Dictionary:
 	for fine in ORDINI_CAMBIATI:
 		if String(d.get("checkpoint", "")).ends_with(fine):
 			d["order"] = ORDINI_CAMBIATI[fine]
+	return d
+
+
+## L'acqua di lei, che dalla 0.7 alla 0.8.2 faceva luce nella tanica (il pigmento «lei»), adesso è acqua chiara.
+static func _senza_acqua_viva(data: Dictionary) -> Dictionary:
+	var miscugli := func(d: Dictionary) -> Array:
+		var m := [(d.get("player", {}) as Dictionary).get("water_mix", {})]
+		for o: Variant in (d.get("objects", {}) as Dictionary).values():
+			if o is Dictionary and (o as Dictionary).get("mix") is Dictionary:
+				m.append(o["mix"])
+		return m
+	if not (miscugli.call(data) as Array).any(func(m: Dictionary) -> bool: return m.has("lei")):
+		return data
+	var d := data.duplicate(true)
+	for m: Dictionary in miscugli.call(d):
+		m.erase("lei")
 	return d
 
 

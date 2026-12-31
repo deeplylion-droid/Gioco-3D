@@ -237,6 +237,7 @@ func _dopo_la_fossa() -> void:
 	for k in _punti.size():
 		Lei.lega([&"sala_est", &"sala_ovest", &"sala_nord", &"sala_sud"][k], acqua, _punti[k])
 	Lei.guida[&"sala"] = &"sole"
+	SensoDiLei.ascolta(self)      # («Ti cerca»: guarda dove ha sentito)
 
 
 func _si_cerca() -> bool:

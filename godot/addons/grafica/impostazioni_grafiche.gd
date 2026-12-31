@@ -596,11 +596,6 @@ func _applica_post() -> void:
 	lente.povera = int(valori["particelle"]) == 0
 
 
-## (vuota: la chiama ancora Percezione, finché la squadra regole non la toglie)
-func esponi(_fattore: float) -> void:
-	pass
-
-
 ## Profondità di campo leggera: sfoca solo ciò che è lontano (non i dettagli vicini).
 func _applica_camera() -> void:
 	var cam := get_viewport().get_camera_3d()
@@ -676,8 +671,6 @@ func _crea_post_processing() -> void:
 	lente = Lente.new()
 	lente.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(lente)
-	add_child(RegiaCamera.new())
-	add_child(Percezione.new())
 
 
 ## Mostra o nasconde il post-processing (per esempio nelle schermate 2D).

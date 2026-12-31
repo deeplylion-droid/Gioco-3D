@@ -51,6 +51,7 @@ func _run() -> void:
 	_cassa(Vector3(0, -0.1, 0), Vector3(80, 0.2, 80))
 	_p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
 	_r.add_child(_p)
+	SensoDiLei.ascolta(_r)
 	await _fisica(5)
 	_p.teleport(Vector3(0, 0.05, -5))
 	var a := AcquaDiLei.new()

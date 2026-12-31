@@ -66,6 +66,7 @@ func _ready() -> void:
 		PezziVasca.cylinder(perno, r * 1.25, 0.07, Vector3(0, -0.32, 0), m, "Testa")
 		PezziVasca.cylinder(perno, r * 1.12, 0.04, Vector3(0, -0.28 - LUNGHE[i], 0), m, "Orlo")
 		var h := WaterHitbox.new()
+		h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 		h.name = "Bersaglio"
 		var cs := CollisionShape3D.new()
 		var b := BoxShape3D.new()
@@ -75,6 +76,7 @@ func _ready() -> void:
 		h.position = Vector3(0, -0.30 - LUNGHE[i] * 0.5, 0)
 		perno.add_child(h)
 		h.water_hit.connect(_colpo.bind(i))
+		PezziVasca.unisci(perno, ["Tubo", "Testa", "Orlo"])
 		hitbox.append(h)
 		_tubi.append(perno)
 	cappello = Node3D.new()
@@ -110,6 +112,7 @@ func _ready() -> void:
 		pu.rotation_degrees = Vector3(90, 0, 0)
 		PezziVasca.box(self, Vector3(0.04, StrutturaShow.ALTO - q.y, 0.04), Vector3(q.x, (StrutturaShow.ALTO + q.y) * 0.5, q.z), ferro, "AstaPuleggia")
 	PezziVasca.box(self, Vector3(0.16, 0.16, 0.16), punti[3] - Vector3(0, 0.04, 0), ferro, "FermoBotola")
+	PezziVasca.unisci(self, ["Tirante", "Staffa", "Puleggia", "AstaPuleggia"])
 
 
 func _cavo(a: Vector3, b: Vector3, m: Material) -> void:
@@ -137,7 +140,7 @@ func _colpo(litri: float, _p: Vector3, _d: Vector3, i: int) -> void:
 func suona(i: int) -> void:
 	if finita:
 		return
-	# (il do alla fine del numero lo suona il copione «show_do», con il silenzio e lei che risponde)
+	# (il do alla fine del numero lo suona RegiaShow, col silenzio e lei che risponde)
 	if not (i == DO and attive and coppia >= COPPIE.size()):
 		Audio.suona(&"nota_campana", _tubi[i], 0.0, Audio.Spartito.tono(MIDI[i], 72))
 	_dondola[i] = 0.25

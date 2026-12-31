@@ -1,8 +1,7 @@
 class_name CorpoOmbraShow
 extends Node3D
-## L'ombra del giocatore sul telo: è il corpo-ombra di mani ([CorpoOmbra]), con in più la lancia, il braccio sinistro che si
-## tende verso la mano di lei e le gambe che scalciano quando lei lo solleva. Finché si vede questa, quella di sempre
-## ([member Corpo.ombra]) è spenta: sul telo l'ombra è una sola.
+## L'ombra del giocatore sul telo ([CorpoOmbra]: c'è solo qui, fuori dal teatro il giocatore non fa ombra), con in più la lancia, il
+## braccio sinistro che si tende verso la mano di lei e le gambe che scalciano quando lei lo solleva.
 
 ## 0-1: la mano sinistra tesa verso quella di lei (nella sfilata).
 var tende := 0.0
@@ -13,7 +12,6 @@ var via := Vector3.ZERO
 var _teso := 0.0
 var _corpo: CorpoOmbra
 var _lancia: Node3D
-var _sua: CorpoOmbra
 var _mano := -1
 
 
@@ -34,27 +32,10 @@ func _ready() -> void:
 	p.chiudi(_lancia, "LanciaOmbra", false)
 	for n in _lancia.find_children("*", "GeometryInstance3D", true, false):
 		(n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	visibility_changed.connect(_una_sola)
 
 
-func _exit_tree() -> void:
-	if _sua and is_instance_valid(_sua):
-		_sua.visible = true
-	_sua = null
-
-
-## L'ombra di sempre si spegne quando c'è questa, e torna quando questa se ne va.
-func _una_sola() -> void:
-	if _sua and is_instance_valid(_sua):
-		_sua.visible = not is_visible_in_tree()
-
-
-## Segue il giocatore: il passo e la posa sono quelli di mani, la lancia va col suo sguardo.
+## Segue il giocatore: il passo e la posa sono quelli di [CorpoOmbra], la lancia va col suo sguardo.
 func segui(p: Player, delta: float) -> void:
-	if _sua == null or not is_instance_valid(_sua):
-		var c := Corpo.di(p)
-		_sua = c.ombra if c else null
-		_una_sola()
 	_corpo.segue = p
 	_corpo._process(delta)
 	_corpo.global_position += Vector3.UP * solleva + via
@@ -68,7 +49,7 @@ func segui(p: Player, delta: float) -> void:
 		var s := sin(Time.get_ticks_msec() * 0.011)
 		_corpo._ruota("coscia_S", Vector3(12.0 + 20.0 * s, 0.0, 0.0))
 		_corpo._ruota("coscia_D", Vector3(12.0 - 20.0 * s, 0.0, 0.0))
-	var giro := Basis(Vector3.UP, p.yaw_corpo)
+	var giro := Basis(Vector3.UP, p.yaw)
 	_lancia.global_transform = Transform3D(giro * Basis(Vector3.RIGHT, p.pitch * 0.8), _corpo.global_position + giro * Vector3(0.24, 1.12, -0.38))
 
 

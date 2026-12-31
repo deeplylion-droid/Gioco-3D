@@ -91,8 +91,6 @@ func _run() -> void:
 	var viso := tu._bambola.global_position + Vector3.UP * 0.36
 	var d := viso.distance_to(g.camera.global_position)
 	check(d > 0.28 and d < 0.62, "il suo viso a %.0f cm dal tuo" % (d * 100.0))
-	var r := inf.get(&"ricovero") as RicoveroInfermeria
-	check(r.garza != null, "hai la garza sull'occhio")
 	check(tu._cuore != null, "e senti il tuo cuore")
 	await _secondi(1.2)
 	Input.action_press(&"move_forward")
@@ -101,13 +99,12 @@ func _run() -> void:
 	await _secondi(1.6)
 	check(not tu.seduto and g.is_physics_processing() and not g.seduto, "ti alzi")
 	check(tu._bambola.get_parent() == inf.get(&"sedia_medico") and is_equal_approx(float(inf.get(&"corrente")), 1.0), "lei è di nuovo al suo posto")
-	check(Audio.missaggio == null or not Audio.missaggio.ha_quadro(&"fonendoscopio"), "il mondo torna")
+	check(float((Audio._quadri.get(&"fonendoscopio", [0.0, 0.0]) as Array)[1]) == 0.0, "il mondo torna")
 	check(GameState.morti_totali == cerotti, "i cerotti contati non cambiano")
 	Input.action_press(&"interact")
 	await _secondi(0.1)
 	Input.action_release(&"interact")
 	await _secondi(0.8)
-	check(r.garza == null, "la garza si strappa")
 	print("5. Una volta sola")
 	check(tu.fatto and not tu._sedia.enabled and not tu._luce.visible, "il quadretto è spento, la sedia è una sedia")
 	var stato := tu.save_state()
