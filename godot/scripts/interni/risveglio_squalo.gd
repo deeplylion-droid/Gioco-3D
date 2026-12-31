@@ -28,8 +28,8 @@ signal finito
 
 const MODELLO := "res://assets/models/mascotte/mostro_squalo_A2.glb"
 const TEMPI := "res://assets/models/mascotte/mostro_squalo_A2.json"
-## I denti in più (file di squalo dietro quelli del modello): avorio sporco, le file dentro in ombra.
-const SHADER_DENTI := preload("res://shaders/creature/denti_squalo.gdshader")
+## La pelle, la bocca, i denti e gli occhi: le texture del modello, con la luce che non passa attraverso la testa.
+const MATERIALI := preload("res://scripts/creature/materiali_squalo.gd")
 ## Dove stanno le luci del corridoio che si spengono nel buio (spazio di questo nodo: x di lato, z verso il giocatore;
 ## la porta è verso -z): dalla porta a 6 m dietro il giocatore, dove la lampada 02 illumina ancora.
 const CORRIDOIO := AABB(Vector3(-1.8, -0.5, -7.2), Vector3(3.6, 4.0, 13.4))
@@ -163,6 +163,8 @@ func in_corso() -> bool:
 	return _attivo
 
 
+var _materiali := MATERIALI.new()
+
 const BAVA := preload("res://scripts/interni/bava_squalo.gd")
 var _bava: Node
 var _bava_staccata := 0
@@ -179,15 +181,8 @@ func _crea_squalo() -> void:
 		_scheletro = s as Skeleton3D
 	for nome in ["bocca", "mento_punta", "testa", "spina", "radice", "collo", "petto", "mano.L", "mano.R", "coda2", "occhio.L", "occhio.R"]:
 		_ossa[nome] = _scheletro.find_bone(nome) if _scheletro else -1
-	# (31 dicembre) gengiva, lingua e interno della bocca hanno le loro texture nel modello; ai denti resta lo smalto di sempre
-	var mat_denti := ShaderMaterial.new()
-	mat_denti.shader = SHADER_DENTI
-	for mi in squalo.find_children("*", "MeshInstance3D", true, false):
-		var m := (mi as MeshInstance3D).mesh
-		for i in m.get_surface_count():
-			var sm := m.surface_get_material(i)
-			if sm and sm.resource_name.begins_with("denti"):
-				(mi as MeshInstance3D).set_surface_override_material(i, mat_denti)
+	_materiali.veste(squalo)
+	_materiali.aggiorna(BUIO)
 	# la bava: fili tra le labbra e gocce dal mento (si spegne quando si gira)
 	if _scheletro:
 		_bava = BAVA.new()
@@ -414,6 +409,7 @@ func _process(delta: float) -> void:
 		_anim.advance(delta)
 	_suoni_e_porta(R, E, porta_t)
 	_luci_del_buio()
+	_materiali.aggiorna(_luce)
 	if _bava:
 		_bava.set(&"attivo", _t < G)
 		var stacchi: Array = tempi.get("bava", [])

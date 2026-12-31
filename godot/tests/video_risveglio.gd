@@ -1,16 +1,17 @@
 extends Node
 ## La scena dello squalo dagli occhi del giocatore, fotogramma per fotogramma, col motore vero: ogni fotogramma del video è un'immagine, e il
 ## video si monta dopo. Un tratto per volta (da, a), così sulle macchine di GitHub tanti tratti vanno insieme. Il posto, l'aria e il giocatore
-## sono quelli di scatti_inizio.gd. I fotogrammi che non servono non si disegnano: la scena arriva al punto giusto in un attimo.
-## Uso: ... --fixed-fps 60 --resolution 1280x720 --script res://tests/run.gd -- res://tests/video_risveglio.gd <cartella> [da=0] [a=17.4] [fps=30] [preset=alto] [scalda=8]
+## sono quelli di scatti_inizio.gd. Ogni fotogramma del motore vale un fotogramma del video (il tempo del gioco va a passi di 1/fps); fino al
+## tratto che serve la scena avanza a mano, senza fotogrammi.
+## Uso: ... --fixed-fps 60 --resolution 1280x720 --script res://tests/run.gd -- res://tests/video_risveglio.gd <cartella> [da=0] [a=17.4] [fps=30] [preset=alto] [scalda=10]
 ## I file: f_<numero del fotogramma, dall'inizio della scena>.jpg
-## Il suono: lo stesso test con suono=1 e, prima di --script, --resolution 64x36 --write-movie <file>.avi: non disegna niente, il motore scrive
-## la traccia dell'intera corsa, e qui si stampa a quale secondo comincia la scena. Poi: ffmpeg -ss <secondo> -i <file>.avi -vn suono.wav
+## Il suono si prende a parte (tests/suono_risveglio.gd).
 
 const POSTO := Vector3(-9.7, 0.0, 40.9)
 
 var o := {}
 var p: Player
+static var _spegni := Thread.new()
 
 
 func _ready() -> void:
@@ -43,6 +44,11 @@ func _run() -> void:
 	radice.add_child(p)
 	p.get_node(^"HUD").visible = false
 	p.water_pack.set_equipped(false, false)
+	# (la mano e il corpo del giocatore non si vedono)
+	var corpo := p.get_node_or_null(^"Head/Camera3D/Corpo") as Node3D
+	if corpo:
+		corpo.process_mode = Node.PROCESS_MODE_DISABLED
+		corpo.visible = false
 	var n := (load("res://scenes/interni/interni.tscn") as PackedScene).instantiate() as Node3D
 	n.position = POSTO
 	n.set(&"giocatore_proprio", false)
@@ -56,32 +62,39 @@ func _run() -> void:
 	n.call(&"fai_risveglio", p, true)
 	var s := n.get_node(^"Gioco/RisveglioSqualo")
 	var fps := int(o.get("fps", "30"))
-	var passo := roundi(60.0 / fps)
-	var da := float(o.get("da", "0"))
-	var a_ := float(o.get("a", "17.4"))
-	var scalda := int(o.get("scalda", "8"))
-	var suono: bool = o.get("suono", "0") == "1"
-	var t := 0.0
-	var k := 0
-	var fatti := 0
+	var primo := roundi(float(o.get("da", "0")) * fps)
+	var ultimo := roundi(float(o.get("a", "17.4")) * fps)
 	var inizio := Time.get_ticks_msec()
-	var comincia := -1
-	while t < a_ - 0.001:
-		await get_tree().process_frame          # (fra un attimo tutto avanza di un sessantesimo, poi si disegna)
-		if not bool(s.call(&"in_attesa")):
-			k += 1
-			if comincia < 0:
-				comincia = Engine.get_process_frames()
-		var f := k / passo
-		var serve := not suono and k % passo == 0 and f >= roundi(da * fps) - scalda
-		RenderingServer.render_loop_enabled = serve
-		if serve:
-			await RenderingServer.frame_post_draw
-			if f >= roundi(da * fps):
-				get_viewport().get_texture().get_image().save_jpg(cartella.path_join("f_%04d.jpg" % f), 0.9)
-				fatti += 1
-				if fatti % 10 == 0:
-					printerr("fotogramma %d, scena %.3f s, %.1f s a fotogramma" % [f, float(s.get(&"_t")), (Time.get_ticks_msec() - inizio) / 1000.0 / fatti])
-		t = k / 60.0
-	print("VIDEO RISVEGLIO: %d fotogrammi in %s; la scena comincia a %.4f s dall'avvio" % [fatti, cartella, comincia / 60.0])
-	get_tree().quit()
+	_avanza(s, maxi(primo - int(o.get("scalda", "10")), 1) / float(fps))
+	Engine.time_scale = 60.0 / fps
+	RenderingServer.render_loop_enabled = true
+	printerr("al tratto in %.0f s" % ((Time.get_ticks_msec() - inizio) / 1000.0))
+	inizio = Time.get_ticks_msec()
+	var fatti := 0
+	var disegnati := 0
+	while bool(s.call(&"in_corso")):
+		await RenderingServer.frame_post_draw
+		disegnati += 1
+		var f := roundi(float(s.get(&"_t")) * fps)
+		if f >= ultimo:
+			break
+		if f >= primo:
+			get_viewport().get_texture().get_image().save_jpg(cartella.path_join("f_%04d.jpg" % f), 0.94)
+			fatti += 1
+			if fatti % 10 == 0:
+				printerr("fotogramma %d, %.1f s a fotogramma" % [f, (Time.get_ticks_msec() - inizio) / 1000.0 / disegnati])
+	print("VIDEO RISVEGLIO: %d fotogrammi in %s, %.1f s a fotogramma" % [fatti, cartella, (Time.get_ticks_msec() - inizio) / 1000.0 / maxi(disegnati, 1)])
+	# (sulle macchine di GitHub Godot a volte non esce più, coi caricamenti appena finiti: dopo un minuto e mezzo si spegne da fuori)
+	_spegni.start(func() -> void:
+		OS.delay_msec(90000)
+		OS.kill(OS.get_process_id()))
+	Game.esci()
+
+
+## La scena e quello che c'è sotto (l'atmosfera, la bava, le luci) vanno avanti a passi di un sessantesimo fino al secondo dato, senza fotogrammi: sul renderer
+## software ognuno costa un secondo e mezzo anche se non si disegna.
+func _avanza(s: Node, fino: float) -> void:
+	while bool(s.call(&"in_attesa")) or bool(s.call(&"in_corso")) and float(s.get(&"_t")) < fino - 0.5 / 60.0:
+		for n in [s] + s.find_children("*", "", true, false) + [s.get(&"luci")]:
+			if is_instance_valid(n) and n.get_script() and n.is_processing() and n.has_method(&"_process"):
+				n.call(&"_process", 1.0 / 60.0)
