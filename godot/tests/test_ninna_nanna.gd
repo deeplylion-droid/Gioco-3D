@@ -81,6 +81,15 @@ func _run() -> void:
 	var l := (fl.get_node(^"Uscita") as TrattoFiume).lunghezza()
 	check(l > 48.0 and l < 58.0, "il ramo d'uscita è lungo %.1f m" % l)
 
+	# (prima si accendeva salendo, davanti agli occhi, e i due angoli sporgevano di undici centimetri sull'acqua)
+	var largo := 0.0
+	var basso := INF
+	for v: Vector3 in ((nn._telo_mesh.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+		largo = maxf(largo, Vector2(v.x, v.z).length())
+		basso = minf(basso, v.y)
+	check(nn._telo.is_visible_in_tree() and nn._su == 0.0, "l'asciugamano sta sulla ciambella da prima che ci si salga")
+	check(largo < 0.63 and basso > 0.13, "steso sulla gomma: non sporge (%.2f m dal centro) e non tocca l'acqua (%.2f m)" % [largo, basso])
+
 	print("1. Fermo")
 	await _entra()
 	check(casa.galleria._forza < 0.01, "prima di entrare le stelle sono spente")
@@ -117,6 +126,7 @@ func _run() -> void:
 	await _passi(150)
 	check(casa.acqua.calma < 0.05 and not p.seduto, "l'acqua corre di nuovo e si è in piedi")
 	check(p.water_pack.view_model.visible and p.get_node_or_null(^"LanciaRiposta") == null, "con la lancia in mano")
+	check(nn._su == 0.0 and nn._telo.is_visible_in_tree(), "l'asciugamano è tornato sul bordo della ciambella")
 	var q := casa.to_local(p.global_position)
 	check(p.is_on_floor() and absf(q.y) < 0.1 and q.z < 2.4, "sulla banchina, davanti alla porta (%s)" % str(q.snappedf(0.1)))
 

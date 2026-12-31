@@ -3132,6 +3132,9 @@ func _galleria(o: Dictionary) -> void:
 	var u0 := muro                                  # il muro del tunnel (dentro)
 	var u1 := muro + spessore                       # il retro del muro
 	var u2 := u1 + GALLERIA_LARGA                   # il muro esterno della galleria
+	# la faccia che si vede fra le bocche sta due centimetri avanti (la collisione no): sul retro del muro c'è già il guscio nero del tunnel, e
+	# nella curva, spezzato in altri punti, usciva davanti al mosaico a righe nere, una coppia ogni metro (collaudo del 31 dicembre)
+	var u1v := u1 + 0.02
 	var y0 := piano
 	var y1 := piano + GALLERIA_ALTA
 	# i pezzi ogni 0,5 m, spezzati anche dove le bocche finiscono e dove cominciano gli smussi: il muro fra le bocche
@@ -3165,7 +3168,8 @@ func _galleria(o: Dictionary) -> void:
 		# fa questa faccia)
 		var m := (s + t) * 0.5
 		if m > bocca_a + GALLERIA_SMUSSO and m < bocca_b - GALLERIA_SMUSSO:
-			pezzi.append([[_al(pa, ra, Vector2(u1, y0)), _al(pb, rb, Vector2(u1, y0)), _al(pb, rb, Vector2(u1, y1)), _al(pa, ra, Vector2(u1, y1))], "mosaico", ra])
+			pezzi.append([[_al(pa, ra, Vector2(u1, y0)), _al(pb, rb, Vector2(u1, y0)), _al(pb, rb, Vector2(u1, y1)), _al(pa, ra, Vector2(u1, y1))], "mosaico", ra,
+					[_al(pa, ra, Vector2(u1v, y0)), _al(pb, rb, Vector2(u1v, y0)), _al(pb, rb, Vector2(u1v, y1)), _al(pa, ra, Vector2(u1v, y1))]])
 		for i_pz in pezzi.size():
 			var pz: Array = pezzi[i_pz]
 			_facce_quad(facce, pz[0])
@@ -3180,7 +3184,7 @@ func _galleria(o: Dictionary) -> void:
 					_quad(st["graniglia"], [_al(pa, ra, Vector2(u2, y0 + ys[k])), _al(pb, rb, Vector2(u2, y0 + ys[k])),
 							_al(pb, rb, Vector2(u2 + 0.16, y0 + ys[k])), _al(pa, ra, Vector2(u2 + 0.16, y0 + ys[k]))], Vector3.UP if k == 1 else Vector3.DOWN)
 				continue
-			_quad(st[pz[1]], pz[0], pz[2])
+			_quad(st[pz[1]], pz[3] if pz.size() > 3 else pz[0], pz[2])
 		if st.has("guscio"):
 			# la galleria vista da fuori: il tetto e il muro esterno (con la sua fessura)
 			var yt := y1 + 0.16
@@ -3210,7 +3214,7 @@ func _galleria(o: Dictionary) -> void:
 		var pm := punto(sm)
 		var rm := destra(sm) * lato
 		var qs := [_al(p, r, Vector2(u1 - GALLERIA_SMUSSO, y0)), _al(pm, rm, Vector2(u1, y0)), _al(pm, rm, Vector2(u1, y1)), _al(p, r, Vector2(u1 - GALLERIA_SMUSSO, y1))]
-		_quad(st["mosaico"], qs, (verso + r).normalized())
+		_quad(st["mosaico"], [qs[0], _al(pm, rm, Vector2(u1v, y0)), _al(pm, rm, Vector2(u1v, y1)), qs[3]], (verso + r).normalized())
 		_facce_quad(facce, qs)
 	for k in st:
 		var mi := MeshInstance3D.new()
