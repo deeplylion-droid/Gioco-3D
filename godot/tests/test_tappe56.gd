@@ -86,9 +86,7 @@ func _run() -> void:
 	check(doppione == null or not doppione.visible, "il coperchio doppione in cima al pozzo è nascosto")
 	check(porta_sala != null, "c'è il portello della sala")
 
-	# Lo zaino: quello dello stanzino (con gli interni), dentro il regalo da scartare, o della rastrelliera.
-	for r in level.find_children("*", "RegaloZaino", true, false):
-		(r as RegaloZaino).scarta(true)
+	# Lo zaino: quello dello stanzino (con gli interni) o della rastrelliera.
 	var picks := level.find_children("*", "PackPickup", true, false)
 	if picks.size() > 0:
 		(picks[0] as PackPickup).interact(p)

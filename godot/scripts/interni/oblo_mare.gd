@@ -19,6 +19,15 @@ var vetro: ShaderMaterial
 var fari: Array[SpotLight3D] = []
 ## Per gli scatti: se non è NAN, il livello è fermo.
 var livello_fermo := NAN
+## Quanto entra il mare (0-1): la usa la scena dello squalo (il buio e i lampi, risveglio_squalo.gd); di serie 1.
+var fattore := 1.0:
+	set(v):
+		if vetro:
+			if _luce_vetro < 0.0:
+				_luce_vetro = float(vetro.get_shader_parameter(&"luce"))
+			vetro.set_shader_parameter(&"luce", _luce_vetro * v)
+		fattore = v
+var _luce_vetro := -1.0
 var _immersioni := 0
 var _sotto := false
 var _nastro := 0.0
@@ -77,4 +86,4 @@ func _process(delta: float) -> void:
 		vetro.set_shader_parameter(&"nastro", _nastro)
 	for f in fari:
 		f.light_color = BLU.lerp(VERDE, k)
-		f.light_energy = energia * lerpf(1.0, 0.36, k) * (1.0 + lampo * 2.2)
+		f.light_energy = energia * lerpf(1.0, 0.36, k) * (1.0 + lampo * 2.2) * fattore

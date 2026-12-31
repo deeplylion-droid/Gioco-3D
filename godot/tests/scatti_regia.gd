@@ -1,6 +1,6 @@
 extends Node
 ## Scatti della regia dagli occhi del giocatore, con la sala a pezzi (parti_sala.gd: la sala intera non sta in memoria).
-## ... scatti_regia.gd <cartella> <quale[,quale]>     quali: orme, girata, orso
+## ... scatti_regia.gd <cartella> <quale[,quale]>     quali: girata, orso
 ## Sotto il render.lock, con almeno 13,5 GB liberi.
 
 ## Dove sta il nodo Tecnici nella sala.
@@ -81,41 +81,6 @@ func _posa(dove: Vector3, guarda: Vector3) -> void:
 	g.look_at_point(guarda)
 	g.set_physics_process(false)
 	ps.accendi(dove, guarda)
-
-
-func _orme() -> void:
-	var r: Node3D = await _carica(["Interni"], 9.0)
-	(r.get_node(^"Interni") as Node3D).set(&"giocatore_proprio", false)
-	var c := r.get_node(^"Regia/Colpo1Orme") as ColpoOrme
-	for d in c._mie + c._sue:
-		(d as Decal).set_meta(&"x", 1)
-	c.scena_di_prova(g)
-	g.set_physics_process(false)
-	c.prova()
-	# il corridoio dopo il tornello, dove si vedono tutte
-	for k in 8:
-		g.global_position = Vector3(0.05 * (k % 2), 0.0, 24.0 - k * 0.36)
-		g.velocity = Vector3(0, 0, -1.5)
-		c._bagnate = 1.0
-		c._passo(&"", true, 1.0)
-	g.velocity = Vector3.ZERO
-	c.in_corso = false
-	ps.accendi(g.global_position, g.global_position + Vector3(0, 0, 3))
-	g.set_look(PI, deg_to_rad(-40.0))
-	await _scatta("orme_1_prima", 14)
-	for i in c._mie.size():
-		if c._mie[i].visible:
-			c._la_sua(i)
-	c._dietro(g)
-	for d in c._pari:
-		d.global_position += Vector3(0, 0, 1.24)      # (ci si è già voltati: i talloni erano dall'altra parte)
-	await _scatta("orme_2_dopo", 8)
-	var corpo := Corpo.di(g)
-	if corpo:
-		corpo.visible = false
-	g.water_pack.view_model.visible = false
-	g.set_look(PI, deg_to_rad(-52.0))
-	await _scatta("orme_3_senza_lancia", 8)
 
 
 func _girata() -> void:
