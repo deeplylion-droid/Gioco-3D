@@ -112,7 +112,7 @@ func _run() -> void:
 				ap.speed_scale = 1.0
 		foglio.save_jpg(cartella.path_join("lei_%s.jpg" % lib), 0.9)
 	print("LEI: finito")
-	get_tree().quit()
+	Game.esci()
 
 
 static func _avanti(sk: Skeleton3D) -> Vector3:

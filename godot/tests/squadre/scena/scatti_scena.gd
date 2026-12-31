@@ -70,7 +70,7 @@ func _run() -> void:
 	if o.get("vicino", "0") == "1":
 		await _vicini(nome)
 		print("SCENA: finito")
-		get_tree().quit()
+		Game.esci()
 		return
 	var tutte: Dictionary = call(&"_viste_" + nome)
 	var chieste := String(o.get("viste", "")).split(",", false)
@@ -82,7 +82,7 @@ func _run() -> void:
 	if o.get("vicino", "0") == "anche":
 		await _vicini(nome)
 	print("SCENA: finito")
-	get_tree().quit()
+	Game.esci()
 
 
 ## Da vicino: [nodo (o un punto del mondo), da che parte si guarda, a che distanza]. La luce in mano è della prova: deve far vedere gli stacchi.
