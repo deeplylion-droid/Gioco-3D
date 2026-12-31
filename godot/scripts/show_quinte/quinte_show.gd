@@ -241,9 +241,7 @@ func _physics_process(delta: float) -> void:
 		if teatro.visible != si:
 			for n: Node3D in [teatro, regola, recita, sipario, dietro, sedia]:
 				n.visible = si
-		# (la foresta dei costumi sta dietro un muro finché non si arriva ai costumi del camerino: né disegnata né nelle ombre)
-		var q := p.global_position
-		si = q.z > 43.2 or q.x < -40.5
+		si = si_vede_la_foresta(p.global_position)
 		for k in 2:
 			var c := camerini.get_node("Costumi%d" % k) as Node3D
 			if c.visible != si:
@@ -265,6 +263,18 @@ func _physics_process(delta: float) -> void:
 	_in_platea += delta
 	if _vicino_sedia > 2.0 or _in_platea > 45.0 or l.z < 3.2:
 		_comincia_recita()
+
+
+## La foresta dei costumi sta dietro un muro: chi sta in [param q] la vede solo attraverso il suo vano, e dove non si vede non si disegna e non fa
+## ombra. (Si accendeva passata la soglia del camerino: dal corridoio la stanza sembrava vuota, e i costumi comparivano davanti agli occhi)
+static func si_vede_la_foresta(q: Vector3) -> bool:
+	if q.z > 43.2 or q.x < -40.5:
+		return true
+	if q.x > -32.0:
+		return false
+	# sul filo dello stipite ovest del vano, fino alla fila in fondo (z 47,08): il primo abito a est arriva a x -33,75
+	var stipite := CameriniShow.VANO_X - 0.575
+	return q.x + (stipite - q.x) * (47.08 - q.z) / (44.6 - q.z) < -33.6
 
 
 ## I riflessi del teatro: una sonda interna, se no nell'ottone e nell'acqua ci sarebbe il cielo della sala.
