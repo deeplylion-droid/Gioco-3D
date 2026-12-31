@@ -422,8 +422,10 @@ func _sala_leggera(al_buio: bool) -> void:
 		lei.process_mode = Node.PROCESS_MODE_DISABLED
 		(_parti.get(&"sempre") as Array).append(lei)
 		lei.visible = false
+	var spegne := LuciRisveglio.new()      # (al blackout spegne tutto tranne le rosse: nella sala intera è fra i suoi nodi)
+	livello.add_child(spegne)
 	_camera()
-	await _fotogrammi(150)
+	await _fotogrammi(240)
 
 
 ## La stanza da sola, con l'ambiente della sala e il giocatore vero, fermo (come scatti_veri.gd).
