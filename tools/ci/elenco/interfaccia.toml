@@ -17,3 +17,7 @@ file = "test_ritorno_impostazioni.gd"
 [[test]]
 nome = "I salvataggi veri della 0.6.1 e della 0.8 si riaprono da «Continua»"
 file = "test_salvataggi_vecchi.gd"
+
+[[test]]
+nome = "test_pool_sala.gd"
+file = "test_pool_sala.gd"
