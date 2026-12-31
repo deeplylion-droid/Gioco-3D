@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Dalla partenza F9 «Tunnel»
+  ok    F9 Tunnel: il finale passa da tutte le fasi ["schianto", "stacca", "silenzio", "girata", "foglio", "girotondo", "giu", "barca", "foto", "culla", "quiete", "mani", "tocchi", "flash", "nero", "fine"]
+  ok    F9 Tunnel: i bambini compaiono e la demo finisce
+  ok    F9 Tunnel: il tempo della partita è fermo
+2. Una seconda volta nella stessa sessione, dopo una morte nell'ultimo tratto
+  ok    si riparte dall'ultimo checkpoint del tunnel (SalaSottomarino/Checkpoint_535)
+  ok    dopo una morte nell'ultimo tratto: il finale passa da tutte le fasi ["schianto", "stacca", "silenzio", "girata", "foglio", "girotondo", "giu", "barca", "foto", "culla", "quiete", "mani", "tocchi", "flash", "nero", "fine"]
+  ok    dopo una morte nell'ultimo tratto: i bambini compaiono e la demo finisce
+  ok    dopo una morte nell'ultimo tratto: il tempo della partita è fermo
+3. Continua dal titolo dopo l'ultimo checkpoint
+  ok    nel titolo c'è Continua
+  ok    con Continua: il finale passa da tutte le fasi ["schianto", "stacca", "silenzio", "girata", "foglio", "girotondo", "giu", "barca", "foto", "culla", "quiete", "mani", "tocchi", "flash", "nero", "fine"]
+  ok    con Continua: i bambini compaiono e la demo finisce
+  ok    con Continua: il tempo della partita è fermo
+RISULTATO: 11 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1014 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

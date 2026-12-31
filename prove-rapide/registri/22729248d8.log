@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+da (17.4, -2.4, 25.2)
+  ok  seduto dopo 8.8 s dalla caduta del sole
+  ok  nessuno muore
+  ok  nel gorgo la vista gira al piu' a 56 gradi al secondo, e gira
+  ok  il suo occhio non esce mai dal viso (al piu' 16 gradi, a 13.3 s)
+  ok  i polsi non si piegano mai oltre i 45 gradi (al piu' 42, L a 19.95 s)
+  ok  le braccia non si incrociano (gomito a 0.51 m dalla sua parte)
+  ok  gli avambracci passano sopra la gomma (2 cm, L a 17.58 s, tratto 9, (-0.67, 0.91, 0.91))
+  ok  il gommone non fa scatti (al piu' 0.13 m a fotogramma, scende a 4.8 m/s, a 24.1 s; scivolo 14.5 m)
+  ok  le sue mani restano a 0.79 m dagli occhi
+  ok  il petto resta al pelo (quota -2.10, il pelo a -2,6)
+  ok  al clic le punte delle dita sono sulle fibbie (0.06 e 0.06 m)
+  ok  in cima si puo' slacciare
+  ok  un clic non basta
+  ok  due clic: libero
+  ok  in piedi sulla terrazza ((4.2, 3.6, -9.2))
+  ok  cammina fino a (4.0, 3.6, -7.2)
+  ok  cammina fino a (0.9, 3.6, -7.08)
+  ok  qualcuno tira su il sole
+da (31.0, -1.7, 24.2)
+  ok  seduto dopo 6.8 s dalla caduta del sole
+  ok  nessuno muore
+da (22.4, -2.5, 27.6)
+  ok  seduto dopo 8.5 s dalla caduta del sole
+  ok  nessuno muore
+TEST rapide giro: 22 ok, 0 KO
+WARNING: 974 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

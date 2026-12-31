@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  la partita nuova parte da zero
+== il tempo di gioco
+  ok  senza il giocatore (titolo, caricamenti) il tempo non conta
+  ok  col giocatore nel livello conta (2.00 s in 2 s)
+  ok  in pausa no
+== le morti, l'istantanea e il disco
+  ok  l'istantanea del checkpoint ha i contatori
+  ok  una morte: 1
+  ok  alla morte i contatori vanno su disco, anche senza un checkpoint dopo
+  ok  dopo la morte restano (tempo 2.4 s, morti 1)
+== Continua e partita nuova
+  ok  tornando al titolo (partita nuova) si azzerano
+  ok  Continua li ritrova (tempo 2.2 s, morti 1)
+  ok  dalla fine del capitolo il tempo è fermo
+  ok  il tempo come si legge (1:05, 1:02:05)
+== il riepilogo
+  ok  in italiano: ["Polaroid trovate: 0 su 16", "Tempo: 12:34", "Morti: 3"]
+  ok  in inglese: ["Polaroids found: 0 of 16", "Time: 12:34", "Deaths: 3"]
+  ok  un tasto prima di 4 s non lo chiude
+  ok  da solo dopo 25 s torna al titolo
+  ok  ed è il titolo (res://scenes/ui/menu_principale.tscn)
+  ok  nel titolo i contatori in memoria sono azzerati
+  ok  tornando al titolo i contatori sono andati su disco (3.0)
+  ok  e Continua li ritrova (morti 3, tempo 13:17)
+  (salvataggio valido per Continua: true)
+RISULTATO: 20 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1047 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

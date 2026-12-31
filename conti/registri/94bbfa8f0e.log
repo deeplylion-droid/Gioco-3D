@@ -1,0 +1,19 @@
+  bene  pulito {}
+  bene  picco {'picco': -0.097}
+  bene  coda {'coda': -8.587}
+  bene  cc {'cc': 0.01, 'coda': -29.811}
+  bene  giunta {'giunta': 260.213}
+  bene  sigla chiusa {'coda': -32.309, 'settima': 1.0}
+  bene  sigla chiusa, lenta e due ottave sotto {'settima': 1.0}
+  bene  sigla chiusa, tre semitoni e mezzo sopra {'coda': -39.171, 'settima': 1.0}
+  bene  sigla chiusa, cantata da lei {'settima': 1.0}
+  bene  cantata da lei, mezzo tono sopra {}
+  bene  sei note {'coda': -32.053}
+  bene  la sua, mezzo tono sopra {'coda': -32.455}
+1074 file, 0 rossi, 2 ammessi col motivo
+1764000 campioni come la pioggia: True
+  bene  pioggia +0 dB: si sente il 0.0% del tempo
+  bene  pioggia -12 dB: si sente il 54.1% del tempo
+  bene  pioggia -18 dB: si sente il 87.0% del tempo
+        con +0 dB di margine, a pioggia piena: 0.0%
+        con +3 dB di margine, a pioggia piena: 1.7%

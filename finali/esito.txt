@@ -1,0 +1,1 @@
+finali: esce 137 in 325 s, 8.6 GB, 4 immagini, 0 errori di script

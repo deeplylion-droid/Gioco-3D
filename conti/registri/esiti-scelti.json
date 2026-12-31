@@ -1,0 +1,92 @@
+[
+ {
+  "nome": "L'officina dei suoni (picco, coda, giunta dei cicli, continua, famiglie, altezze, la settima nota che non deve suonare; eccezioni in assets_src/audio/controllo_ammessi.json)",
+  "id": "94bbfa8f0e",
+  "da": "tools/ci/elenco/audio.toml",
+  "secondi": 55.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del finale nel gioco vero (F9 Tunnel, dopo una morte nell'ultimo tratto, con Continua, una seconda volta)",
+  "id": "e237e73e24",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 363.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della stanza delle pozze colorate sulla strada vera (dalla partenza F9 del fiume, Continua a metà e da risolto, su per la scala di servizio fino a C3)",
+  "id": "d8aeb85300",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 25.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle ripartenze dal primo checkpoint del tunnel (F9 Tunnel, due morti, Continua; niente fotogrammi sopra 150 ms a schermo chiaro, stampati i tre più lunghi, lei al timer di 2 s, le forme tenute uguali a quelle da capo)",
+  "id": "f8fb55fe95",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 57.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I contatori della partita e il riepilogo di fine capitolo (tempo, morti, Polaroid; morte, Continua, partita nuova, ritorno al titolo)",
+  "id": "2ab760a959",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 5.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 107.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Continua dopo un crash vero (un processo raggiunge un checkpoint e si uccide, uno nuovo continua da lì)",
+  "id": "d85d05325c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 17.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I salvataggi veri della 0.6.1 e della 0.8 si riaprono da «Continua»",
+  "id": "c1ee58c8e0",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 41.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti",
+  "id": "0ed2fa1f71",
+  "da": "godot/tests/squadre/tecnica/test_conti.gd",
+  "secondi": 12.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_stazione.gd",
+  "id": "fc2dbbc62f",
+  "da": "godot/tests/squadre/tunnel/test_stazione.gd",
+  "secondi": 14.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
