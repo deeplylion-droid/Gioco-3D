@@ -27,11 +27,15 @@ const CORPO_Y := 2.11
 const MURO := -2.590
 ## Quanto dura il passaggio dal rosso alla luce del corridoio (s).
 const PASSAGGIO := 3.5
+## La nebbia di sempre degli interni (ambiente_interni.tres): quella della scena all'inizio è quindici volte più densa.
+const NEBBIA := 0.02
 
+var atmosfera: AtmosferaSqualo     # quanta nebbia della scena c'è ancora (RisveglioSqualo)
 var _interni: Node3D
 var _rosse: Array[Node3D] = []
 var _vetri: Array = []       # [il materiale del vetro, la sua emissione da acceso]
 var _spente: Array = []      # le lampade del corridoio nuovo: [nodo, era visibile]
+var _fasci: Array = []       # le loro luci: [luce, quanto accende la nebbia di suo]
 var _porta: Light3D
 var _porta_piena := 0.0
 var _neon: Array = []        # [il neon, le sue energie, le sue emissioni, la sua modalità]
@@ -107,10 +111,14 @@ func accendi() -> void:
 			_spente.append([n, (n as Node3D).visible])
 			n.set(&"fattore", 0.0)
 			(n as Node3D).visible = false
+			for l in [n] + n.find_children("*", "Light3D", true, false):
+				if l is Light3D:
+					_fasci.append([l, (l as Light3D).light_volumetric_fog_energy])
 	_porta = _interni.find_child("LuceDallaPorta", true, false) as Light3D
 	if _porta:
 		_porta_piena = _porta.light_energy
 		_porta.visible = false
+		_fasci.append([_porta, _porta.light_volumetric_fog_energy])
 	_aria = _interni.find_child("AriaCorridoio", true, false) as Node3D
 	if _aria:
 		_aria.visible = false
@@ -172,10 +180,15 @@ func in_passaggio() -> bool:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _t >= PASSAGGIO:
+	if _t >= PASSAGGIO and _densa() <= 0.0:
 		basta()
 	else:
 		_aggiorna()
+
+
+## Quanto è densa ancora la nebbia della scena.
+func _densa() -> float:
+	return (atmosfera.nebbia.material as FogMaterial).density if is_instance_valid(atmosfera) and atmosfera.nebbia.visible else 0.0
 
 
 func _aggiorna() -> void:
@@ -185,6 +198,7 @@ func _aggiorna() -> void:
 	for r in _rosse:
 		if is_instance_valid(r):
 			r.set(&"fattore", rosso)
+			r.visible = k < 1.0
 	for v in _vetri:
 		(v[0] as BaseMaterial3D).emission_energy_multiplier = float(v[1]) * rosso
 	if _t < 0.0:
@@ -194,6 +208,12 @@ func _aggiorna() -> void:
 			s[0].set(&"fattore", k)
 	if is_instance_valid(_porta):
 		_porta.light_energy = _porta_piena * k
+	# (nella nebbia della scena, finché non si dirada, il fascio dell'oblò sarebbe una nuvola accesa proprio dove lui è sparito: accende la
+	# nebbia quanto la accende di solito)
+	var aria := k * NEBBIA / (NEBBIA + _densa())
+	for f in _fasci:
+		if is_instance_valid(f[0]):
+			(f[0] as Light3D).light_volumetric_fog_energy = float(f[1]) * aria
 	if _fumo and _denso > 0.0:
 		_fumo.set_shader_parameter(&"densita", _denso * k)
 	_neon_a(k)
@@ -227,6 +247,10 @@ func basta() -> void:
 			(s[0] as Node3D).visible = s[1]
 			s[0].set(&"fattore", 1.0)
 	_spente.clear()
+	for f in _fasci:
+		if is_instance_valid(f[0]):
+			(f[0] as Light3D).light_volumetric_fog_energy = f[1]
+	_fasci.clear()
 	if is_instance_valid(_porta):
 		_porta.visible = true
 		_porta.light_energy = _porta_piena

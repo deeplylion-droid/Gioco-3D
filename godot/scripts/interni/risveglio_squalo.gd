@@ -514,6 +514,7 @@ func _crea_luci() -> void:
 	if interni and is_inside_tree() and luci == null:
 		luci = LuciDiPrima.new()
 		luci.name = "LuciDiPrima"
+		luci.atmosfera = get_node_or_null(^"Atmosfera") as AtmosferaSqualo
 		interni.add_child(luci)
 		luci.prepara(interni)
 

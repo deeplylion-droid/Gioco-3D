@@ -554,6 +554,8 @@ func _scena_squalo(start: Marker3D) -> void:
 	var conchiglia := level.find_child("LuceConchiglia*", true, false)
 	var porta_fredda := level.find_child("LuceDallaPorta", true, false) as Light3D
 	var fredda_piena := float(s.luci.get(&"_porta_piena"))
+	var fascio := level.get_node(^"ObloMare/FaroOblo3") as Light3D
+	var nuvola := 0.0
 	var prima := []
 	var salto := 0.0
 	var secondi := 0.0
@@ -563,6 +565,7 @@ func _scena_squalo(start: Marker3D) -> void:
 		if not s.luci.in_passaggio():
 			break
 		var ora := [float(rosse[2].get(&"fattore")), float(conchiglia.get(&"fattore")), porta_fredda.light_energy / fredda_piena]
+		nuvola = maxf(nuvola, fascio.light_volumetric_fog_energy * maxf(float(s.luci.call(&"_densa")), 0.02))
 		for i in prima.size():
 			salto = maxf(salto, absf(float(ora[i]) - float(prima[i])))
 		if prima.is_empty():
@@ -571,6 +574,8 @@ func _scena_squalo(start: Marker3D) -> void:
 		prima = ora
 	salto = maxf(salto, maxf(float(prima[0]), 1.0 - float(prima[1])))
 	check(in_passaggio and salto < 0.02, "quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più %.1f%% in un fotogramma)" % (salto * 100.0))
+	check(nuvola <= 5.0 * 0.02 * 1.01 and is_equal_approx(fascio.light_volumetric_fog_energy, 5.0),
+		"nella nebbia della scena il fascio dell'oblò non fa una nuvola (al più %.2f, di solito 0,10), poi torna com'è" % nuvola)
 	check(level.find_children("RossaDiPrima*", "", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).is_empty(), "e le rosse di allora non ci sono più")
 	var lampade_ok := true
 	for le in lampade:

@@ -79,7 +79,7 @@ func _run() -> void:
 		await _scatta(cartella, "%03d_%s" % [roundi(quando * 10.0), t[quando]], s)
 	if o.get("dopo", "1") == "0":
 		print("SCATTI INIZIO: finito")
-		get_tree().quit()
+		_esci()
 		return
 	await _avanza(s, func() -> bool: return bool(s.call(&"in_corso")))
 	await _aspetta(3)
@@ -93,7 +93,14 @@ func _run() -> void:
 	await _aspetta(20)
 	await _scatta(cartella, "920_strada", s)
 	print("SCATTI INIZIO: finito")
-	get_tree().quit()
+	_esci()
+
+
+## A volte Godot si ferma per sempre mentre smonta il gioco (Game.esci): su GitHub la riga restava accesa un'ora. Le immagini ci sono già:
+## se dopo mezzo minuto è ancora vivo, lo si ferma da fuori.
+func _esci() -> void:
+	OS.create_process("sh", ["-c", "sleep 30; kill -9 %d" % OS.get_process_id()])
+	Game.esci(0)
 
 
 ## La scena e quello che c'è sotto (l'atmosfera, la bava, la luce, il contorno) vanno avanti finché serve.
