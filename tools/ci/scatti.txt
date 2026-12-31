@@ -1,2 +1,4 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52865033176
+# La polvere rifatta, nel faro della torre da due metri; e il fiume coi fari sott'acqua di adesso.
+torre || luce/bilancio.gd | {} zona=torre viste="25.4,2.0,-12.2,27.1,2.3,-10.5;29.0,2.6,-9.2,27.0,2.3,-10.6;26.2,1.4,-12.6,26.9,2.4,-10.7" varianti=com,polvere attesa=90 disegni=12
+fiume || luce/bilancio.gd | {} zona=fiume varianti=com
