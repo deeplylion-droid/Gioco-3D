@@ -102,10 +102,9 @@ func _run() -> void:
 	check(medusa != null and medusa.get_model_instance() != null, "la medusa è affacciata alla vasca")
 	var strappo := medusa.get_model_instance().find_child("Medusa_Strappo", true, false) as MeshInstance3D
 	var ap := medusa.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
-	# (la pelle viva di jilly-corpo: lo stesso controllo di test_menu)
-	var sm := strappo.get_surface_override_material(0) as ShaderMaterial if strappo else null
-	check(strappo != null and not strappo.visible and sm != null and sm.shader.resource_path.ends_with("medusa_bocca.gdshader"),
-			"lo strappo della fauce è nascosto, con la pelle viva della bocca")
+	var sm := strappo.get_surface_override_material(0) as BaseMaterial3D if strappo else null
+	check(strappo != null and not strappo.visible and sm != null and sm.vertex_color_use_as_albedo
+			and sm.albedo_color.is_equal_approx(Color(0.7, 0.76, 0.96)), "lo strappo della fauce è nascosto, con la tinta della pelle bagnata")
 	check(ap != null and ap.is_playing() and ap.current_animation == "affacciata", "con l'animazione affacciata in ciclo")
 	var eye := medusa.get_eye_position()
 	check(absf(eye.y - 1.63) < 0.1 and absf(eye.x) < 0.15 and eye.z > 11.5 and eye.z < 12.1, "l'occhio è sopra il bordo, all'altezza dei tuoi occhi (%s)" % eye)

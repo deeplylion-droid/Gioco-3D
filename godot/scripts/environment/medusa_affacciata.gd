@@ -80,15 +80,6 @@ func _dopo_rebuild() -> void:
 		ap.add_animation_library(&"inseguimento", load(ANIMAZIONI_INSEGUIMENTO) as AnimationLibrary)
 	if ap and animazioni_inseguimento and not ap.has_animation_library(&"gesti") and ResourceLoader.exists(GESTI):
 		ap.add_animation_library(&"gesti", load(GESTI) as AnimationLibrary)
-	# alla vasca i nastri si incrociano sul petto: la posa nuova al posto di quella del GLB
-	if ap and animazione == &"affacciata" and vivo and ResourceLoader.exists(GESTI):
-		var g := load(GESTI) as AnimationLibrary
-		if g.has_animation(&"affacciata"):
-			var base := ap.get_animation_library(&"").duplicate() as AnimationLibrary
-			base.remove_animation(&"affacciata")
-			base.add_animation(&"affacciata", g.get_animation(&"affacciata"))
-			ap.remove_animation_library(&"")
-			ap.add_animation_library(&"", base)
 	if ap and ap.has_animation(animazione):
 		ap.get_animation(animazione).loop_mode = Animation.LOOP_LINEAR
 		ap.play(animazione)
@@ -150,15 +141,10 @@ func _dopo_rebuild() -> void:
 			sk.add_child(_testa)
 			sk.move_child(_testa, _occhio.get_index())
 			_testa.target_node = _testa.get_path_to(_bersaglio)
-			var pm := PosaMinaccia.new()
-			pm.name = "PosaMinaccia"
-			sk.add_child(pm)
-			sk.move_child(pm, _testa.get_index() + 1)
-			pm.prepara(sk, _instance.find_child("AnimationPlayer", true, false) as AnimationPlayer, _testa)
 			pausa = PausaBambola.new()
 			pausa.name = "PausaBambola"
 			sk.add_child(pausa)
-			sk.move_child(pausa, pm.get_index() + 1)
+			sk.move_child(pausa, _testa.get_index() + 1)
 			pausa.prepara(sk, hash(name))
 			pausa.quanto = bambola
 		if volto == null:
@@ -242,24 +228,6 @@ func segui_con_la_testa(quanto := 1.0, secondi := 0.4) -> void:
 	_tw_testa.tween_property(_testa, "influence", clampf(quanto, 0.0, 1.0), maxf(secondi, 0.01))
 	if quanto <= 0.0:
 		_tw_testa.tween_callback(func(): _testa.active = false)
-
-
-## Le tre sagome della minaccia, una dopo l'altra: si allunga, si abbassa sul bordo come un ragno, sta ferma e poi scatta. Chi la fa
-## incombere chiede qui quale clip suonare al posto di [param nome] (le altre clip restano com'erano).
-const MINACCE: Array[StringName] = [&"inseguimento/incombe", &"inseguimento/incombe_ragno", &"inseguimento/incombe_ferma"]
-static var _minaccia := -1
-
-
-static func clip_da_suonare(ap: AnimationPlayer, nome: StringName) -> StringName:
-	if nome != MINACCE[0]:
-		return nome
-	# (quale, lo decide la sua mente; se non ha un motivo, la prossima in fila. Mai la stessa due volte)
-	var k := Lei.sagoma(ap)
-	if k < 0 or k == _minaccia:
-		k = (_minaccia + 1) % MINACCE.size()
-	_minaccia = k
-	var n := MINACCE[k]
-	return n if ap.has_animation(n) else nome
 
 
 ## Nella vasca la palpebra è bagnata come la pelle (se material_map non sceglie un altro "M_palpebre").
