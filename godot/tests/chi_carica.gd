@@ -2,7 +2,7 @@ extends "res://tests/misura_attesa.gd"
 ## Strumento: chi legge dei file sul thread principale (load) dal titolo alla sala, mentre i thread caricano. Ognuno di questi si può fermare
 ## per sempre: se il file, o uno di quelli che usa, lo sta leggendo un thread che a sua volta aspetta il principale, nessuno dei due va avanti
 ## (docs/tecnico/thread/LEGGIMI.md, sesta regola). Stampa la riga di codice che chiama e i file.
-## Uso: godot [--headless] --path godot --script res://tests/run.gd -- res://tests/chi_carica.gd [cartella] [preset] [--misura=320x180]
+## Uso: godot [--headless] --path godot --script res://tests/run.gd -- res://tests/chi_carica.gd [cartella] [preset] [--misura=320x180] [--solo-caricamento]
 
 
 class Spia extends ResourceFormatLoader:
@@ -43,6 +43,7 @@ class Spia extends ResourceFormatLoader:
 
 
 var _spia := Spia.new()
+var _finito := false
 
 
 func _ready() -> void:
@@ -55,6 +56,19 @@ func _ready() -> void:
 	super()
 
 
+## Con --solo-caricamento si smette quando la schermata di caricamento ha finito (col renderer software il resto dura mezz'ora).
+func _process(_delta: float) -> void:
+	var c := get_tree().current_scene
+	if _finito or c == null or c.scene_file_path != "res://scenes/ui/caricamento.tscn" or not OS.get_cmdline_user_args().has("--solo-caricamento"):
+		return
+	var a: Variant = c.get(&"_anticipo")
+	var r: Variant = c.get(&"_riscaldamento")
+	if is_instance_valid(a) and a.finito and is_instance_valid(r) and r.concluso:
+		_finito = true
+		_memoria("a schermata finita")
+		Game.esci(0)
+
+
 func _memoria(quando: String) -> void:
 	super(quando)
 	print("CARICA — fin qui, %s:" % quando)
@@ -63,3 +77,18 @@ func _memoria(quando: String) -> void:
 				" ".join((_spia.chi[k] as Array).slice(0, 40).map(func(p: String) -> String: return p.trim_prefix("res://")))])
 	_spia.chi = {}
 	_spia.durante = {}
+	if quando != "nel gioco":
+		return
+	# (chi non è ancora in memoria a gioco cominciato: se poi lo legge il principale, si compila lì)
+	var fuori := PackedStringArray()
+	_senza_memoria("res://scripts", fuori)
+	_senza_memoria("res://addons", fuori)
+	print("CARICA — script non ancora compilati a gioco cominciato: %d\n  %s" % [fuori.size(), "\n  ".join(fuori)])
+
+
+func _senza_memoria(dove: String, out: PackedStringArray) -> void:
+	for f in ResourceLoader.list_directory(dove):
+		if f.ends_with("/"):
+			_senza_memoria(dove.path_join(f), out)
+		elif f.ends_with(".gd") and not ResourceLoader.has_cached(dove.path_join(f)):
+			out.append(dove.path_join(f).trim_prefix("res://"))

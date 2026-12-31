@@ -46,7 +46,7 @@ func _run() -> void:
 		check(mm != null and mm.resource_name == "M_mani", "le mani nuove hanno il vinile della medusa")
 		var occhio := mod.find_child("Medusa_Occhio", true, false) as MeshInstance3D
 		var om := occhio.get_surface_override_material(0) as ShaderMaterial if occhio else null
-		check(om != null and om.shader.resource_path.ends_with("medusa_occhio_spot.gdshader"), "l'occhio usa lo shader con la venatura")
+		check(om != null and om.shader.resource_path.ends_with("medusa_occhio.gdshader"), "l'occhio usa lo shader con la venatura")
 		var strappo := mod.find_child("Medusa_Strappo", true, false) as MeshInstance3D
 		var sm := strappo.get_surface_override_material(0) as BaseMaterial3D if strappo else null
 		check(strappo != null and not strappo.visible and sm != null and sm.vertex_color_use_as_albedo
@@ -323,7 +323,7 @@ func _test_riserva_caricamento() -> void:
 	car.set(&"tempo_minimo", 999.0)   # resta nella schermata: qui non si entra nella scena
 	get_tree().root.add_child(car)
 	var t0 := Time.get_ticks_msec()
-	while ResourceLoader.load_threaded_get_status(LEGGERA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS \
+	while Game.stato_thread(LEGGERA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS \
 			and Time.get_ticks_msec() - t0 < 60000:
 		await get_tree().process_frame
 	ResourceLoader.load_threaded_get(LEGGERA)

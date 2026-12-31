@@ -399,6 +399,8 @@ func esci(codice := 0) -> void:
 		var f := 0
 		while Time.get_ticks_msec() - t0 < ATTESA_MASSIMA * 1000.0:
 			var in_corso := _compila.occupato()
+			if in_corso:
+				aspettati["gli script"] = true
 			for percorso in _caricamenti:
 				var stato := ResourceLoader.load_threaded_get_status(percorso)
 				if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:

@@ -3,8 +3,8 @@ extends Node3D
 ## La tempesta entra nella torre (torre_inseguimento.md, intervento 6). Al posto del soffitto c'è una lanterna di vetro e
 ## ferro grande come la stanza, col temporale dietro: il lampo della sala entra e le ombre dei tralicci spazzano i muri.
 ## Dai vetri rotti la pioggia cade nel vuoto in mezzo, trentaquattro metri, bianca in alto e rosa in fondo. Scendendo, tre
-## vetri cedono e ti passano accanto girando; dopo ognuno più pioggia e più vento. Una paperella scivola giù: conti,
-## uno, due, ciac, e sai quanto è profondo.
+## vetri cedono e ti passano accanto girando; dopo ognuno più pioggia e più vento. Una paperella ferma sull'orlo scivola giù:
+## conti, uno, due, ciac, e sai quanto è profondo.
 ## Figlia di SalaTorre ([member SalaTorre.lanterna]).
 
 signal vetro_cede(n: int)
@@ -22,6 +22,11 @@ const BASSO_PIOGGIA := -20.0
 ## A che quota del giocatore cedono i vetri.
 const CEDONO := [-5.4, -11.4, -17.2]
 const STRISCE := 2600
+## La paperella: ferma sul grigliato d'ingresso (che sta a -0,01), accanto alla ringhiera dell'orlo sud, a metà fra due sbarre (una ogni
+## 41 cm, lei è larga 22), col becco verso chi arriva. Poi scivola all'indietro oltre l'orlo e cade nella vasca di raccolta qui sotto.
+const PAPERA := Vector3(26.38, -0.01, -18.02)
+const ORLO := -17.76
+const PAPERA_ACQUA := -13.12
 ## I vetri già rotti (colonna, fila sulla falda): da lì entra l'acqua, sopra il vuoto.
 const ROTTI := [[3, 4], [4, 4], [4, 5], [3, 3], [1, 6], [6, 2]]
 ## Il ferro, i vetri, la pioggia e il rumore: SalaTorre.risorse() li chiede al thread prima dei passi.
@@ -39,13 +44,16 @@ var _m_pioggia: ShaderMaterial
 var _m_vetro: ShaderMaterial
 var _tempesta: Tempesta
 var _cadono: Array[Dictionary] = []
+var paperella: Node3D
 var _papera := false
+## Falso finché il giocatore non si è visto nella torre la prima volta (entrando, o ripartendo da metà discesa).
+var _visto := false
 var _loop: Node
 var _spruzzi: GPUParticles3D
 
 
 func passi() -> Array:
-	return [_togli_soffitto, _ferri, _vetri, _pioggia_crea, _spruzzi_crea, _spegni_fari]
+	return [_togli_soffitto, _ferri, _vetri, _pioggia_crea, _spruzzi_crea, _spegni_fari, _metti_paperella]
 
 
 ## Il soffitto di torre_A è una superficie sola: non si disegna e non fa ombra (la collisione resta).
@@ -292,12 +300,26 @@ func _guarda_il_giocatore(p: Player) -> void:
 	var q := torre.global_transform.affine_inverse() * p.global_position
 	if q.x < X.x or q.x > X.y or q.z < Z.x or q.z > Z.y or q.y > 6.0 or q.y < -24.0:
 		return
+	if not _visto:
+		_visto = true
+		_riparte_da(q.y)
 	if not _papera and q.x > 24.0 and q.y > -2.5:
 		_papera = true
-		_cade_paperella(q)
+		_cade_paperella()
 	if ceduti < CEDONO.size() and q.y < CEDONO[ceduti]:
 		ceduti += 1
 		cedi(q)
+
+
+## Chi riparte da metà discesa trova già successo quello che sta sopra: prima i vetri cadevano tutti insieme, a due metri da lui.
+func _riparte_da(quota: float) -> void:
+	while ceduti < CEDONO.size() and quota < CEDONO[ceduti]:
+		ceduti += 1
+	_vuole = 0.45 + 0.18 * ceduti
+	forza = _vuole
+	if quota < -2.5 and is_instance_valid(paperella):
+		_papera = true
+		_a_galla(paperella)
 
 
 ## Un vetro si stacca: lo schiocco lassù, poi ti passa accanto girando nel vuoto, a due metri e mezzo, e si rompe in fondo.
@@ -336,19 +358,28 @@ func cedi(q: Vector3) -> void:
 	vetro_cede.emit(ceduti)
 
 
-func _cade_paperella(q: Vector3) -> void:
+func _metti_paperella() -> void:
 	var src := torre.find_child("prop_paperella_gigante_2", true, false) as Node3D
 	if src == null:
 		return
-	var copia := src.duplicate(0) as Node3D
-	for c in copia.find_children("*", "CollisionObject3D", true, false):
+	paperella = src.duplicate(0) as Node3D
+	for c in paperella.find_children("*", "CollisionObject3D", true, false):
 		c.free()
-	copia.name = "PaperellaCheCade"
-	add_child(copia)
-	copia.scale = src.global_basis.get_scale() * 0.45
-	var bordo := Vector2(POZZO.x - q.x, POZZO.y - q.z).normalized() * 2.6
-	copia.position = Vector3(q.x + bordo.x, q.y + 0.5, q.z + bordo.y)
-	_cadono.append({"nodo": copia, "v": Vector3(bordo.x, 0.4, bordo.y) * 0.45, "giro": Vector3(0.9, 1.4, 0.5), "fino": -19.6, "suono": &"tuffo", "tono": 1.25, "db": -3.0})
+	paperella.name = "PaperellaCheCade"
+	add_child(paperella)
+	paperella.transform = Transform3D(Basis(Vector3.UP, PI).scaled(src.global_basis.get_scale() * 0.45), PAPERA)
+
+
+## Non nasce più dal nulla davanti agli occhi (collaudo del 31 dicembre): è quella che si vedeva già entrando.
+func _cade_paperella() -> void:
+	if is_instance_valid(paperella):
+		_cadono.append({"nodo": paperella, "v": Vector3(0.0, 0.0, 0.12), "giro": Vector3(-2.4, 0.5, 0.3), "orlo": ORLO, "fino": PAPERA_ACQUA,
+				"suono": &"tuffo", "tono": 1.25, "db": -3.0})
+
+
+func _a_galla(n: Node3D) -> void:
+	n.position = Vector3(n.position.x, PAPERA_ACQUA - 0.05, maxf(n.position.z, ORLO + 1.2))
+	n.rotation = Vector3(0.0, n.rotation.y, 0.12)
 
 
 func _muovi(delta: float) -> void:
@@ -357,6 +388,13 @@ func _muovi(delta: float) -> void:
 		if not is_instance_valid(n):
 			_cadono.erase(d)
 			continue
+		if d.has("orlo"):
+			# scivola sul grigliato sempre più svelta, finché metà è fuori: da lì si rovescia
+			d["v"].z += 0.9 * delta
+			n.position.z += d["v"].z * delta
+			if n.position.z < float(d["orlo"]):
+				continue
+			d.erase("orlo")
 		d["v"] += Vector3.DOWN * 9.8 * delta
 		if d["suono"] == &"tuffo":
 			d["v"] *= exp(-0.12 * delta)
@@ -364,5 +402,8 @@ func _muovi(delta: float) -> void:
 		n.rotation += d["giro"] * delta
 		if n.position.y < float(d["fino"]):
 			Audio.suona(d["suono"], n.global_position, d["db"], d["tono"])
-			n.queue_free()
 			_cadono.erase(d)
+			if n == paperella:
+				_a_galla(n)
+			else:
+				n.queue_free()

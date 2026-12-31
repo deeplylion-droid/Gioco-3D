@@ -56,6 +56,10 @@ extends Node3D
 ## Moltiplica l'emissione delle vene luminose dei tentacoli (1 = come nel modello; il
 ## materiale deve avere emission_operator = Multiply, se no la texture si somma al bianco).
 @export var tentacle_glow := 1.0
+@export_group("Ombre")
+## Da viva si muove sempre, e ogni lampada che la tocca rifà la sua ombra a ogni fotogramma: oltre tanti metri dalla camera non fa ombra
+## (0: la fa sempre).
+@export var ombra_fino_a := 14.0
 @export_group("Occhio")
 ## Quanto ci mette la palpebra a chiudere l'occhio (s).
 @export var durata_chiusura := 0.25
@@ -71,15 +75,10 @@ const STRAPPO := "Medusa_Strappo"
 const PALPEBRE := "Medusa_Palpebre"
 ## Materiale della palpebra: la pelle senza texture (colore della pelle intorno all'occhio, già con la tinta).
 const MATERIALE_PALPEBRE := "res://assets/models/medusa/medusa_palpebre.tres"
-## Col corpo vivo (la pelle di medusa_pelle.gdshader): le parti che gli altri override non nominano.
-const PARTI_VIVE := {"M_radici": "res://assets/models/medusa/medusa_radici_bagnata.tres",
-	"M_corpetto": "res://assets/models/medusa/medusa_corpetto_bagnata.tres",
-	"M_capelli": "res://assets/models/medusa/medusa_capelli_bagnata.tres",
-	"M_occhio_cornea": "res://assets/models/medusa/medusa_occhio_cornea.tres",
-	"M_fauce_carne": "res://assets/models/medusa/medusa_fauce.tres", "M_denti": "res://assets/models/medusa/medusa_denti.tres",
-	"M_strappo": "res://assets/models/medusa/medusa_strappo.tres"}
+## La palpebra raccolta sta dentro il bulbo, e l'ombra dell'occhio è già quella del bulbo: due disegni in meno per ogni lampada.
+const SENZA_OMBRA := ["Medusa_Cornea", PALPEBRE]
 
-## Il corpo vivo (cuore, crepe, pupilla), o null se è una bambola asciutta (lo spot).
+## Chi muove il battito, la pupilla e i capelli; null se è una bambola asciutta (la statua del titolo, lo spot).
 var vivo: CorpoLei
 
 var _instance: Node3D
@@ -208,7 +207,43 @@ func attacca(durata_vene := 0.7, animazione := &"fauce_apre") -> void:
 	tw.tween_method(func(v: float): m.set_shader_parameter(&"venatura", v), 0.0, 1.0, durata_vene)
 
 
+## Le lampade che sono solo sue (la luce rosa): oltre [constant OMBRA_LUCI] metri dalla camera non fanno ombra. Le mette chi le crea.
+var luci_sue: Array[Light3D] = []
+const OMBRA_LUCI := 15.0
+## Più vicino di così l'ombra torna, e si guarda ogni tanto (s): accenderla e spegnerla fa rifare l'ombra alle lampade una volta.
+const OMBRA_ISTERESI := 1.5
+const OMBRA_OGNI := 0.3
+var _spente: Array[GeometryInstance3D] = []
+var _ombra_fra := 0.0
+
+
+func _guarda_l_ombra(delta: float) -> void:
+	_ombra_fra -= delta
+	if _ombra_fra > 0.0 or vivo == null or not is_visible_in_tree():
+		return
+	_ombra_fra = OMBRA_OGNI
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var d := cam.global_position.distance_to(global_position)
+	if not _spente.is_empty() and (ombra_fino_a <= 0.0 or d < ombra_fino_a):
+		for g in _spente:
+			if is_instance_valid(g):
+				g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		_spente.clear()
+	elif _spente.is_empty() and ombra_fino_a > 0.0 and d > ombra_fino_a + OMBRA_ISTERESI:
+		for g: GeometryInstance3D in _instance.find_children("*", "GeometryInstance3D", true, false):
+			# (solo chi la fa davvero: il teatro d'ombre vuole soltanto la sua ombra, e resta com'è)
+			if g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+				g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				_spente.append(g)
+	for l in luci_sue:
+		if is_instance_valid(l):
+			l.shadow_enabled = d < OMBRA_LUCI + (OMBRA_ISTERESI if l.shadow_enabled else 0.0)
+
+
 func _process(delta: float) -> void:
+	_guarda_l_ombra(delta)
 	if _bell == null:
 		return
 	_t += delta
@@ -275,7 +310,12 @@ func _rebuild() -> void:
 				(mi as MeshInstance3D).set_surface_override_material(s, by_name[mat.resource_name])
 			if material_map.has(mat.resource_name) and material_map[mat.resource_name] is Material:
 				(mi as MeshInstance3D).set_surface_override_material(s, material_map[mat.resource_name])
-	_vesti_viva()
+	vivo = CorpoLei.su(_instance) if not Engine.is_editor_hint() else null
+	_spente.clear()
+	for nome: String in SENZA_OMBRA:
+		var parte := _instance.find_child(nome, true, false) as GeometryInstance3D
+		if parte:
+			parte.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_tinta_strappo()
 	_prepara_palpebre()
 	# il movimento secondario di tentacoli e campana (MorbidezzaLei): da statua a 0, ferma davvero (la posa resta
@@ -287,18 +327,6 @@ func _rebuild() -> void:
 	_dopo_rebuild()
 
 
-## Se la pelle è quella viva: cornea e bocca coi loro materiali, e chi muove il cuore (CorpoLei).
-func _vesti_viva() -> void:
-	vivo = CorpoLei.su(_instance) if not Engine.is_editor_hint() else null
-	if vivo == null:
-		return
-	for mi: MeshInstance3D in _instance.find_children("*", "MeshInstance3D", true, false):
-		for s in mi.mesh.get_surface_count() if mi.mesh else 0:
-			var mat := mi.mesh.surface_get_material(s)
-			if mat and PARTI_VIVE.has(mat.resource_name) and mi.get_surface_override_material(s) == null:
-				mi.set_surface_override_material(s, load(PARTI_VIVE[mat.resource_name]))
-
-
 ## Il bordo della pelle strappata (Medusa_Strappo, dentro la blend shape fauce_aperta) prende la
 ## tinta della pelle del viso (LEGGIMI della medusa): colori dei vertici per pelle, rosa e carne.
 func _tinta_strappo() -> void:
@@ -306,7 +334,7 @@ func _tinta_strappo() -> void:
 	if strappo == null or strappo.mesh == null or strappo.mesh.get_surface_count() == 0:
 		return
 	var base := strappo.mesh.surface_get_material(0) as BaseMaterial3D
-	if base == null or vivo:
+	if base == null:
 		return
 	var tinta := Color(0.74, 0.8, 1.0)
 	var corpo := _instance.find_child("Medusa", true, false) as MeshInstance3D

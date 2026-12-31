@@ -1,42 +1,47 @@
 class_name CorpoLei
 extends Node
-## Il corpo vivo di lei: muove gli «instance uniform» di medusa_vivo.gdshaderinc (cuore, crepe, luce di dentro, capillari,
-## denti che premono, pupilla) su tutte le mesh di un modello. I materiali restano uguali per tutti i corpi: niente copie, niente
-## pipeline nuove. Lo crea da sé MedusaStatue quando la pelle è quella viva; si prende con [method di].
+## Quello che in lei si muove da solo, sopra le animazioni: il battito nella campana, la pupilla, le vene, il sorriso, la palpebra delle
+## clip, i capelli che arrivano dopo la testa. I colori non li tocca: sono quelli dei suoi materiali. Coi valori di partenza è ferma
+## com'era nella 0.6.1. Lo crea da sé MedusaStatue sui corpi bagnati (la statua del titolo e lo spot restano fermi); si prende con [method di].
 ##   var c := CorpoLei.di(medusa)
 ##   c.stato(&"tenera", 1.5)        # uno di STATI, in tanti secondi
-##   c.mette(&"crepe", 0.9, 0.4)    # un valore solo, sopra lo stato (torna con c.lascia(&"crepe"))
+##   c.mette(&"luce", 0.9, 0.4)     # un valore solo, sopra lo stato (torna con c.lascia(&"luce"))
 ##   c.pupilla_a(0.5, 0.1)          # la pupilla di forza (poi c.lascia(&"pupilla"))
-## Il battito è quello di LuceDiLei, uno per tutto il gioco; "ferma" (bambola) e il fiato trattenuto lo spengono.
+## Il battito è quello di LuceDiLei, uno per tutto il gioco; «ferma» (bambola) e il fiato trattenuto lo spengono.
 
+## Da bambola è ferma; da viva il cuore batte; furiosa ha le vene, come quando attacca. La pupilla è sempre la sua: la muovono le scene.
 const STATI := {
-	# la bambola: ferma, asciutta di luce; sotto, quasi niente
-	&"bambola": {&"cuore": 0.0, &"luce": 0.10, &"crepe": 0.24, &"bagnato": 0.80, &"capillari": 0.0, &"preme": 0.0, &"fame": 0.0, &"pupilla": 0.95, &"vene": 0.0, &"faro": 0.35},
-	&"curiosa": {&"cuore": 1.0, &"luce": 0.60, &"crepe": 0.30, &"bagnato": 0.88, &"capillari": 0.35, &"preme": 0.0, &"fame": 0.0, &"pupilla": 1.15, &"vene": 0.0, &"faro": 0.7},
-	&"tenera": {&"cuore": 1.0, &"luce": 0.85, &"crepe": 0.22, &"bagnato": 0.90, &"capillari": 0.2, &"preme": 0.0, &"fame": 0.0, &"pupilla": 1.75, &"vene": 0.0, &"faro": 0.7},
-	&"affamata": {&"cuore": 1.1, &"luce": 0.95, &"crepe": 0.52, &"bagnato": 0.95, &"capillari": 0.85, &"preme": 0.9, &"fame": 0.7, &"pupilla": 0.72, &"vene": 0.45, &"faro": 0.9},
-	&"furiosa": {&"cuore": 1.2, &"luce": 1.30, &"crepe": 1.0, &"bagnato": 1.0, &"capillari": 1.0, &"preme": 0.0, &"fame": 1.0, &"pupilla": 0.55, &"vene": 1.0, &"faro": 1.2},
+	&"bambola": {&"cuore": 0.0, &"luce": LUCE, &"pupilla": 1.0, &"vene": 0.0},
+	&"curiosa": {&"cuore": 1.0, &"luce": LUCE, &"pupilla": 1.0, &"vene": 0.0},
+	&"tenera": {&"cuore": 1.0, &"luce": LUCE, &"pupilla": 1.0, &"vene": 0.0},
+	&"affamata": {&"cuore": 1.0, &"luce": LUCE, &"pupilla": 1.0, &"vene": 0.0},
+	&"furiosa": {&"cuore": 1.0, &"luce": LUCE, &"pupilla": 1.0, &"vene": 1.0},
 }
-const SHADER_PELLE := "medusa_pelle.gdshader"
+## La luce dei canali della campana, quella di sempre (medusa_vivo.gdshaderinc).
+const LUCE := 0.6
 ## La pupilla: si stringe in fretta, si riapre piano.
 const STRINGE := 9.0
 const RIAPRE := 1.1
+## La pelle dei corpi vivi: quella bagnata.
+const PELLE := "M_pelle_bagnata"
+const DELLA_CAMPANA: Array[StringName] = [&"fase", &"bpm", &"cuore", &"luce"]
+const DELL_OCCHIO: Array[StringName] = [&"pupilla", &"vene", &"sorriso"]
 
 var nome_stato: StringName = &"curiosa"
-## Quanta luce le arriva nell'occhio (0..1), se qualcuno lo sa (la lanterna, il faro dello show). I lampi li vede da sola.
+## Quanta luce le arriva nell'occhio (0..1), se qualcuno lo sa (il faro dello show). I lampi li vede da sola.
 var abbaglio := 0.0
-## Sott'acqua (0..1): i capelli si aprono e galleggiano.
-var galleggia := 0.0
 ## I capelli che arrivano dopo la testa (m, nello spazio del modello): una molla tirata dalla velocità della testa. Da bambola stanno fermi.
 var trascina := Vector3.ZERO
 var capelli_molli := true
 const CAPELLI_MOLLA := 34.0
 const CAPELLI_SMORZA := 5.0
 const CAPELLI_MASSIMO := 0.12
+const CAPELLI: Array[StringName] = [&"capelli_x", &"capelli_y", &"capelli_z"]
 
 ## Quello che chiede il viso (VoltoLei): si somma allo stato.
 var volto := {&"pupilla": 1.0, &"vene": 0.0, &"sorriso": 0.0}
-## Quello che muovono i gesti (medusa_gesti.res): la palpebra (0 aperta, 1 chiusa) e l'occhio a mezzaluna.
+## Quello che muovono i gesti (medusa_gesti.res): la palpebra (0 aperta, 1 chiusa) e l'occhio a mezzaluna. Se la clip dopo non li muove
+## tornano a zero da soli: chi scivola sotto a occhio chiuso, quando riesce lo riapre.
 var palpebra_clip := 0.0:
 	set(v):
 		if v != palpebra_clip and is_instance_valid(_medusa):
@@ -51,20 +56,23 @@ var segue_umore := true
 const DI_UMORE := {CervelloLei.Umore.BAMBOLA: &"bambola", CervelloLei.Umore.CURIOSA: &"curiosa", CervelloLei.Umore.COMPAGNA: &"tenera",
 	CervelloLei.Umore.SOLA: &"tenera", CervelloLei.Umore.DELUSA: &"affamata", CervelloLei.Umore.CACCIATRICE: &"affamata"}
 
-var _mesh: Array[GeometryInstance3D] = []
+var _ap: AnimationPlayer
+var _clip := ""
+var _clip_muove := {}         # palpebra_clip, sorriso_clip -> la clip di adesso li muove?
+var _campana: MeshInstance3D
+var _occhio: MeshInstance3D
 var _ora := {}
 var _da := {}
 var _t := 1.0
 var _durata := 0.0
 var _sopra := {}               # nome -> [da, a, t, durata]
 var _pupilla := 1.0
-var _hippus := 0.0
+var _tempo := 0.0
 var _scritti := {}
-var _radici: MeshInstance3D
-var _corpo: MeshInstance3D
+var _chiome: Array = []         # [mesh, le sue tre forme (numeri)]
 var _sk: Skeleton3D
 var _osso_testa := -1
-var _testa_prima := Vector3.ZERO
+var _testa_prima := Vector3.INF
 var _cap := Vector3.ZERO
 var _cap_v := Vector3.ZERO
 
@@ -73,19 +81,25 @@ static func di(chi: Node) -> CorpoLei:
 	return chi.find_child("CorpoLei", true, false) as CorpoLei if chi else null
 
 
-## Lo mette sul modello [param istanza] se ha la pelle viva (se no null).
+## Lo mette sul modello [param istanza] se è un corpo vivo, cioè bagnato (se no null).
 static func su(istanza: Node3D) -> CorpoLei:
 	var gia := istanza.get_node_or_null(^"CorpoLei") as CorpoLei
 	if gia:
 		return gia
 	var corpo := istanza.find_child("Medusa", true, false) as MeshInstance3D
-	var m := corpo.get_active_material(0) as ShaderMaterial if corpo and corpo.mesh else null
-	if m == null or m.shader == null or not m.shader.resource_path.ends_with(SHADER_PELLE):
+	var pelle := corpo.get_active_material(0) if corpo and corpo.mesh else null
+	if pelle == null or pelle.resource_name != PELLE:
 		return null
 	var c := CorpoLei.new()
 	c.name = "CorpoLei"
-	for mi in istanza.find_children("*", "MeshInstance3D", true, false):
-		c._mesh.append(mi)
+	c._campana = corpo
+	c._occhio = istanza.find_child("Medusa_Occhio", true, false) as MeshInstance3D
+	c._ap = istanza.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	for nome in ["Medusa_Capelli", "Medusa_Ciocche"]:
+		var m := istanza.find_child(nome, true, false) as MeshInstance3D
+		var forme := CAPELLI.map(func(f: StringName) -> int: return m.find_blend_shape_by_name(f)) if m else []
+		if forme.size() == 3 and not -1 in forme:
+			c._chiome.append([m, forme])
 	c.nome_stato = DI_UMORE.get(Lei.umore, &"curiosa")
 	c._ora = (STATI[c.nome_stato] as Dictionary).duplicate()
 	istanza.add_child(c)
@@ -121,7 +135,7 @@ func pupilla_a(valore: float, secondi := 0.12) -> void:
 
 
 func _process(delta: float) -> void:
-	if _mesh.is_empty() or not is_instance_valid(_mesh[0]) or not _mesh[0].is_visible_in_tree():
+	if not is_instance_valid(_campana) or not _campana.is_visible_in_tree():
 		return
 	var verso: Dictionary = STATI[nome_stato]
 	if _t < 1.0:
@@ -137,57 +151,53 @@ func _process(delta: float) -> void:
 		for k in verso:
 			if not _sopra.has(k):
 				_ora[k] = move_toward(_ora[k], verso[k], delta * 1.5)
-	# la pupilla: la luce la stringe di colpo (il lampo, la lanterna), il buio la riapre piano; e da viva trema appena (l'hippus)
-	_hippus += delta
+	# la pupilla: la luce la stringe di colpo (il lampo, il faro), il buio la riapre piano; e da viva trema appena
+	_tempo += delta
 	var viva := clampf(float(_ora[&"cuore"]), 0.0, 1.0)
-	var luce := clampf(maxf(abbaglio, Nave.lampo_adesso * 0.8), 0.0, 1.0) * viva
-	var meta := float(_ora[&"pupilla"]) * float(volto.pupilla) * lerpf(1.0, 0.52, luce) + 0.030 * viva * sin(_hippus * 2.3) * sin(_hippus * 0.71)
+	var abbaglia := clampf(maxf(abbaglio, Nave.lampo_adesso * 0.8), 0.0, 1.0) * viva
+	var meta := float(_ora[&"pupilla"]) * float(volto.pupilla) * lerpf(1.0, 0.62, abbaglia) + 0.020 * viva * sin(_tempo * 2.3) * sin(_tempo * 0.71)
 	_pupilla = lerpf(_pupilla, meta, 1.0 - exp(-delta * (STRINGE if meta < _pupilla else RIAPRE))) if not _sopra.has(&"pupilla") else meta
 	_metti(&"fase", LuceDiLei.fase())
 	_metti(&"bpm", LuceDiLei.battiti)
+	_metti(&"cuore", float(_ora[&"cuore"]) * LuceDiLei.fiato)
+	_metti(&"luce", float(_ora[&"luce"]))
 	_metti(&"pupilla", _pupilla)
-	_metti(&"galleggia", galleggia)
-	_metti(&"sorriso", maxf(volto.sorriso, sorriso_clip))
 	_metti(&"vene", maxf(_ora[&"vene"], volto.vene))
-	if capelli_molli:
-		_capelli(delta)
-	_radici_con_la_campana()
-	if _scritti.get(&"trascina") != trascina:
-		_scritti[&"trascina"] = trascina
-		for m in _mesh:
-			m.set_instance_shader_parameter(&"trascina", trascina)
-	for k in _ora:
-		if k != &"pupilla" and k != &"vene":
-			_metti(k, float(_ora[k]) * (LuceDiLei.fiato if k == &"cuore" else 1.0))
+	_metti(&"sorriso", maxf(volto.sorriso, sorriso_clip))
+	if capelli_molli and not _chiome.is_empty():
+		_capelli(delta, viva)
+	if palpebra_clip > 0.0 or sorriso_clip > 0.0:
+		_riapri(delta)
 
 
-## Le radici dei tentacoli hanno le forme della campana: la seguono quando si stringe o si schiaccia (le clip e il movimento
-## secondario muovono solo lei).
-func _radici_con_la_campana() -> void:
-	if _radici == null:
-		_radici = get_parent().find_child("Medusa_Radici", true, false) as MeshInstance3D
-		_corpo = get_parent().find_child("Medusa", true, false) as MeshInstance3D
-		if _radici == null or _corpo == null:
-			return
-	for f: StringName in [&"campana_contrai", &"campana_schiaccia"]:
-		var i := _radici.find_blend_shape_by_name(f)
-		var k := _corpo.find_blend_shape_by_name(f)
-		if i >= 0 and k >= 0 and not is_equal_approx(_radici.get_blend_shape_value(i), _corpo.get_blend_shape_value(k)):
-			_radici.set_blend_shape_value(i, _corpo.get_blend_shape_value(k))
+## La palpebra e il sorriso lasciati a metà da un gesto, se la clip che suona adesso non li muove.
+func _riapri(delta: float) -> void:
+	if _ap == null or not _ap.is_playing():
+		return
+	if _ap.current_animation != _clip:
+		_clip = _ap.current_animation
+		var a := _ap.get_animation(_clip)
+		_clip_muove = {&"palpebra_clip": false, &"sorriso_clip": false}
+		for i in a.get_track_count():
+			var cosa := a.track_get_path(i).get_concatenated_subnames()
+			if _clip_muove.has(cosa):
+				_clip_muove[cosa] = true
+	for cosa: StringName in _clip_muove:
+		if not _clip_muove[cosa]:
+			set(cosa, move_toward(float(get(cosa)), 0.0, delta / 0.3))
 
 
 ## I capelli: la testa parte e loro restano; si ferma e loro arrivano, passano e tornano (mezzo secondo).
-func _capelli(delta: float) -> void:
+func _capelli(delta: float, viva: float) -> void:
 	if _sk == null:
-		var sks := get_parent().find_children("*", "Skeleton3D", true, false)
-		_sk = sks[0] as Skeleton3D if sks.size() > 0 else null
-		_osso_testa = _sk.find_bone("occhio") if _sk else -1
+		_sk = _campana.get_node_or_null(_campana.skeleton) as Skeleton3D
+		_osso_testa = _sk.find_bone("testa") if _sk else -1
 		if _osso_testa < 0:
 			capelli_molli = false
 			return
-		_testa_prima = _sk.global_transform * _sk.get_bone_global_pose(_osso_testa).origin
-	var ora := _sk.global_transform * _sk.get_bone_global_pose(_osso_testa).origin
-	var passo := ora - _testa_prima
+	var testa := _sk.get_bone_global_pose(_osso_testa)
+	var ora := _sk.global_transform * testa.origin
+	var passo := ora - _testa_prima if _testa_prima != Vector3.INF else Vector3.ZERO
 	_testa_prima = ora
 	if passo.length() > 1.5 or delta <= 0.0:       # un teletrasporto, una ripartenza
 		_cap = Vector3.ZERO
@@ -200,13 +210,21 @@ func _capelli(delta: float) -> void:
 			_cap -= passo / n * 0.55
 			_cap_v += (-_cap * CAPELLI_MOLLA - _cap_v * CAPELLI_SMORZA) * h
 			_cap = (_cap + _cap_v * h).limit_length(CAPELLI_MASSIMO)
-	var viva := clampf(float(_ora[&"cuore"]), 0.0, 1.0)
+	var prima := trascina
 	trascina = _sk.global_basis.orthonormalized().inverse() * _cap * viva if _cap.length() * viva > 0.0008 else Vector3.ZERO
+	if trascina == prima and trascina == Vector3.ZERO:
+		return
+	# (le forme si sommano prima delle ossa: lo spostamento va detto com'è per la testa a riposo)
+	var q := (testa.basis * _sk.get_bone_global_rest(_osso_testa).basis.inverse()).orthonormalized().inverse() * trascina
+	for c: Array in _chiome:
+		for a in 3:
+			(c[0] as MeshInstance3D).set_blend_shape_value(c[1][a], q[a])
 
 
 func _metti(k: StringName, v: float) -> void:
 	if absf(float(_scritti.get(k, -99.0)) - v) < 0.0015:
 		return
 	_scritti[k] = v
-	for m in _mesh:
+	var m := _campana if k in DELLA_CAMPANA else _occhio
+	if is_instance_valid(m):
 		m.set_instance_shader_parameter(k, v)
