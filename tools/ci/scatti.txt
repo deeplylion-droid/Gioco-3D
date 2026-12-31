@@ -1,2 +1,4 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52894036059
+# Il corridoio e la scala che vanno al fiume con le rosse ferme, contro la 0.6.1 (luce-061g).
+scale-fiume || luce/bilancio.gd | {} zona=scale viste=scala_fiume,corridoio_fiume varianti=com scala=0.6 elenco=1
+prova || ci | test_ripartenza_identica
