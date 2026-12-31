@@ -590,8 +590,6 @@ func _applica_post() -> void:
 	m.set_shader_parameter("grana", 1.0 if valori["grana"] else 0.0)
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
-	# (al preset basso niente fuoco perso ai lati e niente retina)
-	lente.povera = int(valori["particelle"]) == 0
 
 
 ## Profondità di campo leggera: sfoca solo ciò che è lontano (non i dettagli vicini).

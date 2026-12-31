@@ -376,6 +376,8 @@ func _prepara_lezione() -> void:
 	# (spenta finché non parte la lezione e di nuovo dopo: il suo canto arriva con la luce e se ne va con lei,
 	# poi la sala pompe tace; decisione del coordinatore del 15 novembre)
 	acqua_lezione.set(&"abilitata", false)
+	# (il suo corpo aspetta qui sotto, nascosto, finché non serve a un'altra zona: intanto non si deve sentire)
+	acqua_lezione.set_meta(&"lei_tace", true)
 	var centro := Marker3D.new()
 	centro.name = "Centro"
 	acqua_lezione.add_child(centro)

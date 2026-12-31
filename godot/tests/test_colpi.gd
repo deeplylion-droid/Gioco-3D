@@ -133,6 +133,14 @@ func _cam3() -> void:
 		var b := Vista.ingombro(n as Node3D)
 		libero = libero and not b.grow(0.2).has_point(c.angolo) and b.intersects_segment(c.angolo, c.guarda + Vector3.UP * 0.9) == null
 	check(libero, "la telecamera di carta è lontana dalle insegne, e fra lei e te non c'è niente")
+	# chi il monitor ti fa vedere accanto a te sta dove stai tu: gli occhi del giocatore e i riflessi dell'acqua non lo devono disegnare
+	c._monta()
+	var figure: Array[Node] = []
+	for r in [c._corpo, c._bimbo]:
+		figure.append_array((r as Node).find_children("*", "GeometryInstance3D", true, false))
+	check(figure.size() >= 2 and figure.all(func(n: Node) -> bool: return (n as GeometryInstance3D).layers & g.camera.cull_mask == 0),
+			"il tuo corpo e il bambino non li vedi con i tuoi occhi (%d mesh)" % figure.size())
+	check(figure.all(func(n: Node) -> bool: return (n as GeometryInstance3D).layers & c._cam.cull_mask != 0), "la telecamera sì")
 
 
 func _piedi() -> void:
