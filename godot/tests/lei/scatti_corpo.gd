@@ -3,7 +3,7 @@ extends Node3D
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --resolution 1280x720 \
 ##     res://tests/lei/scatti_corpo.tscn -- lista=elenco.txt uscita=/percorso
 ## Ogni riga dell'elenco è uno scatto: nome=... luce=rossa|tempesta|sua|bianca vista=viso|busto|mano|tentacoli|statua|lontano
-##   stato=bambola|curiosa|tenera|affamata|furiosa anim=... t=... d=... prima=1 (i materiali di prima, da res://_prima)
+##   stato=bambola|curiosa|tenera|affamata|furiosa anim=... t=... d=... prima=1 (il corpo da confrontare, da res://_prima)
 var elenco: Array[Dictionary] = []
 var uscita := "user://"
 var _scena: Node3D
@@ -112,7 +112,7 @@ func _crea_lei(d: Dictionary) -> void:
 		_lei.vivo.stato(StringName(d.get("stato", "curiosa")), 0.001)
 		if d.has("lume"):
 			_lei.vivo.mette(&"luce", float(d.lume), 0.001)
-		for k in ["crepe", "bagnato", "pupilla", "capillari", "preme", "cuore", "vene"]:
+		for k in ["pupilla", "cuore", "vene"]:
 			if d.has(k):
 				_lei.vivo.mette(StringName(k), float(d[k]), 0.001)
 	elif d.get("stato", "") == "furiosa":

@@ -149,11 +149,11 @@ func _run() -> void:
 	occhio.look_at(o.centro_vetro())
 	for i in 10:
 		await get_tree().process_frame
-	# come negli oblò leggeri (mascotte): lei creata nascosta mentre la zona si costruisce e disegnata fuori vista nel
-	# mondo della zona un pezzo per volta (RiscaldamentoShader.disegna_a_pezzi); poi, quando compare, basta mostrarla
+	# come negli oblò leggeri (mascotte): lei creata nascosta mentre la zona si costruisce e disegnata una volta fuori vista
+	# (ObloLei.prepara_materiali_lei); poi, quando compare, basta mostrarla
 	o._mostra()
 	o.lei.visible = false
-	await RiscaldamentoShader.disegna_a_pezzi(o.lei, get_viewport())
+	await RiscaldamentoShader.disegna_fuori_vista(o.lei, get_viewport(), 2)
 	for i in 4:
 		await get_tree().process_frame
 	prima = _conta()
@@ -317,7 +317,7 @@ func _run() -> void:
 	presa.add_child(rosa)
 	rosa.position = Vector3(0, 2.4, 0.9)
 	await get_tree().process_frame
-	await RiscaldamentoShader.disegna_a_pezzi(presa, get_viewport())
+	await RiscaldamentoShader.disegna_fuori_vista(presa, get_viewport(), 2)
 	for i in 20:
 		await get_tree().process_frame
 	prima = _conta()

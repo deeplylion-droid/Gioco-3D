@@ -12,7 +12,6 @@ Il documento della visione è `reparti/risalita_fiume.md`; qui c'è quello che �
 | 5, 6 | Lo squalo in quattro modi; la chiusa in faccia; la ciambella perde aria | `fiume_arrivi.gd` | `FiumeArrivi.attivi = false`, `artigli_prima_del_morso = 0` |
 | 8 | La Galleria della nanna e «Fai finta di dormire» | `galleria_nanna.gd`, `ninna_nanna.gd`, `braccio_di_lei.gd` | `NANNA = false`; solo la scena: `NinnaNanna.attiva = false` |
 | 9 | «Alto così» | `fiume_giostra.gd` (`_alto_cosi`) | nodo `AltoCosi` |
-| 12 | Il rosso che passa | `rosso_che_passa.gd` | `ROSSO_CHE_PASSA = false` (`risalita_gioco.gd`) |
 
 ## Cose da sapere
 - **I fari sommersi fino alla 0.6.1 non sono mai comparsi**: il conto alternato in `_giungla` scartava tutti e due i lati.
@@ -42,7 +41,6 @@ corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo
 
 ## Che cosa manca
 - **Non misurati**: millisecondi su una scheda vera e preset basso a schermo.
-- `docs/visione/scatti/fiume/rosso_che_passa.jpg` mostra una versione vecchia del rosso.
 
 ## 0.8.0, che cosa è cambiato
 - **Ninna nanna guardata a schermo** coi tempi nuovi (`nanna_tempi_nuovi.jpg`, `nanna_asciugamano.jpg`).

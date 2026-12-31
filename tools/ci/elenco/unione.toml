@@ -51,3 +51,8 @@ file = "test_regia_bambini.gd"
 [[test]]
 nome = "Quanto dura il giro in barca"
 file = "test_tempo_fiume.gd"
+
+[[test]]
+nome = "La tempesta della torre: la paperella è già lì e scivola, i vetri già caduti non ricadono ripartendo"
+file = "serpentone/test_tempesta_torre.gd"
+limite_minuti = 8

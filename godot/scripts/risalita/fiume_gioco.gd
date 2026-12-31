@@ -58,6 +58,7 @@ const MURO_APPRODO := -30.5
 const MURO_PIAZZA := 3.6
 const Z_PIAZZA_NORD := -22.2
 ## Dove finisce la fila delle transenne, davanti alla cabina dell'imbarco.
+const PILA_CIAMBELLE := Vector3(-VASCA - 1.64, 0, -VASCA - 5.6)
 const FINE_FILA := Vector3(-VASCA - 3.2, 0, -VASCA - 3.4)
 ## Le lampade calde del corridoio delle pile, dall'ingresso all'imbarco: le tre appese alle pile e le due del muro nord.
 ## Al 20% di com'erano nella 0.3.16, luce e globo, come le lampade tonde del tunnel (riscontro dell'utente sulla 0.3.19:
@@ -3182,11 +3183,12 @@ func _imbarco() -> void:
 	var sotto := 0.0
 	for i in 3:
 		await _pausa()
-		# (un metro più in là dalla riva: lì ora c'è la roccia, vedi _rocce_imbarco)
-		var ci := _metti("ciambella", Vector3(-VASCA - 2.0, 0.0, -VASCA - 5.6), i * 37.0)
+		# (un metro più in là dalla riva: lì ora c'è la roccia, vedi _rocce_imbarco; e 36 cm più in là dalla fila, dove il piede della
+		# transenna caduta entrava di 13 cm nella prima)
+		var ci := _metti("ciambella", PILA_CIAMBELLE, i * 37.0)
 		_a_terra(ci, sotto)
 		sotto = _cima(ci)
-	_ostacolo(Vector3(-VASCA - 2.0, 0, -VASCA - 5.6), 0.6, sotto)
+	_ostacolo(PILA_CIAMBELLE, 0.6, sotto)
 	# (quella della conca del bivio 1 un po' più in là: toccava la guida della chiusa; quella fra il bivio 2 e il 3 mezzo
 	# metro verso il centro del canale: entrava nella parete, controllo del 23 ottobre)
 	# (quelle lungo la strada giusta, nella conca del bivio 1, fra il bivio 2 e il 3 e all'uscita, stanno sulla riva:
