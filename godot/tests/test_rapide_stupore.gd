@@ -248,6 +248,11 @@ func _run() -> void:
 	for i in 60 * 95:
 		await get_tree().physics_frame
 		viste += int(z.lei.modello.visible)
+	# (il giro di prova può finire nel mezzo di un colpo: lo si lascia morire. E da qui il faro non riparte più da solo, le prove dopo lo comandano loro)
+	z._t_prova = -1000.0
+	while z.sole._prova > 0.0:
+		await get_tree().physics_frame
+	await passi(110)
 	var pause := range(1, quando.size()).map(func(i: int) -> float: return quando[i] - quando[i - 1])
 	check(quando.size() >= 3 and quando[0] - da < RapideGioco.PRIMA_PROVA + 0.5, "la prima volta entro %.0f s anche a chi non guarda, poi %d volte in un minuto e mezzo" % [RapideGioco.PRIMA_PROVA, quando.size()])
 	check(pause.all(func(x: float) -> bool: return x > 24.0 and x < 41.0), "fra una e l'altra %s s" % [pause.map(func(x: float) -> int: return int(x))])
