@@ -114,6 +114,25 @@ func _partenza(id: String) -> void:
 			continue
 		await _passano(1.0)
 		await _muori(id, n)
+	# (la vasca dello show non ha nodi Checkpoint: salva da sé a ogni tappa)
+	if id == "vasca_show":
+		for s: StringName in [&"bordo", &"isola", &"palco"]:
+			var v := _vasca_viva()
+			check(v != null, "vasca_show: la vasca c'è prima di %s" % s)
+			if v == null:
+				return
+			v.raggiunta(s)
+			await _passano(0.5)
+			check(String(GameState.snapshot.get("checkpoint", "")) == "show_" + s, "vasca_show: salvato show_%s" % s)
+			await _muori(id, "show_" + s)
+			v = _vasca_viva()
+			check(v != null and v.tappa == s, "vasca_show: si riparte dalla tappa %s (%s)" % [s, v.tappa if v else &"-"])
+
+
+func _vasca_viva() -> VascaShow:
+	var s := get_tree().current_scene
+	var z := s.get_node_or_null(^"Risalita/ZonaVasca") if s else null
+	return z.get(&"vasca") as VascaShow if z else null
 
 
 ## Fino a quando si gioca; poi si guarda.
