@@ -1,2 +1,4 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# Il secondo giro della luce, da unire: controllo degli script e prove delle stanze toccate.
+controllo || script | check_scripts.gd
+prove-a || ci | test_regia_luce test_interni test_cabine test_luci_accese test_luci_bianche test_strati_luci test_nave test_infermeria_gioco test_lumin test_squalo_corridoio test_passaggi_interni
+prove-b || ci | test_campana test_sala_al_buio test_fila_lumini test_dopo_il_blackout test_due_eta test_mai_uno_scatto test_sagome test_colpi
