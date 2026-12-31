@@ -1,2 +1,2 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+buio-a || squadre/sala/giro_sala.gd | {} buio passo=99 da=1 a=5 disegni=5 scala=0.5
+buio-b || squadre/sala/giro_sala.gd | {} buio passo=99 da=6 a=9 disegni=5 scala=0.5
