@@ -46,7 +46,11 @@ static func _grafica(modo: String, preset: String, scala: float) -> void:
 
 func check(c: bool, cosa: String) -> void:
 	super.check(c, cosa)
-	o.vai(cosa.left(60))
+	# (il nome della tappa finisce nel nome dei file: niente due punti, virgolette e simili, se no gli scatti non si possono scaricare)
+	var nome := ""
+	for x in cosa.left(48):
+		nome += x if x.to_lower() != x.to_upper() or x.is_valid_int() or x in " -_" else ""
+	o.vai(nome.strip_edges())
 
 
 func _salva(n: int) -> void:
