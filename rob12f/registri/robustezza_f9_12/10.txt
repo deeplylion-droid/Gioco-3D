@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] _mostra (res://scripts/creature/bambino.gd:1317)
+       [1] richiudi (res://scripts/creature/bambino.gd:625)
+       [2] load_state (res://scripts/creature/bambino_sfuggita.gd:480)
+       [3] _apply_snapshot (res://scripts/game/game_state.gd:256)
+       [4] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [5] svuota (res://scripts/game/coda_sala.gd:190)
+       [6] _fotogramma (res://scripts/game/coda_sala.gd:210)
+PARTITA f9 sala_buio: premuto dopo 0 ms, si gioca dopo 10083 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 2010 ms, in sottofondo ancora 0 ms, fotogramma più lungo 680 ms
+SI CHIUDE
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

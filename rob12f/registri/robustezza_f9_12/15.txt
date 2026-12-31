@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PARTITA f9 abisso: premuto dopo 1516 ms, si gioca dopo 12790 ms; in sottofondo ancora 0 ms, fotogramma più lungo 11 ms; morto, si rigioca dopo 3999 ms, in sottofondo ancora 0 ms, fotogramma più lungo 636 ms
+SI CHIUDE
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

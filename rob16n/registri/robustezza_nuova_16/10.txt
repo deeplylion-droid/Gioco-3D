@@ -1,0 +1,85 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Initializing already initialized RID
+   at: get_or_null (./core/templates/rid_owner.h:236)
+ERROR: Parameter "mem" is null.
+   at: initialize_rid (./core/templates/rid_owner.h:284)
+ERROR: Parameter "shader" is null.
+   at: shader_set_code (servers/rendering/dummy/storage/material_storage.cpp:163)
+ERROR: Attempting to initialize the wrong RID
+   at: get_or_null (./core/templates/rid_owner.h:240)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:177)
+       [1] _raccogli (res://scripts/ui/menu/precarica_sala.gd:133)
+       [2] _process (res://scripts/ui/menu/precarica_sala.gd:93)
+ERROR: Parameter "mem" is null.
+   at: initialize_rid (./core/templates/rid_owner.h:284)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:177)
+       [1] _raccogli (res://scripts/ui/menu/precarica_sala.gd:133)
+       [2] _process (res://scripts/ui/menu/precarica_sala.gd:93)
+ERROR: Parameter "m" is null.
+   at: mesh_set_blend_shape_count (servers/rendering/dummy/storage/mesh_storage.h:74)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:177)
+       [1] _raccogli (res://scripts/ui/menu/precarica_sala.gd:133)
+       [2] _process (res://scripts/ui/menu/precarica_sala.gd:93)
+ERROR: Parameter "m" is null.
+   at: mesh_add_surface (servers/rendering/dummy/storage/mesh_storage.h:81)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:177)
+       [1] _raccogli (res://scripts/ui/menu/precarica_sala.gd:133)
+       [2] _process (res://scripts/ui/menu/precarica_sala.gd:93)
+ERROR: Parameter "m" is null.
+   at: mesh_add_surface (servers/rendering/dummy/storage/mesh_storage.h:81)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:177)
+       [1] _raccogli (res://scripts/ui/menu/precarica_sala.gd:133)
+       [2] _process (res://scripts/ui/menu/precarica_sala.gd:93)
+ERROR: Parameter "m" is null.
+   at: mesh_set_blend_shape_mode (servers/rendering/dummy/storage/mesh_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:177)
+       [1] _raccogli (res://scripts/ui/menu/precarica_sala.gd:133)
+       [2] _process (res://scripts/ui/menu/precarica_sala.gd:93)
+ERROR: Parameter "m" is null.
+   at: mesh_set_blend_shape_mode (servers/rendering/dummy/storage/mesh_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:177)
+       [1] _raccogli (res://scripts/ui/menu/precarica_sala.gd:133)
+       [2] _process (res://scripts/ui/menu/precarica_sala.gd:93)
+ERROR: unimplemented base type encountered in renderer scene cull
+   at: instance_set_base (servers/rendering/renderer_scene_cull.cpp:705)
+   GDScript backtrace (most recent call first):
+       [0] _elenca (res://scripts/game/anticipo_sala.gd:150)
+       [1] _process (res://scripts/game/anticipo_sala.gd:82)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface (servers/rendering/dummy/storage/mesh_storage.h:143)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://addons/acqua/scripts/water_manager.gd:153)
+ERROR: Condition "vertices.is_empty()" is true. Returning: Ref<TriangleMesh>()
+   at: generate_triangle_mesh (scene/resources/mesh.cpp:347)
+   GDScript backtrace (most recent call first):
+       [0] trimesh (res://scripts/game/forme_tenute.gd:18)
+       [1] leggera (res://scripts/game/forme_tenute.gd:42)
+       [2] <anonymous lambda> (res://scripts/game/anticipo_sala.gd:183)
+ERROR: Index p_surface = 0 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] costruisci (res://scripts/tecnici/cuore_pompe.gd:70)
+       [1] _cuore (res://scripts/tecnici/tecnici.gd:86)
+       [2] svuota (res://scripts/game/coda_sala.gd:190)
+       [3] _fotogramma (res://scripts/game/coda_sala.gd:210)
+ERROR: Index p_surface = 1 is out of bounds (instance->materials.size() = 0).
+   at: instance_set_surface_override_material (servers/rendering/renderer_scene_cull.cpp:1039)
+   GDScript backtrace (most recent call first):
+       [0] costruisci (res://scripts/tecnici/cuore_pompe.gd:70)
+       [1] _cuore (res://scripts/tecnici/tecnici.gd:86)
+       [2] svuota (res://scripts/game/coda_sala.gd:190)
+       [3] _fotogramma (res://scripts/game/coda_sala.gd:210)
+PARTITA nuova -: premuto dopo 0 ms, si gioca dopo 7375 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms
+SI CHIUDE
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
