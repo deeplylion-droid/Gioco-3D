@@ -1437,3 +1437,11 @@ Alla ripartenza, nell'ordine:
 - `lavoro/misto` = d0314cd8d8, pronto per la prossima: acqua protetta dalle fotografie guaste (regole, prova sul renderer vero 12 su 12), scivolo dei pacchi asciutto, secchio della torre poggiato.
 - Regole sta ancora confrontando l'acqua con la fotografia vera, 0.6.1 accanto: esito nel suo rapporto finale.
 - In attesa dell'autore: pagina «Le ultime scelte» (squalo in video, Jilly, polvere, infermeria, pozze, foto ricordo).
+
+### 31 dicembre, 10:41 UTC: 0.9.1 in candidata
+- Risposte della pagina «Le ultime scelte» (08:33): squalo sì, Jilly è lei, polvere sì, infermeria e pozze restano nuove, foto della torre senza mani. Tutto su `lavoro/misto`.
+- Foto della torre: le mani da togliere erano quelle di Jilly (entravano nella parete). Via mani e tentacoli; i capelli restano; davanti al collo, dove tocca la parete, ciocche fatte come le sue (`ciocche_foto.gd`). Prova `serpentone/test_foto_senza_mani.gd`. Mandata in chat alle 10:11.
+- Trovato il blocco della 0.9.0: con 4 thread, morendo appena arrivati nella torre o nell'inseguimento, i file del tunnel stavano dietro a 800-900 pipeline nella coda a bassa priorità; dopo 60 s si ripartiva coi caricamenti in corso e il principale si fermava per sempre. Con 8 thread no (giro fermo-2). Correzione in `game.gd` (`aspetta_caricamenti`, `_posti`), prova `squadre/tecnica/test_ripartenza_coda_lenta.gd` (col codice vecchio cade in 4 punti), nona regola in `docs/tecnico/thread/LEGGIMI.md`.
+- Corda del gommone: appesa a cappio alla sua piastra (la CI aveva trovato 5 cm di compenetrazione).
+- Candidata `lavoro/candidata-091b`: CI 52949601040, Vulkan 52949601019. Correzione dal gioco vero: giro fermo-4 (52949481954), export torre e inseguimento 52949517062 su `lavoro/correttiva-diag091`. Collaudo degli scatti col-1 affidato a una squadra che non ha costruito niente.
+- Dopo: esiti, fogli guardati, main, Release, link in chat.
