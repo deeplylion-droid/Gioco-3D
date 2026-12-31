@@ -52,8 +52,6 @@ var _ombra: MeshInstance3D
 var _ombra_t := 0.0
 var _alto_t := 0.0             # -1: è già successo
 var _fermo_in := Vector3.ZERO
-var _fogli: Array[MeshInstance3D] = []
-var _chiusi := false
 var _fossa: LeiSbuca
 
 
@@ -88,13 +86,12 @@ func _comincia(subito: bool) -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	_teli()
 	_vive()
-	# Il soffitto e le pareti alte sono fogli a una faccia sola: la luce del lampo li attraversava da fuori, e la sala
-	# restava tagliata da una diagonale (collaudo del 24 dicembre). Finché c'è il lampo o la luna della campana fanno ombra
-	# dalle due facce, ed entra solo dalla cupola e dagli oblò.
+	# Il soffitto e le pareti alte sono fogli a una faccia sola: la luce del lampo e della luna li attraversava da fuori, e la sala
+	# restava tagliata da una diagonale (collaudo del 24 dicembre). Fanno ombra dalle due facce: entra solo dalla cupola e dagli oblò.
 	for nome in ["sala_soffitto", "sala_pareti_alte"]:
 		var p := sala.find_child(nome, true, false) as MeshInstance3D if sala else null
 		if p:
-			_fogli.append(p)
+			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	if subito:
 		return
 	zona.pioggia = 0.0
@@ -440,12 +437,6 @@ func _process(delta: float) -> void:
 			_fossa = null
 	_guarda_in_alto(delta)
 	_muovi_ombra(delta)
-	# (con la regia della luce anche la luna entra solo dalla cupola: passando dal soffitto schiariva i muri ovest e sud)
-	var lampeggia: bool = Nave.lampo_adesso > 0.003 or RegiaLuce.attiva
-	if lampeggia != _chiusi:
-		_chiusi = lampeggia
-		for p in _fogli:
-			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if lampeggia else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	var piove := Nave.pioggia_dentro and Nave.pioggia > 0.0
 	_pioggia.visible = piove
 	_cerchi.visible = piove
