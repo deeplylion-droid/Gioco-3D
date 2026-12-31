@@ -168,7 +168,7 @@ func deposito(sala: Node) -> void:
 	check.call(absf(p.global_position.y - DepositoPremi.PIANO) < 0.1, "giù per lo scivolo dei pacchi, in piedi nel deposito (%s)" % p.global_position.snapped(Vector3.ONE * 0.01))
 	await vai("il canyon e la sala fino alla parete dei premi", [Vector3(-26.1, 0, 28.8), Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0, 26.0), Vector3(-28.8, 0, 29.1),
 		Vector3(-31.4, 0, 29.2), Vector3(-32.95, 0, 28.75), Vector3(-34.4, 0, 29.2), Vector3(-35.45, 0, 29.1)])
-	var parete := d.stanza.premi
+	var parete: SalaPremi = d.stanza.premi
 	var lui := parete.parete.bambino.global_position + Vector3.UP * 0.5
 	await cammina(Vector3(-35.35, 0, clampf(lui.z, 23.6, 29.3)))
 	# (visto da vicino, ci si volta un attimo e si riguarda: i suoi occhi sono spenti)
@@ -180,7 +180,7 @@ func deposito(sala: Node) -> void:
 	await passi(200)
 	check.call(parete.risolta, "fra i peluche si trova lui guardandolo: scappa e la tenda cade")
 	await vai("nel covo", [Vector3(-35.4, 0, 26.0), Vector3(-38.6, 0, 26.0)])
-	var covo := d.stanza.covo
+	var covo: CovoDeposito = d.stanza.covo
 	var presa := covo.cassetta.get_node_or_null(^"TesseraRitrovata") as Pickup
 	if p.water_pack.tank_amount < 3.0:
 		print("  (scorciatoia: nella tanica non c'era acqua, 6 litri)")

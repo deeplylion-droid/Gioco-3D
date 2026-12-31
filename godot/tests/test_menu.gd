@@ -298,7 +298,9 @@ func _run() -> void:
 		check(overlay.visible and get_tree().paused, "e si torna al menu di pausa")
 	if b_titolo:
 		b_titolo.pressed.emit()
-		for i in 300:
+		# (secondi veri, non fotogrammi: chi se ne va appena entrato aspetta lo script che si sta compilando)
+		var tt := Time.get_ticks_msec()
+		while Time.get_ticks_msec() - tt < 15000:
 			await get_tree().process_frame
 			var s := get_tree().current_scene
 			if s and s.scene_file_path == TITOLO:

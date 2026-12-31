@@ -37,7 +37,7 @@ var pericolo: Material
 var giallo: Material
 var _corpo: StaticBody3D
 var _anta: AnimatableBody3D
-var _vasca: VascaShow
+var _vasca: Node3D      ## (VascaShow: vedi ZonaVasca.vasca)
 var _raccordo_fatto := false
 
 
@@ -208,7 +208,7 @@ func _lampade() -> void:
 
 # --- Il giocatore ------------------------------------------------------------------------------------------------------
 
-func collega(v: VascaShow) -> void:
+func collega(v: Node3D) -> void:
 	_vasca = v
 
 
@@ -220,7 +220,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	var q := p.global_position
 	if q.x > SX0 - 0.1 and q.x < SX1 + 0.1 and q.y > -0.3 and q.y < 1.5 and q.z > Z_SARACINESCA + 1.6 and q.z < Z_SARACINESCA + 8.0:
-		GameState.capture_snapshot("show_uscita", VascaShow.ORDINI[&"palco"],
+		GameState.capture_snapshot("show_uscita", ZonaVasca.ORDINI[&"palco"],
 				Transform3D(Basis(Vector3.UP, PI), Vector3((SX0 + SX1) * 0.5, 0.05, Z_SARACINESCA + 2.4)))
 		var v := _vasca
 		_vasca = null

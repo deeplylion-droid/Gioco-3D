@@ -17,7 +17,7 @@ signal ripartito(s: float)
 ## La lampada davanti al viso di lei: nel tubo e nella torre le lampade di scena non la raggiungono.
 const LAMPADA_VISO := true
 ## Qui è sempre in controluce: i canali della campana (CorpoLei) e l'occhio devono bucare il buio da soli.
-const LUCE_DENTRO := 1.6
+const LUCE_DENTRO := 0.8
 const LUCE_OCCHIO := 0.6
 const ANELLO := true     ## l'anello di vetro sul mare
 const BRACCIA := true    ## lei a braccia aperte in fondo allo scivolo
@@ -97,19 +97,6 @@ var _voce_t := 0.0
 static func risorse() -> Array:
 	return [DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
 			"res://shaders/serpentone/tenda.gdshader", "res://shaders/serpentone/corsa_schermo.gdshader"]
-
-
-## Un materiale per ogni shader nuovo, per il riscaldamento (RiscaldamentoShader.materiali, da SalaTorre): a metà corsa
-## non si compila niente.
-static func materiali_campione() -> Array[Material]:
-	var out: Array[Material] = []
-	for n in ["vetroresina", "tenda", "giunto", "scarico", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto", "schermo_foto"]:
-		var m := ShaderMaterial.new()
-		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
-		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
-		out.append(m)
-	out.append(TempestaTorre.ferro(false))
-	return out
 
 
 ## Parte da un tratto (le partenze di prova di F9 e i test): il giocatore è già sdraiato nel tubo.

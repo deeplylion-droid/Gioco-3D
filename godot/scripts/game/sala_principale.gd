@@ -77,6 +77,15 @@ var sala_torre: Node3D
 ## torre (scatti, misure) si spegne con Engine.set_meta(&"precarica_torre_spento", true).
 @export var precarica_torre := true
 var _torre_in_caricamento := false
+## Le zone lontane si caricano e non si nominano: nominarle faceva compilare alla sala anche loro, 20.000 righe prima di aprirsi. Chi le usa
+## qui aspetta che i loro script siano pronti ([method Game.script_pronti]), o le trova già in scena.
+const TORRE := "res://scripts/game/sala_torre.gd"
+const CONDOTTE := "res://scripts/game/sala_inseguimento.gd"
+const TUNNEL := "res://scripts/game/sala_sottomarino.gd"
+const FORME_TUNNEL := "res://scripts/environment/forme_tunnel.gd"
+## I file della torre e del tunnel ancora da chiedere al thread, finché i loro script non sono compilati.
+var _file_torre_da_chiedere := false
+var _file_tunnel_da_chiedere := false
 # La scena della torre caricata ma non ancora nella sala (il guscio provvisorio resta finché il
 # portone non si apre); _torre_voluta: il portone si è aperto, la torre va messa appena c'è.
 var _torre_pronta: PackedScene
@@ -97,7 +106,7 @@ var _accendendo_torre := false
 var _torre_nascosta: Node3D
 var _torre_preparata := false
 var _dentro_torre := false
-# Gli shader dei materiali che la torre crea da codice, pronti dall'ingresso nella sala (SalaTorre.materiali_campione).
+# Gli shader dei materiali che la torre crea da codice, pronti dall'ingresso nella sala (CampioniTorre).
 var _materiali_torre: Array[Material] = []
 
 # Il bersaglio del getto sulla faccia della medusa (_faccia_bagnabile).
@@ -495,7 +504,7 @@ func _on_fine_demo(body: Node3D) -> void:
 func _setup_torre() -> void:
 	if sala_torre_scena == "" or portone == null:
 		return
-	_materiali_torre = SalaTorre.materiali_campione()
+	_materiali_torre = CampioniTorre.materiali()
 	AttesaZone.non_pronta(&"torre")
 	AttesaZone.non_pronta(&"tunnel")
 	# l'enigma risolto con la torre non ancora pronta (un PC lento): il portone aspetta, la torre va avanti più svelta
@@ -509,7 +518,7 @@ func _setup_torre() -> void:
 			CodaSala.dopo(self, _precarica_torre)
 	if not (GameState.is_restoring() and String(GameState.snapshot.get("checkpoint", "")).begins_with("SalaSottomarino")):
 		# (fuori dal tunnel le forme tenute per le sue ripartenze non servono più: FormeTunnel.prepara)
-		FormeTunnel.lascia_tenute()
+		preload("res://scripts/environment/forme_tenute.gd").lascia()
 	if GameState.is_restoring() and String(GameState.snapshot.get("checkpoint", "")).begins_with("SalaSottomarino"):
 		# si riparte da un checkpoint del tunnel: torre e condotte non ci sono più, solo il tunnel (e niente torre
 		# preparata nascosta quando gli acquari risultano comparsi: vedi _precarica_torre)
@@ -554,7 +563,19 @@ func _carica_torre() -> void:
 
 ## La scena della torre e i file che la torre e l'inseguimento caricano costruendosi.
 func _percorsi_torre() -> Array:
-	return [sala_torre_scena] + SalaInseguimento.risorse() + SalaTorre.risorse()
+	return [sala_torre_scena] + _file_torre()
+
+
+## I file che la torre e l'inseguimento caricano costruendosi (la Polaroid, i cartelloni, lei, le fonti degli arredi).
+func _file_torre() -> Array:
+	return (load(CONDOTTE) as GDScript).call(&"risorse") + (load(TORRE) as GDScript).call(&"risorse")
+
+
+func _chiedi_file_torre() -> void:
+	if _file_torre_da_chiedere and Game.script_pronti([TORRE, CONDOTTE]):
+		_file_torre_da_chiedere = false
+		for r in _file_torre():
+			Game.carica_in_thread(r)
 
 
 ## Proposta D della sonda dei load (scelta del coordinatore del 9 novembre): uscendo dalla sala con la torre ancora
@@ -586,19 +607,18 @@ func _precarica_torre() -> void:
 	var tenuta := GameState.tenuta(sala_torre_scena) as PackedScene
 	if tenuta:
 		_torre_fallita = false
-		for r in SalaInseguimento.risorse() + SalaTorre.risorse():
+		for r in _file_torre():
 			if not ResourceLoader.has_cached(r):
 				Game.carica_in_thread(r)
 		_torre_pronta = tenuta
 		_prepara_torre.call_deferred()
 		return
+	Game.script_pronti([TORRE, CONDOTTE])
 	if Game.carica_in_thread(sala_torre_scena, "PackedScene") == OK:
 		_torre_in_caricamento = true
 		_torre_fallita = false
-		# e i file che la torre e l'inseguimento caricano costruendosi (la Polaroid, i cartelloni, lei, le fonti degli
-		# arredi: SalaTorre.risorse, SalaInseguimento.risorse)
-		for r in SalaInseguimento.risorse() + SalaTorre.risorse():
-			Game.carica_in_thread(r)
+		_file_torre_da_chiedere = true
+		_chiedi_file_torre()
 	else:
 		_torre_fallita = true
 
@@ -608,6 +628,7 @@ func _process(_delta: float) -> void:
 		_aggiorna_sottomarino()
 	if not _torre_in_caricamento or Game.uscendo:
 		return
+	_chiedi_file_torre()
 	var stato := Game.stato_thread(sala_torre_scena)
 	if stato == ResourceLoader.THREAD_LOAD_LOADED:
 		_torre_in_caricamento = false
@@ -616,7 +637,7 @@ func _process(_delta: float) -> void:
 		var tg1 := Time.get_ticks_usec()
 		# tenuta per le ripartenze, con i file dell'inseguimento già arrivati (vedi GameState.tieni)
 		GameState.tieni(sala_torre_scena, scena)
-		for r in SalaInseguimento.risorse() + SalaTorre.risorse():
+		for r in _file_torre():
 			if ResourceLoader.has_cached(r):
 				GameState.tieni(r, load(r))
 		RiscaldamentoShader.segno("torre dal thread: load_threaded_get %.1f ms, tenute %.1f ms" % [(tg1 - tg) / 1000.0, (Time.get_ticks_usec() - tg1) / 1000.0])
@@ -1115,8 +1136,15 @@ func _precarica_sottomarino() -> void:
 		_campioni_tunnel = CampioniTunnel.carica()
 	if Game.carica_in_thread(sala_sottomarino_scena, "PackedScene") == OK:
 		_sottomarino_in_caricamento = true
-		# e i file che il tunnel carica costruendosi (i modelli, lei)
-		for r in SalaSottomarino.risorse():
+		_file_tunnel_da_chiedere = true
+		_chiedi_file_tunnel()
+
+
+## I file che il tunnel carica costruendosi (i modelli, lei).
+func _chiedi_file_tunnel() -> void:
+	if _file_tunnel_da_chiedere and Game.script_pronti([TUNNEL]):
+		_file_tunnel_da_chiedere = false
+		for r in (load(TUNNEL) as GDScript).call(&"risorse"):
 			Game.carica_in_thread(r)
 
 
@@ -1128,6 +1156,7 @@ func _aggiorna_sottomarino() -> void:
 	# (uscendo dal gioco i caricamenti si fermano: qui i materiali campione si leggevano lo stesso, sul thread principale)
 	if Game.uscendo:
 		return
+	_chiedi_file_tunnel()
 	var stato := Game.stato_thread(sala_sottomarino_scena)
 	if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return
@@ -1136,10 +1165,11 @@ func _aggiorna_sottomarino() -> void:
 		return
 	# (il tunnel non entra in un fotogramma già pieno d'altro, al più per qualche fotogramma di fila: vedi
 	# SalaSottomarino.FOTOGRAMMA_PIENO)
-	if stato == ResourceLoader.THREAD_LOAD_LOADED and sala_sottomarino == null \
-			and _tunnel_rimandato < SalaSottomarino.FOTOGRAMMA_PIENO_ATTESE and SalaSottomarino.fotogramma_pieno():
-		_tunnel_rimandato += 1
-		return
+	if stato == ResourceLoader.THREAD_LOAD_LOADED and sala_sottomarino == null:
+		var tunnel: Variant = load(TUNNEL)      # (già compilato: la sua scena è arrivata)
+		if _tunnel_rimandato < int(tunnel.FOTOGRAMMA_PIENO_ATTESE) and bool(tunnel.fotogramma_pieno()):
+			_tunnel_rimandato += 1
+			return
 	_tunnel_rimandato = 0
 	_sottomarino_in_caricamento = false
 	if _campioni_tunnel.is_empty():
@@ -1224,7 +1254,9 @@ func _libera_torre() -> void:
 ## Ripartenza da un checkpoint del tunnel: solo il tunnel (costruito tutto), lei dietro, gli ambienti di prima via.
 func _ripristina_sottomarino() -> void:
 	_torre_liberata = true
-	GameState.lascia(_percorsi_torre())
+	# (se gli script della torre non sono in memoria non c'è niente da lasciare)
+	if ResourceLoader.has_cached(TORRE) and ResourceLoader.has_cached(CONDOTTE):
+		GameState.lascia(_percorsi_torre())
 	_dentro_torre = true
 	if portone and portone.has_method(&"resta_chiuso"):
 		portone.call(&"resta_chiuso")
@@ -1234,7 +1266,7 @@ func _ripristina_sottomarino() -> void:
 	# le forme dei tentacoli di lei adesso, a schermo nero (prima riemergi le calcolava 2 s dopo l'arrivo, in un
 	# fotogramma da 1,2-1,5 s a schermo chiaro); dalla seconda ripartenza sono quelle tenute (FormeTunnel.prepara)
 	# (la prima volta è un fotogramma di 1,2 s, a schermo nero: a pezzi ne costava 2,5)
-	CodaSala.in_testa(self, [func() -> void: FormeTunnel.prepara(sala_sottomarino as SalaSottomarino), _riparti_nel_tunnel])
+	CodaSala.in_testa(self, [func() -> void: (load(FORME_TUNNEL) as GDScript).call(&"prepara", sala_sottomarino), _riparti_nel_tunnel])
 
 
 func _riparti_nel_tunnel() -> void:

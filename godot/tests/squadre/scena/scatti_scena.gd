@@ -410,10 +410,14 @@ func _buio(i: int) -> void:
 
 func _sul_palco(_a: Variant) -> void:
 	var q := zona as QuinteShow
-	# (sul palco si arriva dopo il tradimento: lei dal telo se n'è già andata)
-	q.regola.lei.vattene(0.3)
-	await _passi(40)
+	if q.recita.in_corso:
+		q.recita._fine_spettacolo()
+		q.recita.in_corso = false
+	q.sipario.chiama(false)
 	q.regola.comincia(3)
+	# (sul palco si arriva dopo il tradimento: lei dal telo se n'è già andata, e il faro torna del suo colore)
+	q.regola.lei.vattene(0.3)
+	await _passi(80)
 	q.regola.faro.accendi()
 	q.sipario.comincia()
 	await _passi(60 * 5)

@@ -84,6 +84,7 @@ func prepara() -> void:
 	_telo.name = "Asciugamano"
 	_telo_mesh = _telo.find_children("*", "MeshInstance3D", true, false)[0]
 	var m := (_telo_mesh.mesh.surface_get_material(0) as StandardMaterial3D).duplicate() as StandardMaterial3D
+	_telo_mesh.mesh = _steso(_telo_mesh.mesh as ArrayMesh)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.emission_enabled = true
 	m.emission_texture = m.albedo_texture
@@ -92,17 +93,105 @@ func prepara() -> void:
 	m.emission_energy_multiplier = 0.0
 	_telo_mesh.material_override = m
 	_telo_mat = m
+	# (sta sulla ciambella da prima che ci si salga: acceso col tasto compariva davanti agli occhi)
 	fiume.get_node(^"Ciambella").add_child(_telo)
-	_telo.visible = false
 	fiume.fermate.append({"id": &"ninna", "tratto": &"Uscita", "s": GalleriaNanna.FERMATA_S, "durata": TETTO + 5.0, "giri": 99})   # (paracadute: la corrente riparte anche se la scena si inceppa)
 	fiume.fermata.connect(_su_fermata)
-	fiume.salito.connect(func() -> void:
-		_telo.visible = true
-		_forma(0.0, 0.0))
-	fiume.uscito.connect(func() -> void: _telo.visible = false)
+	fiume.salito.connect(_forma.bind(0.0, 0.0))
+	fiume.uscito.connect(func() -> void: create_tween().tween_method(_forma.bind(0.0), _su, 0.0, 0.5))      # (sceso tu, scivola giù al suo posto)
 
 
 var _telo_mat: StandardMaterial3D
+
+
+## L'asciugamano a riposo, steso sulla ciambella. Il modello lo dà piatto: i due angoli sporgevano di undici centimetri sull'acqua, rigidi come una
+## tavola. Qui segue la gomma, giù dal bordo di fuori e un poco dentro il buco, con le pieghe più basse. Rimboccato («su») e ondeggiante restano
+## quelli del modello.
+static func _steso(m: ArrayMesh) -> ArrayMesh:
+	if m.blend_shape_mode != Mesh.BLEND_SHAPE_MODE_NORMALIZED or m.get_surface_count() != 1:
+		return m
+	var dati := m.surface_get_arrays(0)
+	var punti: PackedVector3Array = dati[Mesh.ARRAY_VERTEX]
+	var normali: PackedVector3Array = dati[Mesh.ARRAY_NORMAL]
+	var tangenti: Variant = dati[Mesh.ARRAY_TANGENT]
+	var spostati := PackedVector3Array()
+	spostati.resize(punti.size())
+	var in_fuori := _profilo_gomma(1.0)
+	var in_dentro := _profilo_gomma(-1.0)
+	for i in punti.size():
+		var v := punti[i]
+		var fuori := Vector3(v.x, 0.0, v.z)
+		var r := fuori.length()
+		fuori /= r
+		var k := absf(r - GOMMA_CIMA) / PASSO_GOMMA
+		var tab := in_fuori if r >= GOMMA_CIMA else in_dentro
+		var q := tab[mini(int(k), 88)].lerp(tab[mini(int(k) + 1, 89)], k - int(k))
+		var gomma := (fuori * q.z + Vector3.UP * q.w).normalized()      # (la normale della gomma lì sotto)
+		var lungo := gomma.cross(fuori.cross(Vector3.UP)).normalized()
+		var piega := lerpf(0.42, 0.22, smoothstep(0.46, 0.66, r))
+		punti[i] = fuori * q.x + Vector3.UP * q.y + gomma * maxf(v.y - TELO_PIANO, 0.0) * piega
+		spostati[i] = punti[i] - v
+		# la normale di una piega più bassa, girata con la gomma
+		var n := normali[i]
+		n = Vector3(n.x * piega, n.y, n.z * piega).normalized()
+		normali[i] = _gira(n, fuori, gomma, lungo)
+		if tangenti is PackedFloat32Array:
+			var tg := _gira(Vector3(tangenti[i * 4], tangenti[i * 4 + 1], tangenti[i * 4 + 2]), fuori, gomma, lungo)
+			tangenti[i * 4] = tg.x
+			tangenti[i * 4 + 1] = tg.y
+			tangenti[i * 4 + 2] = tg.z
+	dati[Mesh.ARRAY_VERTEX] = punti
+	dati[Mesh.ARRAY_NORMAL] = normali
+	dati[Mesh.ARRAY_TANGENT] = tangenti
+	var forme := m.surface_get_blend_shape_arrays(0)
+	var nuova := ArrayMesh.new()
+	nuova.blend_shape_mode = m.blend_shape_mode
+	for k in m.get_blend_shape_count():
+		nuova.add_blend_shape(m.get_blend_shape_name(k))
+		# l'onda è uno scarto dal riposo: si sposta con lui, se no a coperta rimboccata tirava gli angoli
+		if m.get_blend_shape_name(k) == &"onda":
+			var o: PackedVector3Array = forme[k][Mesh.ARRAY_VERTEX]
+			for i in o.size():
+				o[i] += spostati[i]
+			forme[k][Mesh.ARRAY_VERTEX] = o
+	nuova.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, dati, forme)
+	return nuova
+
+
+## La gomma della ciambella vista di taglio, misurata sul modello più tre o quattro millimetri: raggio e altezza della cima, quanto scende in fuori e
+## verso il buco. TELO_PIANO è la quota della stoffa piatta nel modello dell'asciugamano.
+const GOMMA_CIMA := 0.425
+const GOMMA_ALTA := 0.338
+const GOMMA_FUORI := 0.183
+const GOMMA_DENTRO := 0.14
+const GOMMA_GIU := 0.143
+const TELO_PIANO := 0.326
+
+
+## Il profilo della gomma, un passo ogni PASSO_GOMMA metri dalla cima: (raggio, altezza, e la normale: in fuori, in su). In [param verso] (+1 in fuori,
+## -1 nel buco). Oltre il punto più largo la stoffa pende dritta.
+const PASSO_GOMMA := 0.004
+
+
+static func _profilo_gomma(verso: float) -> PackedVector4Array:
+	var a := GOMMA_FUORI if verso > 0.0 else GOMMA_DENTRO
+	var out := PackedVector4Array()
+	var f := 0.0
+	var pende := 0.0
+	for k in 90:
+		var n := Vector2(sin(f) / a, cos(f) / GOMMA_GIU).normalized()
+		out.append(Vector4(GOMMA_CIMA + verso * a * sin(f), GOMMA_ALTA - GOMMA_GIU + GOMMA_GIU * cos(f) - pende, verso * n.x, n.y))
+		if f < PI * 0.5:
+			f = minf(f + PASSO_GOMMA / sqrt(pow(a * cos(f), 2.0) + pow(GOMMA_GIU * sin(f), 2.0)), PI * 0.5)
+		else:
+			pende += PASSO_GOMMA
+	return out
+
+
+## Una direzione del modello piatto (in su la stoffa, in fuori dal centro) portata sulla gomma.
+static func _gira(d: Vector3, fuori: Vector3, gomma: Vector3, lungo: Vector3) -> Vector3:
+	var di_lato := fuori.cross(Vector3.UP)
+	return lungo * d.dot(fuori) + gomma * d.y + di_lato * d.dot(di_lato)
 
 
 ## Lei e la sua luce: create una volta, nascoste, mentre il giocatore è lontano (all'imbocco del ramo d'uscita).

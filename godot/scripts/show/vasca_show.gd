@@ -10,8 +10,8 @@ signal finito
 ## Il giocatore è uscito dalla galleria: la zona si può togliere.
 signal uscito
 
-const POSTO_NEL_MONDO := Vector3(-48, 0, -5)
-const ORDINI := {&"tribuna": 156, &"bordo": 157, &"isola": 158, &"palco": 159}
+const POSTO_NEL_MONDO := ZonaVasca.POSTO_NEL_MONDO
+const ORDINI := ZonaVasca.ORDINI
 const PARTENZE := {
 	&"tribuna": [Vector3(0, 2.6, 25.2), 0.0], &"bordo": [Vector3(-1.5, 0.05, 15.4), 0.0],
 	&"isola": [Vector3(0.2, 0.36, 0.3), 0.0], &"palco": [Vector3(0.8, 0.33, -14.2), PI],

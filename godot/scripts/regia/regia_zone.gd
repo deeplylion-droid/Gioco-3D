@@ -293,6 +293,8 @@ func _cerotto_in_fronte(orso: Node3D) -> MeshInstance3D:
 	mat.uv1_scale = Vector3(512.0 / 1024.0, 204.0 / 1020.0, 1.0)
 	mat.uv1_offset = Vector3(0.0, 3.0 * 204.0 / 1020.0, 0.0)      # (il cuore, sul foglio dei cerotti)
 	c.material_override = mat
+	# (la stanza è già passata da UnificaMateriali: il cerotto, che arriva dopo, si portava uno shader tutto suo da compilare a gioco avviato)
+	UnificaMateriali.unifica(c)
 	c.visible = false
 	add_child(c)
 	# (steso sulla fronte, che è inclinata all'indietro, sopra il pelo)
@@ -422,12 +424,16 @@ func _tunnel() -> void:
 			await get_tree().create_timer(0.55, false).timeout)
 
 
+## (ColpoBussa e StazioneTunnel non si nominano: si portavano dietro tutto il tunnel, 16.000 righe compilate prima di aprire la sala)
+const COLPO_BUSSA := "res://scripts/regia/colpo_bussa.gd"
+
+
 ## Colpo 10, nella stazione: il tunnel si costruisce a pezzi, si aspetta che ci sia.
 func _bussa() -> void:
 	for i in 60:
 		var st = casa.get(&"stazione")
-		if st is StazioneTunnel:
-			var c := ColpoBussa.new()
+		if st is Node3D and st.has_signal(&"chiusa_dentro"):
+			var c: Node = (load(COLPO_BUSSA) as GDScript).new()
 			c.name = "Colpo10Bussa"
 			c.stazione = st
 			add_child(c)

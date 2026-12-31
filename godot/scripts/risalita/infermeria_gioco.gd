@@ -16,15 +16,15 @@ extends Node3D
 
 const DIR := "res://assets/infermeria/"
 const TEX := "res://assets/infermeria/texture/"
-const L := 3.2
+const L := MisureStanze.INFERMERIA_L
 const H := 3.0
 const FASCIA := 1.5
 ## Il vano della cassaforte nel muro est (centro sul filo del muro) e la sua misura.
 const CASSA := Vector3(3.2, 1.3, -1.05)
 const VANO := 0.5
 ## Le porte: [x del centro, larghezza del vano].
-const PORTA_SUD := 1.6
-const PORTA_NORD := -2.2
+const PORTA_SUD := MisureStanze.INFERMERIA_PORTA_SUD
+const PORTA_NORD := MisureStanze.INFERMERIA_PORTA_NORD
 const LARGO_PORTA := 1.0
 ## Secondi per aprire la porta nord col pulsantone (il suono della porta del ponte dura 3,4 s).
 const DURATA_APERTURA_NORD := 2.6
@@ -549,10 +549,16 @@ func _arredi() -> void:
 	_scarico_lavandino(Vector3(-0.6, 0.415, L - 0.255))
 
 
-## Dal sifone del lavandino ([param da], il suo asse) al muro, con la rosetta: prima lo scarico finiva per aria, a 32 cm da terra.
+## Quanto sta su, dal piede del modello, il centro della rosetta del rubinetto.
+const ROSETTA_RUBINETTO := 0.573
+
+
+## Dal sifone del lavandino ([param da], il suo asse) al muro, con la rosetta: prima lo scarico finiva per aria, a 32 cm da terra. E dietro la rosetta
+## del rubinetto un fondello: il modello la teneva a un centimetro e mezzo dal muro.
 func _scarico_lavandino(da: Vector3) -> void:
 	var m := _colore(Color(0.46, 0.47, 0.46), 0.85, 0.38)
-	for t: Array in [["ScaricoLavandino", 0.019, L - da.z, (da.z + L) * 0.5], ["RosettaScarico", 0.042, 0.012, L - 0.006]]:
+	for t: Array in [["ScaricoLavandino", 0.019, L - da.z, (da.z + L) * 0.5, da.y], ["RosettaScarico", 0.042, 0.012, L - 0.006, da.y],
+			["FondelloRubinetto", 0.043, 0.018, L - 0.009, 0.32 + ROSETTA_RUBINETTO]]:
 		var c := CylinderMesh.new()
 		c.top_radius = t[1]
 		c.bottom_radius = t[1]
@@ -564,7 +570,7 @@ func _scarico_lavandino(da: Vector3) -> void:
 		mi.name = t[0]
 		mi.mesh = c
 		mi.rotation.x = PI * 0.5
-		mi.position = Vector3(da.x, da.y, t[3])
+		mi.position = Vector3(da.x, t[4], t[3])
 		add_child(mi)
 
 
