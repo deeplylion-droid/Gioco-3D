@@ -1,10 +1,11 @@
 shader_type spatial;
 // Le piastrelle del lava-piedi e dei tornelli: il colore e la luce sono quelli di piastrelle.gdshader, da cui è fatto; dentro la zona
 // la superficie è di ceramica vera e bagnata. Fuori dalla zona è lo stesso shader (la mesh è una sola con le docce).
-// - posate a mano: ognuna un filo storta e bombata, riflette per conto suo;
+// - lo smalto è liscio, e ogni piastrella è posata a mano, un filo storta e bombata: riflette per conto suo;
 // - la malta è porosa, più sporca in basso, e il calcare opaco segue i rivoli che si sono asciugati;
-// - un velo d'acqua scende dai muri verso la vasca, riempie le fughe e luccica; a terra l'acqua si ferma nelle fughe.
-// Due letture di texture in più sui muri, che però non fanno più quelle dei pavimenti: nel conto sono due di meno.
+// - qualche rivolo scende dal soffitto, e un velo d'acqua continuo va verso la vasca: riempie le fughe e luccica; a terra l'acqua si ferma
+//   nelle fughe.
+// Tre letture di texture in più sui muri, che però non fanno più quelle dei pavimenti: nel conto sono una di meno.
 // Per il resto, contro la ripetizione:
 // - ogni piastrella ha tinta, ruvidità e sporco suoi (hash della cella della griglia);
 // - macro-variazione e chiazze bagnate in spazio mondo (sul pavimento: quasi a specchio);
@@ -42,6 +43,9 @@ uniform float sfalsa = 0.0;
 uniform float storte : hint_range(0.0, 3.0) = 1.0;
 uniform float calcare : hint_range(0.0, 2.0) = 1.0;
 uniform float velo_acqua : hint_range(0.0, 2.0) = 1.0;
+// quanto resta della ruvidità della texture fra una fuga e l'altra (1: com'era), e quanti rivoli scendono dal soffitto
+uniform float smalto : hint_range(0.0, 1.0) = 0.45;
+uniform float rivoli : hint_range(0.0, 2.0) = 1.0;
 
 varying vec3 pos_mondo;
 varying vec3 norm_mondo;
@@ -125,14 +129,18 @@ void fragment() {
 			// il velo: pochi rivoli in alto, sempre più larghi, continuo vicino alla vasca
 			float giu = smoothstep(2.3, 0.0, alto);
 			float rivolo = smoothstep(0.80 - giu * 0.10, 0.92 - giu * 0.12, righe) * smoothstep(0.02, 0.35, giu) * velo_acqua;
+			// (letta quasi per il lungo: righe sottili e continue, dal soffitto alla fascia verde)
+			float alti = texture(colature, vec2(lungo * 0.86 + 0.31, 0.33 + alto * 0.045)).r;
+			rivolo = clamp(max(rivolo, smoothstep(0.83, 0.90, alti) * smoothstep(0.0, 0.3, 2.55 - alto) * rivoli), 0.0, 1.0);
 			// il calcare: dove i rivoli si sono asciugati, e una riga poco sopra l'acqua
 			float secco = smoothstep(0.45, 0.72, righe) * (1.0 - rivolo) * (0.35 + 0.65 * giu);
 			secco = max(secco, smoothstep(0.10, 0.02, abs(alto - 0.09 - 0.03 * righe)) * 0.8) * calcare * (1.0 - fuga * 0.5);
 			// (la tinta resta quella della piastrella: il calcare la vela, non la ingrigisce)
 			alb = mix(alb, alb * 0.88 + vec3(dot(alb, vec3(0.30, 0.59, 0.11))) * 0.26 + 0.004, secco * 0.55);
-			rgh = mix(rgh + (c - 0.5) * 0.10, 0.62, secco * 0.62);
+			rgh = mix(rgh, rgh * smalto + c * 0.07, 1.0 - fuga);
+			rgh = mix(rgh, 0.62, secco * 0.62);
 			// la malta: porosa, verso il basso più sporca
-			alb *= 1.0 - fuga * (0.05 + 0.17 * giu);
+			alb *= 1.0 - fuga * (0.14 + 0.16 * giu);
 			rgh = mix(rgh, 0.93, fuga * 0.85);
 			// dove scorre l'acqua la ceramica è uno specchio che trema, e le fughe si riempiono
 			float onda = texture(rumore, vec2(lungo * 2.6, p.y * 0.55 + TIME * 0.045)).r - 0.5;
