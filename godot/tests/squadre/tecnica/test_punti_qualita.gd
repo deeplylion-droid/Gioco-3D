@@ -32,6 +32,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	controlla(await _colore() == "blu", "prima si vede dagli occhi del giocatore")
 	Grafica.valori["qualita_provata"] = false
+	QualitaAutomatica.tutti_i_punti = true
 	var q := QualitaAutomatica.avvia(get_tree())
 	var visti := {}
 	var sempre_lui := true

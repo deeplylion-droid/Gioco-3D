@@ -11,8 +11,8 @@ extends Node
 ## - Se a chi giocava già cambia il preset, lo dicono le opzioni («scelto in automatico: …»), come sempre: niente avvisi sullo schermo.
 ## - Fluido: la scheda video e il processore insieme disegnano un fotogramma in al più [constant COSTO_MS]. Non i fotogrammi al secondo, che
 ##   con la sincronia verticale si fermano a 60 anche quando la scheda è al limite.
-## - Si misura dove il gioco pesa di più ([constant PUNTI]) e non dove si trova il giocatore: il corridoio del risveglio è una stanza leggera,
-##   e quanto costi in più la sala dipende dalla scheda. Torre, pompe e condotte costano meno della sala.
+## - Si misura dagli occhi del giocatore (il corridoio del risveglio, coi suoi muri fitti) e dove la sala pesa di più ([constant PUNTI]): quale dei
+##   due costi di più dipende dalla scheda. Conta il peggiore. Torre, pompe e condotte costano meno.
 ## - Il giocatore intanto è fermo (input spento), e alla fine lo schermo si schiarisce come sempre.
 
 ## I punti pesanti della sala: [occhi, punto guardato]. Li guarda una camera che conosce solo il motore: per gli script quella del giocatore
@@ -59,6 +59,8 @@ static func da_fare() -> bool:
 ## Solo per i test (tests/test_primo_ingresso.gd): la prova si fa anche con --script, dalla schermata di caricamento vera,
 ## e la misura è [member misura_finta_test] (preset -> fluido) se c'è.
 static var forza_nei_test := false
+## Solo per i test: si guardano tutti i punti anche quando il primo costa già troppo.
+static var tutti_i_punti := false
 
 
 ## La prova della qualità è in corso adesso (lo schermo resta nero finché non finisce)?
@@ -125,12 +127,12 @@ func _misura(preset: String, rid: RID) -> float:
 	var punti: Array = PUNTI.get(ora.scene_file_path if ora else "", [])
 	if punti.is_empty():
 		return await _misura_qui(preset, rid, COSTO_QUI_MS)
-	var usato := 0.0
+	var usato := await _misura_qui(preset, rid, COSTO_MS)
 	for p: Array in punti:
+		if usato > 1.0 and not tutti_i_punti:
+			break
 		_guarda(rid, p[0], p[1])
 		usato = maxf(usato, await _misura_qui(preset, rid, COSTO_MS))
-		if usato > 1.0:
-			break
 	_torna(rid)
 	return usato
 
