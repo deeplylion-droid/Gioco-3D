@@ -1409,3 +1409,16 @@ Alla ripartenza, nell'ordine:
 - **Candidata B** = 7cab2f50d0: CI 52914930378, Vulkan 52914930386, partite alle 06:20.
 - Pagina «Le ultime scelte» creata e mandata all'autore (squalo, Jilly, polvere, infermeria, pozze): nessuna risposta ancora.
 - Mancano: rapporti finali dei due collaudi (con l'ambiente tornato: «Continua» deve vedersi come dopo una morte), giro delle sonde di regole (12a, 12b), poi note, `main`, Release, guida.
+
+### 31 dicembre, 07:06 UTC — 0.9.0 su `main`, build in corso
+
+- **Candidata B** (7cab2f50d0, 52914930378): 11 gruppi su 12 verdi, posizionamento compreso. Il solo rosso erano i conti del fiume (29 shader contro 28: la stoffa dell'asciugamano della ninna nanna, visibile dall'inizio): tetto portato a 30 col motivo (`docs/visione/bilanci/fiume.json`).
+- **Due collaudi chiusi, promossi tutti e due**: zone di mezzo (circa 1.300 scatti) e dal blackout ai titoli (circa 300 scatti più 591 controlli di ripartenza). Nessun difetto grave aperto. Rapporti nelle note della sessione; strumenti salvati su `lavoro/z-collaudo-fine` e `lavoro/z-collaudo-mezzo`.
+- **Ambiente della sala, confermato col renderer vero**: «Continua» e dopo una morte si vedono uguali in sala (1,9 su 255), torre e tunnel (0,9). Coi materiali veri la sala al buio è a 0,0 stop dalla 0.6.1.
+- Entrati dopo la candidata B: lampada blu della vasca che passava il muro della scala, occhi di ricambio uguali a quelli di Jilly, palma delle rapide piantata a fondo, gocce sui pavimenti bagnati, zona vecchia che si toglie a pezzi senza più comandare i figli già tolti (`previously freed`).
+- **Vulkan prima delle ultime unioni** (52901241956): tutto a posto; il rosso del primo avvio è il «codice 134» noto, nella chiusura completa del motore usata solo dalla prova. Memoria al primo avvio: 3.213 MB contro 5.103 della 0.6.1 (50960781723).
+- **`main` = 2012f4a644**, run 52920724266: da qui nasce la Release v0.9.0.
+- **Disco pieno** alle 06:28-06:36: tolti registri e cache di prove finite e gli zip già estratti (circa 1,5 GB). La copia locale aveva l'importazione vecchia delle rocce delle rapide: `prova.sh misto importa 900 --importa` dopo ogni unione che porta modelli.
+- **Pagina «Le ultime scelte»** aggiornata con una sesta domanda: la foto ricordo della torre, dove si vedono le mani.
+
+**Difetti piccoli rimasti, per la 0.9.1** (dai due rapporti): disegno dei letti nel labirinto al buio totale; giunta di un pixel e macchie lisce nella galleria delle rapide; ellissi grigie voltandosi nello scivolo del deposito; matassa del terzo gommone che compare a 3,4 m; striscia aperta di 14 cm sotto il vano del montacarichi (nera); fascia nera sugli smussi della galleria bassa; riga viola nello spigolo del portello; manopola della stazione quasi nera; bava rosa oltre il bordo e puntone tagliato nelle condotte e nella torre (com'erano); tubo dell'interruttore a metà muro nel bacino; secchio e parapetti della torre 1 cm sopra il grigliato; passi muti sugli scivoli (com'era).
