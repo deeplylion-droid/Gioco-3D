@@ -99,6 +99,7 @@ func _run() -> void:
 	await fisica(10)
 	prova("dal teatro si entra a piedi nella tribuna", await cammina([Vector3(-48.0, 0, 20.2)], 8.0))
 	prova("in piedi sulla tribuna (%.2f)" % p.global_position.y, absf(p.global_position.y - 2.6) < 0.1)
+	prova("e la lampada blu della vasca è accesa", (v.find_child("LuceGuardia", true, false) as OmniLight3D).visible)
 	prova("checkpoint della tribuna", GameState.snapshot.get("checkpoint", "") == "show_tribuna" and int(GameState.snapshot.get("order", 0)) == 156)
 
 	print("== ripartire dalla tribuna")
@@ -130,6 +131,8 @@ func _run() -> void:
 				var h := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(da, da + Vector3(lato * 1.2, 0, 0), Layers.WORLD))
 				if h.is_empty() or absf((h["position"] as Vector3).x - da.x) > 0.78:
 					aperti.append(da)
+	var guardia := v.find_child("LuceGuardia", true, false) as OmniLight3D
+	prova("la lampada blu della vasca è spenta mentre si sale (passava il muro)", guardia != null and not guardia.visible)
 	prova("i fianchi della scala sono chiusi %s" % (str(aperti.slice(0, 3)) if aperti else ""), aperti.is_empty())
 	prova("il corridoio verso sud", await cammina([Vector3(-35.95, 0, 20.0)], 10.0))
 	prova("checkpoint d'uscita, saracinesca giù, vasca tolta", GameState.snapshot.get("checkpoint", "") == "show_uscita" and z.uscita.chiusa and z.vasca == null)
