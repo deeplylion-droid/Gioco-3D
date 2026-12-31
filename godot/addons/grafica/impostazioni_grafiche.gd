@@ -157,6 +157,7 @@ func _ready() -> void:
 	add_child(ombre_a_riposo)
 	_attiva_shader_avanzati()
 	get_tree().node_added.connect(_su_nodo_aggiunto)
+	get_viewport().size_changed.connect(_applica_scala)
 	applica_tutto.call_deferred()
 
 
@@ -388,11 +389,21 @@ func _applica_finestra() -> void:
 	Engine.max_fps = int(valori["limite_fps"])
 
 
+## Il motore assegna le lampade a quadretti di 32 pixel interni: quando in fondo allo schermo ne avanzano da 1 a 3 righe, lì non ne mette
+## nessuna e il bordo resta nero (tre pixel a 720p a qualità bassa: 482 righe; collaudo del 31 dicembre). Si disegnano quelle poche righe in meno.
+static func scala_giusta(scala: float, alto: float) -> float:
+	var righe := int(alto * scala)
+	var avanza := righe % 32
+	if scala >= 1.0 or righe < 64 or avanza == 0 or avanza > 3:
+		return scala
+	return (righe - avanza + 0.01) / alto
+
+
 func _applica_scala() -> void:
 	var vp := get_viewport()
 	vp.scaling_3d_mode = [Viewport.SCALING_3D_MODE_BILINEAR, Viewport.SCALING_3D_MODE_FSR,
 		Viewport.SCALING_3D_MODE_FSR2][clampi(int(in_uso("upscaler")), 0, 2)]
-	vp.scaling_3d_scale = clampf(float(in_uso("scala_rendering")), 0.25, 2.0)
+	vp.scaling_3d_scale = scala_giusta(clampf(float(in_uso("scala_rendering")), 0.25, 2.0), float((vp as Window).size.y) if vp is Window else vp.get_visible_rect().size.y)
 	vp.fsr_sharpness = float(in_uso("nitidezza_fsr"))
 
 

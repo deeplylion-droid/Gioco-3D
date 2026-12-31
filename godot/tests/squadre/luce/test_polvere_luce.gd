@@ -62,6 +62,22 @@ func _run() -> void:
 	_ok("il fascio viene prima delle lampade tonde", _polvere._posti.any(func(q): return q.luce == fascio))
 	_ok("due chiamate di disegno, nessuna luce e nessuna ombra", _polvere.get_child_count() == 2 and _polvere.find_children("*", "Light3D", true, false).is_empty()
 			and _polvere._posti.all(func(q): return q.mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF))
+	# la luce di lei: niente granelli, anche se è la più forte
+	var lei := Node3D.new()
+	lei.name = "LeiDiProva"
+	mondo.add_child(lei)
+	fascio.reparent(lei)
+	await _passano(90)
+	_ok("la luce di lei non ha polvere, e il posto lo prende un'altra lampada", _viste() == 2 and not _polvere._posti.any(func(q): return q.luce == fascio))
+	fascio.reparent(mondo)
+	# di lontano sfuma
+	await _passano(180)
+	var vicino := _quanta(fascio)
+	cam.position.z = 12.0
+	await _passano(60)
+	_ok("di lontano la polvere di una lampada sfuma (%.2f a 4 m, %.2f a 12 m)" % [vicino, _quanta(fascio)], vicino > 0.95 and _quanta(fascio) < 0.1)
+	cam.position.z = 4.0
+	await _passano(60)
 	# una scena che vuole l'aria pulita
 	mondo.add_to_group(POLVERE.FERMA)
 	await _passano(90)
@@ -99,8 +115,19 @@ func _run() -> void:
 	await _passano(90)
 	_ok("liberate le lampade, niente", _viste() == 0)
 	GameState.player = prima
+	# la scala di rendering che lascerebbe una riga senza lampade in fondo allo schermo
+	for c: Array in [[0.67, 720.0, 480], [0.67, 768.0, 512], [0.67, 1080.0, 723], [0.85, 1080.0, 918], [1.0, 1080.0, 1080]]:
+		var righe := int(Grafica.scala_giusta(c[0], c[1]) * c[1])
+		_ok("a %d righe con scala %.2f se ne disegnano %d: in fondo non ne avanzano da 1 a 3" % [c[1], c[0], righe], righe == c[2] and not righe % 32 in [1, 2, 3])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_bene, _male])
 	get_tree().quit(1 if _male > 0 else 0)
+
+
+func _quanta(l: Light3D) -> float:
+	for q in _polvere._posti:
+		if q.luce == l:
+			return float((q.mat as ShaderMaterial).get_shader_parameter(&"quanta"))
+	return 0.0
 
 
 func _viste() -> int:

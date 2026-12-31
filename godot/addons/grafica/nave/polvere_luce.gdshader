@@ -11,6 +11,7 @@ uniform float apre = 0.6;             // tangente dell'apertura del cono; 0: una
 uniform float quanta : hint_range(0.0, 1.0) = 0.0;
 uniform float chiara = 0.6;
 const float AVANTI = 0.45;            // quanto rimanda la luce in avanti, verso chi guarda la lampada
+const float GRANDE = 0.009;           // raggio (in mezze altezze di schermo) oltre cui un granello vicino è fuori fuoco: più è grande, meno è chiaro
 varying vec3 v_c;
 void vertex() {
 	vec4 s = INSTANCE_CUSTOM;
@@ -42,6 +43,7 @@ void vertex() {
 	float a = quanta * smoothstep(0.35, 0.9, d) * smoothstep(0.0, 0.15, giro) * smoothstep(1.0, 0.85, giro);
 	a *= mix(1.0, (misura * misura) / (w * w), 0.7) * (0.55 + 0.45 * sin(t * (0.5 + s.x) + s.y * 30.0));
 	a *= smoothstep(1.0, 0.7, dl / (lungo * 1.05));
+	a *= min(1.0, pow(GRANDE * d / (w * abs(PROJECTION_MATRIX[1][1])), 1.6));
 	v_c = min(luce * chiara * fase / (0.25 + dl * dl), vec3(3.0)) * a;
 }
 void fragment() {
