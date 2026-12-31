@@ -277,20 +277,14 @@ const MURO_CONDOTTE_X := 40.0
 func prepara_materiali(principale: Viewport, fotogrammi := 4) -> void:
 	if principale == null or not is_inside_tree():
 		return
-	# lei dietro l'oblò, visibile e ferma nella sua posa, si disegna con la torre (oblò leggeri di mascotte): a metà nella
-	# posa del distacco, e alla fine il giro intorno all'oblò nella sua luce (con la lancia sotto una luce come la sua),
-	# ancora sullo strato fuori vista
+	# lei dietro l'oblò, visibile e ferma nella sua posa, si disegna con la torre (oblò leggeri di mascotte): a metà nella posa del distacco
 	var con_oblo := oblo != null and is_instance_valid(oblo)
 	if con_oblo:
 		oblo.mostra_per_preparare()
 	var a_meta := func() -> void:
 		if oblo and is_instance_valid(oblo):
 			oblo.stacco_per_preparare()
-	var alla_fine := func() -> void:
-		if oblo and is_instance_valid(oblo) and is_inside_tree():
-			await oblo.giro_nella_sua_luce(principale)
-	await RiscaldamentoShader.disegna_fuori_vista(self, principale, fotogrammi, a_meta if con_oblo else Callable(),
-			alla_fine if con_oblo else Callable())
+	await RiscaldamentoShader.disegna_fuori_vista(self, principale, fotogrammi, a_meta if con_oblo else Callable())
 	if con_oblo and is_instance_valid(oblo):
 		oblo.fine_preparazione()
 

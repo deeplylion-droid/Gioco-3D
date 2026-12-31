@@ -77,6 +77,11 @@ func _run() -> void:
 	# come dietro la schermata di caricamento (RiscaldamentoShader)
 	if not OS.get_cmdline_user_args().has("senza_riscaldamento"):
 		await RiscaldamentoShader.riscalda_scale(self, get_viewport())
+	# (ogni gradino sposta anche il mip delle texture, e il renderer software della CI la prima volta ricompila per questo ogni shader con delle
+	# texture: 150-250 ms che una scheda vera non ha, misurati col solo scarto. Si fa prima, e qui sotto si misura solo il cambio)
+	get_viewport().texture_mipmap_bias = -0.1
+	await _fotogrammi(4)
+	get_viewport().texture_mipmap_bias = 0.0
 	await _fotogrammi(12)
 	var fermo := await _fotogrammi(15)
 	print("fermo: fotogramma più lungo %.0f ms" % fermo)
