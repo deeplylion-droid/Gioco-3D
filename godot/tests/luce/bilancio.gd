@@ -13,6 +13,7 @@ extends Node
 ##         «res://…gd» è un interruttore, la variabile statica di uno script (per gli effetti: attesa=90, che ci mettono un po');
 ##         «lei»: {"vicina": 0.9} è lei che sta arrivando (la vignettatura si stringe; attesa=90).
 ##         «ambiente»: {"di": "tecnici"} dà alla camera l'ambiente di LookTecnici (nella 0.6.1 la sua scatola copriva anche gli interni).
+##   film=96: dopo lo scatto di ogni prova (di «com» se è da sola), altrettanti fotogrammi a 24 al secondo, con la testa che gira appena.
 ##   peso=1: per ogni camera misura che cosa pesa, togliendo una cosa per volta (ombre, lampade, materiali, rimbalzo, nebbia…).
 ##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
 ##   da_sola=1: gli interni senza passare dalla sala (in locale, con scatto.sh); la sala senza le altre zone. scala=0.5: disegna a metà
@@ -110,8 +111,29 @@ func _run() -> void:
 			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s   un fotogramma %.0f ms, senza disegnarlo %.0f" % [ms, fermi])
 			if o.has("peso"):
 				await _peso(nome)
+			if o.has("film") and (v != "com" or o.get("varianti", "com") == "com"):
+				await _film(viste[nome], "%s_%s__%s" % [zona, nome, v], int(o["film"]))
 	_disegna(true)      # (con la vista spenta gli interni non uscivano più)
 	get_tree().quit()
+
+
+## Un filmato della vista: [param quanti] fotogrammi, 24 al secondo, larghi 960, con la testa che gira appena (per vedere cose che si muovono).
+func _film(vista: Array, nome: String, quanti: int) -> void:
+	_disegna(true)
+	Engine.time_scale = Engine.physics_ticks_per_second / 24.0      # (la corsa va a 60 fotogrammi al secondo fissi)
+	for i in quanti:
+		var t := i / 24.0
+		var k := smoothstep(0.0, 1.0, float(i) / quanti) - 0.5
+		cam.look_at_from_position(vista[0] + Vector3(0, 0.004 * sin(t * 1.9), 0), vista[1])
+		cam.rotate_y(deg_to_rad(1.6 * k))
+		cam.rotate_object_local(Vector3.RIGHT, deg_to_rad(0.18 * sin(t * 1.9)))
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		img.resize(960, 540, Image.INTERPOLATE_LANCZOS)
+		img.save_jpg(cartella.path_join("%s_film%03d.jpg" % [nome, i]), 0.95)
+	Engine.time_scale = 1.0
+	_disegna(false)
+	print("filmato di ", quanti, " fotogrammi, ", Time.get_ticks_msec() / 1000, " s")
 
 
 ## Che cosa pesa in questa vista: quanto dura un fotogramma com'è, e togliendo una cosa per volta. Sul renderer software conta il lavoro
@@ -341,6 +363,11 @@ func _per_nome(zona: String, nomi: Array) -> Dictionary:
 			var s := {"piede": [Vector3(xs, y + 1.6, z), Vector3(xs + 8.0, -1.0, z)], "cima": [Vector3(xc + 1.0, 1.6, z), Vector3(xs + 2.0, y + 1.0, z)],
 					"tratto": [Vector3(xc + 1.0, 1.6, z - 0.4), Vector3(xc + 1.0, 1.2, c3.z)], "piano": [Vector3(xc + 1.2, 1.6, c3.z), Vector3(c3.x, 1.3, c3.z)],
 					"personale": [Vector3(-35.0, y + 1.6, 50.5), Vector3(-35.0, y + 1.3, 48.0)]}
+			var m := livello.get_node_or_null(^"Risalita/Marker")
+			if m:      # (la scala e il corridoio che vanno al fiume)
+				var fondo := (m.get_node(^"FondoScalaFiume") as Node3D).global_position
+				s["scala_fiume"] = [(m.get_node(^"CimaScalaFiume") as Node3D).global_position + Vector3(0, 1.6, 0), fondo + Vector3(0, 1.0, 0)]
+				s["corridoio_fiume"] = [fondo + Vector3(0, 1.6, 1.2), (m.get_node(^"PortaFiume") as Node3D).global_position + Vector3(0, 1.2, 1.0)]
 			for n in s:
 				if nomi.is_empty() or n in nomi:
 					tutte[n] = s[n]
@@ -369,6 +396,7 @@ func _vai(v: Array) -> void:
 	else:
 		p.teleport(v[0], 0.0, 0.0)
 		p.look_at_point(v[1])
+		p.teleport(v[0], p.yaw, p.pitch)      # (corpo e testa già girati: se no la camera, messa qui sotto, girava due volte)
 		if p.has_method(&"get_aim_transform"):
 			p.camera.global_transform = p.get_aim_transform()
 
@@ -389,9 +417,6 @@ func _fermi() -> void:
 			n.set(&"livello_fermo", -0.9)
 		elif &"ferma" in n and n is OmniLight3D:
 			n.set(&"ferma", 1.0)
-		elif n.has_method(&"metti") and n.has_method(&"giro"):      # (la rossa che gira: a un punto del giro, 0,25 in faccia e 0,75 nel muro)
-			n.set_process(false)
-			n.call(&"metti", float(o.get("giro", "0.25")))
 
 
 # --- le stanze ----------------------------------------------------------------------------------
