@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52885694920
+rap-giorno || scatti_rapide.gd | {} viste=giorno,scene,galleria,pozza_a,vacanza,giallo,spiaggia_b,arenato,arenato_b,foglio_u,sca,tubo,tubo_b disegni=8
+rap-notte || scatti_rapide.gd | {} viste=notte,not_0,lap,giro_12,giro_13,giro_14b,giro_15,giro_19,giro_30,balcone_p2,terr,terr_su,bello_b,corri,corri_b disegni=8
+rap-vicini || scatti_rapide.gd | {} viste=vicini
+deposito || squadre/scena/scatti_scena.gd | {} zona=deposito disegni=5 vicino=anche
+teatro || squadre/scena/scatti_scena.gd | {} zona=teatro disegni=4 viste=04_recita_42,06_recita_87,07_segno_a,10_palco,12_dietro_muro,13_tradita,05_recita_60
+vasca || squadre/scena/scatti_scena.gd | {} zona=vasca disegni=4 viste=02_tribuna_lato,05_bordo_destra,07_isola_indietro,08_isola_ovest,10_palco_fondo,11_galleria
