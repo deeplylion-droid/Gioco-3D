@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    è montata nella torre
+  ok    c'è la lanterna di vetro
+dal vetro a 14.37 m fino a 10.00 m; urti: []
+  ok    attorno non c'è niente
+  portone: 14.2 m, si vede true
+  pedana3: 22.0 m, si vede true
+  pedana6: 20.9 m, si vede true
+  fondo: 31.7 m, si vede true
+     coperta da Struttura/torre_A_grigliati/StaticBody3D a (27.6, -9.0, -9.400001)
+  piano 0: la vedono 17 posti su 62  (20.7, 0.0, -17.5) (21.7, 0.0, -13.5) (34.7, 0.0, -8.5)
+  piano -3: la vedono 25 posti su 57  (24.7, -3.3, -12.5) (33.7, -2.9, -21.5) (34.7, -3.0, -18.5) (35.7, -3.0, -18.5) (38.7, -2.8, -17.5)
+  piano -6: la vedono 24 posti su 65  (24.7, -6.0, -22.5) (33.7, -5.9, -7.5) (34.7, -6.0, -6.5) (36.7, -6.0, -9.5)
+  piano -9: la vedono 26 posti su 63  (22.7, -9.0, -10.5) (23.7, -8.900001, -7.5) (25.7, -9.0, -6.5) (27.7, -9.0, -6.5) (36.7, -9.0, -22.5)
+  piano -12: la vedono 3 posti su 44  (24.7, -12.2, -10.5)
+  piano -20: la vedono 91 posti su 391  (20.7, -20.0, -17.5) (20.7, -20.0, -11.5) (20.7, -20.0, -4.5) (21.7, -20.0, -6.5) (22.7, -20.0, -7.5) (23.7, -20.0, -6.5) (24.7, -20.0, -5.5) (26.7, -20.0, -6.5) (28.7, -20.0, -11.5) (29.7, -20.0, -4.5) (31.7, -20.0, -6.5) (33.7, -20.0, -18.5) (34.7, -20.0, -21.5) (35.7, -20.0, -18.5) (37.7, -20.0, -7.5) (39.7, -20.0, -7.5)
+  ok    chi è vicino non la muove
+  ok    se non la si guarda pende e basta
+  ok    guardata, sale di 30 cm
+  ok    una volta sola, e finché la si guarda resta
+  ok    appena non la si guarda più, non c'è
+  ok    e non torna
+test_treccia: OK
+WARNING: 1029 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

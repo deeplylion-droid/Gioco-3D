@@ -1,0 +1,1199 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 3278.776ms): 
+	-Frame Begin: 0.01750000007451ms
+	-Prepare Render Frame: 0.12899999320507ms
+	-Setup 3D Scene: 0.13050000369549ms
+	-Render Depth Pre-Pass: 138.733505249023ms
+	-Process Pre Opaque Compositor Effects: 0.11249999701977ms
+	-Setup Shadows: 0.03150000050664ms
+	-Pre Opaque Render: 0.12849999964237ms
+	-Update Volumetric Fog: 0.10849999636412ms
+	-Render Opaque Pass: 1272.58654785156ms
+	-Process Post Opaque Compositor Effects: 0.01400000043213ms
+	-Sub-Surface Scattering: 20.8129997253418ms
+	-Merge Specular: 14.5544996261597ms
+	-Copy Depth Texture: 0.01899999938905ms
+	-Process Pre Transparent Compositor Effects: 0.01200000010431ms
+	-Render 3D Transparent Pass: 0.04600000008941ms
+	-Resolve: 0.01449999958277ms
+	-Process Post Transparent Compositor Effects: 0.01350000035018ms
+	-Tonemap: 190.619506835938ms
+	-Cull 2D Lights: 0.02199999988079ms
+	-Cull CanvasItem Tree: 0.05950000137091ms
+	-Render CanvasItems: 0.12149999290705ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 62.215ms): 
+	-Frame Begin: 0.05390909043225ms
+	-Prepare Render Frame: 0.07563636519692ms
+	-Update Occlusion Buffer: 0.04127272963524ms
+	-Update Visibility Dependencies: 0.04054545543411ms
+	-Cull 3D Scene: 0.03809090906923ms
+	-Render 3D Scene: 0.04436363686215ms
+	-Prepare 3D Scene: 0.03572727333416ms
+	-Setup 3D Scene: 0.06790908900174ms
+	-Render Depth Pre-Pass: 27.6474553888494ms
+	-Process Pre Opaque Compositor Effects: 0.0684545527805ms
+	-Setup Shadows: 0.04536364024336ms
+	-Pre Opaque Render: 0.41536361520941ms
+	-Update Volumetric Fog: 0.05245454744859ms
+	-Render Opaque Pass: 234.987903941761ms
+	-Process Post Opaque Compositor Effects: 0.05618182095614ms
+	-Process Post Sky Compositor Effects: 0.04536363753405ms
+	-Sub-Surface Scattering: 3.78418176824396ms
+	-Merge Specular: 2.64627265930176ms
+	-Copy Depth Texture: 0.04927272688259ms
+	-Process Pre Transparent Compositor Effects: 0.04000000249256ms
+	-Render 3D Transparent Pass: 0.06718182021921ms
+	-Resolve: 0.0438181812113ms
+	-Process Post Transparent Compositor Effects: 0.04509091377258ms
+	-Tonemap: 35.0749151056463ms
+	-Cull 2D Lights: 0.04718181761828ms
+	-Cull CanvasItem Tree: 0.34645455533808ms
+	-Render CanvasItems: 1.32199998335405ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.79381847381592ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.77181824770841ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.77699999375777ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.80454548922452ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.79009090770375ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.77254538102583ms
+	-Render OmniLight Shadows: 42.4791814630682ms
+	-Render 3D Cluster Elements: 1.98200000416149ms
+	-Pack 3D Cluster Elements: 0.09581818363883ms
+	-Depth of Field: 3.81272714788263ms
+	-SMAA: 1.50945455377752ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 61.986ms): 
+	-Frame Begin: 0.05592857088361ms
+	-Prepare Render Frame: 0.05249999676432ms
+	-Update Occlusion Buffer: 0.03935714278902ms
+	-Update Visibility Dependencies: 0.04250000204359ms
+	-Cull 3D Scene: 0.04557142938886ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.87899957384382ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.87021391732352ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.86192859922137ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.8731426511492ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.87549979346139ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.89292846407209ms
+	-Render 3D Scene: 0.04607143146651ms
+	-Prepare 3D Scene: 0.04250000204359ms
+	-Setup 3D Scene: 0.05285714779581ms
+	-Render Depth Pre-Pass: 0.74914278302874ms
+	-Process Pre Opaque Compositor Effects: 0.05392857534545ms
+	-Setup Shadows: 0.05064286078726ms
+	-Render OmniLight Shadows: 42.9797842843192ms
+	-Pre Opaque Render: 0.4290714263916ms
+	-Render 3D Cluster Elements: 2.21550001416888ms
+	-Pack 3D Cluster Elements: 0.0987857239587ms
+	-Update Volumetric Fog: 0.04264285734722ms
+	-Render Opaque Pass: 4.01428576878139ms
+	-Process Post Opaque Compositor Effects: 0.05742857711656ms
+	-Process Post Sky Compositor Effects: 0.04792857170105ms
+	-Copy Depth Texture: 0.05514285819871ms
+	-Process Pre Transparent Compositor Effects: 0.06250000425747ms
+	-Render 3D Transparent Pass: 0.06364285520145ms
+	-Resolve: 0.05000000340598ms
+	-Process Post Transparent Compositor Effects: 0.04564285704068ms
+	-Tonemap: 0.45621429170881ms
+	-Depth of Field: 4.23521423339844ms
+	-SMAA: 1.67935711996896ms
+	-Cull 2D Lights: 0.03957143000194ms
+	-Cull CanvasItem Tree: 0.35778573581151ms
+	-Render CanvasItems: 1.04835728236607ms
+    senza la cura: [346, 346, 346, 346, 346, 346] disegni di ombre a fotogramma, con tutto fermo
+  ok    senza la cura il difetto c'è ancora (se no il motore l'ha corretto: si può togliere ombre_a_riposo.gd)
+GPU PROFILE (total 62.936ms): 
+	-Frame Begin: 0.05893333355586ms
+	-Prepare Render Frame: 0.05693333546321ms
+	-Update Occlusion Buffer: 0.0439333319664ms
+	-Update Visibility Dependencies: 0.0408000032107ms
+	-Cull 3D Scene: 0.04160000085831ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.84539953867594ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.85066674550374ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.8628002166748ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.82940018971761ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.82273337046305ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.83553326924642ms
+	-Render 3D Scene: 0.05220000346502ms
+	-Prepare 3D Scene: 0.04593333403269ms
+	-Setup 3D Scene: 0.05333333412806ms
+	-Render Depth Pre-Pass: 0.45220003128052ms
+	-Process Pre Opaque Compositor Effects: 0.05466666618983ms
+	-Setup Shadows: 0.05100000301997ms
+	-Render OmniLight Shadows: 40.2386678059896ms
+	-Pre Opaque Render: 0.42466669082642ms
+	-Render 3D Cluster Elements: 2.24739990234375ms
+	-Pack 3D Cluster Elements: 0.09620000521342ms
+	-Update Volumetric Fog: 0.04586666822433ms
+	-Render Opaque Pass: 3.98473332722982ms
+	-Process Post Opaque Compositor Effects: 0.05526666641235ms
+	-Process Post Sky Compositor Effects: 0.04786666631699ms
+	-Copy Depth Texture: 0.05246666669846ms
+	-Process Pre Transparent Compositor Effects: 0.05166666507721ms
+	-Render 3D Transparent Pass: 0.06233333746592ms
+	-Resolve: 0.05213333368301ms
+	-Process Post Transparent Compositor Effects: 0.04613333145777ms
+	-Tonemap: 0.46513338088989ms
+	-Depth of Field: 4.12839965820312ms
+	-SMAA: 1.66959978739421ms
+	-Cull 2D Lights: 0.05820000171661ms
+	-Cull CanvasItem Tree: 0.37779998779297ms
+	-Render CanvasItems: 1.09919967651367ms
+  ok    con la cura le ombre ferme non si rifanno più ([0, 0, 0, 0, 0, 0])
+  ok    l'immagine è la stessa (differenza media 0.0000 su 255)
+GPU PROFILE (total 15.662ms): 
+	-Frame Begin: 0.05459459407909ms
+	-Prepare Render Frame: 0.05362162396714ms
+	-Update Occlusion Buffer: 0.04072972568306ms
+	-Update Visibility Dependencies: 0.04191891889314ms
+	-Cull 3D Scene: 0.04178378710876ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.07645945935636ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.08056757901166ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.07721621281392ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.07891891453717ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.0763513526401ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.07370269620741ms
+	-Render 3D Scene: 0.04497296745713ms
+	-Prepare 3D Scene: 0.0405945906768ms
+	-Setup 3D Scene: 0.04627027060535ms
+	-Render Depth Pre-Pass: 0.43072968560296ms
+	-Process Pre Opaque Compositor Effects: 0.04854054064364ms
+	-Setup Shadows: 0.05418919228219ms
+	-Render OmniLight Shadows: 4.58440543509818ms
+	-Pre Opaque Render: 0.09313513137199ms
+	-Render 3D Cluster Elements: 2.16264879381334ms
+	-Pack 3D Cluster Elements: 0.09167568103687ms
+	-Update Volumetric Fog: 0.04521622206714ms
+	-Render Opaque Pass: 3.86108068517736ms
+	-Process Post Opaque Compositor Effects: 0.05262162556519ms
+	-Process Post Sky Compositor Effects: 0.04505404910526ms
+	-Copy Depth Texture: 0.04721621887104ms
+	-Process Pre Transparent Compositor Effects: 0.04713513400104ms
+	-Render 3D Transparent Pass: 0.06651350614187ms
+	-Resolve: 0.04759460204356ms
+	-Process Post Transparent Compositor Effects: 0.04467567882022ms
+	-Tonemap: 0.44675682686471ms
+	-Depth of Field: 4.10227059029244ms
+	-SMAA: 1.61205415467958ms
+	-Cull 2D Lights: 0.04929729732307ms
+	-Cull CanvasItem Tree: 0.35221630818135ms
+	-Render CanvasItems: 1.08889120978278ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 61.426ms): 
+	-Frame Begin: 0.05771428346634ms
+	-Prepare Render Frame: 0.05528571350234ms
+	-Update Occlusion Buffer: 0.04199999996594ms
+	-Update Visibility Dependencies: 0.04549999747958ms
+	-Cull 3D Scene: 0.04307143177305ms
+	-Render 3D Scene: 0.04964285663196ms
+	-Prepare 3D Scene: 0.04885714394706ms
+	-Setup 3D Scene: 0.05050000548363ms
+	-Render Depth Pre-Pass: 0.48414284842355ms
+	-Process Pre Opaque Compositor Effects: 0.0508571437427ms
+	-Setup Shadows: 0.0392142874854ms
+	-Pre Opaque Render: 0.40235710144043ms
+	-Render 3D Cluster Elements: 2.28864288330078ms
+	-Pack 3D Cluster Elements: 0.09921428986958ms
+	-Update Volumetric Fog: 0.04314285942486ms
+	-Render Opaque Pass: 5.85442897251674ms
+	-Process Post Opaque Compositor Effects: 0.0599285704749ms
+	-Process Post Sky Compositor Effects: 0.04771428448813ms
+	-Copy Depth Texture: 0.05642857296126ms
+	-Process Pre Transparent Compositor Effects: 0.05299999884197ms
+	-Render 3D Transparent Pass: 0.0623571404389ms
+	-Resolve: 0.04799999509539ms
+	-Process Post Transparent Compositor Effects: 0.04957143323762ms
+	-Tonemap: 0.45257139205933ms
+	-Depth of Field: 4.17585699898856ms
+	-SMAA: 1.6484283719744ms
+	-Cull 2D Lights: 0.04342857003212ms
+	-Cull CanvasItem Tree: 0.37407142775399ms
+	-Render CanvasItems: 1.10807139532907ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.82492841993059ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.80942848750523ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.7949286869594ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.79585756574358ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.80049957547869ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.82121433530535ms
+	-Render OmniLight Shadows: 40.0939243861607ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 96.38ms): 
+	-Frame Begin: 0.05937500298023ms
+	-Prepare Render Frame: 0.05687500163913ms
+	-Update Occlusion Buffer: 0.03574999794364ms
+	-Update Visibility Dependencies: 0.04549999907613ms
+	-Cull 3D Scene: 0.04525000229478ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.18112501502037ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.17587503790855ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.17899997532368ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.18425001204014ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.17549999058247ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.14787501096725ms
+	-Render 3D Scene: 0.04612499848008ms
+	-Prepare 3D Scene: 0.03812499716878ms
+	-Setup 3D Scene: 0.04674999788404ms
+	-Render Depth Pre-Pass: 0.46099999547005ms
+	-Process Pre Opaque Compositor Effects: 0.04937499761581ms
+	-Setup Shadows: 0.04512500017881ms
+	-Render OmniLight Shadows: 11.5218753814697ms
+	-Pre Opaque Render: 0.1330000013113ms
+	-Render 3D Cluster Elements: 2.17412495613098ms
+	-Pack 3D Cluster Elements: 0.10300000011921ms
+	-Update Volumetric Fog: 0.04887500032783ms
+	-Render Opaque Pass: 3.86199998855591ms
+	-Process Post Opaque Compositor Effects: 0.05374999716878ms
+	-Process Post Sky Compositor Effects: 0.05249999463558ms
+	-Copy Depth Texture: 0.05637500062585ms
+	-Process Pre Transparent Compositor Effects: 0.05262500047684ms
+	-Render 3D Transparent Pass: 0.06562499701977ms
+	-Resolve: 0.05375000089407ms
+	-Process Post Transparent Compositor Effects: 0.04437500238419ms
+	-Tonemap: 0.44774997234344ms
+	-Depth of Field: 4.22475004196167ms
+	-SMAA: 1.59087491035461ms
+	-Cull 2D Lights: 0.04824999719858ms
+	-Cull CanvasItem Tree: 0.34600004553795ms
+	-Render CanvasItems: 1.08062505722046ms
+GPU PROFILE (total 61.775ms): 
+	-Frame Begin: 0.0592666665713ms
+	-Prepare Render Frame: 0.05179999669393ms
+	-Update Occlusion Buffer: 0.0435333331426ms
+	-Update Visibility Dependencies: 0.0464000026385ms
+	-Cull 3D Scene: 0.03586666584015ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.87026659647624ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.88593311309814ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.84933331807454ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.85899969736735ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.85526638031006ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.84853337605794ms
+	-Render 3D Scene: 0.04973333279292ms
+	-Prepare 3D Scene: 0.05520000060399ms
+	-Setup 3D Scene: 0.05146667162577ms
+	-Render Depth Pre-Pass: 0.45520000457764ms
+	-Process Pre Opaque Compositor Effects: 0.05086666742961ms
+	-Setup Shadows: 0.04793333609899ms
+	-Render OmniLight Shadows: 42.2855997721354ms
+	-Pre Opaque Render: 0.43379999796549ms
+	-Render 3D Cluster Elements: 2.22119979858398ms
+	-Pack 3D Cluster Elements: 0.09813334147135ms
+	-Update Volumetric Fog: 0.04499999682109ms
+	-Render Opaque Pass: 4.01073328653971ms
+	-Process Post Opaque Compositor Effects: 0.04893333514531ms
+	-Process Post Sky Compositor Effects: 0.05026666720708ms
+	-Copy Depth Texture: 0.05380000273387ms
+	-Process Pre Transparent Compositor Effects: 0.04559999306997ms
+	-Render 3D Transparent Pass: 0.06319999694824ms
+	-Resolve: 0.04853333632151ms
+	-Process Post Transparent Compositor Effects: 0.04666666587194ms
+	-Tonemap: 0.46393330891927ms
+	-Depth of Field: 4.10713348388672ms
+	-SMAA: 1.66533342997233ms
+	-Cull 2D Lights: 0.04346666733424ms
+	-Cull CanvasItem Tree: 0.37399997711182ms
+	-Render CanvasItems: 1.13133328755697ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 62.244ms): 
+	-Frame Begin: 0.06150000169873ms
+	-Prepare Render Frame: 0.05024999752641ms
+	-Update Occlusion Buffer: 0.04125000163913ms
+	-Update Visibility Dependencies: 0.03199999779463ms
+	-Cull 3D Scene: 0.04800000041723ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.88850003480911ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.80749988555908ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.81174993515015ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.87900018692017ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.83399999141693ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.87025016546249ms
+	-Render 3D Scene: 0.04325000196695ms
+	-Prepare 3D Scene: 0.04949999973178ms
+	-Setup 3D Scene: 0.04950000345707ms
+	-Render Depth Pre-Pass: 0.46324998140335ms
+	-Process Pre Opaque Compositor Effects: 0.05775000154972ms
+	-Setup Shadows: 0.04900000244379ms
+	-Render OmniLight Shadows: 38.3872489929199ms
+	-Pre Opaque Render: 0.44500002264977ms
+	-Render 3D Cluster Elements: 2.15074992179871ms
+	-Pack 3D Cluster Elements: 0.09925000369549ms
+	-Update Volumetric Fog: 0.05399999767542ms
+	-Render Opaque Pass: 3.90000009536743ms
+	-Process Post Opaque Compositor Effects: 0.05099999904633ms
+	-Process Post Sky Compositor Effects: 0.05550000071526ms
+	-Copy Depth Texture: 0.04650000110269ms
+	-Process Pre Transparent Compositor Effects: 0.0489999987185ms
+	-Render 3D Transparent Pass: 0.06750000268221ms
+	-Resolve: 0.03575000166893ms
+	-Process Post Transparent Compositor Effects: 0.0434999987483ms
+	-Tonemap: 0.46200004220009ms
+	-Depth of Field: 4.08550024032593ms
+	-SMAA: 1.63525009155273ms
+	-Cull 2D Lights: 0.04949999973178ms
+	-Cull CanvasItem Tree: 0.37800002098083ms
+	-Render CanvasItems: 1.09975004196167ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 62.548ms): 
+	-Frame Begin: 0.05871428762163ms
+	-Prepare Render Frame: 0.05671428356852ms
+	-Update Occlusion Buffer: 0.04207143187523ms
+	-Update Visibility Dependencies: 0.03507143046175ms
+	-Cull 3D Scene: 0.0359285729272ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.86657156263079ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.87228611537388ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.88214274815151ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.88814285823277ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.9152855191912ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.87049981525966ms
+	-Render 3D Scene: 0.05128571816853ms
+	-Prepare 3D Scene: 0.05042857357434ms
+	-Setup 3D Scene: 0.0502142906189ms
+	-Render Depth Pre-Pass: 0.46578570774623ms
+	-Process Pre Opaque Compositor Effects: 0.05350000517709ms
+	-Setup Shadows: 0.04614285911833ms
+	-Render OmniLight Shadows: 45.2273603166853ms
+	-Pre Opaque Render: 0.4248571395874ms
+	-Render 3D Cluster Elements: 2.22871439797538ms
+	-Pack 3D Cluster Elements: 0.09414285421371ms
+	-Update Volumetric Fog: 0.04357142533575ms
+	-Render Opaque Pass: 4.04749952043806ms
+	-Process Post Opaque Compositor Effects: 0.0540714263916ms
+	-Process Post Sky Compositor Effects: 0.04785713979176ms
+	-Copy Depth Texture: 0.04657142928668ms
+	-Process Pre Transparent Compositor Effects: 0.04692857180323ms
+	-Render 3D Transparent Pass: 0.06607142090797ms
+	-Resolve: 0.04707143136433ms
+	-Process Post Transparent Compositor Effects: 0.04392856785229ms
+	-Tonemap: 0.45885712759835ms
+	-Depth of Field: 4.1574284689767ms
+	-SMAA: 1.66671412331717ms
+	-Cull 2D Lights: 0.04642857398306ms
+	-Cull CanvasItem Tree: 0.37121428762163ms
+	-Render CanvasItems: 1.13257128851754ms
+GPU PROFILE (total 61.919ms): 
+	-Frame Begin: 0.0555999994278ms
+	-Prepare Render Frame: 0.05820000171661ms
+	-Update Occlusion Buffer: 0.04560000002384ms
+	-Update Visibility Dependencies: 0.05479999780655ms
+	-Cull 3D Scene: 0.03940000236034ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.83179988861084ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.86759977340698ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.8230001449585ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.87640018463135ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.87919988632202ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.85739994049072ms
+	-Render 3D Scene: 0.04300000071526ms
+	-Prepare 3D Scene: 0.04539999961853ms
+	-Setup 3D Scene: 0.05400000214577ms
+	-Render Depth Pre-Pass: 0.46559996604919ms
+	-Process Pre Opaque Compositor Effects: 0.04759999811649ms
+	-Setup Shadows: 0.04219999909401ms
+	-Render OmniLight Shadows: 38.1794006347656ms
+	-Pre Opaque Render: 0.43639998435974ms
+	-Render 3D Cluster Elements: 2.33360004425049ms
+	-Pack 3D Cluster Elements: 0.09679999947548ms
+	-Update Volumetric Fog: 0.04400000274181ms
+	-Render Opaque Pass: 3.96240005493164ms
+	-Process Post Opaque Compositor Effects: 0.05139999985695ms
+	-Process Post Sky Compositor Effects: 0.05460000038147ms
+	-Copy Depth Texture: 0.04580000340939ms
+	-Process Pre Transparent Compositor Effects: 0.05ms
+	-Render 3D Transparent Pass: 0.05239999890327ms
+	-Resolve: 0.04679999649525ms
+	-Process Post Transparent Compositor Effects: 0.0494000017643ms
+	-Tonemap: 0.46040000915527ms
+	-Depth of Field: 4.21640014648438ms
+	-SMAA: 1.64519996643066ms
+	-Cull 2D Lights: 0.05080000162125ms
+	-Cull CanvasItem Tree: 0.3558000087738ms
+	-Render CanvasItems: 1.12159996032715ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 62.256ms): 
+	-Frame Begin: 0.05742856860161ms
+	-Prepare Render Frame: 0.05542856880597ms
+	-Update Occlusion Buffer: 0.04378571680614ms
+	-Update Visibility Dependencies: 0.04264286160469ms
+	-Cull 3D Scene: 0.04571428469249ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.84192848205566ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.84857109614781ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.86464282444545ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.87642826352801ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.81471409116473ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.81735706329346ms
+	-Render 3D Scene: 0.05378571578435ms
+	-Prepare 3D Scene: 0.04864285673414ms
+	-Setup 3D Scene: 0.05357142857143ms
+	-Render Depth Pre-Pass: 0.4666428906577ms
+	-Process Pre Opaque Compositor Effects: 0.05435714125633ms
+	-Setup Shadows: 0.03542857297829ms
+	-Render OmniLight Shadows: 45.4231480189732ms
+	-Pre Opaque Render: 0.41564287458147ms
+	-Render 3D Cluster Elements: 2.23378562927246ms
+	-Pack 3D Cluster Elements: 0.09571428809847ms
+	-Update Volumetric Fog: 0.04492857200759ms
+	-Render Opaque Pass: 4.01785687037877ms
+	-Process Post Opaque Compositor Effects: 0.06178571922438ms
+	-Process Post Sky Compositor Effects: 0.04571428043502ms
+	-Copy Depth Texture: 0.05121428625924ms
+	-Process Pre Transparent Compositor Effects: 0.04449999758175ms
+	-Render 3D Transparent Pass: 0.06742857183729ms
+	-Resolve: 0.05014285445213ms
+	-Process Post Transparent Compositor Effects: 0.04607143146651ms
+	-Tonemap: 0.45514287267412ms
+	-Depth of Field: 4.15621403285435ms
+	-SMAA: 1.63299996512277ms
+	-Cull 2D Lights: 0.0432142828192ms
+	-Cull CanvasItem Tree: 0.38542853082929ms
+	-Render CanvasItems: 1.09999983651297ms
+GPU PROFILE (total 62.864ms): 
+	-Frame Begin: 0.06053332885106ms
+	-Prepare Render Frame: 0.05413333574931ms
+	-Update Occlusion Buffer: 0.04520000219345ms
+	-Update Visibility Dependencies: 0.03880000114441ms
+	-Cull 3D Scene: 0.03673333326976ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.83933359781901ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.8571995417277ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.84659983317057ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.85666611989339ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.84239966074626ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.85559984842936ms
+	-Render 3D Scene: 0.04740000168482ms
+	-Prepare 3D Scene: 0.05093333323797ms
+	-Setup 3D Scene: 0.05013333559036ms
+	-Render Depth Pre-Pass: 0.46380001703898ms
+	-Process Pre Opaque Compositor Effects: 0.05ms
+	-Setup Shadows: 0.04473333358765ms
+	-Render OmniLight Shadows: 38.1390706380208ms
+	-Pre Opaque Render: 0.42793334325155ms
+	-Render 3D Cluster Elements: 2.25833307902018ms
+	-Pack 3D Cluster Elements: 0.09940000375112ms
+	-Update Volumetric Fog: 0.04979999860128ms
+	-Render Opaque Pass: 5.96586659749349ms
+	-Process Post Opaque Compositor Effects: 0.05939999818802ms
+	-Process Post Sky Compositor Effects: 0.05313333272934ms
+	-Copy Depth Texture: 0.05166666507721ms
+	-Process Pre Transparent Compositor Effects: 0.04933333794276ms
+	-Render 3D Transparent Pass: 0.06759999593099ms
+	-Resolve: 0.04866666793823ms
+	-Process Post Transparent Compositor Effects: 0.04413333336512ms
+	-Tonemap: 0.45706666310628ms
+	-Depth of Field: 4.21206665039062ms
+	-SMAA: 1.64666659037272ms
+	-Cull 2D Lights: 0.044666659832ms
+	-Cull CanvasItem Tree: 0.36839996973674ms
+	-Render CanvasItems: 1.0972666422526ms
+GPU PROFILE (total 62.848ms): 
+	-Frame Begin: 0.06140000025431ms
+	-Prepare Render Frame: 0.05046666463216ms
+	-Update Occlusion Buffer: 0.04366666873296ms
+	-Update Visibility Dependencies: 0.04066666762034ms
+	-Cull 3D Scene: 0.03593333562215ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.85766658782959ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.8625327428182ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.86059989929199ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.83200016021729ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.84193337758382ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.85693333943685ms
+	-Render 3D Scene: 0.05106666485469ms
+	-Prepare 3D Scene: 0.04606666564941ms
+	-Setup 3D Scene: 0.05499999920527ms
+	-Render Depth Pre-Pass: 0.45793336232503ms
+	-Process Pre Opaque Compositor Effects: 0.04699999888738ms
+	-Setup Shadows: 0.0400000055631ms
+	-Render OmniLight Shadows: 38.0914672851562ms
+	-Pre Opaque Render: 0.42773329416911ms
+	-Render 3D Cluster Elements: 2.26846669514974ms
+	-Pack 3D Cluster Elements: 0.09553333123525ms
+	-Update Volumetric Fog: 0.04246666828791ms
+	-Render Opaque Pass: 4.04200007120768ms
+	-Process Post Opaque Compositor Effects: 0.04993333816528ms
+	-Process Post Sky Compositor Effects: 0.05413333574931ms
+	-Copy Depth Texture: 0.04573333660762ms
+	-Process Pre Transparent Compositor Effects: 0.05433333714803ms
+	-Render 3D Transparent Pass: 0.06673333644867ms
+	-Resolve: 0.05526666641235ms
+	-Process Post Transparent Compositor Effects: 0.04620000521342ms
+	-Tonemap: 0.47086668014526ms
+	-Depth of Field: 4.17866668701172ms
+	-SMAA: 1.66606674194336ms
+	-Cull 2D Lights: 0.04226666688919ms
+	-Cull CanvasItem Tree: 0.34953330357869ms
+	-Render CanvasItems: 1.13480021158854ms
+GPU PROFILE (total 62.552ms): 
+	-Frame Begin: 0.05480000178019ms
+	-Prepare Render Frame: 0.05560000737508ms
+	-Update Occlusion Buffer: 0.03959999879201ms
+	-Update Visibility Dependencies: 0.04286666313807ms
+	-Cull 3D Scene: 0.04213333129883ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.83513323465983ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.86553319295247ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.83366667429606ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.85866692860921ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.85239988962809ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.84833348592122ms
+	-Render 3D Scene: 0.04946666558584ms
+	-Prepare 3D Scene: 0.04366666475932ms
+	-Setup 3D Scene: 0.04780000050863ms
+	-Render Depth Pre-Pass: 1.96533330281576ms
+	-Process Pre Opaque Compositor Effects: 0.04753333330154ms
+	-Setup Shadows: 0.05486667156219ms
+	-Render OmniLight Shadows: 38.4125284830729ms
+	-Pre Opaque Render: 0.4279333114624ms
+	-Render 3D Cluster Elements: 2.22940012613932ms
+	-Pack 3D Cluster Elements: 0.09859999815623ms
+	-Update Volumetric Fog: 0.04853333234787ms
+	-Render Opaque Pass: 3.97693354288737ms
+	-Process Post Opaque Compositor Effects: 0.049933330218ms
+	-Process Post Sky Compositor Effects: 0.04033333857854ms
+	-Copy Depth Texture: 0.04866666396459ms
+	-Process Pre Transparent Compositor Effects: 0.05346666971842ms
+	-Render 3D Transparent Pass: 0.05853333075841ms
+	-Resolve: 0.05219999949137ms
+	-Process Post Transparent Compositor Effects: 0.04466666380564ms
+	-Tonemap: 0.47459993362427ms
+	-Depth of Field: 4.14766667683919ms
+	-SMAA: 1.64693349202474ms
+	-Cull 2D Lights: 0.04566666682561ms
+	-Cull CanvasItem Tree: 0.37573331197103ms
+	-Render CanvasItems: 1.0966667175293ms
+GPU PROFILE (total 16.183ms): 
+	-Frame Begin: 0.06084614992142ms
+	-Prepare Render Frame: 0.05953846069483ms
+	-Update Occlusion Buffer: 0.04284615241564ms
+	-Update Visibility Dependencies: 0.05715384391638ms
+	-Cull 3D Scene: 0.04665383925805ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.37349998033964ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.37423082498404ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.37923075602605ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.37003858272846ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.37376920993511ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.3708460514362ms
+	-Render 3D Scene: 0.04711539011735ms
+	-Prepare 3D Scene: 0.04338462077654ms
+	-Setup 3D Scene: 0.05180768783276ms
+	-Render Depth Pre-Pass: 0.44950001056378ms
+	-Process Pre Opaque Compositor Effects: 0.05203846784738ms
+	-Setup Shadows: 0.05392307501573ms
+	-Render OmniLight Shadows: 16.9758453369141ms
+	-Pre Opaque Render: 0.22419232588548ms
+	-Render 3D Cluster Elements: 2.19080748924842ms
+	-Pack 3D Cluster Elements: 0.09615386449374ms
+	-Update Volumetric Fog: 0.04400000205407ms
+	-Render Opaque Pass: 4.99903810941256ms
+	-Process Post Opaque Compositor Effects: 0.05449999754245ms
+	-Process Post Sky Compositor Effects: 0.04365384120208ms
+	-Copy Depth Texture: 0.04438461248691ms
+	-Process Pre Transparent Compositor Effects: 0.04726922970552ms
+	-Render 3D Transparent Pass: 0.06334615670718ms
+	-Resolve: 0.04838462059314ms
+	-Process Post Transparent Compositor Effects: 0.04376922662442ms
+	-Tonemap: 0.45919234936054ms
+	-Depth of Field: 4.14969253540039ms
+	-SMAA: 1.62580798222468ms
+	-Cull 2D Lights: 0.04696154135924ms
+	-Cull CanvasItem Tree: 0.35303849440355ms
+	-Render CanvasItems: 1.08438462477464ms
+  ok    anche dopo altre scosse ([0, 0, 0, 0, 0, 0]; servita 3 volte, inutile 1)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 16.126ms): 
+	-Frame Begin: 0.06138461369735ms
+	-Prepare Render Frame: 0.0497692319063ms
+	-Update Occlusion Buffer: 0.04084615523999ms
+	-Update Visibility Dependencies: 0.04592307714316ms
+	-Cull 3D Scene: 0.04115384358626ms
+	-Render 3D Scene: 0.03469231036993ms
+	-Prepare 3D Scene: 0.04430769498532ms
+	-Setup 3D Scene: 0.05369230875602ms
+	-Render Depth Pre-Pass: 0.41923079123864ms
+	-Process Pre Opaque Compositor Effects: 0.04453846124502ms
+	-Setup Shadows: 0.05453845629325ms
+	-Pre Opaque Render: 0.05830768438486ms
+	-Render 3D Cluster Elements: 2.14938457195575ms
+	-Pack 3D Cluster Elements: 0.10407691735488ms
+	-Update Volumetric Fog: 0.04930769021694ms
+	-Render Opaque Pass: 3.84830797635592ms
+	-Process Post Opaque Compositor Effects: 0.05253846370257ms
+	-Process Post Sky Compositor Effects: 0.05153845823728ms
+	-Copy Depth Texture: 0.0447692320897ms
+	-Process Pre Transparent Compositor Effects: 0.04630769216097ms
+	-Render 3D Transparent Pass: 0.06330768878643ms
+	-Resolve: 0.04823077183503ms
+	-Process Post Transparent Compositor Effects: 0.04292307450221ms
+	-Tonemap: 0.44653841165396ms
+	-Depth of Field: 4.15861569918119ms
+	-SMAA: 1.58415383559007ms
+	-Cull 2D Lights: 0.05469230505136ms
+	-Cull CanvasItem Tree: 0.36699999295748ms
+	-Render CanvasItems: 1.08515394650973ms
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 16.416ms): 
+	-Frame Begin: 0.05883333418104ms
+	-Prepare Render Frame: 0.05816666947471ms
+	-Update Occlusion Buffer: 0.04733333322737ms
+	-Update Visibility Dependencies: 0.04099999864896ms
+	-Cull 3D Scene: 0.0414444439941ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.66199980841743ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.65783320532905ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.66049994362725ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.66677771674262ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.65738884607951ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.6706109046936ms
+	-Render 3D Scene: 0.04377777377764ms
+	-Prepare 3D Scene: 0.04077777928776ms
+	-Setup 3D Scene: 0.04988889230622ms
+	-Render Depth Pre-Pass: 0.46033329433865ms
+	-Process Pre Opaque Compositor Effects: 0.04566666815016ms
+	-Setup Shadows: 0.04572222299046ms
+	-Render OmniLight Shadows: 34.189446343316ms
+	-Pre Opaque Render: 0.34677775700887ms
+	-Render 3D Cluster Elements: 2.19927766587999ms
+	-Pack 3D Cluster Elements: 0.09672223197089ms
+	-Update Volumetric Fog: 0.05033334096273ms
+	-Render Opaque Pass: 4.07133356730143ms
+	-Process Post Opaque Compositor Effects: 0.04922221766578ms
+	-Process Post Sky Compositor Effects: 0.04905555314488ms
+	-Copy Depth Texture: 0.05127777987056ms
+	-Process Pre Transparent Compositor Effects: 0.04383333192931ms
+	-Render 3D Transparent Pass: 0.06511111391915ms
+	-Resolve: 0.04894444677565ms
+	-Process Post Transparent Compositor Effects: 0.04316666722298ms
+	-Tonemap: 0.46772225697835ms
+	-Depth of Field: 4.18466652764214ms
+	-SMAA: 1.72550000084771ms
+	-Cull 2D Lights: 0.04855555958218ms
+	-Cull CanvasItem Tree: 0.35505557060242ms
+	-Render CanvasItems: 1.12677817874485ms
+GPU PROFILE (total 16.505ms): 
+	-Frame Begin: 0.05749999625342ms
+	-Prepare Render Frame: 0.05291071108409ms
+	-Update Occlusion Buffer: 0.04351785778999ms
+	-Update Visibility Dependencies: 0.04230357067926ms
+	-Cull 3D Scene: 0.0399107166699ms
+	-Render 3D Scene: 0.04301785996982ms
+	-Prepare 3D Scene: 0.04137499417577ms
+	-Setup 3D Scene: 0.04826785836901ms
+	-Render Depth Pre-Pass: 0.43203575270517ms
+	-Process Pre Opaque Compositor Effects: 0.04433928217207ms
+	-Setup Shadows: 0.05678571122033ms
+	-Pre Opaque Render: 0.05739285690444ms
+	-Render 3D Cluster Elements: 2.15000002724784ms
+	-Pack 3D Cluster Elements: 0.09032144716808ms
+	-Update Volumetric Fog: 0.04716071486473ms
+	-Render Opaque Pass: 3.91825022016253ms
+	-Process Post Opaque Compositor Effects: 0.05344643763133ms
+	-Process Post Sky Compositor Effects: 0.05094643575805ms
+	-Copy Depth Texture: 0.0459642793451ms
+	-Process Pre Transparent Compositor Effects: 0.04780358076096ms
+	-Render 3D Transparent Pass: 0.06341071213995ms
+	-Resolve: 0.04810713870185ms
+	-Process Post Transparent Compositor Effects: 0.0466428569385ms
+	-Tonemap: 0.47946425846645ms
+	-Depth of Field: 4.20183890206473ms
+	-SMAA: 1.69101783207485ms
+	-Cull 2D Lights: 0.04619641814913ms
+	-Cull CanvasItem Tree: 0.37067876543318ms
+	-Render CanvasItems: 1.09773213522775ms
+  ok    le scatole alzate di 60 cm si vedono, e le ombre con loro
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+ERROR: Tried capturing more timestamps than the configured maximum (256). You can increase this limit in the project settings under 'Debug/Settings' called 'Max Timestamp Query Elements'.
+   at: capture_timestamp (servers/rendering/rendering_device.cpp:8705)
+GPU PROFILE (total 64.199ms): 
+	-Frame Begin: 0.0560000034479ms
+	-Prepare Render Frame: 0.05638461846572ms
+	-Update Occlusion Buffer: 0.04557692087614ms
+	-Update Visibility Dependencies: 0.04373077245859ms
+	-Cull 3D Scene: 0.04203846362921ms
+	-Render 3D Scene: 0.04726923429049ms
+	-Prepare 3D Scene: 0.04361538703625ms
+	-Setup 3D Scene: 0.04999999816601ms
+	-Render Depth Pre-Pass: 0.44861536759597ms
+	-Process Pre Opaque Compositor Effects: 0.0495384656466ms
+	-Setup Shadows: 0.05196153659087ms
+	-Pre Opaque Render: 0.18765387168297ms
+	-Render 3D Cluster Elements: 2.17949999295748ms
+	-Pack 3D Cluster Elements: 0.0960769378222ms
+	-Update Volumetric Fog: 0.04611537548212ms
+	-Render Opaque Pass: 3.98299965491662ms
+	-Process Post Opaque Compositor Effects: 0.05123076530603ms
+	-Process Post Sky Compositor Effects: 0.05296153747118ms
+	-Copy Depth Texture: 0.04430769498532ms
+	-Process Pre Transparent Compositor Effects: 0.04484615876124ms
+	-Render 3D Transparent Pass: 0.06053846616011ms
+	-Resolve: 0.04684615135193ms
+	-Process Post Transparent Compositor Effects: 0.04565384296271ms
+	-Tonemap: 0.44511538285476ms
+	-Depth of Field: 4.0798460153433ms
+	-SMAA: 1.74307705805852ms
+	-Cull 2D Lights: 0.04903846062147ms
+	-Cull CanvasItem Tree: 0.36388448568491ms
+	-Render CanvasItems: 1.07350033980149ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.30992306195773ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.31673075602605ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.31276926627526ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.31380774424626ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.3195769236638ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.29311539576604ms
+	-Render OmniLight Shadows: 16.964114849384ms
+  ok    e sono quelle che farebbe il motore da solo (differenza media 0.0010 su 255)
+GPU PROFILE (total 27.528ms): 
+	-Frame Begin: 0.05774999782443ms
+	-Prepare Render Frame: 0.05174999684095ms
+	-Update Occlusion Buffer: 0.04306250065565ms
+	-Update Visibility Dependencies: 0.03918750211596ms
+	-Cull 3D Scene: 0.04374999925494ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.8129375576973ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.80956256389618ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.81193751096725ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.81724953651428ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.80543738603592ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.77987486124039ms
+	-Render 3D Scene: 0.04762500524521ms
+	-Prepare 3D Scene: 0.0483125038445ms
+	-Setup 3D Scene: 0.05093749985099ms
+	-Render Depth Pre-Pass: 0.4605624973774ms
+	-Process Pre Opaque Compositor Effects: 0.06043750792742ms
+	-Setup Shadows: 0.04606249928474ms
+	-Render OmniLight Shadows: 37.8695030212402ms
+	-Pre Opaque Render: 0.4227499961853ms
+	-Render 3D Cluster Elements: 2.21531248092651ms
+	-Pack 3D Cluster Elements: 0.09475000202656ms
+	-Update Volumetric Fog: 0.04468749463558ms
+	-Render Opaque Pass: 4.09156227111816ms
+	-Process Post Opaque Compositor Effects: 0.05474999547005ms
+	-Process Post Sky Compositor Effects: 0.04825000092387ms
+	-Copy Depth Texture: 0.04287499934435ms
+	-Process Pre Transparent Compositor Effects: 0.04443750157952ms
+	-Render 3D Transparent Pass: 0.06606249511242ms
+	-Resolve: 0.04918749630451ms
+	-Process Post Transparent Compositor Effects: 0.04125000163913ms
+	-Tonemap: 0.46468749642372ms
+	-Depth of Field: 4.08174991607666ms
+	-SMAA: 1.71312499046326ms
+	-Cull 2D Lights: 0.04156249761581ms
+	-Cull CanvasItem Tree: 0.37443736195564ms
+	-Render CanvasItems: 1.07781267166138ms
+GPU PROFILE (total 27.448ms): 
+	-Frame Begin: 0.05627272707043ms
+	-Prepare Render Frame: 0.04854546532486ms
+	-Update Occlusion Buffer: 0.04357575286518ms
+	-Update Visibility Dependencies: 0.04618181965568ms
+	-Cull 3D Scene: 0.04006060686978ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.26903022419323ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.25303031458999ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.24918192083185ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.25106057253751ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25472730578798ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25581825140751ms
+	-Render 3D Scene: 0.04321212479562ms
+	-Prepare 3D Scene: 0.04357576370239ms
+	-Setup 3D Scene: 0.05181818658655ms
+	-Render Depth Pre-Pass: 1.26912122784239ms
+	-Process Pre Opaque Compositor Effects: 0.04675757523739ms
+	-Setup Shadows: 0.06615151781024ms
+	-Render OmniLight Shadows: 8.51130352598248ms
+	-Pre Opaque Render: 0.42675752350778ms
+	-Render 3D Cluster Elements: 2.20854510683002ms
+	-Pack 3D Cluster Elements: 0.10199999809265ms
+	-Update Volumetric Fog: 0.04590909408801ms
+	-Render Opaque Pass: 3.93387858072917ms
+	-Process Post Opaque Compositor Effects: 0.05069697625709ms
+	-Process Post Sky Compositor Effects: 0.049090905623ms
+	-Copy Depth Texture: 0.04581818074891ms
+	-Process Pre Transparent Compositor Effects: 0.04684849218889ms
+	-Render 3D Transparent Pass: 0.06215151151021ms
+	-Resolve: 0.04451514735366ms
+	-Process Post Transparent Compositor Effects: 0.04360606092395ms
+	-Tonemap: 0.44603038556648ms
+	-Depth of Field: 4.15624260179924ms
+	-SMAA: 1.69000001387163ms
+	-Cull 2D Lights: 0.0452424215548ms
+	-Cull CanvasItem Tree: 0.36699997295033ms
+	-Render CanvasItems: 1.1051816073331ms
+GPU PROFILE (total 27.508ms): 
+	-Frame Begin: 0.05840625986457ms
+	-Prepare Render Frame: 0.05009374767542ms
+	-Update Occlusion Buffer: 0.04174999892712ms
+	-Update Visibility Dependencies: 0.04474999755621ms
+	-Cull 3D Scene: 0.04318749532104ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.27806249260902ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.2805937230587ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.27043759822845ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.2684999704361ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.27656248211861ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25671884417534ms
+	-Render 3D Scene: 0.03806249797344ms
+	-Prepare 3D Scene: 0.0371250025928ms
+	-Setup 3D Scene: 0.04518749937415ms
+	-Render Depth Pre-Pass: 0.43378126621246ms
+	-Process Pre Opaque Compositor Effects: 0.04618749767542ms
+	-Setup Shadows: 0.04775000363588ms
+	-Render OmniLight Shadows: 9.29800033569336ms
+	-Pre Opaque Render: 0.42056250572205ms
+	-Render 3D Cluster Elements: 2.22678089141846ms
+	-Pack 3D Cluster Elements: 0.10390624403954ms
+	-Update Volumetric Fog: 0.04171875119209ms
+	-Render Opaque Pass: 4.03550052642822ms
+	-Process Post Opaque Compositor Effects: 0.08015625178814ms
+	-Process Post Sky Compositor Effects: 0.04337500408292ms
+	-Copy Depth Texture: 0.04381249845028ms
+	-Process Pre Transparent Compositor Effects: 0.04806249588728ms
+	-Render 3D Transparent Pass: 0.0614062435925ms
+	-Resolve: 0.04521875083447ms
+	-Process Post Transparent Compositor Effects: 0.043312497437ms
+	-Tonemap: 0.44396880269051ms
+	-Depth of Field: 4.12203121185303ms
+	-SMAA: 1.69881224632263ms
+	-Cull 2D Lights: 0.04815624281764ms
+	-Cull CanvasItem Tree: 0.37550002336502ms
+	-Render CanvasItems: 1.09628117084503ms
+GPU PROFILE (total 28.266ms): 
+	-Frame Begin: 0.05457575393446ms
+	-Prepare Render Frame: 0.04830303336635ms
+	-Update Occlusion Buffer: 0.04372727509701ms
+	-Update Visibility Dependencies: 0.04275757616216ms
+	-Cull 3D Scene: 0.04003030603582ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.27357572497744ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.26103034163966ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.24854532877604ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.24839395465273ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25363638906768ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25081816586581ms
+	-Render 3D Scene: 0.04330303452232ms
+	-Prepare 3D Scene: 0.04190908778797ms
+	-Setup 3D Scene: 0.05284848357692ms
+	-Render Depth Pre-Pass: 0.43330296603116ms
+	-Process Pre Opaque Compositor Effects: 0.04866667227312ms
+	-Setup Shadows: 0.04263636560151ms
+	-Render OmniLight Shadows: 8.367031213009ms
+	-Pre Opaque Render: 0.42930293805671ms
+	-Render 3D Cluster Elements: 2.2006361990264ms
+	-Pack 3D Cluster Elements: 0.09781818678885ms
+	-Update Volumetric Fog: 0.04515151905291ms
+	-Render Opaque Pass: 3.99690940163352ms
+	-Process Post Opaque Compositor Effects: 0.0570606101643ms
+	-Process Post Sky Compositor Effects: 0.04863636060195ms
+	-Copy Depth Texture: 0.04878788283377ms
+	-Process Pre Transparent Compositor Effects: 0.04190909140038ms
+	-Render 3D Transparent Pass: 0.06366666880521ms
+	-Resolve: 0.04430303067872ms
+	-Process Post Transparent Compositor Effects: 0.04975757815621ms
+	-Tonemap: 0.44651508331299ms
+	-Depth of Field: 4.08084846265388ms
+	-SMAA: 1.7033937627619ms
+	-Cull 2D Lights: 0.04393938454715ms
+	-Cull CanvasItem Tree: 0.35612117882931ms
+	-Render CanvasItems: 1.10960619377367ms
+GPU PROFILE (total 58.577ms): 
+	-Frame Begin: 0.08171875029802ms
+	-Prepare Render Frame: 0.08028125017881ms
+	-Update Occlusion Buffer: 0.04556249454618ms
+	-Update Visibility Dependencies: 0.04287499561906ms
+	-Cull 3D Scene: 0.04037499427795ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.28724992275238ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.27603128552437ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.27328124642372ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.27446866035461ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.27356249094009ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.27559375762939ms
+	-Render 3D Scene: 0.03959375619888ms
+	-Prepare 3D Scene: 0.04065625742078ms
+	-Setup 3D Scene: 0.04762500151992ms
+	-Render Depth Pre-Pass: 1.34449994564056ms
+	-Process Pre Opaque Compositor Effects: 0.04815625026822ms
+	-Setup Shadows: 0.04837499931455ms
+	-Render OmniLight Shadows: 9.38978004455566ms
+	-Pre Opaque Render: 0.419125020504ms
+	-Render 3D Cluster Elements: 2.20012474060059ms
+	-Pack 3D Cluster Elements: 0.10103125870228ms
+	-Update Volumetric Fog: 0.04500000178814ms
+	-Render Opaque Pass: 4.04228115081787ms
+	-Process Post Opaque Compositor Effects: 0.05099999904633ms
+	-Process Post Sky Compositor Effects: 0.05065624415874ms
+	-Copy Depth Texture: 0.04846875742078ms
+	-Process Pre Transparent Compositor Effects: 0.04762499779463ms
+	-Render 3D Transparent Pass: 0.06437500566244ms
+	-Resolve: 0.05049999803305ms
+	-Process Post Transparent Compositor Effects: 0.04415624588728ms
+	-Tonemap: 0.44068735837936ms
+	-Depth of Field: 4.17484378814697ms
+	-SMAA: 1.69431257247925ms
+	-Cull 2D Lights: 0.04340625554323ms
+	-Cull CanvasItem Tree: 0.37431254982948ms
+	-Render CanvasItems: 1.10699999332428ms
+GPU PROFILE (total 30.473ms): 
+	-Frame Begin: 0.05463635921478ms
+	-Prepare Render Frame: 0.05499999812155ms
+	-Update Occlusion Buffer: 0.04287879033522ms
+	-Update Visibility Dependencies: 0.04215151613409ms
+	-Cull 3D Scene: 0.04230303114111ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.26699996717048ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.2689999667081ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.2487272493767ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.2529696262244ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25775770707564ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25899991122159ms
+	-Render 3D Scene: 0.04393939538436ms
+	-Prepare 3D Scene: 0.04293938839074ms
+	-Setup 3D Scene: 0.05087879209807ms
+	-Render Depth Pre-Pass: 0.43121210734049ms
+	-Process Pre Opaque Compositor Effects: 0.05100000265873ms
+	-Setup Shadows: 0.04912121368177ms
+	-Render OmniLight Shadows: 8.37781778971354ms
+	-Pre Opaque Render: 0.41996967431271ms
+	-Render 3D Cluster Elements: 2.21378765684186ms
+	-Pack 3D Cluster Elements: 0.09645454088847ms
+	-Update Volumetric Fog: 0.04506060571382ms
+	-Render Opaque Pass: 4.07281771573153ms
+	-Process Post Opaque Compositor Effects: 0.06824241262494ms
+	-Process Post Sky Compositor Effects: 0.0479999961275ms
+	-Copy Depth Texture: 0.0469999999711ms
+	-Process Pre Transparent Compositor Effects: 0.04990909316323ms
+	-Render 3D Transparent Pass: 0.06324242100571ms
+	-Resolve: 0.04793939445958ms
+	-Process Post Transparent Compositor Effects: 0.04442424123937ms
+	-Tonemap: 0.44327276403254ms
+	-Depth of Field: 4.2679091944839ms
+	-SMAA: 1.69851499615294ms
+	-Cull 2D Lights: 0.04896969506235ms
+	-Cull CanvasItem Tree: 0.37033338257761ms
+	-Render CanvasItems: 1.0938781969475ms
+GPU PROFILE (total 27.423ms): 
+	-Frame Begin: 0.05575758038145ms
+	-Prepare Render Frame: 0.05130302906036ms
+	-Update Occlusion Buffer: 0.03966667074146ms
+	-Update Visibility Dependencies: 0.04251515142845ms
+	-Cull 3D Scene: 0.0427272753282ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.2616970466845ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.25839392344157ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.25572730555679ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.25018186280222ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25921203150894ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.25433335159764ms
+	-Render 3D Scene: 0.04287878672282ms
+	-Prepare 3D Scene: 0.03966666712905ms
+	-Setup 3D Scene: 0.04593938769716ms
+	-Render Depth Pre-Pass: 0.42439397176107ms
+	-Process Pre Opaque Compositor Effects: 0.04936363480308ms
+	-Setup Shadows: 0.04039394133019ms
+	-Render OmniLight Shadows: 8.33978733871922ms
+	-Pre Opaque Render: 0.42609090516061ms
+	-Render 3D Cluster Elements: 2.18818155924479ms
+	-Pack 3D Cluster Elements: 0.09942423936092ms
+	-Update Volumetric Fog: 0.04242423447696ms
+	-Render Opaque Pass: 3.95742427941525ms
+	-Process Post Opaque Compositor Effects: 0.05769697102633ms
+	-Process Post Sky Compositor Effects: 0.0463333382751ms
+	-Copy Depth Texture: 0.04466666236068ms
+	-Process Pre Transparent Compositor Effects: 0.04542424100818ms
+	-Render 3D Transparent Pass: 0.07018181771943ms
+	-Resolve: 0.05109090516061ms
+	-Process Post Transparent Compositor Effects: 0.04609090992899ms
+	-Tonemap: 0.43954540021492ms
+	-Depth of Field: 4.11721246892756ms
+	-SMAA: 1.69039396806197ms
+	-Cull 2D Lights: 0.04518181988687ms
+	-Cull CanvasItem Tree: 0.38096965443004ms
+	-Render CanvasItems: 1.09512109467478ms
+  ok    con una scatola che si muove davvero ci prova 3 volte in quattro secondi
+GPU PROFILE (total 27.876ms): 
+	-Frame Begin: 0.05686665773392ms
+	-Prepare Render Frame: 0.05296666622162ms
+	-Update Occlusion Buffer: 0.04539999961853ms
+	-Update Visibility Dependencies: 0.04083333015442ms
+	-Cull 3D Scene: 0.04126666784286ms
+	-Cull OmniLight3D Shadow Cube, Side 0: 0.25700003306071ms
+	-Cull OmniLight3D Shadow Cube, Side 1: 0.26763337453206ms
+	-Cull OmniLight3D Shadow Cube, Side 2: 0.25510002772013ms
+	-Cull OmniLight3D Shadow Cube, Side 3: 0.25849998792013ms
+	-Cull OmniLight3D Shadow Cube, Side 4: 0.25683323542277ms
+	-Cull OmniLight3D Shadow Cube, Side 5: 0.26096671422323ms
+	-Render 3D Scene: 0.0470333258311ms
+	-Prepare 3D Scene: 0.04290000200272ms
+	-Setup 3D Scene: 0.0497333407402ms
+	-Render Depth Pre-Pass: 0.43356663386027ms
+	-Process Pre Opaque Compositor Effects: 0.05113333861033ms
+	-Setup Shadows: 0.0467666665713ms
+	-Render OmniLight Shadows: 8.3368662516276ms
+	-Pre Opaque Render: 0.42896664937337ms
+	-Render 3D Cluster Elements: 2.20573298136393ms
+	-Pack 3D Cluster Elements: 0.10060002009074ms
+	-Update Volumetric Fog: 0.05170000394185ms
+	-Render Opaque Pass: 3.94936650594076ms
+	-Process Post Opaque Compositor Effects: 0.05390000343323ms
+	-Process Post Sky Compositor Effects: 0.04893333117167ms
+	-Copy Depth Texture: 0.04639999866486ms
+	-Process Pre Transparent Compositor Effects: 0.04766666889191ms
+	-Render 3D Transparent Pass: 0.06383333206177ms
+	-Resolve: 0.04563333193461ms
+	-Process Post Transparent Compositor Effects: 0.04500000079473ms
+	-Tonemap: 0.44310000737508ms
+	-Depth of Field: 4.20106684366862ms
+	-SMAA: 1.71060002644857ms
+	-Cull 2D Lights: 0.04753333330154ms
+	-Cull CanvasItem Tree: 0.37759997049967ms
+	-Render CanvasItems: 1.12506663004557ms
+  ok    le particelle non fanno ombra
+RISULTATO: 8 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

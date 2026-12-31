@@ -1,0 +1,2 @@
+cura: esce 0 in 111 s
+   TEST: 5 verdi, 0 rossi, 1.9 minuti

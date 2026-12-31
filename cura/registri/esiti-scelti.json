@@ -1,0 +1,47 @@
+[
+ {
+  "nome": "La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)",
+  "id": "fb266444c4",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della luce normale (luci bianche al 40%, fisse)",
+  "id": "670eaee39f",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 3.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle luci bianche al 40% nel gioco vero (fiume e tunnel da F9, anche dopo una morte)",
+  "id": "dd5222be44",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 28.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_treccia.gd",
+  "id": "936e4cb92d",
+  "da": "godot/tests/squadre/racconto/test_treccia.gd",
+  "secondi": 5.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Le ombre ferme non si rifanno (Vulkan software)",
+  "id": "0187e9a3bf",
+  "da": "godot/tests/squadre/tecnica/test_ombre_a_riposo.gd",
+  "secondi": 70.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
