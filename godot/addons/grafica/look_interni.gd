@@ -31,10 +31,10 @@ extends Node3D
 @export var portata_emergenza := 4.2
 ## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
 ## come allora (30 dicembre).
-@export var energia_emergenza_regia := 5.5
+@export var energia_emergenza_regia := 7.4
 @export var portata_emergenza_regia := 7.5
 ## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
-@export var nebbia_emergenza_regia := 1.2
+@export var nebbia_emergenza_regia := 0.9
 ## Il neon del corridoio, fra pareti chiare: la lampada tonda per i muri, bassa e corta, e il cerchio che fa a terra.
 @export var energia_neon_corridoio := 0.8
 @export var energia_cerchio_neon := 0.8
@@ -106,7 +106,7 @@ func _luce_dalla_porta() -> void:
 		return
 	var box := porta.global_transform * porta.get_aabb()
 	var da := Vector3(box.get_center().x, box.position.y + 1.72, box.position.z - 0.12)
-	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 0.75,
+	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 0.65,
 			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 1.5})
 	_dalla_porta.name = "LuceDallaPorta"
 	KitInterni.ombra_da_vicino(_dalla_porta)
