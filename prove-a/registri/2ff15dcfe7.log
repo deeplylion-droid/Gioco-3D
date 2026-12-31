@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+costruito in 2724 ms, 3116 nodi
+  ok      banchine col pavimento a quota piano su tutta la strada
+  ok      canale col fondo su tutta la strada
+  ok      volta ad almeno 6,5 m sopra l'acqua
+  ok      dalla porta del bacino si entra nel tunnel (niente davanti)
+  ok      il passaggio della porta ha il pavimento
+  ok      lo spazio di lei è libero su tutta la strada
+  ok      gli ostacoli chiudono la banchina (non si passa e non si scavalcano)
+  ok      il gradino continuo per risalire dal canale (due scalini) c'è lungo tutte e due le rive
+  ok      il portello si chiude, il volantino gira restando attaccato, poi la fine
+RISULTATO: 9 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 663 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

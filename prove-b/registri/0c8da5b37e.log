@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   c'è il fiume lento
+0. L'indizio: i cartelli d'uscita accesi solo sui rami giusti
+  ok   a ogni bivio è acceso il cartello di un ramo solo
+  ok   seguendo i cartelli accesi si arriva all'approdo (3 tratti)
+1. Prima delle pompe la corrente non c'è
+  ok   si sale sulla ciambella
+  ok   la ciambella non si muove (0.00 m)
+2. Le pompe: la corrente porta; il getto accelera e frena
+  ok   va a 2.20 m/s
+  ok   il giocatore è sulla ciambella
+  ok   sparando all'indietro accelera (3.20 m/s)
+  ok   sparando in avanti frena (1.20 m/s)
+  ok   il serbatoio si ricarica da solo (20.0 L)
+3. Al bivio 1 senza colpire: ramo sbagliato e di nuovo all'imbarco
+  ok   il ramo sbagliato riporta all'imbarco (in 24 s)
+  ok   la paratia 1 è rimasta com'era
+4. Il giro giusto
+  ok   colpito il bersaglio 1: la paratia si gira
+  ok   si va nel ramo giusto
+  ok   al bivio 2, senza colpire, si va avanti
+  ok   arrivando, la colonna nasconde il bersaglio 3
+  ok   passata la colonna il bersaglio si vede
+  ok   girandosi lo si colpisce: la paratia 3 si gira
+  ok   approdo: si scende dalla ciambella
+  ok   il giro giusto dura 65 s
+  ok   si sta in piedi sulla banchina dell'approdo
+4b. La serranda del magazzino con il lettore della keycard
+  ok   senza keycard, davanti alla serranda resta chiusa
+  ok   il lettore senza keycard dice di no (rosso)
+  ok   e lo scrive
+  ok   presa la keycard: è nell'inventario
+  ok   ora il lettore chiede di passarla
+  ok   il lettore legge la keycard (verde) e la serranda si apre
+  ok   la serranda è su (1.00)
+5. Il bersaglio 2 (già giusto) colpito sbaglia la paratia; dopo il bivio non risponde
+  ok   colpito il bersaglio 2: ora manda nel ramo sbagliato
+  ok   e infatti si va nel ramo sbagliato
+  ok   dopo il bivio il bersaglio non risponde
+6. Checkpoint
+  ok   si riparte all'imbarco, giù dalla ciambella
+  ok   le paratie sono come erano al checkpoint
+  ok   con la keycard, il lettore verde e la serranda aperta
+  ok   e la keycard non è più lì
+
+RISULTATO: 35 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 635 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,325 @@
+::group::verde     5 s  Test dello squalo nel fiume lento (0.5.0; segue, attacca, il getto sul muso, il morso)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_fiume.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+0. Una copia sola delle texture
+  ok  la pelle usa le texture del modello col rig (1 superfici su 7)
+1. Segue la ciambella
+  ok  comincia: compare, la pinna e la scia
+  ok  alla velocità della corrente resta a 12 m (12.0)
+  ok  sul pelo, dietro la ciambella ((0.0, 0.0, -32.0))
+  ok  il muso avanti, verso la ciambella, e sott'acqua mentre nuota (bocca a (0.102645, -0.839043, 1.173031))
+  ok  lenta: si avvicina (5.5 m); veloce: resta indietro (18.4 m)
+2. Quando non può attaccare
+  ok  40 s con la guida che dice di no: nessun attacco
+3. L'attacco
+  ok  quando può, accelera (dopo 0.0 s)
+  ok  la testa esce a 6 m (6.0)
+  ok  senza letale, la prima volta arriva dopo 4 s e urta la ciambella (4.02 s)
+  ok  poi torna indietro a seguire
+4. Il getto sul muso
+  ok  0,2 s di getto non bastano
+  ok  mezzo secondo di getto sul muso: va sotto
+  ok  poi niente attacchi per almeno 8 s (22.6 s)
+5. Il morso
+  ok  dopo la prima respinta arriva in 3 s e morde (3.57 s, la bocca si chiude a +0.55)
+  ok  nel morso è davanti alla camera (1.70 m)
+6. Ripartenza e attacchi per giro
+  ok  riparti: di nuovo a 12 m
+  ok  nei 3 s dopo la ripartenza non attacca
+  ok  in due giri da 60 s, tre attacchi per giro (6)
+  ok  ferma: sparisce
+RISULTATO: 20 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde     6 s  Test del prototipo del fiume lento
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fiume.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   c'è il fiume lento
+0. L'indizio: i cartelli d'uscita accesi solo sui rami giusti
+  ok   a ogni bivio è acceso il cartello di un ramo solo
+  ok   seguendo i cartelli accesi si arriva all'approdo (3 tratti)
+1. Prima delle pompe la corrente non c'è
+  ok   si sale sulla ciambella
+  ok   la ciambella non si muove (0.00 m)
+2. Le pompe: la corrente porta; il getto accelera e frena
+  ok   va a 2.20 m/s
+  ok   il giocatore è sulla ciambella
+  ok   sparando all'indietro accelera (3.20 m/s)
+  ok   sparando in avanti frena (1.20 m/s)
+  ok   il serbatoio si ricarica da solo (20.0 L)
+3. Al bivio 1 senza colpire: ramo sbagliato e di nuovo all'imbarco
+  ok   il ramo sbagliato riporta all'imbarco (in 24 s)
+  ok   la paratia 1 è rimasta com'era
+4. Il giro giusto
+  ok   colpito il bersaglio 1: la paratia si gira
+  ok   si va nel ramo giusto
+  ok   al bivio 2, senza colpire, si va avanti
+  ok   arrivando, la colonna nasconde il bersaglio 3
+  ok   passata la colonna il bersaglio si vede
+  ok   girandosi lo si colpisce: la paratia 3 si gira
+  ok   approdo: si scende dalla ciambella
+  ok   il giro giusto dura 65 s
+  ok   si sta in piedi sulla banchina dell'approdo
+4b. La serranda del magazzino con il lettore della keycard
+  ok   senza keycard, davanti alla serranda resta chiusa
+  ok   il lettore senza keycard dice di no (rosso)
+  ok   e lo scrive
+  ok   presa la keycard: è nell'inventario
+  ok   ora il lettore chiede di passarla
+  ok   il lettore legge la keycard (verde) e la serranda si apre
+  ok   la serranda è su (1.00)
+5. Il bersaglio 2 (già giusto) colpito sbaglia la paratia; dopo il bivio non risponde
+  ok   colpito il bersaglio 2: ora manda nel ramo sbagliato
+  ok   e infatti si va nel ramo sbagliato
+  ok   dopo il bivio il bersaglio non risponde
+6. Checkpoint
+  ok   si riparte all'imbarco, giù dalla ciambella
+  ok   le paratie sono come erano al checkpoint
+  ok   con la keycard, il lettore verde e la serranda aperta
+  ok   e la keycard non è più lì
+
+RISULTATO: 35 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 635 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    20 s  Test del fiume lento del gioco
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fiume_gioco.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 44 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok   c'è il fiume lento
+  ok   pareti e barriere solo sul bordo dell'acqua (storte: 0 pareti, 0 barriere [])
+0. L'indizio e la strada a piedi
+  ok   a ogni bivio è acceso il cartello di un ramo solo
+  ok   seguendo i cartelli accesi si arriva all'approdo (3 tratti)
+  ok   il giro giusto senza fermarsi dura 84 s
+  ok   dall'ingresso si arriva a piedi all'imbarco ((-4.440222, 0.00089, -4.468642))
+  ok   nel canale non si cade (0.00)
+  ok   dalla banchina la ciambella si raggiunge col tasto E
+  ok   si sale sulla ciambella
+1. Prima delle pompe la corrente non c'è
+  ok   la ciambella non si muove (0.00 m)
+2. Le pompe: la corrente porta; il getto accelera e frena
+  ok   va a 1.55 m/s
+  ok   il giocatore è sulla ciambella
+  ok   sparando all'indietro accelera (3.20 m/s)
+  ok   sparando in avanti frena (1.20 m/s)
+  ok   il serbatoio si ricarica da solo (19.9 L)
+3. Al bivio 1 senza colpire: ramo sbagliato e di nuovo all'imbarco
+  ok   il ramo sbagliato riporta all'imbarco, sulla ciambella (in 34 s)
+  ok   la paratia 1 è rimasta com'era
+4. Il giro giusto
+  ok   colpito il bersaglio 1: la paratia si gira
+  ok   il disco suona come un gong di lamiera, una volta
+  ok   le due chiuse del bivio 1 si muovono col motore e le catene (2)
+  ok   arrivate, i motori tacciono e si sentono i due colpi sordi (0 motori, 2 colpi)
+  ok   si va nel ramo giusto
+  ok   al bivio 2, senza colpire, si va avanti
+  ok   arrivando, la colonna nasconde il bersaglio 3
+  ok   passata la colonna il bersaglio si vede
+  ok   girandosi lo si colpisce: la paratia 3 si gira
+  ok   approdo: si scende dalla ciambella
+  ok   il giro giusto dura 99 s
+  ok   si sta in piedi sulla banchina dell'approdo ((-38.2, 0.000859, 0.8))
+  ok   e si arriva alla porta di servizio
+5. Il bersaglio 2 (già giusto) colpito sbaglia la paratia; dopo il bivio non risponde
+  ok   colpito il bersaglio 2: ora manda nel ramo sbagliato
+  ok   e infatti si va nel ramo sbagliato
+  ok   dopo il bivio il bersaglio non risponde
+6. Checkpoint
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 45 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok   si riparte all'imbarco, giù dalla ciambella
+  ok   le paratie sono come erano al checkpoint
+
+RISULTATO: 35 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 583 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    25 s  Test della strada nuova della risalita
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_risalita.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 42 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok   c'è il fiume nella risalita
+1. Dall'ingresso all'imbarco
+  ok   dall'ingresso si arriva all'imbarco ((-30.53095, -5.39911, 87.55937))
+  ok   si sale sulla ciambella
+2. Il giro giusto
+  ok   si arriva all'approdo e si scende
+  ok   sulla banchina dell'approdo ((-35.8, -5.399141, 53.8))
+  ok   Polaroid13 c'è ed è appoggiata (0.1 cm sopra quello che ha sotto)
+  ok   Polaroid15 c'è ed è appoggiata (0.1 cm sopra quello che ha sotto)
+  ok   Polaroid16 c'è ed è appoggiata (0.1 cm sopra quello che ha sotto)
+3. Zona del personale, infermeria, scala di servizio
+  ok   dall'approdo si entra nell'infermeria ((-38.43079, -5.399653, 42.79979))
+    fermo a (-38.72093, -5.399653, 42.03094) verso il punto 0 (-38.8, -5.4, 41.0)
+  ok   la porta nord è chiusa: non si esce ((-2.120934, 0.000347, -2.769062))
+  (scorciatoia: il pulsantone colpito col getto, lo prova test_infermeria_gioco)
+  ok   col pulsantone colpito la porta nord è aperta e se ne esce ((-38.79355, -5.399108, 41.58848))
+  ok   sulla passerella intorno alle pozze fino alla porta stagna ((-41.08422, -5.399, 34.13762))
+    fermo a (-40.56194, -5.399, 33.55527) verso il punto 0 (-40.5, -5.4, 32.1)
+  ok   la porta stagna è chiusa: non si esce ((-1.761936, 0.001, -3.944729))
+  (scorciatoia: l'enigma risolto, con le pozze dei colori giusti vuote e la porta stagna aperta; lo prova test_pozze)
+  ok   con la porta stagna aperta si esce sul piede della scala ((-40.52327, -5.399, 32.64667))
+  ok   la scala di servizio porta alla porta di C3 ((-17.30864, 0.000998, 38.34414))
+  ok   alla quota della sala (0.00)
+4. Lontano non si disegna
+  ok   dalla sala il capannone e l'infermeria sono nascosti
+  ok   dentro si vedono
+
+RISULTATO: 18 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 564 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     7 s  Test della Polaroid 16 col fiume costruito nascosto e fermo a lungo (si appoggia quando la stanza si riaccende)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_polaroid_fiume_ferma.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Il fiume costruito visibile e acceso
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 47 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+    (passati 3.0 s di gioco, 0.1 s veri)
+  ok    la P16 c'è
+    P16 in (-40.55, 0.0008, 2.0), fondo a 0.20 mm dal pavimento
+  ok    appoggiata: il fondo a 0.20 mm dal pavimento, 0 punti dentro
+2. Il fiume costruito nascosto e fermo, lasciato così 30 s, poi riacceso
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 23 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+    (passati 30.0 s di gioco, 0.4 s veri)
+  ok    da ferma la P16 non si è mossa (aspetta la stanza accesa)
+    (passati 3.0 s di gioco, 0.1 s veri)
+  ok    la P16 c'è
+    P16 in (-40.55, 0.0008, 2.0), fondo a 0.20 mm dal pavimento
+  ok    appoggiata: il fondo a 0.20 mm dal pavimento, 0 punti dentro
+  ok    nello stesso posto di quando il fiume si costruisce acceso (0.00 mm)
+RISULTATO: 6 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 677 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    12 s  test_tempo_fiume: Il giro giusto del fiume, con la Festa e la nanna, dura meno di 130 s per chi non tocca niente
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_tempo_fiume.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 44 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+     0.0 s  Imbarco   metro 0.0
+    19.1 s  Imbarco scena_Colazione  metro 35.0
+    22.1 s  Imbarco   metro 35.0
+    31.7 s  Giusto1   metro 0.0
+    40.9 s  Giusto1 scena_Bagnetto  metro 18.0
+    45.9 s  Giusto1   metro 18.0
+    55.3 s  Giusto2   metro 0.0
+    64.7 s  Giusto2 scena_Festa  metro 18.5
+    73.7 s  Giusto2   metro 18.5
+    82.9 s  Uscita   metro 0.0
+    97.0 s  Uscita ninna  metro 24.0
+   110.5 s  Uscita   metro 23.9
+  ok   il giro dura 124.7 s
+
+RISULTATO: 1 controlli ok, 0 falliti
+WARNING: 613 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    11 s  test_fermo_sul_fiume: Chi resta seduto sulla ciambella senza fare niente ha paura lo stesso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fermo_sul_fiume.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 43 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+      19.1 s  scena scena_Colazione (Imbarco, metro 35)
+      32.1 s  arrivo SOTTO (Sbagliato1, metro 2)
+  ok   giro 1 (41 s): 2 cose che fanno paura
+      45.0 s  arrivo SOTTO (Imbarco, metro 7)
+      65.7 s  arrivo DIETRO (Sbagliato1, metro 0)
+  ok   giro 2 (34 s): 2 cose che fanno paura
+      79.0 s  arrivo SOTTO (Imbarco, metro 7)
+      99.7 s  arrivo DIETRO (Sbagliato1, metro 0)
+  ok   giro 3 (34 s): 2 cose che fanno paura
+  ok   mai più di 35 s senza niente (21)
+
+RISULTATO: 4 controlli ok, 0 falliti
+WARNING: 623 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    12 s  Quanto dura il giro in barca
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_tempo_fiume.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 44 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+     0.0 s  Imbarco   metro 0.0
+    19.1 s  Imbarco scena_Colazione  metro 35.0
+    22.1 s  Imbarco   metro 35.0
+    31.7 s  Giusto1   metro 0.0
+    40.9 s  Giusto1 scena_Bagnetto  metro 18.0
+    45.9 s  Giusto1   metro 18.0
+    55.3 s  Giusto2   metro 0.0
+    64.7 s  Giusto2 scena_Festa  metro 18.5
+    73.7 s  Giusto2   metro 18.5
+    82.9 s  Uscita   metro 0.0
+    97.0 s  Uscita ninna  metro 24.0
+   110.5 s  Uscita   metro 23.9
+  ok   il giro dura 124.7 s
+
+RISULTATO: 1 controlli ok, 0 falliti
+WARNING: 613 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 8 verdi, 0 rossi, 1.7 minuti

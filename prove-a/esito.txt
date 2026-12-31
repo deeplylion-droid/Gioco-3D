@@ -1,0 +1,2 @@
+prove-a: esce 0 in 961 s
+   TEST: 14 verdi, 0 rossi, 16.0 minuti

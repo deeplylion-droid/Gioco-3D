@@ -1,0 +1,106 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+0. Esportati e valori di partenza
+  ok    letale, tempi e distanze sono esportati (mancano: [])
+  ok    si parte con letale acceso, pausa di 15-20 s e portata di 2 m
+  ok    l'avviso e il silenzio non sono qui: sono del motore
+  ok    nella stanza c'è il motore di lei (AcquaDiLei)
+  ok    il motore ha letale acceso, il modo MANO (mano e tentacoli), la prima volta dimostrativa e non viene da solo
+  ok    la presa arriva fin dove arriva la mano (1.2 m dal punto)
+  ok    il pelo del motore è quello dell'acqua piena (-0.0525)
+  ok    i punti della mano: sul grigliato a filo del bordino (2,80 m), di fronte alla pozza, +Z verso fuori, due nelle 4 pozze d'angolo (16/16, 20 punti)
+  ok    (col segnaposto INTERA un punto per pozza, al centro, al pelo: 16/16)
+  ok    niente scarichi: le pozze sono quelle di prima (interruttore spento)
+  ok    (con l'interruttore acceso uno scarico sul fondo di ognuna delle 25 pozze, tutto dentro: 25)
+1. Senza colori tolti lei non c'è
+  ok    in 8 s con le pozze piene il motore non si muove e la luce non c'è (dorme, 0 fasi)
+  ok    tolto il rosa
+  ok    prima che le pompe siano riaccese, anche col primo colore tolto, lei non viene (niente luce)
+2. Il primo colore: la prima uscita, dimostrativa
+  ok    tolto il rosa
+  ok    tolto il primo colore si sveglia, e la prossima uscita è quella dimostrativa
+  ok    la luce rosa gira sotto le pozze (AcquaDiLei.percorri)
+  ok    passa di pozza in pozza (6 pozze)
+  ok    solo sotto pozze piene
+  ok    da una pozza a una accanto, senza salti
+  ok    e il canto sale da sotto (vicinanza fino a 0.71)
+  ok    la luce non salta, ed è accesa al centro di ogni pozza dove passa (energia minima lì 0.67, salti 0)
+  (sotto i bordini l'energia arriva al più a 0.93, al centro delle pozze almeno 0.67)
+  ok    dopo qualche secondo arriva la prima volta
+  ok    l'avviso comincia da una pozza accanto
+  ok    in una pozza piena del bordo (Pozza_0_0)
+  ok    lontana dal giocatore (6.8 m)
+  ok    ed è dove il giocatore guarda
+  ok    la luce parte sotto una pozza piena
+  ok    nel silenzio la luce è nella pozza, al centro (0.00 m)
+  ok    nel silenzio il liquido della sua pozza comincia a farsi opaco, piano (2.5, dopo 0,15 s 7.3, opaco 45)
+  ok    esce 3.53 s dopo l'arrivo della luce (avviso del motore 3.5 s)
+  ok    quando esce il liquido è già opaco (45.0)
+        (salita 2.22 s)
+  ok    anche le 2 pozze piene accanto sono opache
+  ok    le altre pozze restano come sono
+  ok    mentre è su la luce rosa sta sopra il pelo, al centro della sua pozza (0.25 m sopra)
+  ok    tornata sotto, il liquido è ancora opaco
+  ok    poi si schiarisce, e torna com'era (2.45, stile 2.45)
+  ok    e non prende
+3. Poi la pozza piena del bordo più vicina: chi resta lì è preso
+  ok    arriva di nuovo dopo la pausa
+  ok    punta la pozza piena del bordo più vicina al giocatore (Pozza_2_4)
+  ok    il giocatore è a portata (0.5 m)
+  ok    resta lì: esce e lo prende, si muore (medusa)
+  ok    nella scena di morte il liquido resta opaco (45.0; piano B, interruttore spento di serie)
+  ok    e la luce rosa resta sopra il pelo
+4. Allontanandosi lungo la passerella si è salvi, anche vicino a un angolo
+  ok    tolto il rosa
+  ok    vicino all'angolo punta una pozza a portata (Pozza_4_4, 0.5 m)
+  ok    camminando lungo la passerella è a 3.0 m dal punto prima che esca
+  ok    lei esce, incombe e torna sotto senza prenderlo
+5. Col getto in faccia mentre esce, viene respinta
+  ok    a portata della pozza Pozza_2_4 (0.5 m)
+  ok    c'è il viso da colpire
+  ok    col getto in faccia viene respinta e non lo prende
+6. Svuotando quel colore, viene cacciata
+  ok    aspirando dalla pozza Pozza_2_4 il suo colore comincia a svuotarsi
+  ok    la pozza che si svuota è una porta che si chiude: viene cacciata, la luce se ne va senza uscita
+7. Tre colori sbagliati: le pozze si riempiono e tutte le porte si riaprono
+  ok    tolto il viola
+  ok    rosa, arancione e viola: sbagliato
+  ok    le pozze si sono riempite di nuovo
+  ok    tutte le 16 pozze del bordo sono di nuovo porte aperte (16)
+  ok    e lei torna a venire
+  ok    (e il giocatore si salva allontanandosi)
+8. L'enigma si risolve come prima, con lei sveglia
+  ok    tolto il turchese
+  ok    tolto il viola
+  ok    tolto il arancione
+  ok    turchese, viola e arancione: risolto, la porta stagna si apre
+  ok    risolto, lei se ne va (finita)
+  ok    e non viene più, la luce non c'è
+9. Letale spento: solo paura
+  ok    tolto il rosa
+  ok    arriva a portata del giocatore
+  ok    esce e incombe vicino a lui, ma non lo prende e non si muore
+  ok    e torna a girare sotto le pozze
+10. Mai senza scampo
+  ok    tolto il rosa
+  ok    (lei sveglia, ferma)
+  ok    aspirando e guardando la pozza, la può puntare (puntabile true, la vede true, salvezza true)
+  ok    aspirando con la pozza alle spalle no: aspetta
+  ok    nemmeno con il giocatore caduto in una pozza
+  ok    né fuori dalla stanza
+  ok    dall'angolo della passerella c'è una via di salvezza dalla pozza d'angolo
+  ok    (e il controllo se ne accorge quando non c'è: con un avviso di 0,9 s no)
+11. Svuotando il colore dove passa la luce, la luce se ne va
+  ok    tolto il rosa
+  ok    la luce gira (verso una pozza bianco_latte)
+  ok    il bianco_latte comincia a svuotarsi
+  ok    la luce si allontana e si spegne
+  ok    poi riprende a girare da una pozza piena (Pozza_2_3)
+12. Con liquido_trasparente_alla_presa acceso: dalla presa il liquido torna trasparente (com'era prima)
+  ok    tolto il rosa
+  ok    esce vicino e lo prende
+  ok    dalla presa il liquido torna trasparente (2.45, stile 2.45)
+RISULTATO: 85 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 622 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

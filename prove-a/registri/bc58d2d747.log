@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    nella stanza c'è l'agnellino, acceso
+1. Dopo il primo colore non succede niente
+  ok    tolto il viola
+  ok    tolto il viola: niente
+2. Dopo il secondo: zampette, volantino, e il primo colore si riempie di nuovo
+  ok    tolto il arancione
+  ok    subito no: aspetta un attimo
+  ok    poi comincia a riempirsi il viola, il primo tolto (dopo 6.4 s)
+  ok    prima le zampette sotto il pavimento
+  ok    e il volantino che gira
+  ok    mentre si riempie non è fra i tolti e non si aspira
+  ok    l'agnellino non si vede
+  ok    aspirandolo mentre si riempie non ricomincia a svuotarsi
+  ok    il viola è di nuovo pieno: va tolto ancora (riempito «viola», tolti ["arancione"], pozze ["0.930/1.00", "0.930/1.00", "0.930/1.00", "0.930/1.00", "0.930/1.00"])
+3. L'enigma si risolve allo stesso modo
+  ok    tolto il viola
+  ok    tolto il turchese
+  ok    viola di nuovo e turchese: risolto
+4. Una volta sola per partita
+  ok    tolto il turchese
+  ok    tolto il viola
+  ok    in una stanza nuova della stessa partita non torna
+  ok    tolto il turchese
+  ok    tolto il arancione
+  ok    con la partita nuova torna
+  ok    (e riempie il turchese, il primo tolto)
+5. Mentre lei è fuori aspetta
+  ok    tolto il viola
+  ok    tolto il turchese
+  ok    con lei fuori non comincia
+  ok    tornata sotto, comincia
+6. Con l'interruttore spento non succede
+  ok    tolto il viola
+  ok    tolto il arancione
+  ok    spento: niente
+7. Lo stato si salva
+  ok    tolto il viola
+  ok    tolto il arancione
+  ok    nel salvataggio c'è che l'agnellino è passato
+  ok    ripreso il salvataggio, non torna
+  ok    il viola, che si stava riempiendo, riparte pieno
+
+RISULTATO: 34 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 648 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

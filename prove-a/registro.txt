@@ -1,0 +1,1032 @@
+::group::verde     5 s  La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_nave.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nei test parte spenta e a piombo
+La formula
+  ok  due ore: mai oltre 1 (massimo 1.000)
+  ok  stesso tempo, stesso angolo
+  ok  a tempesta piena 3.41 gradi
+  ok  e dall'altra parte
+Le cose appese
+  ok  pende con la nave, anche in un genitore girato
+  ok  la distanza dal perno non cambia
+  ok  mai oltre il limite in 25 secondi
+  ok  sfasata «ferma»: a piombo con la stanza (0.000)
+  ok  staccata: com'era
+  ok  il nodo morto si dimentica
+I fine corsa
+  ok  in un minuto 11 fine corsa, dal lato giusto
+Le zone
+  ok  il giocatore c'è già: vale subito
+  ok  di due vale la più piccola
+  ok  tolta, torna l'altra
+  ok  e poi nessuna
+Il fulmine
+  ok  quello che si svela prima è nascosto
+  ok  nel primo impulso si vede
+  ok  il radente viene basso da ovest
+  ok  si accende (0.78)
+  ok  al più tre impulsi in un secondo (3)
+  ok  dopo, niente
+  ok  il tuono non è ancora arrivato
+  ok  arriva dopo 2,9 s per km (km 1.0, lampo 0.007)
+La grande onda
+  ok  sulla scala no
+  ok  adesso sì
+  ok  due insieme no
+  ok  le fasi, in ordine
+  ok  da una parte e poi dall'altra (5.5, -7.4)
+  ok  sopra la cupola passa e se ne va, circa un secondo (69 fotogrammi su 60)
+  ok  senza scatti (0.36 gradi in un fotogramma)
+  ok  poi torna in fase
+  ok  non due in sei minuti
+Il mare trattiene il fiato
+  ok  tutto fermo, anche l'acqua
+  ok  e poi riparte da dov'era
+  ok  la scena parte
+  ok  e non due volte
+  ok  tutto fermo, il rosa viene da lei
+  ok  si libera da sé
+  ok  una volta sola per partita
+La culla e la quiete
+  ok  un battito ogni 10,7 s (6, scarto 0.35 s)
+  ok  in quattro decimi tutto a piombo
+  ok  anche le cose appese, ferme
+  ok  niente fulmini, e ci resta
+  ok  il colpo si sente (1.5 gradi)
+  ok  e finisce
+RISULTATO: 46 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  Test degli ambienti tecnici (camera delle onde, sala pompe)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_tecnici.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La scena e l'arrivo dalla scala
+  ok    la scena degli ambienti tecnici è caricata
+  ok    il giocatore è stato creato
+  ok    il giocatore parte in fondo alla scala
+  ok    c'è il marker marker_portello
+  ok    c'è il marker marker_arrivo_scala
+  ok    c'è il marker marker_tunnel_sala_pompe
+  ok    c'è il marker marker_paratia_1
+  ok    c'è il marker marker_paratia_2
+  ok    c'è il marker marker_pompa_1
+  ok    c'è il marker marker_pompa_2
+  ok    c'è il marker marker_pompa_3
+  ok    c'è il marker marker_turbina_1
+  ok    c'è il marker marker_turbina_2
+  ok    c'è il marker marker_turbina_3
+  ok    c'è il marker marker_leva
+  ok    c'è il marker marker_grata_leva
+  ok    c'è il marker marker_schema
+  ok    c'è il marker marker_vasca_raccolta
+  ok    c'è il marker marker_monitor
+  ok    c'è il marker marker_porta_ponte
+  ok    c'è il marker marker_porta_ponte_perno
+  ok    c'è il marker marker_raccordo_sala
+  ok    c'è il marker marker_raccordo_interni
+  ok    c'è il marker marker_chiavistello
+  ok    c'è il marker marker_chiusura_stagna
+  ok    c'è il nodo da animare PARATIA_1
+  ok    c'è il nodo da animare PARATIA_2
+  ok    c'è il nodo da animare LEVA
+  ok    c'è il nodo da animare GRATA_leva
+  ok    c'è il nodo da animare PORTA_ponte
+  ok    c'è il nodo da animare SCHERMO_CRT
+  ok    c'è il nodo da animare TURBINA_1
+  ok    c'è il nodo da animare TURBINA_2
+  ok    c'è il nodo da animare TURBINA_3
+  ok    c'è il nodo da animare CHIAVISTELLO
+  ok    c'è il nodo da animare ATTUATORE_stagno
+  ok    c'è il nodo da animare LEVA_base
+Collisioni
+  ok    c'è il pavimento in x = 3
+  ok    c'è il pavimento in x = 12
+  ok    c'è il pavimento in x = 22
+  ok    c'è il pavimento in x = 28
+  ok    c'è il pavimento in x = 34
+  ok    c'è il pavimento in x = 42
+  ok    il muro sud della camera ferma
+  ok    sotto le paratie alzate e nel tunnel si passa
+  ok    il tunnel ha le pareti
+  ok    la porta del ponte inferiore chiude la sala
+  ok    i neon che sfarfallano sono nodi Neon
+  ok    le luci rosse sono LuceEmergenza (21)
+Si cammina
+  ok    il giocatore cammina lungo la camera delle onde
+  ok    e non cade dal pavimento
+  ok    dal tunnel si entra nella sala pompe (x = 33.7)
+Il pozzo del portello
+  ok    il pozzo ha la scala a pioli (Ladder)
+  ok    il buco del pozzo è libero sotto il portello
+  ok    dal fondo del pozzo si sale fino al fondo della piscina (6.77 di 6.80)
+La vasca di raccolta
+  ok    la vasca è piena d'acqua nera (pelo a -0.15)
+  ok    e il serbatoio ha acqua da aspirare (73 l)
+La vasca di raccolta non si esaurisce (riscontro v0.3.1, punto 7)
+  ok    la vasca ha il rabbocco che la tiene piena
+  ok    dà acqua a ogni zainata, anche dopo 40 di fila (800 l)
+  ok    il livello scende davvero mentre si aspira (0.91 -> 0.55)
+  ok    ma non va mai sotto il minimo (0.55, minimo 0.55)
+  ok    smesso di aspirare, la vasca si rabbocca (0.91)
+Si cade nella vasca di raccolta e si risale con la scaletta (riscontro v0.3.1, punto 9)
+  ok    c'è la scaletta della vasca di raccolta
+  ok    si cade dentro la vasca (y -1.70)
+  ok    camminando verso la scaletta ci si aggrappa
+  ok    e salendo si esce dalla vasca (y 0.00)
+  ok    fuori dalla vasca, oltre il bordo ((35.04297, 0.000995, 3.359146))
+Il raccordo fino agli interni (scene messe come nel livello)
+  ok    il centro del pozzo è sotto il centro del portello della piscina ((-0.0, -2.25, 2.0))
+  ok    si cammina dalla porta della sala pompe su per le due rampe fino al pianerottolo T
+  ok    il marker in cima al raccordo è ai piedi della scala degli interni
+  ok    la grata chiusa blocca la scala degli interni
+  ok    e di lì non si sale agli interni ((7.800027, -1.799965, 45.25075))
+Tappa 7: il corridoio, il magazzino dei gonfiabili e la serranda (con gli interni al loro posto)
+  ok    c'è il marker marker_t7_inizio
+  ok    c'è il marker marker_t7_cima_scala
+  ok    c'è il marker marker_t7_magazzino
+  ok    c'è il marker marker_t7_serranda
+  ok    c'è il marker marker_t7_inizio_scia
+  ok    nel tratto basso di C2 la porta di servizio è aperta
+  ok    accanto alla porta c'è il muro
+  ok    dal pianerottolo T su per la scala di C2 fino al buco dell'agnellino
+  ok    subito dopo il buco la grata non si passa
+  ok    di là dalla grata il corridoio va nel magazzino fino alla serranda
+  ok    il magazzino è al livello della sala grande (y = 0.00)
+  ok    il marker della serranda è appena dentro la sala, angolo sud-ovest ((-15.0, 0.0, 19.3))
+  ok    sotto la serranda alzata si passa in piedi
+  ok    e la serranda chiude sopra 1,95 m
+  ok    accanto alla serranda c'è il muro
+
+RISULTATO: 87 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 617 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  Test della stanza delle pozze colorate (col giocatore vero, risolta nei due ordini, sbagliata e poi giusta, un quarto colore no, stato salvato a metà e risolto, si esce saltando da una pozza)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pozze.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La griglia
+  ok    25 pozze (25)
+  ok    5 pozze per ognuno dei 5 colori
+  ok    ogni riga e ogni colonna ha tutti e 5 i colori
+  ok    due pozze dello stesso colore non si toccano, nemmeno in diagonale
+  ok    ogni colore ha pozze sul bordo, a portata dalla passerella
+  ok    le pozze sono piene, ognuna del suo colore
+  ok    i tre giusti sono turchese, viola e arancione
+  ok    la porta è chiusa e il lampeggiante spento
+  ok    le pozze non prendono posti nella tabella delle masse d'acqua dell'addon (0)
+2. Risolto nei due ordini
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    turchese, viola, arancione: risolto
+  ok    la porta stagna si apre
+  ok    il lampeggiante resta spento
+  ok    si raggiunge il checkpoint a enigma risolto (/root/TestRunner/StanzaPozzeProva/CheckpointRisolto)
+  ok    restano piene le pozze rosa e bianco latte
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il turchese, il serbatoio butta il colore di prima e diventa turchese
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    arancione, viola, turchese: risolto
+  ok    la porta stagna si apre
+  ok    il lampeggiante resta spento
+  ok    si raggiunge il checkpoint a enigma risolto (/root/TestRunner/StanzaPozzeProva/CheckpointRisolto)
+  ok    restano piene le pozze rosa e bianco latte
+3. Sbagliato e poi giusto
+  ok    aspirando da una pozza rosa cominciano a svuotarsi tutte le pozze rosa
+  ok    il serbatoio prende il rosa (5.0 l, { "rosa": 1.0 })
+  ok    le 5 pozze rosa si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    con due colori tolti non succede niente
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    al terzo colore, sbagliato (rosa, viola, arancione)
+  ok    la porta resta chiusa
+  ok    il lampeggiante rosso lampeggia
+  ok    mentre si riempiono di nuovo non si aspira
+  ok    in pochi secondi le pozze sono di nuovo piene coi loro colori (0.3 s)
+  ok    si riparte da capo: niente tolto, lampeggiante spento, porta chiusa
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il turchese, il serbatoio butta il colore di prima e diventa turchese
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    dopo lo sbaglio, viola, turchese, arancione: risolto
+  ok    la porta stagna si apre
+  ok    il lampeggiante resta spento
+  ok    si raggiunge il checkpoint a enigma risolto (/root/TestRunner/StanzaPozzeProva/CheckpointRisolto)
+  ok    restano piene le pozze rosa e bianco latte
+4. Un quarto colore no
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando il turchese, il serbatoio butta il colore di prima e diventa turchese
+  ok    tre colori cominciati (["rosa", "viola", "turchese"], [])
+  ok    il quarto (bianco latte) non comincia e le sue pozze restano piene
+5. Lo stato salvato
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    un colore tolto e uno che si sta svuotando
+  ok    ripreso: quello che si svuotava riparte già vuoto (["turchese", "viola"])
+  ok    le pozze vuote e piene sono quelle giuste
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    e col terzo colore si risolve
+  ok    col "fatto giusto" degli enigmi, una volta
+  ok    ripreso risolto, il "fatto giusto" non suona di nuovo
+  ok    ripreso risolto: la porta è già aperta, senza animazione
+  ok    e le pozze dei tre giusti sono vuote
+  ok    aspirando da una pozza rosa cominciano a svuotarsi tutte le pozze rosa
+  ok    il serbatoio prende il rosa (5.0 l, { "rosa": 1.0 })
+  ok    le 5 pozze rosa si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    uno sbaglio
+  ok    ripreso a metà dello sbaglio: riparte già ricaricato
+6. Dentro una pozza
+  ok    chi cade in una pozza sta sul fondo, con l'acqua alla vita (-0.75)
+  ok    esce saltando sulla passerella ((1.1, 0.284703, 2.91196))
+
+RISULTATO: 144 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 648 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    17 s  Test di lei sotto le pozze (0.4.0, col motore vero AcquaDiLei e la mano; niente prima del primo colore, uscita dimostrativa, presa a portata, salvi a 3 m, col getto in faccia e svuotando, porte riaperte dopo lo sbaglio, enigma come prima, letale spento, mai senza scampo, punti d'uscita della mano)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pozze_lei.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+0. Esportati e valori di partenza
+  ok    letale, tempi e distanze sono esportati (mancano: [])
+  ok    si parte con letale acceso, pausa di 15-20 s e portata di 2 m
+  ok    l'avviso e il silenzio non sono qui: sono del motore
+  ok    nella stanza c'è il motore di lei (AcquaDiLei)
+  ok    il motore ha letale acceso, il modo MANO (mano e tentacoli), la prima volta dimostrativa e non viene da solo
+  ok    la presa arriva fin dove arriva la mano (1.2 m dal punto)
+  ok    il pelo del motore è quello dell'acqua piena (-0.0525)
+  ok    i punti della mano: sul grigliato a filo del bordino (2,80 m), di fronte alla pozza, +Z verso fuori, due nelle 4 pozze d'angolo (16/16, 20 punti)
+  ok    (col segnaposto INTERA un punto per pozza, al centro, al pelo: 16/16)
+  ok    niente scarichi: le pozze sono quelle di prima (interruttore spento)
+  ok    (con l'interruttore acceso uno scarico sul fondo di ognuna delle 25 pozze, tutto dentro: 25)
+1. Senza colori tolti lei non c'è
+  ok    in 8 s con le pozze piene il motore non si muove e la luce non c'è (dorme, 0 fasi)
+  ok    tolto il rosa
+  ok    prima che le pompe siano riaccese, anche col primo colore tolto, lei non viene (niente luce)
+2. Il primo colore: la prima uscita, dimostrativa
+  ok    tolto il rosa
+  ok    tolto il primo colore si sveglia, e la prossima uscita è quella dimostrativa
+  ok    la luce rosa gira sotto le pozze (AcquaDiLei.percorri)
+  ok    passa di pozza in pozza (6 pozze)
+  ok    solo sotto pozze piene
+  ok    da una pozza a una accanto, senza salti
+  ok    e il canto sale da sotto (vicinanza fino a 0.71)
+  ok    la luce non salta, ed è accesa al centro di ogni pozza dove passa (energia minima lì 0.67, salti 0)
+  (sotto i bordini l'energia arriva al più a 0.93, al centro delle pozze almeno 0.67)
+  ok    dopo qualche secondo arriva la prima volta
+  ok    l'avviso comincia da una pozza accanto
+  ok    in una pozza piena del bordo (Pozza_0_0)
+  ok    lontana dal giocatore (6.8 m)
+  ok    ed è dove il giocatore guarda
+  ok    la luce parte sotto una pozza piena
+  ok    nel silenzio la luce è nella pozza, al centro (0.00 m)
+  ok    nel silenzio il liquido della sua pozza comincia a farsi opaco, piano (2.5, dopo 0,15 s 7.3, opaco 45)
+  ok    esce 3.53 s dopo l'arrivo della luce (avviso del motore 3.5 s)
+  ok    quando esce il liquido è già opaco (45.0)
+        (salita 2.22 s)
+  ok    anche le 2 pozze piene accanto sono opache
+  ok    le altre pozze restano come sono
+  ok    mentre è su la luce rosa sta sopra il pelo, al centro della sua pozza (0.25 m sopra)
+  ok    tornata sotto, il liquido è ancora opaco
+  ok    poi si schiarisce, e torna com'era (2.45, stile 2.45)
+  ok    e non prende
+3. Poi la pozza piena del bordo più vicina: chi resta lì è preso
+  ok    arriva di nuovo dopo la pausa
+  ok    punta la pozza piena del bordo più vicina al giocatore (Pozza_2_4)
+  ok    il giocatore è a portata (0.5 m)
+  ok    resta lì: esce e lo prende, si muore (medusa)
+  ok    nella scena di morte il liquido resta opaco (45.0; piano B, interruttore spento di serie)
+  ok    e la luce rosa resta sopra il pelo
+4. Allontanandosi lungo la passerella si è salvi, anche vicino a un angolo
+  ok    tolto il rosa
+  ok    vicino all'angolo punta una pozza a portata (Pozza_4_4, 0.5 m)
+  ok    camminando lungo la passerella è a 3.0 m dal punto prima che esca
+  ok    lei esce, incombe e torna sotto senza prenderlo
+5. Col getto in faccia mentre esce, viene respinta
+  ok    a portata della pozza Pozza_2_4 (0.5 m)
+  ok    c'è il viso da colpire
+  ok    col getto in faccia viene respinta e non lo prende
+6. Svuotando quel colore, viene cacciata
+  ok    aspirando dalla pozza Pozza_2_4 il suo colore comincia a svuotarsi
+  ok    la pozza che si svuota è una porta che si chiude: viene cacciata, la luce se ne va senza uscita
+7. Tre colori sbagliati: le pozze si riempiono e tutte le porte si riaprono
+  ok    tolto il viola
+  ok    rosa, arancione e viola: sbagliato
+  ok    le pozze si sono riempite di nuovo
+  ok    tutte le 16 pozze del bordo sono di nuovo porte aperte (16)
+  ok    e lei torna a venire
+  ok    (e il giocatore si salva allontanandosi)
+8. L'enigma si risolve come prima, con lei sveglia
+  ok    tolto il turchese
+  ok    tolto il viola
+  ok    tolto il arancione
+  ok    turchese, viola e arancione: risolto, la porta stagna si apre
+  ok    risolto, lei se ne va (finita)
+  ok    e non viene più, la luce non c'è
+9. Letale spento: solo paura
+  ok    tolto il rosa
+  ok    arriva a portata del giocatore
+  ok    esce e incombe vicino a lui, ma non lo prende e non si muore
+  ok    e torna a girare sotto le pozze
+10. Mai senza scampo
+  ok    tolto il rosa
+  ok    (lei sveglia, ferma)
+  ok    aspirando e guardando la pozza, la può puntare (puntabile true, la vede true, salvezza true)
+  ok    aspirando con la pozza alle spalle no: aspetta
+  ok    nemmeno con il giocatore caduto in una pozza
+  ok    né fuori dalla stanza
+  ok    dall'angolo della passerella c'è una via di salvezza dalla pozza d'angolo
+  ok    (e il controllo se ne accorge quando non c'è: con un avviso di 0,9 s no)
+11. Svuotando il colore dove passa la luce, la luce se ne va
+  ok    tolto il rosa
+  ok    la luce gira (verso una pozza bianco_latte)
+  ok    il bianco_latte comincia a svuotarsi
+  ok    la luce si allontana e si spegne
+  ok    poi riprende a girare da una pozza piena (Pozza_2_3)
+12. Con liquido_trasparente_alla_presa acceso: dalla presa il liquido torna trasparente (com'era prima)
+  ok    tolto il rosa
+  ok    esce vicino e lo prende
+  ok    dalla presa il liquido torna trasparente (2.45, stile 2.45)
+RISULTATO: 85 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 622 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    48 s  Test di lei sotto le pozze sulla strada vera (dalla partenza F9 del fiume con la sala intera, checkpoint 14, uscita dimostrativa, presa e morte vera, ripartenza con le pozze piene e lei che dorme)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pozze_lei_strada.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Dalla partenza F9 del fiume fino alla stanza delle pozze
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 51 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    entrando si scrive il checkpoint d'ingresso, il 14 (Risalita/StanzaPozze/Checkpoint/CheckpointIngresso)
+  ok    nella stanza vera c'è lei, che dorme
+  ok    letale acceso
+  ok    le pompe sono riaccese: qui lei può venire (luci 2, abilitata true, punti 20, sta morendo false, la usa <null>, altre lei in vista [], bambino in vista false)
+2. Tolto un colore lei si sveglia e, col giocatore fermo, lo prende
+  ok    aspirando dalla pozza turchese le pozze turchese si svuotano
+  ok    tolto il turchese si sveglia (gira)
+  ok    la prossima uscita è quella dimostrativa
+  ok    esce la prima volta
+  ok    dimostrativa: non prende
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@3922" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    dopo la pausa esce vicino a lui e lo prende: si muore (medusa)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 50 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+3. Si riparte dall'ingresso con le pozze piene e lei che dorme
+  ok    ripartendo lei in posa si disegna fuori vista con la stanza, e la camera del gioco non vede niente di diverso (4 fotogrammi, 0 diversi)
+  ok    si riparte dal checkpoint d'ingresso (Risalita/StanzaPozze/Checkpoint/CheckpointIngresso)
+  ok    con le pozze tutte piene e la porta chiusa
+  ok    lei dorme di nuovo
+  ok    e finché non si toglie un colore non succede niente
+  ok    aspirando dalla pozza viola le pozze viola si svuotano
+  ok    tolto il viola si sveglia di nuovo
+  ok    (e la prima volta dimostrativa non torna: una volta per partita)
+  ok    e torna a venire
+4. Partita nuova nello stesso avvio: la prima uscita è di nuovo dimostrativa
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] reset_progress (res://scripts/game/game_state.gd:634)
+       [2] _run (res://tests/test_pozze_lei_strada.gd:161)
+       [3] _aspetta (res://tests/test_pozze_lei_strada.gd:292)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] reset_progress (res://scripts/game/game_state.gd:634)
+              [3] _run (res://tests/test_pozze_lei_strada.gd:161)
+              [4] _aspetta (res://tests/test_pozze_lei_strada.gd:292)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 51 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [3] svuota (res://scripts/game/coda_sala.gd:190)
+       [4] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+              [4] svuota (res://scripts/game/coda_sala.gd:190)
+              [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [3] svuota (res://scripts/game/coda_sala.gd:190)
+       [4] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+              [4] svuota (res://scripts/game/coda_sala.gd:190)
+              [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    lei dorme, e la prossima uscita è di nuovo quella dimostrativa
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@12117" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    aspirando dalla pozza turchese le pozze turchese si svuotano
+  ok    esce la prima volta della partita nuova
+  ok    dimostrativa: lontana, non prende
+
+RISULTATO: 23 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 627 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    40 s  Test della stanza delle pozze colorate sulla strada vera (dalla partenza F9 del fiume, Continua a metà e da risolto, su per la scala di servizio fino a C3)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pozze_strada.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Dalla partenza F9 del fiume fino alla stanza delle pozze
+  ok    c'è la partenza F9 del fiume
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 52 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    nella Risalita c'è la stanza delle pozze con l'enigma (Risalita/StanzaPozze/EnigmaPozze)
+  ok    nell'infermeria non c'è più il cartello delle pozze
+  ok    c'è il cartello delle pozze nel corridoio del personale
+  ok    a contatto col muro est del corridoio (da x -34.0080 a -34.0000)
+  ok    lontano dalla porta dell'infermeria (2.46 m) e dentro il corridoio (z da 50.18 a 50.52)
+  ok    all'altezza degli occhi (centro a 1.50 m)
+  ok    col disegno del divieto e dei tre quadratini a pastello
+  ok    lo smalto del cartello è opaco, senza metallo
+  ok    la luce rossa del corridoio non prende il cartello, che sta nel suo strato
+  ok    il faretto bianco sì
+  ok    con sopra la lampadina bianca accesa (saturazione 0.00, forza 5.0), puntata sul cartello di fronte (0.79) e con l'ombra
+  ok    le pozze sono piene e la porta stagna è chiusa
+  ok    entrando si scrive su disco il checkpoint d'ingresso (Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, ordine 145)
+2. Continua a metà
+  ok    aspirando dalla pozza turchese le pozze turchese si svuotano
+  ok    tolto il turchese
+  ok    nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 51 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [3] svuota (res://scripts/game/coda_sala.gd:190)
+       [4] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+              [4] svuota (res://scripts/game/coda_sala.gd:190)
+              [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    Continua riparte dall'ingresso della stanza (Risalita/StanzaPozze/Checkpoint/CheckpointIngresso)
+  ok    con le pozze tutte piene e la porta chiusa, come quando si è entrati
+  ok    aspirando dalla pozza viola le pozze viola si svuotano
+  ok    aspirando dalla pozza arancione le pozze arancione si svuotano
+  ok    nella stanza vera c'è l'agnellino, e non è ancora passato
+  ok    dopo il secondo colore l'agnellino riempie di nuovo il viola, il primo tolto (dopo 11.5 s)
+  ok    aspirando dalla pozza viola le pozze viola si svuotano
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@8142" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok    aspirando dalla pozza turchese le pozze turchese si svuotano
+  ok    viola (di nuovo), arancione e turchese: risolto, la porta stagna si apre
+  ok    il checkpoint a enigma risolto si scrive su disco (Risalita/StanzaPozze/Checkpoint/CheckpointRisolto)
+3. Continua da risolto, poi su per la scala di servizio
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] reset_progress (res://scripts/game/game_state.gd:634)
+       [2] _chiudi_e_continua (res://tests/test_pozze_strada.gd:238)
+       [3] _run (res://tests/test_pozze_strada.gd:95)
+       [4] _frames (res://tests/test_pozze_strada.gd:333)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] reset_progress (res://scripts/game/game_state.gd:634)
+              [3] _chiudi_e_continua (res://tests/test_pozze_strada.gd:238)
+              [4] _run (res://tests/test_pozze_strada.gd:95)
+              [5] _frames (res://tests/test_pozze_strada.gd:333)
+  ok    nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 49 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [3] svuota (res://scripts/game/coda_sala.gd:190)
+       [4] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+              [4] svuota (res://scripts/game/coda_sala.gd:190)
+              [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [3] svuota (res://scripts/game/coda_sala.gd:190)
+       [4] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+              [4] svuota (res://scripts/game/coda_sala.gd:190)
+              [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok    Continua riparte dal checkpoint a enigma risolto
+  ok    la porta stagna è già aperta
+  ok    le pozze dei tre colori giusti sono vuote, le altre piene
+  ok    si arriva alla porta di C3
+
+RISULTATO: 32 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 636 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    14 s  Test dell'agnellino nella stanza delle pozze (build 0.5.0, una volta per partita dopo il secondo colore riempie di nuovo il primo, zampette e volantino, aspetta che lei sia sotto, interruttore, stato salvato)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pozze_agnellino.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    nella stanza c'è l'agnellino, acceso
+1. Dopo il primo colore non succede niente
+  ok    tolto il viola
+  ok    tolto il viola: niente
+2. Dopo il secondo: zampette, volantino, e il primo colore si riempie di nuovo
+  ok    tolto il arancione
+  ok    subito no: aspetta un attimo
+  ok    poi comincia a riempirsi il viola, il primo tolto (dopo 6.4 s)
+  ok    prima le zampette sotto il pavimento
+  ok    e il volantino che gira
+  ok    mentre si riempie non è fra i tolti e non si aspira
+  ok    l'agnellino non si vede
+  ok    aspirandolo mentre si riempie non ricomincia a svuotarsi
+  ok    il viola è di nuovo pieno: va tolto ancora (riempito «viola», tolti ["arancione"], pozze ["0.930/1.00", "0.930/1.00", "0.930/1.00", "0.930/1.00", "0.930/1.00"])
+3. L'enigma si risolve allo stesso modo
+  ok    tolto il viola
+  ok    tolto il turchese
+  ok    viola di nuovo e turchese: risolto
+4. Una volta sola per partita
+  ok    tolto il turchese
+  ok    tolto il viola
+  ok    in una stanza nuova della stessa partita non torna
+  ok    tolto il turchese
+  ok    tolto il arancione
+  ok    con la partita nuova torna
+  ok    (e riempie il turchese, il primo tolto)
+5. Mentre lei è fuori aspetta
+  ok    tolto il viola
+  ok    tolto il turchese
+  ok    con lei fuori non comincia
+  ok    tornata sotto, comincia
+6. Con l'interruttore spento non succede
+  ok    tolto il viola
+  ok    tolto il arancione
+  ok    spento: niente
+7. Lo stato si salva
+  ok    tolto il viola
+  ok    tolto il arancione
+  ok    nel salvataggio c'è che l'agnellino è passato
+  ok    ripreso il salvataggio, non torna
+  ok    il viola, che si stava riempiendo, riparte pieno
+
+RISULTATO: 34 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 648 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     3 s  Test della luce normale (luci bianche al 40%, fisse)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_luci_bianche.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Di serie
+  ok    il fattore è 0,4 (impostazione e autoload)
+  ok    niente tasto F7 e niente scritta "Luci 40%/100%"
+  ok    con il fattore 1 non tocca il disegno
+2. Al 40%
+  ok    al 40% si applica prima di ogni disegno e si toglie dopo
+  ok    nel disegno la luce bianca scende al 40% (0.80)
+  ok    nel disegno la luce calda scende al 40% (0.80)
+  ok    nel disegno la luce lampadina scende al 40% (0.80)
+  ok    la luce rossa resta com'era (2.00)
+  ok    la luce verde resta com'era (2.00)
+  ok    la luce rosa resta com'era (2.00)
+  ok    la luce viola resta com'era (2.00)
+  ok    la luce blu resta com'era (2.00)
+  ok    dopo il disegno gli script ritrovano il valore pieno
+  ok    l'emissione bianca scende al 40%, la rossa no (1.20, 3.00)
+  ok    il VoxelGI scende al 40% (0.60)
+  ok    Jilly (la Medusa) resta com'era: il bagliore dei tentacoli e la sua luce bianca (2.00, 2.00)
+  ok    il disegno sull'acquario scende anche lui al 40% (0.24)
+  ok    un emissivo bianco che non è una lampada resta com'era (1.00)
+  ok    la luce che sfarfalla da sola tiene il fattore, e dopo il disegno ritrova il suo valore (rapporto 0.40)
+3. Al 100% (per gli strumenti)
+  ok    al 100% non tocca più il disegno
+  ok    al 100% tutto com'era
+
+RISULTATO: 21 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 678 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    29 s  Test delle luci bianche al 40% nel gioco vero (fiume e tunnel da F9, anche dopo una morte)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_luci_bianche_gioco.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok      LuciBianche è al 40%
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 30 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok      fiume, dopo la partenza: ci sono luci bianche da guardare
+  ok      fiume, dopo la partenza: nessuna luce bianca sopra il 40%
+  ok      fiume, dopo la partenza: nessuna lampada bianca sopra il 40%
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 50 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok      fiume, dopo una morte: ci sono luci bianche da guardare
+  ok      fiume, dopo una morte: nessuna luce bianca sopra il 40%
+  ok      fiume, dopo una morte: nessuna lampada bianca sopra il 40%
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] reset_progress (res://scripts/game/game_state.gd:634)
+       [2] prepara_ripresa (res://scripts/game/game_state.gd:590)
+       [3] parti (res://scripts/ui/menu/menu_prova.gd:64)
+       [4] _run (res://tests/test_luci_bianche_gioco.gd:38)
+       [5] _misura_per (res://tests/test_luci_bianche_gioco.gd:106)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] reset_progress (res://scripts/game/game_state.gd:634)
+              [3] prepara_ripresa (res://scripts/game/game_state.gd:590)
+              [4] parti (res://scripts/ui/menu/menu_prova.gd:64)
+              [5] _run (res://tests/test_luci_bianche_gioco.gd:38)
+              [6] _misura_per (res://tests/test_luci_bianche_gioco.gd:106)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [3] svuota (res://scripts/game/coda_sala.gd:190)
+       [4] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+              [4] svuota (res://scripts/game/coda_sala.gd:190)
+              [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+       [3] svuota (res://scripts/game/coda_sala.gd:190)
+       [4] _fotogramma (res://scripts/game/coda_sala.gd:210)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+              [4] svuota (res://scripts/game/coda_sala.gd:190)
+              [5] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok      tunnel, dopo la partenza: ci sono luci bianche da guardare
+  ok      tunnel, dopo la partenza: nessuna luce bianca sopra il 40%
+  ok      tunnel, dopo la partenza: nessuna lampada bianca sopra il 40%
+  ok      tunnel, dopo una morte: ci sono luci bianche da guardare
+  ok      tunnel, dopo una morte: nessuna luce bianca sopra il 40%
+  ok      tunnel, dopo una morte: nessuna lampada bianca sopra il 40%
+test_luci_bianche_gioco: 13 ok, 0 falliti
+WARNING: 52 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     6 s  Banco luci, cuore di lei, ruoli delle luci
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regia_luce.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nessuno riscrive l'ambiente: né entrando in una zona né al blackout
+  ok  l'esposizione è quella del file
+  ok  la LUT di serie è «Notte fredda», 32 per lato, a 8 bit
+  ok  il fuoco lontano comincia a 14 m
+  ok  la Lente a riposo è spenta
+  ok  e si accende quando una scena la chiede
+  ok  poi si rispegne
+  ok  la vignettatura a riposo è leggera
+  ok  lontana: 55 battiti al minuto (11 in 12 s), colmo 1.00
+  ok  addosso: 140 (14 in 6 s)
+  ok  e la vignettatura si stringe (0.97)
+  ok  trattiene il fiato: il rosa si ferma
+  ok  se nessuno la segnala se ne va
+  ok  la chiave è piena, la lampada al 40%
+  ok  la sagoma c'è
+  ok  sagoma sbarre
+  ok  sagoma croce_oblo
+  ok  sagoma costoloni
+  ok  sagoma foglie
+  ok  sagoma catene
+  ok  sagoma tenda
+  ok  sagoma dita
+  ok  sagoma gocce
+  ok  la fila muore da lontano verso di te, mai quella della strada ([&"l3", &"l2", &"l0"])
+  ok  e si riaccende
+  ok  la luce di superficie (AreaLight3D)
+  ok  nel rimbalzo al massimo 28 luci (28), fuori le altre (18)
+  ok  liberate, escono dall'elenco (0)
+REGIA LUCE: tutto bene
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   723 s  test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_luci_accese.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+0. Il riscaldamento della schermata di caricamento
+1. Infermeria: il negatoscopio si accende
+    prima vista della stanza: surface 0, draw 0 (in sottofondo 0)
+MISURA negatoscopio acceso: surface 0, draw 7 (in sottofondo 24)
+  ok  il negatoscopio è acceso
+RISULTATO: 1 controlli ok, 0 falliti
+PROVA FINITA: verde
+
+MEMORIA della macchina: al minimo 3552 MB liberi, swap fino a 0 MB
+::endgroup::
+::group::verde    12 s  test_sottomarino: Test del tunnel del viaggio sottomarino (SalaSottomarino), senza schermo: la geometria costruita dalla strada.
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_sottomarino.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+costruito in 2724 ms, 3116 nodi
+  ok      banchine col pavimento a quota piano su tutta la strada
+  ok      canale col fondo su tutta la strada
+  ok      volta ad almeno 6,5 m sopra l'acqua
+  ok      dalla porta del bacino si entra nel tunnel (niente davanti)
+  ok      il passaggio della porta ha il pavimento
+  ok      lo spazio di lei è libero su tutta la strada
+  ok      gli ostacoli chiudono la banchina (non si passa e non si scavalcano)
+  ok      il gradino continuo per risalire dal canale (due scalini) c'è lungo tutte e due le rive
+  ok      il portello si chiude, il volantino gira restando attaccato, poi la fine
+RISULTATO: 9 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 663 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    30 s  La strada della sala pompe a piedi, con la regia nuova
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnici/test_strada_pompe.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    la regia nuova è accesa
+Dal pozzo alla sala pompe
+  ok    camera delle onde e tunnel
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 4 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    davanti alle tre insegne fino al posto da grande
+  ok    tre pompe, tre insegne, la leva libera
+Il risveglio
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] prendi (res://addons/grafica/fosfene.gd:67)
+  ok    finisce, e la nave è al buio con le rosse
+  ok    il giocatore è rimasto dov'era, coi comandi suoi
+  ok    il maniglione apre la porta
+Il raccordo
+  ok    su per le scale fino al pianerottolo
+  ok    il rosa nei tubi l'ha accompagnato (fino a 22 m)
+Una ripartenza
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 50 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    il risveglio non si ripete
+  ok    in piedi nel raccordo, che c'è già
+
+RISULTATO: 11 controlli ok, 0 falliti
+WARNING: 588 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    13 s  I due vani del deposito: chiusi quando di là non c'è niente, aperti quando il deposito c'è
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnici/test_vani_chiusi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Ripartendo dalla serranda, il deposito non c'è
+  ok    il deposito è stato tolto
+  ok    le due serrandine ci sono
+  ok    la bocca dello scivolo è chiusa (x -18.00)
+  ok    il montacarichi è chiusa (x -18.00)
+  ok    arrivano fino a terra ([0.0, 0.0])
+  ok    camminandoci contro ci si ferma (la bocca dello scivolo: (-17.65, 0.0, 28.8))
+  ok    camminandoci contro ci si ferma (il montacarichi: (-17.65, 0.0, 21.5))
+2. Prima della serranda, col deposito al suo posto
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:110)
+   GDScript backtrace (most recent call first):
+       [0] imposta_luci (res://scripts/game/game_state.gd:158)
+       [1] _apply_snapshot (res://scripts/game/game_state.gd:243)
+       [2] _on_level_ready (res://scripts/game/game_state.gd:136)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://scripts/racconto/tecnici_notti.gd:39)
+              [1] imposta_luci (res://scripts/game/game_state.gd:158)
+              [2] _apply_snapshot (res://scripts/game/game_state.gd:243)
+              [3] _on_level_ready (res://scripts/game/game_state.gd:136)
+  ok    il deposito c'è
+  ok    le serrandine non ci sono
+  ok    la bocca dello scivolo è aperta (x -inf)
+RISULTATO: 10 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 701 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 14 verdi, 0 rossi, 16.0 minuti

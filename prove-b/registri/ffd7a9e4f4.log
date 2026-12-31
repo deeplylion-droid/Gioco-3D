@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+0. Una copia sola delle texture
+  ok  la pelle usa le texture del modello col rig (1 superfici su 7)
+1. Segue la ciambella
+  ok  comincia: compare, la pinna e la scia
+  ok  alla velocità della corrente resta a 12 m (12.0)
+  ok  sul pelo, dietro la ciambella ((0.0, 0.0, -32.0))
+  ok  il muso avanti, verso la ciambella, e sott'acqua mentre nuota (bocca a (0.102645, -0.839043, 1.173031))
+  ok  lenta: si avvicina (5.5 m); veloce: resta indietro (18.4 m)
+2. Quando non può attaccare
+  ok  40 s con la guida che dice di no: nessun attacco
+3. L'attacco
+  ok  quando può, accelera (dopo 0.0 s)
+  ok  la testa esce a 6 m (6.0)
+  ok  senza letale, la prima volta arriva dopo 4 s e urta la ciambella (4.02 s)
+  ok  poi torna indietro a seguire
+4. Il getto sul muso
+  ok  0,2 s di getto non bastano
+  ok  mezzo secondo di getto sul muso: va sotto
+  ok  poi niente attacchi per almeno 8 s (22.6 s)
+5. Il morso
+  ok  dopo la prima respinta arriva in 3 s e morde (3.57 s, la bocca si chiude a +0.55)
+  ok  nel morso è davanti alla camera (1.70 m)
+6. Ripartenza e attacchi per giro
+  ok  riparti: di nuovo a 12 m
+  ok  nei 3 s dopo la ripartenza non attacca
+  ok  in due giri da 60 s, tre attacchi per giro (6)
+  ok  ferma: sparisce
+RISULTATO: 20 controlli ok, 0 falliti
+PROVA FINITA: verde

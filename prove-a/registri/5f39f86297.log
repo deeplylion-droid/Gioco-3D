@@ -1,0 +1,157 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La griglia
+  ok    25 pozze (25)
+  ok    5 pozze per ognuno dei 5 colori
+  ok    ogni riga e ogni colonna ha tutti e 5 i colori
+  ok    due pozze dello stesso colore non si toccano, nemmeno in diagonale
+  ok    ogni colore ha pozze sul bordo, a portata dalla passerella
+  ok    le pozze sono piene, ognuna del suo colore
+  ok    i tre giusti sono turchese, viola e arancione
+  ok    la porta è chiusa e il lampeggiante spento
+  ok    le pozze non prendono posti nella tabella delle masse d'acqua dell'addon (0)
+2. Risolto nei due ordini
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    turchese, viola, arancione: risolto
+  ok    la porta stagna si apre
+  ok    il lampeggiante resta spento
+  ok    si raggiunge il checkpoint a enigma risolto (/root/TestRunner/StanzaPozzeProva/CheckpointRisolto)
+  ok    restano piene le pozze rosa e bianco latte
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il turchese, il serbatoio butta il colore di prima e diventa turchese
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    arancione, viola, turchese: risolto
+  ok    la porta stagna si apre
+  ok    il lampeggiante resta spento
+  ok    si raggiunge il checkpoint a enigma risolto (/root/TestRunner/StanzaPozzeProva/CheckpointRisolto)
+  ok    restano piene le pozze rosa e bianco latte
+3. Sbagliato e poi giusto
+  ok    aspirando da una pozza rosa cominciano a svuotarsi tutte le pozze rosa
+  ok    il serbatoio prende il rosa (5.0 l, { "rosa": 1.0 })
+  ok    le 5 pozze rosa si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    con due colori tolti non succede niente
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    al terzo colore, sbagliato (rosa, viola, arancione)
+  ok    la porta resta chiusa
+  ok    il lampeggiante rosso lampeggia
+  ok    mentre si riempiono di nuovo non si aspira
+  ok    in pochi secondi le pozze sono di nuovo piene coi loro colori (0.3 s)
+  ok    si riparte da capo: niente tolto, lampeggiante spento, porta chiusa
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il turchese, il serbatoio butta il colore di prima e diventa turchese
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    dopo lo sbaglio, viola, turchese, arancione: risolto
+  ok    la porta stagna si apre
+  ok    il lampeggiante resta spento
+  ok    si raggiunge il checkpoint a enigma risolto (/root/TestRunner/StanzaPozzeProva/CheckpointRisolto)
+  ok    restano piene le pozze rosa e bianco latte
+4. Un quarto colore no
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando il turchese, il serbatoio butta il colore di prima e diventa turchese
+  ok    tre colori cominciati (["rosa", "viola", "turchese"], [])
+  ok    il quarto (bianco latte) non comincia e le sue pozze restano piene
+5. Lo stato salvato
+  ok    aspirando da una pozza turchese cominciano a svuotarsi tutte le pozze turchese
+  ok    il serbatoio prende il turchese (5.0 l, { "turchese": 1.0 })
+  ok    le 5 pozze turchese si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    un colore tolto e uno che si sta svuotando
+  ok    ripreso: quello che si svuotava riparte già vuoto (["turchese", "viola"])
+  ok    le pozze vuote e piene sono quelle giuste
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    e col terzo colore si risolve
+  ok    col "fatto giusto" degli enigmi, una volta
+  ok    ripreso risolto, il "fatto giusto" non suona di nuovo
+  ok    ripreso risolto: la porta è già aperta, senza animazione
+  ok    e le pozze dei tre giusti sono vuote
+  ok    aspirando da una pozza rosa cominciano a svuotarsi tutte le pozze rosa
+  ok    il serbatoio prende il rosa (5.0 l, { "rosa": 1.0 })
+  ok    le 5 pozze rosa si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il viola, il serbatoio butta il colore di prima e diventa viola
+  ok    aspirando da una pozza viola cominciano a svuotarsi tutte le pozze viola
+  ok    il serbatoio prende il viola (5.0 l, { "viola": 1.0 })
+  ok    le 5 pozze viola si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    aspirando il arancione, il serbatoio butta il colore di prima e diventa arancione
+  ok    aspirando da una pozza arancione cominciano a svuotarsi tutte le pozze arancione
+  ok    il serbatoio prende il arancione (5.0 l, { "arancione": 1.0 })
+  ok    le 5 pozze arancione si sono svuotate
+  ok    col gorgo dello scarico
+  ok    le pozze degli altri colori restano piene
+  ok    uno sbaglio
+  ok    ripreso a metà dello sbaglio: riparte già ricaricato
+6. Dentro una pozza
+  ok    chi cade in una pozza sta sul fondo, con l'acqua alla vita (-0.75)
+  ok    esce saltando sulla passerella ((1.1, 0.284703, 2.91196))
+
+RISULTATO: 144 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 648 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

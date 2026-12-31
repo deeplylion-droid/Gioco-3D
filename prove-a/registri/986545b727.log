@@ -1,0 +1,103 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La scena e l'arrivo dalla scala
+  ok    la scena degli ambienti tecnici è caricata
+  ok    il giocatore è stato creato
+  ok    il giocatore parte in fondo alla scala
+  ok    c'è il marker marker_portello
+  ok    c'è il marker marker_arrivo_scala
+  ok    c'è il marker marker_tunnel_sala_pompe
+  ok    c'è il marker marker_paratia_1
+  ok    c'è il marker marker_paratia_2
+  ok    c'è il marker marker_pompa_1
+  ok    c'è il marker marker_pompa_2
+  ok    c'è il marker marker_pompa_3
+  ok    c'è il marker marker_turbina_1
+  ok    c'è il marker marker_turbina_2
+  ok    c'è il marker marker_turbina_3
+  ok    c'è il marker marker_leva
+  ok    c'è il marker marker_grata_leva
+  ok    c'è il marker marker_schema
+  ok    c'è il marker marker_vasca_raccolta
+  ok    c'è il marker marker_monitor
+  ok    c'è il marker marker_porta_ponte
+  ok    c'è il marker marker_porta_ponte_perno
+  ok    c'è il marker marker_raccordo_sala
+  ok    c'è il marker marker_raccordo_interni
+  ok    c'è il marker marker_chiavistello
+  ok    c'è il marker marker_chiusura_stagna
+  ok    c'è il nodo da animare PARATIA_1
+  ok    c'è il nodo da animare PARATIA_2
+  ok    c'è il nodo da animare LEVA
+  ok    c'è il nodo da animare GRATA_leva
+  ok    c'è il nodo da animare PORTA_ponte
+  ok    c'è il nodo da animare SCHERMO_CRT
+  ok    c'è il nodo da animare TURBINA_1
+  ok    c'è il nodo da animare TURBINA_2
+  ok    c'è il nodo da animare TURBINA_3
+  ok    c'è il nodo da animare CHIAVISTELLO
+  ok    c'è il nodo da animare ATTUATORE_stagno
+  ok    c'è il nodo da animare LEVA_base
+Collisioni
+  ok    c'è il pavimento in x = 3
+  ok    c'è il pavimento in x = 12
+  ok    c'è il pavimento in x = 22
+  ok    c'è il pavimento in x = 28
+  ok    c'è il pavimento in x = 34
+  ok    c'è il pavimento in x = 42
+  ok    il muro sud della camera ferma
+  ok    sotto le paratie alzate e nel tunnel si passa
+  ok    il tunnel ha le pareti
+  ok    la porta del ponte inferiore chiude la sala
+  ok    i neon che sfarfallano sono nodi Neon
+  ok    le luci rosse sono LuceEmergenza (21)
+Si cammina
+  ok    il giocatore cammina lungo la camera delle onde
+  ok    e non cade dal pavimento
+  ok    dal tunnel si entra nella sala pompe (x = 33.7)
+Il pozzo del portello
+  ok    il pozzo ha la scala a pioli (Ladder)
+  ok    il buco del pozzo è libero sotto il portello
+  ok    dal fondo del pozzo si sale fino al fondo della piscina (6.77 di 6.80)
+La vasca di raccolta
+  ok    la vasca è piena d'acqua nera (pelo a -0.15)
+  ok    e il serbatoio ha acqua da aspirare (73 l)
+La vasca di raccolta non si esaurisce (riscontro v0.3.1, punto 7)
+  ok    la vasca ha il rabbocco che la tiene piena
+  ok    dà acqua a ogni zainata, anche dopo 40 di fila (800 l)
+  ok    il livello scende davvero mentre si aspira (0.91 -> 0.55)
+  ok    ma non va mai sotto il minimo (0.55, minimo 0.55)
+  ok    smesso di aspirare, la vasca si rabbocca (0.91)
+Si cade nella vasca di raccolta e si risale con la scaletta (riscontro v0.3.1, punto 9)
+  ok    c'è la scaletta della vasca di raccolta
+  ok    si cade dentro la vasca (y -1.70)
+  ok    camminando verso la scaletta ci si aggrappa
+  ok    e salendo si esce dalla vasca (y 0.00)
+  ok    fuori dalla vasca, oltre il bordo ((35.04297, 0.000995, 3.359146))
+Il raccordo fino agli interni (scene messe come nel livello)
+  ok    il centro del pozzo è sotto il centro del portello della piscina ((-0.0, -2.25, 2.0))
+  ok    si cammina dalla porta della sala pompe su per le due rampe fino al pianerottolo T
+  ok    il marker in cima al raccordo è ai piedi della scala degli interni
+  ok    la grata chiusa blocca la scala degli interni
+  ok    e di lì non si sale agli interni ((7.800027, -1.799965, 45.25075))
+Tappa 7: il corridoio, il magazzino dei gonfiabili e la serranda (con gli interni al loro posto)
+  ok    c'è il marker marker_t7_inizio
+  ok    c'è il marker marker_t7_cima_scala
+  ok    c'è il marker marker_t7_magazzino
+  ok    c'è il marker marker_t7_serranda
+  ok    c'è il marker marker_t7_inizio_scia
+  ok    nel tratto basso di C2 la porta di servizio è aperta
+  ok    accanto alla porta c'è il muro
+  ok    dal pianerottolo T su per la scala di C2 fino al buco dell'agnellino
+  ok    subito dopo il buco la grata non si passa
+  ok    di là dalla grata il corridoio va nel magazzino fino alla serranda
+  ok    il magazzino è al livello della sala grande (y = 0.00)
+  ok    il marker della serranda è appena dentro la sala, angolo sud-ovest ((-15.0, 0.0, 19.3))
+  ok    sotto la serranda alzata si passa in piedi
+  ok    e la serranda chiude sopra 1,95 m
+  ok    accanto alla serranda c'è il muro
+
+RISULTATO: 87 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 617 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,128 @@
+[
+ {
+  "nome": "La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)",
+  "id": "fb266444c4",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli ambienti tecnici (camera delle onde, sala pompe)",
+  "id": "986545b727",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 8.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della stanza delle pozze colorate (col giocatore vero, risolta nei due ordini, sbagliata e poi giusta, un quarto colore no, stato salvato a metà e risolto, si esce saltando da una pozza)",
+  "id": "5f39f86297",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 12.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test di lei sotto le pozze (0.4.0, col motore vero AcquaDiLei e la mano; niente prima del primo colore, uscita dimostrativa, presa a portata, salvi a 3 m, col getto in faccia e svuotando, porte riaperte dopo lo sbaglio, enigma come prima, letale spento, mai senza scampo, punti d'uscita della mano)",
+  "id": "a3cb1cfee3",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 17.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test di lei sotto le pozze sulla strada vera (dalla partenza F9 del fiume con la sala intera, checkpoint 14, uscita dimostrativa, presa e morte vera, ripartenza con le pozze piene e lei che dorme)",
+  "id": "4fb19a48c9",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 48.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della stanza delle pozze colorate sulla strada vera (dalla partenza F9 del fiume, Continua a metà e da risolto, su per la scala di servizio fino a C3)",
+  "id": "d8aeb85300",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 40.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'agnellino nella stanza delle pozze (build 0.5.0, una volta per partita dopo il secondo colore riempie di nuovo il primo, zampette e volantino, aspetta che lei sia sotto, interruttore, stato salvato)",
+  "id": "bc58d2d747",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 13.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della luce normale (luci bianche al 40%, fisse)",
+  "id": "670eaee39f",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 3.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle luci bianche al 40% nel gioco vero (fiume e tunnel da F9, anche dopo una morte)",
+  "id": "dd5222be44",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 29.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Banco luci, cuore di lei, ruoli delle luci",
+  "id": "758ec22a14",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano",
+  "id": "029b7ff35c",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 723.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_sottomarino: Test del tunnel del viaggio sottomarino (SalaSottomarino), senza schermo: la geometria costruita dalla strada.",
+  "id": "2ff15dcfe7",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 11.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La strada della sala pompe a piedi, con la regia nuova",
+  "id": "9b2fc46d69",
+  "da": "godot/tests/squadre/tecnici/test_strada_pompe.gd",
+  "secondi": 30.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I due vani del deposito: chiusi quando di là non c'è niente, aperti quando il deposito c'è",
+  "id": "25c195000a",
+  "da": "godot/tests/squadre/tecnici/test_vani_chiusi.gd",
+  "secondi": 13.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
