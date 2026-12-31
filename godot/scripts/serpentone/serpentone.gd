@@ -17,7 +17,7 @@ signal ripartito(s: float)
 ## La lampada davanti al viso di lei: nel tubo e nella torre le lampade di scena non la raggiungono.
 const LAMPADA_VISO := true
 ## Qui è sempre in controluce: i canali della campana (CorpoLei) e l'occhio devono bucare il buio da soli.
-const LUCE_DENTRO := 1.6
+const LUCE_DENTRO := 0.8
 const LUCE_OCCHIO := 0.6
 const ANELLO := true     ## l'anello di vetro sul mare
 const BRACCIA := true    ## lei a braccia aperte in fondo allo scivolo
