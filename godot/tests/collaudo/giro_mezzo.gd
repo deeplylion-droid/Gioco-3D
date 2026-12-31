@@ -15,7 +15,7 @@ extends "res://tests/test_strada_080.gd"
 const PEZZI := {
 	"alle_rapide": &"_alle_rapide", "rapide": &"_rapide", "al_fiume": &"_al_fiume", "corridoio": &"_corridoio", "fiume": &"_fiume", "labirinto": &"_labirinto",
 	"infermeria": &"_infermeria", "pozze": &"_pozze", "artisti": &"_alla_porta_degli_artisti", "camerini": &"_camerini", "teatro": &"_teatro_ombre",
-	"approdo": &"_approdo", "vasca": &"_vasca_show", "ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda",
+	"approdo": &"_sull_approdo", "vasca": &"_vasca_show", "ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda",
 }
 ## I rami della sala che non si disegnano.
 const NON_DISEGNA := ["Sala", "LuciSala", "Vasca", "Interni", "Piscina", "Vasche", "Polaroid", "Atmosfera", "Mascotte", "Gioco", "CieloSala", "BambiniBalconata", "Scarabocchi"]
@@ -28,7 +28,7 @@ var _fatti := 0
 var _occupato := false
 var _ultimo := Vector3.INF
 var _t := 0.0
-var _tempo := 0.0
+var _orologio := 0.0
 var _tappa := "inizio"
 var _evento := ""
 var _camminati := 0
@@ -60,6 +60,8 @@ func _giro() -> void:
 	Grafica.salva_su_disco = false
 	for m in [&"precarica_torre_spento", &"prepara_effetti_spento"]:
 		Engine.set_meta(m, true)
+	if o.get("rapide", "0") == "1":
+		Engine.set_meta(&"rapide_subito", true)
 	Regista.attivo = true
 	Grafica.ripristina_predefiniti()
 	Grafica.applica_preset(o.get("preset", "alto"))
@@ -127,7 +129,7 @@ func _corridoio() -> bool:
 
 
 ## In piedi all'approdo del fiume, dove si scende dalla ciambella: da qui si va nel labirinto.
-func _approdo() -> bool:
+func _sull_approdo() -> bool:
 	var casa := ris.get_node(^"Fiume") as Node3D
 	p.teleport(casa.to_global(LabirintoCieli.a_piedi()[0] + Vector3(0.6, 0.05, 1.6)), 0.0, 0.0)
 	await s.passi(60)
@@ -223,6 +225,62 @@ func _spiaggia() -> bool:
 	return p != null
 
 
+## Tutti i triangoli delle zone di mezzo nel mondo, com'e' montato il gioco (con quello che gli script costruiscono): <file>.bin (float32 x 9)
+## e <file>.json (nodo, da, quanti, visibile). da=passerella, con rapide=1 anche le rapide. Per isole_zone.py.
+func _geometria() -> bool:
+	acceso = false
+	GameState.snapshot["order"] = 155
+	var inn := level.get_node_or_null(^"60_rapide_innesto") as InnestoRapide
+	for i in 60 * 240:
+		await get_tree().process_frame
+		var r := ris as RisalitaGioco
+		if i > 300 and r.fiume and r.quinte.quinte and r.vasca_show.vasca and r.deposito.stanza and not r.lavori_in_corso() and not r.deposito.lavori_in_corso() \
+				and (o.get("rapide", "0") != "1" or (inn and inn.rapide)):
+			break
+	await s.passi(240)
+	var file: String = o.get("file", cartella.path_join("zone"))
+	var bin := FileAccess.open(file + ".bin", FileAccess.WRITE)
+	var voci := []
+	var da := 0
+	for radice: String in ["Risalita", "Tecnici/Ambienti", "60_rapide_innesto"]:
+		var n := level.get_node_or_null(NodePath(radice))
+		if n == null:
+			continue
+		for g: GeometryInstance3D in n.find_children("*", "GeometryInstance3D", true, false):
+			var mesh: Mesh = null
+			var posti: Array = []
+			if g is MeshInstance3D:
+				mesh = (g as MeshInstance3D).mesh
+				posti = [g.global_transform]
+			elif g is MultiMeshInstance3D and (g as MultiMeshInstance3D).multimesh:
+				var mm := (g as MultiMeshInstance3D).multimesh
+				mesh = mm.mesh
+				var locali: Array = g.get_meta(&"trasformazioni", mm.get_meta(&"trasformazioni", []))
+				if locali.size() != mm.instance_count and DisplayServer.get_name() != "headless":
+					locali = range(mm.instance_count).map(func(k: int) -> Transform3D: return mm.get_instance_transform(k))
+				for q: Transform3D in locali:
+					posti.append(g.global_transform * q)
+				if posti.is_empty():
+					print("GEOMETRIA: MultiMesh saltato ", level.get_path_to(g), " (", mm.instance_count, ")")
+			if mesh == null or posti.is_empty():
+				continue
+			var facce := mesh.get_faces()
+			if facce.is_empty():
+				continue
+			for k in posti.size():
+				var w: PackedVector3Array = (posti[k] as Transform3D) * facce
+				bin.store_buffer(w.to_byte_array())
+				voci.append({"nodo": String(level.get_path_to(g)), "k": k if g is MultiMeshInstance3D else -1, "da": da, "n": w.size() / 3, "vis": g.is_visible_in_tree(),
+						"mesh": mesh.resource_path, "ombra": g.cast_shadow, "scheletro": g is MeshInstance3D and (g as MeshInstance3D).skin != null})
+				da += w.size() / 3
+	bin.close()
+	var f := FileAccess.open(file + ".json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(voci))
+	f.close()
+	print("GEOMETRIA: %d mesh, %d triangoli in %s" % [voci.size(), da, file])
+	return true
+
+
 # --- da vicino ---------------------------------------------------------------------------------------------------------
 
 ## Le cose piccole appese o appoggiate sotto le [param radici], dai punti della strada da cui si vedono: la camera sta dove stavano gli
@@ -279,7 +337,7 @@ func _vicini() -> bool:
 	if DisplayServer.get_name() != "headless":
 		get_window().size = Vector2i(int(o.get("largo2", "640")), int(o.get("largo2", "640")) * 9 / 16)
 	get_tree().paused = true
-	var spazio := level.get_world_3d().direct_space_state
+	var spazio: PhysicsDirectSpaceState3D = (level as Node3D).get_world_3d().direct_space_state
 	var k := 0
 	var visti := 0
 	for c: Array in cose:
@@ -296,7 +354,7 @@ func _vicini() -> bool:
 				continue
 			var verso := (centro - q).normalized()
 			var fin := centro - verso * minf(b.size.length() * 0.5 + 0.02, d * 0.6)
-			var h := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(q, fin, Layers.WORLD))
+			var h: Dictionary = spazio.intersect_ray(PhysicsRayQueryParameters3D.create(q, fin, Layers.WORLD))
 			if h.is_empty():
 				meglio = q
 				voto = absf(d - 1.5)
@@ -347,8 +405,8 @@ func check(c: bool, cosa: String) -> void:
 
 
 func _nota(cosa: String) -> void:
-	print("  · %.1f s: %s" % [_tempo, cosa])
-	_righe.append("%.1f\tNOTA\t%s" % [_tempo, cosa])
+	print("  · %.1f s: %s" % [_orologio, cosa])
+	_righe.append("%.1f\tNOTA\t%s" % [_orologio, cosa])
 	_tappa = cosa.left(38)
 
 
@@ -401,7 +459,7 @@ func _process(delta: float) -> void:
 		OS.delay_usec(int(float(o.get("freno", "3")) * 1000.0))
 	if not acceso or _occupato or _finito:
 		return
-	_tempo += delta
+	_orologio += delta
 	_t += delta
 	if p == null or not p.is_inside_tree():
 		return
@@ -431,7 +489,7 @@ func _process(delta: float) -> void:
 func _scatta(anche_dietro: bool) -> void:
 	_occupato = true
 	var nome := "%03d_%s" % [_k, _pulito(_tappa)]
-	var riga := "%.1f\t%s\t%s" % [_tempo, nome, _stato()]
+	var riga := "%.1f\t%s\t%s" % [_orologio, nome, _stato()]
 	_righe.append(riga)
 	if DisplayServer.get_name() == "headless":
 		print("SCATTO ", riga)
