@@ -1,0 +1,1 @@
+cubo-piccolo: esce 137 in 382 s, 9.7 GB, 30 immagini, 0 errori di script
