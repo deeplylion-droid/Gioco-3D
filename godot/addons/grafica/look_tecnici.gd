@@ -23,8 +23,6 @@ const NEON_SCRIPT := preload("res://addons/grafica/neon.gd")
 
 ## Vero: le luci della 0.6.1 (neon fiochi, flash bianco, rosse alte), per tornare indietro.
 static var piano_061 := false
-## Scatole del mondo dove la camera non è nei tecnici anche se cade nella loro (il retro della giostra ci passa sotto).
-static var esclusi: Array[AABB] = []
 
 ## La radice di tecnici.tscn (con Ambienti/ dentro). Vuoto: il genitore.
 @export var percorso_tecnici := NodePath()
@@ -677,8 +675,6 @@ func _aggiorna_zona() -> void:
 	if cam == null or _zone.is_empty():
 		return
 	var dentro := _zona.has_point(cam.global_position)
-	for e in esclusi:
-		dentro = dentro and not e.has_point(cam.global_position)
 	if dentro == _dentro:
 		return
 	_dentro = dentro

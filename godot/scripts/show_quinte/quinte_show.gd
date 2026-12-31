@@ -267,7 +267,7 @@ func _physics_process(delta: float) -> void:
 		_comincia_recita()
 
 
-## L'aria del teatro: buio vero. Una sonda interna toglie il cielo della sala dalla luce d'ambiente.
+## I riflessi del teatro: una sonda interna, se no nell'ottone e nell'acqua ci sarebbe il cielo della sala.
 func _aria() -> void:
 	var s := ReflectionProbe.new()
 	s.name = "AriaTeatro"

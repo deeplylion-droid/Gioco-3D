@@ -23,8 +23,8 @@ const NODO := 3.0
 const BIANCO_CHIAMA := 0.30
 const BIANCO_BUIO := 0.03
 const BIANCO_FARO := 0.75
-const SPILLO := 9.0
-const RIMBALZO := 2.6
+const SPILLO := 16.0
+const RIMBALZO := 13.0
 
 @export var bagnato_trasparente := true
 @export var sorriso := true
@@ -188,8 +188,8 @@ func _fai_boa() -> void:
 	gs.add_child(_spillo)
 	_spillo.look_at_from_position(_spillo.position, BOA, Vector3.UP) if not is_inside_tree() else _spillo.look_at(to_global(BOA), Vector3.UP)
 	teatro.telo.rimanda(&"spillo", _spillo.light_color, RIMBALZO)
-	teatro.telo.rimbalzo.omni_range = 11.0
-	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.07)
+	teatro.telo.rimbalzo.omni_range = 12.0
+	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.15)
 	bersaglio = WaterHitbox.new()
 	bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	bersaglio.name = "BersaglioBoa"
@@ -221,7 +221,7 @@ func chiama(si: bool) -> void:
 	tw.parallel().tween_property(_bianco, "emission_energy_multiplier", BIANCO_CHIAMA if si else BIANCO_BUIO, 1.2)
 	# (la stoffa accesa rimanda un filo di luce in platea: si vede dove si cammina, e niente di più)
 	teatro.telo.rimanda(&"spillo", _spillo.light_color, RIMBALZO if si else 0.0)
-	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.07 if si else 0.0)
+	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.15 if si else 0.0)
 	if not si:
 		tw.tween_callback(func(): _spillo.visible = false)
 

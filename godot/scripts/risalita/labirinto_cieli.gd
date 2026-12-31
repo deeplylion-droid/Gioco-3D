@@ -553,21 +553,6 @@ func _rossa() -> void:
 	PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(-0.44, 2.36, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK)
 
 
-## I locali tecnici danno il loro ambiente alla camera finché sta nella loro scatola, e nella scatola cade mezzo corridoio finale (da A5 ad
-## A9): qui resta quello del capannone.
-var _fuori := AABB()
-
-
-func _resta_fuori() -> void:
-	_fuori = global_transform * AABB(Vector3(X0 - 0.5, -0.3, Z0 - LZ * 9.0 - 0.5), Vector3(LX * 4.0 + 1.0, 7.5, LZ * 9.0 + 3.0))
-	LookTecnici.esclusi.append(_fuori)
-
-
-func _exit_tree() -> void:
-	LookTecnici.esclusi.erase(_fuori)
-	_fuori = AABB()
-
-
 ## Lo sciacquio sotto la griglia, e ogni tanto una quinta che respira, vicino ma mai davanti a te.
 func _ascolta(p: Player, delta: float) -> void:
 	var qui := sul_palco(p)
@@ -594,8 +579,6 @@ func sul_palco(p: Player) -> bool:
 func _process(delta: float) -> void:
 	if _acqua == null:
 		return
-	if not _fuori.has_volume():
-		_resta_fuori()
 	_t += delta
 	_acqua.rotation.x = deg_to_rad(PENDE) * 0.5 * sin(TAU * _t / PERIODO)
 	var p := GameState.player

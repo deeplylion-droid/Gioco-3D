@@ -63,7 +63,7 @@ func _ready() -> void:
 	add_child(g)
 	rimbalzo = OmniLight3D.new()
 	rimbalzo.name = "Rimbalzo"
-	rimbalzo.omni_range = 11.0
+	rimbalzo.omni_range = 12.0
 	rimbalzo.omni_attenuation = 1.0
 	rimbalzo.light_size = 1.5
 	# (niente disco bianco nell'acqua: lo specchio della fossa fa già vedere il telo vero)

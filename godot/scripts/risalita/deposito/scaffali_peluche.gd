@@ -20,7 +20,7 @@ var _dati: Array[Dictionary] = []
 
 
 func _ready() -> void:
-	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
+	var legno := DepositoPremi.pelle("legno_panca")
 	var urti := StaticBody3D.new()
 	urti.name = "Urti"
 	add_child(urti)

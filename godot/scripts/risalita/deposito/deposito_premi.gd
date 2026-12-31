@@ -54,6 +54,12 @@ const RIPARI := [[-34.6, 22.35, 0.0, 4], [-32.0, 22.35, 0.0, 4]]
 const PILE_BASSE := [[-34.45, 28.4, 0.0, 2], [-31.45, 28.4, 0.0, 2]]
 const CARTONE := "res://assets/fiume_lento/texture/scatolone_pile.jpg"
 const FILM := preload("res://shaders/risalita/film_estensibile.gdshader")
+const LAMIERE := PezziShow.TA + "MetalPlates013"
+const CEMENTO := PezziShow.TI + "cemento"
+const LEGNO := PezziShow.TI + "legno_panca"
+## Le texture dei muri: a pezzi si leggono in un thread prima di cominciare, se no il fotogramma dei muri le legge tutte insieme.
+const TEXTURE := [LAMIERE + "_Color.jpg", LAMIERE + "_NormalGL.jpg", LAMIERE + "_Metalness-MetalPlates013_Roughness.jpg",
+	CEMENTO + "_col.jpg", CEMENTO + "_nrm.jpg", CEMENTO + "_met-cemento_rgh.jpg", LEGNO + "_col.jpg", LEGNO + "_nrm.jpg", LEGNO + "_met-legno_panca_rgh.jpg"]
 const ZONA := "deposito"
 const CALDO := Color(1.0, 0.66, 0.34)
 const ROSA := Color(1.0, 0.30, 0.62)
@@ -85,8 +91,16 @@ func _ready() -> void:
 
 
 func costruisci_a_pezzi() -> void:
-	if not costruita:
-		await _costruisci()
+	if costruita:
+		return
+	for r: String in TEXTURE:
+		Game.carica_in_thread(r)
+	while TEXTURE.any(func(r: String) -> bool: return Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_IN_PROGRESS):
+		await _pausa()
+	var tenute := TEXTURE.map(func(r: String) -> Resource:
+		return ResourceLoader.load_threaded_get(r) if Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_LOADED else load(r))
+	await _costruisci()
+	tenute.clear()
 
 
 func _pausa() -> void:
@@ -108,7 +122,7 @@ func _costruisci() -> void:
 	film.resource_name = "film_estensibile"
 	film.set_shader_parameter(&"cartone", load(CARTONE))
 	# (bancali grigi e fradici: la riga della lampada sta nell'acqua fra le assi)
-	_legno = PezziShow.bagnato("legno_bancali", PezziShow.TI + "legno_panca", Color(1.15, 1.08, 0.98), 1.6, 0.55, 0.95)
+	_legno = PezziShow.bagnato("legno_bancali", LEGNO, Color(1.15, 1.08, 0.98), 1.6, 0.55, 0.95)
 	_guscio()
 	await _pausa()
 	_bancali()
@@ -135,11 +149,31 @@ func _costruisci() -> void:
 
 # --- pezzi -------------------------------------------------------------------------------------------------
 
-## Una scatola col materiale di [param ricetta] (Superfici) o [param mat], e la sua collisione.
+## I pezzi grandi (muri, soffitto, fondo, travi, scaffali) hanno le texture delle stanze di prima con un'acqua sola che ci cola: la pelle della
+## nave (Superfici) legge fino a diciannove texture per punto, e qui riempirebbe lo schermo. I ferri piccoli se la tengono. Tre texture per
+## tutti, con le tinte che tengono il colore medio di prima. (Il nome dice la materia ai passi e al getto: Materie.)
+static func pelle(ricetta: String) -> Material:
+	match ricetta:
+		"lamiere_rivettate":
+			return PezziShow.bagnato("dep_lamiere", LAMIERE, Color(0.95, 0.99, 0.99), 2.0, 0.2, 0.85, 0.8)
+		"vernice_gialla":
+			return PezziShow.bagnato("dep_lamiere_gialle", LAMIERE, Color(1.24, 1.12, 0.50), 1.3, 0.2, 0.85, 0.7)
+		"tubo":
+			return PezziShow.bagnato("dep_travi_ferro", LAMIERE, Color(1.05, 1.13, 1.10), 1.0, 0.0, 0.85, 0.5)
+		"cemento":
+			return PezziShow.bagnato("dep_cemento", CEMENTO, Color(1.21, 1.19, 1.19), 2.0, 0.3, 0.95, 0.6)
+		"cemento_bagnato":
+			return PezziShow.bagnato("dep_fondo_cemento", CEMENTO, Color(1.02, 1.0, 1.02), 2.5, 0.85, 0.7)
+		"legno_panca":
+			return PezziShow.bagnato("dep_legno", LEGNO, Color(1.2, 1.1, 0.98), 1.2, 0.0, 0.9, 0.4)
+	return Superfici.materiale(ricetta, ZONA)
+
+
+## Una scatola col materiale di [param ricetta] ([method pelle]) o [param mat], e la sua collisione.
 func _box(size: Vector3, pos: Vector3, ricetta: String, collisione := true, mat: Material = null, padre: Node3D = self) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.mesh = Superfici.scatola(size) if mat == null else _scatola_liscia(size)
-	mi.material_override = mat if mat else Superfici.materiale(ricetta, ZONA)
+	mi.material_override = mat if mat else pelle(ricetta)
 	if mi.material_override == null:
 		mi.material_override = Superfici.nudo(ricetta)
 	mi.position = pos
