@@ -1,0 +1,1 @@
+p-vasca: esce 0 in 1218 s, 6.4 GB, 5 immagini, 0 errori di script

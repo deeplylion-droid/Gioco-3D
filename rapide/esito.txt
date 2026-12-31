@@ -1,0 +1,1 @@
+rapide: esce 137 in 1312 s, 7.7 GB, 34 immagini, 0 errori di script

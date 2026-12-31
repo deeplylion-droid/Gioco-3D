@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTO v00_blackout  occhi (25.42, -28.4, 62.6)  nebbia viola 100%  172 s
+SCATTO v01_blackout  occhi (12.07, -28.4, 127.1)  nebbia viola 100%  189 s
+SCATTO v02_blackout  occhi (2.46, -28.4, 60.71)  nebbia viola 100%  241 s
+SCATTO v03_blackout  occhi (8.0, -28.4, 8.0)  nebbia viola 100%  254 s
+SCATTO v04_blackout  occhi (-25.28, -28.4, 49.77)  nebbia viola 100%  269 s
+SCATTO v05_blackout  occhi (-31.24, -28.4, 124.86)  nebbia viola 100%  304 s
+SCATTO v06_blackout  occhi (-52.0, -28.4, 90.0)  nebbia viola 100%  330 s
+SCATTO v07_blackout  occhi (-62.4, -28.4, 33.0)  nebbia viola 100%  343 s
+SCATTO v08_blackout  occhi (-5.0, -28.4, 58.0)  nebbia viola 100%  373 s
+SCATTI VERI: finito, 9
+SI CHIUDE
+WARNING: 645 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

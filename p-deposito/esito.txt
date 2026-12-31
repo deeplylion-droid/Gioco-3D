@@ -1,0 +1,1 @@
+p-deposito: esce 137 in 240 s, 5.3 GB, 6 immagini, 0 errori di script
