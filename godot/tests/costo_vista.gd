@@ -11,7 +11,8 @@ var cartella := ""
 var _cam: Camera3D
 var _prima: Image
 var _ris := {}
-var _shader := {}
+## Quanti fotogrammi si aspetta, al più, che le ombre si fermino.
+var attesa_ombre := 24
 
 
 func _ready() -> void:
@@ -86,7 +87,7 @@ func _misura_prova(nome: String) -> void:
 		var ora := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION)
 		uguali = uguali + 1 if ora == pipeline else 0
 		pipeline = ora
-		if uguali >= 5 and (_ombre() == 0 or i > 24):
+		if uguali >= 5 and (_ombre() == 0 or i > attesa_ombre):
 			break
 	var rd := RenderingServer.get_rendering_device()
 	var tot := {}

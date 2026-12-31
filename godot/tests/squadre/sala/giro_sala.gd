@@ -104,8 +104,32 @@ func _run() -> void:
 		if _opz("ambiente", "1") != "1":
 			p.get_world_3d().environment.ambient_light_energy *= float(_opz("ambiente", "1"))
 		await _cammina("buio", BUIO)
+	if "punti" in quali:
+		await _punti()
 	print("GIRO: %d scatti in %s" % [_n, _dove])
 	get_tree().quit()
+
+
+## (punti viste="x,y,z,mx,my,mz;…": la piscina com'è superata la vasca, da dove si vuole, coi piedi in x,y,z; con la luna aperta e, con
+## lancia=1, la lancia in mano)
+func _punti() -> void:
+	const DUE_ETA := "res://scripts/game/sala_di_prima.gd"
+	if ResourceLoader.exists(DUE_ETA):
+		(load(DUE_ETA) as GDScript).call(&"vai_subito", 1)
+		livello.find_child("RegiaDellaSala", true, false).call(&"spegni_subito")
+	if _opz("lancia", "0") == "1":
+		p.water_pack.set_equipped(true, false)
+	var luna := livello.find_child("luce_luna", true, false) as Light3D
+	for r in _opz("viste", "").split(";", false):
+		var c := r.split_floats(",")
+		_metti(Vector3(c[0], c[1], c[2]), Vector3(c[3], c[4], c[5]))
+		await _passano(30)
+		for i in 800:
+			if luna.light_energy > 1.15 or livello.get_node_or_null(^"SalaDiPrima") == null:
+				break
+			await get_tree().process_frame
+		await _scatta("punti")
+		print("  luna %.2f" % luna.light_energy)
 
 
 func _metti(dove: Vector3, mira: Vector3) -> void:
@@ -180,6 +204,14 @@ func _prova(v: String) -> Callable:
 		return func() -> void:
 			campana.call(&"_scrivi", 0.0, 0.0, 0.0)
 			campana.call(&"_luna_rosa", 0.0)
+	if v == "ombra":      # (lo scivolo rosso fa ombra anche prima del blackout)
+		var rosso := livello.find_child("sala_vena_rossa", true, false) as MeshInstance3D
+		var strati := rosso.layers
+		rosso.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		Strati.metti(rosso, strati | 1 << 5)      # (OmbreFerme.STRATO_LUNA)
+		return func() -> void:
+			rosso.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			Strati.metti(rosso, strati)
 	if v.begins_with("luna"):
 		var prima: float = campana.get(&"luna_al_buio")
 		campana.set(&"luna_al_buio", float(v.trim_prefix("luna")))

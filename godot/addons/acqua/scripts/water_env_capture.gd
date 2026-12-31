@@ -39,7 +39,9 @@ func capture(body: Node3D) -> void:
 	vp.add_child(cam)
 	cam.current = true
 	var env: Environment
-	var we := get_tree().root.find_children("*", "WorldEnvironment", true, false)
+	# (solo di questo mondo: durante il caricamento c'è anche quello della camera nascosta, OcchioVuoto)
+	var mondo := get_viewport().find_world_3d()
+	var we := get_tree().root.find_children("*", "WorldEnvironment", true, false).filter(func(n: Node) -> bool: return n.get_viewport().find_world_3d() == mondo)
 	if not we.is_empty() and we[0].environment:
 		env = we[0].environment.duplicate()
 	else:

@@ -414,9 +414,14 @@ func _crea_controluce() -> void:
 
 
 func _imposta_ambiente() -> void:
+	# Solo quello di questo mondo. Entrando dal caricamento nell'albero c'è anche la camera nascosta di OcchioVuoto, che ha un mondo e un ambiente suoi e
+	# dopo trenta fotogrammi se ne va: dalla 0.8.2 la sala dava il suo ambiente a lei, e restava senza cielo, nebbia, tonalità e riflessi fino alla prima
+	# morte (collaudo del 31 dicembre; test_occhio_vuoto.gd).
+	var mondo := get_viewport().find_world_3d()
 	var we: WorldEnvironment = null
-	for n in get_tree().root.find_children("*", "WorldEnvironment", true, false):
-		we = n
+	for n: WorldEnvironment in get_tree().root.find_children("*", "WorldEnvironment", true, false):
+		if n.get_viewport().find_world_3d() == mondo:
+			we = n
 	if we == null:
 		we = WorldEnvironment.new()
 		we.name = "AmbienteSala"

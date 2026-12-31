@@ -48,10 +48,11 @@ float graffio(vec2 q, vec4 u, float r) {
 
 void fragment() {
 	vec2 q = vec2(UV.x, 1.0 - UV.y);   // metri lungo il muro e in altezza (il glTF gira la v)
+	float lq = mip(dFdx(q), dFdy(q));
 	vec4 c = COLOR;
-	float medio = rum2(q * 1.9 + 0.31);
-	float fine = rum(q * 9.0);
-	float grande = rum2(q * 0.33 + 0.7);
+	float medio = ruml2(q * 1.9 + 0.31, lq + 0.926);
+	float fine = ruml(q * 9.0, lq + 3.170);
+	float grande = ruml2(q * 0.33 + 0.7, lq - 1.599);
 	// --- strappo: il bordo segue la fibra
 	float orlo = c.r + (medio - 0.5) * 0.10 + (fine - 0.5) * 0.10;
 	float taglio = 9.0;
@@ -60,7 +61,7 @@ void fragment() {
 		orlo = max(orlo, 1.0 - 0.5 * taglio);
 	}
 	if (orlo > 0.5) { discard; }
-	float bianco = smoothstep(0.425, 0.45, orlo + (rum(q * 31.0) - 0.5) * 0.02);
+	float bianco = orlo > 0.415 ? smoothstep(0.425, 0.45, orlo + (ruml(q * 31.0, lq + 4.954) - 0.5) * 0.02) : 0.0;
 	// le strisce: B 1 = ripiegata in giù, si vede il rovescio; B 0,75 = pende dall'alto col disegno, e il rovescio è nel ricciolo
 	bool rovescio = c.b > 0.9 || (c.b > 0.5 && !FRONT_FACING);
 	// --- il disegno, telo per telo: ogni telo ha preso la luce a modo suo
@@ -78,21 +79,32 @@ void fragment() {
 	alb = mix(alb, alb * vec3(0.60, 0.44, 0.26), clamp(anello * 0.55 + smoothstep(0.52, 0.40, al) * 0.22, 0.0, 0.8));
 	float dist;
 	float sotto = sotto_linea(pz, dist);
-	float scolo = texture(colature, vec2(q.x * 0.5, q.y * 0.21)).r;
-	alb *= 1.0 - 0.38 * scolo * smoothstep(1.2, 2.25, pz.y) * smoothstep(0.35, 0.7, grande);
+	float scolo = smoothstep(1.2, 2.25, pz.y) * smoothstep(0.35, 0.7, grande);
+	vec2 sx = dFdx(q) * vec2(0.5, 0.21);
+	vec2 sy = dFdy(q) * vec2(0.5, 0.21);
+	if (scolo > 0.0) {
+		alb *= 1.0 - 0.38 * scolo * textureLod(colature, vec2(q.x * 0.5, q.y * 0.21), mip(sx, sy)).r;
+	}
 	// --- muffa: colonie a puntini che si uniscono
 	float mm = c.g * 0.75 + (medio - 0.5) * 0.55 + (grande - 0.5) * 0.3 + sotto * 0.22;
 	// (la texture del rumore si ripete ogni 7 cm, e da vicino si vedeva la stessa colonia a griglia: a zone la si legge da
 	// un'altra parte, e fra una zona e l'altra si sfuma)
-	float mk = (grande * 0.65 + medio * 0.35) * 11.0;
-	vec2 qui = fract(sin(vec2(12.7, 47.3) * (floor(mk) + 1.0)) * 43.7);
-	vec2 dopo = fract(sin(vec2(12.7, 47.3) * (floor(mk) + 2.0)) * 43.7);
-	float passa = smoothstep(0.2, 0.8, fract(mk));
-	vec2 qx = dFdx(q);
-	vec2 qy = dFdy(q);
-	float grossi = mix(textureGrad(rumore, q * 9.0 + qui, qx * 9.0, qy * 9.0).r, textureGrad(rumore, q * 9.0 + dopo, qx * 9.0, qy * 9.0).r, passa);
-	float piccoli = mix(textureGrad(rumore, q.yx * 23.0 + dopo, qx.yx * 23.0, qy.yx * 23.0).r, textureGrad(rumore, q.yx * 23.0 + qui.yx, qx.yx * 23.0, qy.yx * 23.0).r, passa);
-	float punti = smoothstep(0.62, 0.42, grossi * 0.6 + piccoli * 0.4);
+	float punti = 0.0;
+	if (mm > 0.42 || rovescio) {       // (sul muro pulito non si legge niente)
+		float mk = (grande * 0.65 + medio * 0.35) * 11.0;
+		vec2 qui = fract(sin(vec2(12.7, 47.3) * (floor(mk) + 1.0)) * 43.7);
+		vec2 dopo = fract(sin(vec2(12.7, 47.3) * (floor(mk) + 2.0)) * 43.7);
+		float passa = smoothstep(0.2, 0.8, fract(mk));
+		float l9 = lq + 3.170;
+		float l23 = lq + 4.524;
+		float grossi = passa < 1.0 ? ruml(q * 9.0 + qui, l9) : 0.0;
+		float piccoli = passa < 1.0 ? ruml(q.yx * 23.0 + dopo, l23) : 0.0;
+		if (passa > 0.0) {
+			grossi = mix(grossi, ruml(q * 9.0 + dopo, l9), passa);
+			piccoli = mix(piccoli, ruml(q.yx * 23.0 + qui.yx, l23), passa);
+		}
+		punti = smoothstep(0.62, 0.42, grossi * 0.6 + piccoli * 0.4);
+	}
 	float muf = clamp(smoothstep(0.42, 0.75, mm) * (0.35 + 0.9 * punti), 0.0, 1.0);
 	alb = mix(alb, vec3(0.030, 0.038, 0.028), muf * 0.88);
 	alb = mix(alb, alb * vec3(0.52, 0.56, 0.44), sotto * 0.75);
@@ -105,7 +117,7 @@ void fragment() {
 	float h = g.r * 0.0011 + alza * 0.0022 + (medio * 0.0020 + fine * 0.0006) * 0.7 + muf * punti * 0.0004;
 	if (rovescio) {
 		// il dietro della carta: grigio caldo, con la colla a pennellate
-		float colla = rum(vec2(q.x * 2.4 + q.y * 1.5, q.y * 3.1)) * 0.6 + rum(vec2(q.x * 1.0, q.y * 17.0)) * 0.4;
+		float colla = ruml(vec2(q.x * 2.4 + q.y * 1.5, q.y * 3.1), lq + 1.8) * 0.6 + ruml(vec2(q.x * 1.0, q.y * 17.0), lq + 4.087) * 0.4;
 		alb = mix(vec3(0.50, 0.43, 0.31), vec3(0.36, 0.29, 0.19), smoothstep(0.35, 0.65, colla)) * mix(0.8, 1.1, fine);
 		alb = mix(alb, vec3(0.035, 0.040, 0.030), smoothstep(0.55, 0.8, c.g + (medio - 0.5) * 0.6) * punti * 0.8);
 		h = colla * 0.0010 + fine * 0.0004;

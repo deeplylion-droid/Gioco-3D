@@ -45,6 +45,7 @@ func _run() -> void:
 	level.call(&"_precarica_torre")
 	var chiesta := false
 	var costruita := -1
+	var primo := -1
 	for f in 60 * 150:
 		await get_tree().physics_frame
 		for q in raggi:
@@ -58,10 +59,14 @@ func _run() -> void:
 		var t = level.get(&"sala_torre")
 		if costruita < 0 and t is Node and bool((t as Node).get(&"costruita")):
 			costruita = f
-		if costruita >= 0 and f > costruita + 600:
+		# (il tunnel si costruisce dopo la torre, quando i suoi script sono compilati: coi fotogrammi che corrono più dell'orologio i seicento non
+		# bastavano. Si conta da quando c'è il primo gommone)
+		if costruita >= 0 and primo < 0 and f % 30 == 0 and not level.find_children("Gommone", "AnimatableBody3D", true, false).is_empty():
+			primo = f
+		if primo >= 0 and f > primo + 600:
 			break
 	var gommoni := level.find_children("Gommone", "AnimatableBody3D", true, false)
-	print("  torre costruita al fotogramma %d; %d gommoni" % [costruita, gommoni.size()])
+	print("  torre costruita al fotogramma %d, primo gommone al %d; %d gommoni" % [costruita, primo, gommoni.size()])
 	check(costruita >= 0 and gommoni.size() > 0, "la torre e il tunnel si costruiscono (%d gommoni)" % gommoni.size())
 	check(visti.is_empty(), "mentre il tunnel si costruisce niente del tunnel passa dall'origine del mondo, sopra il centro della piscina (%s)" % [visti])
 	var lontano := INF
