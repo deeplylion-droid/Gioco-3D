@@ -1,0 +1,2 @@
+schermo: esce 0 in 1154 s
+   TEST: 2 verdi, 0 rossi, 19.2 minuti

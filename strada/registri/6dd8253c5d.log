@@ -1,0 +1,84 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 4: la sala morta, gli acquari, la torre
+  ok    si gioca, in (-15.0, 0.0, 19.3) (4 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+La sala morta: la scia, lei affacciata alla fossa
+  (nella tanica 0.0 l)
+  ok    a prendere acqua (VascaArrivo)
+  · checkpoint Gioco/CheckpointAreaBimbi, a 17:03
+  ok    lungo la spiaggia fin davanti alla fossa
+  ok    lei è affacciata alla fossa
+  ok    un getto in faccia e se ne va
+  ok    sparisce sott'acqua
+Gli acquari e il portone della torre
+  · checkpoint Gioco/CheckpointSpiaggiaBuio, a 17:22
+  ok    davanti all'acquario AcquarioGiallo
+  ok    la tanica è piena di giallo
+  ok    ai piedi della pedana
+  ok    su per i gradini
+  ok    giù dalla pedana
+  ok    davanti all'acquario AcquarioBlu
+  ok    la tanica è piena di blu
+  ok    ai piedi della pedana
+  ok    su per i gradini
+  ok    giù dalla pedana
+  ok    davanti all'acquario AcquarioGiallo
+  ok    la tanica è piena di giallo
+  ok    ai piedi della pedana
+  ok    su per i gradini
+  ok    giù dalla pedana
+  ok    due gialli e un blu: verde, e il portone della torre si apre
+La torre
+  ok    a prendere acqua (VascaBimbi2)
+  · checkpoint Gioco/CheckpointTorre, a 18:22
+  ok    al portone
+  · checkpoint SalaTorre/Checkpoint_portone, a 18:24
+  ok    dentro la torre
+  ok    si entra nella sala della torre
+  ok    all'imbocco 1
+  · checkpoint SalaTorre/Checkpoint_NEm3, a 18:30
+  ok    discesa 1: in piedi a -3.0 (doveva -3.0), tanica 18.2 l
+  ok    all'imbocco 2
+  · checkpoint SalaTorre/Checkpoint_SEm6, a 18:34
+  ok    discesa 2: in piedi a -5.8 (doveva -6.0), tanica 18.2 l
+  ok    all'imbocco 3
+  · checkpoint SalaTorre/Checkpoint_SOm9, a 18:37
+  ok    discesa 3: in piedi a -9.0 (doveva -9.0), tanica 18.2 l
+  ok    all'imbocco 4
+  · checkpoint SalaTorre/Checkpoint_NOm12, a 18:42
+  ok    discesa 4 col getto: in piedi a -12.0 (doveva -12.0), tanica 3.3 l
+  ok    al mastello
+  ok    al mastello si riempie la tanica (19.6 l)
+  ok    all'imbocco 5
+  · checkpoint SalaTorre/Checkpoint_NEm15, a 18:48
+  ok    discesa 5 col getto: in piedi a -15.0 (doveva -15.0), tanica 6.4 l
+  ok    all'imbocco 6
+  · checkpoint SalaTorre/Checkpoint_fondo, a 18:51
+  ok    discesa 6: in piedi a -20.0 (doveva -20.0), tanica 6.4 l
+  (la conta: in corso true, colpi 6)
+  (al fondo in (38.7, -20.0, -14.6))
+  (verso (37.0, -19.9, -13.8): in (36.8, -20.0, -13.7))
+  (verso (37.0, -19.0, -17.4): in (37.0, -18.9, -17.4))
+WARNING: Audio: suono sconosciuto "passo_scivolo"
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] stream_di (res://addons/audio/audio.gd:751)
+         [1] suona (res://addons/audio/audio.gd:399)
+         [2] <anonymous lambda> (res://addons/audio/audio.gd:1394)
+         [3] _after_move (res://scripts/player/player.gd:730)
+         [4] _physics_process (res://scripts/player/player.gd:504)
+  (verso (45.0, -18.3, -17.4): in (38.6, -19.1, -17.4))
+  ok    nella bocca del serpente prima che finisca di contare
+  ok    sul disco c'è il salvataggio (SalaTorre/Checkpoint_fondo, ordine 260.0)
+
+Checkpoint: CheckpointAreaBimbi, CheckpointSpiaggiaBuio, CheckpointTorre, Checkpoint_portone, Checkpoint_NEm3, Checkpoint_SEm6, Checkpoint_SOm9, Checkpoint_NOm12, Checkpoint_NEm15, Checkpoint_fondo
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 18:53
+RISULTATO: 43 controlli ok, 0 falliti
+PROVA FINITA: verde
+ERROR: Parameter "material" is null.
+   at: material_set_shader (servers/rendering/dummy/storage/material_storage.cpp:250)
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.

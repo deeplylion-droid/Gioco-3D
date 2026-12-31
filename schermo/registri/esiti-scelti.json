@@ -1,0 +1,20 @@
+[
+ {
+  "nome": "Effetti al primo uso (Vulkan software)",
+  "id": "c08ff1417c",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 755.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I campioni delle squadre compilano, una cartella per volta (Vulkan software)",
+  "id": "508558c1c2",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 399.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

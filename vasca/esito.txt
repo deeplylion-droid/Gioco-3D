@@ -1,0 +1,6 @@
+vasca: esce 1 in 94 s
+   ::group::ROSSO    23 s  Test della risalita caricata più tardi (memoria)
+   ::group::ROSSO    57 s  squadre/show-vasca/test_show_vasca.gd
+   TEST: 1 verdi, 2 rossi, 1.6 minuti
+   ROSSO Test della risalita caricata più tardi (memoria)
+   ROSSO squadre/show-vasca/test_show_vasca.gd

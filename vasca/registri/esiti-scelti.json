@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "Test della risalita caricata più tardi (memoria)",
+  "id": "f5905139bf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 22.9,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FAIL gli shader delle stanze ci sono già dall'avvio (nuovi 2: [\"\", \"\"]; rifai i campioni con tests/aggiorna_risorse_risalita.gd)"
+  ]
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_vasca.gd",
+  "id": "9ee6d3031f",
+  "da": "godot/tests/squadre/show-vasca/test_show_vasca.gd",
+  "secondi": 57.2,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 14.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
