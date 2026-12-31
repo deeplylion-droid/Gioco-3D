@@ -84,6 +84,7 @@ func _ready() -> void:
 	_mi.set_meta(&"posa_voluta", "disegno a cera sul muro")
 	add_child(_mi)
 	_hb = WaterHitbox.new()
+	_hb.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(quadro.x, quadro.y, 0.03)
@@ -137,8 +138,7 @@ func _prepara_cera() -> void:
 
 
 func _colpo(_litri: float, punto: Vector3, _dir: Vector3) -> void:
-	var viva: bool = WaterMix.frazione(_hb.miscuglio, WaterMix.VIVA) > 0.3
-	bagna(punto, viva)
+	bagna(punto)
 
 
 ## Bagna attorno a un punto del mondo (raggio 24 cm, piu' le colate). `viva`: e' l'acqua di lei.

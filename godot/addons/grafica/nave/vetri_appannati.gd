@@ -36,6 +36,7 @@ func _ready() -> void:
 	_tex = ImageTexture.create_from_image(_img)
 	mat.set_shader_parameter("pulito_tex", _tex)
 	_bersaglio = WaterHitbox.new()
+	_bersaglio.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	var f := CollisionShape3D.new()
 	var s := SphereShape3D.new()
 	s.radius = 0.34

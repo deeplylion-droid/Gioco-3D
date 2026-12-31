@@ -1535,8 +1535,6 @@ func _logica() -> void:
 	fiume.discesa = global_basis * (Vector3(0.0, 0.0, -1.4) if NANNA else Vector3(-2.6, 0.0, 0.0)) + Vector3(0.0, -GALLA + 0.05, 0.0)
 	fiume.modello_ciambella = load(DIR + "ciambella.glb")
 	fiume.seduto = LUCI_GIOSTRA
-	if LUCI_GIOSTRA:
-		fiume.modello_gambe = load("res://assets/fiume_stupore/gambe.glb")
 	# (il fiume entra coi suoi tratti, poi le paratie una per pezzo, al loro posto fra i figli: dopo i tratti, prima
 	# della ciambella. Tutto insieme era il pezzo più lungo della costruzione a pezzi, 70 ms)
 	add_child(fiume)

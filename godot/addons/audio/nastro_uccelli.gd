@@ -52,8 +52,8 @@ func _metti(nome: StringName) -> void:
 		_p.max_distance = 45.0
 		add_child(_p)
 	_p.stream = Audio.stream_di(nome)
-	_p.bus = Audio.bus_di(nome, &"Effetti")
-	_p.volume_db = 0.0
+	_p.bus = &"Effetti"
+	_p.volume_db = Audio.alza(nome)
 	Audio._avvia(_p)
 
 

@@ -832,6 +832,7 @@ func _fai_manopola(n: Node3D, dove: Vector3) -> void:
 	_manopola.rotation.z = 0.7
 	_interruttore = Interactable.new()
 	_interruttore.name = "InterruttoreAppello"
+	_interruttore.add_to_group(Interactor.LARGHE)
 	_interruttore.prompt = "Gira"
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
@@ -1032,7 +1033,6 @@ func _chiudi() -> void:
 	Audio.suona(&"cancello_fine", Vector3(MX, Y + 0.6, 65.6), 2.0, 0.9)
 	_collo_acceso(false)
 	Audio.quadro(&"stazione", 1.2)
-	Lei.occupato(&"stazione", true)
 	if sala.mare:
 		sala.mare.cose_affondano = false
 	chiusa_dentro.emit()
@@ -1100,7 +1100,6 @@ func _riparti_forse(p: Player) -> void:
 	if sala._s_bersaglio < RIPARTE_S and not (_t > 14.0 and sala._s_bersaglio > RIENTRA_S + sala.distanza_min + 0.5):
 		return
 	_vai(&"finita")
-	Lei.occupato(&"stazione", false)
 	_porta_meta = 0.0
 	if sala.mare:
 		sala.mare.cose_affondano = true
@@ -1115,7 +1114,6 @@ func riparti_da(s: float) -> bool:
 	if _alghe == null:
 		return false
 	Audio.quadro(&"stazione", 0.1, false)
-	Lei.occupato(&"stazione", false)
 	_alghe.set_shader_parameter(&"quanto", 0.0)
 	_alghe.set_shader_parameter(&"cancella", 0.0)
 	_rosse.emission_energy_multiplier = 0.0
@@ -1137,7 +1135,6 @@ func riparti_da(s: float) -> bool:
 		_luce(1.0)
 		_vai(&"silenzio")
 		Audio.quadro(&"stazione", 1.0)
-		Lei.occupato(&"stazione", true)
 		if sala.mare:
 			sala.mare.cose_affondano = false
 		return true
@@ -1170,4 +1167,3 @@ func mostra(come: StringName) -> void:
 func _exit_tree() -> void:
 	if trattiene():
 		Audio.quadro(&"stazione", 0.3, false)
-		Lei.occupato(&"stazione", false)

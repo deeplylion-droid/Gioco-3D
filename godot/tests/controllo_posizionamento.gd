@@ -74,10 +74,8 @@ const ZONE := [
 	# il magazzino dopo la serranda (0.8.0): il deposito dei premi non c'è più, davanti ai due vani le serrandine calate
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "magazzino_chiuso",
 			"parti": ["Tecnici/Ambienti/Raccordo/VaniChiusi"]},
-	# infermeria (0.8.0): la sedia vuota col biglietto e il quadretto (TurnoInfermeria), e il risveglio sul lettino con le
-	# seggioline intorno, l'orsetto seduto e la tenda scostata (RicoveroInfermeria)
+	# infermeria (0.8.0): la sedia vuota col biglietto e il quadretto (TurnoInfermeria)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_turno", "parti": ["Risalita/Infermeria"]},
-	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_ricovero", "parti": ["Risalita/Infermeria"]},
 	# gli oblò dei corridoi con lei dietro il vetro (ObloLei): ferma nella sua posa, coi tentacoli contro la vasca
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_oblo",
 			"parti": ["Risalita/ObloFiume", "Risalita/ObloPersonale", "Risalita/ObloServizio"]},
@@ -609,22 +607,15 @@ func _prepara(stato: String) -> void:
 			for i in 240:
 				await get_tree().physics_frame
 			return
-		"infermeria_turno", "infermeria_ricovero":
+		"infermeria_turno":
 			_mostra_risalita()
 			var sm := _radice.get_node_or_null(^"Risalita/Infermeria")
 			var sala := sm.get(&"sala_attesa") as SalaAttesa if sm else null
 			if sala == null:
 				return
 			sm.get_node(^"Interruttore").set(&"powered", true)
-			if stato == "infermeria_turno":
-				sala.call(&"_vai_via")
-				(sm.get(&"turno") as TurnoInfermeria).get(&"_biglietto").set(&"visible", true)
-			else:
-				var ric := sm.get(&"ricovero") as RicoveroInfermeria
-				sala.siedi_al_suo_posto(sm.get(&"orsetto") as Node3D)
-				sala.in_cerchio(RicoveroInfermeria.CERCHIO)
-				ric.call(&"_taglia_tenda")
-				ric.call(&"_apri_tela", 1.0)
+			sala.call(&"_vai_via")
+			(sm.get(&"turno") as TurnoInfermeria).get(&"_biglietto").set(&"visible", true)
 			for i in 30:
 				await get_tree().physics_frame
 			return

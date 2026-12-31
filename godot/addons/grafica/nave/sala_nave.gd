@@ -185,9 +185,6 @@ func _oblo() -> void:
 func ombra_sulla_cupola() -> bool:
 	if not Nave.attiva or _ombra:
 		return false
-	for b in get_tree().root.find_children("*", "BambolaAlleSpalle", true, false):
-		if int(b.get(&"stato")) != 0:   # BambolaAlleSpalle.FERMA: una cosa alla volta
-			return false
 	if not _tocca_a(&"ombra_cupola"):
 		return false
 	_ombra = _cosa_fuori()

@@ -1,6 +1,6 @@
 extends RefCounted
 ## La stanza del finale da sola (il pezzo di tunnel dell'approdo, il portello, i bambini, lei), col giocatore già dentro:
-## per gli scatti e per il test della partitura, senza il resto del gioco.
+## per gli scatti, senza il resto del gioco.
 
 ## [param da]: i pezzi di tunnel da qui in poi (m), coi loro lumi se [param con_mare].
 static func costruisci(albero: SceneTree, con_mare := false, da := 520.0) -> SalaSottomarino:
@@ -20,7 +20,7 @@ static func costruisci(albero: SceneTree, con_mare := false, da := 520.0) -> Sal
 	radice.add_child(sala)
 	sala._coda = sala._passi()
 	var tieni := [&"_pezzo_sezioni", &"_pezzo_fine", &"_testa", &"_fine", &"_fine_luci", &"_portello", &"_lampada", &"_lei_crea", &"_bambino_finale",
-			&"_partitura_crea", &"crea_culla", &"_nebbia_viola"]
+			&"_nebbia_viola"]
 	while not sala._coda.is_empty():
 		var c: Callable = sala._coda.pop_front()
 		var m := c.get_method()

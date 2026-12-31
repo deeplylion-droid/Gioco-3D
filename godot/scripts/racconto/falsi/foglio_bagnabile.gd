@@ -51,6 +51,7 @@ func _ready() -> void:
 	_mat = _sopra.material_override
 	_nastri(m)
 	_hb = WaterHitbox.new()
+	_hb.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	var f := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(m.x + 0.10, m.y + 0.10, 0.10)

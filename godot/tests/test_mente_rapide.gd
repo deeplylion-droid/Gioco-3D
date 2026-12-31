@@ -89,6 +89,7 @@ func _run() -> void:
 			break
 	check(venuta, "fai rumore: viene %s" % [ordini])
 
+	check(SensoDiLei.serve(), "nelle rapide l'orecchio è aperto")
 	print("Le pozze svuotate e le scene")
 	(z.specchi[&"S2" if z.specchi.has(&"S2") else z.specchi.keys()[-1]] as AcquaDiLei).abilitata = false
 	await _passi(12)

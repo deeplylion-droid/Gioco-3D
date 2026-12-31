@@ -84,7 +84,7 @@ func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:
 ## Capsule da due metri lungo il tubo: il getto ci batte contro.
 func _collisione(c: Curve3D, raggio: float, tubo: StringName) -> StaticBody3D:
 	var corpo := StaticBody3D.new()
-	corpo.set_meta(Materie.META, &"scivolo")   # il getto ci suona da plastica cava, non da piastrella
+	corpo.set_meta(&"superficie", &"scivolo")   # il getto ci suona da plastica cava, non da piastrella
 	corpo.set_meta(&"tubo", tubo)   # chi ci spara può sentirsi rispondere (ArrivaDalloScivolo)
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0

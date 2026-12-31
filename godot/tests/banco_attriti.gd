@@ -94,8 +94,8 @@ func _prova(n: Area3D) -> void:
 				p.set_look(p.yaw + deg_to_rad(_caso.randfn(0.0, e)), p.pitch + deg_to_rad(_caso.randfn(0.0, e)))
 				var si := false
 				if getto:
-					p.water_pack._guarda(true, 0.0)
-					si = p.water_pack.mira_cosa == n
+					p.water_pack._mira(p.water_pack.get_muzzle_transform().origin)
+					si = p.water_pack.hit_collider == n
 				else:
 					si = p.interactor._find_target() == n
 				tiri += 1

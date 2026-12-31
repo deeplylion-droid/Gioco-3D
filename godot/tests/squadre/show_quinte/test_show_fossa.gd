@@ -86,7 +86,6 @@ func rinasci() -> void:
 			seq.finished.disconnect(GameState._on_death_sequence_finished)
 		seq.queue_free()
 	GameState._death_sequence = null
-	zona.regola.acqua.scena._smetti()
 	GameState.is_dying = false
 	p.input_enabled = true
 	get_tree().paused = false
@@ -174,8 +173,8 @@ func _run() -> void:
 	while morto == 0 and Engine.get_physics_frames() - f0 < 900:
 		await get_tree().physics_frame
 	var tm := (Engine.get_physics_frames() - f0) / 60.0
-	check(morto == 1 and tm > 6.4 + 2.4 and tm < 8.4 + 2.4, "secondo tratto: ti prende a %.1f s, poi 2,4 s di scena" % (tm - 2.4))
-	check(GameState.last_death_cause == &"medusa" and not g.acqua.scena.in_corso(), "la presa è in ombra, dolce, e finisce")
+	check(morto == 1 and tm > 6.4 and tm < 8.4, "secondo tratto: ti prende a %.1f s" % tm)
+	check(GameState.last_death_cause == &"medusa", "la presa è la sua, quella di sempre")
 	rinasci()
 
 	print("3b. Ripartire")
