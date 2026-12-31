@@ -91,7 +91,8 @@ const VICINI := {
 			["RossaForesta", Vector3(1.0, -0.2, 0.4), 0.8], ["RossaPlatea", Vector3(0.5, -0.2, 1.0), 0.8], ["RossaCabina", Vector3(1.0, -0.2, 0.5), 0.8],
 			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9],
 			[Vector3(-36.45, 2.80, 42.0), Vector3(0.7, -0.15, 0.7), 0.8], [Vector3(-40.7, 1.2, 47.3), Vector3(1.0, 0.45, -0.7), 1.5],
-			[Vector3(-37.9, 0.85, 39.2), Vector3(0.35, 0.8, 1.0), 1.1]],
+			[Vector3(-37.9, 0.85, 39.2), Vector3(0.35, 0.8, 1.0), 1.1],
+			[Vector3(-39.85, 1.22, 41.6), Vector3(1.0, 0.45, 0.12), 1.25], [Vector3(-39.93, 1.10, 41.77), Vector3(1.0, 0.45, -0.15), 0.62]],
 	"teatro": [["NylonDavanti", Vector3(0.3, 0.6, -1.0), 2.3], ["NylonDietro", Vector3(-0.4, 0.5, 1.0), 2.0], ["NylonDietro", Vector3(1.0, 0.25, -0.35), 2.0],
 			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(0.5, -0.2, -1.0), 0.8],
 			[Vector3(-53.757, 0.97, 22.505), Vector3(0.6, 0.45, 1.0), 1.0], [Vector3(-53.48, 0.45, 33.55), Vector3(0.9, 0.25, -0.6), 1.1],
@@ -109,6 +110,20 @@ const VICINI := {
 }
 
 
+## Un occhio di lei vero (la sua mesh e il suo materiale), grande come quelli di ricambio e sopra di loro, per confrontarli.
+func _occhio_di_confronto() -> void:
+	var suo := (load("res://assets/models/medusa/medusa.glb") as PackedScene).instantiate()
+	var mi := MeshInstance3D.new()
+	mi.name = "OcchioDiLei"
+	mi.mesh = (suo.find_child("Medusa_Occhio", true, false) as MeshInstance3D).mesh
+	mi.material_override = load(OcchiRicambio.SUO)
+	suo.free()
+	(zona.find_child("OcchiRicambio", true, false) as Node3D).add_child(mi)
+	# (nel modello il centro del bulbo sta in (-0,006, 3,930, 0,114), il raggio è 0,2677 e guarda verso +Z)
+	var b := Basis(Vector3.RIGHT, -atan2(0.42, 1.0)).scaled(Vector3.ONE * OcchiRicambio.RAGGIO / 0.2677)
+	mi.transform = Transform3D(b, Vector3(0, 0.47, -0.05)) * Transform3D(Basis(), Vector3(0.0059, -3.9302, -0.1137))
+
+
 func _vicini(nome: String) -> void:
 	var mano := OmniLight3D.new()
 	mano.light_color = Color(0.9, 0.95, 1.0)
@@ -121,6 +136,8 @@ func _vicini(nome: String) -> void:
 		var x: Node = a.get(&"_planar")
 		if x:
 			x.get(&"viewport").render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if nome == "camerini":
+		_occhio_di_confronto()
 	var i := 0
 	for q: Array in VICINI.get(nome, []):
 		i += 1
@@ -324,6 +341,7 @@ func _viste_camerini() -> Dictionary:
 		"05_camerino_acceso": [Vector3(-33.3, 0, 42.2), Vector3(-37.8, 1.5, 40.8), "_accendi_specchio", null, 260],
 		"06_specchio": [Vector3(-36.7, 0, 41.5), Vector3(-36.5, 1.45, 39.0), "_accendi_specchio", null, 120],
 		"07_costumi": [Vector3(-36.2, 0, 41.4), Vector3(-34.4, 1.2, 44.6)],
+		"13_occhi": [Vector3(-38.75, 0, 41.75), Vector3(-39.95, 1.05, 41.6), "_accendi_specchio", null, 60],
 		"08_foresta": [Vector3(-33.9, 0, 46.3), Vector3(-39.2, 1.35, 46.35)],
 		"09_tana": [Vector3(-41.6, 0, 46.9), Vector3(-46.5, 0.9, 47.9)],
 		"10_tana_fondo": [Vector3(-44.6, 0, 46.5), Vector3(-52.0, 1.0, 47.6)],
