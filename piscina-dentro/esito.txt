@@ -1,0 +1,1 @@
+piscina-dentro: esce 137 in 1440 s, 15.0 GB, 20 immagini, 0 errori di script
