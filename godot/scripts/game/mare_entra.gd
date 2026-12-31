@@ -98,6 +98,7 @@ var _cresta_v := CRESTA_V
 var _z := 0.0
 var _colpo_ang := 0.0
 var _suono: Node
+var _azzera_poi := -1.0
 
 
 func passi() -> Array:
@@ -382,6 +383,10 @@ func _vicino() -> bool:
 
 
 func azzera(s: float) -> void:
+	if _marea == null:
+		_azzera_poi = s      # (i pezzi non ci sono ancora: si rifà appena ci sono, vedi [method _process])
+		return
+	_azzera_poi = -1.0
 	fase = &"dondola"
 	_t = 0.0
 	_conto = CONTO
@@ -409,6 +414,8 @@ func azzera(s: float) -> void:
 func _process(delta: float) -> void:
 	if sala == null or not sala.costruita or _marea == null:
 		return
+	if _azzera_poi >= 0.0:
+		azzera(_azzera_poi)
 	if not _vicino():
 		if _ancora.visible:
 			_ancora.visible = false
