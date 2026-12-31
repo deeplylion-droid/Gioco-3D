@@ -1,7 +1,7 @@
 class_name OrecchioInfermeria
 extends Node3D
 ## «Il fonendoscopio» (squadra infermeria, facoltativo: non serve all'enigma). Lo prendi dal collo della bambola; poi, tenendo
-## E su un paziente, sul muro delle pozze o sulla grata, il mondo si allontana (quadro «fonendoscopio» del missaggio) e resta
+## E su un paziente, sul muro delle pozze o sulla grata, il mondo si allontana (Audio.quadro «fonendoscopio») e resta
 ## quello che c'è dentro:
 ## - l'orsetto sul lettino, la papera, il polpo, l'elefante, la foca: stoffa e mare lontano; il coniglio: niente;
 ## - il muro nord: la sua sigla; la grata: il mare, e lei più lontana;
@@ -55,8 +55,8 @@ func costruisci(inf: Node3D, sala: SalaAttesa) -> void:
 	add_to_group(&"persist")
 	_raccogli = Interactable.new()
 	_raccogli.name = "PrendiFonendoscopio"
+	_raccogli.add_to_group(Interactor.LARGHE)
 	Lingua.segui(_raccogli, func() -> void: _raccogli.prompt = "%s %s" % [Lingua.t("Raccogli"), Lingua.t("Fonendoscopio")])
-	_raccogli.gesto = &"prendi"
 	_sfera(_raccogli, 0.13)
 	var bambola := (inf.get(&"sedia_medico") as Node3D)
 	bambola.add_child(_raccogli)
@@ -82,7 +82,7 @@ func costruisci(inf: Node3D, sala: SalaAttesa) -> void:
 func _lettore(nome: String) -> AudioStreamPlayer:
 	var a := AudioStreamPlayer.new()
 	a.name = nome
-	a.bus = &"Testa" if AudioServer.get_bus_index(&"Testa") >= 0 else &"Interfaccia"
+	a.bus = &"Interfaccia"
 	add_child(a)
 	return a
 
@@ -98,8 +98,8 @@ func _sfera(a: Area3D, r: float) -> void:
 func _punto(chi: StringName, padre: Node3D, dove: Vector3, fuori: Vector3, r: float, davanti: float) -> Punto:
 	var p := Punto.new()
 	p.name = "Ascolta" + String(chi).capitalize()
+	p.add_to_group(Interactor.LARGHE)
 	p.prompt = "Ascolta (tieni premuto)"
-	p.gesto = &"nessuno"
 	p.chi = chi
 	p.orecchio = self
 	p.fuori = fuori
@@ -203,7 +203,7 @@ func _comincia(p: Punto) -> void:
 			nome = STOFFA
 	_suona(_voce, nome)
 	_suona(_seconda, SIGLA if su == &"grata" else &"")
-	# la piastra sulla cosa, dalla tua parte, e la mano sinistra che la tiene
+	# la piastra sulla cosa, dalla tua parte
 	var g := _giocatore()
 	var n := (p.global_basis * p.fuori).normalized()
 	if su != &"muro" and su != &"grata" and g:
@@ -216,7 +216,6 @@ func _comincia(p: Punto) -> void:
 	var qui := p.global_position + n * p.raggio
 	_piastra.global_transform = Transform3D(Basis(n.cross(giu), n, giu), qui)
 	_piastra.visible = true
-	var corpo := Corpo.di(g) if g and Corpo.attivo else null
 	# ti chini lì: la faccia a due spanne dalla cosa
 	_qui_g = g.global_position if g else Vector3.ZERO
 	if g:
@@ -224,9 +223,6 @@ func _comincia(p: Punto) -> void:
 		var occhi := qui + da.normalized() * minf(0.62, da.length())
 		occhi.y = maxf(occhi.y, qui.y + 0.16)
 		RegiaCamera.scena(&"orecchio", Transform3D(Basis.looking_at(qui + Vector3.UP * (0.10 if su != &"grata" else 0.0) - occhi, Vector3.UP if su != &"grata" else -g.global_basis.z), occhi), 0.0, 0.40)
-	if corpo:
-		_dove = Transform3D(Corpo.base_mano(-giu, n), qui + n * 0.030 + giu * 0.125)
-		corpo.mano(Corpo.SINISTRA).vai(_dove, &"pinza", 0.22)
 	set_process(true)
 
 
@@ -256,8 +252,8 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	_volume = move_toward(_volume, 1.0, delta / 0.35)
-	_voce.volume_db = linear_to_db(maxf(_volume, 0.001)) + (0.0 if su in [&"agnello", &"muro"] else -4.0)
-	_seconda.volume_db = linear_to_db(maxf(_volume * 0.35, 0.001))
+	_voce.volume_db = linear_to_db(maxf(_volume, 0.001)) + (0.0 if su in [&"agnello", &"muro"] else -4.0) + Audio.alza(_voce.get_meta(&"nome", &""))
+	_seconda.volume_db = linear_to_db(maxf(_volume * 0.35, 0.001)) + Audio.alza(_seconda.get_meta(&"nome", &""))
 	if su == &"agnello" and not (p.get_meta(&"sala") as SalaAttesa).partito:
 		_voce.pitch_scale = lerpf(1.0, FRETTA, smoothstep(SECONDI_CAPITO, SECONDI_CAPITO + 1.6, _t))
 		_battito -= delta * _voce.pitch_scale
@@ -283,10 +279,6 @@ func smetti() -> void:
 	_seconda.stop()
 	_piastra.visible = false
 	RegiaCamera.lascia(&"orecchio", 0.35)
-	var g := _giocatore()
-	var corpo := Corpo.di(g) if g and Corpo.attivo else null
-	if corpo:
-		corpo.mano(Corpo.SINISTRA).lascia(0.35)
 
 
 ## (la zona scaricata o la ripartenza mentre ascolti: il mondo torna)

@@ -95,6 +95,8 @@ var _volte := {}
 var _dati := {}
 ## Un file che resta in caricamento più di così non tiene più il suo posto: gli altri vanno avanti.
 const POSTO_MS := 20000
+## Gli script delle scene si compilano prima, in un thread solo: vedi CompilaScript.
+var _compila := CompilaScript.new()
 
 
 static func _thread_del_pool() -> int:
@@ -114,21 +116,34 @@ func _quanti_dati() -> int:
 	return _dati.size()
 
 
-## Dà al thread le richieste in fila, finché ce ne stanno.
+## Dà al thread le richieste in fila che hanno già gli script compilati, finché ce ne stanno.
 func _manda_avanti() -> void:
-	while not _in_fila.is_empty() and _quanti_dati() < insieme:
-		var e: Array = _in_fila.pop_front()
+	var posti := insieme - _quanti_dati()
+	var k := 0
+	while k < _in_fila.size():
+		# (si chiede per tutti, anche a posti finiti: intanto gli script si compilano)
+		if not _compila.pronto(_in_fila[k][0]) or posti <= 0:
+			k += 1
+			continue
+		posti -= 1
+		var e: Array = _in_fila.pop_at(k)
 		for i in int(_volte[e[0]]):
 			ResourceLoader.load_threaded_request(e[0], e[1])
 		_volte.erase(e[0])
 		_dati[e[0]] = Time.get_ticks_msec()
 
 
+## Compila adesso, nel thread degli script, quello che serve a [param percorsi]: chi li chiederà uno per volta non aspetta ogni volta.
+func prepara_gli_script(percorsi: Array) -> void:
+	for p: String in percorsi:
+		_compila.pronto(p)
+
+
 func _chiedi_al_thread(percorso: String, tipo: String) -> Error:
 	if _volte.has(percorso):
 		_volte[percorso] += 1
 		return OK
-	if not _con_shader(percorso, tipo) or ResourceLoader.has_cached(percorso) \
+	if not (_con_shader(percorso, tipo) or percorso.get_extension() == "gd") or ResourceLoader.has_cached(percorso) \
 			or ResourceLoader.load_threaded_get_status(percorso) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		return ResourceLoader.load_threaded_request(percorso, tipo)
 	_volte[percorso] = 1
@@ -198,6 +213,7 @@ func ms_nel_fotogramma() -> float:
 func _process(_delta: float) -> void:
 	if not _in_fila.is_empty():
 		_manda_avanti()
+	_compila.avanti()
 	# l'ultimo caricamento nel thread è appena finito: da qui aspetta_caricamenti() conta 1 s e 30 fotogrammi
 	if _caricamenti_vivi and not caricamenti_in_corso():
 		_caricamenti_vivi = false
@@ -207,7 +223,7 @@ func _process(_delta: float) -> void:
 
 ## Vero se uno dei caricamenti chiesti con carica_in_thread() è ancora in corso nel thread.
 func caricamenti_in_corso() -> bool:
-	if not _in_fila.is_empty():
+	if not _in_fila.is_empty() or _compila.occupato():
 		return true
 	for percorso in _caricamenti:
 		if ResourceLoader.load_threaded_get_status(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -367,6 +383,7 @@ func esci(codice := 0) -> void:
 	# (quelli in fila non cominciano più)
 	_in_fila.clear()
 	_volte.clear()
+	_compila.smetti()
 	AvvioSicuro.all_uscita()
 	GameState.salva_contatori()
 	# (di netto non serve: il processo finisce lì, coi caricamenti dov'erano. Dal titolo, che carica la sala, si esce subito)
@@ -381,7 +398,7 @@ func esci(codice := 0) -> void:
 		var t1 := t0
 		var f := 0
 		while Time.get_ticks_msec() - t0 < ATTESA_MASSIMA * 1000.0:
-			var in_corso := false
+			var in_corso := _compila.occupato()
 			for percorso in _caricamenti:
 				var stato := ResourceLoader.load_threaded_get_status(percorso)
 				if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -581,6 +598,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _exit_tree() -> void:
 	# (anche le uscite che non passano da esci(), per esempio get_tree().quit() nelle prove)
 	AvvioSicuro.all_uscita()
+	_compila.chiudi()
 
 
 func _notification(what: int) -> void:

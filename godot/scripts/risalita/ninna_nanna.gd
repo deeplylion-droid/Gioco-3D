@@ -165,7 +165,6 @@ func _su_fermata(id: StringName, inizio: bool) -> void:
 	if casa.giostra:
 		casa.giostra.lucina_di = &"nanna"
 		casa.giostra.filo.ferma()
-	Lei.occupato(&"nanna", true)
 	_yaw = fiume.giocatore.yaw
 	_pitch = fiume.giocatore.pitch
 	var hud := fiume.giocatore.get_node_or_null(^"HUD") as Hud
@@ -241,7 +240,7 @@ func _physics_process(delta: float) -> void:
 
 func _sdraiati(p: Player) -> void:
 	_sdraiato = true
-	_lancia(true)
+	LanciaRiposta.metti(p, &"nanna")      # (se spruzzi torna su da sola, e sei sveglio)
 	if casa.giostra:
 		casa.giostra._verde_a(0.02, 1.5)
 	fiume.sdraia(0.45, 0.22, 1.7)
@@ -257,13 +256,6 @@ func _sdraiati(p: Player) -> void:
 		tw.tween_callback(func() -> void: _conto_sguardo = true)
 	else:
 		_conto_sguardo = true
-
-
-## Sdraiati la lancia sta appesa allo zaino, le mani libere; se spruzzi la riprendi (e sei sveglio).
-func _lancia(appesa: bool) -> void:
-	var c := Corpo.di(fiume.giocatore) if fiume.giocatore else null
-	if c:
-		c.lancia(Corpo.Lancia.APPESA if appesa else Corpo.Lancia.AUTO)
 
 
 ## La veglia: sale coi gradi al secondo dello sguardo (e con gli spruzzi), scende da sola.
@@ -319,7 +311,6 @@ func _prendi() -> void:
 	Audio.suona(&"tre_colpetti", fiume.ciambella(), 0.0, 0.92)
 	GameState.morti_totali += 1
 	GameState.salva_contatori()
-	Cerotti.aggiorna_tutti()
 	# ti rimette a posto: di nuovo sulla ciambella, all'ingresso della Galleria, senza ricaricare niente
 	_via_tutto()
 	fase = Fase.ATTESA
@@ -339,7 +330,7 @@ func _finisci() -> void:
 
 ## Tutto com'era prima di lei; con [param col_telo] l'asciugamano ti resta addosso.
 func _via_tutto(col_telo := false) -> void:
-	_lancia(false)
+	LanciaRiposta.togli(fiume.giocatore, &"nanna")
 	if casa.giostra and fiume.a_bordo():
 		casa.giostra._verde_a(0.08, 2.0)
 	acqua.calma_voluta = FiumeGiostra.CALMA_GALLERIA if fiume.a_bordo() else 0.0
@@ -362,7 +353,6 @@ func _via_tutto(col_telo := false) -> void:
 	_lembo = null
 	if not col_telo:
 		_forma(0.0, 0.0)
-	Lei.occupato(&"nanna", false)
 	if casa.giostra and casa.giostra.lucina_di == &"nanna":
 		casa.giostra.lucina_di = &""
 

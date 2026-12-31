@@ -1,12 +1,14 @@
 class_name DietroIlTelo
 extends Node3D
-## Dietro il telo, dopo: la lavagna luminosa ancora accesa con una teglia d'acqua rosa, e al muro, come in officina, ogni
+## Dietro il telo, dopo: la lavagna luminosa che muore, con sopra la teglia d'acqua, e al muro, come in officina, ogni
 ## cartone col suo contorno a pastello e il suo chiodo. Due contorni non hanno il chiodo: la treccia e il fiocco. Quello della medusa
-## non c'è: nessuno l'ha mai ritagliata.
+## non c'è: nessuno l'ha mai ritagliata. Niente rosa: lei se n'è appena andata.
 ## Sei paia di orme bagnate salgono la scala. Coordinate del teatro.
 
+const LUCE := 3.6
 var _luce: OmniLight3D
-var _teglia: ShaderMaterial
+var _acqua: StandardMaterial3D
+var _t := 0.0
 
 
 func costruisci() -> void:
@@ -46,36 +48,35 @@ func costruisci() -> void:
 	f.position = pan + Vector3(0, 0, 0.0165)
 	add_child(f)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "LuceLavagna"
 	add_child(g)
 	var a := MeshInstance3D.new()
-	a.name = "AcquaRosa"
+	a.name = "AcquaTeglia"
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(0.43, 0.33)
 	a.mesh = pm
 	var am := StandardMaterial3D.new()
-	am.albedo_color = Color(0.75, 0.10, 0.30)
+	am.resource_name = "lampada_lavagna"
+	am.albedo_color = Color(0.10, 0.07, 0.05)
 	am.roughness = 0.04
 	am.emission_enabled = true
-	am.emission = Color(1.0, 0.24, 0.48)
-	am.emission_energy_multiplier = 2.6
+	am.emission = Color(1.0, 0.74, 0.46)
+	am.emission_energy_multiplier = 1.6
+	_acqua = am
 	a.material_override = am
 	a.position = c + Vector3(0, 0.028, 0)
 	g.add_child(a)
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceTeglia"
-	_luce.light_color = Color(1.0, 0.34, 0.52)
-	_luce.light_energy = 5.0
-	_luce.omni_range = 9.5
-	_luce.omni_attenuation = 0.9
+	_luce.light_color = Color(1.0, 0.74, 0.46)
+	_luce.light_energy = LUCE
+	_luce.omni_range = 5.5
+	_luce.omni_attenuation = 1.4
 	_luce.shadow_enabled = false
 	_luce.position = c + Vector3(0.0, 0.45, 0.15)
 	_luce.set_meta(&"risveglio_ignora", true)
 	g.add_child(_luce)
 	_orme()
-	# un invito a guardare (mai un ordine): la teglia ancora accesa. I due contorni senza chiodo non li indica nessuno
-	var invito := InvitoSguardo.crea(&"telo_dietro", AABB(Vector3(-3.0, 0, TeatroOmbre.TELO_Z - 1.7), Vector3(6.0, 2.6, 1.5)), null, to_global(c))
-	add_child(invito)
 	accendi(false)
 
 
@@ -105,11 +106,8 @@ func _orme() -> void:
 		mi.multimesh = mm
 		var m := StandardMaterial3D.new()
 		m.albedo_texture = sx if lato == 0 else dx
-		# (è la sua acqua, quella della teglia: rosa, e un filo accesa. Dice da che parte si va)
-		m.albedo_color = Color(0.55, 0.10, 0.24, 0.9)
-		m.emission_enabled = true
-		m.emission = Color(1.0, 0.20, 0.42)
-		m.emission_energy_multiplier = 0.22
+		# (acqua e basta: si vede perché luccica sotto la lampada in cima. Dice da che parte si va)
+		m.albedo_color = Color(0.030, 0.034, 0.036, 0.92)
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.roughness = 0.05
 		m.metallic_specular = 0.9
@@ -118,6 +116,16 @@ func _orme() -> void:
 		add_child(mi)
 
 
-## Durante la regola è lei la luce lì dietro: la teglia si accende a sipario aperto.
+## Durante la regola è lei la luce lì dietro: la lavagna si vede a sipario aperto, agli ultimi giri della ventola.
 func accendi(si: bool) -> void:
-	(get_node(^"jilly_luci") as Node3D).visible = si
+	(get_node(^"LuceLavagna") as Node3D).visible = si
+	set_process(si)
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	var k := 0.80 + 0.12 * sin(_t * 13.0) + 0.08 * sin(_t * 29.0 + 1.0)
+	if sin(_t * 0.9) + sin(_t * 2.3 + 0.7) > 1.45:
+		k *= 0.35
+	_luce.light_energy = LUCE * k
+	_acqua.emission_energy_multiplier = 1.6 * k

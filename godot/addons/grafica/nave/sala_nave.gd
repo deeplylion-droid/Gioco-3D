@@ -3,6 +3,9 @@ extends Node3D
 ## La sala principale sulla nave: gli oblò danno sul mare, dalle otto lastre rotte della cupola scendono otto colonne di
 ## pioggia, e la zona dice a Nave quanta tempesta c'è (di più dopo il blackout). La crea LookSala con gli altri effetti.
 ##
+## Chi entra non trova niente di tutto questo (SalaDiPrima): nasce addormentata. Superata la vasca comincia a piovere, da niente a piena in
+## [constant PIOVE_IN] secondi, e i teli cominciano a pendere; il mare dietro gli oblò c'è dal blackout.
+##
 ## Per le altre squadre: SalaNave.arrivo(i) dove tocca terra adesso la colonna i (suono, schizzi), e
 ## SalaNave.sotto_pioggia(punto) quanto ci si è sotto, da 0 a 1 (lo zaino che tamburella, la pelle bagnata).
 
@@ -23,6 +26,7 @@ const OMBRA_S := 2.6
 const OMBRA_LAMPI := [0.42, 1.24, 2.05]
 const OMBRA_DA := -PI * 0.5 + 0.25
 const FORZA_AL_BUIO := 0.65
+const PIOVE_IN := 14.0
 
 const OBLO := preload("res://addons/grafica/nave/oblo_mare.gdshader")
 const PIOGGIA := preload("res://addons/grafica/nave/pioggia_buco.gdshader")
@@ -48,16 +52,11 @@ var _ombra: MeshInstance3D
 var _ombra_t := 0.0
 var _alto_t := 0.0             # -1: è già successo
 var _fermo_in := Vector3.ZERO
-var _fogli: Array[MeshInstance3D] = []
-var _chiusi := false
 var _fossa: LeiSbuca
 
 
 func _ready() -> void:
-	_oblo()
 	_colonne()
-	_teli()
-	_vive()
 	onda = OndaSala.new()
 	onda.sala = sala
 	add_child(onda)
@@ -68,10 +67,36 @@ func _ready() -> void:
 	add_child(zona)
 	GameState.luci_cambiate.connect(func(fase: GameState.Luci):
 		zona.cambia_forza(FORZA_AL_BUIO if fase == GameState.Luci.BLACKOUT else FORZA))
+	if SalaDiPrima.adesso() < SalaDiPrima.Tempo.PISCINA:
+		visible = false
+		process_mode = Node.PROCESS_MODE_DISABLED
+		SalaDiPrima.aspetta(self, SalaDiPrima.Tempo.PISCINA, _comincia.bind(false))
+	else:
+		_comincia(true)
+	SalaDiPrima.aspetta(self, SalaDiPrima.Tempo.BUIO, _oblo)
 	# Quanta parete asciutta c'è davvero sopra il pelo: la pozza ha il bordo un metro e mezzo più su.
 	for b in [["AcquaPozza", 0.2], ["AcquaVascaArrivo", 0.13]]:
 		for a in get_tree().root.find_children(b[0], "WaterBody", true, false):
 			(a as WaterBody).bordo_libero = b[1]
+
+
+## La nave si sveglia. [param subito]: piove già (si riparte da dopo).
+func _comincia(subito: bool) -> void:
+	visible = true
+	process_mode = Node.PROCESS_MODE_INHERIT
+	_teli()
+	_vive()
+	# Il soffitto e le pareti alte sono fogli a una faccia sola: la luce del lampo e della luna li attraversava da fuori, e la sala
+	# restava tagliata da una diagonale (collaudo del 24 dicembre). Fanno ombra dalle due facce: entra solo dalla cupola e dagli oblò.
+	for nome in ["sala_soffitto", "sala_pareti_alte"]:
+		var p := sala.find_child(nome, true, false) as MeshInstance3D if sala else null
+		if p:
+			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+	if subito:
+		return
+	zona.pioggia = 0.0
+	zona.controlla_subito()
+	create_tween().tween_method(func(q: float) -> void: zona.cambia_aria(q, zona.tinta, zona.aria_ferma), 0.0, 1.0, PIOVE_IN)
 
 
 ## Dove tocca terra adesso la colonna [param i].
@@ -145,13 +170,6 @@ func _oblo() -> void:
 	vetri.name = "VetriAppannati"
 	vetri.mat = m
 	add_child(vetri)
-	# Il soffitto e le pareti alte sono fogli a una faccia sola: la luce del lampo li attraversava da fuori, e la sala
-	# restava tagliata da una diagonale (collaudo del 24 dicembre). Finché c'è il lampo fanno ombra
-	# dalle due facce, ed entra solo dalla cupola e dagli oblò; la luna in calma resta quella tarata.
-	for nome in ["sala_soffitto", "sala_pareti_alte"]:
-		var p := sala.find_child(nome, true, false) as MeshInstance3D
-		if p:
-			_fogli.append(p)
 	# I muri hanno i fori veri: senza l'ombra dei vetri il lampo radente stampa i dischi sul pavimento.
 	o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -164,9 +182,6 @@ func _oblo() -> void:
 func ombra_sulla_cupola() -> bool:
 	if not Nave.attiva or _ombra:
 		return false
-	for b in get_tree().root.find_children("*", "BambolaAlleSpalle", true, false):
-		if int(b.get(&"stato")) != 0:   # BambolaAlleSpalle.FERMA: una cosa alla volta
-			return false
 	if not _tocca_a(&"ombra_cupola"):
 		return false
 	_ombra = _cosa_fuori()
@@ -335,6 +350,7 @@ func _vive() -> void:
 	var lampione := sala.find_child("luce_lampione", true, false) as SpotLight3D if sala else null
 	if lampione:
 		fascio = Fascio.metti(lampione, 5.0, 1.5, 0.07)
+		SalaDiPrima.nascondi([fascio], SalaDiPrima.Tempo.BUIO)
 
 
 ## I due teli con la mascotte, appesi coi cavi alla trave a 10,9 m: pendono coi cavi, il faretto e la sua luce.
@@ -421,12 +437,6 @@ func _process(delta: float) -> void:
 			_fossa = null
 	_guarda_in_alto(delta)
 	_muovi_ombra(delta)
-	# (con la regia della luce anche la luna entra solo dalla cupola: passando dal soffitto schiariva i muri ovest e sud)
-	var lampeggia: bool = Nave.lampo_adesso > 0.003 or RegiaLuce.attiva
-	if lampeggia != _chiusi:
-		_chiusi = lampeggia
-		for p in _fogli:
-			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if lampeggia else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	var piove := Nave.pioggia_dentro and Nave.pioggia > 0.0
 	_pioggia.visible = piove
 	_cerchi.visible = piove

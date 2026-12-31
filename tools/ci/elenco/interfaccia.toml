@@ -1,8 +1,4 @@
 [[test]]
-nome = "test_tubicino: Il pelo che s'inclina verso di lei (build di stupore, interfaccia 3): con la sua acqua nella tanica il liquido"
-file = "test_tubicino.gd"
-
-[[test]]
 nome = "test_camera_stagna: Il passaggio in cui l'acqua che cala è la barra di caricamento, con un disco da 1, 8 e 30 s"
 file = "test_camera_stagna.gd"
 
@@ -13,10 +9,6 @@ file = "test_inviti_a_parole.gd"
 [[test]]
 nome = "Inviti a parole nelle zone vere (ogni oggetto da usare scrive cosa fa, e c'è anche in inglese)"
 file = "test_inviti_zone.gd"
-
-[[test]]
-nome = "Le particelle pronte della sala (test_pool_sala)"
-file = "test_pool_sala.gd"
 
 [[test]]
 nome = "Chi arriva dalla 0.7 o dalla 0.8: schermo e comandi restano, resa e volumi tornano di serie"

@@ -39,8 +39,6 @@ func _zone() -> void:
 			[&"sala_pompe", AABB(Vector3(-4.2, -11.2, 25.7), Vector3(12.8, 8.0, 22.4))]]:
 		var b: AABB = z[1]
 		var zona := ZonaRegista.crea(z[0], b.get_center(), b.size)
-		if z[0] == &"sala":
-			zona.cartolina = true
 		add_child(zona)
 	GameState.luci_cambiate.connect(func(_f): _al_buio())
 	_al_buio()
@@ -92,8 +90,9 @@ func _interni() -> void:
 
 # --- Piscina e area bimbi (9, 10, 12, 15) ----------------------------------------------------------
 
+## Le luci sono ancora accese, e chi gioca ha già superato la vasca: prima, la sala è quella di sempre e non succede niente (SalaDiPrima).
 func _luce_normale() -> bool:
-	return GameState.luci == GameState.Luci.PRIMA_DEL_RISVEGLIO
+	return GameState.luci == GameState.Luci.PRIMA_DEL_RISVEGLIO and SalaDiPrima.adesso() >= SalaDiPrima.Tempo.PISCINA
 
 
 ## La sala appena entri è quella della 0.6.1: il pallone, la sigla, l'onda sulla cupola e il lampione che esita non ci sono più
@@ -239,6 +238,13 @@ func _colpi() -> void:
 		cam3.risveglio = ris
 		cam3.guarda = Vector3(-1.35, -9.05, 42.93)
 		add_child(cam3)
+	var giallo := sala.get_node_or_null(^"Gioco/EnigmaAcquari/AcquarioGiallo") as Node3D
+	if giallo:
+		var lente := ColpoLente.new()
+		lente.name = "Colpo9Lente"
+		lente.id = &"occhio_lente"
+		lente.acquario = giallo
+		add_child(lente)
 	var serranda := sala.get_node_or_null(^"Tecnici/Logica/SerrandaMagazzino") as PoweredDoor
 	if serranda:
 		var piedi := ColpoPiedi.new()

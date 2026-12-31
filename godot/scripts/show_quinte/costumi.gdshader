@@ -49,10 +49,12 @@ void vertex() {
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(w, 1.0)).xyz;
 }
 void fragment() {
-	vec3 a = mix(vec3(0.42, 0.02, 0.18), vec3(0.62, 0.20, 0.34), v_tinta);
-	if (v_tinta > 0.93) { a = vec3(0.60, 0.52, 0.40); }
+	// (stinti e fradici: vino scuro, plastica grigia, qualche nastro color osso. Il rosa pieno e' solo di lei)
+	vec3 a = mix(vec3(0.050, 0.010, 0.017), vec3(0.135, 0.060, 0.066), v_tinta);
+	if (v_tinta > 0.66) { a = vec3(0.085, 0.088, 0.086); }
+	if (v_tinta > 0.93) { a = vec3(0.21, 0.185, 0.14); }
 	a *= 0.75 + 0.35 * sin(v_uv.x * 3.14);
-	a *= mix(1.0, 0.55, smoothstep(0.55, 1.0, v_giu));
+	a *= mix(1.0, 0.35, smoothstep(0.40, 1.0, v_giu));
 	// la plastica e' piegata da anni: grinze lungo la caduta, trasversali dove stava la gruccia
 	// (ogni nastro ha le sue: quante, quanto larghe, quanto storte. Uguali per tutti sembravano una carta stampata)
 	float s1 = fract(v_suo * 7.31);

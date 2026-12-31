@@ -29,6 +29,8 @@ var _esito := Esito.new()
 func _initialize() -> void:
 	OS.add_logger(_esito)
 	root.tree_exiting.connect(func() -> void:
+		# (tools/ci/scatti.py: col renderer vero Godot a volte resta fermo da qui in poi, e lo termina lui)
+		printerr("SI CHIUDE")
 		if _esito.verde and _esito.caduti == 0:
 			printerr("PROVA FINITA: verde"))
 	var args := OS.get_cmdline_user_args()

@@ -353,8 +353,11 @@ func continua() -> void:
 	_avviato = true
 	for v in _voci:
 		v.disabled = true
+	var sala := PrecaricaSala.comincia(get_tree()) if String(GameState.salvataggio().get("scene", "")) == PrecaricaSala.SCENA_SALA else null
 	_audio(&"ferma_musica", [0.9])
 	await Dissolvenza.di(get_tree()).scurisci(0.6)
+	if is_instance_valid(sala):
+		await sala.aspetta_le_prime()
 	if not GameState.continue_from_disk():
 		# (il salvataggio si è guastato nel frattempo: si resta nel titolo)
 		_avviato = false
@@ -401,8 +404,11 @@ func _parti_prova(id: String) -> void:
 	_avviato = true
 	for v in _voci:
 		v.disabled = true
+	var sala := PrecaricaSala.comincia(get_tree())
 	_audio(&"ferma_musica", [0.9])
 	await Dissolvenza.di(get_tree()).scurisci(0.6)
+	if is_instance_valid(sala):
+		await sala.aspetta_le_prime()
 	if not MenuProva.parti(get_tree(), id):
 		# (il file non c'è: si resta nel titolo)
 		_avviato = false
@@ -420,6 +426,11 @@ func _audio(metodo: StringName, argomenti := []) -> void:
 
 
 func _apri(scena: String, controllo: NodePath, voce: Button) -> void:
+	# (se la sta leggendo un thread si aspetta a fotogrammi: con load() ci si può fermare per sempre)
+	while Game.stato_thread(scena) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	if _avviato or is_instance_valid(_sottomenu):
 		return
 	_sottomenu = load(scena).instantiate()

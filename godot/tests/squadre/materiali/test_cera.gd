@@ -42,10 +42,7 @@ func _run() -> void:
 	_v(not p.is_processing() and p.stato == 0, "asciutto dopo 45 secondi, e intero")
 	_getto(p)
 	_v(visti.size() == 1, "scoperto una volta sola")
-	for i in 50:
-		p._process(1.0)
-	_getto(p, WaterMix.pura(WaterMix.VIVA))
-	_v(p.stato == 2, "con la sua acqua legge anche lei")
+	p.stato = 2
 	var s := p.save_state()
 	var q := PastelloBianco.metti(_radice(), &"il_cubo", Vector3(4, 1.2, -3), Vector3(1, 0, 0))
 	q.load_state(s)

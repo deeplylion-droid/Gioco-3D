@@ -137,11 +137,11 @@ func _giro(i: int) -> float:
 static var _tinte := {}
 
 
-## Quattro tinte di tutù, tutte bagnate e stinte.
+## Quattro tinte di tutù, tutte fradice e stinte (il rosa pieno è solo di lei).
 static func _tinta(i: int, base: Material) -> Material:
 	var k := (i * 7 + i / 3) % 4
 	if not _tinte.has(k):
 		var m := base.duplicate() as BaseMaterial3D
-		m.albedo_color = [Color(0.95, 0.55, 0.68), Color(0.62, 0.22, 0.42), Color(0.80, 0.74, 0.62), Color(0.46, 0.44, 0.66)][k]
+		m.albedo_color = [Color(0.46, 0.33, 0.34), Color(0.33, 0.16, 0.19), Color(0.50, 0.47, 0.40), Color(0.27, 0.29, 0.34)][k]
 		_tinte[k] = m
 	return _tinte[k]

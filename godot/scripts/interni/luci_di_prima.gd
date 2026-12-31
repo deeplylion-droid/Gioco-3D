@@ -10,12 +10,16 @@ const ROSSA := preload("res://addons/grafica/luce_emergenza.gd")
 const COLORE := Color(1.0, 0.05, 0.03)
 const ENERGIA := 2.8
 const PORTATA := 4.2
-## [dove sta la luce, fa ombra, pulsa piano], nell'ordine della 0.6.1 (01-08). Dove allora c'era il muro nudo adesso passano un tubo o la
-## canala dei cavi: lì la luce sta venti centimetri più in basso, davanti alla lampada, se no ci finiva dentro.
+## [dove sta la luce, fa ombra, pulsa piano, e dopo i lampi: quanto resta della sua energia, fin dove arriva], nell'ordine della 0.6.1
+## (01-08). Dove allora c'era il muro nudo adesso passano un tubo o la canala dei cavi: lì la luce sta venti centimetri più in basso, davanti
+## alla lampada, se no ci finiva dentro.
+## Nei tre lampi sono piene, come allora. Quando la luce resta accesa si raccolgono attorno alle lampade: la carta da parati e il ferro rosso
+## prendono molta più luce della lamiera di allora, e lui deve restare una sagoma contro il viola.
 const LAMPADE := [
-	[Vector3(3.0, 2.05, -0.30), true, false], [Vector3(10.8, 2.11, -2.32), false, false], [Vector3(19.2, 2.11, -2.32), true, false],
-	[Vector3(17.5, 2.45, -0.35), false, true], [Vector3(21.779, 2.60, -1.30), true, false], [Vector3(0.35, 2.45, -1.30), false, false],
-	[Vector3(7.5, 2.05, -0.30), true, false], [Vector3(17.5, 2.11, -2.32), false, true],
+	[Vector3(3.0, 2.05, -0.30), true, false, 0.4, 3.0], [Vector3(10.8, 2.11, -2.32), false, false, 0.25, 2.4],
+	[Vector3(19.2, 2.11, -2.32), true, false, 0.35, 2.2], [Vector3(17.5, 2.45, -0.35), false, true, 0.22, 2.0],
+	[Vector3(21.779, 2.60, -1.30), true, false, 0.6, 3.0], [Vector3(0.35, 2.45, -1.30), false, false, 0.6, 3.0],
+	[Vector3(7.5, 2.05, -0.30), true, false, 0.25, 2.4], [Vector3(17.5, 2.11, -2.32), false, true, 0.22, 2.0],
 ]
 ## I due corpi lampada che si vedono dalla faccia di chi è a terra (03 e 08), sul muro di carta, sotto il tubo: la x, e quale lampada è.
 const CORPI := {17.5: 7, 19.2: 2}
@@ -23,11 +27,15 @@ const CORPO_Y := 2.11
 const MURO := -2.590
 ## Quanto dura il passaggio dal rosso alla luce del corridoio (s).
 const PASSAGGIO := 3.5
+## La nebbia di sempre degli interni (ambiente_interni.tres): quella della scena all'inizio è quindici volte più densa.
+const NEBBIA := 0.02
 
+var atmosfera: AtmosferaSqualo     # quanta nebbia della scena c'è ancora (RisveglioSqualo)
 var _interni: Node3D
 var _rosse: Array[Node3D] = []
 var _vetri: Array = []       # [il materiale del vetro, la sua emissione da acceso]
 var _spente: Array = []      # le lampade del corridoio nuovo: [nodo, era visibile]
+var _fasci: Array = []       # le loro luci: [luce, quanto accende la nebbia di suo]
 var _porta: Light3D
 var _porta_piena := 0.0
 var _neon: Array = []        # [il neon, le sue energie, le sue emissioni, la sua modalità]
@@ -35,6 +43,7 @@ var _aria: Node3D
 var _fumo: ShaderMaterial    # la nebbia a terra, e quanto è densa di suo
 var _denso := 0.0
 var _livello := 1.0
+var _raccolte := false
 var _t := -1.0               # da quanto è cominciato il passaggio; -1: non è cominciato
 
 
@@ -95,14 +104,21 @@ func accendi() -> void:
 		if n is Neon:
 			_neon.append([n, (n.get(&"_energie") as Array).duplicate(), (n.get(&"_emissioni") as Array).duplicate(), int(n.get(&"modalita"))])
 			n.set(&"modalita", Neon.Modalita.SPENTO)
+			# (se stava sfarfallando finirebbe prima la raffica, coi lampi già cominciati)
+			n.set(&"_raffica", 0.0)
+			n.call(&"_applica", 0.0)
 		else:
 			_spente.append([n, (n as Node3D).visible])
 			n.set(&"fattore", 0.0)
 			(n as Node3D).visible = false
+			for l in [n] + n.find_children("*", "Light3D", true, false):
+				if l is Light3D:
+					_fasci.append([l, (l as Light3D).light_volumetric_fog_energy])
 	_porta = _interni.find_child("LuceDallaPorta", true, false) as Light3D
 	if _porta:
 		_porta_piena = _porta.light_energy
 		_porta.visible = false
+		_fasci.append([_porta, _porta.light_volumetric_fog_energy])
 	_aria = _interni.find_child("AriaCorridoio", true, false) as Node3D
 	if _aria:
 		_aria.visible = false
@@ -125,9 +141,17 @@ func _del_corridoio(n: Node3D) -> bool:
 	return q.z > -2.7 and q.z < 0.5 and q.x > -0.3 and q.x < 22.5
 
 
-## Quanto è accesa adesso la luce della scena (0-1: il buio e i lampi, RisveglioSqualo.luce_al).
-func imposta(livello: float) -> void:
+## Quanto è accesa adesso la luce della scena (0-1: il buio e i lampi, RisveglioSqualo.luce_al), e se i lampi sono finiti.
+func imposta(livello: float, raccolte := false) -> void:
 	_livello = livello
+	if raccolte != _raccolte:
+		_raccolte = raccolte
+		for i in _rosse.size():
+			var l: Array = LAMPADE[i]
+			_rosse[i].set(&"energia", ENERGIA * (float(l[3]) if raccolte else 1.0))
+			for o in _rosse[i].find_children("*", "OmniLight3D", false, false):
+				(o as OmniLight3D).omni_range = float(l[4]) if raccolte else PORTATA
+				(o as OmniLight3D).omni_attenuation = 2.0 if raccolte else 1.8
 	_aggiorna()
 
 
@@ -156,10 +180,15 @@ func in_passaggio() -> bool:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _t >= PASSAGGIO:
+	if _t >= PASSAGGIO and _densa() <= 0.0:
 		basta()
 	else:
 		_aggiorna()
+
+
+## Quanto è densa ancora la nebbia della scena.
+func _densa() -> float:
+	return (atmosfera.nebbia.material as FogMaterial).density if is_instance_valid(atmosfera) and atmosfera.nebbia.visible else 0.0
 
 
 func _aggiorna() -> void:
@@ -169,6 +198,7 @@ func _aggiorna() -> void:
 	for r in _rosse:
 		if is_instance_valid(r):
 			r.set(&"fattore", rosso)
+			r.visible = k < 1.0
 	for v in _vetri:
 		(v[0] as BaseMaterial3D).emission_energy_multiplier = float(v[1]) * rosso
 	if _t < 0.0:
@@ -178,6 +208,12 @@ func _aggiorna() -> void:
 			s[0].set(&"fattore", k)
 	if is_instance_valid(_porta):
 		_porta.light_energy = _porta_piena * k
+	# (nella nebbia della scena, finché non si dirada, il fascio dell'oblò sarebbe una nuvola accesa proprio dove lui è sparito: accende la
+	# nebbia quanto la accende di solito)
+	var aria := k * NEBBIA / (NEBBIA + _densa())
+	for f in _fasci:
+		if is_instance_valid(f[0]):
+			(f[0] as Light3D).light_volumetric_fog_energy = float(f[1]) * aria
 	if _fumo and _denso > 0.0:
 		_fumo.set_shader_parameter(&"densita", _denso * k)
 	_neon_a(k)
@@ -199,6 +235,7 @@ func basta() -> void:
 	set_process(false)
 	_t = -1.0
 	_livello = 1.0
+	_raccolte = false
 	for r in _rosse:
 		if is_instance_valid(r):
 			r.queue_free()
@@ -210,6 +247,10 @@ func basta() -> void:
 			(s[0] as Node3D).visible = s[1]
 			s[0].set(&"fattore", 1.0)
 	_spente.clear()
+	for f in _fasci:
+		if is_instance_valid(f[0]):
+			(f[0] as Light3D).light_volumetric_fog_energy = f[1]
+	_fasci.clear()
 	if is_instance_valid(_porta):
 		_porta.visible = true
 		_porta.light_energy = _porta_piena

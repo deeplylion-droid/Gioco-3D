@@ -371,7 +371,7 @@ func _prepara_il_giro(p: Player) -> void:
 	_angolo = da
 	_sosta = 0.0
 	faro.riconosce = false
-	faro.lanterna_scoperta = SensoDiLei.segno(&"luce") > 0.2
+	faro.lanterna_scoperta = false
 	faro.mira = _mira(o)
 
 

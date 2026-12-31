@@ -164,6 +164,23 @@ func _rulliera() -> void:
 			var y: float = q.y - 0.02
 			_box("Gamba", Vector3(0.04, y - F, 0.03), Vector3(q.x, (y + F) * 0.5, q.z + s * (LARGA * 0.5 + 0.025)), ferro, corpo)
 		_box("Traversa", Vector3(0.03, 0.03, LARGA + 0.03), Vector3(q.x, F + 0.25, q.z), ferro)
+	# sotto, i pacchi che nessuno ha più messo sui rulli: fra le gambe non ci si infila, nemmeno accovacciati
+	var cartone := Superfici.materiale("cartone", DepositoPremi.ZONA, {"tinta": Color(0.25, 0.19, 0.14)})
+	for q: Array in [[Vector3(0.62, 0.40, 0.38), -41.60, 0.0, 2.0], [Vector3(0.50, 0.32, 0.34), -41.63, 0.40, -5.0],
+			[Vector3(0.70, 0.42, 0.38), -40.45, 0.0, -2.0], [Vector3(0.44, 0.30, 0.32), -40.53, 0.42, 6.0]]:
+		var m: Vector3 = q[0]
+		_box("Pacco", m, Vector3(q[1], F + float(q[2]) + m.y * 0.5, ALTO_R.z), cartone, null, self, Vector3(0, deg_to_rad(q[3]), 0))
+	var sotto := StaticBody3D.new()
+	sotto.name = "SottoLaRulliera"
+	sotto.collision_layer = Layers.BARRIERS      # (ferma chi cammina; il getto e gli sguardi passano)
+	sotto.collision_mask = 0
+	add_child(sotto)
+	var fs := CollisionShape3D.new()
+	var bs2 := BoxShape3D.new()
+	bs2.size = Vector3(BASSO_R.x + 42.05, 0.9, LARGA + 0.08)
+	fs.shape = bs2
+	fs.position = Vector3((BASSO_R.x - 42.05) * 0.5, F + 0.45, ALTO_R.z)
+	sotto.add_child(fs)
 	# il fermo in fondo
 	_box("Battuta", Vector3(0.02, 0.10, LARGA), BASSO_R + Vector3(0.0, 0.06, 0), rosso, corpo)
 	# la gabbia: sbarre dal pavimento a 2,3 m attorno alla testa della rulliera, col varco da cui esce la cassetta
@@ -209,6 +226,7 @@ func _rulliera() -> void:
 	# il fermo sotto la cassetta, e la paletta a strisce che lo alza: un braccio nel muro sopra la gabbia
 	_fermo = _box("Fermo", Vector3(0.02, 0.13, LARGA - 0.04), Vector3.ZERO, rosso)
 	paletta = WaterHitbox.new()
+	paletta.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	paletta.name = "Paletta"
 	paletta.classe = WaterHitbox.Classe.TOCCO
 	add_child(paletta)
@@ -310,7 +328,7 @@ var _piene := {}               # nome della luce -> quanto è forte accesa
 
 func _forza(k: float) -> void:
 	for nome in [&"a", &"b"]:
-		ghirlanda.fisso(nome, k)
+		ghirlanda.fisso(nome, k * SalaPremi.LUCINA)
 	var s := get_parent()
 	for nome in ["LuceCovo", "LuceBuco", "LamaDalBuco", "LuceCassa"]:
 		var l := s.get_node_or_null(NodePath(nome)) as Light3D
@@ -325,11 +343,11 @@ func _ghirlanda() -> void:
 	ghirlanda.name = "Ghirlanda"
 	add_child(ghirlanda)
 	var y := F + 2.75
-	ghirlanda.aggiungi_filo(&"a", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(MURO + 0.05, y + 0.1, 27.2), 2.9], [Vector3(MURO + 0.05, y, 30.0), 5.7]], 0.12)
-	ghirlanda.aggiungi_filo(&"b", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(-36.96, y + 0.15, 27.6), 7.06]], 0.45)
+	ghirlanda.aggiungi_filo(&"a", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(MURO + 0.05, y + 0.1, 27.2), 2.9], [Vector3(MURO + 0.05, y, 30.0), 5.7]], 0.12, 0.5)
+	ghirlanda.aggiungi_filo(&"b", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(-36.96, y + 0.15, 27.6), 7.06]], 0.45, 0.5)
 	ghirlanda.chiudi()
 	for nome in [&"a", &"b"]:
-		ghirlanda.fisso(nome, 1.0)
+		ghirlanda.fisso(nome, SalaPremi.LUCINA)
 	# gli occhielli nei muri
 	var o := BoxMesh.new()
 	o.size = Vector3(0.06, 0.012, 0.012)
@@ -390,6 +408,7 @@ func _per_terra() -> void:
 		add_child(c, true)
 		c.rotation_degrees.y = q[1]
 		c.position = q[0] - Vector3.UP * 0.012
+		c.scale.y = 0.86      # (fradicie, si sono schiacciate)
 		for x: MeshInstance3D in c.find_children("*", "MeshInstance3D", true, false):
 			x.material_override = lana
 
@@ -423,7 +442,7 @@ func _scatole() -> void:
 	var x0 := -41.6
 	var y := F + 0.52
 	var z := DepositoPremi.Z1 - 0.16
-	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
+	var legno := DepositoPremi.pelle("legno_panca")
 	var corpo := StaticBody3D.new()
 	corpo.name = "ScaffaleScatole"
 	add_child(corpo)

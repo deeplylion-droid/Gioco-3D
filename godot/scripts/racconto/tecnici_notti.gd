@@ -5,6 +5,8 @@ extends Node3D
 const LARGO := 15.0
 const ALTO := 1.3
 
+var _taglio: SpotLight3D
+
 
 func _ready() -> void:
 	var camera := get_parent().get_node_or_null(^"Ambienti/CameraOnde") as Node3D
@@ -21,8 +23,10 @@ func _ready() -> void:
 	m.set_meta(&"posa_voluta", "tacche graffiate nel muro")
 	var l := SpotLight3D.new()
 	l.name = "LuceDiTaglio"
-	l.light_color = Color(1.0, 0.84, 0.62)
-	l.light_energy = 10.0
+	# (fredda e bassa: a 10, calda, era lei a riempire di luce e di nebbia tutta la camera, prima e dopo il blackout)
+	l.light_color = LuciBuio.FREDDO
+	l.light_energy = 0.45
+	l.light_volumetric_fog_energy = 0.2
 	l.spot_range = 17.0
 	l.spot_angle = 26.0
 	l.spot_attenuation = 0.35
@@ -32,3 +36,12 @@ func _ready() -> void:
 	l.position = Vector3(17.2, 1.55, 1.15)
 	l.rotation = Vector3(-0.055, PI / 2.0 + 0.115, 0.0)
 	qui.add_child(l)
+	_taglio = l
+	_su_luci(GameState.luci)
+	GameState.luci_cambiate.connect(_su_luci)
+
+
+## Al blackout la luce di taglio muore con le altre: restano le rosse. (I tecnici si liberano un nodo per volta: può non esserci già più.)
+func _su_luci(fase: int) -> void:
+	if is_instance_valid(_taglio):
+		_taglio.visible = fase != GameState.Luci.BLACKOUT

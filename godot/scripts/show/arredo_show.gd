@@ -29,14 +29,18 @@ func costruisci() -> void:
 		f.call()
 		if a_pezzi and is_inside_tree():
 			await get_tree().process_frame
+	# (il piano del castello resta da solo: ci sta in piedi il bambino della manovella)
+	PezziVasca.unisci(self, ["TondoCastello", "Corrimano", "Montante", "Montante_scaletta", "Pomo_scaletta",
+			"Fissaggio_scaletta", "Piolo", "AstaFondale", "TiranteFondale", "AstaQuinta", "TiranteQuinta", "Cinghia"])
 
 
 func _sedili() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var plastica := StandardMaterial3D.new()
-	plastica.albedo_color = Color(0.60, 0.16, 0.13)
-	plastica.roughness = 0.42
+	# (rossi da stadio, dopo dieci anni d'acqua: il colore è rimasto in fondo)
+	plastica.albedo_color = Color(0.34, 0.085, 0.07)
+	plastica.roughness = 0.30
 	# un sedile a guscio anni '90: seduta, schienale curvo, piantana
 	var fette := 8
 	var prof: Array[Vector2] = [Vector2(-0.24, 0.02), Vector2(-0.10, -0.012), Vector2(0.08, -0.018), Vector2(0.18, 0.02), Vector2(0.225, 0.12), Vector2(0.25, 0.30), Vector2(0.285, 0.42)]
@@ -155,16 +159,17 @@ func _quinte() -> void:
 	v.albedo_texture = load("res://assets/show/velluto_col.jpg")
 	v.normal_enabled = true
 	v.normal_texture = load("res://assets/show/velluto_nrm.jpg")
-	v.albedo_color = Color(0.62, 0.07, 0.10)
+	# (dieci anni d'acqua: il rosso è rimasto nelle pieghe)
+	v.albedo_color = Color(0.36, 0.055, 0.07)
 	v.uv1_scale = Vector3(1.2, 3.5, 1)
 	v.roughness = 0.85
 	v.rim_enabled = true
-	v.rim = 0.35
+	v.rim = 0.12
 	v.rim_tint = 0.8
 	v.cull_mode = BaseMaterial3D.CULL_DISABLED
 	for lato: float in [-1.0, 1.0]:
 		for k in 2:
-			var q := _telo(2.3 - k * 0.3, 6.85, 0.17, 16.0, v)
+			var q := _telo(2.3 - k * 0.3, 6.85, 0.17, 16.0, v, 0.75, 1.3 + lato + k * 0.37)
 			q.name = "Quinta"
 			q.position = Vector3(lato * (7.85 + k * 1.0), StrutturaShow.PALCO + 0.02 + 3.425, -14.6 - k * 2.6)
 			add_child(q, true)
@@ -174,7 +179,7 @@ func _quinte() -> void:
 				var su := q.position + Vector3(k2, 3.42, 0)
 				PezziVasca.tra(self, su, Vector3(su.x, StrutturaShow.ALTO, su.z), 0.012, _ferro, "TiranteQuinta")
 	# la mantovana in alto
-	var m := _telo(18.0, 1.3, 0.13, 40.0, v)
+	var m := _telo(18.0, 1.3, 0.13, 40.0, v, 0.30, 2.1)
 	m.name = "Mantovana"
 	m.position = Vector3(0, 7.2 - 0.63, -13.95)
 	add_child(m)
@@ -184,7 +189,7 @@ func _quinte() -> void:
 func _segnapasso() -> void:
 	var bm := BoxMesh.new()
 	bm.size = Vector3(1.30, 0.012, 0.025)
-	bm.material = Graybox.lamp_material(Color(1.0, 0.60, 0.26), 1.1)
+	bm.material = Graybox.lamp_material(Color(1.0, 0.60, 0.26), 0.35)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = bm
@@ -252,8 +257,8 @@ func _pareti() -> void:
 	sm.radial_segments = 8
 	sm.rings = 4
 	for viva: bool in [true, false]:
-		# (una su quattro è bruciata)
-		var suoi := posti.filter(func(t: Transform3D): return (posti.find(t) % 4 != 2) == viva)
+		# (una su quattro è ancora viva: le altre restano appese)
+		var suoi := posti.filter(func(t: Transform3D): return (posti.find(t) % 4 == 2) == viva)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = sm
@@ -314,8 +319,9 @@ func sipario_porta() -> StaticBody3D:
 	return c
 
 
-## Un telo largo e alto così, con [param pieghe] pieghe profonde [param fondo] m, centrato nell'origine, che guarda +Z.
-func _telo(largo: float, alto: float, fondo: float, pieghe: float, mat: Material) -> MeshInstance3D:
+## Un telo largo e alto così, con [param pieghe] pieghe profonde [param fondo] m, centrato nell'origine, che guarda +Z. Con [param strappi] (m)
+## l'orlo di sotto è mangiato fin lì, e ogni tanto uno squarcio sale fra due pieghe; [param seme] li sposta.
+func _telo(largo: float, alto: float, fondo: float, pieghe: float, mat: Material, strappi := 0.0, seme := 0.0) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var nx := maxi(int(pieghe * 6.0), 30)
@@ -332,9 +338,15 @@ func _telo(largo: float, alto: float, fondo: float, pieghe: float, mat: Material
 			st.set_normal(Vector3(-dx, 0.0, 1.0).normalized())
 			st.set_tangent(Plane(1, 0, 0, 1))
 			st.set_uv(Vector2(u, v))
-			st.add_vertex(Vector3((u - 0.5) * largo, (0.5 - v) * alto, z.call(u, v)))
+			var su := 0.0
+			if i == ny and strappi > 0.0:
+				su = strappi * pow(clampf(0.5 + 0.34 * sin(k * 0.61 + seme * 5.0) + 0.26 * sin(k * 1.73 + seme * 11.0), 0.0, 1.0), 2.4)
+			st.add_vertex(Vector3((u - 0.5) * largo, (0.5 - v) * alto + su, z.call(u, v)))
 	for i in ny:
 		for k in nx:
+			# (lo squarcio: una fessura fra due pieghe, da metà telo in giù)
+			if strappi > 0.0 and i >= 3 + int(absf(sin(seme * 7.0)) * 2.9) and k % 41 == 17 + int(seme * 3.0) % 9:
+				continue
 			var a := i * (nx + 1) + k
 			for j in [a, a + 1, a + nx + 2, a, a + nx + 2, a + nx + 1]:
 				st.add_index(j)
@@ -399,31 +411,30 @@ func _ringhiere() -> void:
 			t.rotation_degrees.z = 90
 
 
-## Le due scalette d'acciaio per risalire: dietro l'isola (dal lato del palco) e sul bordo.
+## Le due scalette d'acciaio per risalire, dal fondo: sul fianco est dell'isola e sul bordo.
 func _scalette() -> void:
 	var inox := StandardMaterial3D.new()
 	inox.albedo_color = Color(0.72, 0.74, 0.76)
 	inox.metallic = 0.9
 	inox.roughness = 0.25
-	var i := ReteShow.SCALETTA_ISOLA
-	var b := ReteShow.SCALETTA_BORDO
 	# [base (a filo della parete), verso l'acqua, quota in cima]
-	for q: Array in [[Vector3(i.x, 0, -2.0), Vector3(0, 0, -1), -0.13, Vector3(i.x, 0, -1.60)], [Vector3(b.x, 0, 13.0), Vector3(0, 0, -1), 0.0, Vector3(b.x, 0, 13.35)]]:
+	for q: Array in [[ReteShow.SCALETTA_ISOLA, Vector3.RIGHT, -0.13], [ReteShow.SCALETTA_BORDO, Vector3.FORWARD, 0.0]]:
 		var base: Vector3 = q[0]
 		var fuori: Vector3 = q[1]
 		var cima: float = q[2]
-		for s: float in [-0.24, 0.24]:
-			var x := Vector3(s, 0, 0)
-			var giu := base + fuori * 0.10 + x + Vector3.UP * -1.7
+		var lato := fuori.cross(Vector3.UP) * 0.24
+		for s: float in [-1.0, 1.0]:
+			var x := lato * s
+			var giu := base + fuori * 0.10 + x + Vector3.UP * (StrutturaShow.FONDO + 0.05)
 			# (il montante finisce sopra l'acqua, col pomo: niente maniglioni piegati sul bordo, dove si cammina)
 			var su := base + fuori * 0.10 + x + Vector3.UP * (cima + 0.62)
 			PezziVasca.tra(self, giu, su, 0.02, inox, "Montante_scaletta")
 			PezziVasca.sfera(self, 0.032, su, inox, "Pomo_scaletta")
 			PezziVasca.tra(self, base + fuori * 0.10 + x + Vector3.UP * (cima - 0.10), base + x + Vector3.UP * (cima - 0.10) - fuori * 0.03, 0.016, inox, "Fissaggio_scaletta")
 			PezziVasca.tra(self, giu, giu - fuori * 0.13, 0.016, inox, "Fissaggio_scaletta")
-		for k in 5:
+		for k in int((cima - StrutturaShow.FONDO - 0.2) / 0.32):
 			var y := cima - 0.18 - 0.32 * k
-			PezziVasca.tra(self, base + fuori * 0.10 + Vector3(-0.24, y, 0), base + fuori * 0.10 + Vector3(0.24, y, 0), 0.016, inox, "Piolo")
+			PezziVasca.tra(self, base + fuori * 0.10 - lato + Vector3.UP * y, base + fuori * 0.10 + lato + Vector3.UP * y, 0.016, inox, "Piolo")
 
 
 func _vetri() -> void:
@@ -449,6 +460,7 @@ func _vetri() -> void:
 			var b := PezziVasca.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
 			Strati.metti(a, WaterBody.POOL_INTERIOR_LAYER)
 			Strati.metti(b, WaterBody.POOL_INTERIOR_LAYER)
+	PezziVasca.unisci(c, ["Cornice"])
 
 
 ## Sul fondo della vasca, davanti alle finestre: una trentina di altoparlanti presi a tutta la nave, in tondo e in fila per
@@ -501,5 +513,6 @@ func _nido() -> void:
 	l.light_color = Color(1.0, 0.62, 0.32)
 	l.light_energy = 1.1
 	l.omni_range = 5.0
+	l.set_meta(&"risveglio_ignora", true)
 	add_child(l)
 	nido.append(l)

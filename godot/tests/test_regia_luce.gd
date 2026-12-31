@@ -39,13 +39,12 @@ func _run() -> void:
 	cam.position = Vector3(0, 1, 50)
 	await _aspetta(0.2)
 	var prima := _ambiente(env)
-	mondo.add_child(ZonaLuce.nuova(&"interni", AABB(Vector3(-5, 0, -5), Vector3(10, 4, 10))))
 	cam.position = Vector3(0, 1, 0)
 	await _aspetta(1.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	await _aspetta(1.0)
 	_ok("nessuno riscrive l'ambiente: né entrando in una zona né al blackout", _ambiente(env) == prima)
-	_ok("l'esposizione è quella del file", is_equal_approx(env.tonemap_exposure, 1.0) and env.ambient_light_source == Environment.AMBIENT_SOURCE_COLOR)
+	_ok("l'esposizione è quella del file", is_equal_approx(env.tonemap_exposure, 1.4) and env.ambient_light_source == Environment.AMBIENT_SOURCE_COLOR)
 	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	var lut := env.adjustment_color_correction as ImageTexture3D
 	_ok("la LUT di serie è «Notte fredda», 32 per lato, a 8 bit", Grafica.GRADING[int(Grafica.valore("color_grading"))] == "Notte fredda"

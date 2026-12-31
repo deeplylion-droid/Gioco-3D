@@ -180,6 +180,49 @@ def guarda_memoria(fine, picchi):
         picchi["swap"] = max(picchi["swap"], m["SwapTotal"] - m["SwapFree"])
 
 
+FERMO_IN_CHIUSURA = "FERMO MENTRE SI CHIUDE"
+
+
+def aspetta(p, unita, registro, limite, renderer_vero):
+    """Aspetta la fine del test e ne dà il codice d'uscita. Col renderer vero Godot a volte resta fermo mentre si chiude, a prova finita e
+    tutta verde («PROVA FINITA: verde», tests/run.gd): il 31 dicembre un test ha aspettato così 34 minuti ed è uscito rosso. Dopo un
+    minuto lo si ferma e vale il risultato; nel registro resta dove erano fermi i thread. Nel gioco non succede: Game.esci() chiude da sé."""
+    inizio, finita = time.monotonic(), 0.0
+    while True:
+        try:
+            return p.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            if time.monotonic() - inizio > limite:
+                raise
+        if not renderer_vero:
+            continue
+        with open(registro, "rb") as f:
+            f.seek(max(os.path.getsize(registro) - 4000, 0))
+            if b"PROVA FINITA: verde" not in f.read():
+                continue
+        finita = finita or time.monotonic()
+        if time.monotonic() - finita < 60:
+            continue
+        with open(registro, "a", encoding="utf-8") as f:
+            f.write(f"\n{FERMO_IN_CHIUSURA}\n" + "\n".join(thread_di_godot()) + "\n")
+        ferma(p, unita)
+        p.wait()
+        return 0
+
+
+def thread_di_godot():
+    """Nome, stato e punto d'attesa nel kernel di ogni thread dei processi di Godot."""
+    fuori = []
+    for d in glob.glob("/proc/[0-9]*/task/[0-9]*"):
+        try:
+            if "godot" in open(d + "/../../comm").read().lower():
+                stato = open(d + "/stat").read().rsplit(")", 1)[1].split()[0]
+                fuori.append("  %s %s %s" % (open(d + "/comm").read().strip(), stato, open(d + "/wchan").read().strip()))
+        except OSError:
+            pass
+    return fuori
+
+
 MEMORIA_ROVINATA = r"corrupted size vs\. prev_size|double free or corruption|corrupted double-linked list|malloc\(\): |free\(\): "
 
 
@@ -225,7 +268,7 @@ def esegui_uno(t):
             # (se fermano questo script, si ferma anche il test: se no resta a occupare la macchina)
             signal.signal(signal.SIGTERM, lambda *_: (ferma(p, unita), sys.exit(143)))
             try:
-                codice = p.wait(timeout=limite)
+                codice = aspetta(p, unita, registro, limite, usa_vulkan(t))
             except subprocess.TimeoutExpired:
                 scaduto = True
                 ferma(p, unita)
@@ -244,6 +287,11 @@ def esegui_uno(t):
         print(f"{'::warning::' if CI else 'AVVISO '}{t['nome'][:120]}: codice 134 in chiusura, dopo il RISULTATO: {t['crollo_in_chiusura']}")
     elif codice:
         motivi.append(f"codice d'uscita {codice}")
+    elif FERMO_IN_CHIUSURA in testo:
+        print(f"{'::warning::' if CI else 'AVVISO '}{t['nome'][:120]}: a prova finita il motore è rimasto fermo mentre si chiudeva, l'ho fermato io")
+        # (quello che avrebbe guardato senza_bug.sh)
+        if "ERROR: BUG," in testo:
+            motivi.append("errore interno del motore (ERROR: BUG,)")
     for v in t.get("vietato", []):
         if v in testo:
             motivi.append(f"nell'uscita c'è «{v}»")

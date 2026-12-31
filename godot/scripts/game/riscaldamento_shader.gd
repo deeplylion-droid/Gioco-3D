@@ -32,6 +32,13 @@ const RISALITA := "res://scenes/risalita/materiali_campione.tres"
 ## (caricata e non nominata, come Medusine e SalaNave più sotto)
 const TORRE := "res://scripts/game/sala_torre.gd"
 const AMBIENTE := "res://addons/grafica/sala/ambiente_sala.tres"
+## Quello che le funzioni dei campioni leggono per nome.
+const ALTRI: Array[String] = [AMBIENTE, "res://shaders/vortex.gdshader", "res://shaders/medusine.gdshader", "res://shaders/medusine_alone.gdshader",
+	"res://addons/grafica/nave/velo_muro.gdshader", "res://assets/materials/sala/acqua_torbida.tres", "res://assets/storia_disegni/pastello.glb",
+	"res://assets/ambienti_tecnici/texture/MetalPlates013_Color.jpg", "res://assets/ambienti_tecnici/texture/MetalPlates013_NormalGL.jpg",
+	"res://assets/ambienti_tecnici/texture/MetalPlates013_Metalness-MetalPlates013_Roughness.jpg",
+	"res://assets/ambiente/sala/cartelloni_rovinati/cartellone_delfino_rovinato.png", "res://assets/ambiente/inseguimento/stendardi/stendardo_1.png",
+	"res://assets/ambiente/serpentone/rumore.jpg"]
 
 ## I materiali già passati di qui: tenuti per tutta la partita (gli shader vivono finché c'è un materiale).
 static var _tenuti: Array[Material] = []
@@ -56,6 +63,8 @@ var _t_coda := 0
 ## I segni lasciati nel pool e non ancora raccolti ([method _thread_liberi]).
 var _segni_pool: Array[int] = []
 var _materiali: Array[Material] = []
+## I file di [method file_dei_campioni], tenuti finché c'è questo nodo: chi li usa più avanti li trova già letti.
+var _letti: Array[Resource] = []
 ## Solo per i test: questi, invece dei campioni.
 var _materiali_dati: Array[Material] = []
 
@@ -93,7 +102,33 @@ static func materiali() -> Array[Material]:
 	return out
 
 
-## Da dove vengono i materiali campione, un pezzo per volta: [method _run] ne legge quanti ne stanno in un fotogramma.
+## I file che servono a [method _fonti], nell'ordine in cui conviene leggerli. Si chiedono ai thread e si aspettano a fotogrammi, prima: un
+## load() dal principale di un file che un thread sta leggendo (o che ne usa uno) aspetta senza rispondere a nessuno, e se quel thread ha
+## bisogno del principale si resta fermi tutti e due per sempre (31 dicembre: «Nuova partita» premuta subito e spot saltato).
+## Con [param col_titolo_davanti] ci sono anche gli shader dei due file più grandi, prima di loro: il motore traduce uno shader sul principale, e
+## trenta insieme fermavano il titolo 150 ms. Chi li chiede così ne chiede uno per volta; chi chiede tutto insieme li lascia fuori, se no il
+## thread che legge il file aspetta un fotogramma del principale per ognuno.
+static func file_dei_campioni(col_titolo_davanti := false) -> Array[String]:
+	var out: Array[String] = [TORRE]
+	out.append_array(ALTRI)
+	for f: String in [RISALITA, CampioniTunnel.FILE]:
+		if col_titolo_davanti:
+			for d in ResourceLoader.get_dependencies(f):
+				var via := d.get_slice("::", 2) if d.contains("::") else d
+				if via.ends_with(".gdshader") and not via in out:
+					out.append(via)
+		out.append(f)
+	for estensione: String in [".tres", ".tscn"]:
+		for f in campioni(estensione):
+			out.append(f)
+	for f in ResourceLoader.list_directory(MATERIALI_LEI):
+		if f.ends_with(".tres") and f.begins_with("medusa_"):
+			out.append(MATERIALI_LEI + f)
+	return out.filter(func(f: String) -> bool: return ResourceLoader.exists(f))
+
+
+## Da dove vengono i materiali campione, un pezzo per volta: [method _run] ne legge quanti ne stanno in un fotogramma. I file che leggono
+## stanno tutti in [method file_dei_campioni] (lo guarda test_carica_senza_fermarsi).
 static func _fonti() -> Array[Callable]:
 	var out: Array[Callable] = [
 		func() -> Array: return (load(TORRE) as GDScript).call(&"materiali_campione", false),
@@ -166,8 +201,15 @@ func _run() -> void:
 	# 0. i campioni si leggono dal disco qui, qualche file per fotogramma: tutti insieme tenevano nera la schermata per un secondo, appena aperta
 	_materiali = _materiali_dati.duplicate()
 	if _materiali.is_empty():
-		var torre := await _nel_thread(TORRE)      # (tenuta finché serve)
-		if torre == null and not is_inside_tree():
+		var nomi := file_dei_campioni()
+		nomi = nomi.filter(func(f: String) -> bool: return Game.carica_in_thread(f) == OK)
+		for f in nomi:
+			while Game.stato_thread(f) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				await get_tree().process_frame
+				if not is_inside_tree():
+					return
+			_letti.append(ResourceLoader.load_threaded_get(f))
+		if Game.uscendo:
 			return
 		var t := Time.get_ticks_usec()
 		for fonte: Callable in _fonti():

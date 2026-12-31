@@ -15,7 +15,7 @@ static func suona(nome: String, dove: Vector3, volume_db := 0.0, tono := 1.0) ->
 		return null
 	var p := AudioStreamPlayer3D.new()
 	p.stream = load(f)
-	p.volume_db = volume_db
+	p.volume_db = volume_db + Audio.ALZA_COSE
 	p.pitch_scale = tono
 	p.unit_size = 10.0
 	p.max_distance = 70.0

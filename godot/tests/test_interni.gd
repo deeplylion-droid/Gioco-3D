@@ -199,6 +199,22 @@ func _ombre_nel_corridoio() -> void:
 				peggio = n
 				dove = "a x %.1f, verso %s" % [x, "ovest" if yaw > 0.0 else "est"]
 	check(peggio > 0 and peggio <= 13, "sono al più tredici (%d, %s)" % [peggio, dove])
+	# di là dal muro: i fasci degli oblò non lo passano (l'ombra resta), e torna la rossa della 0.6.1 che filtrava
+	var faro := level.get_node(^"ObloMare/FaroOblo2") as Light3D
+	var rossa := level.find_child("RossaCheFiltra", true, false) as Light3D
+	check(faro.distance_fade_shadow < 10.0 and is_equal_approx(faro.light_indirect_energy, 1.0) and not rossa.visible, "nel corridoio la rossa che filtrava negli spogliatoi non c'è")
+	peggio = 0
+	for q: Vector3 in [Vector3(6.8, 0, -3.6), Vector3(6.8, 0, -6.2), Vector3(10.5, 0, -5.0), Vector3(5.6, 0, -10.6), Vector3(9.7, 0, -11.6), Vector3(12.5, 0, -8.4)]:
+		for giro in 4:
+			p.teleport(q, giro * PI / 2.0, 0.0)
+			await _frames(3)
+			var n := _ombre_in_vista(p.camera)
+			if n > peggio:
+				peggio = n
+				dove = "a %s, girato di %d gradi" % [q, giro * 90]
+	check(faro.distance_fade_shadow >= 40.0 and is_zero_approx(faro.light_indirect_energy) and rossa.visible and is_equal_approx(rossa.light_energy, 2.8),
+		"negli spogliatoi gli oblò tengono l'ombra e non rimbalzano, e la rossa filtra come allora")
+	check(peggio <= 15, "e di lampade con l'ombra se ne vedono al più quindici (%d, %s)" % [peggio, dove])
 
 
 func _ombre_in_vista(cam: Camera3D) -> int:
@@ -307,6 +323,8 @@ func _scena_squalo(start: Marker3D) -> void:
 	var salto_cam := 0.0
 	var salto_cam_quando := ""
 	var cam_prima := Vector3.ZERO
+	var rosse_piene := -1.0      # fin dove arrivano le rosse nei lampi, e dopo
+	var rosse_raccolte := -1.0
 	# (ricontrollo di grafica-2 su 8e481b9c: la mano destra entrava nel cartello del pavimento bagnato) polso, mano e
 	# artigli mai dentro le collisioni del corridoio (cartello compreso), con 3 cm di margine; il pavimento no (le mani
 	# possono poggiare a terra)
@@ -324,6 +342,10 @@ func _scena_squalo(start: Marker3D) -> void:
 			cam_prima = cam.global_position
 		if t > luce_t + 1.0:
 			rollio = maxf(rollio, absf(cam.rotation.z))
+		if rosse_piene < 0.0 and t > 0.7:
+			rosse_piene = _portata_minima(rosse)
+		if rosse_raccolte < 0.0 and t > luce_t + 0.3:
+			rosse_raccolte = _portata_minima(rosse)
 		# il buio: fino alla luce il corridoio è spento, tranne i lampi; a ogni lampo lui è più vicino e si vede
 		var lu := float(s.get(&"_luce"))
 		if t < luce_t - 0.02:
@@ -516,6 +538,8 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(lampi_dist.size() == 3 and lampi_dist[0] > lampi_dist[1] + 0.4 and lampi_dist[1] > lampi_dist[2] + 0.4,
 		"a ogni lampo lui è più vicino (la testa a %s m)" % str(lampi_dist.map(func(x): return snappedf(x, 0.01))))
 	check(lampi_angolo < 30.0, "e nei lampi la camera lo guarda (al più %.0f° di lato)" % lampi_angolo)
+	check(is_equal_approx(rosse_piene, 4.2) and rosse_raccolte > 0.0 and rosse_raccolte < 3.0,
+		"nei lampi le rosse riempiono il corridoio, dopo stanno attorno alle lampade (la portata va da %.1f a %.1f m)" % [rosse_piene, rosse_raccolte])
 	check(lampo_luce > 5.0, "e una luce lo illumina davanti (forza %.1f, nel primo lampo)" % lampo_luce)
 	check(annusa_chiusa < chiusa_rif + 0.03, "annusando la bocca è chiusa (labbro-mento al più %.3f m)" % annusa_chiusa)
 	check(annusa_lato.size() == 2 and annusa_lato[0] < -0.1 and annusa_lato[1] > 0.1,
@@ -531,6 +555,8 @@ func _scena_squalo(start: Marker3D) -> void:
 	var conchiglia := level.find_child("LuceConchiglia*", true, false)
 	var porta_fredda := level.find_child("LuceDallaPorta", true, false) as Light3D
 	var fredda_piena := float(s.luci.get(&"_porta_piena"))
+	var fascio := level.get_node(^"ObloMare/FaroOblo3") as Light3D
+	var nuvola := 0.0
 	var prima := []
 	var salto := 0.0
 	var secondi := 0.0
@@ -540,6 +566,7 @@ func _scena_squalo(start: Marker3D) -> void:
 		if not s.luci.in_passaggio():
 			break
 		var ora := [float(rosse[2].get(&"fattore")), float(conchiglia.get(&"fattore")), porta_fredda.light_energy / fredda_piena]
+		nuvola = maxf(nuvola, fascio.light_volumetric_fog_energy * maxf(float(s.luci.call(&"_densa")), 0.02))
 		for i in prima.size():
 			salto = maxf(salto, absf(float(ora[i]) - float(prima[i])))
 		if prima.is_empty():
@@ -548,6 +575,8 @@ func _scena_squalo(start: Marker3D) -> void:
 		prima = ora
 	salto = maxf(salto, maxf(float(prima[0]), 1.0 - float(prima[1])))
 	check(in_passaggio and salto < 0.02, "quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più %.1f%% in un fotogramma)" % (salto * 100.0))
+	check(nuvola <= 5.0 * 0.02 * 1.01 and is_equal_approx(fascio.light_volumetric_fog_energy, 5.0),
+		"nella nebbia della scena il fascio dell'oblò non fa una nuvola (al più %.2f, di solito 0,10), poi torna com'è" % nuvola)
 	check(level.find_children("RossaDiPrima*", "", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).is_empty(), "e le rosse di allora non ci sono più")
 	var lampade_ok := true
 	for le in lampade:
@@ -603,6 +632,14 @@ func _scena_squalo(start: Marker3D) -> void:
 			pelle30 = minf(pelle30, q30.distance_to(c30))
 	check(not s.in_corso() and salto30 < SALTO_CAMERA_30 and pelle30 >= RisveglioSqualo.DISTANZA_PELLE,
 		"a 30 fps la camera non salta (al più %.3f m in un fotogramma, %s) e non entra nello squalo (al più vicino %.3f m)" % [salto30, salto30_quando, pelle30])
+
+
+func _portata_minima(lampade: Array) -> float:
+	var minima := INF
+	for n: Node in lampade:
+		for o in n.find_children("*", "OmniLight3D", false, false):
+			minima = minf(minima, (o as OmniLight3D).omni_range)
+	return minima
 
 
 func check(cond: bool, what: String) -> void:

@@ -7,11 +7,11 @@ extends Node
 ## finire (non restare interrotta: si guarda che arrivi in fondo) senza errori (la CI cerca «SCRIPT ERROR» nel log):
 ## 1. SalaTorre._prepara_triangoli_luci: i compiti dei triangoli si aspettano fino in fondo dall'albero del gioco;
 ## 2. SalaSottomarino.mostra_finale_per_controllo (il gesto del bambino col cubo): finisce lì;
-## 3. ObloLei.giro_nella_sua_luce: esce dal giro e libera la luce e la vista;
-## 4. LeiTunnel.prepara (le pose del riscaldamento): finiscono lì. Solo con un renderer vero: senza schermo la
+## 3. ObloLei.prepara_materiali_lei (lei disegnata una volta fuori vista): finisce, lei torna riposta e la vista piccola non resta;
+## 4. LeiTunnel.prepara (lo stesso, nel tunnel): finisce lì. Il 3 e il 4 solo con un renderer vero: senza schermo la
 ##    preparazione non parte (e il caso lo dice).
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_attese_fuori_albero.gd
-##      (e col renderer Vulkan, nel passo della CI col renderer vero, per il caso 4)
+##      (e col renderer Vulkan, nel passo della CI col renderer vero, per i casi 3 e 4)
 
 var _ok := 0
 var _ko := 0
@@ -90,46 +90,46 @@ func _run() -> void:
 		remove_child(sala)
 	sala.free()
 
-	print("3. l'oblò: il giro nella sua luce")
+	print("3. l'oblò: lei disegnata una volta fuori vista")
+	if DisplayServer.get_name() == "headless":
+		print("  (senza schermo lei non si disegna: il caso si prova col renderer vero)")
+	else:
+		var oblo := await _oblo_con_lei()
+		r = await _esce_a_meta(func(): await oblo.prepara_materiali_lei(get_viewport()), oblo, 2, 60 * 30)
+		check(oblo.lei != null and r[0] and not r[1] and _viste(oblo) == 0,
+				"esce a metà: la preparazione finisce e non lascia viste piccole (%d fotogrammi dopo, viste %d)" % [r[2], _viste(oblo)])
+		oblo.free()
+
+		print("3b. l'oblò: a metà sparisce la camera del giocatore (un cambio di scena)")
+		oblo = await _oblo_con_lei()
+		var fatto := [false]
+		var avvia := func() -> void:
+			await oblo.prepara_materiali_lei(get_viewport())
+			fatto[0] = true
+		avvia.call()
+		await _fotogrammi(1)
+		var a_meta: bool = not fatto[0]
+		giocatore.queue_free()
+		var f := 0
+		while not fatto[0] and f < 60 * 30:
+			await get_tree().process_frame
+			f += 1
+		await _fotogrammi(2)
+		check(a_meta and fatto[0] and _viste(oblo) == 0, "la preparazione arriva in fondo anche con la camera liberata a metà (%d fotogrammi, viste %d)" % [f, _viste(oblo)])
+		oblo.free()
+
+	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
+	get_tree().quit(1 if _ko > 0 else 0)
+
+
+func _oblo_con_lei() -> ObloLei:
 	var oblo := ObloLei.new()
 	add_child(oblo)
 	await _fotogrammi(2)
 	oblo.prepara_lei(0)
 	await _fotogrammi(2)
-	var pronta := oblo.lei != null and oblo.lei.lei != null
-	if pronta:
-		oblo.lei.lei.visible = true
-	var luci_prima := giocatore.camera.find_children("*", "OmniLight3D", true, false).size()
-	r = await _esce_a_meta(func(): await oblo.giro_nella_sua_luce(get_viewport(), 4), oblo, 26, 300)
-	await _fotogrammi(3)
-	var luci_dopo := giocatore.camera.find_children("*", "OmniLight3D", true, false).size()
-	check(pronta and r[0] and not r[1] and luci_dopo == luci_prima,
-			"esce a metà: il giro finisce e non lascia luci accese sul giocatore (%d fotogrammi dopo, luci %d -> %d)" % [r[2], luci_prima, luci_dopo])
-	oblo.free()
+	return oblo
 
-	print("3b. l'oblò: a metà del giro sparisce la camera del giocatore (un cambio di scena)")
-	var oblo2 := ObloLei.new()
-	add_child(oblo2)
-	await _fotogrammi(2)
-	oblo2.prepara_lei(0)
-	await _fotogrammi(2)
-	if oblo2.lei != null and oblo2.lei.lei != null:
-		oblo2.lei.lei.visible = true
-	var fatto := [false]
-	var avvia := func() -> void:
-		await oblo2.giro_nella_sua_luce(get_viewport(), 4)
-		fatto[0] = true
-	avvia.call()
-	# (dopo i sei versi, nel giro dagli occhi del giocatore: la luce è sulla sua camera)
-	await _fotogrammi(26)
-	var con_luce := giocatore.camera.find_children("*", "OmniLight3D", true, false).size()
-	giocatore.queue_free()
-	var f := 0
-	while not fatto[0] and f < 300:
-		await get_tree().process_frame
-		f += 1
-	check(con_luce > 0 and fatto[0], "il giro arriva in fondo anche con la camera liberata a metà (luce sulla camera prima: %d; %d fotogrammi)" % [con_luce, f])
-	oblo2.free()
 
-	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
-	get_tree().quit(1 if _ko > 0 else 0)
+func _viste(nodo: Node) -> int:
+	return nodo.find_children("*", "SubViewport", true, false).filter(func(v: Node) -> bool: return not v.is_queued_for_deletion()).size()

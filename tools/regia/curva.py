@@ -1,6 +1,6 @@
 """Disegna la curva della tensione: quella voluta (assets/regia/curva.json) e, se c'è un diario di partita, quella vera.
 Uso: /home/user/tools/blender-venv/bin/python tools/regia/curva.py uscita.png [regia_diario.csv]
-Il diario lo scrive il Regista provando dal banco (F9, Spaventi) o con Regista.diario = true: user://regia_diario.csv.
+Il diario lo scrive il Regista con Regista.diario = true: user://regia_diario.csv.
 """
 import csv
 import json
