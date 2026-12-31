@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bvigumi130c4y"
-path="res://.godot/imported/asciugamano.glb-6bbcc972c9015b0e0da7b7f665a19a5d.scn"
+uid="uid://bkuoigx15ybms"
+path="res://.godot/imported/medusa_titolo.glb-ad00544ffa8208f59e31e36d3a50ab41.scn"
 
 [deps]
 
-source_file="res://assets/models/dorme/asciugamano.glb"
-dest_files=["res://.godot/imported/asciugamano.glb-6bbcc972c9015b0e0da7b7f665a19a5d.scn"]
+source_file="res://assets/menu/medusa_titolo.glb"
+dest_files=["res://.godot/imported/medusa_titolo.glb-ad00544ffa8208f59e31e36d3a50ab41.scn"]
 
 [params]
 
@@ -23,7 +23,7 @@ nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
-meshes/ensure_tangents=true
+meshes/ensure_tangents=false
 meshes/generate_lods=true
 meshes/create_shadow_meshes=true
 meshes/light_baking=1
