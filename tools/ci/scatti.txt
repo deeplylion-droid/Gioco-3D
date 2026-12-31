@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52885694920
+g-rapide || collaudo/giro_mezzo.gd | {} da=dopo_1 fa=alle_rapide,rapide,al_fiume passo=2.5 ogni=4 dietro=2 disegni=7 largo=960 minuti=50 togli=Tecnici/Ambienti/CameraOnde
+g-fiume || collaudo/giro_mezzo.gd | {} da=fiume fa=corridoio,fiume passo=3.5 ogni=4 dietro=3 disegni=7 largo=960 minuti=50
+g-labirinto || collaudo/giro_mezzo.gd | {} da=fiume fa=approdo,labirinto,infermeria passo=2 ogni=4 dietro=2 disegni=7 largo=960 minuti=50
+g-pozze || collaudo/giro_mezzo.gd | {} da=pozze fa=pozze,artisti,camerini passo=2 ogni=4 dietro=2 disegni=7 largo=960 minuti=50
+g-teatro || collaudo/giro_mezzo.gd | {} da=camerini fa=camerini,teatro passo=2.5 ogni=5 dietro=3 disegni=6 largo=960 minuti=50
+g-deposito || collaudo/giro_mezzo.gd | {} da=dopo_2 fa=magazzino,serranda passo=2 ogni=4 dietro=2 disegni=7 largo=960 minuti=50
