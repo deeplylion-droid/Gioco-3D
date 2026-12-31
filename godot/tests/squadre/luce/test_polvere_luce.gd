@@ -78,6 +78,13 @@ func _run() -> void:
 	_ok("di lontano la polvere di una lampada sfuma (%.2f a 4 m, %.2f a 12 m)" % [vicino, _quanta(fascio)], vicino > 0.95 and _quanta(fascio) < 0.1)
 	cam.position.z = 4.0
 	await _passano(60)
+	# un fascio stretto (il faro del teatro) ne ha meno
+	var largo := _granelli(fascio)
+	fascio.spot_angle = 10.0
+	await _passano(30)
+	_ok("un fascio di 10 gradi ha un quarto dei granelli di uno largo (%d e %d)" % [_granelli(fascio), largo], largo == POLVERE.GRANELLI and _granelli(fascio) == largo / 4)
+	fascio.spot_angle = 45.0
+	await _passano(30)
 	# una scena che vuole l'aria pulita
 	mondo.add_to_group(POLVERE.FERMA)
 	await _passano(90)
@@ -128,6 +135,13 @@ func _quanta(l: Light3D) -> float:
 		if q.luce == l:
 			return float((q.mat as ShaderMaterial).get_shader_parameter(&"quanta"))
 	return 0.0
+
+
+func _granelli(l: Light3D) -> int:
+	for q in _polvere._posti:
+		if q.luce == l:
+			return (q.mi.multimesh as MultiMesh).visible_instance_count
+	return -1
 
 
 func _viste() -> int:

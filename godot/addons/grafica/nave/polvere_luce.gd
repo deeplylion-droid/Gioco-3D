@@ -16,6 +16,9 @@ const LONTANO := 13.0
 const SFUMA_DA := 7.0
 ## Quanto sfuma quando una lampada prende il posto di un'altra (al secondo).
 const SFUMA := 1.5
+## Sotto questa apertura (gradi) un fascio ha meno granelli, in proporzione a quanto è stretto: nel faro del teatro (10°), visto di fronte, tutti
+## e 260 facevano un grappolo di puntini.
+const STRETTO := 20.0
 ## Un fascio conta così tanto più di una lampada tonda: la polvere si vede dove la luce ha un bordo.
 const FASCI := 2.5
 ## Fuori, sotto la pioggia, la polvere non c'è.
@@ -143,5 +146,6 @@ func _metti(p: Posto, cam: Camera3D) -> void:
 	# (non cresce quanto la lampada: sotto una lampada bassa i granelli si devono ancora vedere, sotto una forte non devono bucare)
 	var c := l.light_color.srgb_to_linear() * minf(1.6 * sqrt(l.light_energy * float(LuciBianche.call(&"_fattore_di", l))), 4.0)
 	p.mat.set_shader_parameter(&"luce", Vector3(c.r, c.g, c.b))
+	p.mi.multimesh.visible_instance_count = int(GRANELLI * clampf(pow(spot.spot_angle / STRETTO, 2.0), 0.1, 1.0)) if spot else GRANELLI
 	p.mi.global_position = l.global_position
 	p.mi.custom_aabb = AABB(Vector3.ONE * -(lungo + 0.6), Vector3.ONE * (lungo + 0.6) * 2.0)
