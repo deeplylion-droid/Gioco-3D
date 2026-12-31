@@ -160,39 +160,15 @@ func _momenti(che: String, buio: LeiSalaAlBuio, p: Player) -> void:
 	p.look_at_point(Vector3(-13.2, 0.5, 3.6))
 	_accendi(p.camera.global_position, Vector3(-12.5, 0.5, 4.0))
 	var scena: ScenaSola
-	var presa: MorteLei
 	if d[0] == "sola":
 		scena = ScenaSola.crea(ac, buio._punti[2], StringName(d[1]), 40.0)
-	else:
-		p.teleport(Vector3(-12.5, 0.05, 8.6))
-		await _fisica(5)
-		p.look_at_point(Vector3(-12.5, 2.5, 4.6) if d[1] == "pupilla" else Vector3(-12.5, 1.5, 15.0))
-		await _fisica(3)
-		ac.portata = 0.0
-		ac.chiama(buio._punti[2])
-		for i in 600:
-			await get_tree().physics_frame
-			if ac.fase == AcquaDiLei.Fase.SU:
-				break
-		ac.set_physics_process(false)
-		p.input_enabled = false
-		p.set_physics_process(false)
-		p.set_process(false)
-		p.water_pack.visible = d[1] == "pupilla"
-		presa = MorteLei.new()
-		add_child(presa)
-		presa.comincia(AcquaDiLei._lei, p.camera.global_transform, StringName(d[1]))
 	var t := 0.0
 	for s in d[2].split("/"):
 		while t < float(s):
-			if presa:
-				p.camera.global_transform = presa.passo(t)
 			await get_tree().process_frame
 			t += 1.0 / 60.0
 		RenderingServer.render_loop_enabled = true
 		for i in 8:
-			if presa:
-				p.camera.global_transform = presa.passo(t)
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(_out.path_join("%s_%s_%s.png" % [d[0], d[1], s]))
@@ -200,9 +176,6 @@ func _momenti(che: String, buio: LeiSalaAlBuio, p: Player) -> void:
 		print("SCATTO %s %s fase %s occhio %s cam %s distanza %.2f" % [che, s, ac.fase, AcquaDiLei._lei.get_eye_position().snapped(Vector3.ONE * 0.01), p.camera.global_position.snapped(Vector3.ONE * 0.01), p.camera.global_position.distance_to(AcquaDiLei._lei.get_eye_position())])
 	if scena:
 		scena.finisci()
-	if presa:
-		presa.queue_free()
-		get_tree().quit()
 	await _fisica(130)
 
 

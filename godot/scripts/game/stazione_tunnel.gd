@@ -8,6 +8,8 @@ extends Node3D
 ## La porta si apre. Quando ci metti un piede cancella te col pollice, la lanterna si spegne, e l'inseguimento riprende.
 ## Nel canale una paratia è calata fino in fondo: tu passi di qui, lei deve fare il giro da fuori.
 ##
+## La luce (30 dicembre, com'era il gioco nella 0.6.1): una pozza sola sotto la lanterna, il resto è nero. Il freddo viene dal mare dietro il
+## vetro e dalla nebbia viola del tunnel; il pavimento è bagnato, la parete è ruggine e colature, l'altra lampada è morta.
 ## Coordinate del tunnel (SalaSottomarino): il muro del quadro è il piano x = MX, il mare è verso -x.
 ## Indietro: StazioneTunnel.attiva = false (torna la galleria bassa della 0.7.0).
 
@@ -222,15 +224,28 @@ func _guscio() -> void:
 		sala._quad(gus, [bordo(a, -0.5, 0.16), bordo(b, -0.5, 0.16), bordo(b, PARAPETTO, 0.16), bordo(a, PARAPETTO, 0.16)], -fa)
 		sala._tri(gus, [centro + Vector3.DOWN * 1.5, bordo(a, -0.5, 0.16), bordo(b, -0.5, 0.16)], Vector3.DOWN - fa * 0.3)
 	# (due facce nelle ombre: la sua luce sta fuori, e da fuori il parapetto è una faccia sola girata di là)
-	for mi: MeshInstance3D in [_mesh(pav, "struttura_pavimento", sala.mat_graniglia), _mesh(mos, "struttura_mosaico", sala.mat_mosaico)]:
+	for mi: MeshInstance3D in [_mesh(pav, "struttura_pavimento", _mat_pavimento()), _mesh(mos, "struttura_mosaico", sala.mat_mosaico)]:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	_del_mare(vet, "struttura_vetro", "vetro")
 	_del_mare(gus, "struttura_guscio", "guscio")
 	sala._corpo(self, facce)
 
 
+## La graniglia del tunnel, ma qui l'acqua ristagna: pozze larghe un metro, e fra una e l'altra è umido e scuro.
+func _mat_pavimento() -> Material:
+	var m := (sala.mat_graniglia as ShaderMaterial).duplicate() as ShaderMaterial
+	m.resource_name = "graniglia_stazione"
+	m.set_shader_parameter(&"albedo_tint", Color(0.50, 0.53, 0.55))
+	m.set_shader_parameter(&"base_wetness", 0.60)
+	m.set_shader_parameter(&"puddle_amount", 0.42)
+	m.set_shader_parameter(&"puddle_scale", 0.34)
+	return m
+
+
+## Lamiera verniciata che ha bevuto per trent'anni: ruggine dai giunti, colature, e in basso le righe dove si è fermato il mare.
 static func _mat_parete() -> Material:
-	return Superfici.materiale("vernice", "tunnel", {"tinta": Color(0.27, 0.31, 0.27), "lucido": -0.03, "pannelli": true, "usura": 0.006})
+	return Superfici.materiale("vernice", "tunnel", {"tinta": Color(0.150, 0.190, 0.180), "lucido": -0.20, "pannelli": true, "usura": 0.016,
+			"ferro_sparso": 0.70, "tinta_ferro": Color(0.33, 0.150, 0.075), "forza_acqua": 1.7, "marea": Vector4(Y + 0.62, Y + 0.38, Y + 1.10, -1000.0)})
 
 
 static func _mat_ferro() -> Material:
@@ -269,6 +284,21 @@ func _parete() -> void:
 	_mesh(st, "struttura_parete", _mat_parete()).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	_del_mare(gus, "struttura_guscio_parete", "guscio")
 	sala._corpo(self, facce)
+	_lampada_morta()
+
+
+## La lampada a gabbia fra il quadro e l'uscita: morta da anni, ma è ancora lì. Lo stesso modello di quelle del tunnel.
+func _lampada_morta() -> void:
+	var l := (load(SalaSottomarino.LAMPADA_GABBIA) as PackedScene).instantiate() as Node3D
+	l.name = "LampadaMorta"
+	add_child(l)
+	l.position = Vector3(MX - 0.02, Y + 2.55, 57.45)
+	l.look_at(l.global_position + global_basis * Vector3.LEFT * 2.0, Vector3.UP)
+	l.rotate_object_local(Vector3.UP, PI)
+	sala._a_filo_del_muro(l, global_basis * Vector3.LEFT)
+	var g := l.find_child("globo", true, false) as MeshInstance3D
+	if g:
+		g.material_override = sala._mat("globo_morto", Color(0.10, 0.10, 0.09), 0.35)
 
 
 ## I due colli dal muro del tunnel alla campana: quello basso dell'entrata, quello in piedi dell'uscita.
@@ -296,7 +326,7 @@ func _colli() -> void:
 		sala._quad(gus, [b - o * 3.0 - za, b1 - o * 3.0 - za, b1 + su + o - za, b + su + o - za], Vector3.FORWARD)
 		sala._quad(gus, [a - o * 3.0 + za, b - o * 3.0 - za, b1 - o * 3.0 - za, a1 - o * 3.0 + za], Vector3.DOWN)
 	_mesh(mos, "struttura_colli", sala.mat_mosaico)
-	_mesh(pav, "struttura_colli_pavimento", sala.mat_graniglia)
+	_mesh(pav, "struttura_colli_pavimento", _mat_pavimento())
 	_del_mare(gus, "struttura_guscio_colli", "guscio")
 	sala._corpo(self, facce)
 	# una plafoniera a filo del soffitto in fondo al collo: da fuori la bocca bassa è accesa da dietro. Muore con la grata.
@@ -311,6 +341,7 @@ func _colli() -> void:
 	_luce_collo = OmniLight3D.new()
 	_luce_collo.name = "LuceCollo"
 	_luce_collo.light_color = Color(1.0, 0.80, 0.55)
+	# (la si vede solo da fuori, inseguiti: accende la bocca e i gradini dove si sale. Dentro è già morta)
 	_luce_collo.light_energy = 2.2
 	_luce_collo.omni_range = 5.0
 	_luce_collo.shadow_enabled = false
@@ -576,12 +607,19 @@ func _fai_lanterna(dove: Vector3) -> void:
 	_lanterna.name = "Luce"
 	_lanterna.light_color = Color(1.0, 0.70, 0.36)
 	_lanterna.light_energy = LUCE
-	_lanterna.omni_range = 10.0
-	_lanterna.omni_attenuation = 1.25
+	_lanterna.omni_range = 7.0
+	_lanterna.omni_attenuation = 1.5
 	_lanterna.shadow_enabled = true
 	_lanterna.set_meta(&"risveglio_ignora", true)
 	n.add_child(_lanterna)
 	_lanterna.position.y = 0.11
+	# la polvere nella pozza di luce: fuori di lì non si vede, perché non c'è niente che la accenda
+	var pv := Pulviscolo.new()
+	pv.name = "Pulviscolo"
+	pv.volume = Vector3(3.6, 2.4, 3.6)
+	pv.densita = 1.6
+	n.add_child(pv)
+	pv.position.y = -0.4
 	# da fuori, dal mare, un alone caldo: la campana si vede da lontano, dal vetro prima (dentro non c'è)
 	var ma := StandardMaterial3D.new()
 	ma.resource_name = "alone_stazione"
@@ -590,7 +628,7 @@ func _fai_lanterna(dove: Vector3) -> void:
 	ma.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	ma.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	ma.disable_fog = true
-	ma.albedo_color = Color(0.34, 0.19, 0.07)
+	ma.albedo_color = Color(0.13, 0.075, 0.028)
 	var g := Gradient.new()
 	g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.28), Color(1, 1, 1, 0)])
 	g.offsets = PackedFloat32Array([0.0, 0.28, 1.0])
@@ -626,8 +664,9 @@ func _fai_lanterna(dove: Vector3) -> void:
 	_mesh(st, "Catena", ferro, n)
 
 
+## Quanto accende la lanterna: si vede il 40%, come tutte le bianco-calde. Fa una pozza sotto di sé e basta.
 const LUCE := 3.6
-const ACCESA := 1.7
+const ACCESA := 1.15
 ## Appesa sopra la vasca con la sua catena, col fondo a tanto dal pavimento (lì sotto non ci si passa).
 const LANTERNA_Y := 1.72
 
@@ -676,6 +715,8 @@ func _barchette() -> void:
 	var m := MeshInstance3D.new()
 	m.name = "acqua_barchetta"
 	m.mesh = mm.mesh
+	# (gira sempre: con l'ombra farebbe rifare quella della lanterna a ogni fotogramma, e sull'acqua nera non se ne vede)
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	m.material_override = FLOTTA._carta(Color(0.95, 0.33, 0.05))
 	m.position.y = -0.012
 	_arancione.add_child(m)
@@ -791,6 +832,7 @@ func _fai_manopola(n: Node3D, dove: Vector3) -> void:
 	_manopola.rotation.z = 0.7
 	_interruttore = Interactable.new()
 	_interruttore.name = "InterruttoreAppello"
+	_interruttore.add_to_group(Interactor.LARGHE)
 	_interruttore.prompt = "Gira"
 	var cs := CollisionShape3D.new()
 	var bs := BoxShape3D.new()
@@ -853,8 +895,23 @@ func _suona(nuovo: StringName, vecchio: StringName, dove: Vector3, db := 0.0, to
 func _segnaposti() -> void:
 	var fine := Vector3(VASCA.x, Y, VASCA.y) + Vector3(0.55, 0, 0.84).normalized() * (VASCA_R.y + 0.16)
 	Contrassegni.orme(self, Vector3(-1.7, Y, 65.4), fine, true, true)
-	# (la scheda «stazione» di luce; priorità 1: vince sulla zona del tunnel)
-	add_child(ZonaLuce.nuova(&"stazione", AABB(Vector3(-8.2, -30.2, 53.8), Vector3(7.4, 5.6, 13.4)), 1))
+	# la nebbia viola del tunnel, coi suoi stessi valori: le sue scatole seguono il canale e qui dentro non arrivano
+	var z := ZonaNebbiaViola.new()
+	z.name = "NebbiaViolaStazione"
+	z.quota = Y
+	z.aria = 0.10
+	z.alone = 0.2
+	# (la campana e i due colli, fino al muro del tunnel e non oltre: di là l'aria è la sua, e l'inseguimento resta com'era)
+	for q: AABB in [AABB(Vector3(MX - FONDA - 0.2, Y - 0.4, CZ - LUNGA - 0.2), Vector3(FONDA + 0.5, CIMA + 0.6, LUNGA * 2.0 + 0.4)),
+			AABB(Vector3(MX, Y - 0.4, ENTRA_Z.x - 0.1), Vector3(2.1, 2.8, ENTRA_Z.y - ENTRA_Z.x + 0.2)),
+			AABB(Vector3(MX, Y - 0.4, ESCE_Z.x - 0.1), Vector3(4.1, 2.8, ESCE_Z.y - ESCE_Z.x + 0.2))]:
+		var cs := CollisionShape3D.new()
+		var b := BoxShape3D.new()
+		b.size = q.size
+		cs.shape = b
+		cs.position = q.get_center()
+		z.add_child(cs)
+	add_child(z)
 
 
 # --- la scena ---------------------------------------------------------------------------------------------------------
@@ -978,7 +1035,6 @@ func _chiudi() -> void:
 	Audio.suona(&"cancello_fine", Vector3(MX, Y + 0.6, 65.6), 2.0, 0.9)
 	_collo_acceso(false)
 	Audio.quadro(&"stazione", 1.2)
-	Lei.occupato(&"stazione", true)
 	if sala.mare:
 		sala.mare.cose_affondano = false
 	chiusa_dentro.emit()
@@ -1046,7 +1102,6 @@ func _riparti_forse(p: Player) -> void:
 	if sala._s_bersaglio < RIPARTE_S and not (_t > 14.0 and sala._s_bersaglio > RIENTRA_S + sala.distanza_min + 0.5):
 		return
 	_vai(&"finita")
-	Lei.occupato(&"stazione", false)
 	_porta_meta = 0.0
 	if sala.mare:
 		sala.mare.cose_affondano = true
@@ -1061,7 +1116,6 @@ func riparti_da(s: float) -> bool:
 	if _alghe == null:
 		return false
 	Audio.quadro(&"stazione", 0.1, false)
-	Lei.occupato(&"stazione", false)
 	_alghe.set_shader_parameter(&"quanto", 0.0)
 	_alghe.set_shader_parameter(&"cancella", 0.0)
 	_rosse.emission_energy_multiplier = 0.0
@@ -1083,7 +1137,6 @@ func riparti_da(s: float) -> bool:
 		_luce(1.0)
 		_vai(&"silenzio")
 		Audio.quadro(&"stazione", 1.0)
-		Lei.occupato(&"stazione", true)
 		if sala.mare:
 			sala.mare.cose_affondano = false
 		return true
@@ -1116,4 +1169,3 @@ func mostra(come: StringName) -> void:
 func _exit_tree() -> void:
 	if trattiene():
 		Audio.quadro(&"stazione", 0.3, false)
-		Lei.occupato(&"stazione", false)

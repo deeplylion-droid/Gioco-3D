@@ -484,7 +484,7 @@ func _binario_di(d: Dictionary) -> BinarioTubo:
 
 # --- il corpo d'ombra e lei ---------------------------------------------------------------------------------
 
-## Il corpo del giocatore che si vede solo come ombra: sdraiato, i piedi avanti, zaino e lancia (squadra mani).
+## Il corpo del giocatore che si vede solo come ombra: sdraiato, i piedi avanti, zaino e lancia.
 func _corpo_ombra() -> void:
 	var o := CorpoOmbra.new()
 	o.name = "CorpoOmbra"
@@ -583,6 +583,7 @@ func _lei_luci() -> void:
 	viso.visible = false
 	add_child(viso)
 	hitbox = WaterHitbox.new()
+	hitbox.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	hitbox.name = "VisoNelTubo"
 	var cs := CollisionShape3D.new()
 	var sf := SphereShape3D.new()

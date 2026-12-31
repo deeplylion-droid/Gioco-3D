@@ -315,6 +315,8 @@ func _clic(c: Control, volte := 1) -> void:
 func _cancella() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_PATH))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEMPORANEO))
+	# (la copia di riserva: se resta da una prova di prima, con un salvataggio rotto Continua c'è, ed è giusto)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.RISERVA))
 
 
 func _scrivi(testo: String, percorso := GameState.SAVE_PATH) -> void:

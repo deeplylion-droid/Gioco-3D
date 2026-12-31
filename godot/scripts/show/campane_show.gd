@@ -66,6 +66,7 @@ func _ready() -> void:
 		PezziVasca.cylinder(perno, r * 1.25, 0.07, Vector3(0, -0.32, 0), m, "Testa")
 		PezziVasca.cylinder(perno, r * 1.12, 0.04, Vector3(0, -0.28 - LUNGHE[i], 0), m, "Orlo")
 		var h := WaterHitbox.new()
+		h.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 		h.name = "Bersaglio"
 		var cs := CollisionShape3D.new()
 		var b := BoxShape3D.new()
@@ -137,7 +138,7 @@ func _colpo(litri: float, _p: Vector3, _d: Vector3, i: int) -> void:
 func suona(i: int) -> void:
 	if finita:
 		return
-	# (il do alla fine del numero lo suona il copione «show_do», con il silenzio e lei che risponde)
+	# (il do alla fine del numero lo suona RegiaShow, col silenzio e lei che risponde)
 	if not (i == DO and attive and coppia >= COPPIE.size()):
 		Audio.suona(&"nota_campana", _tubi[i], 0.0, Audio.Spartito.tono(MIDI[i], 72))
 	_dondola[i] = 0.25

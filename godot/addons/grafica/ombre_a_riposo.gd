@@ -28,7 +28,8 @@ const SUBITO_DOPO := 400
 const POSTI := [0, 1, 4, 16, 64, 256, 1024]
 
 ## L'interruttore, per confrontare: OMBRE_A_RIPOSO=0 nell'ambiente, o «godot -- senza_ombre_a_riposo».
-static var attiva := OS.get_environment("OMBRE_A_RIPOSO") != "0" and not OS.get_cmdline_user_args().has("senza_ombre_a_riposo")
+## (si legge in _ready e non qui: una classe che calcola mentre si carica può fermare i caricamenti nel thread)
+static var attiva := true
 
 ## Quante volte è servita, e quante no (per le prove).
 var servite := 0
@@ -47,6 +48,8 @@ var _invano := 0   # quante se ne rifacevano l'ultima volta che non è servita (
 
 
 func _ready() -> void:
+	if OS.get_environment("OMBRE_A_RIPOSO") == "0" or OS.get_cmdline_user_args().has("senza_ombre_a_riposo"):
+		attiva = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_priority = 2000
 	_vista = get_viewport().get_viewport_rid()

@@ -46,9 +46,9 @@ const SBARRE_T := 4.0
 ## Un gommone scivola dalla culla all'anello, o indietro.
 const SCIVOLA_T := 2.8
 const RIPRENDE_T := 4.0
-## Le due scalette: sul bordo e dietro l'isola (dal lato del palco). Altrove, a nuoto, si risale solo sui gommoni.
+## Le due scale a pioli, dal fondo: sul bordo e sul fianco dell'isola. Altrove dall'acqua non si risale.
 const SCALETTA_BORDO := Vector3(-3.6, 0.0, 13.0)
-const SCALETTA_ISOLA := Vector3(0.0, 0.0, -2.0)
+const SCALETTA_ISOLA := Vector3(2.0, 0.0, 0.0)      # (a est: dietro c'è lei, col mento sul gradino)
 ## In acqua con lei in vasca, anche con la musica: l'acqua è sua.
 const ACQUA_T := 3.0
 const INTERDETTA_T := 0.5

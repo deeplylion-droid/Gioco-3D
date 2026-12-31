@@ -45,7 +45,7 @@ func _run() -> void:
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	await _aspetta(1.0)
 	_ok("nessuno riscrive l'ambiente: né entrando in una zona né al blackout", _ambiente(env) == prima)
-	_ok("l'esposizione è quella del file", is_equal_approx(env.tonemap_exposure, 1.0) and env.ambient_light_source == Environment.AMBIENT_SOURCE_COLOR)
+	_ok("l'esposizione è quella del file", is_equal_approx(env.tonemap_exposure, 1.4) and env.ambient_light_source == Environment.AMBIENT_SOURCE_COLOR)
 	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	var lut := env.adjustment_color_correction as ImageTexture3D
 	_ok("la LUT di serie è «Notte fredda», 32 per lato, a 8 bit", Grafica.GRADING[int(Grafica.valore("color_grading"))] == "Notte fredda"

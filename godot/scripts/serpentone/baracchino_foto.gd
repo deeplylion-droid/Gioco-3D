@@ -126,6 +126,7 @@ func stampa() -> void:
 	tw.tween_callback(func():
 		_presa = Interactable.new()
 		_presa.name = "PrendiFoto"
+		_presa.add_to_group(Interactor.LARGHE)
 		_presa.prompt = "Raccogli"
 		_presa.one_shot = true
 		var cs := CollisionShape3D.new()

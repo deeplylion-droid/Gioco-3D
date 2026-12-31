@@ -27,8 +27,10 @@ var _corpi: Array[Vector4] = [Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.
 var _versi: Array[Vector4] = [Vector4.ZERO, Vector4.ZERO, Vector4.ZERO, Vector4.ZERO]
 var _eclissi := Vector3.INF
 var _eclissi_raggio := 0.0
-var _forza_fari := 1.0
-var _fari_voluti := 1.0
+## Quanto valgono i fari sommersi: luce, vetro e chiarore nell'acqua insieme (a 1 schiarivano il fiume; 30 dicembre).
+const FARI_PIENI := 0.4
+var _forza_fari := FARI_PIENI
+var _fari_voluti := FARI_PIENI
 var _vicini: Array = []
 var _t_fari := 0.0
 
@@ -61,9 +63,9 @@ func eclissi(dove: Vector3, raggio := 1.6) -> void:
 	_eclissi_raggio = raggio
 
 
-## Tutti i fari sommersi a [param forza] (0-1), piano.
+## Tutti i fari sommersi a [param forza] (0-1, dove 1 è [constant FARI_PIENI]), piano.
 func fari_a(forza: float) -> void:
-	_fari_voluti = forza
+	_fari_voluti = forza * FARI_PIENI
 
 
 func aggiungi_faro(luce: Light3D, disco: MeshInstance3D) -> void:

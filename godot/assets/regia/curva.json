@@ -5,7 +5,7 @@
 	"risveglio": {"minuti": [0, 1.5], "tensione": [9, 3], "colpo": "", "riposo": false, "regola": 0.6},
 	"spogliatoi": {"minuti": [1.5, 4], "tensione": [3, 5], "colpo": "", "riposo": false, "regola": 0},
 	"stanzino": {"minuti": [4, 5], "tensione": [2, 3], "colpo": "", "riposo": true, "regola": 0},
-	"lavapiedi": {"minuti": [5, 7], "tensione": [4, 6], "colpo": "orme", "riposo": false, "regola": 0},
+	"lavapiedi": {"minuti": [5, 7], "tensione": [4, 6], "colpo": "", "riposo": false, "regola": 0},
 	"sala": {"minuti": [7, 13], "tensione": [3, 5], "colpo": "", "riposo": false, "regola": 0},
 	"piscina": {"minuti": [13, 16], "tensione": [5, 8], "colpo": "si_e_girata", "riposo": false, "regola": 0},
 	"onde": {"minuti": [16, 18], "tensione": [4, 6], "colpo": "", "riposo": false, "regola": 0},

@@ -209,6 +209,7 @@ func _rulliera() -> void:
 	# il fermo sotto la cassetta, e la paletta a strisce che lo alza: un braccio nel muro sopra la gabbia
 	_fermo = _box("Fermo", Vector3(0.02, 0.13, LARGA - 0.04), Vector3.ZERO, rosso)
 	paletta = WaterHitbox.new()
+	paletta.add_to_group(WaterHitbox.SOTTO_LA_PELLE)
 	paletta.name = "Paletta"
 	paletta.classe = WaterHitbox.Classe.TOCCO
 	add_child(paletta)

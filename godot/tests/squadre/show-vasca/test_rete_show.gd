@@ -113,7 +113,7 @@ func salta(r: ReteShow, luogo: String, verso: String, pausa: float, massimo := S
 			return [false, luogo]
 		# cade, torna a galla, nuota, risale: ed è acqua di lei
 		r.posto = ReteShow.Posto.ACQUA
-		# (l'isola ha la scaletta dal lato del palco: chi viene dal bordo le deve girare intorno; quella del bordo è una sola)
+		# (chi cade va a fondo: a piedi sul fondo e su per i sei metri della scala dell'isola ci mette più di così; quella del bordo è una sola)
 		var giro := 0.0
 		if verso == "isola":
 			giro = 7.0 if luogo in ["bordo", "c1", "c2"] else 2.0

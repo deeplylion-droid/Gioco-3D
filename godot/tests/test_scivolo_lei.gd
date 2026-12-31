@@ -70,9 +70,7 @@ func _run() -> void:
 		if rosse.has(r[0]):
 			com_erano += float(r[1])
 	check(com_erano > 40.0, "e lui sa quanto erano accese (energia %.1f)" % com_erano)
-	var suonati := []
-	var ascolta := func(n: StringName, _d: Variant) -> void: suonati.append(n)
-	Audio.suono_partito.connect(ascolta)
+	var prima := Audio.conteggio.duplicate()
 	var inizio := Engine.get_physics_frames()
 	var fuori := 0
 	var doppie := 0
@@ -96,9 +94,8 @@ func _run() -> void:
 	check(absf((tonfo - toc) / 60.0 - 5.6) < 1.2, "la discesa dura circa cinque secondi (%.1f)" % ((tonfo - toc) / 60.0))
 	check(visto_rosso > 60 and fuori == 0 and doppie == 0, "la luce è sempre dentro il tubo (%d fotogrammi, %d fuori, %d)" % [visto_rosso, fuori, doppie])
 	check(cupola == 0.0, "e intanto la cupola tace (%.2f)" % cupola)
-	check(suonati.has(&"giunto_tubo") and suonati.has(&"plastica_flette") and suonati.has(&"tuffo") and suonati.has(&"lei_risata_due"), "si sente: toc, plastica, tonfo, risata")
+	check([&"giunto_tubo", &"plastica_flette", &"tuffo", &"lei_risata_due"].all(func(n: StringName) -> bool: return int(Audio.conteggio.get(n, 0)) > int(prima.get(n, 0))), "si sente: toc, plastica, tonfo, risata")
 	check(nomi.find(&"tonfo") < nomi.find(&"ride") and fatti[nomi.find(&"ride")][1] - tonfo > 20, "ride dopo il tonfo, non insieme")
-	Audio.suono_partito.disconnect(ascolta)
 	await _fisica(90)
 	check(absf(somma.call() - com_erano) < com_erano * 0.15, "caduta lei, le rosse sono tornate (energia %.1f, erano %.1f)" % [somma.call(), com_erano])
 	await _fisica(30)
