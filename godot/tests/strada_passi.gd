@@ -134,24 +134,19 @@ func contro_chi() -> String:
 	return ", contro " + ", ".join(nomi.keys()) if not nomi.is_empty() else ""
 
 
-## Lo zaino-pompa sulla rastrelliera: il primo E tira il fiocco, il secondo lo prende.
+## Lo zaino-pompa sulla rastrelliera: una E.
 func prendi_zaino(sala: Node) -> void:
 	var z := sala.find_children("*", "PackPickup", true, false)
 	if z.is_empty():
 		check.call(false, "nello stanzino non c'è lo zaino-pompa")
 		return
 	var preso := func() -> bool: return p.water_pack.equipped and p.has_item(&"zaino_pompa")
-	var regalo := (z[0] as Node).get_node_or_null(^"../../Regalo") as Interactable
-	if regalo and regalo.enabled:
-		await usa(regalo, func() -> bool: return not is_instance_valid(regalo) or not regalo.enabled, 2, 150)
-		await finche(func() -> bool: return is_instance_valid(z[0]) and (z[0] as Interactable).enabled, 4.0)
 	await passi(30)
 	await usa(z[0] as Node3D, preso, 3, 150)
 	if not preso.call():
 		var o := z[0] as Interactable
-		print("  (diagnosi: regalo %s, zaino acceso %s, posto %s, occhi %s, mira su %s)" % [regalo.enabled if regalo else "-", o.enabled,
-				o.global_position, p.get_eye_position(), p.interactor._find_target()])
-	check.call(preso.call(), "nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in %s, la mano su %s)" % [
+		print("  (diagnosi: zaino acceso %s, posto %s, occhi %s, mira su %s)" % [o.enabled, o.global_position, p.get_eye_position(), p.interactor._find_target()])
+	check.call(preso.call(), "nello stanzino si prende lo zaino-pompa (in %s, la mano su %s)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
 
 
