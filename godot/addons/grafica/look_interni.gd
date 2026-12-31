@@ -31,10 +31,10 @@ extends Node3D
 @export var portata_emergenza := 4.2
 ## Nel corridoio dello scafo le rosse sono tre sole (nella 0.6.1 otto): più forti e più larghe, il corridoio torna rosso e buio
 ## come allora (30 dicembre).
-@export var energia_emergenza_regia := 11.0
-@export var portata_emergenza_regia := 8.5
+@export var energia_rossa_corridoio := 11.0
+@export var portata_rossa_corridoio := 8.5
 ## Quanto si vedono le rosse nella nebbia bassa del corridoio (AriaCorridoio).
-@export var nebbia_emergenza_regia := 0.6
+@export var nebbia_rossa_corridoio := 0.6
 ## Il neon del corridoio, fra pareti chiare: la lampada tonda è bassa ma muore piano (i muri accanto restano a metà, quelli lontani
 ## si leggono ancora), e sotto fa il suo cerchio a terra.
 @export var energia_neon_corridoio := 0.9
@@ -78,8 +78,7 @@ func _prepara() -> void:
 		push_warning("LookInterni: non trovo %s" % percorso_ambienti)
 		return
 	_regola_luci()
-	RegiaLuce.attiva_cambiata.connect(_portata_rosse)
-	_portata_rosse(RegiaLuce.attiva)
+	_regola_rosse_corridoio()
 	_libera_luci_dalle_plafoniere()
 	_cerchio_del_neon()
 	_luce_dalla_porta()
@@ -112,7 +111,6 @@ func _luce_dalla_porta() -> void:
 	_dalla_porta.name = "LuceDallaPorta"
 	KitInterni.ombra_da_vicino(_dalla_porta)
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
-	_dalla_porta.visible = RegiaLuce.attiva
 	if int(Grafica.valori["ombre"]) <= 0:
 		_dalla_porta.light_energy *= 0.75     # (al basso va senza sbarre: passa più luce)
 
@@ -155,16 +153,13 @@ func aggiungi_stanza(stanza: Node3D) -> void:
 	_zona = _zona.merge(_aabb(stanza).grow(0.3))
 
 
-func _portata_rosse(regia: bool) -> void:
+## Le tre rosse del corridoio nuovo: più forti e più larghe delle altre.
+func _regola_rosse_corridoio() -> void:
 	for o in _rosse:
-		if is_instance_valid(o):
-			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
-			if regia and not o.get_parent().has_meta(&"kit_energia"):
-				o.get_parent().set(&"energia", energia_emergenza_regia)
-			if regia:
-				o.light_volumetric_fog_energy = nebbia_emergenza_regia
-	if _dalla_porta:
-		_dalla_porta.visible = regia
+		o.omni_range = portata_rossa_corridoio
+		o.light_volumetric_fog_energy = nebbia_rossa_corridoio
+		if not o.get_parent().has_meta(&"kit_energia"):
+			o.get_parent().set(&"energia", energia_rossa_corridoio)
 
 
 func _regola_luci() -> void:
