@@ -1,0 +1,415 @@
+::group::verde     9 s  Lei: nelle rapide viene quando ti sente
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_mente_rapide.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La mappa
+  ok  14 specchi, tutte le 8 acque
+  (specchi senza un riparo entro 14 m: 0; ripari: 16)
+  ok  da 14 specchi su 14 può uscire, col tempo di scappare
+Il silenzio e il rumore
+  ok  un posto asciutto accanto a rapide_D1_0 (a 1.9 m)
+  ok  venti secondi fermo e zitto sull'asciutto: non viene (0)
+  ok  la sua mente sa che sei nelle rapide
+  ok  fai rumore: viene ["ascolta", "vai", "avvisa"]
+Le pozze svuotate e le scene
+  ok  una pozza vuota: di lì non sente e non esce
+  ok  durante una scena la mente aspetta
+  ok  fuori dalle rapide è di nuovo libera
+RISULTATO: 9 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 1016 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde   213 s  test_strada_080, tratto 2: le rapide, il fiume, il labirinto, l'infermeria, le pozze, col giocatore vero e tutto acceso
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd tratto=2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== TRATTO 2: le rapide, il fiume, il labirinto, l'infermeria, le pozze
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 53 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    si gioca, in (-1.4, -9.05, 46.06) (8 s di attesa)
+  ok    e si vede: il velo nero si è tolto
+Dalla sala pompe al raccordo
+  ok    alla porta del ponte
+  ok    col maniglione la porta si apre
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio, a 2:31
+  ok    su per le due rampe del raccordo
+  ok    la porta tiepida si apre sulle rapide
+Le rapide
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza81, a 2:37
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza82, a 2:40
+  ok    dalla porta alla pedana
+  ok    la lezione della riga del sale
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza83, a 3:33
+  ok    gli scogli fino a R5
+  ok    lei spinge il gommone fino allo scoglio
+  ok    sul gommone
+  ok    e porta di là
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza84, a 3:52
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 15 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza85, a 3:59
+  ok    dal gommone al bivio, la cengia
+  ok    la gola fino in fondo
+  (gola: le pozze chiuse sono 0)
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza86, a 4:06
+  ok    cade il sole e ci si ritrova seduti sul gommone giallo
+  · checkpoint 60_rapide_innesto/Rapide/Ripartenza87, a 5:05
+  ok    il gorgo e il nastro portano in cima
+  ok    si slaccia la cintura con E
+  ok    sulla terrazza fino alla porta
+  ok    la porta della terrazza si apre sul raccordo
+Il corridoio C2 e la scala del fiume
+  · checkpoint Tecnici/Logica/Checkpoint/CheckpointRaccordo, a 5:10
+  ok    dalla terrazza alla porta di servizio
+  ok    giù per la scala fino al capannone
+  ok    il fiume è caricato
+Il fiume lento, con lo squalo
+  · checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso, a 5:20
+  ok    nel capannone, accanto al bagnino in coda, fino all'imbarco
+  ok    si sale sulla ciambella con E
+  · checkpoint Risalita/Fiume/Checkpoint/CheckpointApprodo, a 7:36
+  ok    in ciambella fino all'approdo (tratti ["Imbarco", "Giusto1", "Giusto2", "Uscita"], morsi 0, acqua 20 l)
+  ok    il labirinto dei cieli
+L'infermeria
+  ok    per la porta del personale, dentro l'infermeria
+  · checkpoint Risalita/Infermeria/Checkpoint/DopoLuce, a 8:01
+  ok    il getto sull'interruttore: torna la luce (restano 18.2 l)
+  ok    allo schedario
+  ok    il cassetto con l'adesivo rosa
+  · checkpoint Risalita/Infermeria/Checkpoint/DopoRadiografia, a 8:04
+  ok    la radiografia
+  ok    al negatoscopio
+  · checkpoint Risalita/Infermeria/Checkpoint/DopoNegatoscopio, a 8:05
+  ok    la radiografia appoggiata: si contano i puntini
+  ok    alla cassaforte
+  ok    le rotelle su [4, 1, 7] aprono la cassaforte
+  ok    la tessera
+  ok    la porta nord si spalanca
+La stanza delle pozze
+  ok    alla porta nord
+  · checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, a 8:17
+  ok    nella stanza delle pozze
+  ok    davanti a una pozza turchese
+  ok    le pozze turchese si svuotano
+  ok    davanti a una pozza viola
+  ok    le pozze viola si svuotano
+  ok    davanti a una pozza arancione
+  · checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointRisolto, a 8:30
+  ok    le pozze arancione si svuotano
+  ok    i tre colori giusti: la porta stagna si apre
+  ok    intorno alle pozze fino alla porta stagna
+  ok    su per la scala di servizio fino a C3
+La porta degli artisti
+  ok    davanti alla porta
+  ok    le quinte si caricano
+  · checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointPorta, a 8:47
+  ok    nei camerini
+  ok    e il gioco salva dietro la porta
+  ok    sul disco c'è il salvataggio (Risalita/ZonaQuinte/QuinteShow/CheckpointPorta, ordine 151.0)
+
+Checkpoint: CheckpointT7Inizio, Ripartenza81, Ripartenza82, Ripartenza83, Ripartenza84, Ripartenza85, Ripartenza86, Ripartenza87, CheckpointRaccordo, CheckpointIngresso, CheckpointApprodo, DopoLuce, DopoRadiografia, DopoNegatoscopio, CheckpointIngresso, CheckpointRisolto, CheckpointPorta
+Scorciatoie: 0. Morti: 0. Tempo di gioco: 8:47
+RISULTATO: 53 controlli ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 39 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    10 s  Rapide: la strada, le due vie, la regola dell'asciutto
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_strada.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La regola
+  ok  R1 e' asciutto
+  ok  R2 e' asciutto
+  ok  R4 e' asciutto
+  ok  R5 e' asciutto
+  ok  F0 e' asciutto
+  ok  H1 e' asciutto
+  ok  H2 e' asciutto
+  ok  H3 e' asciutto
+  ok  H4 e' asciutto
+  ok  H5 e' asciutto
+  ok  R3 sta sotto la riga: bagnato
+  ok  sulla spiaggia 2 punti su 5 stanno nel bagnato
+  ok  laguna_a: 18 uscite
+  ok  laguna_b: 1 uscite
+  ok  D1: 9 uscite
+  ok  D2: 9 uscite
+  ok  S1: 1 uscite
+  ok  S2: 1 uscite
+  ok  S3: 1 uscite
+  ok  S4: 1 uscite
+La strada
+  ok  porta-R5 a passo
+  ok  porta-R5 di corsa
+  ok  cengia e gola a passo
+  ok  spiaggia di corsa
+  ok  il sole e' sceso col progresso (a 0.1)
+TEST rapide strada: 25 ok, 0 KO
+WARNING: 967 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    21 s  Rapide: riga del sale, traghetto, gola, agnellino
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_scene.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La vacanza, poi la riga del sale
+  ok  per trenta secondi sulla pedana non c'e' nessuno
+  ok  parte da sola affacciandosi dalla pedana
+  ok  finisce da sola
+  ok  le punte delle dita arrivano a -0.46, la riga e' a -0.45
+  ok  fermi, il sole non scende (4.20)
+L'agnellino
+  ok  non e' fra quelli che la tengono lontana
+Il traghetto
+  ok  arriva a R5 in 9.5 s
+  ok  di la' in 8.9 s, ancora a bordo
+  ok  arriva a R5 in 9.5 s
+  ok  di la' in 8.9 s, ancora a bordo
+  ok  arriva a R5 in 9.5 s
+  ok  di la' in 8.9 s, ancora a bordo
+  ok  dal gommone si sale sul bivio ((30.8, -0.4, -0.3))
+La gola
+  ok  S1 svuotata: lei non esce piu' di li'
+  ok  S2 svuotata: lei non esce piu' di li'
+  ok  la prima si riapre
+  ok  ancora giorno
+  ok  alla quarta cade il sole
+TEST rapide scene: 18 ok, 0 KO
+WARNING: 963 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    18 s  Rapide: la notte e il giro (tre partenze, mani, cintura, vista sotto i 58 gradi al secondo)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_giro.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+da (17.4, -2.4, 25.2)
+  ok  seduto dopo 8.8 s dalla caduta del sole
+  ok  nessuno muore
+  ok  nel gorgo la vista gira al piu' a 56 gradi al secondo, e gira
+  ok  il suo occhio non esce mai dal viso (al piu' 16 gradi, a 13.3 s)
+  ok  i polsi non si piegano mai oltre i 45 gradi (al piu' 42, L a 19.95 s)
+  ok  le braccia non si incrociano (gomito a 0.51 m dalla sua parte)
+  ok  gli avambracci passano sopra la gomma (2 cm, L a 17.58 s, tratto 9, (-0.67, 0.91, 0.91))
+  ok  il gommone non fa scatti (al piu' 0.13 m a fotogramma, scende a 4.8 m/s, a 24.1 s; scivolo 14.5 m)
+  ok  le sue mani restano a 0.79 m dagli occhi
+  ok  il petto resta al pelo (quota -2.10, il pelo a -2,6)
+  ok  al clic le punte delle dita sono sulle fibbie (0.06 e 0.06 m)
+  ok  in cima si puo' slacciare
+  ok  un clic non basta
+  ok  due clic: libero
+  ok  in piedi sulla terrazza ((4.2, 3.6, -9.2))
+  ok  cammina fino a (4.0, 3.6, -7.2)
+  ok  cammina fino a (0.9, 3.6, -7.08)
+  ok  qualcuno tira su il sole
+da (31.0, -1.7, 24.2)
+  ok  seduto dopo 6.8 s dalla caduta del sole
+  ok  nessuno muore
+da (22.4, -2.5, 27.6)
+  ok  seduto dopo 8.5 s dalla caduta del sole
+  ok  nessuno muore
+TEST rapide giro: 22 ok, 0 KO
+WARNING: 980 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     7 s  Rapide: le sette ripartenze
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_ripartenze.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  ordine 81
+  ok  da 81 si sta in piedi ((1.8, 0.0, 0.0))
+  ok  ordine 82
+  ok  da 82 si sta in piedi ((8.400001, 0.6, 2.6))
+  ok  ordine 83
+  ok  da 83 si sta in piedi ((21.6, -0.2, -3.6))
+  ok  ordine 84
+  ok  da 84 si sta in piedi ((31.4, -0.5, -0.1))
+  ok  ordine 85
+  ok  da 85 si sta in piedi ((35.8, -0.9, 17.2))
+  ok  ordine 86
+  ok  da 86 si sta in piedi ((22.4, -2.6, 27.0))
+  ok  ordine 87
+  ok  da 87 si sta in piedi ((4.0, 3.6, -8.6))
+  ok  le quattro pozze restano chiuse
+  ok  traghetto e lezione fatti
+  ok  dopo il giro è notte, col sole a mezzo
+TEST rapide ripartenze: 17 ok, 0 KO
+WARNING: 1037 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    24 s  Rapide montate nella sala: dalla sala pompe al fiume a piedi, porte, caricamento, liberazione
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_innesto.gd strada
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Prima del risveglio
+  ok  niente zona e niente caricamento
+  ok  la porta della sala pompe aspetta le rapide
+Dopo il risveglio
+INFO fotogramma da 58 ms dopo 169 ms (costruisce false, da chiedere 25)
+INFO fotogramma da 62 ms dopo 254 ms (costruisce false, da chiedere 23)
+INFO fotogramma da 41 ms dopo 312 ms (costruisce false, da chiedere 20)
+INFO fotogramma da 56 ms dopo 391 ms (costruisce false, da chiedere 17)
+INFO fotogramma da 26 ms dopo 604 ms (costruisce true, da chiedere 0)
+INFO fotogramma da 32 ms dopo 1966 ms (costruisce true, da chiedere 0)
+INFO fotogramma da 26 ms dopo 2072 ms (costruisce true, da chiedere 0)
+  ok  pronta dopo 2.2 s, il fotogramma più lungo 62 ms
+  ok  il fiume non si carica ancora
+La porta di L1
+  ok  in piedi sul pianerottolo L1
+INFO fermo a (7.86, -5.38, 52.27) verso (7.8, -5.4, 51.0) davanti: 60_rapide_innesto/CorpoParatia
+  ok  la rampa F2 è murata
+INFO fermo a (8.87, -5.42, 52.94) verso (10.5, -5.4, 52.96) davanti: 60_rapide_innesto/PortaRapide/Anta/CollisionePorta
+  ok  la porta chiusa ferma
+  ok  la porta si apre e di là c'è la zona
+  ok  a piedi fino alla pedana
+  ok  ripartenza 82 presa (82)
+L'uscita
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 14 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  il fiume si è caricato in 3.6 s
+  ok  la porta di T si apre
+  ok  sul pianerottolo T
+  ok  per C2 fino alla porta di servizio del fiume
+  ok  lontano, la zona si libera
+  ok  e le porte si richiudono: di la' non c'e' il vuoto
+TEST rapide innesto: 16 ok, 0 KO
+WARNING: 945 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    35 s  Rapide montate nella sala: le sette ripartenze
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_innesto.gd ripartenze
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Le ripartenze
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 53 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  da 81: in piedi a (1.8, 0.0, 0.0)
+  ok  da 82: in piedi a (8.400001, 0.6, 2.6)
+  ok  da 83: in piedi a (21.6, -0.2, -3.6)
+  ok  da 84: in piedi a (31.4, -0.5, -0.1)
+  ok  da 85: in piedi a (35.8, -0.9, 17.2)
+  ok  da 86: in piedi a (22.4, -2.6, 27.0)
+  ok  da 87: in piedi a (4.0, 3.6, -8.6)
+TEST rapide innesto: 7 ok, 0 KO
+WARNING: 1008 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     7 s  Rapide: dalla gola d'ingresso alla pedana, a sette distanze dalle pareti
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_ingresso.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  z 2.65: fino a (8.0, 0.6, 2.9)
+  ok  z 2.75: fino a (8.02, 0.6, 2.89)
+  ok  z 2.9: fino a (8.02, 0.6, 2.9)
+  ok  z 3.2: fino a (8.05, 0.6, 3.2)
+  ok  z 3.5: fino a (8.01, 0.6, 3.5)
+  ok  z 3.8: fino a (8.02, 0.6, 3.7)
+  ok  z 3.95: fino a (8.04, 0.6, 3.67)
+TEST rapide ingresso: 7 ok, 0 KO
+WARNING: 1014 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::ROSSO    20 s  Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_stupore.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Le scaglie e il tubo
+  ok  340 scaglie, staccate dalla roccia 0
+  ok  il gommone arenato poggia: 24 punti su 24, il piu' alto a 0.0 cm, in (39.4, -0.9, 14.9)
+  ok  il tubo ha 29 giunti e scende a 4 pozze
+Le lampade
+  ok  quattro rosse e la gabbia della pedana, accese [4, true]
+  ok  da ogni passo della strada (27) se ne vede almeno una; ciechi []
+  ok  la più sola ne ha un'altra a 14.6 m
+  ok  appese: [["LampadaGabbiaPedana", 8.0], ["LampadaRossaCurva", 4.2], ["LampadaRossaPalo", 30.8], ["LampadaRossaBocca", 41.4], ["LampadaRossaGola", 34.9]]
+L'orma
+  ok  dal secondo scoglio la scena parte
+  ok  la mano arriva sull'orma (palmo a 0.10 m) e se ne va
+  ok  e lascia libera la scena
+I lampi
+  ok  il primo, guardando il sole
+  ok  il secondo aspetta che si guardi
+  ok  e poi arriva
+Il momento prima, la caduta, il nero
+  ok  prima di cadere il sole cresce (1.55) e le lucine che restano sono tutte accese
+  ok  il tremito: al più 1 colpi di luce in un secondo
+  ok  tre quarti di secondo dopo è tutto spento, le rosse e la gabbia comprese
+  ok  nel nero l'ultimo lampo: è in piedi
+  ok  con la corrente del cratere tornano le tre rosse, le due lampade dell'ingresso no
+Il vulcano batte
+  ok  due colpi e una pausa: al più 2 al secondo, e fra uno e l'altro è buio (0.000)
+  ok  con «riduci i lampi» sale e scende piano (massimo 0.50, salto 0.008 a fotogramma)
+  ok  nel colpo la gola si accende (da 1.6 a 4.6), e mentre il faro riparte il vulcano aspetta
+Gli occhi al buio
+  ok  dal boccaporto entra la notte: dopo un secondo 0.19, dopo sei 1.80, e dopo un colpo di luce di nuovo 0.30
+Il faro caduto prova a ripartire
+  ok  caduto, è spento: nessuna luce
+  ok  un colpo di 0.8 s: si accende e muore (0.78 s)
+  ok  al più 2 colpi di luce in un secondo
+  ok  un colpo di 1.5 s: si accende e muore (1.48 s)
+  ok  al più 2 colpi di luce in un secondo
+  ok  la prima volta entro 7 s anche a chi non guarda, poi 3 volte in un minuto e mezzo
+  ok  fra una e l'altra [30, 32] s
+  ok  lei si vede solo nel colpo di luce (4.8 s in tutto)
+Riduci i lampi
+  ok  un chiarore solo, lento (massimo 0.45, salto 0.015 a fotogramma)
+  KO  anche il faro: metà e lento (massimo 0.50, salto 0.011 a fotogramma)
+TEST rapide stupore: 31 ok, 1 KO
+WARNING: 999 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo: codice d'uscita 1 (tools/ci/elenco/rapide.toml)
+    KO  anche il faro: metà e lento (massimo 0.50, salto 0.011 a fotogramma)
+::group::verde    59 s  Rapide montate nella sala: tutta la zona a piedi, senza teletrasporti
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_innesto.gd tutta
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Tutta la zona a piedi
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 13 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  da L1 a T in 114 s: { "pedana": 4.8, "scogli": 10.0333333333333, "traghetto": 34.9, "cengia": 43.15, "gola": 50.2, "giro": 110.833333333333, "porta T": 113.95 }
+  ok  fuori, sul pianerottolo T
+TEST rapide innesto: 2 ok, 0 KO
+WARNING: 895 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 10 verdi, 1 rossi, 7.0 minuti
+  ROSSO Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo

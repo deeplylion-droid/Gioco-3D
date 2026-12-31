@@ -1,0 +1,4 @@
+prove-rapide: esce 1 in 422 s
+   ::group::ROSSO    20 s  Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo
+   TEST: 10 verdi, 1 rossi, 7.0 minuti
+   ROSSO Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo

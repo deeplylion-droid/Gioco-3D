@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La vacanza, poi la riga del sale
+  ok  per trenta secondi sulla pedana non c'e' nessuno
+  ok  parte da sola affacciandosi dalla pedana
+  ok  finisce da sola
+  ok  le punte delle dita arrivano a -0.46, la riga e' a -0.45
+  ok  fermi, il sole non scende (4.20)
+L'agnellino
+  ok  non e' fra quelli che la tengono lontana
+Il traghetto
+  ok  arriva a R5 in 9.5 s
+  ok  di la' in 8.9 s, ancora a bordo
+  ok  arriva a R5 in 9.5 s
+  ok  di la' in 8.9 s, ancora a bordo
+  ok  arriva a R5 in 9.5 s
+  ok  di la' in 8.9 s, ancora a bordo
+  ok  dal gommone si sale sul bivio ((30.8, -0.4, -0.3))
+La gola
+  ok  S1 svuotata: lei non esce piu' di li'
+  ok  S2 svuotata: lei non esce piu' di li'
+  ok  la prima si riapre
+  ok  ancora giorno
+  ok  alla quarta cade il sole
+TEST rapide scene: 18 ok, 0 KO
+WARNING: 963 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

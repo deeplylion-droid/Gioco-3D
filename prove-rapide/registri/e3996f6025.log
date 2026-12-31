@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Prima del risveglio
+  ok  niente zona e niente caricamento
+  ok  la porta della sala pompe aspetta le rapide
+Dopo il risveglio
+INFO fotogramma da 58 ms dopo 169 ms (costruisce false, da chiedere 25)
+INFO fotogramma da 62 ms dopo 254 ms (costruisce false, da chiedere 23)
+INFO fotogramma da 41 ms dopo 312 ms (costruisce false, da chiedere 20)
+INFO fotogramma da 56 ms dopo 391 ms (costruisce false, da chiedere 17)
+INFO fotogramma da 26 ms dopo 604 ms (costruisce true, da chiedere 0)
+INFO fotogramma da 32 ms dopo 1966 ms (costruisce true, da chiedere 0)
+INFO fotogramma da 26 ms dopo 2072 ms (costruisce true, da chiedere 0)
+  ok  pronta dopo 2.2 s, il fotogramma più lungo 62 ms
+  ok  il fiume non si carica ancora
+La porta di L1
+  ok  in piedi sul pianerottolo L1
+INFO fermo a (7.86, -5.38, 52.27) verso (7.8, -5.4, 51.0) davanti: 60_rapide_innesto/CorpoParatia
+  ok  la rampa F2 è murata
+INFO fermo a (8.87, -5.42, 52.94) verso (10.5, -5.4, 52.96) davanti: 60_rapide_innesto/PortaRapide/Anta/CollisionePorta
+  ok  la porta chiusa ferma
+  ok  la porta si apre e di là c'è la zona
+  ok  a piedi fino alla pedana
+  ok  ripartenza 82 presa (82)
+L'uscita
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 14 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  il fiume si è caricato in 3.6 s
+  ok  la porta di T si apre
+  ok  sul pianerottolo T
+  ok  per C2 fino alla porta di servizio del fiume
+  ok  lontano, la zona si libera
+  ok  e le porte si richiudono: di la' non c'e' il vuoto
+TEST rapide innesto: 16 ok, 0 KO
+WARNING: 945 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

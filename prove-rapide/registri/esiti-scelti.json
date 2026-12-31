@@ -1,0 +1,105 @@
+[
+ {
+  "nome": "Lei: nelle rapide viene quando ti sente",
+  "id": "99838c56c1",
+  "da": "tools/ci/elenco/jilly_mente.toml",
+  "secondi": 9.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_strada_080, tratto 2: le rapide, il fiume, il labirinto, l'infermeria, le pozze, col giocatore vero e tutto acceso",
+  "id": "12c61d6f38",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 213.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide: la strada, le due vie, la regola dell'asciutto",
+  "id": "3e35fb8b21",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 9.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide: riga del sale, traghetto, gola, agnellino",
+  "id": "81b98b4867",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 21.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide: la notte e il giro (tre partenze, mani, cintura, vista sotto i 58 gradi al secondo)",
+  "id": "22729248d8",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 18.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide: le sette ripartenze",
+  "id": "ebabe995bf",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 6.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide montate nella sala: dalla sala pompe al fiume a piedi, porte, caricamento, liberazione",
+  "id": "e3996f6025",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 23.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide montate nella sala: le sette ripartenze",
+  "id": "a5400d1360",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 35.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide: dalla gola d'ingresso alla pedana, a sette distanze dalle pareti",
+  "id": "89d639d2db",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 6.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo",
+  "id": "26656c68ea",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 19.8,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "KO  anche il faro: metà e lento (massimo 0.50, salto 0.011 a fotogramma)"
+  ]
+ },
+ {
+  "nome": "Rapide montate nella sala: tutta la zona a piedi, senza teletrasporti",
+  "id": "23117b41db",
+  "da": "tools/ci/elenco/rapide.toml",
+  "secondi": 58.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

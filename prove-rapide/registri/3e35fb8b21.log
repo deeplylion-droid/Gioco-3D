@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+La regola
+  ok  R1 e' asciutto
+  ok  R2 e' asciutto
+  ok  R4 e' asciutto
+  ok  R5 e' asciutto
+  ok  F0 e' asciutto
+  ok  H1 e' asciutto
+  ok  H2 e' asciutto
+  ok  H3 e' asciutto
+  ok  H4 e' asciutto
+  ok  H5 e' asciutto
+  ok  R3 sta sotto la riga: bagnato
+  ok  sulla spiaggia 2 punti su 5 stanno nel bagnato
+  ok  laguna_a: 18 uscite
+  ok  laguna_b: 1 uscite
+  ok  D1: 9 uscite
+  ok  D2: 9 uscite
+  ok  S1: 1 uscite
+  ok  S2: 1 uscite
+  ok  S3: 1 uscite
+  ok  S4: 1 uscite
+La strada
+  ok  porta-R5 a passo
+  ok  porta-R5 di corsa
+  ok  cengia e gola a passo
+  ok  spiaggia di corsa
+  ok  il sole e' sceso col progresso (a 0.1)
+TEST rapide strada: 25 ok, 0 KO
+WARNING: 967 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
