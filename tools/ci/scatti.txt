@@ -1,2 +1,4 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52887677754
+# La scala di servizio e i corridoi della risalita: la rossa che gira, in faccia e nel muro.
+scale-faccia || luce/bilancio.gd | {} zona=scale varianti=com giro=0.25 scala=0.6 elenco=1
+scale-muro || luce/bilancio.gd | {} zona=scale varianti=com giro=0.75 scala=0.6
