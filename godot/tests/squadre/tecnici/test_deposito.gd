@@ -141,11 +141,14 @@ func _run() -> void:
 	await _vai(Vector3(-19.0, 0, 28.8), 200)
 	check(p.binario != null or p.global_position.y < -1.0, "si scivola")
 	var t := 0
+	var schizzi := false
 	while p.binario != null and t < 600:
+		schizzi = schizzi or (p.get_node(^"SlideFx") as SlideFx)._lati.any(func(g: GPUParticles3D) -> bool: return g.emitting)
 		t += 1
 		await get_tree().physics_frame
 	await _passi(40)
 	check(absf(p.global_position.y - F) < 0.1 and p.global_position.x < -24.0, "in fondo in %.1f s, in piedi sui bancali (%s)" % [t / 60.0, p.global_position])
+	check(not schizzi, "la lamiera è asciutta: scivolando non partono schizzi d'acqua")
 	await _passi(10)
 	await _vai(Vector3(-26.1, 0, 28.8))
 	await _passi(3)

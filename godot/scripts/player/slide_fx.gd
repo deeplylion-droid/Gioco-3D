@@ -71,7 +71,8 @@ func _aggiungi(p: GPUParticles3D) -> void:
 func _physics_process(_delta: float) -> void:
 	var v := player.velocity
 	var speed := v.length()
-	var attivo := player.is_sliding and speed > 1.0
+	# (nella lamiera asciutta dello scivolo dei pacchi l'acqua non c'è)
+	var attivo := player.is_sliding and speed > 1.0 and (player.binario == null or player.binario.bagnato)
 	for p in _lati + [_velo]:
 		if p.emitting != attivo:
 			p.emitting = attivo
