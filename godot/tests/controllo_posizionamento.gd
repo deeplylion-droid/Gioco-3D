@@ -44,12 +44,18 @@ const ZONE := [
 	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_fine", "parti": ["VascaShow"]},
 	# le quinte dello show (nella sala le carica ZonaQuinte, solo dalle pozze in poi): la scena da sola
 	{"scena": "res://scenes/show_quinte/quinte_show.tscn", "zona": "show_quinte"},
+	# il deposito dei premi e il labirinto dei cieli dipinti nascono da codice, a richiesta: una scena di prova li monta da soli
+	{"scena": "res://tests/squadre/scena/prova_deposito.tscn", "zona": "deposito"},
+	{"scena": "res://tests/squadre/scena/prova_labirinto.tscn", "zona": "labirinto"},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
 	# acquari davanti al portone "tutto compenetrato o fluttuante"). Si prepara lo stato ([method _prepara]) e
 	# si controllano solo le parti elencate; i casi già trovati nello stato iniziale non si ripetono.
 	# gli stati indicati dalle squadre (22 ottobre): quello che cambia più avanti nel gioco
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "interni", "stato": "interni_dopo", "parti": ["Interni"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "lei_fossa", "parti": ["Gioco/LeiSbuca"]},
+	# sala (30 dicembre): superata la vasca prendono posto palme, scivoli in alto e barchette (SalaDiPrima): chi entra non li ha
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "superata_la_vasca",
+			"parti": ["CieloSala", "30_racconto_flotta", "Sala/Dettagli"]},
 	# sala (24 dicembre): dopo il blackout qualcuno ha riordinato (OrdineSala): sdrai accatastati, pila, palma dritta, piscina piena
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
 			"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
@@ -440,11 +446,19 @@ func _prepara(stato: String) -> void:
 			for i in 30:
 				await get_tree().physics_frame
 			return
+		"superata_la_vasca":
+			for i in 5:
+				await get_tree().physics_frame
+			SalaDiPrima.vai_subito(SalaDiPrima.Tempo.PISCINA)
+			for i in 10:
+				await get_tree().physics_frame
+			return
 		"riordinato", "ritorni":
 			var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
 			# (appena nato, l'ordine guarda le luci in differita e, prima del blackout, si disfa: si aspetta che l'abbia fatto)
 			for i in 5:
 				await get_tree().physics_frame
+			SalaDiPrima.vai_subito(SalaDiPrima.Tempo.BUIO)      # (le palme, la torta: chi entra non le ha)
 			if ordine:
 				ordine.riordina()
 			if stato == "ritorni":

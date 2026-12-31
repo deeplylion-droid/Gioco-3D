@@ -41,7 +41,7 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	lastra = LastraOmbre.new()
 	vista.add_child(lastra)
 	var g := Node3D.new()
-	g.name = "jilly_luci"
+	g.name = "LuciSpettacolo"
 	add_child(g)
 	_calda = SpotLight3D.new()
 	_calda.name = "LavagnaLuminosa"
@@ -66,6 +66,8 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	_rosa.name = "RosaDalCanale"
 	_rosa.position = Vector3(0, -0.3, -3.6)
 	_rosa.light_color = LeiOmbra.ROSA
+	# (prende l'acqua e le assi, non la stoffa: sul telo una luce sola, e un colore per scena)
+	_rosa.light_cull_mask = 0xFFFFF & ~TeloOmbre.STRATO_TELO   # strati: fuori scena (il nodo è appena nato)
 	_rosa.omni_range = 5.0
 	_rosa.light_energy = 0.0
 	_rosa.visible = false
@@ -133,7 +135,8 @@ func _process(delta: float) -> void:
 	var piena := smoothstep(0.0, 0.9, t) * (1.0 - smoothstep(88.0, 91.6, t))
 	_calda.light_energy = 17.0 * piena * (0.96 + 0.04 * sin(t * 31.0))
 	var tinta := Color(1.0, 0.84, 0.58).lerp(Color(0.32, 0.50, 1.0), smoothstep(31.0, 35.0, t) * 0.9).lerp(Color(0.95, 0.42, 0.70), smoothstep(50.0, 54.0, t) * 0.8)
-	teatro.telo.rimanda(&"lavagna", tinta, 0.85 * piena)
+	# (un telo di otto metri acceso si sente in tutta la sala: le file, i muri e l'acqua prendono il colore della scena)
+	teatro.telo.rimanda(&"lavagna", tinta, 4.0 * piena)
 	if _ora(DURA, prima):
 		_fine_spettacolo()
 
@@ -163,7 +166,7 @@ func _lei(prima: float) -> void:
 	# dal bordo di sotto filtra rosa: non è la lampada
 	var rosa := smoothstep(49.5, 53.0, t) * (1.0 - smoothstep(88.0, 91.0, t))
 	_rosa.visible = rosa > 0.01
-	_rosa.light_energy = 2.6 * rosa * (0.8 + 0.2 * sin(t * 2.1))
+	_rosa.light_energy = 1.5 * rosa * (0.8 + 0.2 * sin(t * 2.1))
 	if _ora(50.4, prima):
 		l.solo_ombra_calda = true
 		l.altezza_fissa = -0.75

@@ -33,6 +33,54 @@ def lavori():
     return fuori
 
 
+def figli(capo):
+    """I processi col gioco avviati da «capo», e solo quelli: su una macchina con altri Godot aperti non si tocca nient'altro."""
+    padri = {}
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            padri[int(pid)] = int(open("/proc/%s/stat" % pid).read().rsplit(")", 1)[1].split()[1])
+        except OSError:
+            pass
+    fuori = []
+    for pid in padri:
+        su = pid
+        while su > 1 and su != capo:
+            su = padri.get(su, 0)
+        try:
+            if su == capo and "godot" in os.path.basename(os.readlink("/proc/%d/exe" % pid)).lower():
+                fuori.append(pid)
+        except OSError:
+            pass
+    return fuori
+
+
+def corri(comando, amb, registro):
+    """Lancia la prova e la aspetta. Col renderer vero Godot a volte resta fermo mentre si chiude, a immagini già fatte: quando run.gd ha
+    scritto «SI CHIUDE» e dopo mezzo minuto il processo c'è ancora, si scrive nel registro dove sono fermi i suoi thread e lo si termina.
+    (Nel gioco non succede: Game.esci() chiude il processo da sé.)"""
+    with open(registro, "w", encoding="utf-8") as r:
+        p = subprocess.Popen(comando, cwd=RADICE, env=amb, stdout=r, stderr=subprocess.STDOUT)
+        da = 0.0
+        while p.poll() is None:
+            time.sleep(2)
+            if da == 0.0:
+                da = time.time() if "SI CHIUDE" in open(registro, encoding="utf-8", errors="replace").read() else 0.0
+            elif time.time() - da > 30:
+                for pid in figli(p.pid):
+                    r.write("\nFERMO MENTRE SI CHIUDE, processo %d:\n" % pid)
+                    for t in sorted(os.listdir("/proc/%d/task" % pid)):
+                        try:
+                            stato = open("/proc/%s/task/%s/stat" % (pid, t)).read().rsplit(")", 1)[1].split()[0]
+                            nome, dove = (open("/proc/%s/task/%s/%s" % (pid, t, f)).read().strip() for f in ("comm", "wchan"))
+                            r.write("   %s %s %s\n" % (nome, stato, dove))
+                        except OSError:
+                            pass
+                    r.flush()
+                    os.kill(pid, 9)
+                break
+        return p.wait()
+
+
 def esegui(nome):
     variabili, test, argomenti = lavori()[nome]
     dove = os.path.join(RADICE, "build", "scatti", nome)
@@ -62,8 +110,7 @@ def esegui(nome):
                "--resolution", "1280x720", "--script", "res://tests/run.gd", "--", "res://tests/" + test, *arg]
     print(" ".join(shlex.quote(c) for c in comando), flush=True)
     inizio = time.time()
-    with open(os.path.join(dove, "registro.txt"), "w", encoding="utf-8") as r:
-        esce = subprocess.run(comando, cwd=RADICE, env=amb, stdout=r, stderr=subprocess.STDOUT).returncode
+    esce = corri(comando, amb, os.path.join(dove, "registro.txt"))
     registro = open(os.path.join(dove, "registro.txt"), encoding="utf-8", errors="replace").read()
     foto = sorted(f for f in os.listdir(dove) if f.endswith((".jpg", ".png")))
     riga = "%s: esce %d in %d s, %.1f GB, %d immagini, %d errori di script" % (

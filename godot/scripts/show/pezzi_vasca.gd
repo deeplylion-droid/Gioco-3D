@@ -57,6 +57,47 @@ static func leggera(src: Mesh, tetto: int) -> ArrayMesh:
 	return out
 
 
+## I pezzi fermi figli di [param casa] che si chiamano come in [param nomi] (con o senza il numero in fondo) diventano una mesh sola per
+## materiale e per riquadro di [param lato] metri: ogni scatola sciolta è una chiamata di disegno, e un'altra per ogni ombra. Chi si muove
+## da solo o si cambia dopo non va nell'elenco. [param nomi] vuoto: tutti quelli senza figli né script. [param nome]: come si chiama la mesh
+## (niente «asta» o «cavo»: il controllo di posizionamento cercherebbe i due capi di un filo solo).
+static func unisci(casa: Node3D, nomi: Array = [], lato := 10.0, nome := "PezziUniti") -> void:
+	var mucchi := {}
+	for c in casa.get_children():
+		var m := c as MeshInstance3D
+		if m == null or m.mesh == null or m.get_child_count() > 0 or m.get_script() != null or not m.visible:
+			continue
+		if not nomi.is_empty() and not String(m.name).rstrip("0123456789") in nomi:
+			continue
+		var q := (m.position / lato).round()
+		var mat := m.material_override if m.material_override else m.get_active_material(0)
+		var chi := "%d %d %d %d,%d" % [mat.get_instance_id() if mat else 0, m.cast_shadow, m.layers, int(q.x), int(q.z)]
+		if not mucchi.has(chi):
+			mucchi[chi] = []
+		(mucchi[chi] as Array).append(m)
+	for chi: String in mucchi:
+		var suoi: Array = mucchi[chi]
+		if suoi.size() < 2:
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for m: MeshInstance3D in suoi:
+			for i in m.mesh.get_surface_count():
+				st.append_from(m.mesh, i, m.transform)
+		var primo: MeshInstance3D = suoi[0]
+		var u := MeshInstance3D.new()
+		u.name = nome
+		u.mesh = st.commit()
+		u.material_override = primo.material_override if primo.material_override else primo.get_active_material(0)
+		u.cast_shadow = primo.cast_shadow
+		u.layers = primo.layers   # strati: fuori scena (il nodo è appena nato)
+		u.set_meta(&"pezzi", suoi.map(func(m: MeshInstance3D) -> String: return String(m.name)))
+		casa.add_child(u, true)
+		for m: MeshInstance3D in suoi:
+			casa.remove_child(m)
+			m.free()
+
+
 static func _metti(parent: Node, mesh: Mesh, pos: Vector3, material: Material, nome: String) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
