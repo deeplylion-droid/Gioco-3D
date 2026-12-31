@@ -9,7 +9,7 @@ uniform vec3 luce = vec3(1.0);        // il suo colore (lineare) per la sua ener
 uniform float lungo = 4.0;            // fin dove si vede la polvere (m)
 uniform float apre = 0.6;             // tangente dell'apertura del cono; 0: una lampada tonda
 uniform float quanta : hint_range(0.0, 1.0) = 0.0;
-uniform float chiara = 0.45;
+uniform float chiara = 0.6;
 const float AVANTI = 0.45;            // quanto rimanda la luce in avanti, verso chi guarda la lampada
 varying vec3 v_c;
 void vertex() {
@@ -32,7 +32,7 @@ void vertex() {
 	p += 0.09 * vec3(sin(t * 0.29 + s.x * 40.0), 0.4 * sin(t * 0.21 + s.y * 40.0), sin(t * 0.25 + s.z * 40.0));
 	vec3 occhi = CAMERA_POSITION_WORLD - p;
 	float d = length(occhi);
-	float misura = 0.0046 * (0.5 + 1.1 * s.w * s.w);
+	float misura = 0.0052 * (0.5 + 1.1 * s.w * s.w);
 	float w = max(misura, 1.2 * d / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y));
 	VERTEX = (VIEW_MATRIX * vec4(p, 1.0)).xyz + vec3(VERTEX.xy * w * 2.0, 0.0);
 	vec3 raggio = p - da;

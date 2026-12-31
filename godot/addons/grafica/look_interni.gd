@@ -37,7 +37,7 @@ extends Node3D
 @export var nebbia_emergenza_regia := 0.6
 ## Il neon del corridoio, fra pareti chiare: la lampada tonda è bassa ma muore piano (i muri accanto restano a metà, quelli lontani
 ## si leggono ancora), e sotto fa il suo cerchio a terra.
-@export var energia_neon_corridoio := 1.0
+@export var energia_neon_corridoio := 0.9
 @export var energia_cerchio_neon := 1.0
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)

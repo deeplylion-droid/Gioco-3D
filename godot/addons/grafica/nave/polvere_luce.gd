@@ -13,6 +13,8 @@ const OGNI := 0.3
 const LONTANO := 13.0
 ## Quanto sfuma quando una lampada prende il posto di un'altra (al secondo).
 const SFUMA := 0.9
+## Un fascio conta così tanto più di una lampada tonda: la polvere si vede dove la luce ha un bordo.
+const FASCI := 2.5
 ## Fuori, sotto la pioggia, la polvere non c'è.
 const FUORI := [&"torre"]
 
@@ -93,7 +95,7 @@ func _scegli(cam: Camera3D) -> void:
 		var verso := (centro - da).normalized().dot(avanti)
 		if d > 1.5 and verso < 0.35:
 			continue
-		voti.append([l.light_energy * LuciBianche.call(&"_fattore_di", l) * (0.4 + verso) / (1.0 + d * 0.35), l])
+		voti.append([sqrt(l.light_energy * float(LuciBianche.call(&"_fattore_di", l))) * (FASCI if l is SpotLight3D else 1.0) * (0.4 + verso) / (1.0 + d * 0.35), l])
 	voti.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	var scelte: Array = voti.slice(0, POSTI).map(func(v: Array) -> Light3D: return v[1])
 	for l: Light3D in scelte:
