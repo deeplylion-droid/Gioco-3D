@@ -13,11 +13,20 @@ const SOTTO := AABB(Vector3(-43.6, -9.6, 20.2), Vector3(25.4, 9.3, 10.4))
 ## Il magazzino, da cui si vedono la bocca e il montacarichi.
 const MAGAZZINO := AABB(Vector3(-21.0, -0.3, 13.0), Vector3(9.5, 4.0, 32.0))
 
+## La quota del pavimento del deposito e il suo muro nord.
+const PIANO := -4.6
+const Z0 := 20.6
+## I pezzi pesanti si caricano e non si nominano: se no la sala li compilerebbe prima di aprirsi.
+const STANZA := "res://scripts/risalita/deposito/deposito_premi.gd"
+const MONTACARICHI := "res://scripts/risalita/deposito/montacarichi.gd"
+const ARGANO := "res://scripts/risalita/deposito/argano_montacarichi.gd"
+const CONTA := "res://scripts/risalita/deposito/conta_deposito.gd"
+
 var tessera: TesseraRubata
-var stanza: DepositoPremi
+var stanza: Node3D
 var scivolo: ScivoloPacchi
-var montacarichi: Montacarichi
-var argano: ArganoMontacarichi
+var montacarichi: Node3D
+var argano: Node3D
 var _radice: Node3D
 var _costruendo := false
 var _aperto_il_muro := false
@@ -95,7 +104,8 @@ func _process(_delta: float) -> void:
 	var pos := p.global_position
 	_chiudi_i_vani(_radice == null or _costruendo)
 	if _radice == null:
-		if _serve() or dentro(pos):
+		# (prima gli script, nel loro thread: compilati qui fermavano il gioco)
+		if (_serve() or dentro(pos)) and Game.script_pronti([STANZA, MONTACARICHI, ARGANO, CONTA]):
 			_costruisci(true)
 		return
 	if _costruendo:
@@ -116,12 +126,12 @@ func _costruisci(a_pezzi: bool) -> void:
 	GameState.in_costruzione(_radice)
 	add_child(_radice)
 	var r := _radice
-	stanza = DepositoPremi.new()
+	stanza = (load(STANZA) as GDScript).new()
 	stanza.name = "Stanza"
-	stanza.costruzione_a_pezzi = a_pezzi
+	stanza.set(&"costruzione_a_pezzi", a_pezzi)
 	r.add_child(stanza)
 	if a_pezzi:
-		await stanza.costruisci_a_pezzi()
+		await stanza.call(&"costruisci_a_pezzi")
 		if not _vivo(r):
 			return
 	scivolo = ScivoloPacchi.new()
@@ -131,14 +141,14 @@ func _costruisci(a_pezzi: bool) -> void:
 		await get_tree().process_frame
 		if not _vivo(r):
 			return
-	montacarichi = Montacarichi.new()
+	montacarichi = (load(MONTACARICHI) as GDScript).new()
 	montacarichi.name = "Montacarichi"
 	r.add_child(montacarichi)
-	argano = ArganoMontacarichi.new()
+	argano = (load(ARGANO) as GDScript).new()
 	argano.name = "Argano"
-	argano.montacarichi = montacarichi
+	argano.set(&"montacarichi", montacarichi)
 	r.add_child(argano)
-	argano.position = Vector3(-33.35, DepositoPremi.PIANO + 1.15, DepositoPremi.Z0)
+	argano.position = Vector3(-33.35, PIANO + 1.15, Z0)
 	if a_pezzi:
 		await RiscaldamentoShader.disegna_fuori_vista(r, get_viewport())
 		if not _vivo(r):
@@ -147,7 +157,7 @@ func _costruisci(a_pezzi: bool) -> void:
 	tessera.scivolo = scivolo
 	tessera.entra(stanza)
 	tessera._concilia()
-	var c := ContaDeposito.monta(stanza, tessera)
+	var c: Node = (load(CONTA) as GDScript).call(&"monta", stanza, tessera)
 	if c:
 		c.argano = argano
 		c.conta.cerca.connect(stanza.premi.tradisci)

@@ -53,7 +53,6 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	_calda.spot_angle = 60.0
 	_calda.spot_attenuation = 0.7
 	_calda.spot_angle_attenuation = 0.35
-	_calda.light_size = 0.03
 	_calda.light_volumetric_fog_energy = 0.0
 	_calda.shadow_enabled = true
 	_calda.shadow_bias = 0.04

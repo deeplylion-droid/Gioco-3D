@@ -3,7 +3,7 @@ extends Node3D
 ## Camerini, tana, teatro d'ombre e fossa (docs/visione/reparti/show_quinte.md). L'origine del nodo è il centro del bordo
 ## del palco: nel mondo [constant ORIGINE]. Si costruisce un passo per fotogramma con [member costruzione_a_pezzi].
 
-const ORIGINE := Vector3(-53.5, 0.0, 30.0)
+const ORIGINE := ZonaQuinte.ORIGINE
 ## Gli ordini dei checkpoint (fra le pozze, 148, e la serranda, 160).
 const ORDINI := {"porta": 151, "tana": 152, "segno_a": 153, "segno_c": 154, "palco": 155}
 
@@ -241,7 +241,8 @@ func _physics_process(delta: float) -> void:
 		if teatro.visible != si:
 			for n: Node3D in [teatro, regola, recita, sipario, dietro, sedia]:
 				n.visible = si
-		# (la foresta dei costumi sta dietro un muro finché non si arriva ai costumi del camerino: né disegnata né nelle ombre)
+		# (la foresta dei costumi sta dietro un muro, e il suo vano è coperto dalle strisce, che cominciano ad aprirsi a 92 cm, cioè a z 43,2: fino
+		# a lì né disegnata né nelle ombre)
 		var q := p.global_position
 		si = q.z > 43.2 or q.x < -40.5
 		for k in 2:

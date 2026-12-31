@@ -192,7 +192,7 @@ func _porte_basse(p: PezziShow) -> void:
 		p.box(Vector3(0.85, 0.09, 0.075), Vector3(x, 1.505, z + v * 0.0375), PezziShow.assi(), &"")
 		p.sfera(Vector3(x + 0.27, 0.62, z + v * 0.075), 0.028, PezziShow.ottone())
 		p.tubo(Vector3(x + 0.27, 0.62, z + v * 0.04), Vector3(x + 0.27, 0.62, z + v * 0.07), 0.010, PezziShow.ottone(), 8)
-		_stella(p, Vector3(x, 0.98, z + v * 0.047), 0.085, v)
+		p.stella(Vector3(x, 0.98, z + v * 0.047), 0.085, v)
 		# il contrassegno, come all'asilo; il cubo non ce l'ha: per lui il cartoncino col sorriso
 		var id: StringName = [&"", &"margherita", &"berretto", &"squalo", &"aquilone", &"ape"][i]
 		var q := Contrassegni.targhetta(5) if id == &"" else Contrassegni.segno(id, 0.19)
@@ -211,25 +211,6 @@ func _porte_basse(p: PezziShow) -> void:
 			var mm := (g as MeshInstance3D).mesh.surface_get_material(0).duplicate() as BaseMaterial3D
 			mm.albedo_color = colori[i]
 			(g as MeshInstance3D).set_surface_override_material(0, mm)
-
-
-func _stella(p: PezziShow, c: Vector3, r: float, verso: float) -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var cima := Vector3(0, 0, 0.022 * verso)
-	for k in 10:
-		var a0 := PI * 0.5 + TAU * k / 10.0
-		var a1 := PI * 0.5 + TAU * (k + 1) / 10.0
-		var q0 := Vector3(cos(a0), sin(a0), 0) * (r if k % 2 == 0 else r * 0.42)
-		var q1 := Vector3(cos(a1), sin(a1), 0) * (r if k % 2 == 1 else r * 0.42)
-		var tri := [cima, q1, q0] if verso > 0.0 else [cima, q0, q1]
-		var n: Vector3 = (tri[2] - tri[0]).cross(tri[1] - tri[0]).normalized()
-		for t: Vector3 in tri:
-			st.set_normal(n)
-			st.add_vertex(t)
-	# (con gli indici, come il resto dell'ottone: senza, nella mesh unita le stelle sparivano)
-	st.index()
-	p.mesh(st.commit(), Transform3D(Basis.IDENTITY, c), PezziShow.ottone())
 
 
 func _tombino(p: PezziShow, c: Vector3, lato := 0.45) -> void:
@@ -321,10 +302,21 @@ func _toletta(p: PezziShow) -> void:
 	var caso := RandomNumberGenerator.new()
 	caso.seed = 3
 	var tinte := [Color(0.55, 0.12, 0.25), Color(0.62, 0.54, 0.40), Color(0.20, 0.30, 0.42), Color(0.52, 0.36, 0.14)]
+	var messi: Array[Vector3] = []      # (x, z, raggio)
 	for i in 13:
 		var h := caso.randf_range(0.06, 0.15)
 		var rr := caso.randf_range(0.022, 0.045)
 		var q := Vector3(lerpf(s.position.x + 0.1, s.end.x - 0.1, caso.randf()), 0.77, SPECCHIO_Z + caso.randf_range(0.12, 0.36))
+		# (chi capita addosso a un altro si scosta: due erano uno dentro l'altro)
+		for giro in 12:
+			for v in messi:
+				var via := Vector2(q.x - v.x, q.z - v.y)
+				var manca := v.z + rr * 1.05 + 0.006 - via.length()
+				if manca > 0.0:
+					via = via.normalized() * manca if via.length() > 0.002 else Vector2(manca, 0.0)
+					q.x += via.x
+					q.z = clampf(q.z + via.y, SPECCHIO_Z + 0.12, SPECCHIO_Z + 0.40)
+		messi.append(Vector3(q.x, q.z, rr * 1.05))
 		p.tubo(q, q + Vector3(0, h, 0), rr, PezziShow.colore("vasetto%d" % (i % 4), tinte[i % 4], 0.22), 14)
 		p.tubo(q + Vector3(0, h, 0), q + Vector3(0, h + 0.018, 0), rr * 1.05, PezziShow.ottone(), 14)
 
@@ -484,13 +476,15 @@ func _tana() -> void:
 	var cx := (x0 + x1) * 0.5
 	var z0 := t.position.y
 	var z1 := t.end.y
-	p.box(Vector3(x1 - x0 + 0.4, 0.2, 3.65), Vector3(cx, -0.1, 45.8 + 3.65 * 0.5), PezziShow.assi_nere(), &"legno")
+	# (il pavimento finisce dove comincia quello dei costumi, e il vano è un filo più largo del loro: i due muri si toccano, e con le facce sullo
+	# stesso piano sfarfallavano)
+	p.box(Vector3(x1 - x0 + 0.3, 0.2, 3.65), Vector3(cx - 0.05, -0.1, 45.8 + 3.65 * 0.5), PezziShow.assi_nere(), &"legno")
 	p.box(Vector3(x1 - x0 + 0.4, 0.15, z1 - z0 + 0.3), Vector3(cx, 2.95, (z0 + z1) * 0.5), lam, &"metallo")
 	# (il muro nord dove c'è il teatro è il suo; a est del teatro ce n'è uno di qui)
 	_box_vano(p, true, -44.8, x1, z0 - 0.05, 0.1, 2.9, lam)
 	_box_vano(p, true, x0, x1, z1 + 0.1, 0.2, 2.9, lam)
 	_box_vano(p, false, z0 - 0.1, z1 + 0.2, x0 - 0.1, 0.2, 2.9, lam)
-	_box_vano(p, false, z0 - 0.1, z1 + 0.2, x1 + 0.1, 0.2, 2.9, lam, [[47.0, 1.05, 2.1]])
+	_box_vano(p, false, z0 - 0.1, z1 + 0.2, x1 + 0.1, 0.2, 2.9, lam, [[47.0, 1.08, 2.115]])
 	# il gradino fra la tana (0) e la platea (-0,36), nel vano del muro del teatro
 	p.box(Vector3(1.2, 0.2, 0.32), Vector3(-46.9, -0.28, 45.68), PezziShow.assi(), &"legno")
 	# la rete che chiude la cabina

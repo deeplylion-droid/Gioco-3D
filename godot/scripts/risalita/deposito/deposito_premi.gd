@@ -19,11 +19,11 @@ extends Node3D
 ## Quote: il fondo di cemento, il pelo dell'acqua, il piano dei bancali (dove si cammina), il soffitto.
 const FONDO := -5.2
 const ACQUA := -4.74
-const PIANO := -4.6
+const PIANO := DepositoARichiesta.PIANO
 const SOFFITTO := -0.35
 const X0 := -43.2
 const X1 := -18.6
-const Z0 := 20.6
+const Z0 := DepositoARichiesta.Z0
 const Z1 := 30.2
 ## Il muro dei peluche fra la sala e il covo (faccia est e ovest), il buco e la porta nord: [z da, z a, altezza].
 const MURO_E := -36.65
@@ -287,8 +287,9 @@ func _bancali() -> void:
 	const P := 1.0
 	for k in 4:
 		var y := FONDO + k * 0.15
+		var alto := 0.125 if k == 3 else 0.15      # (sotto non ci sono le assi, e i travetti si toccano: stanno sott'acqua)
 		for z in [-0.45, 0.0, 0.45]:
-			_scatola(st, Vector3(L - 0.01, 0.125, 0.09), Vector3(0, y + 0.0625, z))
+			_scatola(st, Vector3(L - 0.01, alto, 0.09), Vector3(0, y + alto * 0.5, z))
 		if k == 3:
 			for i in 7:
 				_scatola(st, Vector3(0.125, 0.025, P - 0.01), Vector3(-0.53 + i * 0.1767, y + 0.1375, 0))

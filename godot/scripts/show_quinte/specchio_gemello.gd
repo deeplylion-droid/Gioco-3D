@@ -134,7 +134,7 @@ func _copia(stanza: Node3D) -> void:
 	p.box(Vector3(0.9, 0.05, 1.8), Vector3(CameriniShow.CAM.end.x + 0.6, 2.45, CameriniShow.CORR.get_center().y), PezziShow.assi_nere(), &"")
 	p.box(Vector3(0.9, 0.05, 1.8), Vector3(CameriniShow.CAM.end.x + 0.6, -0.03, CameriniShow.CORR.get_center().y), PezziShow.moquette(), &"")
 	p.chiudi(_gemella, "Oltre")
-	_camerini._lampadina(Vector3(x + 0.1, 2.15, 45.6), _gemella, 4.0, 4.0, 0.36, true)
+	_camerini._lampadina(Vector3(x + 0.1, 2.15, 45.6), _gemella, 4.0, 4.0, 0.426, true)
 
 
 func _fai_lampadine(padre: Node3D, s: Rect2) -> void:

@@ -21,8 +21,12 @@ const VICINO := 34.0
 const ORDINI_DENTRO := 151
 const LONTANO := 46.0
 
+## Dove sta l'origine delle quinte nel mondo.
+const ORIGINE := Vector3(-53.5, 0.0, 30.0)
+
 static var attivo := true
-var quinte: QuinteShow
+## (QuinteShow, che qui non si nomina: si porta dietro teatro e camerini, e la sala li compilerebbe prima di aprirsi)
+var quinte: Node3D
 var _porta: Node3D
 var _chiesta := false
 var _nasce := false
@@ -41,8 +45,8 @@ func _ready() -> void:
 
 ## Tutta insieme, dietro lo schermo nero della ripartenza.
 func _subito() -> void:
-	var z := (load(SCENA) as PackedScene).instantiate() as QuinteShow
-	z.position = QuinteShow.ORIGINE
+	var z := (load(SCENA) as PackedScene).instantiate() as Node3D
+	z.position = ORIGINE
 	add_child(z)
 	quinte = z
 	AttesaZone.pronta(ZONA)
@@ -63,15 +67,14 @@ func _fai_porta() -> void:
 	for s: float in [-1.0, 1.0]:
 		for q: Vector2 in [Vector2(0.28, 0.52), Vector2(0.72, 0.52)]:
 			p.box(Vector3(0.34, 0.62, 0.014), Vector3(q.x, q.y, s * 0.03), PezziShow.assi(), &"")
+		p.tubo(Vector3(0.92, 0.98, s * 0.022), Vector3(0.92, 0.98, s * 0.045), 0.013, PezziShow.ottone())      # (il collo: senza, il pomello stava per aria)
 		p.sfera(Vector3(0.92, 0.98, s * 0.065), 0.032, PezziShow.ottone())
 	# i cardini: dallo stipite all'anta (se no l'anta sta nel vano senza toccare niente)
 	for y: float in [0.32, 1.78]:
 		p.box(Vector3(0.046, 0.12, 0.03), Vector3(-0.003, y, 0), PezziShow.ottone(), &"")
 	p.chiudi(_porta, "Anta")
-	var c := CameriniShow.new()
 	var st := PezziShow.new()
-	c._stella(st, Vector3(0.5, 1.38, -0.026), 0.17, -1.0)
-	c.free()
+	st.stella(Vector3(0.5, 1.38, -0.026), 0.17, -1.0)
 	st.chiudi(_porta, "Stella", false)
 	var g := Node3D.new()
 	g.name = "SottoLaPorta"
@@ -134,9 +137,9 @@ func _chiedi() -> void:
 			scena = q as PackedScene
 		else:
 			_tenute.append(q)
-	var z := scena.instantiate() as QuinteShow
+	var z := scena.instantiate() as Node3D
 	z.costruzione_a_pezzi = true
-	z.position = QuinteShow.ORIGINE
+	z.position = ORIGINE
 	z.visible = false
 	z.process_mode = Node.PROCESS_MODE_DISABLED
 	GameState.in_costruzione(z)

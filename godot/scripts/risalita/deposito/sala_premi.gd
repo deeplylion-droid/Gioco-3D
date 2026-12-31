@@ -88,8 +88,9 @@ func _metti_parete() -> void:
 		var tratti := [[PARETE_Z - largo, b0], [b1, PARETE_Z]] if r < BUCO_R else [[PARETE_Z - largo, PARETE_Z]]
 		for t in tratti:
 			_asse("Ripiano", Vector3(x0, y, t[0]), Vector3(x0 + fondo, y + 0.03, t[1]), legno)
-		if r > 0 and r < BUCO_R:
-			# in mezzo restano due tondini di ferro che li reggono, sotto le cosce e dietro (con uno solo sembravano per aria)
+		if r < BUCO_R:
+			# in mezzo restano due tondini di ferro che li reggono, sotto le cosce e dietro (con uno solo sembravano per aria), anche la fila
+			# più bassa: il ripiano lì non c'è
 			for x: float in [0.14, 0.40]:
 				_asse("Filo", Vector3(x0 + x, y + 0.012, b0), Vector3(x0 + x + 0.018, y + 0.03, b1), Superfici.nudo("metallo_grezzo"))
 	for z in [PARETE_Z - largo, PARETE_Z - 9.0 * w, b0, b1, PARETE_Z - 2.0 * w, PARETE_Z]:
@@ -171,10 +172,11 @@ func _luci() -> void:
 	luci.name = "Lampadine"
 	add_child(luci)
 	var y := TETTO - 0.36
+	var su := TETTO - 0.321      # (i fili sono legati sotto l'ala delle travi, a filo)
 	for d in [[&"sud", 28.95], [&"mezzo", 25.35], [&"nord", 21.75]]:
 		var z: float = d[1]
-		luci.aggiungi_filo(d[0], [[Vector3(-33.9, y, z), 0.0], [Vector3(-31.4, y, z), 2.5]], 0.12, 0.5)
-		luci.aggiungi_filo(StringName(String(d[0]) + "_o"), [[Vector3(DepositoPremi.MURO_E + 0.01, y, z), 0.0], [Vector3(-33.9, y, z), 2.75]], 0.12, 0.5)
+		luci.aggiungi_filo(d[0], [[Vector3(-33.9, su, z), 0.0], [Vector3(-31.4, su, z), 2.5]], 0.12, 0.5)
+		luci.aggiungi_filo(StringName(String(d[0]) + "_o"), [[Vector3(DepositoPremi.MURO_E - 0.002, su, z), 0.0], [Vector3(-33.9, su, z), 2.75]], 0.12, 0.5)
 		_forza[d[0]] = 1.0
 		var o := OmniLight3D.new()
 		o.name = "Calda_%s" % d[0]
@@ -306,7 +308,7 @@ func _macchinetta() -> void:
 	_pinza = Node3D.new()
 	_pinza.name = "Pinza"
 	m.add_child(_pinza)
-	_asse("Carrello", Vector3(-0.05, -0.025, -0.05), Vector3(0.05, 0.02, 0.05), ferro, _pinza)
+	_asse("Carrello", Vector3(-0.05, -0.025, -0.05), Vector3(0.05, 0.026, 0.05), ferro, _pinza)
 	_cavo = _asse("Cavo", Vector3(-0.004, -1.0, -0.004), Vector3(0.004, 0.0, 0.004), ferro, _pinza)
 	var testa := Node3D.new()
 	testa.name = "Testa"

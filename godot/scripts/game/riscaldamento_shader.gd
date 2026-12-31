@@ -29,8 +29,6 @@ const MS_PER_FOTOGRAMMA := 30.0
 ## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
 const CAMPIONI := "res://riscaldamento/"
 const RISALITA := "res://scenes/risalita/materiali_campione.tres"
-## (caricata e non nominata, come Medusine e SalaNave più sotto)
-const TORRE := "res://scripts/game/sala_torre.gd"
 const AMBIENTE := "res://addons/grafica/sala/ambiente_sala.tres"
 ## Quello che le funzioni dei campioni leggono per nome.
 const ALTRI: Array[String] = [AMBIENTE, "res://shaders/vortex.gdshader", "res://shaders/medusine.gdshader", "res://shaders/medusine_alone.gdshader",
@@ -109,8 +107,7 @@ static func materiali() -> Array[Material]:
 ## trenta insieme fermavano il titolo 150 ms. Chi li chiede così ne chiede uno per volta; chi chiede tutto insieme li lascia fuori, se no il
 ## thread che legge il file aspetta un fotogramma del principale per ognuno.
 static func file_dei_campioni(col_titolo_davanti := false) -> Array[String]:
-	var out: Array[String] = [TORRE]
-	out.append_array(ALTRI)
+	var out := ALTRI.duplicate()
 	for f: String in [RISALITA, CampioniTunnel.FILE]:
 		if col_titolo_davanti:
 			for d in ResourceLoader.get_dependencies(f):
@@ -131,7 +128,7 @@ static func file_dei_campioni(col_titolo_davanti := false) -> Array[String]:
 ## stanno tutti in [method file_dei_campioni] (lo guarda test_carica_senza_fermarsi).
 static func _fonti() -> Array[Callable]:
 	var out: Array[Callable] = [
-		func() -> Array: return (load(TORRE) as GDScript).call(&"materiali_campione", false),
+		func() -> Array: return CampioniTorre.materiali(false),
 		func() -> Array: return load(RISALITA).get_meta(&"materiali", []) if ResourceLoader.exists(RISALITA) else [],
 		func() -> Array: return CampioniTunnel.carica(false),
 		# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)

@@ -342,6 +342,8 @@ func respawn() -> void:
 	# aspetta il giocatore nuovo)
 	player = null
 	var sala := get_tree().current_scene
+	# (nel gioco ci sono già, da quando si è entrati; chi muore nei primi secondi non le aspetta)
+	ZoneLontane.lascia()
 	attesa_ripartenza = await Game.aspetta_caricamenti(sala, ATTESA_RIPARTENZA)
 	_ripartenza_in_corso = false
 	if attesa_ripartenza > 0.05:

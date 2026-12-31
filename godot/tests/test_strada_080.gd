@@ -599,7 +599,7 @@ func _spettacolo_delle_quattro(v: VascaShow) -> bool:
 
 func _vasca_show() -> bool:
 	print("La vasca dello show")
-	var v := (ris as RisalitaGioco).vasca_show.vasca
+	var v: VascaShow = (ris as RisalitaGioco).vasca_show.vasca
 	if v.tappa == &"tribuna" and not await _spettacolo_delle_quattro(v):
 		return false
 	if v.tappa in [&"tribuna", &"bordo"] and not await _dal_bordo_all_isola(v):

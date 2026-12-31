@@ -11,6 +11,8 @@ const VUOTO := Vector2i(0, 7)
 const QUANTI := 73
 ## I posti dei quattro veri (fila, colonna): sparsi, mai in prima fila.
 const VERI: Array[Vector2i] = [Vector2i(1, 9), Vector2i(2, 4), Vector2i(3, 11), Vector2i(4, 2)]
+## Quanto stanno in avanti, sul piano della seduta, le sagome: più indietro il guscio sale.
+const AVANTI := 0.04
 ## Quanto stanno in su, in avanti e girati (gradi) sul loro sedile: ognuno ha una testa di un'altra forma, e non deve entrare nello
 ## schienale.
 const SEDUTI: Array[Vector3] = [Vector3(0.06, 0.18, 0.0), Vector3(0.06, 0.18, 0.0), Vector3(0.06, 0.18, 0.0), Vector3(0.04, 0.13, 0.0)]
@@ -76,6 +78,7 @@ func _ready() -> void:
 			s["storto"] *= 1.6
 			s["pende"] *= 2.4
 		s["giro"] = 0.0
+		s["su"] = _sul_sedile(s)
 		posti.append(s)
 	for t in 8:
 		var mm := MultiMesh.new()
@@ -104,6 +107,11 @@ func _figura(d: Dictionary, faccia: Material, retro: Material, t := 0) -> ArrayM
 	var uv := PackedVector2Array()
 	for q in d["uv"]:
 		uv.append(Vector2(q[0], q[1]))
+	# la base segue la conca del sedile
+	var stampa := _affine(pts, uv)
+	for i in pts.size():
+		pts[i] = Vector2(pts[i].x, maxf(pts[i].y, _conca(pts[i].x)))
+		uv[i] = stampa * pts[i]
 	# una su due ha un angolo piegato all'indietro: si vede la stampa
 	var lembo := PackedVector2Array()
 	var dir := Vector2(1.0 if t % 4 < 2 else -1.0, 0.35 + 0.1 * (t % 3)).normalized()
@@ -189,15 +197,37 @@ func _affine(p: PackedVector2Array, u: PackedVector2Array) -> Transform2D:
 	return Transform2D(u[b] - u[0], u[c] - u[0], u[0]) * da.affine_inverse()
 
 
+## La base della sagoma, ritagliata: dritta per quattordici centimetri in mezzo (così sta in piedi anche per terra), poi sale coi fianchi del
+## sedile. (Tutta dritta, gli angoli entravano nel guscio.)
+static func _conca(x: float) -> float:
+	return 0.56 * maxf(minf(x * x, 0.068) - 0.0049, 0.0)
+
+
+## Di quanto si alza, girata e grande com'è, per toccare il sedile senza entrarci.
+static func _sul_sedile(s: Dictionary) -> float:
+	var b := _basi(s)
+	var su := -INF
+	for k in 55:
+		var x := lerpf(-0.27, 0.27, k / 54.0)
+		var q := b * Vector3(x, _conca(x), 0.0)
+		if absf(q.x) <= ArredoShow.GUSCIO_LARGO:
+			su = maxf(su, ArredoShow.quota_sedile(q.x, q.z + AVANTI) - q.y)
+	return su + 0.0005
+
+
+static func _basi(s: Dictionary) -> Basis:
+	var b := Basis(Vector3.UP, float(s["giro"]) + float(s["storto"])) * Basis(Vector3.RIGHT, float(s["pende"]) * 0.6)
+	return b.scaled(Vector3.ONE * float(s["scala"]))
+
+
 func _posa(s: Dictionary) -> Transform3D:
 	if Vector2i(s["fila"], s["col"]) == CADUTO:
 		return Transform3D((Basis(Vector3.UP, 0.35) * Basis(Vector3.FORWARD, Vector3.LEFT, Vector3.UP)).scaled(Vector3.ONE * 0.95),
 				Vector3(s["pos"].x - 0.42, StrutturaShow.FILA_H * (CADUTO.x + 1) + 0.004, s["pos"].z - 0.08))
-	var p: Vector3 = s["pos"] + Vector3(0, 0.0, 0.10)
+	var p: Vector3 = s["pos"] + Vector3(0, s["su"], AVANTI)
 	if in_piedi and s["fila"] == 0 and si_alza(s):
 		p = Vector3(s["pos"].x, 0.0, 13.75)
-	var b := Basis(Vector3.UP, float(s["giro"]) + float(s["storto"])) * Basis(Vector3.RIGHT, float(s["pende"]) * 0.6)
-	return Transform3D(b.scaled(Vector3.ONE * float(s["scala"])), p)
+	return Transform3D(_basi(s), p)
 
 
 ## Dietro ogni sagoma: il montante di legno, una traversa, due pezzi di nastro da pacchi, ognuna a modo suo.
