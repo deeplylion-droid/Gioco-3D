@@ -1,2 +1,12 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52933813710
+p-labirinto || collaudo/scatti_punti.gd | {} zona=labirinto vicino=1 solo=l01_a,l05_a,l09_a,l13_a,l17_a,l21_a,l25_a,v_salvagente
+p-fiume || collaudo/scatti_punti.gd | {} zona=labirinto gruppo=fiume vicino=1 solo=f1_03_a,f1_07_a,f1_11_a,f2_03_a,f2_06_a,f2_09_a,f2_13_a,f2_16_a
+p-camerini || collaudo/scatti_punti.gd | {} zona=camerini vicino=1 solo=c03_a,c07_a,c11_a,stella_ovest,stella_est,tana_est,costumi_corridoio
+p-teatro || collaudo/scatti_punti.gd | {} zona=teatro vicino=1 solo=t1_03_a,t2_03_a,t2_07_a,t3_03_a,t4_03_a,t5_01_a,t6_03_a
+p-vasca || collaudo/scatti_punti.gd | {} zona=vasca vicino=1 solo=v1_03_a,v2_03_a,v3_03_a,v4_03_a,v4_09_a
+p-deposito || collaudo/scatti_punti.gd | {} zona=deposito vicino=1 solo=d1_05_a,d2_03_a,d3_03_a,d3_08_a,d3_montacarichi
+rapide || scatti_rapide.gd | {} viste=giorno,galleria,vacanza,notte,terr,corri disegni=8
+tunnel || collaudo/fine_zona.gd | {} zona=res://scripts/game/sala_sottomarino.gd stati=blackout disegni=8 chiama=costruisci viva=1 attesa=100 viste="25.42,-28.4,62.6,27.24,-29,68.28;12.07,-28.4,127.1,18.67,-29.2,127.99;2.46,-28.4,60.71,0.91,-29.2,65.21;8,-28.4,8,7.29,-29,0.72;-25.28,-28.4,49.77,-23.36,-29.2,44.53;-31.24,-28.4,124.86,-26.3,-29.2,120.39;-52,-28.4,90,-52,-29,84;-62.4,-28.4,33,-62.8,-27.4,24;-5,-28.4,58,-4,-28.8,64"
+condotte || collaudo/fine_zona.gd | {} zona=res://scenes/sala/inseguimento/sala_inseguimento.tscn stati=blackout viva=1 disegni=8 attesa=100 viste="51.2,-21,-15,55,-21.4,-15;53.2,-21,-13.6,54.75,-21.6,-13.6;65,-24,-27.8,68.5,-23.8,-27.8;70.5,-27,-5.4,66.5,-27.4,-4;69.5,-27,-5,69.5,-26.8,-8;47,-32.4,-6.2,50.4,-32.2,-6.5;49.2,-32.4,-6.5,43,-32.6,-4"
+corda || collaudo/fine_strada.gd | {} tratto=3 modo=foto svelto=1 scala=0.6 disegni=2 ogni=9 da=290 a=312 fitto=297:305:0.5 --senza-riscaldamento
+v-basso || video_risveglio.gd | {} da=5.5 a=6.2 fps=15 preset=basso
