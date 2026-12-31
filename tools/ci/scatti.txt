@@ -1,3 +1,4 @@
+# riusa 52863314698
 rosse-a | | scatti_rosse.gd | {} t=2.7,4.3 dopo=0 disegni=7
 rosse-b | | scatti_rosse.gd | {} t=10.4,12.0 dopo=0 disegni=7
 superfici | | scatti_superfici.gd | {} cosa=lavapiedi varianti=vecchio,nuovo viste=usuale,muro,tornelli,verdi,terra disegni=7
