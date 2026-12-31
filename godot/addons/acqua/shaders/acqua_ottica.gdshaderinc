@@ -59,48 +59,6 @@ vec2 acqua_anelli(float r, float quota) {
 	return vec2(sin(f) * alti * e + g, cos(f) * k * alti * e - g * 2.0 * r / 0.22);
 }
 
-// La luce che batte su ogni acqua (rgb) e fin dove rimbalza (m); la mappa (water_common) dice qual è l'acqua
-// più vicina.
-global uniform sampler2D water_rimbalzo_tex : filter_nearest, repeat_disable;
-
-// La luce delle lampade che rimbalza sul pelo e balla sui muri e sui soffitti intorno. Una lettura della mappa dice quale
-// acqua: niente ciclo. Mai sui pavimenti. Quando l'acqua trattiene il fiato le vene si fermano e muoiono.
-vec3 acqua_rimbalzo(vec3 wp, vec3 n) {
-	float su = clamp(1.0 - n.y, 0.0, 1.0);
-	if (water_quality < 1 || water_mappa_box.w < 0.5 || su < 0.3) {
-		return vec3(0.0);
-	}
-	int i = water_mappa(wp.xz + n.xz * 0.3, 0);
-	if (i < 0 || i >= water_body_count) {
-		return vec3(0.0);
-	}
-	vec4 e = texelFetch(water_rimbalzo_tex, ivec2(i, 0), 0);
-	vec4 r = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE, 0), 0);
-	vec4 a = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE + 1, 0), 0);
-	float h = wp.y - a.x;
-	if (h < 0.0) {
-		return vec3(0.0);
-	}
-	float d = length(wp.xz - clamp(wp.xz, r.xy, r.zw));
-	float w = exp(-(h + d * 1.2) / max(e.a, 0.1)) * (1.0 - smoothstep(4.5, 6.5, d));
-	if (w < 0.01) {
-		return vec3(0.0);
-	}
-	// più in alto sul muro = acqua più lontana dal muro (è uno specchio): il disegno non si stira in verticale
-	vec2 q = wp.xz + n.xz * h * 0.8;
-	float scala = max(a.w, 0.05) * (1.0 + h * 0.22);
-	float t = water_time * 0.22;
-	float lod = clamp(0.8 + h * 0.45, 0.0, 3.0);
-	q += (vec2(textureLod(water_noise_tex, q * 0.11 + vec2(t * 0.11, 0.0), 0.0).r,
-			textureLod(water_noise_tex, q * 0.11 + vec2(0.43, 0.71 - t * 0.09), 0.0).r) - 0.5) * 1.6;
-	float chiazze = 0.25 + 1.5 * smoothstep(0.35, 0.75, textureLod(water_noise_tex, q * 0.06 + vec2(0.2, t * 0.05), 0.0).r);
-	float c1 = water_caustics_raw(q / scala, t, lod);
-	float c2 = water_quality < 2 ? 1.0 : water_caustics_raw(mat2(vec2(0.8, -0.6), vec2(0.6, 0.8)) * (q / (scala * 1.37))
-			+ vec2(0.31, 0.77), t * 0.83 + 0.5, lod + 0.5);
-	float v = smoothstep(0.3, 2.6, c1 * mix(1.0, c2, 0.7)) * chiazze;
-	return e.rgb * v * w * su * smoothstep(0.0, 0.12, h) * (1.0 - water_lei_stato.y * acqua_sua(a.x));
-}
-
 // La luce immersa che sta in quella direzione: la distanza (-1 se non ce n'è) e 1 se è quella di lei.
 vec2 acqua_luce_immersa(vec3 wp, vec3 verso_luce) {
 	for (int i = 0; i < 4; i++) {
@@ -116,22 +74,16 @@ vec2 acqua_luce_immersa(vec3 wp, vec3 verso_luce) {
 	return vec2(-1.0, 0.0);
 }
 
-// La luce di lei che esce dall'acqua: le onde la strizzano in vene sui muri e sul soffitto. `lp` la luce, `quota` il
-// pelo. Quando trattiene il fiato il pelo è piatto e le vene si sciolgono in una macchia ferma.
-vec3 acqua_vene_fuori(vec3 wp, vec3 lp, float quota, float scala, vec3 absorption, float turbidity) {
+// La luce di lei che esce dall'acqua sui muri e sul soffitto: piena, senza disegno. `lp` la luce, `quota` il pelo.
+// (Fino alla 0.9.1 le onde la strizzavano in vene, e anche le lampade ballavano in vene su muri, bordi e scivoli vicino alle vasche: sembravano bagnati.
+// L'autore, 31 dicembre: «quei riflessi, levali e basta».)
+vec3 acqua_luce_fuori(vec3 wp, vec3 lp, float quota, vec3 absorption, float turbidity) {
 	float hw = max(quota - lp.y, 0.05);
 	float ha = max(wp.y - quota, 0.0);
 	float k = hw / (hw + 1.333 * ha);          // dove il raggio buca il pelo (Snell per angoli piccoli)
 	vec2 dd = wp.xz - lp.xz;
-	vec2 q = lp.xz + dd * k;
 	float lungo = length(vec3(dd * k, hw));
 	float esce = smoothstep(0.02, 0.35, ha / (length(dd) + 0.05));   // oltre l'angolo limite resta sotto
-	float lod = clamp(1.2 - ha * 0.15, 0.0, 2.0);
-	float t = water_time * 0.22;
-	float c1 = water_caustics_raw(q / scala, t, lod);
-	float c2 = water_caustics_raw(mat2(vec2(0.8, -0.6), vec2(0.6, 0.8)) * (q / (scala * 1.37)) + vec2(0.31, 0.77),
-			t * 0.83 + 0.5, lod + 0.5);
-	float v = mix(0.05 + 0.95 * c1 * mix(1.0, c2, 0.6), 0.6, water_lei_stato.y);
-	return exp(-(absorption + vec3(turbidity * 0.35)) * lungo) * v * esce;
+	return exp(-(absorption + vec3(turbidity * 0.35)) * lungo) * 0.8 * esce;
 }
 #endif

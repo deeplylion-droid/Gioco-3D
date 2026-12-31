@@ -74,7 +74,6 @@ const GLOBALS := [
 	["water_glow_count", RenderingServer.GLOBAL_VAR_TYPE_INT, 0],
 	["water_onde_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER3D, "res://addons/acqua/textures/onde_3d.png"],
 	["water_lei_velo", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0],
-	["water_rimbalzo_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_mappa_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_mappa_box", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO],
 	["water_lei", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, 1.7, 0)],
@@ -110,11 +109,8 @@ func _enter_tree() -> void:
 	_drop_tex = ImageTexture.create_from_image(_drop_img)
 	_glow_img = Image.create_empty(MAX_GLOWS * 2, 1, false, Image.FORMAT_RGBAF)
 	_glow_tex = ImageTexture.create_from_image(_glow_img)
-	_rimb_img = Image.create_empty(MAX_BODIES, 1, false, Image.FORMAT_RGBAF)
-	_rimb_tex = ImageTexture.create_from_image(_rimb_img)
 	_mappa_img = Image.create_empty(MAPPA_LATO * (MAPPA_FOGLI + 1), MAPPA_LATO, false, Image.FORMAT_R8)
 	_mappa_tex = ImageTexture.create_from_image(_mappa_img)
-	RenderingServer.global_shader_parameter_set("water_rimbalzo_tex", _rimb_tex)
 	RenderingServer.global_shader_parameter_set("water_mappa_tex", _mappa_tex)
 	RenderingServer.global_shader_parameter_set("water_glow_tex", _glow_tex)
 	RenderingServer.global_shader_parameter_set("water_glow_count", 0)
@@ -254,11 +250,8 @@ func _update_body_table() -> void:
 		var rows: Array = b.get_shader_rows()
 		for j in TEXELS_PER_BODY:
 			_body_img.set_pixel(count * TEXELS_PER_BODY + j, 0, rows[j])
-		var luce: Color = (b.luce_media + b.luce_ricordo) * (b.rimbalzo if not b.is_empty() else 0.0)
-		_rimb_img.set_pixel(count, 0, Color(luce.r, luce.g, luce.b, b.rimbalzo_portata))
 		count += 1
 	_body_tex.update(_body_img)
-	_rimb_tex.update(_rimb_img)
 	RenderingServer.global_shader_parameter_set("water_body_count", count)
 
 
@@ -274,8 +267,6 @@ const MAPPA_FOGLI := 4
 ## Fin dove un muro sente un'acqua (m): oltre, la mappa dice "nessuna".
 const MAPPA_ORLO := 7.0
 
-var _rimb_img: Image
-var _rimb_tex: ImageTexture
 var _mappa_img: Image
 var _mappa_tex: ImageTexture
 var _mappa_centro := Vector3.INF
@@ -284,7 +275,7 @@ var _mappa_forme := []
 
 
 ## Ridisegna la mappa quando chi guarda si è spostato di 4 m o le masse sono cambiate. È una striscia di fogli da
-## [constant MAPPA_LATO] quadretti: il primo dice l'acqua più vicina (per le vene sui muri), gli altri quali acque coprono
+## [constant MAPPA_LATO] quadretti: il primo dice l'acqua più vicina, gli altri quali acque coprono
 ## il punto. Nei quadretti il numero dell'acqua nella tabella più uno; 0 nessuna. Così lo shader guarda una o due acque e
 ## non tutte: quante ce ne sono non conta più.
 func _aggiorna_mappa() -> void:

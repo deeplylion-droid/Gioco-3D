@@ -60,8 +60,6 @@ uniform float caustics_strength : hint_range(0.0, 3.0) = 1.0;
 /** Moltiplicatore dell'assorbimento della luce che scende nell'acqua. */
 uniform float light_absorption_scale : hint_range(0.0, 3.0) = 1.0;
 
-/** Le vene di luce che l'acqua vicina manda su muri e soffitti (0 = spente). */
-uniform float rimbalzo : hint_range(0.0, 20.0) = 6.0;
 
 varying vec3 v_wpos;
 varying vec3 v_wnormal;
@@ -165,9 +163,6 @@ void fragment() {
 	}
 
 	ALBEDO = albedo;
-	if (!submerged) {
-		EMISSION = albedo * acqua_rimbalzo(wp, n_world) * rimbalzo;
-	}
 	ROUGHNESS = rough;
 	AO = ao;
 	AO_LIGHT_AFFECT = 0.25;

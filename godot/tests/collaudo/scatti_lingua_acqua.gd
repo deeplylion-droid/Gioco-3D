@@ -100,7 +100,7 @@ func _run() -> void:
 		if _acqua.material.get_shader_parameter("env_cubemap_valid"):
 			break
 		await get_tree().process_frame
-	print("cubemap a %d ms, luce media sul pelo %s" % [Time.get_ticks_msec(), _acqua.luce_media])
+	print("cubemap a %d ms" % Time.get_ticks_msec())
 	if quali[0] == "misura":
 		await _misura()
 		OS.kill(OS.get_process_id())

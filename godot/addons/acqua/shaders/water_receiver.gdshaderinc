@@ -96,8 +96,7 @@ vec3 water_light_modulation(vec3 light_world, vec3 wpos, float depth_below, vec3
 	if (glow_r > 0.0) {
 		float in_water = depth_below > 0.0 ? glow_r : 0.0;
 		if (depth_below <= 0.0 && immersa.y > 0.5) {
-			return acqua_vene_fuori(wpos, wpos + normalize(light_world) * glow_r, water_lei_stato.z, 1.1,
-					vec3(0.10, 0.95, 0.80), turbidity) * 1.6;
+			return acqua_luce_fuori(wpos, wpos + normalize(light_world) * glow_r, water_lei_stato.z, vec3(0.10, 0.95, 0.80), turbidity) * 1.6;
 		}
 		if (depth_below <= 0.0) {
 			// punto all'asciutto illuminato da sotto la superficie: tratto in acqua approssimato

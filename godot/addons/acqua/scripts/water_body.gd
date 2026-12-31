@@ -84,10 +84,6 @@ const FOAM_TEX := preload("res://addons/acqua/textures/foam.png")
 		bordo_libero = v
 		_applica_onde()
 
-## Quanto la luce che batte sul pelo balla in vene sui muri e sui soffitti intorno (0 = spento), e fin dove arriva (m).
-@export_range(0.0, 4.0, 0.05) var rimbalzo := 1.0
-@export var rimbalzo_portata := 3.0
-
 @export_group("Riflessi")
 ## Riflesso planare quando la qualita' e' alta (rende di nuovo la scena a mezza risoluzione:
 ## conviene attivarlo solo sulla vasca principale, quella vista piu' spesso).
@@ -117,13 +113,6 @@ var _ripple_res := 0
 var _quality := 2
 # flussi: [punto (x, z, raggio, intensita'), forma (rotazione, imbuto, richiamo, schiuma)]
 var _flows: Array = [[Vector4(0, 0, 1, 0), Vector4(1, 0.3, 0.35, 0.8)], [Vector4(0, 0, 1, 0), Vector4(0.2, 0.08, 1.0, 0.5)]]
-## La luce media che la stanza manda sul pelo: la misura WaterEnvCapture ogni volta che rifà la cubemap.
-var luce_media := Color(0, 0, 0):
-	set(v):
-		luce_media = v
-		_mark_dirty()
-## La luce del ricordo (RicordoAcqua), in più sui muri intorno.
-var luce_ricordo := Color(0, 0, 0)
 var _was_empty := false
 var _pende := 0.0
 

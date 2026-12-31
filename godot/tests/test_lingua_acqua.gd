@@ -23,7 +23,6 @@ func _run() -> void:
 	await _doppio()
 	await _ricordo()
 	await _disco()
-	_luce_media()
 	await _masse()
 	await _gocce()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
@@ -224,7 +223,7 @@ func _ricordo() -> void:
 		await get_tree().process_frame
 		t += 1.0 / 60.0
 	check(finito[0] and massimo == 1.0, "la vasca ricorda tutta, poi l'onda se lo riprende (%.1f s)" % t)
-	check(w.luce_ricordo == Color(0, 0, 0) and w.material.get_shader_parameter(&"ricordo") == 0.0, "e non resta niente acceso")
+	check(w.material.get_shader_parameter(&"ricordo") == 0.0, "e non resta niente acceso")
 	for i in 40:
 		await get_tree().process_frame
 	check(int(Audio.conteggio.get(&"ricordo_risata", 0)) == risate + 1, "poi uno ride, una volta sola")
@@ -259,16 +258,6 @@ func _disco() -> void:
 	r.queue_free()
 	c.queue_free()
 	await get_tree().process_frame
-
-
-func _luce_media() -> void:
-	print("La luce che rimbalza sui muri")
-	var img := Image.create_empty(128, 128, false, Image.FORMAT_RGBAH)
-	img.fill(Color(0.02, 0.03, 0.04))
-	img.fill_rect(Rect2i(40, 40, 24, 24), Color(60000, INF, NAN))
-	var m := WaterEnvCapture.luce_media(img)
-	check(m.r >= 0.0 and m.g >= 0.0 and m.b >= 0.0 and m.r < 1.0 and is_finite(m.r + m.g + m.b),
-			"mai negativa né infinita, anche con una lampada enorme in vista (%s)" % m)
 
 
 func _masse() -> void:

@@ -6,7 +6,7 @@
 - **La luce di lei è nell'acqua** (volume rosa) e sui muri esce in vene. Intorno a lei l'acqua si vela.
 - **Vasca d'arrivo, vasche dei bimbi, sala pompe** (`stile_3_scura`): verde trasparente. **Piscina** (`stile_2_torbida`): resta torbida, ma
   verde e senza le chiazze di sporco grigie.
-- **Vene di luce chiara su muri e soffitti** intorno alle vasche (medio e alto). Da tarare: si vedono appena.
+- ~~Vene di luce chiara su muri e soffitti intorno alle vasche~~: tolte il 31 dicembre (0.9.2), l'autore non le vuole («levali e basta»). Anche quelle della luce di lei: esce sui muri piena, senza disegno.
 - Le 12 masse d'acqua più vicine; cubemap rifatta quando cambiano le luci (`WaterManager.rifai_riflessi`).
 - `SchizzoTuffo`: gocce e corona che rifrangono, al posto di capsule grigie. Lo usa la fossa: lì non è ancora stato riguardato.
 
@@ -20,7 +20,7 @@
 - `distanza_vetro` in `underwater_post` e `water_surface`: per il menu. La rifrazione è `rifrazione_vetro`; il menu la tiene a 1 e la fa nel suo vetro.
 
 ## Come si torna indietro
-- `DoppioAcqua.attivo = false`; `LinguaAcqua.attiva = false`; `onde_forza = 0` negli stili; `rimbalzo = 0`.
+- `DoppioAcqua.attivo = false`; `LinguaAcqua.attiva = false`; `onde_forza = 0` negli stili.
 - Stili della 0.6.1: `godot/proposte/acqua/stile_3_scura_prima.tres` e `stile_2_torbida_prima.tres`.
 
 ## Scelte approvate toccate

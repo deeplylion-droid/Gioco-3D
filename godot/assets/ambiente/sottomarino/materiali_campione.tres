@@ -84,7 +84,6 @@ shader_parameter/shoreline_darkening = null
 shader_parameter/receive_caustics = null
 shader_parameter/caustics_strength = null
 shader_parameter/light_absorption_scale = null
-shader_parameter/rimbalzo = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oh0qh"]
 resource_name = "campione"

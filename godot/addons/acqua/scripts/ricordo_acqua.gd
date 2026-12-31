@@ -1,7 +1,7 @@
 class_name RicordoAcqua
 extends Node
 ## L'acqua ricorda. Per un'onda sola la piscina specchia la sala com'era: accesa, con Jilly sul monumento e sei bambini
-## seduti sul bordo, con un posto vuoto. La cresta attraversa la vasca e il ricordo le viene dietro; la luce di allora balla
+## seduti sul bordo, con un posto vuoto. La cresta attraversa la vasca e il ricordo le viene dietro; la luce di allora sale
 ## d'oro sui muri bui, senza una lampada accesa. L'onda dopo se lo riprende. Chi alza gli occhi non trova nessuno.
 ##
 ## COSA USARE: RicordoAcqua.passa(massa, verso)  una WaterBody e la direzione dell'onda (x, z); torna falso se non può
@@ -17,10 +17,8 @@ const VELOCE := 2.6
 const LUNGO := 14.0
 const CRESTA := 0.11
 const FORZA := 1.0
-## La luce di allora sui muri e sui soffitti.
+## La luce di allora, che sale dal pelo (colore, energia, portata in m).
 const ORO := Color(1.0, 0.52, 0.2)
-const ORO_FORZA := 1.3
-## La luce vera che sale dal pelo: arriva dove le vene non arrivano (energia, portata in m).
 const LUCE := 7.0
 const LUCE_PORTATA := 18.0
 ## Fra la fine della festa e la risata (s): attaccata sembrerebbe ancora parte del ricordo.
@@ -95,7 +93,6 @@ func _scrivi() -> void:
 	m.set_shader_parameter(&"ricordo", FORZA)
 	# la cresta nasce e muore ai bordi, non sbuca dal muro già alta
 	m.set_shader_parameter(&"ricordo_cresta", CRESTA * smoothstep(-_mezza - 1.0, -_mezza + 1.0, _fronte))
-	_massa.luce_ricordo = ORO * (ORO_FORZA * quanta())
 	# in mezzo al pezzo di vasca che ricorda, poco sopra il pelo
 	var meta := (minf(_fronte, _mezza) + maxf(_fronte - LUNGO, -_mezza)) * 0.5
 	var c := _massa.global_position
@@ -119,7 +116,6 @@ func _spegni() -> void:
 	if is_instance_valid(_massa) and _massa.material:
 		_massa.material.set_shader_parameter(&"ricordo", 0.0)
 		_massa.material.set_shader_parameter(&"ricordo_cresta", 0.0)
-		_massa.luce_ricordo = Color(0, 0, 0)
 
 
 func _exit_tree() -> void:

@@ -271,10 +271,6 @@ water_onde_tex={
 "type": "sampler3D",
 "value": "res://addons/acqua/textures/onde_3d.png"
 }
-water_rimbalzo_tex={
-"type": "sampler2D",
-"value": ""
-}
 water_mappa_tex={
 "type": "sampler2D",
 "value": ""
