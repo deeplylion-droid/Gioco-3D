@@ -344,7 +344,8 @@ func _viste_teatro() -> Dictionary:
 		"06_recita_87": [_t(f), _t(telo), "_recita", 87.4, 6],
 		"07_segno_a": [_t(TeatroOmbre.passerella(OmbraEsca.SEGNI[0])), _t(Vector3(2.2, 1.6, TeatroOmbre.TELO_Z)), "_segno", 0, 110],
 		"08_segno_c": [_t(TeatroOmbre.passerella(OmbraEsca.SEGNI[2])), _t(Vector3(1.0, 1.6, TeatroOmbre.TELO_Z)), "_segno", 2, 110],
-		"09_buio": [_t(TeatroOmbre.passerella(6.4)), _t(Vector3(0.5, 1.4, TeatroOmbre.TELO_Z)), "_buio", null, 60],
+		"09_buio": [_t(TeatroOmbre.passerella(6.4)), _t(TeatroOmbre.passerella(OmbraEsca.SEGNI[2]) + Vector3(-1.2, 0.9, -1.2)), "_buio", 2, 60],
+		"13_tradita": [_t(TeatroOmbre.passerella(OmbraEsca.SFILATA_FINE)), _t(TeatroOmbre.passerella(TeatroOmbre.LUNGA) + Vector3(0, 0.7, 0)), "_buio", 3, 60],
 		"10_palco": [_t(SiparioBagnato.POSTO), _t(Vector3(0, 1.72, TeatroOmbre.TELO_Z)), "_sul_palco", null, 200],
 		"11_dietro_scala": [_t(Vector3(-0.6, 0, -5.6)), _t(Vector3(2.4, 0.8, -8.0)), "_dietro", null, 60],
 		"12_dietro_muro": [_t(Vector3(-0.6, 0, -5.6)), _t(Vector3(-3.4, 1.4, -8.2)), "_dietro", null, 30],
@@ -385,8 +386,10 @@ func _segno(i: int) -> void:
 	await _passi(6)
 
 
-func _buio(_a: Variant) -> void:
+## Il faro è spento e lei è sotto: resta quello che dice dove andare (il segno [param i], o 3: il palco).
+func _buio(i: int) -> void:
 	var g := (zona as QuinteShow).regola
+	g._segna(i)
 	g.faro.spegni(false)
 	g.lei.vattene(0.05)
 	g.letale = false
