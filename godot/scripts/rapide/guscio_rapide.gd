@@ -310,7 +310,6 @@ func _torce() -> void:
 		# (piantato per quattro centimetri: su una roccia in pendenza il piede, da una parte, restava staccato)
 		c.height = h + 0.04
 		c.radial_segments = 12
-		c.rings = 0
 		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.02, q[1])).name = "Paletto"
 		var t := CylinderMesh.new()
 		t.top_radius = 0.13
@@ -567,7 +566,7 @@ func lucine() -> void:
 		_mesh(palo, _legno, Vector3(q.x, (q.y + 0.12 + y0) * 0.5, q.z)).name = "Palo"
 	# [da, a, cala]: da una palma all'altra, da una torcia al muro; mai sotto i 2,3 m sulla strada
 	var filo_n := -1
-	for q in [[PALO_A, PALO_B, 0.7], [PALO_B, PALO_MEZZO, 0.9], [PALO_MEZZO, PALMA_FILI, 0.9], [PALO_B, PALMA_FILI, 0.7]]:
+	for q in [[PALO_A, PALO_B, 0.7], [PALO_B, PALO_MEZZO, 0.9], [PALO_MEZZO, PALMA_FILI[0], 0.9], [PALO_B, PALMA_FILI[1], 0.7]]:
 		filo_n += 1
 		var n := int(q[0].distance_to(q[1]) / 0.55)
 		var filo := []
@@ -644,8 +643,9 @@ const LUCINE_VIVE := [[0, 0.62, Color(1.0, 0.50, 0.16), "ambra"], [1, 0.38, Colo
 const PALO_MEZZO := Vector3(29.9, 4.0, 5.6)
 const PALO_A := Vector3(24.8, 3.6, -5.9)
 const PALO_B := Vector3(33.6, 4.2, -5.0)
-## (dentro il tronco della palma piantata in (40,3; 3,6): a tre metri d'altezza il tronco sta lì, e i fili finivano nel vuoto a mezzo metro)
-const PALMA_FILI := Vector3(40.13, 3.1, 3.07)
+## I capi dei due fili che arrivano alla palma piantata in (40,3; 3,6): un centimetro dentro la corteccia, dalla parte da cui vengono. (Il tronco è
+## storto, a tre metri d'altezza sta lì: i fili finivano nel vuoto a mezzo metro)
+const PALMA_FILI: Array[Vector3] = [Vector3(39.987, 3.075, 3.093), Vector3(40.037, 3.087, 2.959)]
 ## Le lampade d'emergenza, le stesse della sala: una ogni dodici-quindici metri, sul punto dove si va. Una gabbia sopra la bocca della galleria,
 ## alle spalle di chi esce sulla pedana; una rossa sul palo in mezzo (la si vede già dalla curva: di lì passa la strada alta); una sul muro in
 ## faccia alla bocca della gola; una in fondo, sopra l'imbarco; e una alla prima curva della galleria, in faccia alla porta. Il faro cadendo se
