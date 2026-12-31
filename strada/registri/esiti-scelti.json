@@ -1,0 +1,56 @@
+[
+ {
+  "nome": "Test della strada del capitolo col controller vero (dal risveglio alla torre, porta per porta)",
+  "id": "1f23620ca3",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 69.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_strada_080, tratto 1: dal risveglio alla sala pompe, col giocatore vero e tutto acceso",
+  "id": "71bdba0418",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 30.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_strada_080, tratto 2: le rapide, il fiume, il labirinto, l'infermeria, le pozze, col giocatore vero e tutto acceso",
+  "id": "12c61d6f38",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 74.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_strada_080, tratto 3: i camerini, lo show, il deposito, la serranda, col giocatore vero e tutto acceso",
+  "id": "b35601678c",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 145.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_strada_080, tratto 4: la sala morta, gli acquari, la torre, col giocatore vero e tutto acceso",
+  "id": "6dd8253c5d",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 45.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_strada_080, tratto 5: le condotte, il tunnel, il finale, il titolo, col giocatore vero e tutto acceso",
+  "id": "33c341338d",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 174.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

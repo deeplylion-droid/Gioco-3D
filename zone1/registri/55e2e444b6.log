@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    28 checkpoint, tutti con un ordine diverso []
+  ok    crescono lungo la strada 
+  ok    abisso.json: versione 2, ordine 625
+  ok    camerini.json: versione 2, ordine 151
+  ok    deposito.json: versione 2, ordine 162
+  ok    fiume.json: versione 2, ordine 100
+  ok    inseguimento.json: versione 2, ordine 260
+  ok    passerella.json: versione 2, ordine 153
+  ok    portello.json: versione 2, ordine 635
+  ok    pozze.json: versione 2, ordine 145
+  ok    rapide.json: versione 2, ordine 81
+  ok    risalita.json: versione 2, ordine 80
+  ok    sala_buio.json: versione 2, ordine 169
+  ok    sala_pompe.json: versione 2, ordine 60
+  ok    stazione.json: versione 2, ordine 610
+  ok    torre.json: versione 2, ordine 200
+  ok    tunnel.json: versione 2, ordine 600
+  ok    vasca_show.json: versione 2, ordine 156
+Un salvataggio della 0.6.1
+  ok    Continua lo legge: ordine 11 -> 110
+  ok    prepara_ripresa converte una copia
+  ok    convertire due volte non cambia niente
+  ok    l'ingresso delle pozze, che era pari all'infermeria, va al suo posto
+  ok    gli interni restano prima della sala
+  ok    uno di una versione più nuova non si tocca
+RISULTATO: 24 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 688 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

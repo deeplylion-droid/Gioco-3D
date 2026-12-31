@@ -1,0 +1,105 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   c'è l'enigma degli acquari nella sala
+  ok   il portone della torre lo apre solo l'enigma
+  ok   c'è il nodo AcquarioGiallo
+  ok   c'è il nodo AcquarioBlu
+  ok   c'è il nodo AcquarioMisto
+  ok   c'è il nodo Valvola
+  ok   c'è il nodo Disegno
+  ok   c'è il nodo LampadePortone
+1. Primo passaggio: gli acquari ci sono ma vuoti, le lampade sono spente
+  ok   gli acquari ci sono già (richiesta del 21 ottobre)
+  ok   e sono vuoti
+  ok   con i vetri impolverati
+  ok   con le luci di servizio spente
+  ok   le lampade del portone sono spente
+  ok   la valvola non gocciola
+  ok   vuoti non si aspirano e non prendono il getto
+  ok   e si urtano (hanno le collisioni)
+  ok   gli acquari e la pedana non toccano niente della sala []
+  ok   stanno davanti al portone, lungo il muro nord, e il viale del portone è libero
+2. Tappa 7: rientri dal magazzino, compaiono; prima della tappa 8 non funzionano
+  ok   con la keycard nel lettore la serranda si apre
+  ok   rientrando gli acquari colorati sono pieni, il miscuglio vuoto
+  ok   giallo e blu
+  ok   i vetri puliti e le luci di servizio accese
+  ok   in tutti e tre il vetro si disegna sopra l'acqua (sorting_offset: niente blu piatto senza vetro)
+  ok   compaiono gli acquari: la torre comincia a caricarsi in un thread
+  ok   ma non entra nella sala (il guscio dietro il portone resta)
+  ok   le lampade del portone sono accese
+  ok   e hanno le collisioni
+  ok   e sono il doppio di prima (alti 2.60 m, miscuglio largo 3.19 m)
+  ok   le masse d'acqua dell'addon ci stanno tutte (10 su 48)
+  ok   prima della tappa 8 non funzionano
+  ok   dal giallo non si aspira (0.0 L)
+  ok   i gradini della pedana si salgono a piedi ((11.65598, 0.901055, -19.25))
+  ok   nel miscuglio non si versa (0.00)
+3. Tappa 8: lei se ne va, il portone non si apre da solo
+  ok   ora gli acquari funzionano
+  ok   il portone resta chiuso
+  ok   e la fine della demo non lo apre
+4. Il colore dell'acqua
+  ok   dal giallo si riempie il serbatoio (20.0 L)
+  ok   i litri si conservano (20.0, 20.0)
+  ok   il serbatoio è giallo
+  ok   la finestrella della lancia è gialla ((1.0, 0.76, 0.0, 0.88))
+  ok   il getto è giallo ((1.0, 0.76, 0.0, 1.0))
+  ok   e anche schizzi, gocce e nebbia
+  ok   mezzo giallo e mezzo blu nel serbatoio: metà e metà (0.50)
+  ok   vuoto, il serbatoio non ha più colore
+  ok   10 litri d'acqua chiara nello zaino
+  ok   aspirando il giallo l'acqua chiara se ne va: dentro c'è solo giallo (1.00, 20.0 L)
+  ok   i colori che c'erano restano (giallo 0.50)
+5. Miscuglio sbagliato: 1 giallo + 2 blu
+  ok   pieno di colore sbagliato: torbido (giallo 0.34, pieno 0.94)
+  ok   l'acqua è torbida
+  ok   torbido: la valvola gocciola (l'indizio che va girata)
+  ok   in 5 s cadono 5 gocce
+  ok   e arrivano a terra (la più alta si ferma a 0.000 m)
+  ok   dalla bocca a terra (0.17 m) non attraversano niente 
+  ok   il colore cambia mentre si riempie ([(1.0, 0.76, 0.0, 1.0), (0.0, 0.58, 0.55, 1.0), (0.3594, 0.2998, 0.1814, 1.0)])
+  ok   il portone resta chiuso
+  ok   i colorati non sono vuoti
+   la valvola rossa: il gorgo svuota e i colorati tornano pieni
+  ok   la valvola fa partire il gorgo
+  ok   l'acquario del miscuglio è vuoto
+  ok   i colorati sono di nuovo pieni
+  ok   e la valvola non gocciola più
+6. Il giro dopo: 2 giallo + 1 blu, partendo con l'acqua chiara nello zaino
+  ok   verde: risolto (giallo 0.66)
+  ok   suona il "fatto giusto" degli enigmi, una volta
+  ok   l'acqua è verde
+  ok   il portone si apre (o aspetta la torre pronta)
+  ok   la torre è pronta e il portone parte (dopo 0.0 s di attesa)
+  ok   il portone è aperto
+  ok   e la fine della demo ora vale
+7. I colorati non si esauriscono; la tolleranza
+  ok   dal giallo escono 400 litri e non finisce (pieno 0.20)
+  ok   giallo 2.00 e blu 1.00: verde
+  ok   giallo 2.00 e blu 0.85: verde
+  ok   giallo 1.70 e blu 1.00: verde
+  ok   giallo 1.00 e blu 1.00: torbido
+  ok   giallo 3.00 e blu 1.00: torbido
+  ok   giallo 1.00 e blu 2.00: torbido
+  ok   giallo 2.00 e blu 1.00 con il 40% d'acqua chiara: torbido
+8. Checkpoint
+Ripartenza: aspettati i caricamenti nel thread per 2.4 s
+  ok   prima della tappa 7: lampade spente
+  ok   e acquari vuoti e impolverati
+  ok   e il portone chiuso
+Ripartenza: aspettati i caricamenti nel thread per 1.1 s
+  ok   torbido: gli acquari ci sono, funzionano e sono torbidi
+  ok   con l'acqua torbida dentro
+  ok   e la valvola che gocciola
+  ok   e il portone chiuso
+  ok   anche dopo il checkpoint la valvola svuota
+AttesaZone: torre non ancora pronta, si aspetta senza bloccare
+  ok   risolto: il portone resta aperto
+  ok   e l'acqua verde
+  ok   e la valvola che non gocciola
+
+RISULTATO: 86 controlli ok, 0 falliti
+AttesaZone: torre pronta dopo 697 ms di attesa
+SI CHIUDE
+PROVA FINITA: verde

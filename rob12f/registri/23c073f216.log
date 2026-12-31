@@ -1,0 +1,6 @@
+  ok  1: corsa -: premuto dopo 0 ms, si gioca dopo 7235 ms; in sottofondo ancora 0 ms, fotogramma più lungo 42 ms; di corsa nella sala pompe in 8856 ms, fotogramma più lungo 48 ms, in sottofondo niente
+  ok  2: corsa -: premuto dopo 0 ms, si gioca dopo 7246 ms; in sottofondo ancora 0 ms, fotogramma più lungo 44 ms; di corsa nella sala pompe in 8855 ms, fotogramma più lungo 51 ms, in sottofondo niente
+  ok  3: corsa -: premuto dopo 3244 ms, si gioca dopo 6078 ms; in sottofondo ancora 0 ms, fotogramma più lungo 44 ms; di corsa nella sala pompe in 8858 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  4: corsa -: premuto dopo 0 ms, si gioca dopo 7237 ms; in sottofondo ancora 0 ms, fotogramma più lungo 42 ms; di corsa nella sala pompe in 8871 ms, fotogramma più lungo 49 ms, in sottofondo niente
+TEST: si gioca dopo 7237 ms (mediana), 7246 ms il peggiore; fotogramma più lungo 51 ms
+TEST: 4 partite «corsa» su 4 arrivate con 4 thread, 0 falliti

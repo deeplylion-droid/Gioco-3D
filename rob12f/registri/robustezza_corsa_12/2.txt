@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/luce/luce_di_lei.gd:104)
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] _effetto (res://scripts/spot/lettore_spot.gd:214)
+       [1] _ready (res://scripts/spot/lettore_spot.gd:78)
+       [2] avvia (res://scripts/spot/lettore_spot.gd:68)
+       [3] _avvia_nuova_partita (res://scripts/ui/menu/menu_principale.gd:346)
+       [4] a_schermo_nero (res://scripts/ui/menu/precarica_sala.gd:158)
+       [5] aspetta_le_prime (res://scripts/ui/menu/precarica_sala.gd:151)
+ERROR: Attempting to initialize the wrong RID
+   at: get_or_null (./core/templates/rid_owner.h:240)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:186)
+       [1] _process (res://scripts/game/anticipo_sala.gd:69)
+ERROR: Parameter "mem" is null.
+   at: initialize_rid (./core/templates/rid_owner.h:284)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:186)
+       [1] _process (res://scripts/game/anticipo_sala.gd:69)
+ERROR: Parameter "material" is null.
+   at: material_set_next_pass (servers/rendering/dummy/storage/material_storage.cpp:257)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:186)
+       [1] _process (res://scripts/game/anticipo_sala.gd:69)
+ERROR: Parameter "material" is null.
+   at: material_set_shader (servers/rendering/dummy/storage/material_storage.cpp:250)
+   GDScript backtrace (most recent call first):
+       [0] stato_thread (res://scripts/game/game.gd:186)
+       [1] _process (res://scripts/game/anticipo_sala.gd:69)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] applica (res://scripts/game/dieta_sala.gd:21)
+       [1] _alleggerisci (res://scripts/game/sala_principale.gd:151)
+       [2] svuota (res://scripts/game/coda_sala.gd:190)
+       [3] _fotogramma (res://scripts/game/coda_sala.gd:210)
+ERROR: Parameter "material" is null.
+   at: material_set_shader (servers/rendering/dummy/storage/material_storage.cpp:250)
+PARTITA corsa -: premuto dopo 0 ms, si gioca dopo 6895 ms; in sottofondo ancora 0 ms, fotogramma più lungo 40 ms; di corsa nella sala pompe in 8858 ms, fotogramma più lungo 50 ms, in sottofondo niente
+SI CHIUDE
+ERROR: Parameter "material" is null.
+   at: material_set_shader (servers/rendering/dummy/storage/material_storage.cpp:250)
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.

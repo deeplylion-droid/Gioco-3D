@@ -1,0 +1,4 @@
+zone2: esce 1 in 1554 s
+   ::group::ROSSO   600 s  Test della sala della torre (discesa, checkpoint, caricamento dal portone)
+   TEST: 25 verdi, 1 rossi, 25.9 minuti
+   ROSSO Test della sala della torre (discesa, checkpoint, caricamento dal portone)

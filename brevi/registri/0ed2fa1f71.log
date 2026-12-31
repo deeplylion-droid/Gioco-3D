@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 39 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+CONTI zona           triangoli            disegni              particelle           luci                 ombre                luci_nel_rimbalzo    texture_mb           rimbalzo_mb          shader              
+CONTI sala           3.25M (4.12M)        1054 (1007)          7740 (7470)          86 (85)              30 (30)              82 (85)              419.1 (484)          526 (526)            34 (31)             
+CONTI interni        1.91M (1.84M)        287 (263)            1348 (1280)          22 (25)              15 (14)              9 (6)                270 (230.3)          378 (378)            29 (14)             
+  AVVISO interni: shader 29, oltre l'80% del tetto 34
+CONTI tecnici        3.53M (3.39M)        631 (588)            208 (208)            33 (22)              18 (13)              23 (18)              209.5 (168.3)        378 (378)            20 (13)             
+  AVVISO tecnici: luci 33, oltre l'80% del tetto 33
+  AVVISO tecnici: ombre 18, oltre l'80% del tetto 18
+CONTI fiume          3.32M (13.24M)       724 (584)            0 (0)                76 (47)              2 (1)                0 (0)                129 (75.5)           0 (0)                28 (12)             
+  AVVISO fiume: texture_mb 129, oltre l'80% del tetto 150
+  AVVISO fiume: shader 28, oltre l'80% del tetto 28
+  FALLITO fiume: luci 76, tetto 75 (0.6.1: 47). Si toglie qualcosa, o il tetto si decide in docs/visione/bilanci/fiume.json
+CONTI infermeria     399k (345k)          261 (181)            0 (0)                7 (9)                2 (3)                0 (0)                114.1 (84.3)         0 (0)                16 (8)              
+CONTI pozze          94k (92k)            108 (106)            0 (0)                3 (5)                1 (1)                0 (0)                23.8 (23.3)          0 (0)                5 (5)               
+CONTI deposito       688k (0)             267 (0)              0 (0)                11 (0)               3 (0)                0 (0)                84.5 (0)             0 (0)                13 (0)              
+  AVVISO deposito: disegni 267, oltre l'80% del tetto 300
+  AVVISO deposito: shader 13, oltre l'80% del tetto 15
+CONTI torre          702k (590k)          356 (320)            70 (0)               49 (55)              12 (18)              0 (0)                143.7 (176)          0 (0)                28 (20)             
+CONTI condotte       689k (650k)          415 (394)            0 (0)                40 (39)              28 (28)              0 (0)                142.1 (207.6)        0 (0)                24 (19)             
+CONTI tunnel         2.77M (2.71M)        1097 (1020)          59 (0)               110 (116)            2 (1)                0 (0)                94.5 (34)            0 (0)                18 (9)              
+  AVVISO tunnel: texture_mb 94.5, oltre l'80% del tetto 116
+  AVVISO tunnel: shader 18, oltre l'80% del tetto 20
+CONTI rapide         1.38M (0)            314 (0)              170 (0)              14 (0)               1 (0)                0 (0)                40.7 (0)             0 (0)                17 (0)              
+  AVVISO rapide: triangoli 1.38M, oltre l'80% del tetto 1.50M
+  AVVISO rapide: disegni 314, oltre l'80% del tetto 320
+  AVVISO rapide: luci 14, oltre l'80% del tetto 15
+  AVVISO rapide: shader 17, oltre l'80% del tetto 18
+CONTI menu           222k (222k)          95 (94)              122 (122)            14 (14)              4 (4)                0 (0)                45.6 (51)            0 (0)                15 (14)             
+RISULTATO: 12 zone, 13 avvisi, 1 falliti
+SI CHIUDE
+WARNING: 635 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

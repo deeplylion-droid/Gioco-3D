@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Attempting to initialize the wrong RID
+   at: get_or_null (./core/templates/rid_owner.h:240)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/spot/lettore_spot.gd:131)
+ERROR: Parameter "mem" is null.
+   at: initialize_rid (./core/templates/rid_owner.h:284)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/spot/lettore_spot.gd:131)
+ERROR: Attempting to use an uninitialized RID
+   at: get_or_null (./core/templates/rid_owner.h:247)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/spot/lettore_spot.gd:131)
+ERROR: Parameter "shader" is null.
+   at: shader_set_code (servers/rendering/dummy/storage/material_storage.cpp:163)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/spot/lettore_spot.gd:131)
+PARTITA nuova -: premuto dopo 221 ms, si gioca dopo 5241 ms; in sottofondo ancora 1981 ms, fotogramma più lungo 28 ms
+SI CHIUDE
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

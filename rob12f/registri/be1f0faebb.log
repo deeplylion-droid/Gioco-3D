@@ -1,0 +1,19 @@
+  ok  1: f9 sala_pompe: premuto dopo 0 ms, si gioca dopo 10004 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 1349 ms, in sottofondo ancora 0 ms, fotogramma più lungo 52 ms
+  ok  2: f9 risalita: premuto dopo 0 ms, si gioca dopo 13436 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4896 ms, in sottofondo ancora 0 ms, fotogramma più lungo 65 ms
+  ok  3: f9 rapide: premuto dopo 3244 ms, si gioca dopo 11694 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4942 ms, in sottofondo ancora 0 ms, fotogramma più lungo 64 ms
+  ok  4: f9 fiume: premuto dopo 0 ms, si gioca dopo 12776 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4372 ms, in sottofondo ancora 0 ms, fotogramma più lungo 54 ms
+  ok  5: f9 pozze: premuto dopo 0 ms, si gioca dopo 13056 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 4418 ms, in sottofondo ancora 0 ms, fotogramma più lungo 102 ms
+  ok  6: f9 camerini: premuto dopo 3806 ms, si gioca dopo 10577 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4496 ms, in sottofondo ancora 0 ms, fotogramma più lungo 69 ms
+  ok  7: f9 passerella: premuto dopo 0 ms, si gioca dopo 11145 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; morto, si rigioca dopo 2381 ms, in sottofondo ancora 198 ms, fotogramma più lungo 152 ms
+  ok  8: f9 vasca_show: premuto dopo 0 ms, si gioca dopo 11481 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; morto, si rigioca dopo 2717 ms, in sottofondo ancora 204 ms, fotogramma più lungo 162 ms
+  ok  9: f9 deposito: premuto dopo 714 ms, si gioca dopo 10266 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 2158 ms, in sottofondo ancora 0 ms, fotogramma più lungo 14 ms
+  ok  10: f9 sala_buio: premuto dopo 0 ms, si gioca dopo 10680 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 2130 ms, in sottofondo ancora 0 ms, fotogramma più lungo 82 ms
+  ok  11: f9 torre: premuto dopo 0 ms, si gioca dopo 11031 ms; in sottofondo ancora 0 ms, fotogramma più lungo 24 ms; morto, si rigioca dopo 3732 ms, in sottofondo ancora 0 ms, fotogramma più lungo 139 ms
+  ok  12: f9 inseguimento: premuto dopo 221 ms, si gioca dopo 10726 ms; in sottofondo ancora 0 ms, fotogramma più lungo 24 ms; morto, si rigioca dopo 3869 ms, in sottofondo ancora 0 ms, fotogramma più lungo 139 ms
+  ok  13: f9 tunnel: premuto dopo 0 ms, si gioca dopo 12683 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 3596 ms, in sottofondo ancora 0 ms, fotogramma più lungo 12 ms
+  ok  14: f9 stazione: premuto dopo 0 ms, si gioca dopo 12770 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 3635 ms, in sottofondo ancora 0 ms, fotogramma più lungo 17 ms
+  ok  15: f9 abisso: premuto dopo 1516 ms, si gioca dopo 12619 ms; in sottofondo ancora 0 ms, fotogramma più lungo 11 ms; morto, si rigioca dopo 3589 ms, in sottofondo ancora 0 ms, fotogramma più lungo 16 ms
+  ok  16: f9 portello: premuto dopo 0 ms, si gioca dopo 12549 ms; in sottofondo ancora 0 ms, fotogramma più lungo 11 ms; morto, si rigioca dopo 3636 ms, in sottofondo ancora 0 ms, fotogramma più lungo 17 ms
+TEST: si gioca dopo 11694 ms (mediana), 13436 ms il peggiore; fotogramma più lungo 162 ms
+TEST: morti, si rigioca dopo 3636 ms (mediana), 4942 ms il peggiore
+TEST: 16 partite «f9» su 16 arrivate con 12 thread, 0 falliti

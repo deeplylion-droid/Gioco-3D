@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. la torre: i triangoli delle luci
+  ok    esce a metà: la funzione arriva in fondo lo stesso, coi compiti aspettati (8 fotogrammi dopo)
+2. il tunnel: il gesto del bambino col cubo nel controllo di posizionamento
+  ok    esce a metà: la funzione finisce lì (1 fotogrammi dopo)
+4. il tunnel: le pose di lei nel riscaldamento
+  (senza schermo la preparazione di lei del tunnel non parte: il caso si prova col renderer vero)
+3. l'oblò: lei disegnata una volta fuori vista
+  (senza schermo lei non si disegna: il caso si prova col renderer vero)
+RISULTATO: 2 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 655 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

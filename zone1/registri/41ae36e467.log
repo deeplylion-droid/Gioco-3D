@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La geometria
+  OK  l'ombra al segno 0 cade sul telo (x 6.20)
+  OK  l'ombra al segno 1 cade sul telo (x 7.43)
+  OK  l'ombra al segno 2 cade sul telo (x 4.32)
+  OK  il palco è fuori portata (4.5 m)
+  OK  la corsia è fuori portata (5.5 m)
+  OK  la platea è fuori portata (4.8 m)
+2. Chi va da un segno all'altro non è mai preso
+  OK  sul segno A lei arriva (SEGNO)
+  OK  la luce dura 10.4 s, poi si spegne
+  OK  segno 1: arrivi in 1.3 s, la luce torna dopo altri 1.9
+  OK  al buio 3.2 s in tutto
+  OK  la luce dura 10.5 s, poi si spegne
+  OK  segno 2: arrivi in 1.0 s, la luce torna dopo altri 2.2
+  OK  al buio 3.2 s in tutto
+  OK  al segno C comincia la sfilata
+  OK  poi il tradimento
+  OK  sul palco in 3.0 s a passo, vivo
+  OK  margine sul tradimento 4.4 s (almeno 1,5)
+3. Chi si ferma a metà
+  OK  primo tratto: esce, sbatte sulla rete e non prende (1 uscite)
+  OK  secondo tratto: ti prende a 6.9 s
+  OK  la presa è la sua, quella di sempre
+3b. Ripartire
+  OK  dall'ordine 153 si riparte dal segno 0
+  OK  dall'ordine 154 si riparte dal segno 2
+  OK  dall'ordine 155 si riparte dal segno 3
+4. Se te ne vai dalla luce, il telo resta vuoto e viene
+  OK  telo vuoto a faro acceso: lei parte (SPEGNE)
+  OK  torni nella luce e la mano ricompare
+5. Il sipario bagnato
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaFossa/QuinteShow/Teatro/AcquaFossa/PlanarReflection/ReflectionViewport/@Camera3D@273" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  OK  i cartoni sono scesi, la boa aspetta (PRONTO)
+  OK  il telo chiude ancora la strada
+  OK  a un secondo dal primo colpo l'occhio è a 4.9 gradi dal mirino
+  OK  il nodo cede e si passa
+  OK  dietro non c'è nessuno
+RISULTATO: 30 ok, 0 no
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 604 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

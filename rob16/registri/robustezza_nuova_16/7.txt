@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Attempting to initialize the wrong RID
+   at: get_or_null (./core/templates/rid_owner.h:240)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/luce/luce_di_lei.gd:104)
+ERROR: Parameter "mem" is null.
+   at: initialize_rid (./core/templates/rid_owner.h:284)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/luce/luce_di_lei.gd:104)
+ERROR: Attempting to use an uninitialized RID
+   at: get_or_null (./core/templates/rid_owner.h:247)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/luce/luce_di_lei.gd:104)
+ERROR: Parameter "shader" is null.
+   at: shader_set_code (servers/rendering/dummy/storage/material_storage.cpp:163)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://scripts/luce/luce_di_lei.gd:104)
+PARTITA nuova -: premuto dopo 0 ms, si gioca dopo 5771 ms; in sottofondo ancora 2266 ms, fotogramma più lungo 15 ms
+SI CHIUDE
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

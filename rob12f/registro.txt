@@ -1,0 +1,50 @@
+::group::verde   366 s  rob12f
+tools/ci/robustezza.sh 12 f9 16
+  ok  1: f9 sala_pompe: premuto dopo 0 ms, si gioca dopo 10004 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 1349 ms, in sottofondo ancora 0 ms, fotogramma più lungo 52 ms
+  ok  2: f9 risalita: premuto dopo 0 ms, si gioca dopo 13436 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4896 ms, in sottofondo ancora 0 ms, fotogramma più lungo 65 ms
+  ok  3: f9 rapide: premuto dopo 3244 ms, si gioca dopo 11694 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4942 ms, in sottofondo ancora 0 ms, fotogramma più lungo 64 ms
+  ok  4: f9 fiume: premuto dopo 0 ms, si gioca dopo 12776 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4372 ms, in sottofondo ancora 0 ms, fotogramma più lungo 54 ms
+  ok  5: f9 pozze: premuto dopo 0 ms, si gioca dopo 13056 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 4418 ms, in sottofondo ancora 0 ms, fotogramma più lungo 102 ms
+  ok  6: f9 camerini: premuto dopo 3806 ms, si gioca dopo 10577 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 4496 ms, in sottofondo ancora 0 ms, fotogramma più lungo 69 ms
+  ok  7: f9 passerella: premuto dopo 0 ms, si gioca dopo 11145 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; morto, si rigioca dopo 2381 ms, in sottofondo ancora 198 ms, fotogramma più lungo 152 ms
+  ok  8: f9 vasca_show: premuto dopo 0 ms, si gioca dopo 11481 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; morto, si rigioca dopo 2717 ms, in sottofondo ancora 204 ms, fotogramma più lungo 162 ms
+  ok  9: f9 deposito: premuto dopo 714 ms, si gioca dopo 10266 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 2158 ms, in sottofondo ancora 0 ms, fotogramma più lungo 14 ms
+  ok  10: f9 sala_buio: premuto dopo 0 ms, si gioca dopo 10680 ms; in sottofondo ancora 0 ms, fotogramma più lungo 9 ms; morto, si rigioca dopo 2130 ms, in sottofondo ancora 0 ms, fotogramma più lungo 82 ms
+  ok  11: f9 torre: premuto dopo 0 ms, si gioca dopo 11031 ms; in sottofondo ancora 0 ms, fotogramma più lungo 24 ms; morto, si rigioca dopo 3732 ms, in sottofondo ancora 0 ms, fotogramma più lungo 139 ms
+  ok  12: f9 inseguimento: premuto dopo 221 ms, si gioca dopo 10726 ms; in sottofondo ancora 0 ms, fotogramma più lungo 24 ms; morto, si rigioca dopo 3869 ms, in sottofondo ancora 0 ms, fotogramma più lungo 139 ms
+  ok  13: f9 tunnel: premuto dopo 0 ms, si gioca dopo 12683 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 3596 ms, in sottofondo ancora 0 ms, fotogramma più lungo 12 ms
+  ok  14: f9 stazione: premuto dopo 0 ms, si gioca dopo 12770 ms; in sottofondo ancora 0 ms, fotogramma più lungo 10 ms; morto, si rigioca dopo 3635 ms, in sottofondo ancora 0 ms, fotogramma più lungo 17 ms
+  ok  15: f9 abisso: premuto dopo 1516 ms, si gioca dopo 12619 ms; in sottofondo ancora 0 ms, fotogramma più lungo 11 ms; morto, si rigioca dopo 3589 ms, in sottofondo ancora 0 ms, fotogramma più lungo 16 ms
+  ok  16: f9 portello: premuto dopo 0 ms, si gioca dopo 12549 ms; in sottofondo ancora 0 ms, fotogramma più lungo 11 ms; morto, si rigioca dopo 3636 ms, in sottofondo ancora 0 ms, fotogramma più lungo 17 ms
+TEST: si gioca dopo 11694 ms (mediana), 13436 ms il peggiore; fotogramma più lungo 162 ms
+TEST: morti, si rigioca dopo 3636 ms (mediana), 4942 ms il peggiore
+TEST: 16 partite «f9» su 16 arrivate con 12 thread, 0 falliti
+
+::endgroup::
+::group::verde   222 s  robcorsa12
+tools/ci/robustezza.sh 12 corsa 10
+  ok  1: corsa -: premuto dopo 0 ms, si gioca dopo 6993 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; di corsa nella sala pompe in 8878 ms, fotogramma più lungo 55 ms, in sottofondo niente
+  ok  2: corsa -: premuto dopo 0 ms, si gioca dopo 6895 ms; in sottofondo ancora 0 ms, fotogramma più lungo 40 ms; di corsa nella sala pompe in 8858 ms, fotogramma più lungo 50 ms, in sottofondo niente
+  ok  3: corsa -: premuto dopo 3244 ms, si gioca dopo 6115 ms; in sottofondo ancora 0 ms, fotogramma più lungo 44 ms; di corsa nella sala pompe in 8868 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  4: corsa -: premuto dopo 0 ms, si gioca dopo 7018 ms; in sottofondo ancora 0 ms, fotogramma più lungo 40 ms; di corsa nella sala pompe in 8858 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  5: corsa -: premuto dopo 0 ms, si gioca dopo 6949 ms; in sottofondo ancora 0 ms, fotogramma più lungo 41 ms; di corsa nella sala pompe in 8862 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  6: corsa -: premuto dopo 3806 ms, si gioca dopo 6087 ms; in sottofondo ancora 0 ms, fotogramma più lungo 42 ms; di corsa nella sala pompe in 8874 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  7: corsa -: premuto dopo 0 ms, si gioca dopo 6941 ms; in sottofondo ancora 0 ms, fotogramma più lungo 41 ms; di corsa nella sala pompe in 8865 ms, fotogramma più lungo 50 ms, in sottofondo niente
+  ok  8: corsa -: premuto dopo 0 ms, si gioca dopo 7054 ms; in sottofondo ancora 0 ms, fotogramma più lungo 42 ms; di corsa nella sala pompe in 8844 ms, fotogramma più lungo 50 ms, in sottofondo niente
+  ok  9: corsa -: premuto dopo 714 ms, si gioca dopo 6095 ms; in sottofondo ancora 0 ms, fotogramma più lungo 41 ms; di corsa nella sala pompe in 8880 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  10: corsa -: premuto dopo 0 ms, si gioca dopo 6977 ms; in sottofondo ancora 0 ms, fotogramma più lungo 42 ms; di corsa nella sala pompe in 8863 ms, fotogramma più lungo 49 ms, in sottofondo niente
+TEST: si gioca dopo 6949 ms (mediana), 7054 ms il peggiore; fotogramma più lungo 55 ms
+TEST: 10 partite «corsa» su 10 arrivate con 12 thread, 0 falliti
+
+::endgroup::
+::group::verde    88 s  robcorsa4
+tools/ci/robustezza.sh 4 corsa 4
+  ok  1: corsa -: premuto dopo 0 ms, si gioca dopo 7235 ms; in sottofondo ancora 0 ms, fotogramma più lungo 42 ms; di corsa nella sala pompe in 8856 ms, fotogramma più lungo 48 ms, in sottofondo niente
+  ok  2: corsa -: premuto dopo 0 ms, si gioca dopo 7246 ms; in sottofondo ancora 0 ms, fotogramma più lungo 44 ms; di corsa nella sala pompe in 8855 ms, fotogramma più lungo 51 ms, in sottofondo niente
+  ok  3: corsa -: premuto dopo 3244 ms, si gioca dopo 6078 ms; in sottofondo ancora 0 ms, fotogramma più lungo 44 ms; di corsa nella sala pompe in 8858 ms, fotogramma più lungo 49 ms, in sottofondo niente
+  ok  4: corsa -: premuto dopo 0 ms, si gioca dopo 7237 ms; in sottofondo ancora 0 ms, fotogramma più lungo 42 ms; di corsa nella sala pompe in 8871 ms, fotogramma più lungo 49 ms, in sottofondo niente
+TEST: si gioca dopo 7237 ms (mediana), 7246 ms il peggiore; fotogramma più lungo 51 ms
+TEST: 4 partite «corsa» su 4 arrivate con 4 thread, 0 falliti
+
+::endgroup::
+TEST: 3 verdi, 0 rossi, 11.3 minuti

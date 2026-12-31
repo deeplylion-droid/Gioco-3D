@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La sala dell'inseguimento
+  ok    sette tubi nel gruppo "scivolo" (7)
+  ok    sei paratie, ognuna col suo pannello e il bersaglio
+  ok    tre giuste e tre sbagliate
+  ok    la grata è alzata
+  ok    quattro checkpoint: le tre vasche e il bacino
+  ok    la scaletta del bacino
+  ok    lei non c'è
+  ok    40 luci, nessuna si spegne col blackout ripartendo
+2. Il primo tubo, fino alla vasca 1
+  ok    nel tubo si scivola accovacciati
+  ok    si arriva nella vasca 1 ((51.35142, -22.57911, -15.08509), 3.5 s)
+  ok    checkpoint: vasca 1 (SalaInseguimento/Checkpoint_vasca_1)
+  ok    fuori dal tubo ci si rialza
+3. Le paratie
+  ok    chiusa, la paratia non si passa
+  ok    col getto sul bersaglio la giusta si alza
+  ok    mezzo secondo di getto non basta per l'altra
+  ok    il pannello è salito di 2.0 m
+4. Lei nella vasca 1
+  ok    dopo un po' lei sale dall'acqua
+  ok    e incombe (inseguimento/incombe)
+  ok    lei su è in scena: un'acqua di lei vicina non canta da lontano (ferma)
+  ok    un getto in faccia la ricaccia sotto
+  ok    si copre il viso e torna sotto (inseguimento/respinta)
+  ok    torna sott'acqua
+  ok    sott'acqua esce dalla scena e l'acqua di lei vicina canta da lontano (lontana)
+  ok    se resti nella vasca torna
+  ok    se la lasci, ti prende
+  ok    con la presa (inseguimento/presa)
+  ok    si riparte nella vasca 1
+5. La paratia sbagliata
+  ok    nella vasca di scolo lei ti prende (arrivo (59.42797, -25.97901, -11.48574), lei: scolo_0)
+  ok    e si riparte dalla vasca 1
+6. La strada giusta
+  ok    paratia 0 aperta
+  ok    giù per il tubo fino a: vasca_2 (5.3 s, (64.2703, -25.57908, -27.72075))
+  ok    checkpoint vasca_2 (SalaInseguimento/Checkpoint_vasca_2)
+  ok    paratia 2 aperta
+WARNING: Audio: suono sconosciuto "passo_scivolo"
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] stream_di (res://addons/audio/audio.gd:747)
+         [1] suona (res://addons/audio/audio.gd:399)
+         [2] <anonymous lambda> (res://addons/audio/audio.gd:1390)
+         [3] _after_move (res://scripts/player/player.gd:734)
+         [4] _physics_process (res://scripts/player/player.gd:504)
+  ok    giù per il tubo fino a: vasca_3 (5.1 s, (68.92198, -28.57913, -6.566397))
+  ok    checkpoint vasca_3 (SalaInseguimento/Checkpoint_vasca_3)
+  ok    paratia 4 aperta
+  ok    giù per il tubo fino a: bacino (11.0 s, (49.95261, -33.99912, -6.831538))
+  ok    checkpoint bacino (SalaInseguimento/Checkpoint_bacino)
+  ok    nel bacino la grata cala dietro
+  ok    e lei ci arriva contro
+7. SB1
+  ok    andando verso la scaletta parte SB1
+  ok    il giocatore si ferma
+  ok    lei sbuca dal pozzo, affacciata
+  ok    e la camera la guarda (1.00)
+  ok    nero: fine del capitolo
+
+RISULTATO: 45 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 614 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

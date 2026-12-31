@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PARTITA corsa -: premuto dopo 0 ms, si gioca dopo 6993 ms; in sottofondo ancora 0 ms, fotogramma più lungo 45 ms; di corsa nella sala pompe in 8878 ms, fotogramma più lungo 55 ms, in sottofondo niente
+SI CHIUDE
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

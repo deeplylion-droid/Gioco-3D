@@ -1,0 +1,241 @@
+[
+ {
+  "nome": "Test dello spavento vero della tappa 8 (dalla serranda lei ti prende alla fossa, la sequenza intera senza saltarla, la sala si ricarica a caricamenti nel thread finiti, 30 s di gioco senza errori)",
+  "id": "33c7604236",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 92.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della sala della torre (discesa, checkpoint, caricamento dal portone)",
+  "id": "82956f1441",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 600.0,
+  "ok": false,
+  "motivi": [
+   "fermato dopo 10 minuti"
+  ],
+  "righe": [
+   "SCRIPT ERROR: Invalid access to property or key 'input_enabled' on a base object of type 'Nil'.",
+   "SCRIPT ERROR: Invalid access to property or key 'global_position' on a base object of type 'Nil'."
+  ]
+ },
+ {
+  "nome": "Test della riserva della torre (thread lento al portone)",
+  "id": "e5da21fa88",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 8.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del portone della torre alle spalle (tornando indietro di corsa si resta nella torre, appoggiati alla soglia non si resta incastrati, dopo una morte si riparte col portone chiuso)",
+  "id": "dd6aa75011",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 36.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della carica di lei nel tunnel (a 8 m dopo circa 15 s, il canto tace, la finestra di 3 s e poi di 2, la respinta a 18 m, la presa, circa tre respinte per serbatoio, la ricarica dal canale in 2 s)",
+  "id": "0423e3f233",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 44.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'inseguimento (le condotte, SB1)",
+  "id": "0ba23f84f6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 10.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'enigma degli acquari",
+  "id": "148b742f44",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 33.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)",
+  "id": "c88146b433",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 14.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dei lavori della torre spezzati su più fotogrammi (varchi delle scalette e soglia, uguali a tutti insieme; cache alle ripartenze)",
+  "id": "7cc1882af3",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 7.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della memoria a ogni morte (6 ripartenze di fila, niente che cresce)",
+  "id": "10339eebd6",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 44.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle ripartenze dal primo checkpoint del tunnel (F9 Tunnel, due morti, Continua; niente fotogrammi sopra 150 ms a schermo chiaro, stampati i tre più lunghi, lei al timer di 2 s, le forme tenute uguali a quelle da capo)",
+  "id": "f8fb55fe95",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 65.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Le ripartenze oltre il portone (torre, condotte, tunnel) senza interni e tecnici in memoria insieme alla torre e al tunnel",
+  "id": "82aecada8f",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 32.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)",
+  "id": "af400fd785",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 124.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I salvataggi veri della 0.6.1 e della 0.8 si riaprono da «Continua»",
+  "id": "c1ee58c8e0",
+  "da": "tools/ci/elenco/interfaccia.toml",
+  "secondi": 49.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lei: la conta (nascondino coi ripari)",
+  "id": "04f379275f",
+  "da": "tools/ci/elenco/jilly_mente.toml",
+  "secondi": 6.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (1): la sala che entra a pezzi ripartendo e' la stessa di quella intera",
+  "id": "eb3247d023",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 131.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (2): camerini, show, deposito, sala al buio, torre, tunnel",
+  "id": "d4ca25eafb",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 158.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_sottomarino: Test del tunnel del viaggio sottomarino (SalaSottomarino), senza schermo: la geometria costruita dalla strada.",
+  "id": "2ff15dcfe7",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 9.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La tempesta della torre: la paperella è già lì e scivola, i vetri già caduti non ricadono ripartendo",
+  "id": "bf25dbe53a",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 5.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/torre/test_conta.gd",
+  "id": "03d2be7067",
+  "da": "godot/tests/squadre/torre/test_conta.gd",
+  "secondi": 4.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Torre: la conta è giusta e stretta (0.8.0)",
+  "id": "96f6811f80",
+  "da": "godot/tests/squadre/torre/test_conta_corsa.gd",
+  "secondi": 7.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Torre: il mastello a -12 riempie la tanica fra i due salti col getto (0.8.0)",
+  "id": "425c2ca116",
+  "da": "godot/tests/squadre/torre/test_mastello.gd",
+  "secondi": 4.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Torre: gli scarichi, il battito sotto il prossimo salto e la mano nelle vasche",
+  "id": "bc16fd13e4",
+  "da": "godot/tests/squadre/torre/test_scarichi.gd",
+  "secondi": 13.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/torre/test_serpentone_gioco.gd",
+  "id": "5ed19d36b0",
+  "da": "godot/tests/squadre/torre/test_serpentone_gioco.gd",
+  "secondi": 18.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_stazione.gd",
+  "id": "fc2dbbc62f",
+  "da": "godot/tests/squadre/tunnel/test_stazione.gd",
+  "secondi": 16.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/tunnel/test_strada_intera.gd",
+  "id": "dfcbeeec1d",
+  "da": "godot/tests/squadre/tunnel/test_strada_intera.gd",
+  "secondi": 13.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    dopo il risveglio nel corridoio si gioca ((4.8, 0.0, 39.6))
+Gli interni: corridoio, spogliatoi, lo stanzino del bagnino con lo zaino
+  ok    dal corridoio del risveglio agli spogliatoi
+  ok    dagli spogliatoi dentro lo stanzino
+  ok    nello stanzino si prende lo zaino-pompa (in (3.54, 0.0, 32.47), la mano su <null>)
+  ok    dallo stanzino al lavapiedi, fino al tornello
+  (scorciatoia: il tornello sbloccato col getto, lo prova test_interni)
+  ok    il tornello
+  (scorciatoia: la saracinesca aperta con la turbina, lo prova test_interni)
+  ok    sotto la saracinesca, nella sala, fino alla statua
+La sala: la piscina a onde e il pozzo
+  (scorciatoia: la piscina vuota e il portello aperto, la tappa 5 la prova test_tappe56)
+  ok    giù per la scala del pozzo fino alla camera delle onde (y -9.05)
+  ok    la camera delle onde: le paratie si aprono al passaggio, il tunnel fino alla sala pompe
+La sala pompe, il risveglio e il raccordo
+  (scorciatoia: le pompe avviate e la leva tirata, li prova test_tappe56)
+  ok    nella sala pompe fino alla porta del ponte inferiore
+  ok    col maniglione la porta del ponte si apre (attesa 0.0 s)
+  ok    dalla porta del ponte su per le due rampe del raccordo
+  ok    la porta tiepida di L1 si apre sulle rapide
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 2 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    tutte le rapide a piedi, dagli scogli al giro ({ "pedana": 4.68333333333333, "scogli": 9.93333333333333, "traghetto": 34.8, "cengia": 43.05, "gola": 50.1, "giro": 110.733333333333, "porta T": 113.85 })
+  ok    fuori sul pianerottolo T
+  ok    il corridoio C2 fino alla porta di servizio
+La Risalita: la scala verso il fiume, il capannone, la barca, l'infermeria, la scala di servizio
+  ok    dalla porta di servizio giù per la scala fino al capannone
+  ok    le stanze della Risalita sono caricate (nel thread, dalla sala pompe)
+  ok    nel capannone fino all'imbarco
+  (scorciatoia: le paratie girate per il giro giusto, lo prova test_risalita)
+  ok    in barca fino all'approdo, giù sulla banchina ((-35.8, -5.399141, 53.8))
+  (scorciatoia: il pulsantone dell'infermeria colpito col getto, la porta nord si apre; lo prova test_infermeria_gioco)
+  ok    il labirinto dei cieli, dalla scala dell'approdo a quella della porta
+  ok    dall'approdo, porta di servizio, zona del personale, infermeria, porta nord
+  ok    nella stanza delle pozze, sulla passerella fino alla porta stagna
+  (scorciatoia: l'enigma risolto, con le pozze dei colori giusti vuote e la porta stagna aperta; lo prova test_pozze)
+  ok    su per la scala di servizio fino alla porta di C3
+C3, il magazzino, la serranda, la sala
+  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)
+  ok    da C3 al magazzino dei gonfiabili
+  ok    il deposito si costruisce mentre si gioca
+  ok    fino al lettore
+  ok    l'agnellino ruba la tessera davanti al lettore
+  ok    sparisce nella bocca dello scivolo, che resta aperta
+  ok    fino alla bocca dello scivolo
+  ok    giù per lo scivolo dei pacchi, in piedi nel deposito ((-24.67, -4.6, 28.8))
+  ok    il canyon e la sala fino alla parete dei premi
+  ok    fra i peluche si trova lui guardandolo: scappa e la tenda cade
+  ok    nel covo
+  ok    un getto sulla paletta e la cassetta scende
+  ok    in fondo alla rulliera
+  ok    la tessera ripresa con E
+  ok    mentre lei conta, fino all'argano
+  ok    col tasto giù le mani prendono la ruota
+  ok    l'argano fa scendere il montacarichi (manca 0.58)
+  ok    dietro il riparo
+  ok    di nuovo all'argano
+  ok    col tasto giù le mani prendono la ruota
+  ok    il montacarichi è giù e dietro il riparo lei non ti trova
+  ok    fino al montacarichi
+  ok    il montacarichi porta su (y 0.00)
+  ok    dal montacarichi al lettore
+  ok    la tessera nel lettore col tasto E: verde
+  ok    la serranda si apre del tutto dopo la tessera
+  ok    sotto la serranda, nella sala
+La sala al buio: l'area bimbi, la spiaggia, il portone della torre
+  (scorciatoia: lei già tuffata nella fossa, la tappa 8 la prova test_tappa8)
+  ok    dalla serranda lungo la scia fino all'area bimbi
+  (scorciatoia: l'enigma degli acquari risolto, il portone si apre; lo prova test_acquari)
+  ok    dall'area bimbi lungo la spiaggia fino al portone
+  ok    il portone è aperto e dietro c'è la sala della torre
+  ok    attraverso il portone, sulla passerella della torre
+  ok    si entra nella sala della torre
+I checkpoint lungo la strada: CheckpointRisveglio, CheckpointIngressoSpogliatoi, CheckpointStanzino, CheckpointLavapiedi, CheckpointTornello, CheckpointSaracinesca, CheckpointIngresso, CheckpointStatua, CheckpointPozzaVuota, CheckpointPozzo, CheckpointSalaPompe, CheckpointRisveglio, CheckpointT7Inizio, Ripartenza81, Ripartenza82, Ripartenza83, Ripartenza84, Ripartenza85, Ripartenza86, Ripartenza87, CheckpointRaccordo, CheckpointIngresso, CheckpointApprodo, DopoLuce, CheckpointIngresso, CheckpointMagazzino, CheckpointCanyon, CheckpointPremi, CheckpointCovo, CheckpointTessera, CheckpointSerranda, CheckpointAreaBimbi, CheckpointSpiaggiaBuio, CheckpointTorre, Checkpoint_portone
+  ok    checkpoint CheckpointRisveglio
+  ok    checkpoint CheckpointRaccordo
+  ok    checkpoint CheckpointIngresso
+  ok    checkpoint CheckpointApprodo
+  ok    checkpoint CheckpointMagazzino
+  ok    checkpoint CheckpointSerranda
+  ok    checkpoint CheckpointAreaBimbi
+  ok    checkpoint CheckpointTorre
+
+RISULTATO: 63 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

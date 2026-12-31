@@ -1,0 +1,2 @@
+vulkan: esce 0 in 1338 s
+   TEST: 7 verdi, 0 rossi, 22.3 minuti

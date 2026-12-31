@@ -1,0 +1,20 @@
+[
+ {
+  "nome": "rob12n",
+  "id": "13a9b0b569",
+  "da": "tools/ci/elenco/zz_rob.toml",
+  "secondi": 334.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "rob12c",
+  "id": "012fb4417f",
+  "da": "tools/ci/elenco/zz_rob.toml",
+  "secondi": 310.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

@@ -1,0 +1,1612 @@
+::group::ROSSO   600 s  Test del menu (titolo, caricamento, pausa)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_menu.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Il titolo
+  ok    il titolo è la scena principale del progetto
+  ok    la scena del titolo si carica
+  ok    la statua della medusa c'è
+  ok    la statua ha la sua grandezza vera (4,5 m, nessuna scala)
+  ok    le mani nuove hanno il vinile della medusa
+  ok    l'occhio usa lo shader con la venatura
+  ok    lo strappo della fauce è nascosto e ha la tinta della pelle
+  ok    c'è il piedistallo della sala
+  ok    ci sono i lampi della tempesta
+  ok    il nome provvisorio del gioco non è scritto sul titolo
+  ok    c'è il logo del gioco
+  ok    il logo sta tutto nello schermo ([P: (91.0, 30.0), S: (431.0, 225.0)])
+  ok    il logo non copre capitolo e voci
+  ok    il logo resta nella metà sinistra, la statua a destra
+  ok    il logo ha risoluzione per 1920x1080 e oltre
+  ok    in piccolo capitolo e versione (Capitolo 1 · demo 0.9.0)
+  ok    le voci sono Nuova partita, Opzioni, Comandi, Esci
+  ok    testo della prima voce: NUOVA PARTITA
+  ok    Nuova partita ha il focus
+  ok    nel titolo parte la sigla pulita
+Tastiera e joypad (azioni ui_*)
+  ok    giù: Opzioni
+  ok    su dalla prima voce: si passa a Esci
+  ok    giù dall'ultima voce: si torna a Nuova partita
+  ok    Esc nel titolo non apre la pausa
+Niente calibrazione della luminosità al primo avvio (richiesta dell'utente del 7 novembre: «non mi piace, levala»)
+  ok    Game non apre più la calibrazione al primo avvio
+  ok    sopra il titolo non c'è nessuna calibrazione, e il titolo non è fermo
+La calibrazione dalle opzioni (scheda Luminosità, «Calibra la luminosità…»)
+  ok    Opzioni apre il menu delle opzioni
+  ok    la calibrazione è aperta
+  ok    Conferma ha il focus
+  ok    sotto i simboli c'è la seconda prova, lo scatto del corridoio delle pile
+  ok    la frase della seconda prova
+  ok    la frase della seconda prova in inglese
+  ok    croce a destra del joypad: più chiaro (1.00 -> 1.10)
+  ok    la seconda prova segue il cursore (1.10)
+  ok    croce a sinistra: si torna dove si era (1.00)
+  ok    levetta a sinistra: più scuro (0.98)
+  ok    freccia a destra della tastiera: più chiaro (1.00)
+  ok    dopo la croce e la levetta il focus resta su Conferma
+  ok    croce in giù: Predefinito
+  ok    croce in su: di nuovo Conferma
+  ok    confermata, la calibrazione si chiude
+  ok    la calibrazione è segnata come fatta
+  ok    chiuse le opzioni, il focus torna su Opzioni
+Comandi
+  ok    Comandi apre la schermata dei comandi
+  ok    ci sono tutte le righe dei comandi, coi tasti di tastiera e mouse e del joypad
+  ok    Indietro ha il focus
+  ok    muoversi: W A S D, dalla InputMap
+  ok    correre: Maiusc
+  ok    abbassarsi: Ctrl
+  ok    saltare: Spazio
+  ok    la torcia non c'è più: niente tasto F, niente riga nei comandi (scelta dell'utente del 23 ottobre)
+  ok    usare: E
+  ok    spruzzare: tasto sinistro
+  ok    aspirare: tasto destro
+  ok    pausa: Esc
+  ok    Esc chiude i comandi
+  ok    il focus torna su Comandi
+  ok    e la pausa resta chiusa
+Opzioni
+  ok    Opzioni apre il menu dell'addon grafica
+  ok    nelle opzioni c'è "Nebbia viola", accesa di serie, e spegnerla spegne la nebbia
+  ok    Esc chiude le opzioni
+  ok    il focus torna su Opzioni
+Nuova partita: caricamento a thread e sala
+  ok    Nuova partita fa partire lo spot VHS
+  ok    Nuova partita porta alla schermata di caricamento
+  ok    i progressi in memoria ripartono da zero
+  ok    c'è la barra di avanzamento
+  ok    c'è un consiglio: Il getto d'acqua fa girare le turbine e preme i pulsanti anche da lontano.
+  ok    ci sono i comandi
+  ok    il nome provvisorio non è scritto nel caricamento
+  ok    Esc durante il caricamento non apre la pausa
+  ok    la barra avanza mentre carica
+  ok    si arriva alla sala (3.7 s)
+  ok    la sala entra dal nero
+  ok    la dissolvenza dal nero finisce
+  ok    si gioca: niente pausa, la pausa automatica è di nuovo attiva
+Menu di pausa
+  ok    le voci di prima ci sono ancora
+  ok    c'è Comandi
+  ok    c'è Torna al titolo
+  ok    Comandi apre la schermata sopra la pausa
+  ok    Esc chiude i comandi
+  ok    e si torna al menu di pausa
+  FALLITO Torna al titolo riporta al titolo
+  FALLITO senza la pausa
+SCRIPT ERROR: Invalid call. Nonexistent function 'voci (via call)' in base 'Node3D (sala_principale.gd)'.
+          at: _run (res://tests/test_menu.gd:310)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/test_menu.gd:310)
+              [1] _frames (res://tests/test_menu.gd:405)
+
+::endgroup::
+::error::Test del menu (titolo, caricamento, pausa): fermato dopo 10 minuti (tools/ci/elenco/base.toml)
+    FALLITO Torna al titolo riporta al titolo
+    FALLITO senza la pausa
+    SCRIPT ERROR: Invalid call. Nonexistent function 'voci (via call)' in base 'Node3D (sala_principale.gd)'.
+::group::ROSSO    14 s  Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad_giro.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Il titolo
+  ok    titolo: Nuova partita ha il focus
+  ok    A su Nuova partita fa partire lo spot
+  ok    lo spot si salta tenendo A
+Il caricamento e la sala
+  ok    senza toccare niente si arriva alla sala (3 s)
+  ok    i comandi arrivano da soli dopo l'apertura della sala (0.4 s), senza premere niente
+  ok    levetta sinistra: cammina (3.08 m)
+  ok    levetta destra: si guarda intorno (75 gradi)
+  ok    L3: corre
+  ok    A: salta (0.54 m)
+  ok    B: si abbassa
+  ok    LT aspira e RT spruzza con lo zaino (aspira true, spruzza true)
+  ok    X: usa e raccoglie (l'azione interact)
+La pausa
+  ok    Start apre la pausa
+  ok    la croce scorre le voci fino a Comandi (3 passi)
+  ok    A apre i comandi sopra la pausa
+  ok    B li chiude e torna alla pausa
+  ok    A apre l'album delle Polaroid
+  ok    B chiude l'album e torna alla pausa
+  ok    Start riprende il gioco
+Una morte, saltata tenendo A
+  ok    la scena di morte dice di tenere A («Tieni premuto A per saltare»)
+  KO    tenendo A si salta e si riparte (0.8 s)
+Il visore delle Polaroid e il riepilogo del capitolo
+  ok    A chiude il visore delle Polaroid
+Ripartenza: aspettati i caricamenti nel thread per 1.6 s
+  KO    il riepilogo del capitolo si chiude con A e torna al titolo (A dopo 0.0 s, prima che torni da solo)
+
+PUNTO: ok  titolo: Nuova partita ha il focus
+PUNTO: ok  A su Nuova partita fa partire lo spot
+PUNTO: ok  lo spot si salta tenendo A
+PUNTO: ok  senza toccare niente si arriva alla sala (3 s)
+PUNTO: ok  i comandi arrivano da soli dopo l'apertura della sala (0.4 s), senza premere niente
+PUNTO: ok  levetta sinistra: cammina (3.08 m)
+PUNTO: ok  levetta destra: si guarda intorno (75 gradi)
+PUNTO: ok  L3: corre
+PUNTO: ok  A: salta (0.54 m)
+PUNTO: ok  B: si abbassa
+PUNTO: ok  LT aspira e RT spruzza con lo zaino (aspira true, spruzza true)
+PUNTO: ok  X: usa e raccoglie (l'azione interact)
+PUNTO: ok  Start apre la pausa
+PUNTO: ok  la croce scorre le voci fino a Comandi (3 passi)
+PUNTO: ok  A apre i comandi sopra la pausa
+PUNTO: ok  B li chiude e torna alla pausa
+PUNTO: ok  A apre l'album delle Polaroid
+PUNTO: ok  B chiude l'album e torna alla pausa
+PUNTO: ok  Start riprende il gioco
+PUNTO: ok  la scena di morte dice di tenere A («Tieni premuto A per saltare»)
+PUNTO: KO  tenendo A si salta e si riparte (0.8 s)
+PUNTO: ok  A chiude il visore delle Polaroid
+PUNTO: KO  il riepilogo del capitolo si chiude con A e torna al titolo (A dopo 0.0 s, prima che torni da solo)
+RISULTATO: 21 controlli ok, 2 falliti
+SI CHIUDE
+WARNING: 624 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, r: codice d'uscita 1 (tools/ci/elenco/base.toml)
+    KO    tenendo A si salta e si riparte (0.8 s)
+    KO    il riepilogo del capitolo si chiude con A e torna al titolo (A dopo 0.0 s, prima che torni da solo)
+::group::verde     2 s  Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_caricamento_jilly.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   il video di Jilly c'è (res://assets/ui/caricamento/jilly_caricamento.ogv)
+  ok   il video è piccolo: 1.76 MB (al massimo 8)
+  ok   il video è Theora (Godot lo legge da solo)
+  ok   Continua e le ripartenze da disco passano dalla schermata
+  ok   le partenze F9 passano dalla schermata
+  ok   Nuova partita (dopo lo spot) passa dalla schermata
+  ok   nella schermata c'è il video di Jilly
+  ok   il video va, in ciclo
+  ok   il video dura un ciclo: 8.00 s
+  ok   il video avanza (0.48 -> 1.48 s)
+  ok   il consiglio sta a sinistra (finisce a 563 su 1280)
+  ok   ogni consiglio, in italiano e in inglese, sta sopra lo stato, a sinistra, e la barra si vede
+  ok   la destra è libera per Jilly
+  ok   finito il video ricomincia (1 volte)
+  ok   mentre gira la memoria non cresce (-0.00 MB in 10 s)
+  (memoria: prima di aprire la schermata 236.4 MB, chiusa 239.6 MB: la prima volta restano le cache di font, tema e scena)
+  ok   riaperta e richiusa la schermata la memoria non cresce (+0.00 MB)
+  ok   nessun nodo orfano
+
+RISULTATO: 17 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 680 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     3 s  Test dell'avvio sicuro (dopo una chiusura di colpo il titolo propone qualità bassa e l'altro driver; senza, niente)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_avvio_sicuro.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   all'avvio il segno si scrive, e senza quello di prima niente chiusura di colpo
+  ok   senza chiusura di colpo il titolo non chiede niente
+  ok   col segno rimasto dalla volta prima: chiusura di colpo
+  ok   dopo una chiusura di colpo il titolo chiede l'avvio sicuro
+  ok   le voci sono Avvio sicuro e Avvio normale
+  ok   il focus parte su Avvio sicuro
+  ok   Avvio normale: la qualità resta com'era
+  ok   Avvio normale: non chiede più in questa sessione
+  ok   Avvio sicuro: qualità bassa
+  ok   fuori da Windows niente file del driver (c'è solo Vulkan)
+  ok   fuori da Windows niente riavvio
+  ok   la domanda si chiude
+  ok   la prima volta la domanda non parla dell'altro driver
+  ok   la prima volta: qualità bassa, stesso driver, niente riavvio
+  ok   se si chiude di colpo ancora, la domanda propone DirectX 12
+  ok   dopo una partita chiusa bene si ricomincia dalla sola qualità
+  ok   chi era con DirectX 12 torna a Vulkan da solo
+  ok   e la qualità la rimisura la prova automatica
+  ok   una volta sola: se ci torna, ci resta
+  ok   calibrato falso: nessuna calibrazione sopra il titolo
+  ok   calibrato falso e chiusura di colpo: la domanda dell'avvio sicuro compare subito
+  ok   calibrato falso: il focus è su Avvio sicuro
+  ok   Avvio normale: la qualità resta alta
+  ok   all'uscita normale il segno si cancella
+  ok   testo in inglese per "Avvio sicuro?"
+  ok   testo in inglese per "Avvio sicuro"
+  ok   testo in inglese per "Avvio normale"
+  ok   la nota in inglese (Last time the game closed unexpectedly. Safe start sets low graphics quality.)
+RISULTATO: 28 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 676 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     4 s  Test della qualità automatica (al primo avvio sceglie il preset più alto che resta fluido; una scelta a mano resta del giocatore)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_qualita_automatica.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok   chi ha già le impostazioni (senza la chiave) non rifà la prova
+Qualità automatica: ultra ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, true]])
+  ok   fluidi { "alto": true, "ultra": true }: scelto ultra (ultra)
+  ok   provati in ordine ["alto", "ultra"] (["alto", "ultra"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": true, "ultra": false }: scelto alto (alto)
+  ok   provati in ordine ["alto", "ultra"] (["alto", "ultra"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": false, "medio": true }: scelto medio (medio)
+  ok   provati in ordine ["alto"] (["alto"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   fluidi { "alto": false, "medio": false }: scelto medio (medio)
+  ok   provati in ordine ["alto"] (["alto"])
+  ok   la prova è segnata come fatta, col preset scelto
+  ok   la nebbia resta volumetrica
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'alto e ci sta: resta, a risoluzione piena (alto a 1.00)
+Qualità automatica: medio ([["alto", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'alto e non ci sta: scende al medio, non a un alto ridotto (medio a 0.85)
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok   chi giocava sull'ultra e ci sta solo con l'alto: alto (alto a 1.00)
+Qualità automatica: ultra ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, true]])
+  ok   l'ultra che ci sta resta (ultra a 1.00)
+  ok   scheda 11 e processore 3: avanza qualcosa
+  ok   60 al secondo, ma con la scheda a 14: al limite, e il primo mostro che entra lo passa
+  ok   e nemmeno se è il processore a essere quasi al limite
+  ok   il driver non dà il tempo della scheda: contano i fotogrammi
+  ok   e a 30 al secondo no
+  ok   dove non ci sono i punti pesanti ci vuole più margine
+  ok   e senza il tempo della scheda l'ultra non si prova
+  ok   finita la prova i cambi tornano del giocatore
+  ok   nelle opzioni: scelto in automatico: Medio
+  ok   cambiato a mano: la scritta sparisce
+  ok   cambiato a mano: la scelta è del giocatore
+  ok   in inglese: chosen automatically: High
+  ok   un'opzione della qualità cambiata a mano prima della prova: la prova non si fa
+  ok   un preset scelto a mano prima della prova: resta quello
+Qualità automatica: alto ([["alto", 0.0, 0.0, 6.9, true]])
+  ok   misura vera: alto in 1.3 s [["alto", 0.0, 0.0, 6.9, true]]
+  ok   nei test automatici la prova non parte da sola
+RISULTATO: 37 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     9 s  Test del primo ingresso nella sala col profilo nuovo (dalla schermata di caricamento vera la qualità automatica parte e lo schermo si schiarisce)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_primo_ingresso.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  profilo nuovo: la prova della qualità è da fare
+Qualità automatica: alto ([["alto", 0.0, 0.0, 0.0, true], ["ultra", 0.0, 0.0, 0.0, false]])
+  ok  entrando nella sala la prova della qualità parte
+  ok  la prova finisce: qualità segnata come provata
+  ok  il preset scelto dalla prova è applicato (alto)
+  ok  siamo nella sala (SalaPrincipale)
+  ok  alla fine lo schermo si schiarisce (velo 0.00)
+  ok  finita la prova, il suo nodo se ne va
+RISULTATO: 7 controlli ok, 0 falliti
+Uscita: aspettati 1 caricamenti nel thread (1.2 s)
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  La chiusura di netto del gioco esportato: tutto già sul disco, e all'avvio dopo non risulta chiuso male
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_uscita_netta.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok  nei test si esce come sempre
+netta
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 137
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+normale
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 0
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+riavvio
+  ok  il gioco è partito, col segno della sessione, ed è uscito
+  ok  codice d'uscita 0
+  ok  le impostazioni sono sul disco
+  ok  il volume cambiato un attimo prima (0.37)
+  ok  il campo visivo cambiato un attimo prima (97.0)
+  ok  il salvataggio è intero, col tempo di gioco
+  ok  all'avvio dopo non risulta chiuso male
+RISULTATO: 22 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    26 s  Test dell'uscita dal gioco con un caricamento nel thread in corso
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_uscita.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Uscita: torre 0.3
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  ok    all'uscita ha aspettato il caricamento
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+Uscita: riparti 0
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  (la torre aveva già finito di caricare: niente da aspettare)
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+Uscita: livello 1
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  ok    all'uscita ha aspettato il caricamento
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+Uscita: riparti_dopo
+  ok    il gioco si chiude con 0 (codice 0)
+  ok    si è chiuso mentre caricava
+  ok    mentre si esce il respawn non ricarica la sala
+  ok    il caricamento non è stato troncato a metà
+  ok    niente caricamenti rotti mentre Godot si chiude
+
+RISULTATO: 19 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 679 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    14 s  Test dei compiti del tunnel ad alta priorità (non tengono il posto a bassa priorità del pool; un caricamento nel thread non aspetta la loro fila; limite di tempo)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_posto_bassa.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+thread del pool: 4, rapporto bassa priorità: 0.3
+i compiti del tunnel in corso e sul principale un caricamento in thread di res://icon.svg, aspettato subito con load_threaded_get
+  ok    il caricamento arriva (67 ms, con 6 compiti del tunnel in corso)
+  ok    e non aspetta in fila dietro tutti i compiti del tunnel (67 ms: al più un giro dei compiti, che occupano i thread; in fila sarebbero 3000 ms)
+i compiti del tunnel in corso e sul principale un caricamento in thread di res://assets/fiume_lento/ancora.glb, aspettato subito con load_threaded_get
+  ok    il caricamento arriva (1 ms, con 6 compiti del tunnel in corso)
+  ok    e non aspetta in fila dietro tutti i compiti del tunnel (1 ms: al più un giro dei compiti, che occupano i thread; in fila sarebbero 3000 ms)
+i compiti del tunnel in corso e sul principale un caricamento in thread di res://assets/fiume_lento/corallo.glb, aspettato subito con load()
+  ok    il caricamento arriva (3 ms, con 6 compiti del tunnel in corso)
+  ok    e non aspetta in fila dietro tutti i compiti del tunnel (3 ms: al più un giro dei compiti, che occupano i thread; in fila sarebbero 3000 ms)
+i compiti del tunnel in corso e sul principale un caricamento in thread di res://assets/fiume_lento/forziere.glb, aspettato subito con load()
+  ok    il caricamento arriva (2 ms, con 6 compiti del tunnel in corso)
+  ok    e non aspetta in fila dietro tutti i compiti del tunnel (2 ms: al più un giro dei compiti, che occupano i thread; in fila sarebbero 3000 ms)
+RISULTATO: 8 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 681 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    92 s  Test del menu di prova nascosto (partenze da F9 nel titolo)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_partenze_prova.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== titolo
+  ok  fra le voci del titolo il menu di prova non c'è (["continua", "nuova partita", "opzioni", "comandi", "esci"])
+  ok  F9 apre il menu di prova
+  ok  con 17 partenze e Indietro (18 bottoni)
+  ok  e ci stanno tutti nello schermo ([])
+  ok  Esc lo chiude
+  ok  F9 riapre il menu di prova
+  ok  un clic col mouse sulla partenza «Sala pompe  ·  le pompe da riavviare, poi la lezione» la sceglie (sotto il mouse @Button@172, scelte: ["sala_pompe"])
+== sala_pompe
+  ok  sala_pompe: l'istantanea si legge
+  ok  sala_pompe: parte
+  ok  sala_pompe: la sala è aperta, col giocatore
+  ok  sala_pompe: l'istantanea è applicata
+  ok  sala_pompe: il giocatore al checkpoint (a 0.00 m)
+  ok  sala_pompe: checkpoint Tecnici/Logica/Checkpoint/CheckpointSalaPompe
+  ok  sala_pompe: luci 0
+  ok  sala_pompe: zaino con l'acqua
+  ok  sala_pompe: 8 Polaroid raccolte
+  ok  sala_pompe: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  sala_pompe: le pompe sono da riavviare (luci di prima del risveglio)
+  ok  sala_pompe: nessuna pompa avviata, la leva da tirare
+  ok  sala_pompe: le Polaroid di interni, piscina e P06 (8)
+  ok  sala_pompe: dopo un secondo è ancora lì, vivo (y -9.1)
+  ok  sala_pompe: memoria 1.52 GB (al più 6.0)
+  ok  sala_pompe: dopo una morte di nuovo al checkpoint
+== risalita
+  ok  risalita: l'istantanea si legge
+  ok  risalita: parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 39 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  risalita: la sala è aperta, col giocatore
+  ok  risalita: l'istantanea è applicata
+  ok  risalita: il giocatore al checkpoint (a 0.00 m)
+  ok  risalita: checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio
+  ok  risalita: luci 2
+  ok  risalita: zaino con l'acqua
+  ok  risalita: 9 Polaroid raccolte
+  ok  risalita: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  risalita: dopo un secondo è ancora lì, vivo (y -9.1)
+  ok  risalita: memoria 1.85 GB (al più 6.0)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 34 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  risalita: dopo una morte di nuovo al checkpoint
+== rapide
+  ok  rapide: l'istantanea si legge
+  ok  rapide: parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 35 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  rapide: la sala è aperta, col giocatore
+  ok  rapide: l'istantanea è applicata
+  ok  rapide: il giocatore al checkpoint (a 0.27 m)
+  ok  rapide: checkpoint 60_rapide_innesto/Rapide/Ripartenza81
+  ok  rapide: luci 2
+  ok  rapide: zaino con l'acqua
+  ok  rapide: 9 Polaroid raccolte
+  ok  rapide: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  rapide: dopo un secondo è ancora lì, vivo (y -5.4)
+  ok  rapide: memoria 1.85 GB (al più 6.0)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 35 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  rapide: dopo una morte di nuovo al checkpoint
+== fiume
+  ok  fiume: l'istantanea si legge
+  ok  fiume: parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 34 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  fiume: la sala è aperta, col giocatore
+  ok  fiume: l'istantanea è applicata
+  ok  fiume: il giocatore al checkpoint (a 0.00 m)
+  ok  fiume: checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso
+  ok  fiume: luci 2
+  ok  fiume: zaino con l'acqua
+  ok  fiume: 10 Polaroid raccolte
+  ok  fiume: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  fiume: dopo un secondo è ancora lì, vivo (y -5.4)
+  ok  fiume: memoria 1.79 GB (al più 6.0)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 34 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  fiume: dopo una morte di nuovo al checkpoint
+== pozze
+  ok  pozze: l'istantanea si legge
+  ok  pozze: parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 35 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  pozze: la sala è aperta, col giocatore
+  ok  pozze: l'istantanea è applicata
+  ok  pozze: il giocatore al checkpoint (a 0.00 m)
+  ok  pozze: checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso
+  ok  pozze: luci 2
+  ok  pozze: zaino con l'acqua
+  ok  pozze: 13 Polaroid raccolte
+  ok  pozze: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  pozze: l'enigma delle pozze è da fare (stato 0)
+  ok  pozze: dopo il risveglio (blackout)
+  ok  pozze: dopo un secondo è ancora lì, vivo (y -5.4)
+  ok  pozze: memoria 1.84 GB (al più 6.0)
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 39 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  pozze: dopo una morte di nuovo al checkpoint
+== camerini
+  ok  camerini: l'istantanea si legge
+  ok  camerini: parte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 34 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  camerini: la sala è aperta, col giocatore
+  ok  camerini: l'istantanea è applicata
+  ok  camerini: il giocatore al checkpoint (a 0.02 m)
+  ok  camerini: checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointPorta
+  ok  camerini: luci 2
+  ok  camerini: zaino con l'acqua
+  ok  camerini: 13 Polaroid raccolte
+  ok  camerini: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  camerini: dopo un secondo è ancora lì, vivo (y 0.0)
+  ok  camerini: memoria 1.84 GB (al più 6.0)
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 34 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  camerini: dopo una morte di nuovo al checkpoint
+== passerella
+  ok  passerella: l'istantanea si legge
+  ok  passerella: parte
+  ok  passerella: la sala è aperta, col giocatore
+  ok  passerella: l'istantanea è applicata
+  ok  passerella: il giocatore al checkpoint (a 0.02 m)
+  ok  passerella: checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoA
+  ok  passerella: luci 2
+  ok  passerella: zaino con l'acqua
+  ok  passerella: 13 Polaroid raccolte
+  ok  passerella: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  passerella: dopo un secondo è ancora lì, vivo (y 0.0)
+  ok  passerella: memoria 1.84 GB (al più 6.0)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+Ripartenza: aspettati i caricamenti nel thread per 1.5 s
+  ok  passerella: dopo una morte di nuovo al checkpoint
+== vasca_show
+  ok  vasca_show: l'istantanea si legge
+  ok  vasca_show: parte
+  ok  vasca_show: la sala è aperta, col giocatore
+  ok  vasca_show: l'istantanea è applicata
+  ok  vasca_show: il giocatore al checkpoint (a 0.02 m)
+  ok  vasca_show: checkpoint show_tribuna
+  ok  vasca_show: luci 2
+  ok  vasca_show: zaino con l'acqua
+  ok  vasca_show: 13 Polaroid raccolte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  (vasca_show: gli oggetti riguardati 8 volte)
+  ok  vasca_show: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  vasca_show: dopo un secondo è ancora lì, vivo (y 2.6)
+  ok  vasca_show: memoria 1.89 GB (al più 6.0)
+  ok  vasca_show: dopo una morte di nuovo al checkpoint
+== deposito
+  ok  deposito: l'istantanea si legge
+  ok  deposito: parte
+  ok  deposito: la sala è aperta, col giocatore
+  ok  deposito: l'istantanea è applicata
+  ok  deposito: il giocatore al checkpoint (a 0.02 m)
+  ok  deposito: checkpoint Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCanyon
+  ok  deposito: luci 2
+  ok  deposito: zaino con l'acqua
+  ok  deposito: 13 Polaroid raccolte
+  ok  deposito: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  deposito: dopo un secondo è ancora lì, vivo (y -4.6)
+  ok  deposito: memoria 1.83 GB (al più 6.0)
+  ok  deposito: dopo una morte di nuovo al checkpoint
+== sala_buio
+  ok  sala_buio: l'istantanea si legge
+  ok  sala_buio: parte
+  ok  sala_buio: la sala è aperta, col giocatore
+  ok  sala_buio: l'istantanea è applicata
+  ok  sala_buio: il giocatore al checkpoint (a 0.00 m)
+  ok  sala_buio: checkpoint Tecnici/Logica/Checkpoint/CheckpointSerranda
+  ok  sala_buio: luci 2
+  ok  sala_buio: zaino con l'acqua
+  ok  sala_buio: 13 Polaroid raccolte
+  ok  sala_buio: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  sala_buio: lei non è ancora sbucata dalla fossa
+  ok  sala_buio: la serranda del magazzino è aperta
+  ok  sala_buio: al checkpoint il giro della luce non è partito (stato 0)
+  ok  sala_buio: uscendo dalla serranda (4 m dentro la sala) il giro parte (stato 1)
+  ok  sala_buio: dopo un secondo è ancora lì, vivo (y 0.0)
+  ok  sala_buio: memoria 2.01 GB (al più 6.0)
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+  ok  sala_buio: dopo una morte di nuovo al checkpoint
+== torre
+  ok  torre: l'istantanea si legge
+  ok  torre: parte
+  ok  torre: la sala è aperta, col giocatore
+  ok  torre: l'istantanea è applicata
+  ok  torre: il giocatore al checkpoint (a 0.01 m)
+  ok  torre: checkpoint SalaTorre/Checkpoint_portone
+  ok  torre: luci 2
+  ok  torre: zaino con l'acqua
+  ok  torre: 14 Polaroid raccolte
+  ok  torre: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  torre: la torre c'è
+  ok  torre: dopo un secondo è ancora lì, vivo (y -0.0)
+  ok  torre: memoria 1.96 GB (al più 6.0)
+Ripartenza: aspettati i caricamenti nel thread per 1.9 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok  torre: dopo una morte di nuovo al checkpoint
+== inseguimento
+  ok  inseguimento: l'istantanea si legge
+  ok  inseguimento: parte
+  ok  inseguimento: la sala è aperta, col giocatore
+  ok  inseguimento: l'istantanea è applicata
+  ok  inseguimento: il giocatore al checkpoint (a 0.03 m)
+  ok  inseguimento: checkpoint SalaTorre/Checkpoint_fondo
+  ok  inseguimento: luci 2
+  ok  inseguimento: zaino con l'acqua
+  ok  inseguimento: 16 Polaroid raccolte
+  ok  inseguimento: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  inseguimento: la torre c'è
+  ok  inseguimento: dopo un secondo è ancora lì, vivo (y -20.0)
+  ok  inseguimento: memoria 1.97 GB (al più 6.0)
+Ripartenza: aspettati i caricamenti nel thread per 1.8 s
+  ok  inseguimento: dopo una morte di nuovo al checkpoint
+== tunnel
+  ok  tunnel: l'istantanea si legge
+  ok  tunnel: parte
+  ok  tunnel: la sala è aperta, col giocatore
+  ok  tunnel: l'istantanea è applicata
+  ok  tunnel: il giocatore al checkpoint (a 0.00 m)
+  ok  tunnel: checkpoint SalaSottomarino/Checkpoint_6
+  ok  tunnel: luci 2
+  ok  tunnel: zaino con l'acqua
+  ok  tunnel: 16 Polaroid raccolte
+  ok  tunnel: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  tunnel: il tunnel c'è
+  ok  tunnel: dopo un secondo è ancora lì, vivo (y -30.0)
+  ok  tunnel: memoria 1.86 GB (al più 6.0)
+  ok  tunnel: dopo una morte di nuovo al checkpoint
+== stazione
+  ok  stazione: l'istantanea si legge
+  ok  stazione: parte
+  ok  stazione: la sala è aperta, col giocatore
+  ok  stazione: l'istantanea è applicata
+  ok  stazione: il giocatore al checkpoint (a 0.00 m)
+  ok  stazione: checkpoint SalaSottomarino/Checkpoint_160
+  ok  stazione: luci 2
+  ok  stazione: zaino con l'acqua
+  ok  stazione: 16 Polaroid raccolte
+  ok  stazione: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  stazione: il tunnel c'è
+  ok  stazione: dopo un secondo è ancora lì, vivo (y -30.0)
+  ok  stazione: memoria 1.87 GB (al più 6.0)
+  ok  stazione: dopo una morte di nuovo al checkpoint
+== abisso
+  ok  abisso: l'istantanea si legge
+  ok  abisso: parte
+  ok  abisso: la sala è aperta, col giocatore
+  ok  abisso: l'istantanea è applicata
+  ok  abisso: il giocatore al checkpoint (a 0.00 m)
+  ok  abisso: checkpoint SalaSottomarino/Checkpoint_400
+  ok  abisso: luci 2
+  ok  abisso: zaino con l'acqua
+  ok  abisso: 16 Polaroid raccolte
+  ok  abisso: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  abisso: il tunnel c'è
+  ok  abisso: dopo un secondo è ancora lì, vivo (y -30.0)
+  ok  abisso: memoria 1.87 GB (al più 6.0)
+  ok  abisso: dopo una morte di nuovo al checkpoint
+== portello
+  ok  portello: l'istantanea si legge
+  ok  portello: parte
+  ok  portello: la sala è aperta, col giocatore
+  ok  portello: l'istantanea è applicata
+  ok  portello: il giocatore al checkpoint (a 0.00 m)
+  ok  portello: checkpoint SalaSottomarino/Checkpoint_535
+  ok  portello: luci 2
+  ok  portello: zaino con l'acqua
+  ok  portello: 16 Polaroid raccolte
+  ok  portello: gli oggetti persist come nell'istantanea (diversi: [])
+  ok  portello: il tunnel c'è
+  ok  portello: dopo un secondo è ancora lì, vivo (y -30.0)
+  ok  portello: memoria 1.87 GB (al più 6.0)
+  ok  portello: dopo una morte di nuovo al checkpoint
+RISULTATO: 230 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 1209 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 2 RID allocations of type 'P10JoltArea3D' were leaked at exit.
+
+::endgroup::
+::group::verde    99 s  Test della voce Continua del titolo (con e senza salvataggio, una ripresa per zona, checkpoint scritti su disco, morte e chiusura)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_continua.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== titolo
+  ok  senza salvataggio Continua non c'è e la prima voce è Nuova partita (["NuovaPartita", "Opzioni", "Comandi", "Esci"])
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _leggi_salvataggio (res://scripts/game/game_state.gd:530)
+       [1] salvataggio (res://scripts/game/game_state.gd:513)
+       [2] has_save (res://scripts/game/game_state.gd:505)
+       [3] _costruisci_interfaccia (res://scripts/ui/menu/menu_principale.gd:554)
+       [4] _ready (res://scripts/ui/menu/menu_principale.gd:65)
+  ok  con un salvataggio rotto Continua non c'è
+  ok  con un salvataggio di un'altra versione Continua non c'è
+  ok  senza salvataggio ma col file temporaneo completo c'è Continua, e il temporaneo diventa il salvataggio
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _leggi_salvataggio (res://scripts/game/game_state.gd:530)
+       [1] salvataggio (res://scripts/game/game_state.gd:513)
+       [2] has_save (res://scripts/game/game_state.gd:505)
+       [3] _costruisci_interfaccia (res://scripts/ui/menu/menu_principale.gd:554)
+       [4] _ready (res://scripts/ui/menu/menu_principale.gd:65)
+  ok  con un salvataggio rotto ma il file temporaneo completo c'è Continua, dal temporaneo
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _leggi_salvataggio (res://scripts/game/game_state.gd:530)
+       [1] salvataggio (res://scripts/game/game_state.gd:513)
+       [2] has_save (res://scripts/game/game_state.gd:505)
+       [3] _costruisci_interfaccia (res://scripts/ui/menu/menu_principale.gd:554)
+       [4] _ready (res://scripts/ui/menu/menu_principale.gd:65)
+ERROR: Parse JSON failed. Error at line 0: Expected value, got 'EOF'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _leggi_salvataggio (res://scripts/game/game_state.gd:530)
+       [1] salvataggio (res://scripts/game/game_state.gd:516)
+       [2] has_save (res://scripts/game/game_state.gd:505)
+       [3] _costruisci_interfaccia (res://scripts/ui/menu/menu_principale.gd:554)
+       [4] _ready (res://scripts/ui/menu/menu_principale.gd:65)
+  ok  con il salvataggio e il file temporaneo rotti Continua non c'è
+  ok  con un salvataggio valido Continua è la prima voce (["Continua", "NuovaPartita", "Opzioni", "Comandi", "Esci"])
+  ok  Continua ha lo stile delle altre voci (CONTINUA)
+  ok  Continua ha il focus
+  ok  A del joypad nel gioco è solo [&"skip", &"jump"] ([&"skip", &"jump"])
+  ok  B del joypad nel gioco è solo [&"crouch"] ([&"crouch"])
+  ok  il titolo apre i Comandi
+  ok  B del joypad chiude i Comandi
+  ok  A del joypad conferma la voce col focus
+== sala_pompe
+  ok  sala_pompe: l'istantanea si legge
+  ok  sala_pompe: nel titolo c'è Continua
+  ok  sala_pompe: lo schermo si riapre
+  ok  sala_pompe: la sala è aperta, col giocatore
+  ok  sala_pompe: il giocatore al checkpoint (a 0.00 m, in (0.0, -9.05, 31.76))
+  ok  sala_pompe: checkpoint Tecnici/Logica/Checkpoint/CheckpointSalaPompe
+  ok  sala_pompe: luci 0
+  ok  sala_pompe: zaino con l'acqua
+  ok  sala_pompe: 8 Polaroid raccolte
+  ok  sala_pompe: 5 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  sala_pompe: dopo una morte di nuovo all'ultimo checkpoint
+  ok  sala_pompe, dopo la chiusura: nel titolo c'è Continua
+  ok  sala_pompe, dopo la chiusura: Continua riparte dall'ultimo checkpoint scritto (Tecnici/Logica/Checkpoint/CheckpointSerranda)
+== risalita
+  ok  risalita: l'istantanea si legge
+  ok  risalita: nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 39 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  risalita: lo schermo si riapre
+  ok  risalita: la sala è aperta, col giocatore
+  ok  risalita: il giocatore al checkpoint (a 0.00 m, in (-1.4, -9.05, 48.86))
+  ok  risalita: checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio
+  ok  risalita: luci 2
+  ok  risalita: zaino con l'acqua
+  ok  risalita: 9 Polaroid raccolte
+  ok  risalita: 3 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  risalita: dopo una morte di nuovo all'ultimo checkpoint
+== rapide
+  ok  rapide: l'istantanea si legge
+  ok  rapide: nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 34 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  rapide: lo schermo si riapre
+  ok  rapide: la sala è aperta, col giocatore
+  ok  rapide: il giocatore al checkpoint (a 0.27 m, in (11.16, -5.43, 52.96))
+  ok  rapide: checkpoint 60_rapide_innesto/Rapide/Ripartenza81
+  ok  rapide: luci 2
+  ok  rapide: zaino con l'acqua
+  ok  rapide: 9 Polaroid raccolte
+  ok  rapide: 6 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  rapide: dopo una morte di nuovo all'ultimo checkpoint
+== fiume
+  ok  fiume: l'istantanea si legge
+  ok  fiume: nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 19 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _pulsante_parco (res://scripts/risalita/infermeria_gioco.gd:770)
+       [1] _finisci_negatoscopio (res://scripts/risalita/infermeria_gioco.gd:657)
+       [2] _negatoscopio (res://scripts/risalita/infermeria_gioco.gd:619)
+       [3] _costruisci (res://scripts/risalita/infermeria_gioco.gd:142)
+       [4] costruisci_a_pezzi (res://scripts/risalita/infermeria_gioco.gd:112)
+       [5] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [6] _metti_infermeria (res://scripts/risalita/risalita_gioco.gd:961)
+       [7] _stanze_in_coda (res://scripts/risalita/risalita_gioco.gd:945)
+       [8] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [9] costruisci_a_pezzi (res://scripts/risalita/fiume_gioco.gd:150)
+       [10] _costruisci (res://scripts/risalita/fiume_gioco.gd:249)
+       [11] _pausa (res://scripts/risalita/fiume_gioco.gd:272)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] prepara (res://scripts/interni/corridoio_vivo.gd:71)
+       [1] meccanismi (res://scripts/interni/kit_interni.gd:260)
+       [2] svuota (res://scripts/game/coda_sala.gd:190)
+       [3] _stanze_in_coda (res://scripts/risalita/risalita_gioco.gd:945)
+       [4] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [5] costruisci_a_pezzi (res://scripts/risalita/fiume_gioco.gd:150)
+       [6] _costruisci (res://scripts/risalita/fiume_gioco.gd:249)
+       [7] _pausa (res://scripts/risalita/fiume_gioco.gd:272)
+  ok  fiume: lo schermo si riapre
+  ok  fiume: la sala è aperta, col giocatore
+  ok  fiume: il giocatore al checkpoint (a 0.00 m, in (-7.6, -5.4, 66.0))
+  ok  fiume: checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso
+  ok  fiume: luci 2
+  ok  fiume: zaino con l'acqua
+  ok  fiume: 10 Polaroid raccolte
+  ok  fiume: 6 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 20 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _pulsante_parco (res://scripts/risalita/infermeria_gioco.gd:770)
+       [1] _finisci_negatoscopio (res://scripts/risalita/infermeria_gioco.gd:657)
+       [2] _negatoscopio (res://scripts/risalita/infermeria_gioco.gd:619)
+       [3] _costruisci (res://scripts/risalita/infermeria_gioco.gd:142)
+       [4] costruisci_a_pezzi (res://scripts/risalita/infermeria_gioco.gd:112)
+       [5] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [6] _metti_infermeria (res://scripts/risalita/risalita_gioco.gd:961)
+       [7] _stanze_in_coda (res://scripts/risalita/risalita_gioco.gd:945)
+       [8] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [9] costruisci_a_pezzi (res://scripts/risalita/fiume_gioco.gd:150)
+       [10] _costruisci (res://scripts/risalita/fiume_gioco.gd:249)
+       [11] _pausa (res://scripts/risalita/fiume_gioco.gd:272)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] prepara (res://scripts/interni/corridoio_vivo.gd:71)
+       [1] meccanismi (res://scripts/interni/kit_interni.gd:260)
+       [2] svuota (res://scripts/game/coda_sala.gd:190)
+       [3] _stanze_in_coda (res://scripts/risalita/risalita_gioco.gd:945)
+       [4] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [5] costruisci_a_pezzi (res://scripts/risalita/fiume_gioco.gd:150)
+       [6] _costruisci (res://scripts/risalita/fiume_gioco.gd:249)
+       [7] _pausa (res://scripts/risalita/fiume_gioco.gd:272)
+  ok  fiume: dopo una morte di nuovo all'ultimo checkpoint
+== pozze
+  ok  pozze: l'istantanea si legge
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  ok  pozze: nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 20 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _pulsante_parco (res://scripts/risalita/infermeria_gioco.gd:770)
+       [1] _finisci_negatoscopio (res://scripts/risalita/infermeria_gioco.gd:657)
+       [2] _negatoscopio (res://scripts/risalita/infermeria_gioco.gd:619)
+       [3] _costruisci (res://scripts/risalita/infermeria_gioco.gd:142)
+       [4] costruisci_a_pezzi (res://scripts/risalita/infermeria_gioco.gd:112)
+       [5] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [6] _metti_infermeria (res://scripts/risalita/risalita_gioco.gd:961)
+       [7] _stanze_in_coda (res://scripts/risalita/risalita_gioco.gd:945)
+       [8] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [9] costruisci_a_pezzi (res://scripts/risalita/fiume_gioco.gd:150)
+       [10] _costruisci (res://scripts/risalita/fiume_gioco.gd:249)
+       [11] _pausa (res://scripts/risalita/fiume_gioco.gd:272)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] prepara (res://scripts/interni/corridoio_vivo.gd:71)
+       [1] meccanismi (res://scripts/interni/kit_interni.gd:260)
+       [2] svuota (res://scripts/game/coda_sala.gd:190)
+       [3] _stanze_in_coda (res://scripts/risalita/risalita_gioco.gd:945)
+       [4] _costruisci_in_coda (res://scripts/risalita/risalita_gioco.gd:950)
+       [5] costruisci_a_pezzi (res://scripts/risalita/fiume_gioco.gd:150)
+       [6] _costruisci (res://scripts/risalita/fiume_gioco.gd:249)
+       [7] _pausa (res://scripts/risalita/fiume_gioco.gd:272)
+  ok  pozze: lo schermo si riapre
+  ok  pozze: la sala è aperta, col giocatore
+  ok  pozze: il giocatore al checkpoint (a 0.00 m, in (-38.8, -5.4, 40.9))
+  ok  pozze: checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso
+  ok  pozze: luci 2
+  ok  pozze: zaino con l'acqua
+  ok  pozze: 13 Polaroid raccolte
+  ok  pozze: 6 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  ok  pozze: dopo una morte di nuovo all'ultimo checkpoint
+== camerini
+  ok  camerini: l'istantanea si legge
+ERROR: Parameter "material" is null.
+   at: material_set_shader (servers/rendering/dummy/storage/material_storage.cpp:250)
+  ok  camerini: nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 37 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  camerini: lo schermo si riapre
+  ok  camerini: la sala è aperta, col giocatore
+  ok  camerini: il giocatore al checkpoint (a 0.02 m, in (-18.6, 0.0, 40.4))
+  ok  camerini: checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointPorta
+  ok  camerini: luci 2
+  ok  camerini: zaino con l'acqua
+  ok  camerini: 13 Polaroid raccolte
+  ok  camerini: 4 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  camerini: dopo una morte di nuovo all'ultimo checkpoint
+== passerella
+  ok  passerella: l'istantanea si legge
+  ok  passerella: nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 7 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  passerella: lo schermo si riapre
+  ok  passerella: la sala è aperta, col giocatore
+  ok  passerella: il giocatore al checkpoint (a 0.02 m, in (-48.3, 0.0, 30.75))
+  ok  passerella: checkpoint Risalita/ZonaQuinte/QuinteShow/CheckpointSegnoA
+  ok  passerella: luci 2
+  ok  passerella: zaino con l'acqua
+  ok  passerella: 13 Polaroid raccolte
+  ok  passerella: 2 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  passerella: dopo una morte di nuovo all'ultimo checkpoint
+== vasca_show
+  ok  vasca_show: l'istantanea si legge
+  ok  vasca_show: nel titolo c'è Continua
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok  vasca_show: lo schermo si riapre
+  ok  vasca_show: la sala è aperta, col giocatore
+  ok  vasca_show: il giocatore al checkpoint (a 0.02 m, in (-48.0, 2.6, 20.2))
+  ok  vasca_show: checkpoint show_tribuna
+  ok  vasca_show: luci 2
+  ok  vasca_show: zaino con l'acqua
+  ok  vasca_show: 13 Polaroid raccolte
+  ok  vasca_show: 0 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  vasca_show: dopo una morte di nuovo all'ultimo checkpoint
+== deposito
+  ok  deposito: l'istantanea si legge
+  ok  deposito: nel titolo c'è Continua
+  ok  deposito: lo schermo si riapre
+  ok  deposito: la sala è aperta, col giocatore
+  ok  deposito: il giocatore al checkpoint (a 0.02 m, in (-26.1, -4.6, 28.8))
+  ok  deposito: checkpoint Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCanyon
+  ok  deposito: luci 2
+  ok  deposito: zaino con l'acqua
+  ok  deposito: 13 Polaroid raccolte
+  ok  deposito: 3 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  deposito: dopo una morte di nuovo all'ultimo checkpoint
+== sala_buio
+  ok  sala_buio: l'istantanea si legge
+  ok  sala_buio: nel titolo c'è Continua
+  ok  sala_buio: lo schermo si riapre
+  ok  sala_buio: la sala è aperta, col giocatore
+  ok  sala_buio: il giocatore al checkpoint (a 0.00 m, in (-15.0, 0.0, 19.3))
+  ok  sala_buio: checkpoint Tecnici/Logica/Checkpoint/CheckpointSerranda
+  ok  sala_buio: luci 2
+  ok  sala_buio: zaino con l'acqua
+  ok  sala_buio: 13 Polaroid raccolte
+  ok  sala_buio: 0 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+Ripartenza: aspettati i caricamenti nel thread per 1.0 s
+  ok  sala_buio: dopo una morte di nuovo all'ultimo checkpoint
+== torre
+  ok  torre: l'istantanea si legge
+  ok  torre: nel titolo c'è Continua
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok  torre: lo schermo si riapre
+  ok  torre: la sala è aperta, col giocatore
+  ok  torre: il giocatore al checkpoint (a 0.01 m, in (21.4, -0.01, -15.0))
+  ok  torre: checkpoint SalaTorre/Checkpoint_portone
+  ok  torre: luci 2
+  ok  torre: zaino con l'acqua
+  ok  torre: 14 Polaroid raccolte
+  ok  torre: 10 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+Ripartenza: aspettati i caricamenti nel thread per 1.4 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok  torre: dopo una morte di nuovo all'ultimo checkpoint
+== inseguimento
+  ok  inseguimento: l'istantanea si legge
+  ok  inseguimento: nel titolo c'è Continua
+  ok  inseguimento: lo schermo si riapre
+  ok  inseguimento: la sala è aperta, col giocatore
+  ok  inseguimento: il giocatore al checkpoint (a 0.03 m, in (37.91, -19.98, -14.84))
+  ok  inseguimento: checkpoint SalaTorre/Checkpoint_fondo
+  ok  inseguimento: luci 2
+  ok  inseguimento: zaino con l'acqua
+  ok  inseguimento: 16 Polaroid raccolte
+  ok  inseguimento: 4 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+Ripartenza: aspettati i caricamenti nel thread per 1.2 s
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok  inseguimento: dopo una morte di nuovo all'ultimo checkpoint
+== tunnel
+  ok  tunnel: l'istantanea si legge
+  ok  tunnel: nel titolo c'è Continua
+  ok  tunnel: lo schermo si riapre
+  ok  tunnel: la sala è aperta, col giocatore
+  ok  tunnel: il giocatore al checkpoint (a 0.00 m, in (38.0, -30.0, -1.0))
+  ok  tunnel: checkpoint SalaSottomarino/Checkpoint_6
+  ok  tunnel: luci 2
+  ok  tunnel: zaino con l'acqua
+  ok  tunnel: 16 Polaroid raccolte
+  ok  tunnel: 7 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  tunnel: dopo una morte di nuovo all'ultimo checkpoint
+== stazione
+  ok  stazione: l'istantanea si legge
+  ok  stazione: nel titolo c'è Continua
+  ok  stazione: lo schermo si riapre
+  ok  stazione: la sala è aperta, col giocatore
+  ok  stazione: il giocatore al checkpoint (a 0.00 m, in (-0.42, -30.0, 112.24))
+  ok  stazione: checkpoint SalaSottomarino/Checkpoint_160
+  ok  stazione: luci 2
+  ok  stazione: zaino con l'acqua
+  ok  stazione: 16 Polaroid raccolte
+  ok  stazione: 6 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  stazione: dopo una morte di nuovo all'ultimo checkpoint
+== abisso
+  ok  abisso: l'istantanea si legge
+  ok  abisso: nel titolo c'è Continua
+  ok  abisso: lo schermo si riapre
+  ok  abisso: la sala è aperta, col giocatore
+  ok  abisso: il giocatore al checkpoint (a 0.00 m, in (-22.0, -30.0, 90.5))
+  ok  abisso: checkpoint SalaSottomarino/Checkpoint_400
+  ok  abisso: luci 2
+  ok  abisso: zaino con l'acqua
+  ok  abisso: 16 Polaroid raccolte
+  ok  abisso: 2 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  abisso: dopo una morte di nuovo all'ultimo checkpoint
+== portello
+  ok  portello: l'istantanea si legge
+  ok  portello: nel titolo c'è Continua
+  ok  portello: lo schermo si riapre
+  ok  portello: la sala è aperta, col giocatore
+  ok  portello: il giocatore al checkpoint (a 0.00 m, in (-62.0, -30.0, 39.35))
+  ok  portello: checkpoint SalaSottomarino/Checkpoint_535
+  ok  portello: luci 2
+  ok  portello: zaino con l'acqua
+  ok  portello: 16 Polaroid raccolte
+  ok  portello: 0 checkpoint più avanti, tutti scritti su disco (non scritti: [])
+  ok  portello: dopo una morte di nuovo all'ultimo checkpoint
+== interni
+  ok  interni: nuova partita, la sala è aperta
+  ok  interni: 6 checkpoint, il primo è quello del risveglio ([&"CheckpointRisveglio", &"CheckpointIngressoSpogliatoi", &"CheckpointStanzino", &"CheckpointLavapiedi", &"CheckpointTornello", &"CheckpointSaracinesca"])
+  ok  interni: durante la scena del risveglio nessun checkpoint, su disco resta quello di prima (SalaTorre/Checkpoint_portone)
+  ok  interni: CheckpointRisveglio (-100) raggiunto e scritto su disco (Interni/Gioco/CheckpointRisveglio)
+  ok  interni: CheckpointIngressoSpogliatoi (-90) raggiunto e scritto su disco (Interni/Gioco/CheckpointIngressoSpogliatoi)
+  ok  interni: CheckpointStanzino (-80) raggiunto e scritto su disco (Interni/Gioco/CheckpointStanzino)
+  ok  interni: CheckpointLavapiedi (-70) raggiunto e scritto su disco (Interni/Gioco/CheckpointLavapiedi)
+  ok  interni: CheckpointTornello (-60) raggiunto e scritto su disco (Interni/Gioco/CheckpointTornello)
+  ok  interni: CheckpointSaracinesca (-50) raggiunto e scritto su disco (Interni/Gioco/CheckpointSaracinesca)
+  ok  interni, CheckpointRisveglio: nel titolo c'è Continua
+  ok  interni, CheckpointRisveglio: riparte dal checkpoint (a 0.00 m)
+  ok  interni, CheckpointRisveglio: lo schermo si riapre
+  ok  interni, CheckpointRisveglio: luci 0 (salvate 0)
+  ok  interni, CheckpointRisveglio: zaino ancora nello stanzino, come nel salvataggio (oggetto false, addosso false, acqua 10.0, sulla rastrelliera true)
+  ok  interni, CheckpointRisveglio: la scena del risveglio non riparte
+  ok  interni, CheckpointIngressoSpogliatoi: nel titolo c'è Continua
+  ok  interni, CheckpointIngressoSpogliatoi: riparte dal checkpoint (a 0.00 m)
+  ok  interni, CheckpointIngressoSpogliatoi: lo schermo si riapre
+  ok  interni, CheckpointIngressoSpogliatoi: luci 0 (salvate 0)
+  ok  interni, CheckpointIngressoSpogliatoi: zaino ancora nello stanzino, come nel salvataggio (oggetto false, addosso false, acqua 10.0, sulla rastrelliera true)
+  ok  interni, CheckpointIngressoSpogliatoi: la scena del risveglio non riparte
+  ok  interni, CheckpointStanzino: nel titolo c'è Continua
+  ok  interni, CheckpointStanzino: riparte dal checkpoint (a 0.00 m)
+  ok  interni, CheckpointStanzino: lo schermo si riapre
+  ok  interni, CheckpointStanzino: luci 0 (salvate 0)
+  ok  interni, CheckpointStanzino: zaino ancora nello stanzino, come nel salvataggio (oggetto false, addosso false, acqua 10.0, sulla rastrelliera true)
+  ok  interni, CheckpointStanzino: la scena del risveglio non riparte
+  ok  interni, CheckpointLavapiedi: nel titolo c'è Continua
+  ok  interni, CheckpointLavapiedi: riparte dal checkpoint (a 0.00 m)
+  ok  interni, CheckpointLavapiedi: lo schermo si riapre
+  ok  interni, CheckpointLavapiedi: luci 0 (salvate 0)
+  ok  interni, CheckpointLavapiedi: zaino preso, come nel salvataggio (oggetto true, addosso true, acqua 0.0, sulla rastrelliera false)
+  ok  interni, CheckpointLavapiedi: la scena del risveglio non riparte
+  ok  interni, CheckpointTornello: nel titolo c'è Continua
+  ok  interni, CheckpointTornello: riparte dal checkpoint (a 0.00 m)
+  ok  interni, CheckpointTornello: lo schermo si riapre
+  ok  interni, CheckpointTornello: luci 0 (salvate 0)
+  ok  interni, CheckpointTornello: zaino preso, come nel salvataggio (oggetto true, addosso true, acqua 0.0, sulla rastrelliera false)
+  ok  interni, CheckpointTornello: la scena del risveglio non riparte
+  ok  interni, CheckpointSaracinesca: nel titolo c'è Continua
+  ok  interni, CheckpointSaracinesca: riparte dal checkpoint (a 0.00 m)
+  ok  interni, CheckpointSaracinesca: lo schermo si riapre
+  ok  interni, CheckpointSaracinesca: luci 0 (salvate 0)
+  ok  interni, CheckpointSaracinesca: zaino preso, come nel salvataggio (oggetto true, addosso true, acqua 0.0, sulla rastrelliera false)
+  ok  interni, CheckpointSaracinesca: la scena del risveglio non riparte
+  ok  interni, CheckpointSaracinesca dopo una morte: riparte dal checkpoint (a 0.00 m)
+  ok  interni, CheckpointSaracinesca dopo una morte: lo schermo si riapre
+  ok  interni, CheckpointSaracinesca dopo una morte: luci 0 (salvate 0)
+  ok  interni, CheckpointSaracinesca dopo una morte: zaino preso, come nel salvataggio (oggetto true, addosso true, acqua 0.0, sulla rastrelliera false)
+  ok  interni, CheckpointSaracinesca dopo una morte: la scena del risveglio non riparte
+== nuova partita
+  ok  nuova partita: la sala è aperta, dall'inizio
+  ok  nuova partita: prima del primo checkpoint il salvataggio di prima c'è ancora (SalaTorre/Checkpoint_portone)
+  ok  uscendo prima del primo checkpoint, nel titolo c'è ancora Continua
+== domanda di Nuova partita
+  ok  domanda (B del joypad): Nuova partita col salvataggio apre "Ricominciare da capo?", col focus su No
+  ok  domanda, B del joypad: si torna al titolo col focus su Nuova partita, senza toccare niente
+  ok  domanda (Esc): Nuova partita col salvataggio apre "Ricominciare da capo?", col focus su No
+  ok  domanda, Esc: si torna al titolo col focus su Nuova partita, senza toccare niente
+  ok  domanda (No col clic): Nuova partita col salvataggio apre "Ricominciare da capo?", col focus su No
+  ok  domanda, No col clic: si torna al titolo col focus su Nuova partita, senza toccare niente
+  ok  domanda (No con A): Nuova partita col salvataggio apre "Ricominciare da capo?", col focus su No
+  ok  domanda, No con A: si torna al titolo col focus su Nuova partita, senza toccare niente
+  ok  domanda: col doppio clic su Nuova partita se ne apre una sola, col focus su No (1)
+  ok  domanda (Sì): Nuova partita col salvataggio apre "Ricominciare da capo?", col focus su No
+  ok  domanda: su porta il focus su Sì
+  ok  domanda: Sì fa partire la nuova partita una volta sola (1 spot)
+  ok  domanda: dopo Sì il salvataggio di prima c'è ancora
+  ok  domanda: nella sala, prima del primo checkpoint, il salvataggio di prima resta (SalaTorre/Checkpoint_portone)
+  ok  domanda: al primo checkpoint vero il salvataggio è sostituito (Interni/Gioco/CheckpointRisveglio)
+RISULTATO: 260 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 1178 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 2 RID allocations of type 'P10JoltArea3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+
+::endgroup::
+::group::verde     3 s  Caricamenti nel thread: mai più di Game.insieme scene per volta (il pool resta libero di compilare gli shader)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_caricamenti_insieme.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    di serie restano liberi due thread del pool (2 scene insieme, 4 thread)
+  ok    scene non ancora in memoria per la prova: 7
+  ok    subito al thread ne arrivano al più 2
+  ok    chi è in fila risulta in corso
+  ok    e il thread non ne sa ancora niente
+  ok    con la fila piena il gioco sta caricando
+  ok    un'immagine va subito al thread
+  ok    arrivano tutte (7 su 7, 0.5 s)
+  ok    mai più di 2 insieme (al massimo 1)
+  ok    quella chiesta due volte si ritira due volte
+  ok    si ritira sala_area_bimbi.glb
+  ok    si ritira vasca_show.tscn
+  ok    si ritira lancia_c1.tscn
+  ok    si ritira album_polaroid.tscn
+  ok    si ritira comandi.tscn
+  ok    si ritira death_sequence.tscn
+  ok    richiesta di nuovo, ha di nuovo uno stato
+RISULTATO: 17 controlli ok, 0 falliti
+Uscita: aspettati 1 caricamenti nel thread (1.0 s)
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    15 s  Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_spot_si_vede.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    «Nuova partita» fa partire lo spot
+  ok    entro un secondo e mezzo il velo nero si toglie
+  ok    e sopra lo spot non resta niente di pieno []
+  ok    il video gira
+  ok    saltato lo spot, la schermata di caricamento
+  ok    anche lei si vede: il velo si toglie
+RISULTATO: 6 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    10 s  Dal caricamento alla sala mai uno schermo nero e fermo: la schermata resta davanti, la sala entra col 3D spento
+godot --headless --path godot --script res://tests/run.gd -- res://tests/test_soglia_caricamento.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    nuova partita: si arriva, e si vede (3.9 s)
+  ok    nuova partita: fra la schermata e la sala il nero dura 0.68 s (al più 1,2)
+  ok    nuova partita: la barra arriva al 100% senza tornare indietro (1.00)
+  ok    nuova partita: la sala entra col 3D spento
+  ok    nuova partita: e poi il 3D si accende
+  ok    nuova partita: finché c'è la schermata lo schermo non risulta libero
+  ok    nuova partita: finché è davanti, Esc non arriva alla sala (0)
+  ok    nuova partita: quando se ne va, Esc è di chi sta sotto (1)
+  ok    nuova partita: della schermata non resta niente
+  ok    un'altra volta: si arriva, e si vede (3.8 s)
+  ok    un'altra volta: fra la schermata e la sala il nero dura 0.68 s (al più 1,2)
+  ok    un'altra volta: la barra arriva al 100% senza tornare indietro (1.00)
+  ok    un'altra volta: la sala entra col 3D spento
+  ok    un'altra volta: e poi il 3D si accende
+  ok    un'altra volta: finché c'è la schermata lo schermo non risulta libero
+  ok    un'altra volta: finché è davanti, Esc non arriva alla sala (0)
+  ok    un'altra volta: quando se ne va, Esc è di chi sta sotto (1)
+  ok    un'altra volta: della schermata non resta niente
+RISULTATO: 18 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    10 s  Chi preme subito e salta lo spot non resta fermo: mentre i thread leggono la sala il thread principale non legge niente da solo
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Dal titolo alla sala: «Nuova partita» premuta subito, spot saltato
+  ok  lo spot è partito
+  ok  saltato lo spot, si apre la schermata di caricamento
+  ok  la sala e gli shader sono pronti
+  ok  mentre i thread leggevano, il principale non ha letto niente da solo
+
+  ok  nel pool non si è compilato nessuno script (settima regola) []
+  ok  si entra in sala
+  ok  la sala non ha compilato le zone lontane prima di entrare (chi le nomina? [])
+  ok  poi le zone lontane si compilano da sole (1.7 s, fotogramma più lungo 12 ms)
+  ok  e intanto il principale non ha letto né script né scene da solo
+
+  ok  né li ha compilati il pool []
+RISULTATO: 10 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    10 s  Chi preme subito e salta lo spot non resta fermo, con 12 thread nel pool (come sui PC di chi gioca)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Dal titolo alla sala: «Nuova partita» premuta subito, spot saltato
+  ok  lo spot è partito
+  ok  saltato lo spot, si apre la schermata di caricamento
+  ok  la sala e gli shader sono pronti
+  ok  mentre i thread leggevano, il principale non ha letto niente da solo
+
+  ok  nel pool non si è compilato nessuno script (settima regola) []
+  ok  si entra in sala
+  ok  la sala non ha compilato le zone lontane prima di entrare (chi le nomina? [])
+  ok  poi le zone lontane si compilano da sole (1.8 s, fotogramma più lungo 12 ms)
+  ok  e intanto il principale non ha letto né script né scene da solo
+
+  ok  né li ha compilati il pool []
+RISULTATO: 10 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     3 s  I file che leggono i campioni del riscaldamento si chiedono tutti prima ai thread
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_carica_senza_fermarsi.gd --campioni
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+I file dei campioni si sanno tutti prima
+  ok  le funzioni dei campioni non leggono altro (se no va aggiunto a RiscaldamentoShader.ALTRI)
+
+RISULTATO: 1 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+::group::verde    28 s  La stiva leggera (il raccordo a richiesta, la porta che lo aspetta, ogni ripartenza)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/tecnici/test_stiva_leggera.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+All'avvio
+  ok    il raccordo non c'è
+  ok    e nemmeno il suo modello in memoria
+  ok    la serranda c'è, chiusa, coi bordi del vano
+  ok    e la soglia si calpesta
+La porta aspetta (PC lento)
+AttesaZone: raccordo non ancora pronta, si aspetta senza bloccare
+  ok    col raccordo non pronto il maniglione scatta e la porta aspetta
+AttesaZone: raccordo pronta dopo 3230 ms di attesa
+  ok    il raccordo arriva da solo (3.3 s)
+  fotogramma più lungo mentre si costruisce: 55 ms
+  ok    senza fermare il gioco
+  ok    e non si disegna finché la porta è chiusa
+  ok    poi la porta si apre
+  ok    e il raccordo si vede
+  ok    i bordi doppi della serranda sono via
+  ok    le sue rosse d'emergenza sono quelle di prima (11)
+  ok    e la luce indiretta anche
+Ripartenze
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+Ripartenza: aspettati i caricamenti nel thread per 2.4 s
+  ok    CheckpointSalaPompe: il raccordo c'è già e il giocatore è al suo posto (a 0.00 m)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 5 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+Ripartenza: aspettati i caricamenti nel thread per 1.9 s
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 34 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    CheckpointRisveglio: il raccordo c'è già e il giocatore è al suo posto (a 0.00 m)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    CheckpointT7Inizio: il raccordo c'è già e il giocatore è al suo posto (a 0.00 m)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 35 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    CheckpointRaccordo: il raccordo c'è già e il giocatore è al suo posto (a 0.00 m)
+  ok    CheckpointMagazzino: il raccordo c'è già e il giocatore è al suo posto (a 0.00 m)
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 3 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+Ripartenza: aspettati i caricamenti nel thread per 1.9 s
+  ok    CheckpointSerranda: il raccordo c'è già e il giocatore è al suo posto (a 0.00 m)
+
+RISULTATO: 19 controlli ok, 0 falliti
+SI CHIUDE
+WARNING: 628 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     8 s  squadre/racconto/test_innesti_racconto.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/racconto/test_innesti_racconto.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    la torta è montata
+  ok    il muro delle notti è montato
+  ok    prima del blackout la torta non c'è
+  ok    dopo sì, con le candeline intere
+  ok    la prima si spegne quando ti avvicini (1)
+  ok    e restando lì non se ne spegne un'altra
+  ok    al ritorno ne manca un'altra, cinque in tutto: [2, 3, 4, 5, 5, 5]
+  ok    si salvano
+  ok    31_racconto_torta: niente ci sta dentro []
+  ok    il muro è piano e libero sotto le tacche (0 punti no)
+  ok    MuroNotti: niente ci sta dentro []
+test_innesti_racconto: OK
+SI CHIUDE
+WARNING: 635 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::ROSSO    12 s  I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_conti.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 39 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+CONTI zona           triangoli            disegni              particelle           luci                 ombre                luci_nel_rimbalzo    texture_mb           rimbalzo_mb          shader              
+CONTI sala           3.25M (4.12M)        1054 (1007)          7740 (7470)          86 (85)              30 (30)              82 (85)              419.1 (484)          526 (526)            34 (31)             
+CONTI interni        1.91M (1.84M)        287 (263)            1348 (1280)          22 (25)              15 (14)              9 (6)                270 (230.3)          378 (378)            29 (14)             
+  AVVISO interni: shader 29, oltre l'80% del tetto 34
+CONTI tecnici        3.53M (3.39M)        631 (588)            208 (208)            33 (22)              18 (13)              23 (18)              209.5 (168.3)        378 (378)            20 (13)             
+  AVVISO tecnici: luci 33, oltre l'80% del tetto 33
+  AVVISO tecnici: ombre 18, oltre l'80% del tetto 18
+CONTI fiume          3.32M (13.24M)       724 (584)            0 (0)                76 (47)              2 (1)                0 (0)                129 (75.5)           0 (0)                28 (12)             
+  AVVISO fiume: texture_mb 129, oltre l'80% del tetto 150
+  AVVISO fiume: shader 28, oltre l'80% del tetto 28
+  FALLITO fiume: luci 76, tetto 75 (0.6.1: 47). Si toglie qualcosa, o il tetto si decide in docs/visione/bilanci/fiume.json
+CONTI infermeria     399k (345k)          261 (181)            0 (0)                7 (9)                2 (3)                0 (0)                114.1 (84.3)         0 (0)                16 (8)              
+CONTI pozze          94k (92k)            108 (106)            0 (0)                3 (5)                1 (1)                0 (0)                23.8 (23.3)          0 (0)                5 (5)               
+CONTI deposito       688k (0)             267 (0)              0 (0)                11 (0)               3 (0)                0 (0)                84.5 (0)             0 (0)                13 (0)              
+  AVVISO deposito: disegni 267, oltre l'80% del tetto 300
+  AVVISO deposito: shader 13, oltre l'80% del tetto 15
+CONTI torre          702k (590k)          356 (320)            70 (0)               49 (55)              12 (18)              0 (0)                143.7 (176)          0 (0)                28 (20)             
+CONTI condotte       689k (650k)          415 (394)            0 (0)                40 (39)              28 (28)              0 (0)                142.1 (207.6)        0 (0)                24 (19)             
+CONTI tunnel         2.77M (2.71M)        1097 (1020)          59 (0)               110 (116)            2 (1)                0 (0)                94.5 (34)            0 (0)                18 (9)              
+  AVVISO tunnel: texture_mb 94.5, oltre l'80% del tetto 116
+  AVVISO tunnel: shader 18, oltre l'80% del tetto 20
+CONTI rapide         1.38M (0)            314 (0)              170 (0)              14 (0)               1 (0)                0 (0)                40.7 (0)             0 (0)                17 (0)              
+  AVVISO rapide: triangoli 1.38M, oltre l'80% del tetto 1.50M
+  AVVISO rapide: disegni 314, oltre l'80% del tetto 320
+  AVVISO rapide: luci 14, oltre l'80% del tetto 15
+  AVVISO rapide: shader 17, oltre l'80% del tetto 18
+CONTI menu           222k (222k)          95 (94)              122 (122)            14 (14)              4 (4)                0 (0)                45.6 (51)            0 (0)                15 (14)             
+RISULTATO: 12 zone, 13 avvisi, 1 falliti
+SI CHIUDE
+WARNING: 635 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::error::I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti: codice d'uscita 1 (godot/tests/squadre/tecnica/test_conti.gd)
+    FALLITO fiume: luci 76, tetto 75 (0.6.1: 47). Si toglie qualcosa, o il tetto si decide in docs/visione/bilanci/fiume.json
+::group::verde    10 s  Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_innesti.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    in ordine di nome
+  ok    uno spento non si monta
+  ok    una zona senza innesti non dà errori
+  ok    una zona che se ne va non monta niente
+  ok    una zona viva monta alla fine del fotogramma
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+  ok    sala: monta il suo innesto (1)
+  ok    interni: monta il suo innesto (1)
+  ok    tecnici: monta il suo innesto (1)
+  ok    fiume: monta il suo innesto (1)
+  ok    infermeria: monta il suo innesto (1)
+  ok    pozze: monta il suo innesto (1)
+  ok    torre: monta il suo innesto (1)
+  ok    condotte: monta il suo innesto (1)
+  ok    tunnel: monta il suo innesto (1)
+RISULTATO: 14 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 652 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde    12 s  Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_mai_uno_scatto.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 38 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+shader già caldi: 254
+risorse nominate negli script: 274
+  ammesso  res://assets/materials/water_placeholder.tres: solo i segnaposto delle scene di prova (graybox.gd)
+  ammesso  res://scripts/game/enigma_giocattoli_cerchio.gdshader: il segnaposto dei cerchi: nel gioco ci sono i materiali veri
+RISULTATO: 274 risorse controllate, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 641 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+::group::verde     2 s  Script e scene chiesti insieme ai thread non si fermano a vicenda (12 thread nel pool)
+godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/tecnica/test_script_nei_thread.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+12 thread nel pool, due caricamenti insieme: sì
+  ok  una scena e lo script che la precarica, chiesti insieme: arrivano (0.1 s)
+  ok  uno script che precarica 200 scene con uno script: arrivano (0.1 s)
+RISULTATO: 2 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+
+::endgroup::
+TEST: 20 verdi, 3 rossi, 16.6 minuti
+  ROSSO Test del menu (titolo, caricamento, pausa)
+  ROSSO Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)
+  ROSSO I conti: quanto pesa ogni zona rispetto alla 0.6.1 e ai suoi tetti

@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Il titolo
+  ok    titolo: Nuova partita ha il focus
+  ok    A su Nuova partita fa partire lo spot
+  ok    lo spot si salta tenendo A
+Il caricamento e la sala
+  ok    senza toccare niente si arriva alla sala (3 s)
+  ok    i comandi arrivano da soli dopo l'apertura della sala (0.4 s), senza premere niente
+  ok    levetta sinistra: cammina (3.08 m)
+  ok    levetta destra: si guarda intorno (75 gradi)
+  ok    L3: corre
+  ok    A: salta (0.54 m)
+  ok    B: si abbassa
+  ok    LT aspira e RT spruzza con lo zaino (aspira true, spruzza true)
+  ok    X: usa e raccoglie (l'azione interact)
+La pausa
+  ok    Start apre la pausa
+  ok    la croce scorre le voci fino a Comandi (3 passi)
+  ok    A apre i comandi sopra la pausa
+  ok    B li chiude e torna alla pausa
+  ok    A apre l'album delle Polaroid
+  ok    B chiude l'album e torna alla pausa
+  ok    Start riprende il gioco
+Una morte, saltata tenendo A
+  ok    la scena di morte dice di tenere A («Tieni premuto A per saltare»)
+  KO    tenendo A si salta e si riparte (0.8 s)
+Il visore delle Polaroid e il riepilogo del capitolo
+  ok    A chiude il visore delle Polaroid
+Ripartenza: aspettati i caricamenti nel thread per 1.6 s
+  KO    il riepilogo del capitolo si chiude con A e torna al titolo (A dopo 0.0 s, prima che torni da solo)
+
+PUNTO: ok  titolo: Nuova partita ha il focus
+PUNTO: ok  A su Nuova partita fa partire lo spot
+PUNTO: ok  lo spot si salta tenendo A
+PUNTO: ok  senza toccare niente si arriva alla sala (3 s)
+PUNTO: ok  i comandi arrivano da soli dopo l'apertura della sala (0.4 s), senza premere niente
+PUNTO: ok  levetta sinistra: cammina (3.08 m)
+PUNTO: ok  levetta destra: si guarda intorno (75 gradi)
+PUNTO: ok  L3: corre
+PUNTO: ok  A: salta (0.54 m)
+PUNTO: ok  B: si abbassa
+PUNTO: ok  LT aspira e RT spruzza con lo zaino (aspira true, spruzza true)
+PUNTO: ok  X: usa e raccoglie (l'azione interact)
+PUNTO: ok  Start apre la pausa
+PUNTO: ok  la croce scorre le voci fino a Comandi (3 passi)
+PUNTO: ok  A apre i comandi sopra la pausa
+PUNTO: ok  B li chiude e torna alla pausa
+PUNTO: ok  A apre l'album delle Polaroid
+PUNTO: ok  B chiude l'album e torna alla pausa
+PUNTO: ok  Start riprende il gioco
+PUNTO: ok  la scena di morte dice di tenere A («Tieni premuto A per saltare»)
+PUNTO: KO  tenendo A si salta e si riparte (0.8 s)
+PUNTO: ok  A chiude il visore delle Polaroid
+PUNTO: KO  il riepilogo del capitolo si chiude con A e torna al titolo (A dopo 0.0 s, prima che torni da solo)
+RISULTATO: 21 controlli ok, 2 falliti
+SI CHIUDE
+WARNING: 624 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

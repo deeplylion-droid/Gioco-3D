@@ -1,0 +1,12 @@
+zone1: esce 1 in 1243 s
+   ::group::ROSSO    30 s  Test della risalita caricata più tardi (memoria)
+   ::group::ROSSO   600 s  Il deposito dei premi a piedi: furto, scivolo, anello, montacarichi, ripartenze
+   FALLITO  ripartendo da prima del furto: di nuovo una, da rubare
+   FALLITO  di nuovo al lettore
+   FALLITO  fino alla bocca
+   FALLITO  ripartendo da prima del furto: di nuovo una, da rubare
+   FALLITO  di nuovo al lettore
+   FALLITO  fino alla bocca
+   TEST: 26 verdi, 2 rossi, 20.7 minuti
+   ROSSO Test della risalita caricata più tardi (memoria)
+   ROSSO Il deposito dei premi a piedi: furto, scivolo, anello, montacarichi, ripartenze
