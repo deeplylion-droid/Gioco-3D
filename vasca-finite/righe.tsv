@@ -1,0 +1,45 @@
+0.0	risveglio	INIZIA
+1.5	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+2.1	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+2.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+3.6	VICINI	risveglio	
+4.6	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+5.7	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+6.7	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+7.2	VICINI	risveglio	Bava/@MeshInstance3D@1334, Skeleton3D/MostroSqualo_corpo
+8.3	VICINI	risveglio	Skeleton3D/MostroSqualo_corpo
+9.8	VICINI	risveglio	
+17.3	corridoio	INIZIA
+20.2	VICINI	corridoio	Interni/CucituraSpogliatoi
+20.4	spogliatoi	INIZIA
+20.7	VICINI	spogliatoi	
+23.3	stanzino	INIZIA
+24.9	lavapiedi	INIZIA
+27.4	VICINI	lavapiedi	AcquaLavapiedi/Surface
+29.4	VICINI	lavapiedi	
+30.7	tornello	INIZIA
+31.0	VICINI	tornello	Spogliatoi/finestra_gabbiotto, Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+31.5	VICINI	tornello	Spogliatoi/tornello_rotore, Spogliatoi/tornello_telaio
+31.9	saracinesca	INIZIA
+32.0	VICINI	saracinesca	
+39.8	VICINI	saracinesca	Architettura/sala_porta_stagna, NebbiaViola/Nebbia
+41.1	sala ingresso	INIZIA
+41.8	VICINI	sala ingresso	NebbiaViola/Nebbia
+53.7	VICINI	sala ingresso	NebbiaViola/Nebbia, Piscina/sala_scaletta_e
+54.8	VICINI	sala ingresso	NebbiaViola/Nebbia
+68.8	piscina	INIZIA
+91.6	piscina vuota	INIZIA
+97.6	VICINI	piscina vuota	LucePortellone/Anello, NebbiaViola/Nebbia
+100.9	scala del pozzo	INIZIA
+101.8	VICINI	scala del pozzo	Interattivi/sala_portello_scarico, LucePortellone/Anello, NebbiaViola/Nebbia
+102.8	VICINI	scala del pozzo	LucePortellone/Anello, NebbiaViola/Nebbia
+103.3	VICINI	scala del pozzo	NebbiaViola/Nebbia
+104.4	camera delle onde e tunnel	INIZIA
+105.9	VICINI	camera delle onde e tunnel	
+114.3	sala pompe	INIZIA
+117.1	sala pompe	(-3.1, -9.0, 38.9)	comandi		in mano			001_sala_pompe
+128.6	VICINI	sala pompe	SalaPompe/TURBINA_1
+129.2	VICINI	sala pompe	
+130.2	VICINI	sala pompe	SalaPompe/TURBINA_1
+130.7	VICINI	sala pompe	
+132.7	sala pompe	(-3.1, -9.0, 37.8)	comandi		in mano			002_sala_pompe

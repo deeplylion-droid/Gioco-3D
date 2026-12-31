@@ -1,0 +1,1 @@
+vasca-prove: esce 137 in 1311 s, 15.4 GB, 10 immagini, 0 errori di script
