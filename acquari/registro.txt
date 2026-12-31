@@ -1,0 +1,142 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+staccato SalaPrincipale.tecnici
+staccato SalaPrincipale.risveglio
+staccato EnigmaAcquari.serranda
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+fase torbido: acquari comparsi true attivi true, lei 5
+caricata buia in 172 s
+variante com luna 0.4
+  vista da (9.0, 1.6, -13.0): 403 mesh
+  vista da (9.0, 1.6, -13.0): 404 mesh
+salvato buia_v00__com.jpg  407 s   un fotogramma 3035 ms, senza disegnarlo 3
+  vista da (13.6, 1.6, -19.4): 297 mesh
+  vista da (13.6, 1.6, -19.4): 296 mesh
+salvato buia_v01__com.jpg  423 s   un fotogramma 2718 ms, senza disegnarlo 3
+  vista da (11.3, 1.6, -17.6): 332 mesh
+  vista da (11.3, 1.6, -17.6): 336 mesh
+salvato buia_v02__com.jpg  440 s   un fotogramma 3207 ms, senza disegnarlo 3
+  vista da (8.400001, 1.6, -17.6): 366 mesh
+  vista da (8.400001, 1.6, -17.6): 366 mesh
+salvato buia_v03__com.jpg  465 s   un fotogramma 4406 ms, senza disegnarlo 3
+  vista da (3.5, 1.6, -19.6): 400 mesh
+  vista da (3.5, 1.6, -19.6): 400 mesh
+salvato buia_v04__com.jpg  494 s   un fotogramma 4050 ms, senza disegnarlo 3
+  vista da (8.0, 1.6, -20.0): 359 mesh
+  vista da (8.0, 1.6, -20.0): 360 mesh
+salvato buia_v05__com.jpg  525 s   un fotogramma 3572 ms, senza disegnarlo 3
+  vista da (16.6, 1.7, -19.6): 282 mesh
+  vista da (16.6, 1.7, -19.6): 283 mesh
+salvato buia_v06__com.jpg  543 s   un fotogramma 2221 ms, senza disegnarlo 3
+  vista da (9.6, 1.6, -19.9): 348 mesh
+  vista da (9.6, 1.6, -19.9): 348 mesh
+salvato buia_v07__com.jpg  564 s   un fotogramma 4112 ms, senza disegnarlo 4
+  vista da (12.6, 1.6, -19.6): 323 mesh
+  vista da (12.6, 1.6, -19.6): 323 mesh
+salvato buia_v08__com.jpg  584 s   un fotogramma 3307 ms, senza disegnarlo 4
+fase risolto: acquari comparsi true attivi true, lei 5
+  vista da (9.0, 1.6, -13.0): 406 mesh
+  vista da (9.0, 1.6, -13.0): 403 mesh
+salvato buia_v09__com.jpg  605 s   un fotogramma 3012 ms, senza disegnarlo 4
+  vista da (16.9, 1.6, -18.3): 290 mesh
+  vista da (16.9, 1.6, -18.3): 290 mesh
+salvato buia_v10__com.jpg  619 s   un fotogramma 2237 ms, senza disegnarlo 5
+  vista da (13.6, 1.6, -19.4): 296 mesh
+  vista da (13.6, 1.6, -19.4): 296 mesh
+salvato buia_v11__com.jpg  633 s   un fotogramma 2373 ms, senza disegnarlo 3
+  vista da (11.3, 1.6, -17.6): 332 mesh
+  vista da (11.3, 1.6, -17.6): 334 mesh
+salvato buia_v12__com.jpg  646 s   un fotogramma 2188 ms, senza disegnarlo 3
+  vista da (8.400001, 1.6, -17.6): 365 mesh
+  vista da (8.400001, 1.6, -17.6): 363 mesh
+salvato buia_v13__com.jpg  660 s   un fotogramma 2266 ms, senza disegnarlo 3
+  vista da (5.2, 1.6, -18.4): 389 mesh
+  vista da (5.2, 1.6, -18.4): 391 mesh
+salvato buia_v14__com.jpg  674 s   un fotogramma 2301 ms, senza disegnarlo 3
+  vista da (3.5, 1.6, -19.6): 400 mesh
+  vista da (3.5, 1.6, -19.6): 401 mesh
+salvato buia_v15__com.jpg  692 s   un fotogramma 2914 ms, senza disegnarlo 4
+  vista da (14.5, 1.6, -14.8): 320 mesh
+  vista da (14.5, 1.6, -14.8): 319 mesh
+salvato buia_v16__com.jpg  708 s   un fotogramma 2288 ms, senza disegnarlo 3
+  vista da (17.6, 1.6, -15.0): 309 mesh
+  vista da (17.6, 1.6, -15.0): 308 mesh
+salvato buia_v17__com.jpg  719 s   un fotogramma 1793 ms, senza disegnarlo 3
+  vista da (17.0, 1.6, -11.5): 343 mesh
+  vista da (17.0, 1.6, -11.5): 345 mesh
+salvato buia_v18__com.jpg  732 s   un fotogramma 2176 ms, senza disegnarlo 3
+  vista da (17.0, 1.6, -18.6): 300 mesh
+  vista da (17.0, 1.6, -18.6): 299 mesh
+salvato buia_v19__com.jpg  748 s   un fotogramma 2558 ms, senza disegnarlo 3
+  vista da (18.3, 1.6, -15.0): 391 mesh
+  vista da (18.3, 1.6, -15.0): 389 mesh
+salvato buia_v20__com.jpg  790 s   un fotogramma 4246 ms, senza disegnarlo 4
+  vista da (8.0, 1.6, -20.0): 359 mesh
+  vista da (8.0, 1.6, -20.0): 359 mesh
+salvato buia_v21__com.jpg  808 s   un fotogramma 3131 ms, senza disegnarlo 3
+  vista da (16.6, 1.7, -19.6): 282 mesh
+  vista da (16.6, 1.7, -19.6): 282 mesh
+salvato buia_v22__com.jpg  822 s   un fotogramma 2273 ms, senza disegnarlo 3
+  vista da (9.6, 1.6, -19.9): 347 mesh
+  vista da (9.6, 1.6, -19.9): 347 mesh
+salvato buia_v23__com.jpg  834 s   un fotogramma 1955 ms, senza disegnarlo 3
+  vista da (12.6, 1.6, -19.6): 322 mesh
+  vista da (12.6, 1.6, -19.6): 323 mesh
+salvato buia_v24__com.jpg  853 s   un fotogramma 3634 ms, senza disegnarlo 4
+  vista da (15.0, 1.6, -13.0): 336 mesh
+  vista da (15.0, 1.6, -13.0): 336 mesh
+salvato buia_v25__com.jpg  865 s   un fotogramma 1917 ms, senza disegnarlo 3
+fase occhio: acquari comparsi true attivi true, lei 5
+  vista da (14.0, 1.6, -19.2): 318 mesh
+  vista da (14.0, 1.6, -19.2): 319 mesh
+salvato buia_v26__com.jpg  886 s   un fotogramma 3314 ms, senza disegnarlo 3
+  vista da (13.9, 1.7, -19.2): 647 mesh
+  vista da (13.9, 1.7, -19.2): 649 mesh
+salvato buia_v27__com.jpg  913 s   un fotogramma 4246 ms, senza disegnarlo 3
+  vista da (16.0, 1.6, -15.0): 649 mesh
+  vista da (16.0, 1.6, -15.0): 648 mesh
+salvato buia_v28__com.jpg  932 s   un fotogramma 3686 ms, senza disegnarlo 3
+  vista da (10.7, 1.6, -18.2): 647 mesh
+  vista da (10.7, 1.6, -18.2): 646 mesh
+salvato buia_v29__com.jpg  948 s   un fotogramma 2710 ms, senza disegnarlo 3
+  vista da (5.2, 1.6, -18.2): 537 mesh
+  vista da (5.2, 1.6, -18.2): 538 mesh
+salvato buia_v30__com.jpg  980 s   un fotogramma 4551 ms, senza disegnarlo 3
+  vista da (5.2, 1.6, -18.2): 409 mesh
+  vista da (5.2, 1.6, -18.2): 408 mesh
+salvato buia_v31__com.jpg  1004 s   un fotogramma 3372 ms, senza disegnarlo 3
+  vista da (18.3, 1.6, -15.0): 647 mesh
+  vista da (18.3, 1.6, -15.0): 648 mesh
+salvato buia_v32__com.jpg  1028 s   un fotogramma 3685 ms, senza disegnarlo 3
+  vista da (12.0, 1.6, -13.0): 722 mesh
+  vista da (12.0, 1.6, -13.0): 721 mesh
+salvato buia_v33__com.jpg  1078 s   un fotogramma 5275 ms, senza disegnarlo 3
+SI CHIUDE
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 636 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,100 @@
+0.0	torre continua	INIZIA
+0.00	torre continua	ok	la partenza c'è
+221.1	VICINI	torre continua	Luci/@CPUParticles3D@1595, Luci/@CPUParticles3D@1597
+224.2	VICINI	torre continua	Luci/@CPUParticles3D@1595, Luci/@CPUParticles3D@1596, Luci/@CPUParticles3D@1597, Luci/@CPUParticles3D@1598
+224.8	VICINI	torre continua	Luci/@CPUParticles3D@1595, Luci/@CPUParticles3D@1596, Luci/@CPUParticles3D@1597
+225.25	torre continua	ok	torre_continua: la sala arriva (192 s di orologio)
+225.3	VICINI	torre_continua	AriaVicina/@MultiMeshInstance3D@13
+225.3	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	001_torre_continua
+225.7	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	002_torre_continua
+225.98	torre_continua	NERO	schermata di caricamento	durato 225.9 s
+226.1	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	003_torre_continua
+226.33	torre_continua	NERO	velo	durato 0.4 s
+226.5	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	004_torre_continua
+226.52	torre_continua	SPARISCE	SalaPrincipale/SalaSottomarino/MareFuori/Scafo	a 0.0 m	larga 344.36 m	in (0.0, -3.0, 40.0)	occhi (21.4, 1.6, -15.0)
+226.9	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	005_torre_continua
+227.3	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	006_torre_continua
+227.7	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	007_torre_continua
+227.77	torre_continua	SPARISCE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (21.5, 1.5, -15.0)	occhi (21.4, 1.6, -15.0)
+227.9	VICINI	torre_continua	
+228.1	torre_continua	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	008_torre_continua
+228.25	torre_continua	ok	torre_continua: si vede dopo 2.3 s
+228.25	torre_continua	ok	torre_continua: i comandi dopo 0.0 s
+228.25	torre_continua	ok	torre_continua: nei primi 3 s non si muore da soli
+228.25	torre_continua	ok	torre_continua: in piedi a (21.4, -0.01, -15.0)
+228.25	torre_continua	ok	torre_continua: dove dice il salvataggio ((21.4, 0.0, -15.0))
+228.3	torre_Checkpoint_portone_morte	INIZIA
+228.3	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	009_torre_Checkpoint_portone_morte
+228.9	VICINI	torre_Checkpoint_portone_morte	AriaVicina/@MultiMeshInstance3D@13
+229.1	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	010_torre_Checkpoint_portone_morte
+229.9	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	011_torre_Checkpoint_portone_morte
+230.7	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	012_torre_Checkpoint_portone_morte
+231.5	VICINI	torre_Checkpoint_portone_morte	
+231.5	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	013_torre_Checkpoint_portone_morte
+232.3	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	014_torre_Checkpoint_portone_morte
+232.5	VICINI	torre_Checkpoint_portone_morte	AriaVicina/@MultiMeshInstance3D@13
+233.1	torre_Checkpoint_portone_morte	(21.4, 0.0, -15.0)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	015_torre_Checkpoint_portone_morte
+233.28	torre_Checkpoint_portone	MORTE	durata 5.0 s
+233.5	VICINI	torre_Checkpoint_portone_morte	
+233.92	torre_Checkpoint_portone_morte	ok	torre_Checkpoint_portone_riparte: la sala arriva (5 s di orologio)
+234.0	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	016_torre_Checkpoint_portone_riparte
+234.03	torre_Checkpoint_portone_riparte	NERO	GameState/DeathSequence/@ColorRect@2935	durato 4.0 s
+234.1	VICINI	torre_Checkpoint_portone_riparte	AriaVicina/@MultiMeshInstance3D@13
+234.08	torre_Checkpoint_portone_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4152	a 1.5 m	larga 0.05 m	in (23.0, 1.6, -15.0)	occhi (21.4, 1.6, -15.0)
+234.08	torre_Checkpoint_portone_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4235	a 1.7 m	larga 0.06 m	in (23.1, 1.6, -15.0)	occhi (21.4, 1.6, -15.0)
+234.08	torre_Checkpoint_portone_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4236	a 1.7 m	larga 0.06 m	in (23.1, 1.6, -15.0)	occhi (21.4, 1.6, -15.0)
+234.08	torre_Checkpoint_portone_riparte	SPARISCE	SalaPrincipale/Gioco/EnigmaAcquari/Gorgo/@MeshInstance3D@4237	a 1.7 m	larga 0.07 m	in (23.1, 1.6, -15.0)	occhi (21.4, 1.6, -15.0)
+234.4	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	017_torre_Checkpoint_portone_riparte
+234.8	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	018_torre_Checkpoint_portone_riparte
+235.2	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	019_torre_Checkpoint_portone_riparte
+235.6	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	020_torre_Checkpoint_portone_riparte
+235.6	VICINI	torre_Checkpoint_portone_riparte	
+236.0	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	021_torre_Checkpoint_portone_riparte
+236.03	torre_Checkpoint_portone_riparte	COMPARE	SalaPrincipale/SalaSottomarino/MareFuori/Scafo	a 0.0 m	larga 344.36 m	in (0.0, -3.0, 40.0)	occhi (21.4, 1.6, -15.0)
+236.03	torre_Checkpoint_portone_riparte	SPARISCE	SalaPrincipale/SalaSottomarino/MareFuori/Scafo	a 0.0 m	larga 344.36 m	in (0.0, -3.0, 40.0)	occhi (21.4, 1.6, -15.0)
+236.4	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	022_torre_Checkpoint_portone_riparte
+236.40	torre_Checkpoint_portone_riparte	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.0 m	larga 1.41 m	in (21.5, 1.5, -15.0)	occhi (21.4, 1.6, -15.0)
+236.6	VICINI	torre_Checkpoint_portone_riparte	AriaVicina/@MultiMeshInstance3D@13
+236.8	torre_Checkpoint_portone_riparte	(21.4, 0.0, -15.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	023_torre_Checkpoint_portone_riparte
+236.92	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: si vede dopo 0.1 s
+236.92	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: i comandi dopo 0.0 s
+236.92	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: nei primi 3 s non si muore da soli
+236.92	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: in piedi a (21.4, -0.01, -15.0)
+236.92	torre_Checkpoint_portone_riparte	ok	torre_Checkpoint_portone_riparte: dove dice il salvataggio ((21.4, 0.0, -15.0))
+236.97	torre_Checkpoint_portone_riparte	ok	SalaTorre/Checkpoint_NEm3: entrando si salva (in (34.0, -3.0, -21.8), si riparte da (37.5, -3.0, -19.0))
+237.2	VICINI	torre_Checkpoint_portone_riparte	
+238.0	torre_Checkpoint_NEm3_morte	INIZIA
+238.0	torre_Checkpoint_NEm3_morte	(34.3, -3.0, -21.1)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	024_torre_Checkpoint_NEm3_morte
+238.8	torre_Checkpoint_NEm3_morte	(34.3, -3.0, -21.1)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	025_torre_Checkpoint_NEm3_morte
+239.6	torre_Checkpoint_NEm3_morte	(34.3, -3.0, -21.1)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	026_torre_Checkpoint_NEm3_morte
+240.3	VICINI	torre_Checkpoint_NEm3_morte	AriaVicina/@MultiMeshInstance3D@13
+240.4	torre_Checkpoint_NEm3_morte	(34.3, -3.0, -21.1)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	027_torre_Checkpoint_NEm3_morte
+241.2	torre_Checkpoint_NEm3_morte	(34.3, -3.0, -21.1)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	028_torre_Checkpoint_NEm3_morte
+242.0	torre_Checkpoint_NEm3_morte	(34.3, -3.0, -21.1)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	029_torre_Checkpoint_NEm3_morte
+242.8	torre_Checkpoint_NEm3_morte	(34.3, -3.0, -21.1)	fermo	morto	in mano		Hold A to skip / Left stick move · L3 run · B crouch · A jump · X use · Start pause	030_torre_Checkpoint_NEm3_morte
+242.8	VICINI	torre_Checkpoint_NEm3_morte	
+243.00	torre_Checkpoint_NEm3	MORTE	durata 5.0 s
+243.40	torre_Checkpoint_NEm3_morte	ok	torre_Checkpoint_NEm3_riparte: la sala arriva (5 s di orologio)
+243.4	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	031_torre_Checkpoint_NEm3_riparte
+243.60	torre_Checkpoint_NEm3_riparte	NERO	GameState/DeathSequence/@ColorRect@6775	durato 3.9 s
+243.8	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	032_torre_Checkpoint_NEm3_riparte
+243.9	VICINI	torre_Checkpoint_NEm3_riparte	Luci/@MultiMeshInstance3D@9313
+243.87	torre_Checkpoint_NEm3_riparte	COMPARE	Nave/AriaVicina/@MultiMeshInstance3D@13	a 0.1 m	larga 1.41 m	in (37.5, -1.5, -18.9)	occhi (37.5, -1.4, -19.0)
+244.2	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	033_torre_Checkpoint_NEm3_riparte
+244.4	VICINI	torre_Checkpoint_NEm3_riparte	AriaVicina/@MultiMeshInstance3D@13, Luci/@MultiMeshInstance3D@9313
+244.6	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	034_torre_Checkpoint_NEm3_riparte
+245.0	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	035_torre_Checkpoint_NEm3_riparte
+245.4	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	036_torre_Checkpoint_NEm3_riparte
+245.48	torre_Checkpoint_NEm3_riparte	SPARISCE	SalaPrincipale/SalaSottomarino/MareFuori/Alghe	a 17.8 m	larga 138.44 m	in (0.2, -14.2, 55.3)	occhi (37.5, -1.4, -19.0)
+245.8	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	037_torre_Checkpoint_NEm3_riparte
+246.2	torre_Checkpoint_NEm3_riparte	(37.5, -3.0, -19.0)	comandi		in mano		Left stick move · L3 run · B crouch · A jump · X use · Start pause	038_torre_Checkpoint_NEm3_riparte
+246.40	torre_Checkpoint_NEm3_riparte	ok	torre_Checkpoint_NEm3_riparte: si vede dopo 0.1 s
+246.40	torre_Checkpoint_NEm3_riparte	ok	torre_Checkpoint_NEm3_riparte: i comandi dopo 0.0 s
+246.40	torre_Checkpoint_NEm3_riparte	ok	torre_Checkpoint_NEm3_riparte: nei primi 3 s non si muore da soli
+246.40	torre_Checkpoint_NEm3_riparte	ok	torre_Checkpoint_NEm3_riparte: in piedi a (37.47, -3.01, -18.97)
+246.40	torre_Checkpoint_NEm3_riparte	ok	torre_Checkpoint_NEm3_riparte: dove dice il salvataggio ((37.47, -3.0, -18.97))
+CONTO	3	SPARISCE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	1	SPARISCE Nave/AriaVicina
+CONTO	4	SPARISCE SalaPrincipale/Gioco/EnigmaAcquari/Gorgo
+CONTO	1	COMPARE SalaPrincipale/SalaSottomarino/MareFuori
+CONTO	2	COMPARE Nave/AriaVicina

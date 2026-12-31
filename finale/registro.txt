@@ -1,0 +1,69 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTO 01_stanza_vuota  occhi (-57.0, -25.4, 20.8)  66 s
+SCATTO 02_verso_il_portello  occhi (-57.0, -25.4, 20.8)  119 s
+SCATTO 03_00.8_chiude  occhi (-57.0, -25.4, 19.8)  154 s
+SCATTO 04_01.5_chiude  occhi (-57.0, -25.4, 19.8)  182 s
+SCATTO 05_02.2_chiude  occhi (-57.0, -25.4, 19.8)  205 s
+SCATTO 06_03.0_schianto  occhi (-57.0, -25.4, 19.8)  228 s
+SCATTO 07_03.8_schianto  occhi (-57.0, -25.4, 19.8)  283 s
+SCATTO 08_04.5_schianto  occhi (-57.0, -25.4, 19.8)  310 s
+SCATTO 09_05.2_schianto  occhi (-57.0, -25.4, 19.8)  332 s
+SCATTO 10_06.0_stacca  occhi (-57.0, -25.4, 19.8)  358 s
+SCATTO 11_06.8_silenzio  occhi (-57.0, -25.4, 19.8)  378 s
+SCATTO 12_07.5_silenzio  occhi (-57.0, -25.4, 19.8)  398 s
+SCATTO 13_08.2_girata  occhi (-57.0, -25.4, 19.8)  418 s
+SCATTO 14_09.0_girata  occhi (-57.0, -25.4, 19.8)  446 s
+SCATTO 15_09.8_fermi  occhi (-57.0, -25.4, 19.8)  458 s
+SCATTO 16_10.5_fermi  occhi (-57.0, -25.4, 19.8)  465 s
+SCATTO 17_11.2_fermi  occhi (-57.0, -25.4, 19.8)  471 s
+SCATTO 18_12.0_fermi  occhi (-57.0, -25.4, 19.8)  478 s
+SCATTO 19_12.8_porge  occhi (-57.0, -25.4, 19.8)  484 s
+SCATTO 20_13.5_porge  occhi (-57.0, -25.4, 19.8)  490 s
+SCATTO 21_14.2_porge  occhi (-57.0, -25.4, 19.8)  497 s
+SCATTO 22_15.0_porge  occhi (-57.0, -25.4, 19.8)  504 s
+SCATTO 23_15.8_foglio  occhi (-57.03, -25.53, 19.6)  510 s
+SCATTO 24_16.5_foglio  occhi (-57.16, -26.19, 18.54)  517 s
+SCATTO 25_17.2_foglio  occhi (-57.21, -26.42, 18.18)  524 s
+SCATTO 26_18.0_foglio  occhi (-57.21, -26.42, 18.18)  531 s
+SCATTO 27_18.8_foglio  occhi (-57.21, -26.41, 18.19)  538 s
+SCATTO 28_19.5_foglio  occhi (-57.21, -26.42, 18.19)  544 s
+SCATTO 29_20.2_foglio  occhi (-57.21, -26.42, 18.18)  551 s
+SCATTO 30_21.0_foglio  occhi (-57.21, -26.42, 18.18)  558 s
+SCATTO 31_21.8_foglio  occhi (-57.21, -26.42, 18.18)  565 s
+SCATTO 32_22.5_nero  occhi (-57.21, -26.42, 18.18)  572 s
+SCATTO 33_23.2_nero  occhi (-57.21, -26.42, 18.18)  578 s
+SCATTO 34_24.0_nero  occhi (-57.0, -25.4, 19.8)  585 s
+SCATTO 35_24.8_nero  occhi (-57.0, -25.4, 19.8)  592 s
+SCATTO 36_25.5_nero  occhi (-57.0, -25.4, 19.8)  598 s
+SCATTO 37_26.2_nero  occhi (-57.0, -25.4, 19.8)  605 s
+SCATTO 38_27.0_nero  occhi (-57.0, -25.4, 19.8)  611 s
+SCATTO 39_27.8_nero  occhi (-57.0, -25.4, 19.8)  618 s
+SCATTO 40_28.5_nero  occhi (-57.0, -25.4, 19.8)  624 s
+SCATTO 41_29.2_nero  occhi (-57.0, -25.4, 19.8)  631 s
+SCATTO 42_30.0_nero  occhi (-57.0, -25.4, 19.8)  637 s
+SCATTO 43_30.8_nero  occhi (-57.0, -25.4, 19.8)  644 s
+SCATTO 44_31.5_nero  occhi (-57.0, -25.4, 19.8)  650 s
+SCATTO 45_32.2_nero  occhi (-57.0, -25.4, 19.8)  657 s
+SCATTO 46_33.0_nero  occhi (-57.0, -25.4, 19.8)  663 s
+FINE VIVO: 46 scatti
+RISULTATO: 1 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 617 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
