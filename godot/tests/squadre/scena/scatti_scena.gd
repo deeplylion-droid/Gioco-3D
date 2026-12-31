@@ -5,7 +5,7 @@ extends Node
 ## Uso (o una riga di tools/ci/scatti.txt):
 ##   ... --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/scatti_scena.gd <cartella> zona=camerini [viste=a,b]
 ## preset=alto, disegni=12, lancia=1, elenco=1 (le luci accese a ogni vista). I file: <vista>.jpg
-## vicino=1: al posto delle viste, da un metro e con una luce in mano, le cose piccole appese o appoggiate messe dalla squadra (collaudo).
+## vicino=1: al posto delle viste (vicino=anche: dopo), da un metro e con una luce in mano, le cose piccole appese o appoggiate (collaudo).
 ## costo=1 (o costo=<vista>): quanto dura un fotogramma senza un pezzo per volta (sul renderer software: vale il confronto, non il valore).
 
 const OCCHI := 1.6
@@ -79,6 +79,8 @@ func _run() -> void:
 			printerr("vista sconosciuta: ", v)
 			continue
 		await _scatta(v, tutte[v])
+	if o.get("vicino", "0") == "anche":
+		await _vicini(nome)
 	print("SCENA: finito")
 	get_tree().quit()
 
@@ -90,7 +92,8 @@ const VICINI := {
 			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9]],
 	"teatro": [["NylonDavanti", Vector3(0.3, 0.6, -1.0), 2.3], ["NylonDietro", Vector3(-0.4, 0.5, 1.0), 2.0], ["NylonDietro", Vector3(1.0, 0.25, -0.35), 2.0],
 			["RossaCorsia", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaUltimaFila", Vector3(1.0, -0.2, -0.5), 0.8]],
-	"deposito": [["NeonNord", Vector3(-0.5, -0.5, 1.0), 1.5], ["RossaCanyon", Vector3(0.5, -0.2, -1.0), 0.8], ["LampadaStorta", Vector3(0.7, -0.4, 0.7), 1.6]],
+	"deposito": [["NeonNord", Vector3(-0.5, -0.5, 1.0), 1.5], ["RossaCanyon", Vector3(0.5, -0.2, -1.0), 0.8], ["LampadaStorta", Vector3(0.7, -0.4, 0.7), 1.6],
+			["Pacco", Vector3(0.7, 0.35, 1.0), 2.0], ["Coperta", Vector3(0.6, 0.6, -0.8), 1.9]],
 	"labirinto": [["RossaCieli", Vector3(0.6, -0.2, 1.0), 0.8], ["LampadaCielo1", Vector3(0.6, -0.5, 1.0), 1.6]],
 	"vasca": [["RossaOvest", Vector3(1.0, -0.2, 0.5), 0.8], ["RossaEst", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaNicchia", Vector3(1.0, -0.2, 0.5), 0.8],
 			["Quinta", Vector3(0.6, 0.0, 1.0), 4.5], ["Mantovana", Vector3(0.1, -0.2, 1.0), 6.0]],

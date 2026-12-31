@@ -142,7 +142,8 @@ func _process(delta: float) -> void:
 	var piena := smoothstep(0.0, 0.9, t) * (1.0 - smoothstep(88.0, 91.6, t))
 	_calda.light_energy = 17.0 * piena * (0.96 + 0.04 * sin(t * 31.0))
 	var tinta := Color(1.0, 0.84, 0.58).lerp(Color(0.32, 0.50, 1.0), smoothstep(31.0, 35.0, t) * 0.9).lerp(Color(0.95, 0.42, 0.70), smoothstep(50.0, 54.0, t) * 0.8)
-	teatro.telo.rimanda(&"lavagna", tinta, 0.5 * piena)
+	# (un telo di otto metri acceso si sente in tutta la sala: le file, i muri e l'acqua prendono il colore della scena)
+	teatro.telo.rimanda(&"lavagna", tinta, 4.0 * piena)
 	if _ora(DURA, prima):
 		_fine_spettacolo()
 

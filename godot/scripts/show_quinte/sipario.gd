@@ -24,7 +24,7 @@ const BIANCO_CHIAMA := 0.30
 const BIANCO_BUIO := 0.03
 const BIANCO_FARO := 0.75
 const SPILLO := 16.0
-const RIMBALZO := 4.5
+const RIMBALZO := 13.0
 
 @export var bagnato_trasparente := true
 @export var sorriso := true
@@ -188,7 +188,7 @@ func _fai_boa() -> void:
 	gs.add_child(_spillo)
 	_spillo.look_at_from_position(_spillo.position, BOA, Vector3.UP) if not is_inside_tree() else _spillo.look_at(to_global(BOA), Vector3.UP)
 	teatro.telo.rimanda(&"spillo", _spillo.light_color, RIMBALZO)
-	teatro.telo.rimbalzo.omni_range = 11.0
+	teatro.telo.rimbalzo.omni_range = 12.0
 	teatro.accendi_lampadine(0.0, 0.0, 0.0, 0.15)
 	bersaglio = WaterHitbox.new()
 	bersaglio.name = "BersaglioBoa"
