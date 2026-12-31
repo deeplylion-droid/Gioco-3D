@@ -1399,3 +1399,13 @@ Alla ripartenza, nell'ordine:
 - Mancano: scena (sagome + collaudo), luna della sala, taglio degli script (giro prest8-21), materiali leggeri (materiali-2), film del primo atto (regole-10), rapporti dei due collaudi. Poi unione, CI, candidata con Vulkan, Release.
 - Interfaccia ha finito (36 schermate su 38 identiche alla 0.6.1).
 - Squalo: i filmati del giro squalo-4 convincono (silhouette rossa e viola, fiuto di tre quarti, si volta e se ne va a quattro zampe); in rifinitura il terzo lampo e il suono (squalo-5).
+
+### 31 dicembre, 06:25 UTC — candidata B in prova, trovato l'ambiente mancante della sala
+
+- `lavoro/misto` = 6d73fa46e9. Dopo le 05:15 sono entrate: scena (sagome del teatro sui sedili, feritoia della scala), sala (bordo della piscina di nuovo a colori), regole (film del primo atto), taglio degli script («Nuova partita» 8,6 s contro 8,4 della 0.6.1; titolo 2,5 contro 1,8), materiali leggeri, correzioni del collaudo (paravento e asciugamano della ninna nanna, rubinetto dell'infermeria, righe nere della galleria bassa).
+- **Difetto vecchio della 0.8.2 trovato dal collaudo**: durante il caricamento l'ambiente della sala (cielo, nebbia, tonalità, riflessi) finiva alla camera nascosta che prepara i materiali. Sala, torre, condotte e tunnel restavano senza fino alla prima morte. Corretto (cde841a475) con la prova nuova `test_ambiente_del_mondo.gd`.
+- **Pavimenti bagnati**: lo shader leggeva sempre 24 gocce per punto; ora solo quelle vive (6d73fa46e9), 56 prove verdi. Non è ancora nella candidata B.
+- Candidata A (081aa88dd6, 52908353022): verde tranne test_gommoni_origine (tempi, corretto).
+- **Candidata B** = 7cab2f50d0: CI 52914930378, Vulkan 52914930386, partite alle 06:20.
+- Pagina «Le ultime scelte» creata e mandata all'autore (squalo, Jilly, polvere, infermeria, pozze): nessuna risposta ancora.
+- Mancano: rapporti finali dei due collaudi (con l'ambiente tornato: «Continua» deve vedersi come dopo una morte), giro delle sonde di regole (12a, 12b), poi note, `main`, Release, guida.
