@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdvxtdium82xn"
-path.s3tc="res://.godot/imported/asciugamano_righe.jpg-67c3d3b6ff3eab23386d63cc796f4dd2.s3tc.ctex"
+uid="uid://bruhe4yjnj0rf"
+path.s3tc="res://.godot/imported/medusa_titolo_ruvidezza.jpg-ca00a1b805e75d038bffc2b74fe12866.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/models/dorme/asciugamano_righe.jpg"
-dest_files=["res://.godot/imported/asciugamano_righe.jpg-67c3d3b6ff3eab23386d63cc796f4dd2.s3tc.ctex"]
+source_file="res://assets/menu/medusa_titolo_ruvidezza.jpg"
+dest_files=["res://.godot/imported/medusa_titolo_ruvidezza.jpg-ca00a1b805e75d038bffc2b74fe12866.s3tc.ctex"]
 
 [params]
 
@@ -37,5 +37,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=512
+process/size_limit=0
 detect_3d/compress_to=1

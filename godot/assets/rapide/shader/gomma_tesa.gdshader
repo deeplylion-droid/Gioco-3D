@@ -19,6 +19,8 @@ void fragment() {
 	m = min(m, seg(p, vec2(-0.18, 0.30), vec2(-0.62, 0.02), 0.09, 0.05));
 	float ombra = smoothstep(-0.03, 0.10, m); float luce = mano * (0.35 + 0.65 * exp(-dot(p, p) * 0.9));
 	float s = 0.85 + 0.15 * sin(q.x * 40.0) * sin(q.y * 40.0); float bozzo = dito.z * exp(-pow(distance(q, dito.xy) * 9.0, 2.0));
-	ALBEDO = vec3(0.62, 0.36, 0.045) * s * (1.0 - 0.5 * mano); ROUGHNESS = 0.42; SPECULAR = 0.5;
-	EMISSION = vec3(1.0, 0.16, 0.46) * luce * (0.06 + 0.94 * ombra) * 1.15 * s * (1.0 - 0.7 * bozzo);
+	// (scolorita e sporca come i tubolari: aloni d'acqua che si è asciugata, più scuri verso il bordo)
+	float sp = 0.5 + 0.5 * sin(q.x * 5.3 + 2.0 * sin(q.y * 3.1)) * sin(q.y * 6.1 + 1.7 * sin(q.x * 2.7));
+	ALBEDO = vec3(0.205, 0.135, 0.050) * s * mix(0.38, 1.0, sp) * (1.0 - 0.55 * smoothstep(0.55, 1.08, length(q))) * (1.0 - 0.5 * mano); ROUGHNESS = mix(0.30, 0.62, sp); SPECULAR = 0.5;
+	EMISSION = vec3(1.0, 0.16, 0.46) * luce * (0.05 + 0.95 * ombra) * 0.42 * s * (1.0 - 0.7 * bozzo);
 }

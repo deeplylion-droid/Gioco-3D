@@ -15,7 +15,7 @@ const A_PARTE := {
 	"@AudioStreamPlayer3D": "i ronzii stanno sulle lampade più vicine a chi ascolta",
 	"Rapide/Giro/": "le copie d'ombra, come per il Serpentone",
 	"BambinoDelNo/Cera/Testa": "segue la testa solo quando si vede: la zona lontana è nascosta", "Vetrata/LuceNeon": "aggiornate solo quando la stanza si vede",
-	"Player/HUD/": "gli aiuti compaiono dopo qualche secondo fermi", "persist /root/Game/Interfaccia": "li conta", "Monitor/Telecamera/": "«REC» lampeggia",
+	"Player/HUD/": "la riga dei comandi se ne va da sola", "Monitor/Telecamera/": "«REC» lampeggia",
 	"Punto_fiume_teste": "a pezzi è in mezzo ai sei pupazzi; intera si calcolava prima che fossero al loro posto, 2 m più in là",
 	"persist /root/Regista": "orologio", "persist /root/Lei": "orologio",
 	"persist Interni/PorteMare": "conta i respiri col tempo", "porta_cabina_": "si muovono col respiro della nave",

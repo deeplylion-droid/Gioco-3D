@@ -49,9 +49,14 @@ var tubo: TuboRapide
 var nastro: NastroRapide
 ## Quanto dura la vacanza prima che lei arrivi, per chi se la prende (s), e quanto sono accese le lucine intanto.
 const VACANZA := 40.0
-const LUCINE_DI_GIORNO := 0.30
+const LUCINE_DI_GIORNO := 0.45
+## Il faro caduto prova a ripartire: la prima volta quando dalla terrazza ci si volta a guardare (o dopo [constant PRIMA_PROVA] s), poi ogni tanto.
+const PRIMA_PROVA := 7.0
+const OGNI_PROVA := Vector2(25.0, 40.0)
 var _t_vacanza := 0.0
-var _grado: StringName = &""
+var _viola: CollisionShape3D
+var _t_prova := 0.0
+var _prove := 0
 var _in_acqua := 0.0
 var _disturba := false
 var _specchio_ora: AcquaDiLei
@@ -63,18 +68,17 @@ func _ready() -> void:
 	guscio.name = "Guscio"
 	guscio.zona = self
 	add_child(guscio)
-	add_child(LuciRapide.zona())
 	await respiro()
-	RegiaLuce.imposta_stato(&"rapide", &"viva", 0.0)
 	# (la ZonaNave la mette atmosfera, zone_capitolo.gd) il Regista sa dove si è (notte e giro sono un copione: non mette niente)
 	var volume := AABB(Vector3(0.4, -7.0, -11.6), Vector3(46.0, 17.0, 44.5))
 	add_child(ZonaRegista.crea(&"rapide", volume.get_center(), volume.size))
+	_nebbia(volume)
 	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, guscio._foglio, _acque]:
 		await f.call()
 		await respiro()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	for f: Callable in [guscio._torce, guscio.lucine, guscio._giungla, _specchi]:
+	for f: Callable in [guscio._torce, guscio.lucine, guscio._giungla, guscio._lampade, _specchi]:
 		await f.call()
 		await respiro()
 	sole = SoleFinto.new()
@@ -116,6 +120,7 @@ func _ready() -> void:
 	_ripartenze()
 	await respiro()
 	guscio.accendi_lucine(LUCINE_DI_GIORNO)
+	guscio.rosse(1.0)
 	# le orme piccole, bagnate, nella gola d'ingresso: vanno dove vai tu (racconto)
 	# (asciugandosi hanno lasciato il sale, come sul terzo scoglio: scure e bagnate, su questa roccia, non si leggevano)
 	for d: Decal in Contrassegni.orme(self, Vector3(1.3, 0.0, 0.25), Vector3(2.35, 0.0, 2.2), true):
@@ -193,8 +198,9 @@ func load_state(d: Dictionary) -> void:
 		agnellino.fase = AgnellinoRapide.Fase.ANDATO
 		agnellino.bambino.visible = false
 	if bool(d.get("giro", false)):
-		sole.metti(1.3, 0.55)
-		sole.forza = 0.35
+		sole.metti(SoleFinto.SU_DI_NUOVO, 1.0)
+		fa_notte()
+		guscio.vulcano_da_vicino(false)
 		giro.gia_fatto()
 	else:
 		sole.metti(float(d.get("sole", 5.0)))
@@ -339,6 +345,8 @@ func _physics_process(delta: float) -> void:
 		giro.comincia()
 	if giro.fase != GiroRapide.Fase.NIENTE:
 		_disturbo(giro.fase != GiroRapide.Fase.FATTO)
+		if giro.fase == GiroRapide.Fase.FATTO:
+			_prova_del_sole(delta)
 		return
 	# prima la vacanza: finché si sta all'ingresso e sulla pedana, per quaranta secondi non c'è nessuno. Uccelli, lucine, il sole. Poi la
 	# regola prima del rischio: la mano sullo scoglio, vista da qui. Chi scende prima sugli scogli la vede subito.
@@ -499,7 +507,80 @@ func chiama_a(p: Vector3) -> void:
 		a.chiama()
 
 
-## L'ultimo tratto del giro: le fiamme si rialzano, l'acqua cade da ogni parte. Poi si spegne tutto di nuovo.
+## Caduto il sole: da qui la nebbia viola sale dall'acqua, come nella sala. L'ambiente è quello di sempre: il nero lo fanno le lampade spente.
+func fa_notte() -> void:
+	if _viola:
+		_viola.set_deferred(&"disabled", false)
+	guscio.vulcano_da_vicino(true)
+
+
+func _nebbia(volume: AABB) -> void:
+	var z := ZonaNebbiaViola.new()
+	z.name = "NebbiaViola"
+	z.quota = global_position.y - 2.6
+	z.aria = 0.35
+	z.alone = 0.35
+	_viola = CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = volume.size
+	_viola.shape = b
+	_viola.position = volume.get_center()
+	_viola.disabled = true
+	z.add_child(_viola)
+	add_child(z)
+
+
+## Dalla terrazza in poi: ogni tanto il faro caduto prova a ripartire. Un secondo di rosso, e si vede chi c'è: nel disco chi lo tira su, i
+## fenicotteri voltati di qua, e lei in piedi nella laguna, ogni volta un po' più vicina. Poi di nuovo nero.
+func _prova_del_sole(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	_t_prova += delta
+	if _prove == 0:
+		if sole.quota < SoleFinto.SU_DI_NUOVO - 0.3 or not (lampi.guarda_il_sole() and _t_prova > 2.0 or _t_prova > PRIMA_PROVA):
+			return
+	elif _t_prova < 0.0:
+		return
+	_t_prova = -randf_range(OGNI_PROVA.x, OGNI_PROVA.y)
+	_prove += 1
+	sole.prova(randf_range(1.0, 1.5))
+	_lei_si_vede(_prove)
+
+
+## Dove sta lei a ogni colpo di luce (R, sul pelo della laguna): sempre voltata verso la terrazza, e ogni volta più vicina. Dopo l'ultimo non
+## c'è più: resta solo il rosa sotto l'acqua, proprio qui sotto.
+const LEI_GUARDA := [Vector3(26.4, -1.15, -3.0), Vector3(20.4, -0.95, -3.4), Vector3(15.4, -0.95, -2.6)]
+
+
+## Lei in piedi nell'acqua fino al petto, per il tempo del colpo di luce: la si vede solo in quel rosso. Poi il rosa va al posto dopo.
+func _lei_si_vede(quale: int) -> void:
+	if quale > LEI_GUARDA.size():
+		return
+	var dove: Vector3 = LEI_GUARDA[quale - 1]
+	var o := global_position
+	var verso := Vector3(4.2, 0, -9.2) - Vector3(dove.x, 0, dove.z)
+	lei.solo_mano(false)
+	for l: StringName in [&"R", &"L"]:
+		lei.braccia.peso[l] = 0.0
+	lei.anima(&"fluttua")
+	lei.modello.segui_con_la_testa(1.0, 0.0)
+	lei.mostra(true)
+	lei.petto_in(o + dove + Vector3.UP * 0.05, Basis.looking_at(-verso.normalized(), Vector3.UP))
+	lei.luce.light_color = ColoriLuce.LEI
+	lei.luce.global_position = o + dove + Vector3.UP * 0.86
+	lei.luce.light_energy = 0.35
+	luce_di_scena(dove + Vector3.DOWN * 0.4, 0.7, 0.4)
+	var poi: Vector3 = LEI_GUARDA[mini(quale, LEI_GUARDA.size() - 1)]
+	get_tree().create_timer(2.8 if bool(Grafica.valore("riduci_lampi")) else 1.6, false).timeout.connect(func() -> void:
+		if not is_instance_valid(self) or not is_inside_tree():
+			return
+		lei.mostra(false)
+		var tw := create_tween()
+		tw.tween_method(func(k: float) -> void:
+			luce_di_scena(dove.lerp(poi, k) + Vector3.DOWN * (0.4 + 0.5 * sin(k * PI)), 0.7, 0.0), 0.0, 1.0, 9.0).set_trans(Tween.TRANS_SINE))
+
+
+## L'ultimo tratto del giro: le torce vive e le lucine si riaccendono per un momento. Poi si spegne tutto di nuovo.
 func festa(accesa: bool) -> void:
 	var tw := create_tween()
 	tw.tween_method(func(k: float) -> void:
@@ -509,30 +590,15 @@ func festa(accesa: bool) -> void:
 		guscio.accendi_lucine(k), 0.0 if accesa else 1.0, 1.0 if accesa else 0.0, 0.5 if accesa else 2.0)
 
 
-## In cima: le rapide sono piene, rosa da sotto; e dietro la tela, uno scatto alla volta, qualcuno tira su il sole.
+## In cima: le rapide sono piene, rosa da sotto; e dietro la tela, uno scatto alla volta, qualcuno tira su il sole, spento.
 func dopo_il_giro() -> void:
-	sole.torna_su()
+	guscio.vulcano_da_vicino(false)
+	sole.torna_su(ceili((SoleFinto.SU_DI_NUOVO - sole.quota) / 0.75), 1.6)
 	# lei è tornata nella laguna: il rosa da sotto, e i cinque fenicotteri del colore giusto
-	luce_di_scena(Vector3(20.5, -1.5, -2.6), 0.9, 0.0)
+	luce_di_scena(LEI_GUARDA[0] + Vector3.DOWN * 0.4, 0.7, 0.0)
 	fenicotteri.tutti_rosa = true
-
-
-# --- Il colore del tramonto ------------------------------------------------------------------------------------------
-
-## L'AgX spegne gli arancioni: li rimette il grado «tramonto» della LUT viva (gradi.json), finché la camera è qui.
-func _process(_delta: float) -> void:
-	if sole == null:
-		return
-	var dentro := RegiaLuce.zona == &"rapide"
-	var quale: StringName = (&"rapide_notte" if sole.notte > 0.5 else &"tramonto") if dentro else &""
-	if quale != _grado:
-		_grado = quale
-		LutViva.grado(quale, 1.2)
 
 
 func _exit_tree() -> void:
 	Regista.copione(&"rapide_notte", false)
 	_disturbo(false)
-	RegiaLuce.imposta_stato(&"rapide", &"")
-	if _grado != &"":
-		LutViva.grado(&"")

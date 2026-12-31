@@ -1,8 +1,4 @@
 [[test]]
-nome = "test_tubicino: Il pelo che s'inclina verso di lei (build di stupore, interfaccia 3): con la sua acqua nella tanica il liquido"
-file = "test_tubicino.gd"
-
-[[test]]
 nome = "test_camera_stagna: Il passaggio in cui l'acqua che cala è la barra di caricamento, con un disco da 1, 8 e 30 s"
 file = "test_camera_stagna.gd"
 
