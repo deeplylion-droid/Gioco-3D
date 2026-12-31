@@ -8,6 +8,11 @@ extends Node
 signal captured(cubemap: Cubemap)
 
 var face_size := 128
+## (solo per questa prova)
+static var spia := Callable()
+static var prova_nebbia := true
+static var prova_attesa := 2
+static var prova_sfondo := true
 
 # Orientamenti delle sei facce nell'ordine dei layer delle cubemap (+X, -X, +Y, -Y, +Z, -Z).
 # Ogni base e' (destra, su, indietro) della camera che guarda lungo la direzione della faccia;
@@ -53,6 +58,11 @@ func capture(body: Node3D) -> void:
 	env.ssao_enabled = false
 	env.ssil_enabled = false
 	env.adjustment_enabled = false
+	if not prova_nebbia:
+		env.volumetric_fog_enabled = false
+	if not prova_sfondo:
+		env.background_mode = Environment.BG_COLOR
+		env.background_color = Color.BLACK
 	cam.environment = env
 	var origin: Vector3 = body.global_position
 	origin.y = body.level + body.env_capture_height
@@ -62,9 +72,11 @@ func capture(body: Node3D) -> void:
 		var up: Vector3 = -f[1]
 		cam.global_transform = Transform3D(Basis.looking_at(fwd, up), origin)
 		vp.render_target_update_mode = SubViewport.UPDATE_ONCE
-		await RenderingServer.frame_post_draw
-		await RenderingServer.frame_post_draw
+		for i in prova_attesa:
+			await RenderingServer.frame_post_draw
 		var img := vp.get_texture().get_image()
+		if spia.is_valid():
+			spia.call(body, images.size(), img)
 		img.flip_x()
 		img.generate_mipmaps()
 		images.append(img)
