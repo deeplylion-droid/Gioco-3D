@@ -30,8 +30,9 @@ var _t := 0.0
 var _corda: MeshInstance3D
 var _matassa: MeshInstance3D
 var _arrotolata := true
-## Quanto pende dall'anello la corda slegata (m).
-const CORDA_PENDE := 0.75
+## Quanto pende dall'anello la corda slegata, piegata in due coi capi all'anello (m).
+const CORDA_PENDE := 0.45
+var _fuori := Vector3.BACK      # (dal muro verso l'acqua, all'anello)
 var _maniglia := Vector3.ZERO
 var _tubo: MeshInstance3D
 var _pende := 0.0
@@ -248,6 +249,7 @@ func _disegna() -> void:
 	_matassa.mesh = tm2
 	_matassa.material_override = mc
 	var fuori := Vector3(anello.x if indice in [2, 3] else 0.0, 0.0, anello.z).normalized() * (1.0 if indice in [2, 3] else -1.0)
+	_fuori = fuori
 	_matassa.transform = Transform3D(Basis(fuori.cross(Vector3.UP), fuori, Vector3.UP), anello + fuori * 0.0275)
 	add_child(_matassa)
 
@@ -293,15 +295,15 @@ func _guardata() -> bool:
 	return cam != null and cam.global_position.distance_to(p) < 22.0 and cam.is_position_in_frustum(p)
 
 
-## La corda: dalla maniglia più vicina all'anello, quando è all'ormeggio. Appena slegata pende nell'acqua dall'anello; arrotolata la si
-## ritrova quando non la si stava guardando (prima la matassa compariva davanti agli occhi, collaudo del 31 dicembre).
+## La corda: dalla maniglia più vicina all'anello, quando è all'ormeggio. Appena slegata pende dall'anello piegata in due, davanti alla
+## piastra; arrotolata la si ritrova quando non la si stava guardando (prima la matassa compariva davanti agli occhi, collaudo del 31 dicembre).
 func _aggiorna_corda() -> void:
 	if scoppiato:
 		return
 	var im := _corda.mesh as ImmediateMesh
 	im.clear_surfaces()
 	var da := anello
-	var a := anello + Vector3.DOWN * CORDA_PENDE
+	var a := anello
 	var vicino := ormeggiato and Vector2(_q.x - dove.x, _q.z - dove.z).length() < 0.4
 	if vicino:
 		_arrotolata = false
@@ -320,13 +322,17 @@ func _aggiorna_corda() -> void:
 			if q.distance_to(anello) < meglio:
 				meglio = q.distance_to(anello)
 				a = q
-	var n := 8
+	var n := 8 if vicino else 18
 	var r := 0.016
+	var punto := func(f: float) -> Vector3:
+		if vicino:
+			return da.lerp(a, f) + Vector3.DOWN * 0.10 * 4.0 * f * (1.0 - f)
+		var giu := sin(PI * f)
+		return anello + _fuori * (r + 0.001) + _fuori.cross(Vector3.UP) * -cos(PI * f) * (0.02 + 0.12 * giu) + Vector3.DOWN * CORDA_PENDE * pow(giu, 0.8)
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	var prima := da
+	var prima: Vector3 = punto.call(0.0)
 	for i in range(1, n + 1):
-		var f := float(i) / n
-		var q := da.lerp(a, f) + Vector3.DOWN * (0.10 * 4.0 * f * (1.0 - f) if vicino else 0.0)
+		var q: Vector3 = punto.call(float(i) / n)
 		var dir := (q - prima).normalized()
 		var u := dir.cross(Vector3.UP if absf(dir.y) < 0.9 else Vector3.RIGHT).normalized() * r
 		var v := dir.cross(u).normalized() * r

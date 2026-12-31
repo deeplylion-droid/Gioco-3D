@@ -3,8 +3,8 @@ extends Node
 ## La foto ricordo (torre_inseguimento.md, sezione 4). Alla fine dell'anello una macchina ti ha fotografato: il flash in
 ## faccia era quello. In fondo al bacino un baracchino la stampa: sei tu, in quel secondo della tua partita, la testa dove
 ## guardavi davvero, la lancia nello zaino. Sei sotto un impermeabile col cappuccio calato: braccia e mani non si vedono
-## (l'autore, 31 dicembre: «senza mani»), e dentro il cappuccio è buio. E lei è lì, con la guancia contro la tua tempia e una mano
-## sulla tua spalla. In posa.
+## e dentro il cappuccio è buio. E lei è lì, con la guancia contro la tua tempia. In posa. Nella foto non ci sono mani, né tue né sue
+## (l'autore, 31 dicembre: «Rifalla senza mani», quelle di lei entravano nella parete).
 ## La foto è un fotogramma vero: un mondo a parte con sei metri di tubo, l'impermeabile, lei e un faro.
 
 signal scattata(immagine: Image)
@@ -111,14 +111,15 @@ func _monta() -> void:
 	var perno := Node3D.new()
 	_sv.add_child(perno)
 	perno.position = Vector3(0, 0, -3.0)
-	perno.rotation.z = -clampf(float(dati["parete"]), -0.7, 0.7) * 0.6
+	# (dall'altra parte non più di tanto: l'impermeabile scoprirebbe il collo di lei fin dove entra nella parete)
+	perno.rotation.z = -clampf(float(dati["parete"]), -0.25, 0.7) * 0.6
 	var corpo := (load(CORPO) as PackedScene).instantiate() as Node3D
 	perno.add_child(corpo)
 	corpo.position.y = -BinarioTubo.RAGGIO
 	vesti(corpo)
 	_posa_corpo(corpo)
 	_attrezzi(corpo)
-	# lei: la guancia contro la tua tempia, una mano sulla tua spalla. Guarda l'obiettivo
+	# lei: la guancia contro la tua tempia. Guarda l'obiettivo
 	_lei = MedusaAffacciata.new()
 	_lei.model = LeiOblo.MODELLO
 	_lei.bell_material = LeiOblo.CAMPANA
@@ -138,6 +139,9 @@ func _monta() -> void:
 		_lei._occhio.active = false
 	for g: MeshInstance3D in _lei.find_children("*", "MeshInstance3D", true, false):
 		g.extra_cull_margin = 6.0
+		# (niente mani, e niente tentacoli: di quelli si vedeva solo un pezzo tagliato dalla parete)
+		if g.name in [&"Medusa_Mani", &"Medusa_Tentacoli"]:
+			g.visible = false
 	var cam := Camera3D.new()
 	cam.fov = CAMPO
 	_sv.add_child(cam)
@@ -230,9 +234,7 @@ func _attrezzi(corpo: Node3D) -> void:
 
 func _posa_lei(st: StrozzaTubo, corpo: Node3D, cam: Camera3D) -> void:
 	var viso := corpo.find_child("Tempia", true, false) as Node3D
-	var spalla := corpo.find_child("Spalla", true, false) as Node3D
 	var tempia := viso.global_position if viso else Vector3(-0.1, -0.05, -3.0)
-	var sp := spalla.global_position if spalla else Vector3(0.18, -0.25, -3.0)
 	st.modo = StrozzaTubo.Modo.APERTE
 	st.tempo = float(dati["seme"])
 	var z := (cam.global_position - tempia)
@@ -246,13 +248,17 @@ func _posa_lei(st: StrozzaTubo, corpo: Node3D, cam: Camera3D) -> void:
 	st.foto = 1.0
 	st.apertura = 0.0
 	st.guida = 1.0
-	# la destra (.R sta a -x di lei) saluta l'obiettivo; la sinistra (.L, +x) ti passa dietro e si posa sulla spalla, con le dita sul petto
-	st.guida_polso = [sp + Vector3(0.03, 0.09, -0.12), centro + Vector3(0, -0.40, 0) - b.x * 0.22 + z * 0.25]
-	st.guida_dir = [Vector3(-0.05, -0.45, 0.85).normalized(), (z * 0.4 + Vector3.UP * 0.9).normalized()]
-	st.guida_dorso = [Vector3(0.0, 0.85, 0.5).normalized(), -z]
-	st.guida_dita = [0.55, 0.12]
+	# le braccia giù e indietro, lungo il corpo: nella foto non ci sono mani, nemmeno le sue (l'autore, 31 dicembre: entravano nella parete)
+	st.guida_polso = [centro + b.x * 0.20 - Vector3.UP * 1.05 - z * 0.45, centro - b.x * 0.20 - Vector3.UP * 1.05 - z * 0.45]
+	st.guida_dir = [(-Vector3.UP * 0.8 - z * 0.6).normalized(), (-Vector3.UP * 0.8 - z * 0.6).normalized()]
+	st.guida_dorso = [-z, -z]
+	st.guida_dita = [0.2, 0.2]
 	st.bersaglio = cam.global_position
 	_lei.global_position = centro
+	# il collo entra nella parete (dritta nel tubo non ci sta): davanti le scendono le sue ciocche
+	var ciocche := CioccheFoto.crea()
+	_sv.add_child(ciocche)
+	ciocche.global_transform = Transform3D(b, centro)
 	var vivo: Object = CorpoLei.di(_lei)
 	if vivo:
 		vivo.call(&"stato", &"tenera", 0.0)
