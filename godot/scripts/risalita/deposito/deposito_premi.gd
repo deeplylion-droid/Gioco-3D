@@ -151,19 +151,19 @@ func _costruisci() -> void:
 
 ## I pezzi grandi (muri, soffitto, fondo, travi, scaffali) hanno le texture delle stanze di prima con un'acqua sola che ci cola: la pelle della
 ## nave (Superfici) legge fino a diciannove texture per punto, e qui riempirebbe lo schermo. I ferri piccoli se la tengono. Tre texture per
-## tutti, con le tinte che tengono il colore medio di prima.
+## tutti, con le tinte che tengono il colore medio di prima. (Il nome dice la materia ai passi e al getto: Materie.)
 static func pelle(ricetta: String) -> Material:
 	match ricetta:
 		"lamiere_rivettate":
 			return PezziShow.bagnato("dep_lamiere", LAMIERE, Color(0.95, 0.99, 0.99), 2.0, 0.2, 0.85, 0.8)
 		"vernice_gialla":
-			return PezziShow.bagnato("dep_gialla", LAMIERE, Color(1.24, 1.12, 0.50), 1.3, 0.2, 0.85, 0.7)
+			return PezziShow.bagnato("dep_lamiere_gialle", LAMIERE, Color(1.24, 1.12, 0.50), 1.3, 0.2, 0.85, 0.7)
 		"tubo":
-			return PezziShow.bagnato("dep_travi", LAMIERE, Color(1.05, 1.13, 1.10), 1.0, 0.0, 0.85, 0.5)
+			return PezziShow.bagnato("dep_travi_ferro", LAMIERE, Color(1.05, 1.13, 1.10), 1.0, 0.0, 0.85, 0.5)
 		"cemento":
 			return PezziShow.bagnato("dep_cemento", CEMENTO, Color(1.21, 1.19, 1.19), 2.0, 0.3, 0.95, 0.6)
 		"cemento_bagnato":
-			return PezziShow.bagnato("dep_fondo", CEMENTO, Color(1.02, 1.0, 1.02), 2.5, 0.85, 0.7)
+			return PezziShow.bagnato("dep_fondo_cemento", CEMENTO, Color(1.02, 1.0, 1.02), 2.5, 0.85, 0.7)
 		"legno_panca":
 			return PezziShow.bagnato("dep_legno", LEGNO, Color(1.2, 1.1, 0.98), 1.2, 0.0, 0.9, 0.4)
 	return Superfici.materiale(ricetta, ZONA)
