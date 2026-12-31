@@ -423,7 +423,7 @@ func _scatole() -> void:
 	var x0 := -41.6
 	var y := F + 0.52
 	var z := DepositoPremi.Z1 - 0.16
-	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
+	var legno := DepositoPremi.pelle("legno_panca")
 	var corpo := StaticBody3D.new()
 	corpo.name = "ScaffaleScatole"
 	add_child(corpo)

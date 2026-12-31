@@ -172,7 +172,7 @@ func _scatta(nome: String, v: Array) -> void:
 
 
 ## Un pezzo per volta si spegne, si disegna un fotogramma a vuoto e se ne misurano due.
-const PEZZI := ["tutto", "specchio", "acqua e specchio", "telo", "fasci", "muri", "luci", "nebbia volumetrica", "SSR SSAO SSIL"]
+const PEZZI := ["tutto", "specchio", "acqua e specchio", "telo", "fasci", "muri", "superfici", "bagnato", "luci", "nebbia volumetrica", "SSR SSAO SSIL"]
 
 
 func _costo(nome: String) -> void:
@@ -205,6 +205,13 @@ func _senza(pezzo: String) -> Array:
 		"muri":
 			for n: String in ["Struttura*", "Sala_*", "Palco_*", "Passerella_*", "Platea_*", "Camerino_parato", "Corridoio_parato"]:
 				nascosti.append_array(zona.find_children(n, "MeshInstance3D", true, false))
+		"superfici", "bagnato":      # (il pezzo resta, col materiale più semplice che c'è: si misura lo shader)
+			var piatto := StandardMaterial3D.new()
+			piatto.albedo_color = Color(0.2, 0.2, 0.2)
+			for g: GeometryInstance3D in zona.find_children("*", "GeometryInstance3D", true, false):
+				var m := g.material_override as ShaderMaterial
+				if m and m.shader and m.shader.resource_path.contains("addons/superfici/" if pezzo == "superfici" else "scena/bagnato"):
+					via.append([g, &"material_override", piatto])
 		"nebbia volumetrica", "SSR SSAO SSIL":
 			var amb := p.camera.environment
 			if amb == null:

@@ -69,7 +69,7 @@ func _metti_parete() -> void:
 	parete.aperto.connect(func(da_solo: bool) -> void:
 		if da_solo:
 			_andato_da_solo())
-	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
+	var legno := DepositoPremi.pelle("legno_panca")
 	var w: float = parete.casella.x
 	var x0 := DepositoPremi.MURO_E
 	var fondo := 0.50

@@ -150,9 +150,10 @@ static func bagnato(nome: String, base: String, tinta: Color, metri: float, acqu
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
 	m.shader = preload("res://shaders/scena/bagnato.gdshader")
-	# (i nomi delle texture di prima: interni, sala, vasche. La ruvidità sta sempre nel verde)
-	for q: Array in [[&"colore", ["_col.jpg", "_albedo.jpg"]], [&"rilievo", ["_nrm.jpg", "_normal.jpg"]],
-			[&"ruvido", ["_met-%s_rgh.jpg" % base.get_file(), "_rgh.jpg", "_orm.jpg", "_orh.jpg"]]]:
+	# (i nomi delle texture di prima: interni, tecnici, sala, vasche. La ruvidità sta sempre nel verde)
+	var f := base.get_file()
+	for q: Array in [[&"colore", ["_col.jpg", "_albedo.jpg", "_Color.jpg"]], [&"rilievo", ["_nrm.jpg", "_normal.jpg", "_NormalGL.jpg"]],
+			[&"ruvido", ["_met-%s_rgh.jpg" % f, "_rgh.jpg", "_orm.jpg", "_orh.jpg", "_Metalness-%s_Roughness.jpg" % f]]]:
 		for fine: String in q[1]:
 			if ResourceLoader.exists(base + fine):
 				m.set_shader_parameter(q[0], load(base + fine))
