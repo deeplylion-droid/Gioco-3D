@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+interni | | ci | test_interni squalo_corridoio texture_comuni
+v1 | | video_risveglio.gd | {} da=0 a=3.7
+v2 | | video_risveglio.gd | {} da=3.7 a=7.6
+v3 | | video_risveglio.gd | {} da=7.6 a=11.0
+v4 | | video_risveglio.gd | {} da=11.0 a=14.2
+v5 | | video_risveglio.gd | {} da=14.2 a=17.4
