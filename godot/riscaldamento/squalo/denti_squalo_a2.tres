@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/denti_squalo_a2.gdshader" id="1_06b6b"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_06b6b")
+shader_parameter/avanti = null
+shader_parameter/da_dietro = null
+shader_parameter/base_gengiva = null
+shader_parameter/avorio = null
+shader_parameter/punta = null

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/occhio_squalo.gdshader" id="1_0086f"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_0086f")
+shader_parameter/colore = null
+shader_parameter/rugosa = null
+shader_parameter/luccica = null
+shader_parameter/tinta = null
+shader_parameter/da = null

@@ -15,6 +15,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(cartella)
 	seed(1)
 	Game.pause_on_focus_loss = false
+	AudioLoop.forza_riproduzione(true)      # (senza un'uscita vera i suoni si contano soltanto)
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 600:
 		await get_tree().process_frame
@@ -23,8 +24,6 @@ func _run() -> void:
 	for i in 60:
 		await get_tree().process_frame
 	Engine.max_fps = 60
-	for i in AudioServer.bus_count:
-		print("bus %s: %.1f dB%s" % [AudioServer.get_bus_name(i), AudioServer.get_bus_volume_db(i), " MUTO" if AudioServer.is_bus_mute(i) else ""])
 	var registra := AudioEffectRecord.new()
 	registra.format = AudioStreamWAV.FORMAT_16_BITS
 	AudioServer.add_bus_effect(0, registra)
@@ -34,7 +33,7 @@ func _run() -> void:
 	var a := get_node(^"/root/Audio")
 	var punti: Array = []
 	var t0 := Time.get_ticks_usec()
-	a.connect(&"suono_partito", func(nome: StringName, dove: Variant) -> void: suoni.append([float(s.get(&"_t")), String(nome), str(dove), (Time.get_ticks_usec() - t0) / 1e6]))
+	var contati: Dictionary = (a.get(&"conteggio") as Dictionary).duplicate()
 	registra.set_recording_active(true)
 	t0 = Time.get_ticks_usec()
 	level.call(&"fai_risveglio", GameState.player, true)
@@ -42,7 +41,13 @@ func _run() -> void:
 	s.finito.connect(func() -> void: fatto[0] = true)
 	while not fatto[0]:
 		await get_tree().process_frame
-		punti.append([float(s.get(&"_t")), (Time.get_ticks_usec() - t0) / 1e6])
+		var ora := (Time.get_ticks_usec() - t0) / 1e6
+		punti.append([float(s.get(&"_t")), ora])
+		var conta: Dictionary = a.get(&"conteggio")
+		for nome in conta:
+			if int(conta[nome]) > int(contati.get(nome, 0)):
+				suoni.append([String(nome), float(s.get(&"_t")), ora])
+				contati[nome] = conta[nome]
 	for i in 60:
 		await get_tree().process_frame
 	var durata := (Time.get_ticks_usec() - t0) / 1e6

@@ -92,6 +92,10 @@ func _run() -> void:
 	dietro.light_color = Color(0.72, 0.62, 1.0)
 	dietro.light_energy = 1.5
 	dietro.light_specular = 0.45
+	dietro.shadow_enabled = true      # (se no accende le pieghe strette, dietro il ginocchio)
+	dietro.shadow_blur = 1.4
+	dietro.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	dietro.directional_shadow_max_distance = 12.0
 	mondo.add_child(dietro)
 	var cam := Camera3D.new()
 	cam.near = 0.05

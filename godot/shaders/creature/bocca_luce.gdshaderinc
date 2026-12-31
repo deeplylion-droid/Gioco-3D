@@ -1,6 +1,6 @@
 // La luce sul mostro-squalo nuovo (mostro_squalo_A2). La controluce viola della scena sta dietro di lui e non fa ombra: con la luce di serie passava
 // attraverso la testa e accendeva di bianco l'orlo della gengiva, la lingua e il bordo del labbro. Qui, dove c'è altra carne dietro, passa solo la luce che
-// arriva da dove la bocca si apre. Il resto è la luce di Godot (Burley e GGX), rifatta uguale perché light() la sostituisce.
+// arriva da dove la bocca si apre, anche di taglio. Il resto è la luce di Godot (Burley e GGX), rifatta uguale perché light() la sostituisce.
 
 /// Dove si apre la bocca, nel mondo (lo dice risveglio_squalo.gd a ogni fotogramma); zero: le luci passano tutte.
 uniform vec3 avanti = vec3(0.0);
@@ -12,7 +12,7 @@ varying flat vec3 avanti_vista;
 varying float coperto;
 
 void light() {
-	float davanti = dot(avanti_vista, avanti_vista) < 0.1 ? 1.0 : mix(da_dietro, 1.0, smoothstep(-0.10, 0.45, dot(LIGHT, avanti_vista)));
+	float davanti = dot(avanti_vista, avanti_vista) < 0.1 ? 1.0 : mix(da_dietro, 1.0, smoothstep(-0.60, -0.05, dot(LIGHT, avanti_vista)));
 	float nl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
 	float nv = max(dot(NORMAL, VIEW), 0.0001);
 	vec3 h = normalize(VIEW + LIGHT);
