@@ -36,7 +36,7 @@ func _scrivi(nome: String) -> void:
 		check(false, "%s: c'è una camera" % nome)
 		return
 	var mondo := cam.get_world_3d().environment
-	print("ARIA %s in %s" % [nome, cam.global_position.snappedf(0.1)])
+	print("ARIA %s in %s; albero in pausa %s, sala ancora in costruzione %s" % [nome, cam.global_position.snappedf(0.1), get_tree().paused, CodaSala.attiva])
 	print("   della camera: ", _dice(cam.environment))
 	print("   del mondo:    ", _dice(mondo))
 	print("   occhio della camera: ", _occhio(cam.attributes), "; del mondo: ", _occhio(cam.get_world_3d().camera_attributes))
