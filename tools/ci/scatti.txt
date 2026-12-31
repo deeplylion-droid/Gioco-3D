@@ -1,2 +1,10 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52953349649
+sala-a || luce/bilancio.gd | {} zona=sala da_sola=1 viste="-3.6,1.7,14.4,-1.0,1.0,12.2;8.3,1.7,2.0,7.2,0.0,-5.0;3.0,1.7,7.2,0.0,0.0,5.0" varianti=com,r_schermo,r_sonde,r_asciutto disegni=6 attesa=30
+sala-b || luce/bilancio.gd | {} zona=sala da_sola=1 viste="-8.0,1.7,4.0,-9.5,0.0,-1.0;-12.0,1.7,-12.6,-12.5,1.0,-16.5;0.0,1.7,-14.6,0.5,0.0,-11.5" varianti=com,r_schermo,r_sonde,r_asciutto disegni=6 attesa=30
+buia-a || luce/bilancio.gd | {} zona=buia da_sola=1 viste="-3.6,1.7,14.4,-1.0,1.0,12.2;8.3,1.7,2.0,7.2,0.0,-5.0;3.0,1.7,7.2,0.0,0.0,5.0" varianti=com,r_schermo,r_sonde,r_asciutto disegni=6 attesa=30
+buia-b || luce/bilancio.gd | {} zona=buia da_sola=1 viste="-8.0,1.7,4.0,-9.5,0.0,-1.0;-12.0,1.7,-12.6,-12.5,1.0,-16.5;0.0,1.7,-14.6,0.5,0.0,-11.5" varianti=com,r_schermo,r_sonde,r_asciutto disegni=6 attesa=30
+interni || luce/bilancio.gd | {} zona=interni da_sola=1 varianti=com,r_schermo,r_asciutto disegni=6 attesa=30 scala=0.75
+fiume || luce/bilancio.gd | {} zona=fiume varianti=com,r_asciutto disegni=6 attesa=30 scala=0.75
+torre || luce/bilancio.gd | {} zona=torre varianti=com,r_asciutto disegni=6 attesa=30 scala=0.75
+tunnel || luce/bilancio.gd | {} zona=tunnel varianti=com,r_asciutto disegni=6 attesa=30 scala=0.75
+tecnici || luce/bilancio.gd | {} zona=tecnici varianti=com,r_asciutto disegni=6 attesa=30 scala=0.75
