@@ -1,0 +1,47 @@
+[
+ {
+  "nome": "I campioni delle squadre compilano, una cartella per volta (Vulkan software)",
+  "id": "508558c1c2",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 281.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Superfici: strati interi e neutri, ricette, zone, piani, spigoli",
+  "id": "118f10fff0",
+  "da": "godot/tests/squadre/materiali/test_superfici.gd",
+  "secondi": 1.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Una texture sola per tutti i modelli che usano la stessa immagine",
+  "id": "4cbf12f153",
+  "da": "godot/tests/squadre/materiali/test_texture_comuni.gd",
+  "secondi": 1.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/sala/test_shader_senza_salti.gd",
+  "id": "0bd010c5eb",
+  "da": "godot/tests/squadre/sala/test_shader_senza_salti.gd",
+  "secondi": 1.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Mai uno scatto: ogni shader che il codice usa a gioco avviato è nel riscaldamento o nella sua zona",
+  "id": "fef81d733d",
+  "da": "godot/tests/squadre/tecnica/test_mai_uno_scatto.gd",
+  "secondi": 12.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

@@ -1,0 +1,2 @@
+campioni: esce 0 in 298 s
+   TEST: 5 verdi, 0 rossi, 5.0 minuti
