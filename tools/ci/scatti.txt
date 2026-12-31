@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52850488616
+script || script | check_scripts.gd
+brevi || ci | test_qualita_automatica test_punti_qualita test_risoluzione_dinamica test_riscaldamento_gruppi test_oblo_lei test_oblo_torre test_bambini_sfuggita test_primo_ingresso test_ripartenza_identica test_spot_si_vede test_nave test_ombre_a_riposo
+corridoio | MISURA=scatti_luce.gd MISURA_OMBRE_FERME=1 | misura_costo.gd | zona=interni cartella={} viste=11.500,1.6,39.550,91.409,-1.643;-2.900,1.6,37.650,3.270,-2.939 stati=viva disegni=30
+sala | MISURA=scatti_sala.gd MISURA_NAVE=1 | misura_costo.gd | {} sala a_ingresso,c_piscina_spiaggia alto_smaa 30
+attesa || misura_attesa.gd | {} alto
+avvio | CODA_TEMPI=1 | misura_avvio.gd | {} titolo 60
