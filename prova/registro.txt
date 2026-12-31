@@ -1,0 +1,307 @@
+::group::verde    47 s  Test della sala della torre (discesa, checkpoint, caricamento dal portone)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_torre.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+0. Costruita a pezzi e tolta a metà (una morte ricarica la sala mentre la torre si prepara)
+  ok    tolta a metà della costruzione: nessun errore dall'inizio ()
+  ok       e la torre torna sui suoi strati
+  ok    tolta a metà della preparazione: nessun errore dall'inizio ()
+  ok       e la torre torna sui suoi strati
+  ok    i caricamenti nel thread della torre tolta a metà finiti prima della torre dopo (0.0 s)
+1. La sala da sola
+  ok    9 pezzi di discesa e 6 rampe d'imbocco: 15 corpi nel gruppo "scivolo"
+  ok    7 checkpoint: il portone, le 5 pedane d'arrivo, il fondo (7)
+  ok    i checkpoint vanno in ordine e sempre più in basso
+  ok    i cartelloni del delfino e della balena sono rovinati come nella sala, il polpo no (["torre_cartellone_0", "torre_cartellone_1", "torre_cartellone_3"])
+  ok    c'è la Polaroid 10
+  ok    la Polaroid 10 non è coperta né compenetrata []
+  ok    la Polaroid 10 è appoggiata sul lettino (0.1 cm sopra)
+  ok    c'è la Polaroid 12, appoggiata sul grigliato del pianerottolo del portone (0.8 mm sopra le barre)
+  ok    niente zone che uccidono senza una caduta vera (V1)
+  ok    sotto i cinque salti le vasche di raccolta, con l'acqua e la scaletta di servizio
+  ok    un portale su ogni imbocco della discesa
+  ok    la struttura, i tubi e i prop sono solidi (74 corpi statici)
+  ok    la parete ovest sta in x 20.240, davanti al retro della sala grande (0 facce nel suo piano)
+  ok    ogni checkpoint ha il pavimento sotto (7/7)
+  ok    sotto ogni punto della discesa c'è un canale del gruppo "scivolo" (61/61)
+  ok    sopra il canale ci sono 2 m liberi (61/61 punti)
+2. La discesa col movimento vero sugli scivoli (Player, di grafica)
+  ok    4 salti normali e 2 col getto
+  ok    i salti normali sono sempre più lunghi e il primo è corto
+  ok    tratto 0 (Checkpoint_portone -> Checkpoint_NEm3, salti ["salto"]): arrivato
+  ok       sulla pedana Checkpoint_NEm3 si arriva all'imbocco dopo camminando (1 m libero, senza salti)
+  ok       entrando spostati di 0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di -0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di 22 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di -22 gradi: arrivato
+  ok    tratto 1 (Checkpoint_NEm3 -> Checkpoint_SEm6, salti ["salto"]): arrivato
+  ok       sulla pedana Checkpoint_SEm6 si arriva all'imbocco dopo camminando (1 m libero, senza salti)
+  ok       entrando spostati di 0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di -0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di 22 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di -22 gradi: arrivato
+  ok    tratto 2 (Checkpoint_SEm6 -> Checkpoint_SOm9, salti ["salto"]): arrivato
+  ok       sulla pedana Checkpoint_SOm9 si arriva all'imbocco dopo camminando (1 m libero, senza salti)
+  ok       entrando spostati di 0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di -0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di 22 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di -22 gradi: arrivato
+  ok    tratto 3 (Checkpoint_SOm9 -> Checkpoint_NOm12, salti ["getto"]): arrivato
+  ok       sulla pedana Checkpoint_NOm12 si arriva all'imbocco dopo camminando (1 m libero, senza salti)
+  ok       entrando spostati di 0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di -0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di 22 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di -22 gradi: arrivato
+  ok       senza il getto non si arriva (caduto nella vasca di raccolta)
+  ok    tratto 4 (Checkpoint_NOm12 -> Checkpoint_NEm15, salti ["getto"]): arrivato
+  ok       sulla pedana Checkpoint_NEm15 si arriva all'imbocco dopo camminando (1 m libero, senza salti)
+  ok       entrando spostati di 0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di -0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di 22 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di -22 gradi: arrivato
+  ok       senza il getto non si arriva (caduto nella vasca di raccolta)
+  ok    tratto 5 (Checkpoint_NEm15 -> Checkpoint_fondo, salti ["salto"]): arrivato
+  ok       entrando spostati di 0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di -0.45 m e storti di 0 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di 22 gradi: arrivato
+  ok       entrando spostati di 0.00 m e storti di -22 gradi: arrivato
+   Chi sbaglia il salto cade nella vasca di raccolta e la scaletta lo riporta alla pedana di partenza
+  ok    salto 0 sbagliato: si cade nella vasca di raccolta ((31.0, -4.478291, -22.12461))
+  ok       e la scaletta lo riporta sulla pedana di partenza (NO 0, (28.02103, -0.009002, -19.22668))
+  ok    salto 1 sbagliato: si cade nella vasca di raccolta ((38.08078, -7.165207, -15.0))
+  ok       e la scaletta lo riporta sulla pedana di partenza (NE -3, (35.19643, -3.008998, -18.00285))
+  ok    salto 2 sbagliato: si cade nella vasca di raccolta ((31.0, -10.68514, -7.966509))
+  ok       e la scaletta lo riporta sulla pedana di partenza (SE -6, (33.99923, -6.008994, -10.89659))
+  ok    salto 3 sbagliato: si cade nella vasca di raccolta ((23.36403, -13.77968, -16.96764))
+  ok       e la scaletta lo riporta sulla pedana di partenza (SO -9, (26.79669, -9.009004, -12.00056))
+  ok    salto 4 sbagliato: si cade nella vasca di raccolta ((32.76304, -16.77968, -22.75853))
+  ok       e la scaletta lo riporta sulla pedana di partenza (NO -12, (28.00088, -12.009, -19.20322))
+3. Nella sala grande
+  ok    prima che il portone si apra la torre non è caricata
+  ok    la sala tiene pronti gli shader dei materiali che la torre crea da codice (62)
+AttesaZone: torre non ancora pronta, si aspetta senza bloccare
+AttesaZone: torre pronta dopo 942 ms di attesa
+  ok    il portone fa caricare la torre in un thread (1.0 s)
+  ok    il guscio vecchio dietro il portone non c'è più
+WARNING: Sala della torre: caricamento nel thread fallito (res://scenes/sala/torre/sala_torre.tscn), la carico appena serve
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _process (res://scripts/game/sala_principale.gd:638)
+  ok    se il caricamento nel thread fallisce la torre si carica subito lo stesso
+  ok    entrando sulla passerella il portone si richiude alle spalle
+  ok    interni e tecnici si scaricano, col portone chiuso
+  ok    checkpoint all'ingresso (SalaTorre/Checkpoint_portone)
+  ok    pedana Checkpoint_NEm3: checkpoint
+  ok    pedana Checkpoint_SEm6: checkpoint
+  ok    pedana Checkpoint_SOm9: checkpoint
+  ok    pedana Checkpoint_NOm12: checkpoint
+  ok    pedana Checkpoint_NEm15: checkpoint
+  ok    col blackout le luci della torre sono accese (89)
+   Una caduta
+  ok    cadendo nel vuoto fino in fondo si muore (caduta vera)
+  ok       ma solo toccando il fondo, dopo una caduta lunga (a -20.0 m)
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+WARNING: Polaroid 6: niente sotto su cui appoggiarsi ((-1.75, -9.046, 10.56))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+WARNING: Polaroid 7: niente sotto su cui appoggiarsi ((-3.23, -8.26608, 43.36))
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _snap (res://scripts/interaction/polaroid_photo.gd:355)
+         [1] _aspetta (res://scripts/interaction/polaroid_photo.gd:82)
+  ok    si riparte con la torre già lì
+  ok    dall'ultimo checkpoint (Checkpoint_NEm15)
+  ok    col portone chiuso alle spalle
+  ok    dopo la morte le luci della torre sono ancora accese (89 su 89)
+   La vasca del fondo e la bocca dell'inseguimento
+  ok    nella vasca del fondo la discesa non finisce più: c'è l'inseguimento
+  ok    l'inseguimento è già nella sala, dietro il muro est
+  ok    dall'acqua della vasca del fondo si salgono i gradini fino alla bocca ((37.0, -18.87786, -16.73405))
+WARNING: Audio: suono sconosciuto "passo_scivolo"
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] stream_di (res://addons/audio/audio.gd:747)
+         [1] suona (res://addons/audio/audio.gd:399)
+         [2] <anonymous lambda> (res://addons/audio/audio.gd:1390)
+         [3] _after_move (res://scripts/player/player.gd:734)
+         [4] _physics_process (res://scripts/player/player.gd:504)
+  ok    dalla bocca il tubo porta alla vasca 1 dell'inseguimento (checkpoint)
+  ok    alla fine dell'inseguimento finisce il capitolo (la demo)
+  ok    nessun errore degli script né del motore dall'inizio ()
+
+RISULTATO: 96 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 80 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 44 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 11 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 2 RID allocations of type 'P10JoltBody3D' were leaked at exit.
+ERROR: 10 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 4 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 10 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 11 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 5 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+
+::endgroup::
+::group::verde    43 s  Test del portone della torre alle spalle (tornando indietro di corsa si resta nella torre, appoggiati alla soglia non si resta incastrati, dopo una morte si riparte col portone chiuso)
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_portone_torre.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== torna indietro di corsa
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 52 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+AttesaZone: torre non ancora pronta, si aspetta senza bloccare
+AttesaZone: torre pronta dopo 1391 ms di attesa
+  ok  la torre è costruita e il portone è aperto
+  ok  entrato nella torre (x 21.54)
+  ok  interni e tecnici ci sono ancora mentre il portone si chiude (quanto 0.63)
+  ok  tornando indietro di corsa non si passa la soglia (x minima 20.23, soglia 19.84)
+  ok  il portone è chiuso
+  ok  interni e tecnici scaricati col portone chiuso
+  ok  il giocatore è nella torre (x 20.23)
+== appoggiato alla soglia, poi una morte
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 45 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+AttesaZone: torre non ancora pronta, si aspetta senza bloccare
+AttesaZone: torre pronta dopo 332 ms di attesa
+  ok  la torre è costruita e il portone è aperto
+  ok  entrato nella torre camminando (x 21.32)
+  ok  il portone si è chiuso col giocatore appoggiato alla soglia
+  ok  il giocatore è fermo alla soglia, dalla parte della torre (x 20.23)
+  ok  non è stato spinto in alto o in basso (y 0.00)
+  ok  si stacca dalla soglia e cammina nella torre (x da 20.23 a 21.43)
+  ok  l'ultimo checkpoint è quello del portone (SalaTorre/Checkpoint_portone)
+  ok  nell'istantanea del checkpoint il portone era ancora aperto ({ "aperto": true, "chiuso_dietro": false })
+rocce nei buchi: 124
+rocce: 176, doppie 123, già coperte 2, senza posto 51 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.13911, 0.0, -4.050775), (-27.16735, 0.0, 4.049176), (-29.11746, 0.0, -3.558563), (-29.12433, 0.0, 3.041433), (-28.81125, 0.0, 3.575), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+rocce della riva dell'imbarco: 1
+pile di scatoloni: dal file in 51 ms (375 unità, 3326 scatole)
+ciambella a riva: (21.07, 0.57, 4.8), inclinata 8.3 gradi
+ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.6 gradi
+ciambella a riva: (-25.94, 0.57, 4.92), inclinata 6.7 gradi
+WARNING: MuriCheCoprono: manca Sala/Architettura/sala_torre_guscio
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] _costruisci (res://scripts/game/muri_che_coprono.gd:45)
+         [1] svuota (res://scripts/game/coda_sala.gd:190)
+         [2] _fotogramma (res://scripts/game/coda_sala.gd:210)
+  ok  ripartiti: il portone è chiuso (quanto 0.00, chiuso_dietro true)
+  ok  ripartiti: niente interni e tecnici
+  ok  ripartiti nella torre ((21.4, -0.009443, -15.0))
+  ok  ripartiti: verso il portone non si passa (x 20.24)
+  ok  ripartiti: si cammina nella torre (x da 20.24 a 21.44)
+RISULTATO: 20 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 706 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'P11JoltShape3D' were leaked at exit.
+ERROR: 1 RID allocations of type 'P10JoltArea3D' were leaked at exit.
+
+::endgroup::
+::group::verde   447 s  Ingresso nella torre (niente blocchi) (Vulkan software)
+tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_torre_ingresso.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+Il renderer
+  ok    c'è il renderer vero (llvmpipe (LLVM 22.1.2, 256 bits))
+1. La torre si costruisce nascosta, un pezzo per fotogramma
+  ok    la torre è costruita (7 checkpoint, 22 scivoli)
+  (la prima costruzione ha 1847 ms in un fotogramma, sopra 100: alla fine si rifà la torre e si rimisura)
+2. Disegnata una volta fuori vista
+  ok    e resta nascosta
+3. Il portone si apre: la torre si vede
+  ok    al primo fotogramma nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+4. La costruzione a pezzi rimisurata con la torre rifatta da capo
+  ok    in 129 fotogrammi, al più 26 ms di costruzione in uno (al massimo 100; fotogramma solito 62 ms, il più lungo 11308 ms; il passo più lungo: _uno, il 666° (25.5 ms)) (la più bassa delle misure 1847, 26 ms, con la torre rifatta da capo)
+
+RISULTATO: 5 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+MEMORIA della macchina: al minimo 5638 MB liberi, swap fino a 0 MB
+::endgroup::
+::group::verde     7 s  La tempesta della torre: la paperella è già lì e scivola, i vetri già caduti non ricadono ripartendo
+godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/serpentone/test_tempesta_torre.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. La paperella
+  ok  c'è già quando si entra  
+  ok  poggia sul grigliato  piano -0.010, lei -0.010
+  ok  dal portone resta ferma  
+  ok  scivola da dov'era, senza salti  primo passo 2.3 mm
+  ok  passa fra due sbarre  21 cm dal centro della sbarra
+  ok  nessun nodo nuovo  
+  ok  è nella vasca di raccolta, a galla  (26.38, -13.17, -16.56)
+  ok  nessun vetro è caduto  
+2. Ripartendo da metà discesa
+  ok  da -6 non cade niente  contati 1
+  ok    e la pioggia è già quella di quel punto  0.63
+  ok    e la paperella è già giù  
+  ok    scendendo oltre la soglia cade quello dopo  contati 2
+  ok  da -12 non cade niente  contati 2
+  ok    e la pioggia è già quella di quel punto  0.81
+  ok    e la paperella è già giù  
+  ok    scendendo oltre la soglia cade quello dopo  contati 3
+  ok  da -19 non cade niente  contati 3
+  ok    e la pioggia è già quella di quel punto  0.99
+  ok    e la paperella è già giù  
+  ok    scendendo oltre la soglia cade quello dopo  contati 3
+RISULTATO: 20 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 648 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+::endgroup::
+TEST: 4 verdi, 0 rossi, 9.1 minuti

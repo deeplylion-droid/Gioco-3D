@@ -1,0 +1,1 @@
+scatti: esce 137 in 330 s, 9.6 GB, 3 immagini, 0 errori di script

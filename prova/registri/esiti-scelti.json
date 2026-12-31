@@ -1,0 +1,38 @@
+[
+ {
+  "nome": "Test della sala della torre (discesa, checkpoint, caricamento dal portone)",
+  "id": "82956f1441",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 46.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test del portone della torre alle spalle (tornando indietro di corsa si resta nella torre, appoggiati alla soglia non si resta incastrati, dopo una morte si riparte col portone chiuso)",
+  "id": "dd6aa75011",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 42.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Ingresso nella torre (niente blocchi) (Vulkan software)",
+  "id": "1f8fd5f160",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 447.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La tempesta della torre: la paperella è già lì e scivola, i vetri già caduti non ricadono ripartendo",
+  "id": "bf25dbe53a",
+  "da": "tools/ci/elenco/unione.toml",
+  "secondi": 6.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
