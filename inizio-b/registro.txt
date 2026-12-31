@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCATTO 053_apre  t 5.32  occhi (4.728, 0.981, 39.622)  sguardo (0.8, 0.06, 0.6)  rollio -0.0  campo 62  271 s
+SCATTO 059_morso  t 5.90  occhi (4.729, 0.981, 39.621)  sguardo (0.8, 0.06, 0.59)  rollio -0.0  campo 62  286 s
+SCATTO 070_pausa  t 7.02  occhi (4.718, 0.98, 39.613)  sguardo (0.82, 0.04, 0.57)  rollio -0.0  campo 62  300 s
+SCATTO 087_richiamo  t 8.70  occhi (4.779, 0.976, 39.658)  sguardo (0.79, 0.21, 0.58)  rollio -0.0  campo 62  313 s
+SCATTO 104_arretra  t 10.40  occhi (4.802, 0.989, 39.615)  sguardo (0.98, 0.17, 0.14)  rollio -0.0  campo 62  327 s
+SCATTO 120_si_gira  t 12.00  occhi (4.785, 0.986, 39.609)  sguardo (0.99, 0.14, 0.1)  rollio -0.0  campo 62  341 s
+SCATTI INIZIO: finito
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 232 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
