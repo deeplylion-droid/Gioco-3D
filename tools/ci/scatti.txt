@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52890676476
+# I fogli finali col codice unito: sala pompe e camera delle onde prima e dopo il blackout, fiume, tunnel, torre.
+tecnici || luce/bilancio.gd | {} zona=tecnici varianti=com disegni=8
+tecnici-buio || luce/bilancio.gd | {} zona=tecnici_buio varianti=com disegni=8
+fiume || luce/bilancio.gd | {} zona=fiume varianti=com disegni=8
+tunnel || luce/bilancio.gd | {} zona=tunnel varianti=com disegni=8
+torre || luce/bilancio.gd | {} zona=torre varianti=com disegni=8
