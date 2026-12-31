@@ -36,7 +36,7 @@ void fragment() {
 	vec3 T;
 	vec3 B;
 	sup_assi(ng, T, B);
-	Sup s = sup_nuova(v_p, ng, vec2(dot(v_p, T), -dot(v_p, B)), vec4(0.0), VERTEX, NORMAL, INV_VIEW_MATRIX);
+	Sup s = sup_spoglia(v_p, ng, vec2(dot(v_p, T), -dot(v_p, B)), VERTEX);
 	vec3 orm = texture(orm_tex, UV).rgb;
 	s.alb = texture(col_tex, UV).rgb * colore;
 	if (usa_vertici) {
@@ -54,7 +54,13 @@ void fragment() {
 	}
 	// la polvere sta dove nessuno tocca: sui piani, e un po' nei punti bassi del rilievo
 	vec3 n0 = normalize((INV_VIEW_MATRIX * vec4(normalize(TANGENT * nt.x + BINORMAL * nt.y + NORMAL), 0.0)).xyz);
-	float su = smoothstep(0.55, 0.95, n0.y) * smoothstep(0.30, 0.62, s.n1 * 0.6 + s.n2 * 0.4) * polvere;
+	float piano = smoothstep(0.55, 0.95, n0.y) * polvere;
+	float ruggine = clamp(s.mem.g * forza_ferro, 0.0, 1.0);
+	// (i rumori si leggono solo sui piani, dove c'e' ruggine e vicino alla riga del mare)
+	if (piano > 0.0 || ruggine > 0.0 || marea.x - (s.p.y - dot(s.p.xz, marea_pende)) >= -0.3) {
+		sup_rumori(s);
+	}
+	float su = piano * smoothstep(0.30, 0.62, s.n1 * 0.6 + s.n2 * 0.4);
 	su *= 1.0 - clamp(s.mem.r * 2.0, 0.0, 1.0);
 	s.alb = mix(s.alb, vec3(0.20, 0.19, 0.17), su * 0.7);
 	s.rgh = mix(s.rgh, 0.95, su);
@@ -62,7 +68,7 @@ void fragment() {
 	// l'umido sale dal pavimento bagnato e l'acqua cola addosso a chi sta sotto una perdita
 	float a = s.mem.r * forza_acqua;
 	s.bagnato = max(s.bagnato, smoothstep(0.25, 0.9, a) * 0.75);
-	s.alb = mix(s.alb, s.alb * vec3(0.70, 0.52, 0.36), clamp(s.mem.g * forza_ferro, 0.0, 1.0) * 0.6 * smoothstep(0.3, 0.6, s.n2));
+	s.alb = mix(s.alb, s.alb * vec3(0.70, 0.52, 0.36), ruggine * 0.6 * smoothstep(0.3, 0.6, s.n2));
 	s.n = vec2(0.0);
 	sup_marea(s);
 	float piega = bagna(s.alb, s.rgh, s.bagnato, poroso);

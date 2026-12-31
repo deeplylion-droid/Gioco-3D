@@ -150,6 +150,45 @@ void sup_assi(vec3 n, out vec3 T, out vec3 B) {
 	}
 }
 
+// I rumori per chi parte da sup_spoglia: si possono chiedere anche dentro un if, solo dove servono.
+void sup_rumori(inout Sup s) {
+	float l = sup_mip(textureSize(rumore, 0).x, s.dx, s.dy);
+	s.n1 = textureLod(rumore, s.uv * 0.62 + 0.17, l - 0.690).r;
+	s.n2 = textureLod(rumore, s.uv * 2.9 + 0.53, l + 1.536).r;
+	s.macro = textureLod(rumore, s.uv * 0.11 + 0.4, l - 3.184).r;
+}
+
+// Senza rumori e senza bordi: per gli oggetti, che hanno le loro texture (superficie_oggetto).
+Sup sup_spoglia(vec3 p, vec3 ng, vec2 uv, vec3 vista) {
+	Sup s;
+	s.p = p;
+	s.ng = ng;
+	s.uv = uv;
+	s.dx = dFdx(uv);
+	s.dy = dFdy(uv);
+	s.px = max(length(s.dx), length(s.dy));
+	s.dist = length(vista);
+	s.vert = 1.0 - smoothstep(0.55, 0.75, abs(ng.y));
+	s.alt = sup_altezza(p.y);
+	s.mem = texture(memoria, (mem_da_mondo * vec4(p + ng * 0.03, 1.0)).xyz);
+	s.n1 = 0.5;
+	s.n2 = 0.5;
+	s.macro = 0.5;
+	s.dv = 9.0;
+	s.dc = 9.0;
+	s.smusso = vec3(0.0);
+	s.alb = vec3(0.5);
+	s.rgh = 0.5;
+	s.met = 0.0;
+	s.cav = 1.0;
+	s.h = 0.5;
+	s.n = vec2(0.0);
+	s.emi = vec3(0.0);
+	s.bagnato = 0.0;
+	s.solco = 0.0;
+	return s;
+}
+
 // p, ng nel mondo; uv in metri con v in giu'; bordi = CUSTOM0 (xyz distanze, w 1 se ci sono); vista = VERTEX; nv = NORMAL
 Sup sup_nuova(vec3 p, vec3 ng, vec2 uv, vec4 bordi, vec3 vista, vec3 nv, mat4 da_vista) {
 	Sup s;
