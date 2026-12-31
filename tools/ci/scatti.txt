@@ -1,2 +1,9 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52897156556
+rob12 || ci | rob12n rob12c
+rob16 || ci | rob16n rob16c
+rob12f || ci | rob12f robcorsa
+zone1 || ci | test_deposito.gd test_serranda_mai_chiusa test_vani_chiusi test_conta_deposito test_parete_deposito test_show_montato test_show_vasca test_giro_show test_quinte_costruzione test_quinte_ripartenza test_show_fossa test_show_paure test_show_traversate test_zona_quinte test_luci_scena test_risalita test_pozze_lei_strada test_fiume_gioco test_infermeria_gioco test_ninna_nanna test_tappa7 test_inviti_zone test_regia_zone test_bussa.gd test_ordini.gd
+zone2 || ci | test_torre.gd test_torre_pezzi_uguali test_torre_riserva test_portone_torre test_ripartenza_oltre_portone test_tempesta_torre test_serpentone_gioco test_scarichi test_conta.gd test_conta_corsa test_mastello test_inseguimento.gd test_tunnel_carica test_forme_tenute test_sottomarino.gd test_stazione test_strada_intera test_acquari.gd test_ripartenza_identica test_presa_vera test_attesa_zone test_memoria_morti test_salvataggi_vecchi test_continua
+strada || ci | test_strada_080 test_strada.gd
+brevi || ci | test_script_nei_thread test_carica_senza_fermarsi test_caricamenti_insieme test_menu.gd test_joypad_giro test_spot_si_vede test_caricamento_jilly test_soglia_caricamento test_uscita test_primo_ingresso test_partenze_prova test_avvio_sicuro test_pool_sala test_tunnel_posto_bassa test_stiva_leggera test_mai_uno_scatto test_qualita_automatica test_conti test_innesti test_morte_breve test_menu_pausa_zone test_contatori
+script || script | check_scripts.gd
