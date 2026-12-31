@@ -85,7 +85,8 @@ func _giu() -> void:
 	_box(Vector3(x0 - 0.2, -0.95, 4.0), Vector3(SX1 + 0.2, -0.70, SZ0), cemento, true, "Soffitto")
 	_muro(Vector3(x0 - 0.2, GIU, 4.0), Vector3(x0, -0.95, SZ0), GIU)
 	_muro(Vector3(x0 - 0.2, GIU, SZ0), Vector3(SX0, -0.70, SZ0 + 0.2), GIU)
-	_muro(Vector3(-36.0, GIU, 3.8), Vector3(SX1 + 0.2, -0.95, 4.0), GIU)
+	# (quattro millimetri davanti alla testa del muro della galleria, larga trenta centimetri: sullo stesso piano sfarfallavano)
+	_muro(Vector3(-36.0, GIU, 3.8), Vector3(SX1 + 0.2, -0.95, 4.004), GIU)
 	_muro(Vector3(SX1, GIU, 4.0), Vector3(SX1 + 0.2, -0.95, SZ0), GIU)
 
 
@@ -107,7 +108,10 @@ func _scala() -> void:
 	# i fianchi, e il soffitto: sale coi gradini dal pianerottolo al corridoio di sopra
 	for x: float in [SX0 - 0.2, SX1]:
 		_muro(Vector3(x, GIU - 0.3, SZ0 + (0.2 if x < SX0 else 0.0)), Vector3(x + 0.2, ALTO, SZ1), GIU)
-	_muro(Vector3(SX0, -0.95, SZ0 - 0.2), Vector3(SX1, ALTO, SZ0), -0.95)
+	# sopra il pianerottolo: l'architrave, largo fin dietro i due fianchi, e a ovest il pezzo fra il suo muro e il fianco (restava una fessura di
+	# venti centimetri, e di là si vedeva il retro della vasca)
+	_muro(Vector3(SX0 - 0.2, -0.70, SZ0 - 0.2), Vector3(SX1 + 0.2, ALTO, SZ0), -0.95)
+	_muro(Vector3(SX0 - 0.2, -0.70, SZ0), Vector3(SX0, ALTO, SZ0 + 0.2), GIU)
 	_box(Vector3(SX0 - 0.2, ALTO, SZ0 - 0.2), Vector3(SX1 + 0.2, ALTO + 0.2, SZ1), cemento, true, "Soffitto")
 	# il corrimano giallo sul fianco est, con le staffe al muro
 	var ra := Vector3(SX1 - 0.07, GIU + a + 0.95, SZ0 + 0.1)
