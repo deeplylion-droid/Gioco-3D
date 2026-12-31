@@ -13,9 +13,10 @@ extends "res://tests/test_strada_080.gd"
 ##   in: dopo il caricamento il giocatore si mette li'
 
 const PEZZI := {
-	"alle_rapide": &"_alle_rapide", "rapide": &"_rapide", "al_fiume": &"_al_fiume", "corridoio": &"_corridoio", "fiume": &"_fiume", "labirinto": &"_labirinto",
-	"infermeria": &"_infermeria", "pozze": &"_pozze", "artisti": &"_alla_porta_degli_artisti", "camerini": &"_camerini", "teatro": &"_teatro_ombre",
-	"approdo": &"_sull_approdo", "vasca": &"_vasca_show", "ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda",
+	"alle_rapide": &"_alle_rapide", "rapide": &"_rapide", "terrazza": &"_terrazza", "spiaggia": &"_spiaggia", "al_fiume": &"_al_fiume", "corridoio": &"_corridoio",
+	"fiume": &"_fiume", "approdo": &"_sull_approdo", "labirinto": &"_labirinto", "sbagliate": &"_sbagliate", "infermeria": &"_infermeria", "turno": &"_turno",
+	"pozze": &"_pozze", "artisti": &"_alla_porta_degli_artisti", "camerini": &"_camerini", "teatro": &"_teatro_ombre", "vasca": &"_vasca_show",
+	"ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda", "muori": &"_muori", "vicini": &"_vicini", "geometria": &"_geometria",
 }
 ## I rami della sala che non si disegnano.
 const NON_DISEGNA := ["Sala", "LuciSala", "Vasca", "Interni", "Piscina", "Vasche", "Polaroid", "Atmosfera", "Mascotte", "Gioco", "CieloSala", "BambiniBalconata", "Scarabocchi"]
@@ -96,6 +97,9 @@ func _giro() -> void:
 	for q in String(o.get("fa", "")).split(",", false):
 		_nota("== %s" % q)
 		_fermo = false
+		if not PEZZI.has(q):
+			_nota("pezzo sconosciuto: %s" % q)
+			break
 		var r: Variant = await call(PEZZI[q])
 		if p == null or GameState.is_dying or (r is bool and not r) or _finito:
 			_nota("il giro si ferma in %s" % q)
