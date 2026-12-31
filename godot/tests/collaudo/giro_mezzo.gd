@@ -10,13 +10,17 @@ extends "res://tests/test_strada_080.gd"
 ##   dal, al: si disegnano solo gli scatti con questi numeri (per dividere un giro in piu' lavori); a «al» si chiude
 ##      e in piu': approdo sbagliate turno terrazza spiaggia muori (causa=medusa) vicini
 ##   vicini: alla fine, le cose piccole da vicino, dai punti dove si e' passati (radici=nodi della sala, separati da virgole; largo2=640)
+##   mire: le viste scritte in mire_mezzo.txt, dei gruppi mire=<gruppo,gruppo> (con ordine=155 si aspettano tutte le zone)
+##   solo=<pezzi>: si disegnano solo gli scatti di quei pezzi (gli altri si giocano e basta)
+##   checkpoint: che cosa si vede ripartendo da ogni checkpoint delle zone di mezzo (ordini=70,165)
+##   joypad=1: gli inviti si scrivono coi tasti del joypad
 ##   in: dopo il caricamento il giocatore si mette li'
 
 const PEZZI := {
 	"alle_rapide": &"_alle_rapide", "rapide": &"_rapide", "terrazza": &"_terrazza", "spiaggia": &"_spiaggia", "al_fiume": &"_al_fiume", "corridoio": &"_corridoio",
 	"fiume": &"_fiume", "approdo": &"_sull_approdo", "labirinto": &"_labirinto", "sbagliate": &"_sbagliate", "infermeria": &"_infermeria", "turno": &"_turno",
 	"pozze": &"_pozze", "artisti": &"_alla_porta_degli_artisti", "camerini": &"_camerini", "teatro": &"_teatro_ombre", "vasca": &"_vasca_show",
-	"ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda", "muori": &"_muori", "vicini": &"_vicini", "geometria": &"_geometria",
+	"ritorno": &"_ritorno_in_c3", "magazzino": &"_magazzino", "serranda": &"_deposito_e_serranda", "muori": &"_muori", "vicini": &"_vicini", "geometria": &"_geometria", "mire": &"_mire", "checkpoint": &"_checkpoint_guardati",
 }
 ## I rami della sala che non si disegnano.
 const NON_DISEGNA := ["Sala", "LuciSala", "Vasca", "Interni", "Piscina", "Vasche", "Polaroid", "Atmosfera", "Mascotte", "Gioco", "CieloSala", "BambiniBalconata", "Scarabocchi"]
@@ -38,6 +42,9 @@ var _tolti := {}
 var _inizio := 0
 var _finito := false
 var _passati: Array[Vector3] = []
+var _strada := PackedStringArray()
+var _piede := Vector3.INF
+var _pezzo := ""
 
 
 func _ready() -> void:
@@ -96,6 +103,7 @@ func _giro() -> void:
 	acceso = true
 	for q in String(o.get("fa", "")).split(",", false):
 		_nota("== %s" % q)
+		_pezzo = q
 		_fermo = false
 		if not PEZZI.has(q):
 			_nota("pezzo sconosciuto: %s" % q)
@@ -386,6 +394,87 @@ func _vicini() -> bool:
 	return true
 
 
+## La prima cosa che si vede ripartendo: a ogni checkpoint con l'ordine fra i due di ordini=, in piedi dove si riparte.
+func _checkpoint_guardati() -> bool:
+	acceso = false
+	while _occupato:
+		await get_tree().process_frame
+	var fra := String(o.get("ordini", "70,165")).split_floats(",")
+	var tutti: Array = level.find_children("*", "Checkpoint", true, false).filter(func(c: Checkpoint) -> bool: return c.order >= fra[0] and c.order <= fra[1])
+	tutti.sort_custom(func(x: Checkpoint, y: Checkpoint) -> bool: return x.order < y.order)
+	var via: Array = tutti.map(func(c: Checkpoint) -> Array: return [String(level.get_path_to(c)), c.order, c.get_spawn_transform()])
+	print("CHECKPOINT: ", via.map(func(v: Array) -> String: return "%s (%d) %s" % [v[0], v[1], (v[2] as Transform3D).origin.snappedf(0.01)]))
+	for v: Array in via:
+		var t: Transform3D = v[2]
+		p.teleport(t.origin + Vector3.UP * 0.05, atan2(t.basis.z.x, t.basis.z.z), 0.0)
+		await s.passi(int(o.get("fermo", "90")))
+		if p == null:
+			_nota("morto al checkpoint %s" % v[0])
+			return false
+		_tappa = "cp %d %s" % [v[1], String(v[0]).get_file()]
+		_k += 1
+		await _scatta(true)
+	return true
+
+
+## Le viste scritte a mano in mire_mezzo.txt: «gruppo ; nome ; occhio x,y,z ; dove x,y,z ; campo ; luce in mano (0-2)», nel mondo. Il giocatore va li'
+## (le zone si accendono e si caricano come per lui) e la camera sta all'occhio.
+func _mire() -> bool:
+	acceso = false
+	while _occupato:
+		await get_tree().process_frame
+	if o.has("ordine"):
+		GameState.snapshot["order"] = int(o["ordine"])
+		var r := ris as RisalitaGioco
+		for i in int(o.get("attesa", "6000")):
+			await get_tree().process_frame
+			if i > 300 and r.fiume and r.quinte.quinte and r.vasca_show.vasca and r.deposito.stanza and not r.lavori_in_corso() and not r.deposito.lavori_in_corso():
+				break
+	var cam := Camera3D.new()
+	cam.near = 0.03
+	cam.far = 120.0
+	add_child(cam)
+	var mano := OmniLight3D.new()
+	mano.light_color = Color(0.92, 0.96, 1.0)
+	mano.omni_range = 7.0
+	mano.omni_attenuation = 0.9
+	mano.set_meta(&"luce_piena", true)
+	cam.add_child(mano)
+	mano.position = Vector3(0.12, 0.2, 0.0)
+	p.get_node(^"HUD").visible = false
+	var gruppi := String(o.get("mire", "")).split(",", false)
+	for riga in FileAccess.get_file_as_string("res://tests/collaudo/mire_mezzo.txt").split("\n", false):
+		var c := riga.split(";")
+		if riga.begins_with("#") or c.size() < 4 or not c[0].strip_edges() in gruppi:
+			continue
+		var q := c[2].split_floats(",")
+		var d := c[3].split_floats(",")
+		var occhio := Vector3(q[0], q[1], q[2])
+		var dove := Vector3(d[0], d[1], d[2])
+		p.set_physics_process(true)
+		p.teleport(occhio - Vector3(0, 1.6, 0), atan2(occhio.x - dove.x, occhio.z - dove.z), 0.0)
+		await s.passi(4)
+		p.set_physics_process(false)
+		p.global_position = occhio - Vector3(0, 1.6, 0)
+		await s.passi(int(o.get("fermo", "50")))
+		cam.look_at_from_position(occhio, dove, Vector3.UP if absf((dove - occhio).normalized().y) < 0.97 else Vector3.FORWARD)
+		cam.fov = float(c[4]) if c.size() > 4 and c[4].strip_edges() != "" else 60.0
+		mano.light_energy = float(c[5]) if c.size() > 5 else 0.0
+		mano.visible = mano.light_energy > 0.0
+		cam.environment = p.camera.environment
+		cam.make_current()
+		get_tree().paused = true
+		_righe.append("MIRA\t%s\t%s\t%s" % [c[1].strip_edges(), occhio, dove])
+		if DisplayServer.get_name() != "headless":
+			RenderingServer.render_loop_enabled = true
+			await _disegna(_pulito(c[0] + "_" + c[1]))
+			RenderingServer.render_loop_enabled = false
+		get_tree().paused = false
+		print("MIRA %s  %.0f s" % [c[1].strip_edges(), (Time.get_ticks_msec() - _inizio) / 1000.0])
+	p.set_physics_process(true)
+	return true
+
+
 static func _scatola(n: Node3D) -> AABB:
 	var b := AABB()
 	var primo := true
@@ -461,6 +550,8 @@ func _process(delta: float) -> void:
 	if not _occupato:
 		# (non piu' di quattro volte il tempo vero: se no chi aspetta un caricamento nei thread finisce la pazienza prima)
 		OS.delay_usec(int(float(o.get("freno", "3")) * 1000.0))
+	if o.get("joypad", "0") == "1":
+		Tasti._joypad = true
 	if not acceso or _occupato or _finito:
 		return
 	_orologio += delta
@@ -471,6 +562,9 @@ func _process(delta: float) -> void:
 	var mosso := qui.distance_to(_ultimo) if _ultimo != Vector3.INF else INF
 	if _passati.is_empty() or _passati[-1].distance_to(qui) > 0.4:
 		_passati.append(qui)
+	if _piede.distance_to(p.global_position) > 0.25:
+		_piede = p.global_position
+		_strada.append("%.1f\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\t%.3f\t%s" % [_orologio, _piede.x, _piede.y, _piede.z, qui.x, qui.y, qui.z, _tappa])
 	var ogni := float(o.get("ogni", "4"))
 	var passo := float(o.get("passo", "2.5"))
 	if (mosso >= passo and _t >= 0.7) or _t >= ogni or (_evento != "" and _t >= 0.7):
@@ -495,7 +589,7 @@ func _scatta(anche_dietro: bool) -> void:
 	var nome := "%03d_%s" % [_k, _pulito(_tappa)]
 	var riga := "%.1f\t%s\t%s" % [_orologio, nome, _stato()]
 	_righe.append(riga)
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless" or (o.has("solo") and not _pezzo in String(o["solo"]).split(",")):
 		print("SCATTO ", riga)
 		_occupato = false
 		return
@@ -577,6 +671,9 @@ func _chiudi() -> void:
 		await get_tree().process_frame
 	var f := FileAccess.open(cartella.path_join("righe.tsv"), FileAccess.WRITE)
 	f.store_string("\n".join(_righe) + "\n")
+	f.close()
+	f = FileAccess.open(cartella.path_join("strada.tsv"), FileAccess.WRITE)
+	f.store_string("\n".join(_strada) + "\n")
 	f.close()
 	print("GIRO: finito, %d scatti in %.0f s, %d morti" % [_fatti, (Time.get_ticks_msec() - _inizio) / 1000.0, _morti])
 	OS.kill(OS.get_process_id())

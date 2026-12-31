@@ -1,0 +1,51 @@
+extends "res://tests/test_strada_080.gd"
+## La strada intera di test_strada_080, un tratto per volta, filmata da fine_guarda.gd col disegno vero vicino alla camera.
+## Uso: fine_strada.gd <cartella> tratto=4 [modo=foto|righe] [ogni=2] [da=0 a=60: secondi di gioco del tratto] [vicino=34] [scala=0.6]
+##      [disegni=3] [preset=alto] --senza-riscaldamento
+
+const GUARDA := preload("res://tests/collaudo/fine_guarda.gd")
+var o: Node
+
+
+func _ready() -> void:
+	var a := {}
+	var args := OS.get_cmdline_user_args().slice(1)
+	for x in args:
+		if "=" in x:
+			a[x.get_slice("=", 0)] = x.get_slice("=", 1)
+	o = GUARDA.new()
+	o.cartella = args[0]
+	o.modo = a.get("modo", "foto")
+	o.ogni = float(a.get("ogni", "2"))
+	o.disegni = int(a.get("disegni", "3"))
+	o.da = float(a.get("da", "0"))
+	o.a = float(a.get("a", "1e9"))
+	o.vicino = float(a.get("vicino", "34"))
+	o.scala = float(a.get("scala", "0.6"))
+	o.tappa = "tratto " + String(a.get("tratto", "1"))
+	_grafica(o.modo, a.get("preset", "alto"), o.scala)
+	get_tree().root.add_child.call_deferred(o)
+	super._ready()
+
+
+static func _grafica(modo: String, preset: String, scala: float) -> void:
+	Grafica.salva_su_disco = false
+	if modo != "foto":
+		return
+	Grafica.applica_preset(preset)
+	Grafica.imposta("antialiasing", 2)
+	if Grafica.valori.has("risoluzione_dinamica"):
+		Grafica.imposta("risoluzione_dinamica", false)
+	if Grafica.valori.has("qualita_provata"):      # (se no al primo ingresso la prova della qualità abbassa tutto)
+		Grafica.valori["qualita_provata"] = true
+	Grafica.imposta("scala_rendering", scala)
+
+
+func check(c: bool, cosa: String) -> void:
+	super.check(c, cosa)
+	o.vai(cosa.left(60))
+
+
+func _salva(n: int) -> void:
+	super._salva(n)
+	o.finisci()
