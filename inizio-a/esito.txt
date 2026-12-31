@@ -1,0 +1,1 @@
+inizio-a: esce 0 in 882 s, 6.8 GB, 6 immagini, 0 errori di script
