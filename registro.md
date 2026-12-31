@@ -1391,3 +1391,11 @@ Alla ripartenza, nell'ordine:
 - **Guida**: testi pronti per la 0.9.0 in `scratchpad/guida90` (elenco in `note/GUIDA_090.md`), mancano le immagini. **Pagina «Le ultime scelte»**: `scratchpad/pagina_sc`, mancano i filmati dello squalo.
 - **Lo squalo nuovo non entra nella 0.9.0**: prima l'autore vede i filmati.
 
+
+### 31 dicembre, 05:15 UTC — ultime unioni prima della candidata
+
+- `lavoro/misto` = e6187e84d9: dentro anche la seconda consegna di lei (luce nella campana, cerotto) e il lampo delle pompe senza segnaposto accesi.
+- CI intera sull'unione di prova de15de8e7 (52901241899): tutta verde tranne il posizionamento (17 sagome di cartone del teatro dentro i sedili, le corregge scena) e un campione della risalita (tolto da lei).
+- Mancano: scena (sagome + collaudo), luna della sala, taglio degli script (giro prest8-21), materiali leggeri (materiali-2), film del primo atto (regole-10), rapporti dei due collaudi. Poi unione, CI, candidata con Vulkan, Release.
+- Interfaccia ha finito (36 schermate su 38 identiche alla 0.6.1).
+- Squalo: i filmati del giro squalo-4 convincono (silhouette rossa e viola, fiuto di tre quarti, si volta e se ne va a quattro zampe); in rifinitura il terzo lampo e il suono (squalo-5).
