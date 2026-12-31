@@ -372,10 +372,15 @@ func respawn() -> void:
 	await _cambia_in_due_tempi(scene)
 
 
-## Gli script delle zone lontane prima di ripartire nella sala ([ZoneLontane]). Nel gioco ci sono già, da quando si è entrati.
+## Gli script delle zone lontane prima di ripartire nella sala ([ZoneLontane]). Nel gioco ci sono già, da quando si è entrati; chi muore nei primi
+## secondi della partita non li aspetta.
 func _prepara_le_zone() -> void:
-	if String(snapshot.get("scene", "")) == SCENA_SALA:
+	if String(snapshot.get("scene", "")) != SCENA_SALA:
+		return
+	if ZoneLontane.servono(snapshot):
 		ZoneLontane.prepara()
+	else:
+		ZoneLontane.lascia()
 
 
 ## La ricarica in due tempi (Game.cambia_scena_in_due_tempi), dal PackedScene del livello tenuto qui: le risorse restano

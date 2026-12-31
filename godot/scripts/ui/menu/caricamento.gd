@@ -170,7 +170,7 @@ func _process(delta: float) -> void:
 
 ## Chi continua una partita può ritrovarsi subito in una zona lontana: i suoi script si aspettano qui ([ZoneLontane]).
 func _riparte() -> bool:
-	return scena == SCENA_SALA and GameState.is_restoring()
+	return scena == SCENA_SALA and GameState.is_restoring() and ZoneLontane.servono(GameState.snapshot)
 
 
 ## La sala entra con questa schermata ancora davanti ([SogliaCaricamento]).

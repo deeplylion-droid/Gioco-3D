@@ -19,6 +19,8 @@ var _pronti := {}
 ## In lista e in mano al thread: percorso -> true, nell'ordine in cui sono arrivati.
 var _da_fare := {}
 var _in_corso := {}
+## Quelli in mano al thread che non servono più ([method lascia]).
+var _lasciati := {}
 var _smetti := false
 ## Gli script di ogni file guardato, coi file che usa (solo il thread).
 var _script := {}
@@ -30,6 +32,7 @@ func pronto(percorso: String) -> bool:
 		return true
 	_m.lock()
 	var si := _pronti.has(percorso)
+	_lasciati.erase(percorso)
 	_m.unlock()
 	if not si and not _in_corso.has(percorso) and not _smetti:
 		_da_fare[percorso] = true
@@ -42,6 +45,7 @@ func avanti() -> void:
 		_thread.wait_to_finish()
 		_thread = null
 		_in_corso = {}
+		_lasciati = {}
 	if _thread == null and not _da_fare.is_empty() and not _smetti:
 		_in_corso = _da_fare
 		_da_fare = {}
@@ -52,6 +56,16 @@ func avanti() -> void:
 ## (anche con la lista piena e il thread non ancora partito: comincia al prossimo fotogramma)
 func occupato() -> bool:
 	return _thread != null or not _da_fare.is_empty()
+
+
+## Quelli di [param percorsi] non servono più: chi se ne va aspetta solo lo script a metà. Chi li richiede li rimette in lista.
+func lascia(percorsi: Array) -> void:
+	_m.lock()
+	for p: String in percorsi:
+		_da_fare.erase(p)
+		if _in_corso.has(p):
+			_lasciati[p] = true
+	_m.unlock()
 
 
 ## Non comincia altro: chi esce aspetta solo lo script a metà.
@@ -79,11 +93,23 @@ func _lavora(percorsi: Array) -> void:
 		else:
 			restano.append(p)
 	for p in restano:
+		var tutto := true
 		for s: String in _mancano(p):
 			if _smetti:
 				return
+			if _lasciato(p):
+				tutto = false
+				break
 			load(s)
-		_passa(p)
+		if tutto:
+			_passa(p)
+
+
+func _lasciato(p: String) -> bool:
+	_m.lock()
+	var si := _lasciati.has(p)
+	_m.unlock()
+	return si
 
 
 func _passa(p: String) -> void:

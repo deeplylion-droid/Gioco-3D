@@ -148,6 +148,11 @@ func script_pronti(percorsi: Array) -> bool:
 	return si
 
 
+## Gli script di [param percorsi] non ancora compilati non servono più: chi se ne va non li aspetta.
+func lascia_gli_script(percorsi: Array) -> void:
+	_compila.lascia(percorsi)
+
+
 func _chiedi_al_thread(percorso: String, tipo: String) -> Error:
 	if _volte.has(percorso):
 		_volte[percorso] += 1
@@ -224,15 +229,19 @@ func _process(_delta: float) -> void:
 		_manda_avanti()
 	_compila.avanti()
 	# l'ultimo caricamento nel thread è appena finito: da qui aspetta_caricamenti() conta 1 s e 30 fotogrammi
-	if _caricamenti_vivi and not caricamenti_in_corso():
+	if _caricamenti_vivi and not _si_carica():
 		_caricamenti_vivi = false
 		_fine_caricamenti_ms = Time.get_ticks_msec()
 		_fine_caricamenti_f = Engine.get_process_frames()
 
 
-## Vero se uno dei caricamenti chiesti con carica_in_thread() è ancora in corso nel thread.
+## Vero se uno dei caricamenti chiesti con carica_in_thread() è ancora in corso nel thread, o se si compila uno script.
 func caricamenti_in_corso() -> bool:
-	if not _in_fila.is_empty() or _compila.occupato():
+	return _compila.occupato() or _si_carica()
+
+
+func _si_carica() -> bool:
+	if not _in_fila.is_empty():
 		return true
 	for percorso in _caricamenti:
 		if ResourceLoader.load_threaded_get_status(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -263,8 +272,11 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 	var libero_f := 0
 	while Time.get_ticks_msec() - t0 < massimo * 1000.0:
 		var lavori := is_instance_valid(sala) and sala.has_method(&"lavori_in_corso") and bool(sala.call(&"lavori_in_corso"))
-		if lavori or caricamenti_in_corso():
+		if lavori or _si_carica():
 			occupato = true
+			libero_ms = -1
+		elif _compila.occupato():
+			# (chi compila uno script non tocca il livello: si aspetta che finisca, senza il secondo in più)
 			libero_ms = -1
 		else:
 			if libero_ms < 0:
@@ -324,6 +336,7 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 		albero.current_scene.queue_free()
 		albero.current_scene = null
 		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA)
+		ZoneLontane.prepara()
 		albero.paused = ferma
 		tenuti.clear()
 		return
@@ -533,6 +546,7 @@ func return_to_title() -> void:
 	for n in GameState.get_children():
 		if n is DeathSequence:
 			n.queue_free()
+	ZoneLontane.lascia()
 	await aspetta_caricamenti(get_tree().current_scene)
 	if uscendo:
 		tornando_al_titolo = false

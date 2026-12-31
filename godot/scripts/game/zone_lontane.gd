@@ -3,7 +3,7 @@ extends RefCounted
 ## Gli script delle zone che la sala apre dopo: torre, condotte, tunnel, Risalita, show, deposito. La sala non le nomina, e non le compila più
 ## prima di aprirsi: erano 50.000 righe su 85.000, metà dell'attesa. Le compila un thread solo ([CompilaScript]):
 ## - partita nuova: appena la sala è entrata, ancora dietro la schermata di caricamento, minuti prima che la prima di queste zone serva;
-## - «Continua», una ripartenza, F9: prima di entrare. Lo stato salvato le rimette in piedi subito, sul thread principale: compilate lì
+## - «Continua», una ripartenza, F9, dalla sala pompe in poi: prima di entrare. Lo stato salvato le rimette in piedi subito, sul thread principale: compilate lì
 ##   fermavano tutto, e se il compilatore era al lavoro si poteva restare fermi per sempre (docs/tecnico/thread/LEGGIMI.md, settima regola).
 
 const FILE: Array[String] = [
@@ -19,6 +19,14 @@ const FILE: Array[String] = [
 const INNESTI: Array[StringName] = [&"fiume", &"infermeria", &"pozze", &"torre", &"condotte", &"tunnel"]
 
 
+## Dal checkpoint della sala pompe in poi lo stato salvato può rimettere in piedi una di queste zone. Prima no.
+const ORDINE_DA := 60
+
+
+static func servono(salvato: Dictionary) -> bool:
+	return int(salvato.get("order", -1)) >= ORDINE_DA
+
+
 static func file() -> Array:
 	var out: Array = FILE.duplicate()
 	for zona in INNESTI:
@@ -29,6 +37,11 @@ static func file() -> Array:
 ## Comincia a compilarli, se non sono già in memoria.
 static func prepara() -> void:
 	Game.prepara_gli_script(file())
+
+
+## Chi se ne va (al titolo, o muore nei primi secondi) non le aspetta.
+static func lascia() -> void:
+	Game.lascia_gli_script(file())
 
 
 ## Vero quando ci sono tutti. Se no li mette in lista: si richiede al fotogramma dopo.
