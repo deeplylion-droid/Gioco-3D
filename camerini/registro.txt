@@ -1,0 +1,62 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+SCENA: camerini pronta in 128 s
+SCATTO 01_vestibolo  occhi (-18.9, 1.6, 40.3)  disegni 154 + 0 ombre (totale 155)  triangoli 317 k + 0 k ombre (totale 317 k)  luci 3, con ombra 1  244 s
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:123)
+SCATTO 02_corridoio  occhi (-21.4, 1.6, 42.1)  disegni 150 + 0 ombre (totale 151)  triangoli 314 k + 0 k ombre (totale 314 k)  luci 7, con ombra 4  260 s
+SCATTO 03_corridoio_meta  occhi (-26.4, 1.6, 42.1)  disegni 135 + 323 ombre (totale 459)  triangoli 306 k + 922 k ombre (totale 1228 k)  luci 7, con ombra 4  266 s
+SCATTO 04_camerino_buio  occhi (-33.3, 1.6, 42.2)  disegni 144 + 420 ombre (totale 565)  triangoli 292 k + 1045 k ombre (totale 1337 k)  luci 9, con ombra 5  299 s
+SCATTO 05_camerino_acceso  occhi (-33.3, 1.6, 42.2)  disegni 144 + 418 ombre (totale 563)  triangoli 292 k + 1031 k ombre (totale 1323 k)  luci 13, con ombra 5  304 s
+SCATTO 06_specchio  occhi (-36.7, 1.6, 41.5)  disegni 81 + 160 ombre (totale 242)  triangoli 119 k + 207 k ombre (totale 326 k)  luci 13, con ombra 4  308 s
+SCATTO 07_costumi  occhi (-36.2, 1.6, 41.4)  disegni 42 + 201 ombre (totale 244)  triangoli 154 k + 708 k ombre (totale 863 k)  luci 13, con ombra 4  320 s
+SCATTO 08_foresta  occhi (-33.9, 1.6, 46.3)  disegni 95 + 341 ombre (totale 437)  triangoli 285 k + 1050 k ombre (totale 1336 k)  luci 8, con ombra 4  330 s
+SCATTO 09_tana  occhi (-41.6, 1.6, 46.9)  disegni 29 + 39 ombre (totale 69)  triangoli 55 k + 56 k ombre (totale 111 k)  luci 8, con ombra 3  342 s
+SCATTO 10_tana_fondo  occhi (-44.6, 1.6, 46.5)  disegni 16 + 26 ombre (totale 43)  triangoli 26 k + 17 k ombre (totale 43 k)  luci 8, con ombra 3  348 s
+SCATTO 11_ricambi  occhi (-36.8, 1.6, 42.0)  disegni 80 + 295 ombre (totale 376)  triangoli 145 k + 709 k ombre (totale 855 k)  luci 13, con ombra 4  352 s
+SCATTO 12_ritorno  occhi (-30.6, 1.6, 42.1)  disegni 34 + 61 ombre (totale 96)  triangoli 16 k + 103 k ombre (totale 120 k)  luci 10, con ombra 4  357 s
+SCENA: finito
+SI CHIUDE
+
+FERMO MENTRE SI CHIUDE, processo 2359:
+   godot S futex_do_wait
+   godot S futex_do_wait
+   WorkerThread 0 S futex_do_wait
+   WorkerThread 1 S futex_do_wait
+   WorkerThread 2 S futex_do_wait
+   WorkerThread 3 S futex_do_wait
+   godot S futex_do_wait
+   async-io S ep_poll
+   godot S futex_do_wait
+   llvmpipe-0 S futex_do_wait
+   llvmpipe-1 S futex_do_wait
+   llvmpipe-2 S futex_do_wait
+   llvmpipe-3 S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot S futex_do_wait
+   godot:disk$0 S futex_do_wait
+   godot S poll_schedule_timeout.constprop.0
+   godot S hrtimer_nanosleep
+   godot S hrtimer_nanosleep
+   godot S hrtimer_nanosleep
+   godot S futex_do_wait
+   WSI swapchain q S futex_do_wait
+   WSI swapchain e S futex_do_wait
+Killed
