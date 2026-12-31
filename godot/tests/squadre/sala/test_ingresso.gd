@@ -65,7 +65,7 @@ func _run() -> void:
 	var l := get_tree().current_scene
 	check(l != null and l.scene_file_path == "res://scenes/sala_principale.tscn", "la scena è la sala")
 	check(get_tree().root.find_child("Caricamento", false, false) == null, "la schermata di caricamento se n'è andata")
-	check(l.get_node_or_null(^"Regia/Punto_stanzino_radio") != null, "la regia ha trovato i suoi oggetti")
+	check(l.get_node_or_null(^"Regia/Punto_spogliatoi_annusa") != null, "la regia ha trovato i suoi oggetti")
 	for zona in Innesti.ZONE_SALA:
 		for r: String in Innesti.elenco(zona):
 			check(l.find_child(r.get_file().get_basename(), true, false) != null, "c'è l'innesto %s" % r.get_file())

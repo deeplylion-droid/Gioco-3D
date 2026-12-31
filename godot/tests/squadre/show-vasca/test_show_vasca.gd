@@ -324,7 +324,8 @@ func _acrobata() -> void:
 				p.set_look(0.0, 0.0)
 			if p.water_pack:
 				p.water_pack.set_tank_amount(1000.0)
-			if p.is_on_floor() and in_aria and l.z < 4.0:
+			# (sull'isola; sul fondo ci si cammina, e lì lei arriva)
+			if p.is_on_floor() and in_aria and l.z < 4.0 and l.y > -1.0:
 				break
 			await get_tree().physics_frame
 			t += 1.0 / 60.0
