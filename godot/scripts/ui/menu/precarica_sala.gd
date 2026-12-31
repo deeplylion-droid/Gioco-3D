@@ -10,6 +10,7 @@ extends Node
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_CARICAMENTO := "res://scenes/ui/caricamento.tscn"
+const VIDEO_CARICAMENTO := "res://assets/ui/caricamento/jilly_caricamento.ogv"
 ## Le altre schermate che si aprono dal titolo: lette prima della sala, si aprono subito anche mentre lei si carica.
 const SCHERMATE: Array[String] = ["res://addons/grafica/menu_opzioni.tscn", "res://scenes/ui/comandi.tscn"]
 ## Quanto si lascia in pace il titolo che compare (s). Poco: chi preme «Continua» appena lo vede non ha lo spot davanti.
@@ -58,17 +59,7 @@ static func comincia(albero: SceneTree, fra := 0.0) -> PrecaricaSala:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_campioni_da_leggere.append(RiscaldamentoShader.TORRE)
-	# (i due file grandi si portano dietro una trentina di shader ciascuno: prima quelli)
-	for f: String in [RiscaldamentoShader.RISALITA, CampioniTunnel.FILE]:
-		for d in ResourceLoader.get_dependencies(f):
-			var via := d.get_slice("::", 2) if d.contains("::") else d
-			if via.ends_with(".gdshader") and not via in _campioni_da_leggere:
-				_campioni_da_leggere.append(via)
-		_campioni_da_leggere.append(f)
-	for estensione: String in [".tres", ".tscn"]:
-		for f in RiscaldamentoShader.campioni(estensione):
-			_campioni_da_leggere.append(f)
+	_campioni_da_leggere = RiscaldamentoShader.file_dei_campioni()
 	# la sala e i suoi innesti, come la schermata di caricamento: con la sala già pronta lei entra subito, e quelli rimasti indietro si
 	# caricherebbero dentro la sala, a schermo fermo (misurato: 8 s in più). In fondo i file che la sala legge entrando
 	var tutte: Array[String] = [SCENA_SALA, RiscaldamentoShader.LANCIA, RiscaldamentoShader.MODELLO_LEI]
@@ -103,7 +94,7 @@ func _process(delta: float) -> void:
 		# prima lo spot, che può cominciare fra un secondo, e la schermata che viene dopo; il resto quando ci sono tutti e due. Chiesti insieme,
 		# il fotogramma in cui lo spot entrava restava fermo 300 ms ad aspettare gli script della sala, e quello della schermata un secondo
 		_prime = LettoreSpot.risorse()
-		_prime.append(SCENA_CARICAMENTO)
+		_prime.append_array([SCENA_CARICAMENTO, VIDEO_CARICAMENTO])
 		_prime.append_array(SCHERMATE)
 		_chiedi(_prime)
 		quante += _prime.size()
@@ -141,8 +132,16 @@ func _raccogli() -> void:
 	_campioni_chiesti = _campioni_chiesti.filter(func(r: String) -> bool: return r in chieste)
 
 
+## Aspetta, a fotogrammi, lo spot e le schermate: aperte con load() mentre un thread le legge ci si può fermare per sempre
+## ([method RiscaldamentoShader.file_dei_campioni]).
+func aspetta_le_prime() -> void:
+	while is_inside_tree() and (_prime.is_empty() or _prime.any(func(r: String) -> bool: return r in chieste)):
+		await get_tree().process_frame
+
+
 ## Fra il titolo e lo spot, a schermo nero: mezzo secondo di lavoro che lì non si vede. La sala solo se è già letta.
 func a_schermo_nero() -> void:
+	await aspetta_le_prime()
 	if DisplayServer.get_name() == "headless" or not is_inside_tree() or _mondo != null:
 		return
 	OcchioVuoto.apri(get_tree())
