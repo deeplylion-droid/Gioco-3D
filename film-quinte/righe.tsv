@@ -1,0 +1,164 @@
+0.0	si gioca in -186 002 404 284 s di attes	INIZIA
+0.35	si gioca in -186 002 404 284 s di attes	NERO	velo	durato 0.2 s
+0.5	VICINI	si gioca in -186 002 404 284 s di attes	PortaDegliArtisti/Anta_ottone, PortaDegliArtisti/Anta_porta_artisti
+1.6	e si vede il velo nero si è tolto	INIZIA
+2.1	VICINI	e si vede il velo nero si è tolto	
+2.6	e si vede il velo nero si è tolto	(-20.6, 0.0, 42.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	001_e_si_vede_il_velo_nero_si_è_tolto
+3.1	e si vede il velo nero si è tolto	(-22.3, 0.0, 42.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	002_e_si_vede_il_velo_nero_si_è_tolto
+3.7	e si vede il velo nero si è tolto	(-24.1, 0.0, 42.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	003_e_si_vede_il_velo_nero_si_è_tolto
+4.2	e si vede il velo nero si è tolto	(-25.8, 0.0, 42.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	004_e_si_vede_il_velo_nero_si_è_tolto
+4.7	e si vede il velo nero si è tolto	(-27.6, 0.0, 42.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	005_e_si_vede_il_velo_nero_si_è_tolto
+5.2	e si vede il velo nero si è tolto	(-29.4, 0.0, 42.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	006_e_si_vede_il_velo_nero_si_è_tolto
+5.7	e si vede il velo nero si è tolto	(-31.1, 0.0, 42.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	007_e_si_vede_il_velo_nero_si_è_tolto
+5.98	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Specchio/Gemella/Camerino_cornice	a 4.2 m	larga 4.16 m	in (-36.7, 1.6, 38.9)	occhi (-31.9, 1.6, 42.1)
+6.2	e si vede il velo nero si è tolto	(-32.9, 0.0, 42.2)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	008_e_si_vede_il_velo_nero_si_è_tolto
+6.8	e si vede il velo nero si è tolto	(-34.1, 0.0, 43.1)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	009_e_si_vede_il_velo_nero_si_è_tolto
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi0/Nastri	a 1.9 m	larga 5.61 m	in (-37.2, 1.7, 45.5)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Sbarra_ottone	a 4.0 m	larga 5.45 m	in (-36.8, 2.2, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Sbarra_ferro_grezzo	a 4.0 m	larga 5.31 m	in (-36.8, 2.5, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Nastri	a 3.5 m	larga 6.50 m	in (-36.8, 1.7, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu7/tutu	a 3.6 m	larga 1.33 m	in (-35.0, 1.7, 47.1)	occhi (-34.1, 1.6, 43.2)
+6.80	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu8/tutu	a 3.6 m	larga 1.42 m	in (-34.3, 1.7, 47.1)	occhi (-34.1, 1.6, 43.2)
+7.3	e si vede il velo nero si è tolto	(-34.0, 0.0, 44.8)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	010_e_si_vede_il_velo_nero_si_è_tolto
+7.7	VICINI	e si vede il velo nero si è tolto	Tutu7/tutu, Tutu8/tutu
+7.8	e si vede il velo nero si è tolto	(-34.3, 0.0, 46.3)	comandi		in mano		WASD muoviti · Maiusc corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa	011_e_si_vede_il_velo_nero_si_è_tolto
+8.3	VICINI	e si vede il velo nero si è tolto	Tutu4/tutu, Tutu5/tutu, Tutu6/tutu, Tutu7/tutu, UnNastroNonEUnNastro/NastroVero
+8.8	VICINI	e si vede il velo nero si è tolto	Camerini/Guardaroba_nero, Camerini/Guardaroba_ottone, Tutu2/tutu, Tutu3/tutu, Tutu4/tutu
+9.3	VICINI	e si vede il velo nero si è tolto	Camerini/Guardaroba_nero, Camerini/Guardaroba_ottone, Tutu0/tutu, Tutu1/tutu
+9.8	VICINI	e si vede il velo nero si è tolto	
+10.4	e si vede il velo nero si è tolto	(-42.4, 0.0, 47.0)	comandi		in mano			012_e_si_vede_il_velo_nero_si_è_tolto
+12.03	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo	a 16.8 m	larga 2.11 m	in (-53.5, 0.9, 30.1)	occhi (-47.0, 1.6, 46.0)
+12.03	e si vede il velo nero si è tolto	COMPARE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia/LanciaOmbra_ferro_grezzo	a 17.2 m	larga 1.08 m	in (-53.5, -0.1, 29.6)	occhi (-47.0, 1.6, 46.0)
+12.3	i camerini i costumi la tana fino alla platea	INIZIA
+13.0	i camerini i costumi la tana fino alla platea	(-49.0, -0.4, 44.2)	comandi		in mano			013_i_camerini_i_costumi_la_tana_fino_alla_platea
+14.4	alla sedia da grandi	INIZIA
+14.5	ci si siede e lo spettacolo dombre comincia	INIZIA
+15.0	VICINI	ci si siede e lo spettacolo dombre comincia	SediaDaGrandi/Mesh_0
+15.7	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			014_ci_si_siede_e_lo_spettacolo_dombre_comincia
+18.3	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			015_ci_si_siede_e_lo_spettacolo_dombre_comincia
+20.9	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			016_ci_si_siede_e_lo_spettacolo_dombre_comincia
+23.5	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			017_ci_si_siede_e_lo_spettacolo_dombre_comincia
+26.1	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			018_ci_si_siede_e_lo_spettacolo_dombre_comincia
+28.7	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			019_ci_si_siede_e_lo_spettacolo_dombre_comincia
+31.3	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			020_ci_si_siede_e_lo_spettacolo_dombre_comincia
+34.0	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			021_ci_si_siede_e_lo_spettacolo_dombre_comincia
+36.6	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			022_ci_si_siede_e_lo_spettacolo_dombre_comincia
+39.2	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			023_ci_si_siede_e_lo_spettacolo_dombre_comincia
+41.8	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			024_ci_si_siede_e_lo_spettacolo_dombre_comincia
+44.4	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			025_ci_si_siede_e_lo_spettacolo_dombre_comincia
+47.0	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			026_ci_si_siede_e_lo_spettacolo_dombre_comincia
+49.7	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			027_ci_si_siede_e_lo_spettacolo_dombre_comincia
+52.3	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			028_ci_si_siede_e_lo_spettacolo_dombre_comincia
+54.9	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			029_ci_si_siede_e_lo_spettacolo_dombre_comincia
+57.5	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			030_ci_si_siede_e_lo_spettacolo_dombre_comincia
+60.1	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			031_ci_si_siede_e_lo_spettacolo_dombre_comincia
+62.7	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			032_ci_si_siede_e_lo_spettacolo_dombre_comincia
+65.4	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			033_ci_si_siede_e_lo_spettacolo_dombre_comincia
+68.0	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			034_ci_si_siede_e_lo_spettacolo_dombre_comincia
+70.6	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			035_ci_si_siede_e_lo_spettacolo_dombre_comincia
+73.2	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			036_ci_si_siede_e_lo_spettacolo_dombre_comincia
+75.8	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			037_ci_si_siede_e_lo_spettacolo_dombre_comincia
+78.4	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			038_ci_si_siede_e_lo_spettacolo_dombre_comincia
+81.1	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			039_ci_si_siede_e_lo_spettacolo_dombre_comincia
+83.7	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			040_ci_si_siede_e_lo_spettacolo_dombre_comincia
+86.3	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			041_ci_si_siede_e_lo_spettacolo_dombre_comincia
+88.9	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			042_ci_si_siede_e_lo_spettacolo_dombre_comincia
+91.5	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			043_ci_si_siede_e_lo_spettacolo_dombre_comincia
+94.1	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			044_ci_si_siede_e_lo_spettacolo_dombre_comincia
+96.8	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			045_ci_si_siede_e_lo_spettacolo_dombre_comincia
+99.4	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			046_ci_si_siede_e_lo_spettacolo_dombre_comincia
+102.0	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			047_ci_si_siede_e_lo_spettacolo_dombre_comincia
+104.6	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		via			048_ci_si_siede_e_lo_spettacolo_dombre_comincia
+107.2	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			049_ci_si_siede_e_lo_spettacolo_dombre_comincia
+109.8	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			050_ci_si_siede_e_lo_spettacolo_dombre_comincia
+112.5	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			051_ci_si_siede_e_lo_spettacolo_dombre_comincia
+115.1	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			052_ci_si_siede_e_lo_spettacolo_dombre_comincia
+117.7	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			053_ci_si_siede_e_lo_spettacolo_dombre_comincia
+120.3	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			054_ci_si_siede_e_lo_spettacolo_dombre_comincia
+122.9	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			055_ci_si_siede_e_lo_spettacolo_dombre_comincia
+125.5	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			056_ci_si_siede_e_lo_spettacolo_dombre_comincia
+128.2	ci si siede e lo spettacolo dombre comincia	(-53.6, -0.4, 41.4)	comandi		in mano			057_ci_si_siede_e_lo_spettacolo_dombre_comincia
+129.7	lo spettacolo finisce	INIZIA
+130.0	in piedi e avanti dalla sedia	INIZIA
+130.2	VICINI	in piedi e avanti dalla sedia	
+130.8	in piedi e avanti dalla sedia	(-51.5, -0.4, 39.7)	comandi		in mano			058_in_piedi_e_avanti_dalla_sedia
+132.5	alla corsia	INIZIA
+133.4	alla corsia	(-45.7, -0.4, 36.4)	comandi		in mano			059_alla_corsia
+135.7	su per la corsia fino alla passerella	INIZIA
+135.7	sul primo segno nella luce	INIZIA
+136.0	sul primo segno nella luce	(-48.3, 0.0, 30.7)	comandi		in mano			060_sul_primo_segno_nella_luce
+138.6	sul primo segno nella luce	(-48.3, 0.0, 30.7)	comandi		in mano			061_sul_primo_segno_nella_luce
+141.3	sul primo segno nella luce	(-48.3, 0.0, 30.7)	comandi		in mano			062_sul_primo_segno_nella_luce
+143.9	sul primo segno nella luce	(-48.3, 0.0, 30.7)	comandi		in mano			063_sul_primo_segno_nella_luce
+146.0	la luce si spegne	INIZIA
+146.0	la luce si spegne	(-48.3, 0.0, 30.8)	comandi		in mano			064_la_luce_si_spegne
+146.6	la luce si spegne	(-48.3, 0.0, 32.5)	comandi		in mano			065_la_luce_si_spegne
+146.70	la luce si spegne	COMPARE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 1.5 m	larga 4.78 m	in (-51.0, -0.4, 33.0)	occhi (-48.3, 1.6, 32.7)
+147.2	la luce si spegne	(-48.7, 0.0, 34.5)	comandi		in mano			066_la_luce_si_spegne
+147.8	la luce si spegne	(-48.8, 0.0, 34.9)	comandi		in mano			067_la_luce_si_spegne
+148.4	la luce si spegne	(-48.8, 0.0, 34.9)	comandi		in mano			068_la_luce_si_spegne
+149.2	al segno 2 prima di lei	INIZIA
+151.0	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			069_al_segno_2_prima_di_lei
+153.7	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			070_al_segno_2_prima_di_lei
+156.3	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			071_al_segno_2_prima_di_lei
+158.9	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			072_al_segno_2_prima_di_lei
+161.5	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			073_al_segno_2_prima_di_lei
+164.1	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			074_al_segno_2_prima_di_lei
+166.7	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			075_al_segno_2_prima_di_lei
+169.4	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			076_al_segno_2_prima_di_lei
+172.0	al segno 2 prima di lei	(-48.8, 0.0, 34.9)	comandi		in mano			077_al_segno_2_prima_di_lei
+173.2	la luce si spegne	INIZIA
+173.87	la luce si spegne	COMPARE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 0.9 m	larga 5.76 m	in (-51.9, -0.4, 34.5)	occhi (-50.0, 1.6, 36.4)
+174.6	la luce si spegne	(-51.2, 0.0, 37.3)	comandi		in mano			078_la_luce_si_spegne
+176.4	al segno 3 prima di lei	INIZIA
+176.50	al segno 3 prima di lei	SPARISCE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 1.3 m	larga 5.76 m	in (-51.9, -0.4, 34.5)	occhi (-51.2, 1.6, 37.3)
+177.2	al segno 3 prima di lei	(-51.2, 0.0, 37.3)	comandi		in mano			079_al_segno_3_prima_di_lei
+179.8	al segno 3 prima di lei	(-51.2, 0.0, 37.3)	comandi		in mano			080_al_segno_3_prima_di_lei
+179.9	la sfilata	INIZIA
+182.4	la sfilata	(-53.1, 0.0, 37.7)	comandi		in mano			081_la_sfilata
+185.1	la sfilata	(-53.6, 0.0, 37.8)	comandi		in mano			082_la_sfilata
+187.7	la sfilata	(-55.5, 0.0, 37.4)	comandi		in mano			083_la_sfilata
+188.2	poi il faro tradisce	INIZIA
+188.3	poi il faro tradisce	(-56.0, 0.0, 37.1)	comandi		in mano			084_poi_il_faro_tradisce
+188.9	poi il faro tradisce	(-56.3, 0.0, 36.9)	comandi		in mano			085_poi_il_faro_tradisce
+188.87	poi il faro tradisce	COMPARE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 1.2 m	larga 5.42 m	in (-55.1, -0.4, 34.5)	occhi (-56.2, 1.6, 37.0)
+189.5	poi il faro tradisce	(-57.7, 0.0, 35.7)	comandi		in mano			086_poi_il_faro_tradisce
+190.1	poi il faro tradisce	(-58.5, 0.0, 33.8)	comandi		in mano			087_poi_il_faro_tradisce
+190.7	poi il faro tradisce	(-58.7, 0.0, 31.8)	comandi		in mano			088_poi_il_faro_tradisce
+191.2	sul palco vivo	INIZIA
+191.33	sul palco vivo	SPARISCE	WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli	a 3.5 m	larga 5.42 m	in (-55.1, -0.4, 34.5)	occhi (-58.4, 1.6, 29.7)
+192.7	al centro del palco	INIZIA
+193.3	al centro del palco	(-53.5, 0.0, 29.1)	comandi		in mano			089_al_centro_del_palco
+195.9	al centro del palco	(-53.5, 0.0, 29.1)	comandi		in mano			090_al_centro_del_palco
+198.5	al centro del palco	(-53.5, 0.0, 29.1)	comandi		in mano			091_al_centro_del_palco
+201.1	al centro del palco	(-53.5, 0.0, 29.1)	comandi		in mano			092_al_centro_del_palco
+203.2	i cartoni scendono e resta la boa	INIZIA
+203.8	i cartoni scendono e resta la boa	(-53.5, 0.0, 29.1)	comandi		in mano			093_i_cartoni_scendono_e_resta_la_boa
+206.0	i cartoni scendono e resta la boa	(-53.5, 0.0, 29.1)	comandi		in mano			094_i_cartoni_scendono_e_resta_la_boa
+206.5	il getto sulla boa dietro la stoffa cè lei e	INIZIA
+206.5	il sipario si apre	INIZIA
+206.6	il sipario si apre	(-53.6, 0.0, 29.1)	comandi		in mano			095_il_sipario_si_apre
+207.2	il sipario si apre	(-55.5, 0.0, 28.6)	comandi		in mano			096_il_sipario_si_apre
+207.8	il sipario si apre	(-57.5, 0.0, 28.0)	comandi		in mano			097_il_sipario_si_apre
+208.4	il sipario si apre	(-59.5, 0.0, 27.7)	comandi		in mano			098_il_sipario_si_apre
+211.0	il sipario si apre	(-55.1, 0.0, 24.2)	comandi		in mano			099_il_sipario_si_apre
+213.7	il sipario si apre	(-48.5, 2.6, 22.5)	comandi		in mano			100_il_sipario_si_apre
+213.7	dietro il telo e su per la scala delle orme	INIZIA
+213.7	la vasca dello show è pronta dietro la porta	INIZIA
+213.9	VICINI	la vasca dello show è pronta dietro la porta	Anta/Quinta_assi, Anta/Quinta_assi_calpestate, Anta/Quinta_assi_nere
+214.10	la vasca dello show è pronta dietro la porta	SPARISCE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D/Corpo	a 0.0 m	larga 2.13 m	in (-48.0, 3.5, 21.3)	occhi (-48.0, 4.2, 21.3)
+214.10	la vasca dello show è pronta dietro la porta	SPARISCE	SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia/LanciaOmbra_ferro_grezzo	a 0.5 m	larga 1.08 m	in (-47.8, 3.7, 20.5)	occhi (-48.0, 4.2, 21.3)
+214.3	nella tribuna	INIZIA
+214.4	VICINI	nella tribuna	Anta/Quinta_assi, Anta/Quinta_assi_nere, NebbiaViola/Nebbia
+214.9	VICINI	nella tribuna	NebbiaViola/Nebbia
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Specchio/Gemella
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi0
+CONTO	3	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu7
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Camerini/Costumi1/Tutu8
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D
+CONTO	1	COMPARE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia
+CONTO	3	COMPARE WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D
+CONTO	2	SPARISCE WaterManager/Lingua/Doppio/Copia/Modello/Medusa_Scheletro/Skeleton3D
+CONTO	1	SPARISCE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Corpo/corpo_giocatore/ScheletroCorpo/Skeleton3D
+CONTO	1	SPARISCE SalaPrincipale/Risalita/ZonaQuinte/QuinteShow/Regola/CorpoOmbra/Lancia
