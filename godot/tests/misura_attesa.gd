@@ -9,7 +9,7 @@ const TITOLO := "res://scenes/ui/menu_principale.tscn"
 const SALA := "res://scenes/sala_principale.tscn"
 const LIMITE_MS := 1500000
 ## Quello che serve solo al titolo: da «Nuova partita» in poi non deve restare in memoria.
-const SOLO_TITOLO: Array[String] = ["res://assets/menu/medusa_titolo.glb", "res://assets/menu/medusa_titolo_capelli.tres", "res://assets/menu/medusa_titolo_ruvidezza.jpg"]
+const SOLO_TITOLO: Array[String] = ["res://assets/menu/medusa_titolo_capelli.tres", "res://assets/menu/medusa_titolo_ruvidezza.jpg"]
 
 var _prima := 0
 var _peggiore := 0

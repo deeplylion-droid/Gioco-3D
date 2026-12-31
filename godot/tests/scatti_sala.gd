@@ -79,6 +79,7 @@ const LIBERE := {
 	"vasca_cordone": [Vector3(-3.6, 1.7, 17.6), Vector3(0.0, 1.0, 10.8)],         # il cordone chiuso intorno alla vasca
 	# la telecamera di sorveglianza per il monitor della sala pompe (come in screenshots_sala.gd): sul muro sud
 	"telecamera_monitor": [Vector3(-5.0, 5.3, 19.6), Vector3(0.0, 1.1, 11.0), 60.0],
+	"occhio_vicino": [Vector3(0.0, 1.63, 13.0), Vector3(0.0, 1.63, 11.95), 40.0],     # l'occhio di lei alla vasca, da un metro
 }
 
 
