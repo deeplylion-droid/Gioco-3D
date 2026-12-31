@@ -363,6 +363,11 @@ func _per_nome(zona: String, nomi: Array) -> Dictionary:
 			var s := {"piede": [Vector3(xs, y + 1.6, z), Vector3(xs + 8.0, -1.0, z)], "cima": [Vector3(xc + 1.0, 1.6, z), Vector3(xs + 2.0, y + 1.0, z)],
 					"tratto": [Vector3(xc + 1.0, 1.6, z - 0.4), Vector3(xc + 1.0, 1.2, c3.z)], "piano": [Vector3(xc + 1.2, 1.6, c3.z), Vector3(c3.x, 1.3, c3.z)],
 					"personale": [Vector3(-35.0, y + 1.6, 50.5), Vector3(-35.0, y + 1.3, 48.0)]}
+			var m := livello.get_node_or_null(^"Risalita/Marker")
+			if m:      # (la scala e il corridoio che vanno al fiume)
+				var fondo := (m.get_node(^"FondoScalaFiume") as Node3D).global_position
+				s["scala_fiume"] = [(m.get_node(^"CimaScalaFiume") as Node3D).global_position + Vector3(0, 1.6, 0), fondo + Vector3(0, 1.0, 0)]
+				s["corridoio_fiume"] = [fondo + Vector3(0, 1.6, 1.2), (m.get_node(^"PortaFiume") as Node3D).global_position + Vector3(0, 1.2, 1.0)]
 			for n in s:
 				if nomi.is_empty() or n in nomi:
 					tutte[n] = s[n]
