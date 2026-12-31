@@ -10,9 +10,9 @@ extends Node3D
 const NEON_VIVI := [2, 13, 22, 27]
 const ROSSE_VIVE := [38, 39, 48, 45, 36]
 ## Superata la vasca: quanto passa fra una lampada che muore e la prossima (s, da e a), e quanto ci mette. Senza lampi e senza suoni suoi: si
-## abbassa, e col suo ronzio finisce. Se sono tutte inquadrate si aspetta.
+## abbassa, e col suo ronzio finisce. Una alla volta, e solo finché non la guardi: se ti volti resta com'è, e finisce quando guardi altrove.
 static var muore_ogni := Vector2(2.0, 5.0)
-const MUORE_IN := 1.8
+static var muore_in := 1.8
 ## Attorno a una lampada (m): se questa scatola si vede, la lampada è inquadrata.
 const ATTORNO := Vector3(1.8, 0.8, 1.8)
 ## Le ombre che non si notano: queste luci stanno contro un muro e davanti non hanno niente.
@@ -54,6 +54,7 @@ var _fila: Array[LuminoNotte] = []
 var _vive: Array = []         # [rossa d'uscita, energia di prima, portata di prima]
 var _buia := false
 var _da_spegnere: Array[Light3D] = []
+var _ora: Array = []          # quella che sta morendo: [luce, energia di prima, quanto ne resta (1-0)]
 var _fra := 0.0
 var _lampade: MeshInstance3D  # le plafoniere della sala: qui restano i vetri accesi, i ferri stanno a parte (_prepara_vetri)
 var _vetri: Array = []        # di ogni superficie accesa: [dati, acceso, spento, è rossa, {nome della lampada: i suoi triangoli}]
@@ -133,29 +134,57 @@ func _comincia_a_spegnere(subito: bool) -> void:
 
 ## Quelle che restano, tutte adesso: si riparte da dopo (e gli scatti).
 func spegni_subito() -> void:
+	_finisci()
 	for l in _da_spegnere:
 		_muori(l)
 	_da_spegnere.clear()
 	_metti_vetri()
 
 
+func _ready() -> void:
+	process_priority = SalaDiPrima.DOPO_LA_CAMERA
+
+
 func _process(delta: float) -> void:
-	if _da_spegnere.is_empty() or GameState.luci != GameState.Luci.PRIMA_DEL_RISVEGLIO:
+	if GameState.luci != GameState.Luci.PRIMA_DEL_RISVEGLIO or _da_spegnere.is_empty() and _ora.is_empty():
 		return
 	_fra -= delta
-	if _fra > 0.0:
+	if not _ora.is_empty():
+		_cala(delta)
+	elif _fra <= 0.0:
+		var l := _alle_spalle()
+		if l == null:
+			_fra = 0.25
+			return
+		_da_spegnere.erase(l)
+		l.set_meta(&"muore_piano", true)         # (Audio: il suo ronzio scende con lei, senza il clic)
+		_ora = [l, l.light_energy, 1.0]          # (da qui LookSala non la fa più sfarfallare)
+		_fra = randf_range(muore_ogni.x, muore_ogni.y)
+
+
+func _cala(delta: float) -> void:
+	var l: Light3D = _ora[0]
+	if _inquadrata(l):
 		return
-	_fra = 0.25
-	var l := _alle_spalle()
-	if l == null:
+	_ora[2] = move_toward(_ora[2], 0.0, delta / muore_in)
+	l.light_energy = _ora[1] * smoothstep(0.0, 1.0, _ora[2])
+	if _ora[2] <= 0.0:
+		_finisci()
+
+
+func _finisci() -> void:
+	if _ora.is_empty():
 		return
-	_da_spegnere.erase(l)
-	_spente.append([l, l.light_energy])      # (da qui LookSala non la fa più sfarfallare)
-	l.set_meta(&"muore_piano", true)         # (Audio: il suo ronzio scende con lei, senza il clic)
+	var l: Light3D = _ora[0]
+	_spente.append([l, _ora[1]])
+	_ora = []
+	_muori(l)
 	_metti_vetri()
-	create_tween().tween_property(l, ^"light_energy", 0.0, MUORE_IN).set_trans(Tween.TRANS_SINE)
-	create_tween().tween_callback(_muori.bind(l)).set_delay(MUORE_IN)
-	_fra = randf_range(muore_ogni.x, muore_ogni.y)
+
+
+## Nell'inquadratura, anche se in mezzo c'è un muro o una colonna: a un passo di distanza può non esserci più.
+static func _inquadrata(l: Light3D) -> bool:
+	return Vista.vede_scatola(AABB(l.global_position - ATTORNO * 0.5, ATTORNO), null, Vista.MARGINE, false)
 
 
 ## Fra quelle che devono morire, la più lontana dallo sguardo; null se si vedono tutte.
@@ -167,7 +196,7 @@ func _alle_spalle() -> Light3D:
 		return [cam.global_position.direction_to(l.global_position).dot(-cam.global_basis.z), l])
 	fila.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for f: Array in fila.slice(0, 6):      # (se si vedono le sei più alle spalle, si vedono tutte)
-		if not Vista.vede_scatola(AABB((f[1] as Light3D).global_position - ATTORNO * 0.5, ATTORNO)):
+		if not _inquadrata(f[1]):
 			return f[1]
 	return null
 
@@ -184,6 +213,7 @@ func _muori(l: Light3D) -> void:
 
 ## I tubi e le rosse che al buio muoiono; quelle sulle uscite restano, più raccolte.
 func _spegni_le_vecchie() -> void:
+	_finisci()
 	_da_spegnere.clear()
 	for n in _sala.find_children("luce_*", "Light3D", true, false):
 		var l := n as Light3D
@@ -346,6 +376,6 @@ func _metti_vetri() -> void:
 	_lampade.mesh = _vetri_senza(morte, _buia)
 
 
-## Vero se la regia ha spento [param l] (LookSala non la fa più sfarfallare).
+## Vero se la regia ha spento [param l], o la sta spegnendo (LookSala non la fa più sfarfallare).
 func morta(l: Light3D) -> bool:
-	return _spente.any(func(s: Array) -> bool: return s[0] == l)
+	return not _ora.is_empty() and _ora[0] == l or _spente.any(func(s: Array) -> bool: return s[0] == l)
