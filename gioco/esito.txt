@@ -1,0 +1,4 @@
+gioco: esce 1 in 700 s
+   ::group::ROSSO    22 s  Test della risalita caricata più tardi (memoria)
+   TEST: 10 verdi, 1 rossi, 11.7 minuti
+   ROSSO Test della risalita caricata più tardi (memoria)

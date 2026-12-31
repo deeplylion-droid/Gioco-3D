@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. Il posto
+  ok    l'oblò sta nel foro del muro est, col vetro verso la sala
+  ok    la piastra non copre la bocca del tubo (1.27 m di muro fra i due)
+  ok    dal pavimento, a 4 m, il vetro si vede (niente davanti)
+2. Lei compare
+  ok    prima del buio lei non c'è
+  ok    al buio, al fondo, guardando altrove: lei compare dietro il vetro
+  ok    guardandola, il giocatore la vede (lei resta)
+3. L'inseguimento
+  ok    entrando nella bocca del tubo lei se ne va (distacco lento)
+  ok    dopo il distacco l'oblò resta vuoto
+  ok    posa occhio: la pelle di lei sempre dentro la cisterna e dietro il vetro, dalla comparsa al distacco (54 misure, peggio 0.008 m: Medusa_Ciocche, vertice 8204 in (-0.044, 0.155, -0.392), stato 3, inseguimento/oblo_occhio_stacca a 0.02 s; per stato { 1: -0.14127502441406, 2: 0.00447692871094, 3: 0.00844802856445 })
+  ok    tornando al fondo lei non ricompare
+  ok    lo stato si salva coi checkpoint (finito)
+RISULTATO: 11 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 639 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

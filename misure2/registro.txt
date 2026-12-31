@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MISURA il motore e i globali sono pronti     1548 ms
+MISURA il titolo c'è                         2033 ms (da qui     104) fotogramma più lungo    382, nero di fila    103
+MISURA il titolo si vede tutto               4393 ms (da qui    2360) fotogramma più lungo      7, nero di fila    324
+MEMORIA al titolo            del titolo in memoria: 3 su 3 ["medusa_titolo.glb", "medusa_titolo_capelli.tres", "medusa_titolo_ruvidezza.jpg"]; texture 0 MB, vertici 0 MB
+MISURA nuova partita: lo spot parte           917 ms (da qui     917) fotogramma più lungo     20, nero di fila     40
+MISURA la schermata di caricamento            975 ms (da qui      56) fotogramma più lungo     52, nero di fila     98
+MEMORIA al caricamento       del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA   la sala è stata chiesta              216 ms
+MISURA   gli shader sono pronti              3001 ms
+MISURA   la sala è letta                     6663 ms
+MISURA   i suoi pezzi sono pronti            8150 ms
+MISURA la sala è entrata                     8619 ms (da qui    7644) fotogramma più lungo    135, nero di fila      0
+MISURA il gioco si comincia a vedere        10523 ms (da qui    1904) fotogramma più lungo     66, nero di fila    145
+MISURA il gioco si vede tutto               11951 ms (da qui    1428) fotogramma più lungo      9, nero di fila      0
+MEMORIA nel gioco            del titolo in memoria: 0 su 3 []; texture 0 MB, vertici 0 MB
+MISURA: finito
+SI CHIUDE
+WARNING: 85 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

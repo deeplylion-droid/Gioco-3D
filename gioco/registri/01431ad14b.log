@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Compare, ti guarda, se ne va quando guardi via, una volta sola
+  ok      prima del blackout lei non c'è
+  ok      col vetro in vista non compare (mai sotto gli occhi)
+  ok      girato dall'altra parte, lei compare dietro il vetro
+  ok      guardandola resta (non va via appena la vedi)
+  ok      dopo averla guardata 1,2 s l'hai vista
+  ok      l'occhio guarda il giocatore (6 gradi)
+  ok      spostandosi, l'occhio segue (16 gradi) e lei resta
+  ok      guardando via si stacca, ancora lì per sparire piano
+  ok      poi è sparita
+  ok      una volta sola: girandosi di nuovo non c'è più
+  ok      lo stato finito si salva coi checkpoint
+  ok      lei è sempre rimasta dentro la vasca, dietro il vetro (peggio -0.05 m: medio_3.L in (0.393, 0.174, -0.251), stato 3)
+  ok      schiacciata: anche la pelle sempre dentro la vasca e dietro il vetro (23 misure, peggio -0.001 m: Medusa_Ciocche, vertice 8528 in (0.015, 0.143, -0.201), stato 2, inseguimento/oblo_schiacciata a 2.65 s; per stato { 1: -0.00826244354248, 2: -0.00091307163239, 3: -0.01060103178024 })
+Se ti avvicini si stacca
+  ok      compare girati dall'altra parte
+  ok      avvicinandosi sotto 0.9 m si stacca subito
+  ok      e sparisce
+  ok      anche qui sempre dentro la vasca (peggio -0.00 m: tentacolo_01_01 in (0.974, -1.800, -0.785), stato 1)
+  ok      sbircia: anche la pelle sempre dentro la vasca e dietro il vetro (9 misure, peggio 0.000 m: Medusa_Mani, vertice 4112 in (1.189, -1.800, -0.818), stato 3, inseguimento/oblo_sbircia_stacca a 0.40 s; per stato { 1: -0.00000488758087, 3: 0.0 })
+Se te ne vai senza vederla, la volta dopo ricompare
+  ok      compare
+  ok      uscito dalla zona senza vederla: va via
+  ok      rientrando ricompare
+  ok      via() la manda via piano (per la torre)
+  ok      a testa in giù sempre dentro la vasca (peggio -0.06 m: medio_3.L in (-0.394, -0.388, -0.261), stato 1)
+  ok      capovolta: anche la pelle sempre dentro la vasca e dietro il vetro (16 misure, peggio -0.004 m: Medusa_Ciocche, vertice 8204 in (0.037, -0.174, -0.204), stato 2, inseguimento/oblo_capovolta a 2.35 s; per stato { 1: -0.0075834274292, 2: -0.00429462194443, 3: -0.01387910842896 })
+RISULTATO: 24 controlli ok, 0 falliti
+SI CHIUDE
+PROVA FINITA: verde
+WARNING: 652 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,108 @@
+[
+ {
+  "nome": "Test dei passi dei bambini (piedi a terra, niente scivolate) e dei bambini visti di sfuggita — test_bambini_sfuggita",
+  "id": "10d1009290",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 19.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test degli oblò con lei dietro il vetro (compare fuori vista, ti segue con l'occhio, se ne va se guardi via o ti avvicini, una volta sola, resta nella vasca)",
+  "id": "01431ad14b",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 6.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test dell'oblò con lei nella torre (nel foro del muro, compare una volta, va via entrando nella bocca)",
+  "id": "d85fc33f4a",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 7.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della carica di lei nel tunnel (a 8 m dopo circa 15 s, il canto tace, la finestra di 3 s e poi di 2, la respinta a 18 m, la presa, circa tre respinte per serbatoio, la ricarica dal canale in 2 s)",
+  "id": "0423e3f233",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 49.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test delle lampade della torre dal portone (torre nascosta) e da F9 (stessi posti, a filo del muro, niente dentro)",
+  "id": "7149cdcb65",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 11.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Test della risalita caricata più tardi (memoria)",
+  "id": "f5905139bf",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 22.3,
+  "ok": false,
+  "motivi": [
+   "codice d'uscita 1"
+  ],
+  "righe": [
+   "FAIL l'elenco dei file delle stanze è completo (mancano 5: [\"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg\", \"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg\", \"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg\", \"res://assets/ambienti_interni/sh",
+   "SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.",
+   "SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.",
+   "FAIL gli shader delle stanze ci sono già dall'avvio (nuovi 2: [\"\", \"\"]; rifai i campioni con tests/aggiorna_risorse_risalita.gd)"
+  ]
+ },
+ {
+  "nome": "Test del menu di prova nascosto (partenze da F9 nel titolo)",
+  "id": "7e8ec52253",
+  "da": "tools/ci/elenco/base.toml",
+  "secondi": 112.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (1): la sala che entra a pezzi ripartendo e' la stessa di quella intera",
+  "id": "eb3247d023",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 147.2,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_ripartenza_identica (2): camerini, show, deposito, sala al buio, torre, tunnel",
+  "id": "d4ca25eafb",
+  "da": "tools/ci/elenco/meccaniche.toml",
+  "secondi": 187.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Il Regista: i colpi e gli eventi dell'atto I",
+  "id": "3da48d8219",
+  "da": "tools/ci/elenco/regista.toml",
+  "secondi": 29.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di",
+  "id": "7dd66c0193",
+  "da": "tools/ci/elenco/ripescati.toml",
+  "secondi": 107.4,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]
