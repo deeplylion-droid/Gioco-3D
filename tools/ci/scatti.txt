@@ -1,3 +1,4 @@
+# riusa 52863314698
 ci-interni | | ci | test_interni.gd test_passaggi_interni "tratto 1" squadre/interni test_squalo_viola test_squalo_schermo
 check | | script | check_scripts.gd
 impronta-b | | script | run.gd res://tests/impronta.gd res://scenes/interni/interni.tscn {}/b.txt 10 .
