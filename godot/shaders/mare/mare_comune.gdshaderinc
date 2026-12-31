@@ -13,6 +13,9 @@ const float MARE_PELO = 8.0;                       // la quota del pelo del mare
 const vec3 MARE_VERSO = vec3(0.40, 0.90, 0.17);    // da dove scende la luce
 const vec4 MARE_NAVE = vec4(0.0, 25.0, -130.0, 210.0); // centro x, mezza larghezza, z da, z a
 const vec3 MARE_MANGIA = vec3(0.072, 0.031, 0.028);
+// Quanto e' chiaro il mare fra un lampo e l'altro (1 fino alla 0.8.2): i vetri non devono schiarire il tunnel, che e' il posto
+// piu' buio del gioco. I lampi restano pieni.
+const float MARE_CALMO = 0.60;
 
 float mare_ombra(vec3 p) {
 	float su = max(-9.0 - p.y, 0.0);
@@ -40,7 +43,7 @@ vec3 mare_arriva_a(vec3 p, float lontano) {
 	float l = min(nave_lampo, 1.6);
 	float f = mix(mare_fasci(p), 0.55, lontano);
 	vec3 bianco = mix(vec3(1.0), vec3(2.3, 1.05, 0.86), min(l, 1.0));
-	return c * bianco * mare_ombra(p) * (f + l * (1.1 + 1.1 * f));
+	return c * bianco * mare_ombra(p) * (f * MARE_CALMO + l * (1.1 + 1.1 * f));
 }
 
 vec3 mare_arriva(vec3 p) {
