@@ -1,2 +1,3 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52890676476
+# Quattro secondi di polvere in movimento, davanti alla porta con le sbarre.
+film || luce/bilancio.gd | {} zona=interni da_sola=1 scala=0.75 viste="8.9,1.45,38.75,7.9,1.3,40.75" varianti=polvere disegni=8 attesa=360 film=96
