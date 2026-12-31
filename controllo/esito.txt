@@ -1,0 +1,2 @@
+controllo: esce 0 in 23 s
+   CHECK: 0 errori
