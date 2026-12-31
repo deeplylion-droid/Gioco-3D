@@ -3,7 +3,7 @@ extends Node
 ## abbassare le lampade nuove prima di toccarle. Gira uguale sulla 0.6.1 (lì c'è solo la variante «com»).
 ##
 ## Uso: ... -- res://tests/luce/bilancio.gd <cartella> zona=<nome> [viste=a,b] [varianti=com,com:0.5] [disegni=10] [attesa=12]
-##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel, infermeria, pozze. Le camere
+##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel, infermeria, pozze, scale (quella di servizio). Le camere
 ##         sono quelle degli scatti di sempre (com-era, 082, manca); altre si scrivono: viste="x,y,z,mx,my,mz;…" (occhio e punto guardato).
 ##   varianti: «com» il gioco com'è; dopo i due punti il fattore di tutte le lampade; dopo la chiocciola il respiro della luna
 ##         (0-1), per esempio com:0.5@1. Un altro nome è una prova scritta in tests/luce/prove.json: {"zona": {"prova": {"nome del nodo
@@ -330,6 +330,20 @@ func _per_nome(zona: String, nomi: Array) -> Dictionary:
 			var t: Dictionary = sc.get_script_constant_map()["SCATTI"]
 			for k in ["p0_portone", "p2_se6", "vista_giu"] if nomi.is_empty() else nomi:
 				tutte[k] = [sc.b(t[k][0]), sc.b(t[k][1]), t[k][2]]
+		"scale":
+			var k: Dictionary = (load("res://scripts/risalita/risalita_gioco.gd") as GDScript).get_script_constant_map()
+			var pz: Dictionary = (k["P"] as GDScript).get_script_constant_map()
+			var y: float = k["Y"]
+			var xs: float = k["CENTRO_POZZE"].x + pz["PORTA_X"]
+			var z: float = k["CENTRO_POZZE"].z - pz["MEZZA"] - pz["MURO"] - 1.2      # (a metà della scala, larga due metri)
+			var xc := xs + 10.9      # la cima: due rampe da 15 gradini e un pianerottolo
+			var c3: Vector3 = k["PORTA_C3"]
+			var s := {"piede": [Vector3(xs, y + 1.6, z), Vector3(xs + 8.0, -1.0, z)], "cima": [Vector3(xc + 1.0, 1.6, z), Vector3(xs + 2.0, y + 1.0, z)],
+					"tratto": [Vector3(xc + 1.0, 1.6, z - 0.4), Vector3(xc + 1.0, 1.2, c3.z)], "piano": [Vector3(xc + 1.2, 1.6, c3.z), Vector3(c3.x, 1.3, c3.z)],
+					"personale": [Vector3(-35.0, y + 1.6, 50.5), Vector3(-35.0, y + 1.3, 48.0)]}
+			for n in s:
+				if nomi.is_empty() or n in nomi:
+					tutte[n] = s[n]
 		"tunnel":
 			var t: Node = load("res://tests/scatti_sottomarino.gd").new()
 			for k in ["02_partenza", "30_palombaro", "08_volta"] if nomi.is_empty() else nomi:
@@ -348,7 +362,7 @@ func _vai(v: Array) -> void:
 	if cam:
 		cam.fov = v[2] if v.size() > 2 else 62.0
 		cam.look_at_from_position(v[0], v[1])
-		if p:
+		if p and o.get("zona", "") != "scale":
 			p.global_position = v[0] - Vector3(0, 1.6, 0)
 		if _parti:
 			_parti.call(&"accendi", v[0], v[1])
@@ -375,12 +389,25 @@ func _fermi() -> void:
 			n.set(&"livello_fermo", -0.9)
 		elif &"ferma" in n and n is OmniLight3D:
 			n.set(&"ferma", 1.0)
+		elif n.has_method(&"metti") and n.has_method(&"giro"):      # (la rossa che gira: a un punto del giro, 0,25 in faccia e 0,75 nel muro)
+			n.set_process(false)
+			n.call(&"metti", float(o.get("giro", "0.25")))
 
 
 # --- le stanze ----------------------------------------------------------------------------------
 
 func _carica(zona: String) -> void:
 	match zona:
+		"scale":
+			# i corridoi e le scale della risalita, dopo il blackout: senza le stanze (chi gioca resta lontano) e senza la sala
+			GameState.luci = GameState.Luci.BLACKOUT
+			var ps: RefCounted = PARTI.new()
+			livello = await ps.call(&"carica", get_tree(), ["Risalita"], SALA, false)
+			p = ps.get(&"giocatore")
+			p.process_mode = Node.PROCESS_MODE_DISABLED
+			p.global_position = Vector3(0, 0, 19)
+			_camera()
+			await _fotogrammi(120)
 		"sala", "buia" when o.has("da_sola"):
 			await _sala_leggera(zona == "buia")
 		"sala", "buia":
