@@ -901,8 +901,10 @@ func _segnaposti() -> void:
 	z.quota = Y
 	z.aria = 0.10
 	z.alone = 0.2
+	# (la campana e i due colli, fino al muro del tunnel e non oltre: di là l'aria è la sua, e l'inseguimento resta com'era)
 	for q: AABB in [AABB(Vector3(MX - FONDA - 0.2, Y - 0.4, CZ - LUNGA - 0.2), Vector3(FONDA + 0.5, CIMA + 0.6, LUNGA * 2.0 + 0.4)),
-			AABB(Vector3(MX, Y - 0.4, 54.2), Vector3(5.0, 2.8, 12.6))]:
+			AABB(Vector3(MX, Y - 0.4, ENTRA_Z.x - 0.1), Vector3(2.1, 2.8, ENTRA_Z.y - ENTRA_Z.x + 0.2)),
+			AABB(Vector3(MX, Y - 0.4, ESCE_Z.x - 0.1), Vector3(4.1, 2.8, ESCE_Z.y - ESCE_Z.x + 0.2))]:
 		var cs := CollisionShape3D.new()
 		var b := BoxShape3D.new()
 		b.size = q.size
