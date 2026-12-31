@@ -1,2 +1,6 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+stazione-b || squadre/tunnel/scatti_stazione.gd | cartella={} viste=uscita,paratia,bocca,entra,panca
+prove-stazione || ci | stazione test_lei_tunnel test_strada_intera
+prove-rapide || ci | rapide
+posto || script | run.gd res://tests/controllo_posizionamento.gd rapide sottomarino
+script || script | check_scripts.gd
+finali || scatti_rapide.gd | {} viste=bivio,gola,not_2_b,terr_giu_p,giro_14 disegni=8 largo=640
