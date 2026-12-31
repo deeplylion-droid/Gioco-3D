@@ -1,0 +1,4 @@
+interni: esce 1 in 42 s
+   ::group::ROSSO     5 s  Una texture sola per tutti i modelli che usano la stessa immagine
+   TEST: 2 verdi, 1 rossi, 0.7 minuti
+   ROSSO Una texture sola per tutti i modelli che usano la stessa immagine
