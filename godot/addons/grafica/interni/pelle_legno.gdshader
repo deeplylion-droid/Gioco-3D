@@ -16,9 +16,11 @@ void vertex() {
 
 void fragment() {
 	vec2 q = UV;
-	float lq = mip(dFdx(q), dFdy(q));
-	float fine = rum(q * 8.0);
-	float grande = rum2(q * 0.37 + 0.9);
+	vec2 dx = dFdx(q);
+	vec2 dy = dFdy(q);
+	float lq = mip(dx, dy);
+	float fine = ruml(q * 8.0, lq + 3.000);
+	float grande = ruml2(q * 0.37 + 0.9, lq - 1.434);
 	vec3 t = texture(vena, q * vec2(0.8, 1.15)).rgb;
 	float l = clamp(dot(t, vec3(0.33)) * 14.0, 0.0, 1.6);
 	vec3 alb = tinta * mix(0.45, 1.35, l) * mix(0.75, 1.15, grande);
@@ -26,10 +28,10 @@ void fragment() {
 	float sotto = sotto_linea(pz, dist);
 	float lung = (abs(nz.x) > abs(nz.z)) ? pz.z : pz.x;
 	// la vernice che si è ritirata: legno grigio e asciutto, a scaglie
-	float scaglia = rum(q * vec2(1.1, 13.0)) * 0.6 + rum(q * vec2(3.7, 31.0)) * 0.4;     // si stacca lungo la vena
+	float scaglia = ruml(q * vec2(1.1, 13.0), mip(dx * vec2(1.1, 13.0), dy * vec2(1.1, 13.0))) * 0.6 + ruml(q * vec2(3.7, 31.0), mip(dx * vec2(3.7, 31.0), dy * vec2(3.7, 31.0))) * 0.4;     // si stacca lungo la vena
 	float via = smoothstep(0.54, 0.60, scaglia * 0.62 + grande * 0.22 + COLOR.g * 0.20 + sotto * 0.12 * smoothstep(0.0, -0.5, dist) + (consumo - 0.5) * 0.6);
 	alb = mix(alb, vec3(0.17, 0.125, 0.09) * mix(0.55, 1.25, l), via * 0.85);
-	float bianc = smoothstep(0.5, 0.85, rum2(q * 0.9 + 3.0)) * (1.0 - via) * 0.18;    // l'alone bianco dell'umido sotto la vernice
+	float bianc = smoothstep(0.5, 0.85, ruml2(q * 0.9 + 3.0, lq - 0.152)) * (1.0 - via) * 0.18;    // l'alone bianco dell'umido sotto la vernice
 	alb = mix(alb, vec3(0.34, 0.29, 0.23), bianc);
 	float rgh = mix(lucido + fine * 0.10, 0.80, via);
 	// la linea del mare e il limo sotto

@@ -12,15 +12,14 @@ uniform vec2 linea_mare = vec2(0.30, 0.07);
 varying vec3 pz;      // punto nello spazio della zona
 varying vec3 nz;      // normale nel mondo
 
-float rum(vec2 p) { return texture(rumore, p).r; }
-
-// due ottave lontane fra loro, allargate a 0..1 pieno
-float rum2(vec2 p) { return clamp((0.68 * rum(p) + 0.32 * rum(p * 5.3 + 0.37) - 0.5) * 1.9 + 0.5, 0.0, 1.0); }
-
-// Le letture che servono solo in pochi punti stanno dentro un if. Lì dentro le derivate non valgono: il livello di mip si calcola prima, da
-// quanto si sposta il punto fra un pixel e l'altro (per le texture da 1024, come rumore e colature).
-float mip(vec2 dx, vec2 dy) { return log2(max(length(dx), length(dy)) * 1024.0 + 1e-5); }
+// Il livello di mip si calcola una volta per pixel, da quanto si sposta il punto fra un pixel e l'altro (per le texture da 1024, come rumore
+// e colature), e serve a tutte le letture, anche a quelle dentro un if, dove le derivate non valgono. Di taglio l'impronta di un pixel è
+// stretta e lunga: si prende il livello a metà fra i due lati (al più due sotto quello lungo), se no le macchie lontane si sfocano.
+float mip(vec2 dx, vec2 dy) {
+	return max(0.5 * log2(abs(dx.x * dy.y - dx.y * dy.x) + 1e-12), log2(max(length(dx), length(dy)) + 1e-6) - 2.0) + 10.0;
+}
 float ruml(vec2 p, float l) { return textureLod(rumore, p, l).r; }
+// due ottave lontane fra loro, allargate a 0..1 pieno
 float ruml2(vec2 p, float l) { return clamp((0.68 * ruml(p, l) + 0.32 * ruml(p * 5.3 + 0.37, l + 2.406) - 0.5) * 1.9 + 0.5, 0.0, 1.0); }
 
 float hash21(vec2 p) {

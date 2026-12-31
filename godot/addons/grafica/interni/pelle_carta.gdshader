@@ -50,9 +50,9 @@ void fragment() {
 	vec2 q = vec2(UV.x, 1.0 - UV.y);   // metri lungo il muro e in altezza (il glTF gira la v)
 	float lq = mip(dFdx(q), dFdy(q));
 	vec4 c = COLOR;
-	float medio = rum2(q * 1.9 + 0.31);
-	float fine = rum(q * 9.0);
-	float grande = rum2(q * 0.33 + 0.7);
+	float medio = ruml2(q * 1.9 + 0.31, lq + 0.926);
+	float fine = ruml(q * 9.0, lq + 3.170);
+	float grande = ruml2(q * 0.33 + 0.7, lq - 1.599);
 	// --- strappo: il bordo segue la fibra
 	float orlo = c.r + (medio - 0.5) * 0.10 + (fine - 0.5) * 0.10;
 	float taglio = 9.0;

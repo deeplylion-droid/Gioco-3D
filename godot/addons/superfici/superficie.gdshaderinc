@@ -108,10 +108,11 @@ float sup_hash(vec2 p) {
 	return fract((p.x + p.y) * p.x);
 }
 
-// Il livello di mip di una texture letta dentro un if: li' le derivate non valgono, si calcola prima, da quanto si sposta il punto fra un
-// pixel e l'altro.
+// Il livello di mip di un rumore, da quanto si sposta il punto fra un pixel e l'altro: serve anche dentro un if, dove le derivate non valgono.
+// Di taglio l'impronta di un pixel e' stretta e lunga: si prende il livello a meta' fra i due lati (al piu' due sotto quello lungo), se no le
+// macchie lontane si sfocano.
 float sup_mip(int lato, vec2 dx, vec2 dy) {
-	return log2(max(length(dx), length(dy)) * float(lato) + 1e-5);
+	return max(0.5 * log2(abs(dx.x * dy.y - dx.y * dy.x) + 1e-12), log2(max(length(dx), length(dy)) + 1e-6) - 2.0) + log2(float(lato));
 }
 
 // L'altezza dal pavimento giusto (nave a piu' piani).
@@ -202,9 +203,7 @@ Sup sup_nuova(vec3 p, vec3 ng, vec2 uv, vec4 bordi, vec3 vista, vec3 nv, mat4 da
 	s.vert = 1.0 - smoothstep(0.55, 0.75, abs(ng.y));
 	s.alt = sup_altezza(p.y);
 	s.mem = texture(memoria, (mem_da_mondo * vec4(p + ng * 0.03, 1.0)).xyz);
-	s.n1 = texture(rumore, uv * 0.62 + 0.17).r;
-	s.n2 = texture(rumore, uv * 2.9 + 0.53).r;
-	s.macro = texture(rumore, uv * 0.11 + 0.4).r;
+	sup_rumori(s);
 	s.dv = 9.0;
 	s.dc = 9.0;
 	s.smusso = vec3(0.0);

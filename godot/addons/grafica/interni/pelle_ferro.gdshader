@@ -24,16 +24,17 @@ void fragment() {
 	vec2 uv = UV;
 	vec2 dx = dFdx(uv);
 	vec2 dy = dFdy(uv);
+	float lq = mip(dx, dy);
 	vec4 c = COLOR;
 	float vert = 1.0 - abs(nz.y);
-	float grande = rum2(uv * 0.31 + 0.13);
-	float medio = rum2(uv * 1.7 + 0.61);
-	float fine = rum(uv * 7.3);
+	float grande = ruml2(uv * 0.31 + 0.13, lq - 1.690);
+	float medio = ruml2(uv * 1.7 + 0.61, lq + 0.766);
+	float fine = ruml(uv * 7.3, lq + 2.868);
 	float dist;
 	float sotto = linea ? sotto_linea(pz, dist) : 0.0;
 	if (!linea) { dist = 9.0; }
 	// --- quanto la vernice ha ceduto
-	float finissimo = rum(uv * 23.0);
+	float finissimo = ruml(uv * 23.0, lq + 4.524);
 	// a chiazze rare e grandi dove il ferro lavora (B), a schegge minute sul bordo: non una mimetica
 	float cede = c.b * 0.62 + (grande - 0.5) * 0.46 + (medio - 0.5) * 0.20 + (fine - 0.5) * 0.26 + (finissimo - 0.5) * 0.16 + (scrostato - 0.5) * 0.7 + sotto * 0.04;
 	float m_sotto = smoothstep(0.40, 0.425, cede);
@@ -86,7 +87,7 @@ void fragment() {
 	float h = 0.0009 * (1.0 - m_sotto) + 0.0006 * labbro + 0.0005 * (1.0 - m_minio) + m_rug * (fine * 0.0016 + medio * 0.0010) + sale * fine * 0.0010 - ragno * 0.0006;
 	h += (fine - 0.5) * 0.0003;
 	// --- acqua: velo lucido e goccioline
-	float um = smoothstep(0.50, 0.72, rum2(vec2(lung * 0.45, pz.y * 0.10) + 0.7) + (bagnato - 0.5) * 0.7) * (1.0 - sale);
+	float um = smoothstep(0.50, 0.72, ruml2(vec2(lung * 0.45, pz.y * 0.10) + 0.7, mip(lx * vec2(0.45, 0.10), ly * vec2(0.45, 0.10))) + (bagnato - 0.5) * 0.7) * (1.0 - sale);
 	vec2 gocce = vec2(0.0);
 	float lontano = smoothstep(1.8, 4.0, length(VERTEX));
 	if (um * (1.0 - lontano) > 0.0) {
